@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default library paths
-%  Last updated on November 25, 2026
+%  Last updated on November 28, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -491,6 +491,7 @@ logtalk_library_path(dynpred, examples('dynpred/')).
 logtalk_library_path(ebench, engines('ebench/')).
 logtalk_library_path(eclipse_tests_dsl, examples('eclipse_tests_dsl/')).
 logtalk_library_path(edcgs, examples('edcgs/')).
+logtalk_library_path(eggs_mcp, examples('eggs_mcp/')).
 logtalk_library_path(elephants, examples('elephants/')).
 logtalk_library_path(emetas, engines('emetas/')).
 logtalk_library_path(encodings, examples('encodings/')).

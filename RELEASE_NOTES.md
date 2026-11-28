@@ -88,6 +88,9 @@ to also support Shumway Prolog.
 Examples
 --------
 
+* ADDED: New `eggs_mcp` example illustrating the `mcp_server` library support
+for serving skills.
+
 * FIXED: The `around_methods`, `books`, `hailstone`, `hello_world`,
 `localizations`, `patches`, and `slides` example tests for Trealla Prolog
 running on Windows.

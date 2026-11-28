@@ -269,6 +269,10 @@ Follows a short description of each included example (in alphabetical order):
 - `edcgs`  
 	several examples of Extended Definite Clause Grammars (EDCGs)
 
+- `eggs_mcp`  
+    example illustrating the `mcp_server` library support for MCP servers
+    making skills available
+
 - `elephants`  
     simple example illustrating the concept of _prototypes_
 
