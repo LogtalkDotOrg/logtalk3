@@ -23,9 +23,9 @@
 	extends(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-09-07,
+		date is 2026-11-28,
 		comment is 'Common predicates for MCP servers: tool/prompt/resource descriptor conversion, completion request handling, schema derivation from ``info/2`` and ``mode/2`` directives, auto-dispatch, canonical complete-result terms, curly-term predicates, and MCP Apps (``_meta.ui``) metadata.'
 	]).
 
@@ -58,6 +58,20 @@
 		exceptions is [
 			'A descriptor contains an invalid RFC 6570 URI template ``URITemplate``' - domain_error(uri_template, 'URITemplate')
 		]
+	]).
+
+	:- protected(skill_descriptors_to_json/2).
+	:- mode(skill_descriptors_to_json(+list, -list), one_or_error).
+	:- info(skill_descriptors_to_json/2, [
+		comment is 'Converts ``skill/3`` and ``skill/4`` descriptors into Skills extension JSON objects, including complete manifests or ``resources: "dynamic"``.',
+		argnames is ['Descriptors', 'Skills']
+	]).
+
+	:- protected(skill_descriptor_to_json/2).
+	:- mode(skill_descriptor_to_json(+compound, -compound), one_or_error).
+	:- info(skill_descriptor_to_json/2, [
+		comment is 'Converts one skill descriptor into a Skills extension JSON object.',
+		argnames is ['Descriptor', 'Skill']
 	]).
 
 	:- protected(application_resource_template_uri/2).
@@ -152,7 +166,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, member/2, memberchk/2
+		length/2, member/2, memberchk/2, valid/1 as is_list/1
 	]).
 
 	:- uses(term_io, [
@@ -307,6 +321,116 @@
 		ResourceTemplate = {uriTemplate-URITemplate, name-Name, title-Title, description-Description, mimeType-MimeType}.
 	resource_template_descriptor_to_json(resource_template(URITemplate, Name, Description, MimeType), ResourceTemplate) :-
 		ResourceTemplate = {uriTemplate-URITemplate, name-Name, description-Description, mimeType-MimeType}.
+
+	% Skills extension descriptors
+
+	skill_descriptors_to_json([], []).
+	skill_descriptors_to_json([Descriptor| Descriptors], [JsonSkill| JsonSkills]) :-
+		skill_descriptor_to_json(Descriptor, JsonSkill),
+		skill_descriptors_to_json(Descriptors, JsonSkills).
+
+	skill_descriptor_to_json(skill(URI, Frontmatter, Resources), JsonSkill) :-
+		!,
+		validate_skill_descriptor(URI, Frontmatter, Resources),
+		(	Resources == (dynamic) ->
+			JsonResources = (dynamic)
+		;	skill_resource_descriptors_to_json(Resources, JsonResources)
+		),
+		JsonSkill = {uri-URI, frontmatter-Frontmatter, resources-JsonResources}.
+	skill_descriptor_to_json(skill(URI, Frontmatter, Resources, Meta), JsonSkill) :-
+		!,
+		validate_skill_descriptor(URI, Frontmatter, Resources),
+		(	Resources == (dynamic) ->
+			JsonResources = (dynamic)
+		;	skill_resource_descriptors_to_json(Resources, JsonResources)
+		),
+		JsonSkill = {uri-URI, frontmatter-Frontmatter, resources-JsonResources, '_meta'-Meta}.
+	skill_descriptor_to_json(Descriptor, _) :-
+		domain_error(mcp_skill_descriptor, Descriptor).
+
+	skill_resource_descriptors_to_json([], []).
+	skill_resource_descriptors_to_json(
+		[skill_resource(URI, Digest, Size)| Descriptors],
+		[{uri-URI, digest-Digest, size-Size}| JsonResources]
+	) :-
+		atom(URI),
+		atom(Digest),
+		integer(Size),
+		Size >= 0,
+		!,
+		skill_resource_descriptors_to_json(Descriptors, JsonResources).
+	skill_resource_descriptors_to_json([Descriptor| _], _) :-
+		domain_error(mcp_skill_resource_descriptor, Descriptor).
+
+	validate_skill_descriptor(URI, Frontmatter, Resources) :-
+		atom(URI),
+		atom_length(URI, URILength),
+		URILength > 9,
+		RootLength is URILength - 9,
+		sub_atom(URI, 0, RootLength, _, Root),
+		sub_atom(URI, RootLength, 9, 0, '/SKILL.md'),
+		has_pair(Frontmatter, name, Name),
+		atom(Name),
+		Name \== '',
+		has_pair(Frontmatter, description, Description),
+		atom(Description),
+		atom_length(Root, RootLength),
+		atom_length(Name, NameLength),
+		SlashPosition is RootLength - NameLength - 1,
+		SlashPosition >= 0,
+		sub_atom(Root, SlashPosition, 1, _, '/'),
+		sub_atom(Root, _, NameLength, 0, Name),
+		!,
+		(	Resources == (dynamic) ->
+			true
+		;	is_list(Resources),
+			skill_resources_valid(Resources, URI, Root, [])
+		).
+	validate_skill_descriptor(URI, Frontmatter, Resources) :-
+		domain_error(mcp_skill_descriptor, skill(URI, Frontmatter, Resources)).
+
+	skill_resources_valid([], URI, _Root, Seen) :-
+		memberchk(URI, Seen),
+		!.
+	skill_resources_valid(
+		[skill_resource(ResourceURI, Digest, Size)| Resources],
+		URI,
+		Root,
+		Seen
+	) :-
+		atom(ResourceURI),
+		(	ResourceURI == URI ->
+			true
+		;	atom_length(Root, RootLength),
+			atom_length(ResourceURI, ResourceURILength),
+			ResourceURILength > RootLength,
+			sub_atom(ResourceURI, 0, RootLength, _, Root),
+			sub_atom(ResourceURI, RootLength, 1, _, '/')
+		),
+		\+ memberchk(ResourceURI, Seen),
+		valid_sha256_digest(Digest),
+		integer(Size),
+		Size >= 0,
+		skill_resources_valid(Resources, URI, Root, [ResourceURI| Seen]).
+	skill_resources_valid([Resource| _], _, _, _) :-
+		domain_error(mcp_skill_resource_descriptor, Resource).
+
+	valid_sha256_digest(Digest) :-
+		atom(Digest),
+		atom_length(Digest, DigestLength),
+		DigestLength =:= 71,
+		sub_atom(Digest, 0, 7, _, 'sha256:'),
+		sub_atom(Digest, 7, 64, 0, Hex),
+		atom_codes(Hex, Codes),
+		length(Codes, 64),
+		sha256_hex_codes(Codes).
+
+	sha256_hex_codes([]).
+	sha256_hex_codes([Code| Codes]) :-
+		(	Code >= 48, Code =< 57
+		;	Code >= 97, Code =< 102
+		),
+		sha256_hex_codes(Codes).
 
 	application_resource_template_uri(Application, URI) :-
 		Application::resource_templates(ResourceTemplateDescriptors),

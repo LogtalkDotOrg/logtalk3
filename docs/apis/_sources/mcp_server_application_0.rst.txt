@@ -14,8 +14,8 @@ Common predicates for MCP servers: tool/prompt/resource descriptor conversion, c
 |    ``logtalk_load(mcp_server(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-09-07
+| **Version:** 1:1:0
+| **Date:** 2026-11-28
 
 | **Compilation flags:**
 |    ``static``
@@ -121,6 +121,44 @@ Converts resource template descriptors (4-arg or 5-arg) into MCP JSON resource t
 | **Exceptions:**
 |    A descriptor contains an invalid RFC 6570 URI template ``URITemplate``:
 |        ``domain_error(uri_template,URITemplate)``
+
+
+------------
+
+.. index:: skill_descriptors_to_json/2
+.. _mcp_server_application/0::skill_descriptors_to_json/2:
+
+``skill_descriptors_to_json/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts ``skill/3`` and ``skill/4`` descriptors into Skills extension JSON objects, including complete manifests or ``resources: "dynamic"``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``skill_descriptors_to_json(Descriptors,Skills)``
+| **Mode and number of proofs:**
+|    ``skill_descriptors_to_json(+list,-list)`` - ``one_or_error``
+
+
+------------
+
+.. index:: skill_descriptor_to_json/2
+.. _mcp_server_application/0::skill_descriptor_to_json/2:
+
+``skill_descriptor_to_json/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts one skill descriptor into a Skills extension JSON object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``skill_descriptor_to_json(Descriptor,Skill)``
+| **Mode and number of proofs:**
+|    ``skill_descriptor_to_json(+compound,-compound)`` - ``one_or_error``
 
 
 ------------

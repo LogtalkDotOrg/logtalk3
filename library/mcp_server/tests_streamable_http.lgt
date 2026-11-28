@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 2:0:0,
+		version is 2:1:0,
 		author is 'Paulo Moura',
-		date is 2026-09-02,
+		date is 2026-11-28,
 		comment is 'Unit tests for the MCP Streamable HTTP transport (2026-07-28 spec over HTTP). Updated for json_body/1, text_body/1, and http_core response/5.'
 	]).
 
@@ -314,6 +314,64 @@
 		has_pair(Result, resultType, complete),
 		has_pair(Result, contents, [Item| _]),
 		has_pair(Item, text, Text).
+
+	test(http_skills_discover_01, deterministic) :-
+		call_json_rpc(
+			test_skills_2026,
+			discover_request(1),
+			HTTPResponse
+		),
+		http_json_response(HTTPResponse, Response),
+		result(Response, Result),
+		has_pair(Result, capabilities, Capabilities),
+		has_pair(Capabilities, resources, _),
+		has_pair(Capabilities, extensions, Extensions),
+		has_pair(Extensions, 'io.modelcontextprotocol/skills', SkillsExtension),
+		has_pair(SkillsExtension, directoryRead, @true).
+
+	test(http_skills_list_01, deterministic) :-
+		call_json_rpc(
+			test_skills_2026,
+			skills_list_request(1),
+			HTTPResponse
+		),
+		http_json_response(HTTPResponse, Response),
+		result(Response, Result),
+		has_pair(Result, skills, [Skill]),
+		has_pair(Skill, uri, 'skill://code-review/SKILL.md'),
+		has_pair(Result, ttlMs, 60000).
+
+	test(http_skills_get_unlisted_01, deterministic) :-
+		call_json_rpc(
+			test_skills_2026,
+			skills_get_request('skill://hidden-review/SKILL.md', 1),
+			HTTPResponse
+		),
+		http_json_response(HTTPResponse, Response),
+		result(Response, Result),
+		has_pair(Result, skill, Skill),
+		has_pair(Skill, resources, (dynamic)).
+
+	test(http_skill_resource_read_01, deterministic) :-
+		call_json_rpc(
+			test_skills_2026,
+			resources_read_request('skill://code-review/references/checklist.md', 1),
+			HTTPResponse
+		),
+		http_json_response(HTTPResponse, Response),
+		result(Response, Result),
+		has_pair(Result, contents, [_]).
+
+	test(http_skill_directory_read_01, deterministic) :-
+		call_json_rpc(
+			test_skills_2026,
+			resources_directory_read_request('skill://code-review', 1),
+			HTTPResponse
+		),
+		http_json_response(HTTPResponse, Response),
+		result(Response, Result),
+		has_pair(Result, resources, [_, Directory]),
+		has_pair(Directory, mimeType, 'inode/directory').
 
 	test(http_resource_templates_list_01, deterministic) :-
 		call_json_rpc(
@@ -612,6 +670,10 @@
 		has_pair(Params, name, Name).
 	method_mcp_name('resources/read', Params, Name) :-
 		has_pair(Params, uri, Name).
+	method_mcp_name('skills/get', Params, Name) :-
+		has_pair(Params, uri, Name).
+	method_mcp_name('resources/directory/read', Params, Name) :-
+		has_pair(Params, uri, Name).
 
 	default_headers([
 		mcp_protocol_version-'2026-07-28',
@@ -788,6 +850,15 @@
 	spec_to_message(resources_read_request(URI, Id), Message) :-
 		meta_2026(Meta),
 		request('resources/read', {uri-URI, '_meta'-Meta}, Id, Message).
+	spec_to_message(skills_list_request(Id), Message) :-
+		meta_2026(Meta),
+		request('skills/list', {'_meta'-Meta}, Id, Message).
+	spec_to_message(skills_get_request(URI, Id), Message) :-
+		meta_2026(Meta),
+		request('skills/get', {uri-URI, '_meta'-Meta}, Id, Message).
+	spec_to_message(resources_directory_read_request(URI, Id), Message) :-
+		meta_2026(Meta),
+		request('resources/directory/read', {uri-URI, '_meta'-Meta}, Id, Message).
 	spec_to_message(unknown_method_request(Id), Message) :-
 		meta_2026(Meta),
 		request(totally_unknown, {'_meta'-Meta}, Id, Message).

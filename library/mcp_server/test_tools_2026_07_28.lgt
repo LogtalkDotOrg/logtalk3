@@ -202,6 +202,98 @@
 :- end_object.
 
 
+% Agent Skills provider with static and dynamic entries
+
+:- object(test_skills_2026,
+	implements([mcp_tool_protocol, mcp_resource_protocol, mcp_skill_protocol, mcp_cache_protocol])).
+
+	capabilities([skills, skills_directory_read]).
+
+	tools([]).
+
+	resources([]).
+
+	resource_templates([]).
+
+	skills([
+		skill(
+			'skill://code-review/SKILL.md',
+			{
+				name-'code-review',
+				description-'Review code with the project checklist.',
+				license-'Apache-2.0'
+			},
+			[
+				skill_resource(
+					'skill://code-review/SKILL.md',
+					'sha256:2599022a5714860fc6a88c22ef6433535ca7d7fc332816698e02bc9ee21216bb',
+					147
+				),
+				skill_resource(
+					'skill://code-review/references/checklist.md',
+					'sha256:7836f6be0b84be1410189a3a41ad24a2186fdbe80441d04041cd5b91f93a3103',
+					42
+				)
+			],
+			{category-'development'}
+		)
+	]).
+
+	skill('skill://code-review/SKILL.md', Skill) :-
+		skills([Skill]).
+	skill('skill://hidden-review/SKILL.md',
+		skill(
+			'skill://hidden-review/SKILL.md',
+			{name-'hidden-review', description-'An unlisted skill.'},
+			(dynamic)
+		)
+	).
+
+	resource_directory('skill://code-review', [
+		resource('skill://code-review/SKILL.md', 'SKILL.md', 'Skill instructions', 'text/markdown'),
+		resource('skill://code-review/references', references, 'References', 'inode/directory')
+	]).
+	resource_directory('skill://code-review/references', [
+		resource(
+			'skill://code-review/references/checklist.md',
+			'checklist.md',
+			'Review checklist',
+			'text/markdown'
+		)
+	]).
+
+	resource_read('skill://code-review/SKILL.md', _Arguments, Result) :-
+		Result = contents([
+			text_content(
+				'skill://code-review/SKILL.md',
+				'text/markdown',
+				'---\nname: code-review\ndescription: Review code with the project checklist.\nlicense: Apache-2.0\n---\n\nRead references/checklist.md before reviewing.\n'
+			)
+		]).
+	resource_read('skill://code-review/references/checklist.md', _Arguments, Result) :-
+		Result = contents([
+			text_content(
+				'skill://code-review/references/checklist.md',
+				'text/markdown',
+				'# Checklist\n\nCheck correctness and tests.\n'
+			)
+		]).
+	resource_read('skill://hidden-review/SKILL.md', _Arguments, Result) :-
+		Result = contents([
+			text_content(
+				'skill://hidden-review/SKILL.md',
+				'text/markdown',
+				'---\nname: hidden-review\ndescription: An unlisted skill.\n---\n'
+			)
+		]).
+
+	cache_policy(skills_list, _, 60000, public).
+	cache_policy(skills_get, _, 30000, private).
+	cache_policy(resources_directory_read, _, 15000, public).
+
+:- end_object.
+
+
 % All capabilities for 2026
 
 :- object(test_all_2026,

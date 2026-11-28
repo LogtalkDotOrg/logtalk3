@@ -38,6 +38,7 @@
 		mcp_completion_protocol,
 		mcp_prompt_protocol,
 		mcp_resource_protocol,
+		mcp_skill_protocol,
 		mcp_multiround_protocol,
 		mcp_cache_protocol,
 		mcp_ui_protocol,

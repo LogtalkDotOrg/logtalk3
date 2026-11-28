@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-10-28,
+		date is 2026-11-28,
 		comment is 'Unit tests for the MCP 2026-07-28 adapter.'
 	]).
 
@@ -328,6 +328,100 @@
 		is_error_response(Response),
 		error_code(Response, Code).
 
+	% Skills extension
+
+	test(mcp26_skills_capability_01, deterministic) :-
+		run_2026(
+			test_skills_2026,
+			[discover_request(1)],
+			[Response]
+		),
+		result(Response, Result),
+		has_pair(Result, capabilities, Capabilities),
+		has_pair(Capabilities, resources, _),
+		has_pair(Capabilities, extensions, Extensions),
+		has_pair(Extensions, 'io.modelcontextprotocol/skills', SkillsExtension),
+		has_pair(SkillsExtension, directoryRead, @true).
+
+	test(mcp26_skills_list_01, deterministic) :-
+		run_2026(
+			test_skills_2026,
+			[skills_list_request(1)],
+			[Response]
+		),
+		is_response(Response),
+		result(Response, Result),
+		has_pair(Result, resultType, complete),
+		has_pair(Result, skills, [Skill]),
+		has_pair(Skill, uri, 'skill://code-review/SKILL.md'),
+		has_pair(Skill, frontmatter, Frontmatter),
+		has_pair(Frontmatter, name, 'code-review'),
+		has_pair(Frontmatter, license, 'Apache-2.0'),
+		has_pair(Skill, resources, [MainResource, SupportingResource]),
+		has_pair(MainResource, size, 147),
+		has_pair(SupportingResource, uri, 'skill://code-review/references/checklist.md'),
+		has_pair(Result, ttlMs, 60000),
+		has_pair(Result, cacheScope, public).
+
+	test(mcp26_skills_get_unlisted_01, deterministic) :-
+		run_2026(
+			test_skills_2026,
+			[skills_get_request('skill://hidden-review/SKILL.md', 1)],
+			[Response]
+		),
+		is_response(Response),
+		result(Response, Result),
+		has_pair(Result, resultType, complete),
+		has_pair(Result, skill, Skill),
+		has_pair(Skill, uri, 'skill://hidden-review/SKILL.md'),
+		has_pair(Skill, resources, (dynamic)),
+		has_pair(Result, ttlMs, 30000),
+		has_pair(Result, cacheScope, private).
+
+	test(mcp26_skills_get_unknown_01, deterministic(Code == -32602)) :-
+		run_2026(
+			test_skills_2026,
+			[skills_get_request('skill://missing/SKILL.md', 1)],
+			[Response]
+		),
+		is_error_response(Response),
+		error_code(Response, Code).
+
+	test(mcp26_skill_resource_read_01, deterministic(Text == '# Checklist\n\nCheck correctness and tests.\n')) :-
+		run_2026(
+			test_skills_2026,
+			[resources_read_request('skill://code-review/references/checklist.md', 1)],
+			[Response]
+		),
+		is_response(Response),
+		result(Response, Result),
+		has_pair(Result, contents, [Content]),
+		has_pair(Content, text, Text),
+		has_pair(Result, resultType, complete).
+
+	test(mcp26_skill_directory_read_01, deterministic) :-
+		run_2026(
+			test_skills_2026,
+			[resources_directory_read_request('skill://code-review', 1)],
+			[Response]
+		),
+		is_response(Response),
+		result(Response, Result),
+		has_pair(Result, resources, [SkillFile, ReferencesDirectory]),
+		has_pair(SkillFile, name, 'SKILL.md'),
+		has_pair(ReferencesDirectory, mimeType, 'inode/directory'),
+		has_pair(Result, ttlMs, 15000),
+		has_pair(Result, cacheScope, public).
+
+	test(mcp26_skill_directory_unknown_01, deterministic(Code == -32602)) :-
+		run_2026(
+			test_skills_2026,
+			[resources_directory_read_request('skill://code-review/missing', 1)],
+			[Response]
+		),
+		is_error_response(Response),
+		error_code(Response, Code).
+
 	% unknown method
 
 	% completion
@@ -612,6 +706,15 @@
 	spec_to_message(resources_read_request(URI, Id), Message) :-
 		meta_2026(Meta),
 		request('resources/read', {uri-URI, '_meta'-Meta}, Id, Message).
+	spec_to_message(skills_list_request(Id), Message) :-
+		meta_2026(Meta),
+		request('skills/list', {'_meta'-Meta}, Id, Message).
+	spec_to_message(skills_get_request(URI, Id), Message) :-
+		meta_2026(Meta),
+		request('skills/get', {uri-URI, '_meta'-Meta}, Id, Message).
+	spec_to_message(resources_directory_read_request(URI, Id), Message) :-
+		meta_2026(Meta),
+		request('resources/directory/read', {uri-URI, '_meta'-Meta}, Id, Message).
 	spec_to_message(unknown_method_request(Id), Message) :-
 		meta_2026(Meta),
 		request(totally_unknown, {'_meta'-Meta}, Id, Message).

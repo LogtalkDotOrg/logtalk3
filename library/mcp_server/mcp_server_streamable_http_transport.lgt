@@ -24,9 +24,9 @@
 	imports(mcp_server_application)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-09-24,
+		date is 2026-11-28,
 		comment is 'Implements the Streamable HTTP transport for MCP servers. Uses Logtalk ``http_server::serve_until_shutdown/5`` and a dedicated ``http_handler_protocol`` handler object. Supports specs 2025-06-18, 2025-11-25, and 2026-07-28 selected via the ``spec/1`` option and delegated to the matching ``mcp_server_*_spec`` object. Supports optional OAuth protection and protected-resource metadata publication using the ``oauth/4`` option. Long-lived subscriptions/listen streams emit periodic SSE comment keep-alives (``http_sse_keepalive/1``). Requires a multi-threaded backend for subscriptions/listen.'
 	]).
 
@@ -590,6 +590,8 @@
 	method_requires_mcp_name('tools/call', name).
 	method_requires_mcp_name('prompts/get', name).
 	method_requires_mcp_name('resources/read', uri).
+	method_requires_mcp_name('skills/get', uri).
+	method_requires_mcp_name('resources/directory/read', uri).
 
 	% SEP-2243: when a tool inputSchema property carries ``x-mcp-header``, the
 	% client MUST mirror that argument into an ``Mcp-Param-{suffix}`` header.
@@ -721,6 +723,12 @@
 		handle_resources_templates_list(Params, Id, HTTPResponse).
 	do_dispatch_('resources/read', Params, Id, HTTPResponse) :-
 		handle_resources_read(Params, Id, HTTPResponse).
+	do_dispatch_('skills/list', Params, Id, HTTPResponse) :-
+		handle_skills_list(Params, Id, HTTPResponse).
+	do_dispatch_('skills/get', Params, Id, HTTPResponse) :-
+		handle_skills_get(Params, Id, HTTPResponse).
+	do_dispatch_('resources/directory/read', Params, Id, HTTPResponse) :-
+		handle_resources_directory_read(Params, Id, HTTPResponse).
 	do_dispatch_('subscriptions/listen', Params, Id, HTTPResponse) :-
 		handle_subscriptions_listen(Params, Id, HTTPResponse).
 
@@ -772,7 +780,7 @@
 			Capabilities0 = [prompts-{}| Base]
 		;	Capabilities0 = Base
 		),
-		(	member(resources, AppCaps) ->
+		(	(member(resources, AppCaps); member(skills, AppCaps)) ->
 			Capabilities1 = [resources-{}|Capabilities0]
 		;	Capabilities1 = Capabilities0
 		),
@@ -781,13 +789,32 @@
 		;	Capabilities2 = Capabilities1
 		),
 		Capabilities3 = [subscriptions-{}| Capabilities2],
-		% MCP Apps extension (io.modelcontextprotocol/ui)
-		(	member(ui, AppCaps) ->
-			UIExt = {'io.modelcontextprotocol/ui'-{mimeTypes-['text/html;profile=mcp-app']}},
-			Capabilities4 = [extensions-UIExt| Capabilities3]
-		;	Capabilities4 = Capabilities3
+		extension_capabilities(AppCaps, ExtensionCapabilities),
+		(	ExtensionCapabilities == [] ->
+			Capabilities4 = Capabilities3
+		;	^^pairs_to_curly(ExtensionCapabilities, Extensions),
+			Capabilities4 = [extensions-Extensions| Capabilities3]
 		),
 		^^pairs_to_curly(Capabilities4, Capabilities).
+
+	extension_capabilities(AppCaps, ExtensionCapabilities) :-
+		ExtensionCapabilities0 = [],
+		(	member(ui, AppCaps) ->
+			ExtensionCapabilities1 = [
+				'io.modelcontextprotocol/ui'-{mimeTypes-['text/html;profile=mcp-app']}
+			| ExtensionCapabilities0]
+		;	ExtensionCapabilities1 = ExtensionCapabilities0
+		),
+		(	member(skills, AppCaps) ->
+			(	member(skills_directory_read, AppCaps) ->
+				SkillsExtension = {directoryRead- @true}
+			;	SkillsExtension = {}
+			),
+			ExtensionCapabilities = [
+				'io.modelcontextprotocol/skills'-SkillsExtension
+			| ExtensionCapabilities1]
+		;	ExtensionCapabilities = ExtensionCapabilities1
+		).
 
 	handle_tools_list(_, Id, HTTPResponse) :-
 		server_options_(Options),
@@ -1224,22 +1251,107 @@
 		extract_input_responses(Params, InputResponses),
 		extract_request_state(Params, RequestState),
 		Context = request_context(ClientCaps, InputResponses, RequestState, Progress),
-		(	conforms_to_protocol(Application, mcp_multiround_protocol),
-			Application::resource_read_round(URI, [], Context, RoundResult) ->
-			(	RoundResult = complete(Result) ->
-				format_resource_result(Result, URI, Id, Options, ProgressToken, HTTPResponse)
-			;	RoundResult = input_required(Reqs, State) ->
-				handle_round_tool_result(input_required(Reqs, State), Id, ProgressToken, HTTPResponse)
-			;	json_error(Id, -32603, RoundResult, HTTPResponse)
+		(	resource_read_allowed(Application, URI, Options) ->
+			(	conforms_to_protocol(Application, mcp_multiround_protocol),
+				Application::resource_read_round(URI, [], Context, RoundResult) ->
+				(	RoundResult = complete(Result) ->
+					format_resource_result(Result, URI, Id, Options, ProgressToken, HTTPResponse)
+				;	RoundResult = input_required(Reqs, State) ->
+					handle_round_tool_result(input_required(Reqs, State), Id, ProgressToken, HTTPResponse)
+				;	json_error(Id, -32603, RoundResult, HTTPResponse)
+				)
+			;	(	catch(Application::resource_read(URI, [], Result), Error, Result = error(Error)) ->
+					format_resource_result(Result, URI, Id, Options, ProgressToken, HTTPResponse)
+				;	json_error(Id, -32602, 'Unknown resource', HTTPResponse)
+				)
 			)
-		;	(	catch(Application::resource_read(URI, [], Result), Error, Result = error(Error)) ->
-				format_resource_result(Result, URI, Id, Options, ProgressToken, HTTPResponse)
-			;	json_error(Id, -32603, 'Resource read failed', HTTPResponse)
-			)
+		;	json_error(Id, -32602, 'Unknown resource', HTTPResponse)
 		),
 		end_progress.
 	handle_resources_read(_Params, Id, HTTPResponse) :-
 		json_error(Id, -32602, 'Missing resource uri', HTTPResponse).
+
+	resource_read_allowed(Application, URI, _Options) :-
+		conforms_to_protocol(Application, mcp_resource_protocol),
+		Application::resources(ResourceDescriptors),
+		(	member(resource(URI, _, _, _), ResourceDescriptors)
+		;	member(resource(URI, _, _, _, _), ResourceDescriptors)
+		;	^^application_resource_template_uri(Application, URI)
+		),
+		!.
+	resource_read_allowed(Application, _URI, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options),
+		member(skills, ApplicationCapabilities),
+		conforms_to_protocol(Application, mcp_skill_protocol).
+
+	% Skills extension
+
+	handle_skills_list(_, Id, HTTPResponse) :-
+		server_options_(Options),
+		^^option(application_capabilities(ApplicationCapabilities), Options),
+		(	member(skills, ApplicationCapabilities) ->
+			^^option(application(Application), Options),
+			(	conforms_to_protocol(Application, mcp_skill_protocol),
+				Application::skills(SkillDescriptors) ->
+				^^skill_descriptors_to_json(SkillDescriptors, JsonSkills)
+			;	JsonSkills = []
+			),
+			resolve_cache(skills_list, {}, TTL, Scope, Options),
+			json_result(Id, {
+				skills-JsonSkills,
+				resultType-complete,
+				ttlMs-TTL,
+				cacheScope-Scope
+			}, HTTPResponse)
+		;	json_error(Id, -32601, 'Method not found', HTTPResponse)
+		).
+
+	handle_skills_get(Params, Id, HTTPResponse) :-
+		server_options_(Options),
+		^^option(application_capabilities(ApplicationCapabilities), Options),
+		(	member(skills, ApplicationCapabilities) ->
+			(	^^has_pair(Params, uri, URI) ->
+				^^option(application(Application), Options),
+				(	conforms_to_protocol(Application, mcp_skill_protocol),
+					Application::skill(URI, SkillDescriptor),
+					^^skill_descriptor_to_json(SkillDescriptor, JsonSkill),
+					^^has_pair(JsonSkill, uri, URI) ->
+					resolve_cache(skills_get, URI, TTL, Scope, Options),
+					json_result(Id, {
+						skill-JsonSkill,
+						resultType-complete,
+						ttlMs-TTL,
+						cacheScope-Scope
+					}, HTTPResponse)
+				;	json_error(Id, -32602, 'Unknown skill', HTTPResponse)
+				)
+			;	json_error(Id, -32602, 'Missing skill uri', HTTPResponse)
+			)
+		;	json_error(Id, -32601, 'Method not found', HTTPResponse)
+		).
+
+	handle_resources_directory_read(Params, Id, HTTPResponse) :-
+		server_options_(Options),
+		^^option(application_capabilities(ApplicationCapabilities), Options),
+		(	member(skills_directory_read, ApplicationCapabilities) ->
+			(	^^has_pair(Params, uri, URI) ->
+				^^option(application(Application), Options),
+				(	conforms_to_protocol(Application, mcp_skill_protocol),
+					Application::resource_directory(URI, ResourceDescriptors),
+					^^resource_descriptors_to_json(ResourceDescriptors, Application, JsonResources) ->
+					resolve_cache(resources_directory_read, URI, TTL, Scope, Options),
+					json_result(Id, {
+						resources-JsonResources,
+						resultType-complete,
+						ttlMs-TTL,
+						cacheScope-Scope
+					}, HTTPResponse)
+				;	json_error(Id, -32602, 'Unknown resource directory', HTTPResponse)
+				)
+			;	json_error(Id, -32602, 'Missing resource directory uri', HTTPResponse)
+			)
+		;	json_error(Id, -32601, 'Method not found', HTTPResponse)
+		).
 
 	format_resource_result(Result, URI, Id, Options, ProgressToken, HTTPResponse) :-
 		resource_result_body(Result, URI, Id, Options, BodyTerm),

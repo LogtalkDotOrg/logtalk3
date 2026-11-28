@@ -59,8 +59,9 @@ progress and long-lived subscriptions):
   ``mcp_server_2025_11_25_spec`` (extends
   ``mcp_server_2025_06_18_spec``).
 - **2026-07-28** - discovery, tools/prompts/resources/completions,
-  multi-round tool results (MRTR), caching, progress, subscriptions,
-  cancellation. Spec object: ``mcp_server_2026_07_28_spec``.
+  Skills, multi-round tool results (MRTR), caching, progress,
+  subscriptions, cancellation. Spec object:
+  ``mcp_server_2026_07_28_spec``.
 
 The stdio transport is implemented by the ``mcp_server_stdio_transport``
 object. The Streamable HTTP transport is implemented by the
@@ -104,6 +105,7 @@ There's also a set of protocols for the different MCP facets:
 - ``mcp_completion_protocol``
 - ``mcp_prompt_protocol``
 - ``mcp_resource_protocol``
+- ``mcp_skill_protocol`` (2026 Skills extension)
 - ``mcp_multiround_protocol`` (2026 MRTR)
 - ``mcp_cache_protocol`` (2026 cache policy)
 
@@ -816,10 +818,13 @@ Optional ``mcp_cache_protocol`` with ``cache_policy/4``:
    cache_policy(tools_list, _, 1000, private).
    cache_policy(resources_templates_list, _, 1000, public).
    cache_policy(resources_read, 'logtalk://app/data', 5000, public).
+   cache_policy(skills_list, _, 300000, public).
+   cache_policy(skills_get, 'skill://code-review/SKILL.md', 300000, public).
 
 Cache fields (``ttlMs``, ``cacheScope``) are attached only to complete
-results of ``server/discover``, list operations, and ``resources/read``.
-They are never attached to ``input_required`` results or MRTR retries.
+results of ``server/discover``, list operations, resource and skill
+reads, and directory reads. They are never attached to
+``input_required`` results or MRTR retries.
 
 Defaults: ``cache_ttl(0)``, ``cache_scope(private)``.
 
@@ -1099,6 +1104,85 @@ A resource can return multiple content items. For example:
 
 For 2026 multi-round reads, implement ``resource_read_round/4``.
 
+Skills (2026-07-28 spec)
+------------------------
+
+Applications can publish Agent Skills over MCP using the Skills
+extension (``io.modelcontextprotocol/skills``):
+
+https://modelcontextprotocol.io/extensions/skills/overview
+
+Implement ``mcp_skill_protocol`` together with
+``mcp_resource_protocol``, declare ``skills`` in ``capabilities/1``, and
+also declare ``skills_directory_read`` when directory reads are
+supported. For example:
+
+::
+
+   :- object(my_skills,
+       implements((mcp_tool_protocol, mcp_resource_protocol, mcp_skill_protocol))).
+
+       capabilities([skills, skills_directory_read]).
+       tools([]).
+       resources([]).
+       resource_templates([]).
+
+       skills([
+           skill(
+               'skill://code-review/SKILL.md',
+               {
+                   name-'code-review',
+                   description-'Review changes with the project checklist.'
+               },
+               [
+                   skill_resource(
+                       'skill://code-review/SKILL.md',
+                       'sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+                       123
+                   ),
+                   skill_resource(
+                       'skill://code-review/references/checklist.md',
+                       'sha256:abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789',
+                       456
+                   )
+               ]
+           )
+       ]).
+
+       % Direct lookup must also support unlisted skills.
+       skill(URI, Skill) :-
+           ...
+
+       % Required only when declaring skills_directory_read.
+       resource_directory(URI, Resources) :-
+           ...
+
+       resource_read(URI, [], Result) :-
+           ...
+
+   :- end_object.
+
+The ``skills/1`` predicate may publish an empty or partial catalog. The
+``skill/2`` predicate must perform direct lookup independently of that
+catalog. Skill are described using the terms:
+
+- ``skill(URI, Frontmatter, Resources)``
+- ``skill(URI, Frontmatter, Resources, Meta)``
+- a complete list of ``skill_resource(URI, SHA256Digest, Size)`` terms,
+  or ``(dynamic)``, for ``Resources``
+
+The digest string has the form ``sha256:<lowercase-hex>`` and ``Size``
+is the raw file length in bytes. The server validates required
+frontmatter, the skill-name URI suffix, digest syntax, unique resource
+URIs, and the presence of the skill's own ``SKILL.md`` in static
+manifests.
+
+Skill files are served using the normal ``resource_read/3`` predicate
+and do not need to be included in ``resources/1``. The server implements
+``skills/list``, ``skills/get``, and ``resources/directory/read`` with
+cache policy operations ``skills_list``, ``skills_get``, and
+``resources_directory_read``.
+
 MCP client configuration
 ------------------------
 
@@ -1229,10 +1313,11 @@ details.
 
 - ``capabilities/1`` - returns the list of additional features needed by
   the application (e.g. ``[elicitation]``, ``[prompts]``,
-  ``[resources]``, ``[completions]``, or
-  ``[completions, prompts, resources]``); ``prompts``, ``resources``,
-  and ``completions`` are server capabilities while ``elicitation`` is a
-  required client capability; optional, defaults to ``[]``
+  ``[resources]``, ``[completions]``, ``[skills]``, or
+  ``[skills, skills_directory_read]``); ``prompts``, ``resources``,
+  ``completions``, and the Skills extension are server capabilities
+  while ``elicitation`` is a required client capability; optional,
+  defaults to ``[]``
 - ``tools/1`` - returns the list of tool descriptors
 - ``tool_call/3`` - handles a tool call (optional; auto-dispatch is used
   when not defined)
@@ -1263,6 +1348,14 @@ details.
 - ``resource_templates/1`` - optionally returns resource template
   descriptors
 - ``resource_read/3`` - handles a resource read request
+
+``mcp_skill_protocol`` (2026-07-28)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``skills/1`` - returns the published skill catalog
+- ``skill/2`` - directly retrieves listed or unlisted skill descriptors
+- ``resource_directory/2`` - optionally returns direct directory
+  children
 
 ``mcp_multiround_protocol`` (2026-07-28)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -1358,6 +1451,14 @@ responses may include optional ``icons``. Form and URL modes of
 +----------------------------------------------+----------------------+----------------------+
 | ``resources/read``                           | Request              | Read a resource      |
 |                                              |                      | (supports MRTR)      |
++----------------------------------------------+----------------------+----------------------+
+| ``skills/list``                              | Request              | List skill entries   |
++----------------------------------------------+----------------------+----------------------+
+| ``skills/get``                               | Request              | Get a listed or      |
+|                                              |                      | unlisted skill       |
++----------------------------------------------+----------------------+----------------------+
+| ``resources/directory/read``                 | Request              | Read direct          |
+|                                              |                      | directory children   |
 +----------------------------------------------+----------------------+----------------------+
 | ``subscriptions/listen``                     | Request              | Open a subscription  |
 +----------------------------------------------+----------------------+----------------------+

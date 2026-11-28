@@ -24,9 +24,9 @@
 	imports(mcp_server_application)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-09-02,
+		date is 2026-11-28,
 		comment is 'MCP 2026-07-28 protocol handler. Returns reply/1, reply_with_progress/2, subscribe/3, accepted, or no_reply outcomes. Does not write to streams; transports render outcomes.'
 	]).
 
@@ -350,6 +350,12 @@
 		handle_resources_templates_list(Params, Id, Output, Options).
 	do_dispatch_('resources/read', Params, Id, Output, Options) :-
 		handle_resources_read(Params, Id, Output, Options).
+	do_dispatch_('skills/list', Params, Id, Output, Options) :-
+		handle_skills_list(Params, Id, Output, Options).
+	do_dispatch_('skills/get', Params, Id, Output, Options) :-
+		handle_skills_get(Params, Id, Output, Options).
+	do_dispatch_('resources/directory/read', Params, Id, Output, Options) :-
+		handle_resources_directory_read(Params, Id, Output, Options).
 	do_dispatch_('subscriptions/listen', Params, Id, Output, _) :-
 		handle_subscriptions_listen(Params, Id, Output).
 
@@ -414,7 +420,7 @@
 			Capabilities0 = [prompts-{}| Base]
 		;	Capabilities0 = Base
 		),
-		(	member(resources, ApplicationCapabilities) ->
+		(	(member(resources, ApplicationCapabilities); member(skills, ApplicationCapabilities)) ->
 			Capabilities1 = [resources-{}| Capabilities0]
 		;	Capabilities1 = Capabilities0
 		),
@@ -424,13 +430,32 @@
 		),
 		% subscriptions are always offered by the 2026 adapter
 		Capabilities3 = [subscriptions-{}| Capabilities2],
-		% MCP Apps extension (io.modelcontextprotocol/ui)
-		(	member(ui, ApplicationCapabilities) ->
-			UIExt = {'io.modelcontextprotocol/ui'-{mimeTypes-['text/html;profile=mcp-app']}},
-			Capabilities4 = [extensions-UIExt| Capabilities3]
-		;	Capabilities4 = Capabilities3
+		extension_capabilities(ApplicationCapabilities, ExtensionCapabilities),
+		(	ExtensionCapabilities == [] ->
+			Capabilities4 = Capabilities3
+		;	^^pairs_to_curly(ExtensionCapabilities, Extensions),
+			Capabilities4 = [extensions-Extensions| Capabilities3]
 		),
 		^^pairs_to_curly(Capabilities4, Capabilities).
+
+	extension_capabilities(ApplicationCapabilities, ExtensionCapabilities) :-
+		ExtensionCapabilities0 = [],
+		(	member(ui, ApplicationCapabilities) ->
+			ExtensionCapabilities1 = [
+				'io.modelcontextprotocol/ui'-{mimeTypes-['text/html;profile=mcp-app']}
+			| ExtensionCapabilities0]
+		;	ExtensionCapabilities1 = ExtensionCapabilities0
+		),
+		(	member(skills, ApplicationCapabilities) ->
+			(	member(skills_directory_read, ApplicationCapabilities) ->
+				SkillsExtension = {directoryRead- @true}
+			;	SkillsExtension = {}
+			),
+			ExtensionCapabilities = [
+				'io.modelcontextprotocol/skills'-SkillsExtension
+			| ExtensionCapabilities1]
+		;	ExtensionCapabilities = ExtensionCapabilities1
+		).
 
 	% tools/list
 
@@ -631,7 +656,31 @@
 			;	member(resource(URI, _, _, _, _), ResourceDescriptors)
 			;	^^application_resource_template_uri(Application, URI)
 			) ->
+			% URI is advertised in the ordinary resource catalog: a failed
+			% read is an internal error, not "unknown".
 			execute_resource_round(
+				Application, URI,
+				ClientCaps, InputResponses, RequestState,
+				ProgressToken, Id, Output, Options
+			)
+		;	^^option(application_capabilities(ApplicationCapabilities), Options),
+			member(skills, ApplicationCapabilities),
+			conforms_to_protocol(Application, mcp_skill_protocol),
+			skill_resource_known(Application, URI) ->
+			% URI is known via skills/get or a static skill manifest: same
+			% "advertised but unreadable" semantics as the catalog path.
+			execute_resource_round(
+				Application, URI,
+				ClientCaps, InputResponses, RequestState,
+				ProgressToken, Id, Output, Options
+			)
+		;	^^option(application_capabilities(ApplicationCapabilities), Options),
+			member(skills, ApplicationCapabilities),
+			conforms_to_protocol(Application, mcp_skill_protocol) ->
+			% Skills-capable server, but URI is not in any static manifest
+			% (e.g. dynamic skill content or an unlisted supporting file).
+			% Try the read; failure means the resource is unknown.
+			execute_skill_resource_round(
 				Application, URI,
 				ClientCaps, InputResponses, RequestState,
 				ProgressToken, Id, Output, Options
@@ -647,11 +696,124 @@
 		(	conforms_to_protocol(Application, mcp_multiround_protocol),
 			Application::resource_read_round(URI, [], Context, RoundResult) ->
 			handle_round_result(RoundResult, resource, URI, Id, Output, Options)
-		;	(	conforms_to_protocol(Application, mcp_resource_protocol),
-				Application::resource_read(URI, [], Result) ->
-				handle_round_result(complete(Result), resource, URI, Id, Output, Options)
-			;	send_error(Id, -32603, 'Resource read failed', Output)
+		;	conforms_to_protocol(Application, mcp_resource_protocol),
+			Application::resource_read(URI, [], Result) ->
+			handle_round_result(complete(Result), resource, URI, Id, Output, Options)
+		;	send_error(Id, -32603, 'Resource read failed', Output)
+		).
+
+	% Fallback for skill URIs that are not pre-declared in a static manifest
+	% (dynamic skills, unlisted supporting files). Failure => unknown resource.
+	execute_skill_resource_round(Application, URI, ClientCaps, InputResponses, RequestState, ProgressToken, Id, Output, Options) :-
+		make_progress_closure(ProgressToken, Id, Output, Progress),
+		Context = request_context(ClientCaps, InputResponses, RequestState, Progress),
+		(	conforms_to_protocol(Application, mcp_multiround_protocol),
+			Application::resource_read_round(URI, [], Context, RoundResult) ->
+			handle_round_result(RoundResult, resource, URI, Id, Output, Options)
+		;	conforms_to_protocol(Application, mcp_resource_protocol),
+			Application::resource_read(URI, [], Result) ->
+			handle_round_result(complete(Result), resource, URI, Id, Output, Options)
+		;	send_error(Id, -32602, 'Unknown resource', Output)
+		).
+
+	% True when the application recognizes URI as part of a skill it serves:
+	% either skill/2 succeeds for a SKILL.md URI, or a static manifest from
+	% skills/1 or skill/2 lists the URI. Dynamic manifests cannot prove
+	% existence without reading, so they fall through to the try-read path.
+	skill_resource_known(Application, URI) :-
+		Application::skill(URI, Skill),
+		skill_descriptor_lists_uri(Skill, URI),
+		!.
+	skill_resource_known(Application, URI) :-
+		Application::skills(SkillDescriptors),
+		member(Skill, SkillDescriptors),
+		skill_descriptor_lists_uri(Skill, URI),
+		!.
+
+	skill_descriptor_lists_uri(skill(URI, _Frontmatter, Resources), URI) :-
+		!,
+		(	Resources == (dynamic) ->
+			true
+		;	memberchk(skill_resource(URI, _, _), Resources)
+		).
+	skill_descriptor_lists_uri(skill(URI, _Frontmatter, Resources, _Meta), URI) :-
+		!,
+		(	Resources == (dynamic) ->
+			true
+		;	memberchk(skill_resource(URI, _, _), Resources)
+		).
+	skill_descriptor_lists_uri(skill(_SkillURI, _Frontmatter, Resources), URI) :-
+		Resources \== (dynamic),
+		memberchk(skill_resource(URI, _, _), Resources).
+	skill_descriptor_lists_uri(skill(_SkillURI, _Frontmatter, Resources, _Meta), URI) :-
+		Resources \== (dynamic),
+		memberchk(skill_resource(URI, _, _), Resources).
+
+	% Skills extension
+
+	handle_skills_list(_Params, Id, Output, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+		(	member(skills, ApplicationCapabilities) ->
+			^^option(application(Application), Options),
+			(	conforms_to_protocol(Application, mcp_skill_protocol),
+				Application::skills(SkillDescriptors) ->
+				^^skill_descriptors_to_json(SkillDescriptors, JsonSkills)
+			;	JsonSkills = []
+			),
+			resolve_cache(skills_list, {}, TTL, Scope, Options),
+			Result = {
+				skills-JsonSkills,
+				resultType-complete,
+				ttlMs-TTL,
+				cacheScope-Scope
+			},
+			send_result(Id, Result, Output)
+		;	send_error(Id, -32601, 'Method not found', Output)
+		).
+
+	handle_skills_get(Params, Id, Output, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+		(	member(skills, ApplicationCapabilities) ->
+			(	^^has_pair(Params, uri, URI) ->
+				^^option(application(Application), Options),
+				(	conforms_to_protocol(Application, mcp_skill_protocol),
+					Application::skill(URI, SkillDescriptor),
+					^^skill_descriptor_to_json(SkillDescriptor, JsonSkill),
+					^^has_pair(JsonSkill, uri, URI) ->
+					resolve_cache(skills_get, URI, TTL, Scope, Options),
+					send_result(Id, {
+						skill-JsonSkill,
+						resultType-complete,
+						ttlMs-TTL,
+						cacheScope-Scope
+					}, Output)
+				;	send_error(Id, -32602, 'Unknown skill', Output)
+				)
+			;	send_error(Id, -32602, 'Missing skill uri', Output)
 			)
+		;	send_error(Id, -32601, 'Method not found', Output)
+		).
+
+	handle_resources_directory_read(Params, Id, Output, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+		(	member(skills_directory_read, ApplicationCapabilities) ->
+			(	^^has_pair(Params, uri, URI) ->
+				^^option(application(Application), Options),
+				(	conforms_to_protocol(Application, mcp_skill_protocol),
+					Application::resource_directory(URI, ResourceDescriptors),
+					^^resource_descriptors_to_json(ResourceDescriptors, Application, JsonResources) ->
+					resolve_cache(resources_directory_read, URI, TTL, Scope, Options),
+					send_result(Id, {
+						resources-JsonResources,
+						resultType-complete,
+						ttlMs-TTL,
+						cacheScope-Scope
+					}, Output)
+				;	send_error(Id, -32602, 'Unknown resource directory', Output)
+				)
+			;	send_error(Id, -32602, 'Missing resource directory uri', Output)
+			)
+		;	send_error(Id, -32601, 'Method not found', Output)
 		).
 
 	% round result handling (complete vs input_required)

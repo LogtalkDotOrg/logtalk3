@@ -1,0 +1,116 @@
+.. index:: single: mcp_skill_protocol
+.. _mcp_skill_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``mcp_skill_protocol``
+======================
+
+Protocol for Logtalk objects that expose Agent Skills through the MCP Skills extension (io.modelcontextprotocol/skills) on protocol revision 2026-07-28 or later. Skill files are read using mcp_resource_protocol.
+
+| **Availability:** 
+|    ``logtalk_load(mcp_server(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-11-28
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+
+   - Capabilities: Objects implementing this protocol declare ``skills`` in ``capabilities/1`` (from ``mcp_tool_protocol``) and implement ``mcp_resource_protocol``. Declare ``skills_directory_read`` as well to advertise and implement optional directory reads.
+   - Skill descriptors: Skills are represented by ``skill(URI, Frontmatter, Resources)`` or ``skill(URI, Frontmatter, Resources, Meta)``. Frontmatter and Meta are JSON curly terms. Resources is either ``dynamic`` or a complete list of ``skill_resource(URI, Digest, Size)`` terms; Digest is a ``sha256:<hex>`` atom and ``Size`` is the raw byte length.
+   - Direct lookup: Implement ``skill/2`` independently of ``skills/1`` so ``skills/get`` can retrieve skills that are not included in the listing.
+   - Resource reads: Implement ``resource_read/3`` from ``mcp_resource_protocol`` for skill files. Skill files do not need to be returned by ``resources/1`` unless they should also appear in the ordinary resource catalog.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: skills/1
+.. _mcp_skill_protocol/0::skills/1:
+
+``skills/1``
+^^^^^^^^^^^^
+
+Returns the skill entries to publish through ``skills/list``. Each descriptor is ``skill(URI, Frontmatter, Resources)`` or ``skill(URI, Frontmatter, Resources, Meta)``. An empty or partial list is allowed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``skills(Skills)``
+| **Mode and number of proofs:**
+|    ``skills(-list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: skill/2
+.. _mcp_skill_protocol/0::skill/2:
+
+``skill/2``
+^^^^^^^^^^^
+
+Retrieves a skill descriptor by the URI of its ``SKILL.md``. This lookup must work independently of ``skills/1`` and may return an unlisted skill.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``skill(URI,Skill)``
+| **Mode and number of proofs:**
+|    ``skill(+atom,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: resource_directory/2
+.. _mcp_skill_protocol/0::resource_directory/2:
+
+``resource_directory/2``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Optional. Returns the direct children of a directory URI using ``resource(URI, Name, Description, MimeType)`` or ``resource(URI, Name, Title, Description, MimeType)`` descriptors. Directories use MIME type ``inode/directory``. Required for every served skill directory when ``skills_directory_read`` is advertised.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``resource_directory(URI,Resources)``
+| **Mode and number of proofs:**
+|    ``resource_directory(+atom,-list(compound))`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

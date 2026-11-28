@@ -307,6 +307,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#prompts">Prompts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#completions">Completions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#resources">Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#skills-2026-07-28-spec">Skills (2026-07-28 spec)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#mcp-client-configuration">MCP client configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#error-handling">Error handling</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#spec">2025-06-18 spec</a></li>
@@ -318,6 +319,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#mcp-prompt-protocol"><code class="docutils literal notranslate"><span class="pre">mcp_prompt_protocol</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mcp-completion-protocol"><code class="docutils literal notranslate"><span class="pre">mcp_completion_protocol</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mcp-resource-protocol"><code class="docutils literal notranslate"><span class="pre">mcp_resource_protocol</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mcp-skill-protocol-2026-07-28"><code class="docutils literal notranslate"><span class="pre">mcp_skill_protocol</span></code> (2026-07-28)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mcp-multiround-protocol-2026-07-28"><code class="docutils literal notranslate"><span class="pre">mcp_multiround_protocol</span></code> (2026-07-28)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mcp-cache-protocol-2026-07-28"><code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> (2026-07-28)</a></li>
 </ul>
@@ -557,8 +559,9 @@ enriched enum / form schemas (SEP-1330). Spec object:
 <code class="docutils literal notranslate"><span class="pre">mcp_server_2025_11_25_spec</span></code> (extends
 <code class="docutils literal notranslate"><span class="pre">mcp_server_2025_06_18_spec</span></code>).</p></li>
 <li><p><strong>2026-07-28</strong> - discovery, tools/prompts/resources/completions,
-multi-round tool results (MRTR), caching, progress, subscriptions,
-cancellation. Spec object: <code class="docutils literal notranslate"><span class="pre">mcp_server_2026_07_28_spec</span></code>.</p></li>
+Skills, multi-round tool results (MRTR), caching, progress,
+subscriptions, cancellation. Spec object:
+<code class="docutils literal notranslate"><span class="pre">mcp_server_2026_07_28_spec</span></code>.</p></li>
 </ul>
 <p>The stdio transport is implemented by the <code class="docutils literal notranslate"><span class="pre">mcp_server_stdio_transport</span></code>
 object. The Streamable HTTP transport is implemented by the
@@ -595,6 +598,7 @@ listening and framing.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_completion_protocol</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_prompt_protocol</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_resource_protocol</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mcp_skill_protocol</span></code> (2026 Skills extension)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_multiround_protocol</span></code> (2026 MRTR)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> (2026 cache policy)</p></li>
 </ul>
@@ -1330,11 +1334,14 @@ auto-dispatch; the 2026-07-28 spec wraps those outcomes as <code class="docutils
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>cache_policy(tools_list, <span class="nv">_</span>, <span class="m">1000</span>, private).
 cache_policy(resources_templates_list, <span class="nv">_</span>, <span class="m">1000</span>, public).
 cache_policy(resources_read, <span class="s">&#39;logtalk://app/data&#39;</span>, <span class="m">5000</span>, public).
+cache_policy(skills_list, <span class="nv">_</span>, <span class="m">300000</span>, public).
+cache_policy(skills_get, <span class="s">&#39;skill://code-review/SKILL.md&#39;</span>, <span class="m">300000</span>, public).
 </pre></div>
 </div>
 <p>Cache fields (<code class="docutils literal notranslate"><span class="pre">ttlMs</span></code>, <code class="docutils literal notranslate"><span class="pre">cacheScope</span></code>) are attached only to complete
-results of <code class="docutils literal notranslate"><span class="pre">server/discover</span></code>, list operations, and <code class="docutils literal notranslate"><span class="pre">resources/read</span></code>.
-They are never attached to <code class="docutils literal notranslate"><span class="pre">input_required</span></code> results or MRTR retries.</p>
+results of <code class="docutils literal notranslate"><span class="pre">server/discover</span></code>, list operations, resource and skill
+reads, and directory reads. They are never attached to
+<code class="docutils literal notranslate"><span class="pre">input_required</span></code> results or MRTR retries.</p>
 <p>Defaults: <code class="docutils literal notranslate"><span class="pre">cache_ttl(0)</span></code>, <code class="docutils literal notranslate"><span class="pre">cache_scope(private)</span></code>.</p>
 </section>
 <section id="progress-2026-07-28-spec">
@@ -1592,6 +1599,79 @@ encoded as base64</p></li>
 </div>
 <p>For 2026 multi-round reads, implement <code class="docutils literal notranslate"><span class="pre">resource_read_round/4</span></code>.</p>
 </section>
+<section id="skills-2026-07-28-spec">
+<h2>Skills (2026-07-28 spec)<a class="headerlink" href="#skills-2026-07-28-spec" title="Link to this heading"></a></h2>
+<p>Applications can publish Agent Skills over MCP using the Skills
+extension (<code class="docutils literal notranslate"><span class="pre">io.modelcontextprotocol/skills</span></code>):</p>
+<p><a class="reference external" href="https://modelcontextprotocol.io/extensions/skills/overview">https://modelcontextprotocol.io/extensions/skills/overview</a></p>
+<p>Implement <code class="docutils literal notranslate"><span class="pre">mcp_skill_protocol</span></code> together with
+<code class="docutils literal notranslate"><span class="pre">mcp_resource_protocol</span></code>, declare <code class="docutils literal notranslate"><span class="pre">skills</span></code> in <code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code>, and
+also declare <code class="docutils literal notranslate"><span class="pre">skills_directory_read</span></code> when directory reads are
+supported. For example:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_skills,
+    <span class="k">implements</span>((mcp_tool_protocol, mcp_resource_protocol, mcp_skill_protocol))).
+
+    capabilities([skills, skills_directory_read]).
+    tools([]).
+    resources([]).
+    resource_templates([]).
+
+    skills([
+        skill(
+            <span class="s">&#39;skill://code-review/SKILL.md&#39;</span>,
+            <span class="k">{</span>
+                name<span class="o">-</span><span class="s">&#39;code-review&#39;</span>,
+                description<span class="o">-</span><span class="s">&#39;Review changes with the project checklist.&#39;</span>
+            <span class="k">}</span>,
+            [
+                skill_resource(
+                    <span class="s">&#39;skill://code-review/SKILL.md&#39;</span>,
+                    <span class="s">&#39;sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef&#39;</span>,
+                    <span class="m">123</span>
+                ),
+                skill_resource(
+                    <span class="s">&#39;skill://code-review/references/checklist.md&#39;</span>,
+                    <span class="s">&#39;sha256:abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789&#39;</span>,
+                    <span class="m">456</span>
+                )
+            ]
+        )
+    ]).
+
+    <span class="c">% Direct lookup must also support unlisted skills.</span>
+    skill(<span class="nv">URI</span>, <span class="nv">Skill</span>) <span class="o">:-</span>
+        ...
+
+    <span class="c">% Required only when declaring skills_directory_read.</span>
+    resource_directory(<span class="nv">URI</span>, <span class="nv">Resources</span>) <span class="o">:-</span>
+        ...
+
+    resource_read(<span class="nv">URI</span>, [], <span class="nv">Result</span>) <span class="o">:-</span>
+        ...
+
+<span class="p">:- </span><span class="k">end_object</span>.
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">skills/1</span></code> predicate may publish an empty or partial catalog. The
+<code class="docutils literal notranslate"><span class="pre">skill/2</span></code> predicate must perform direct lookup independently of that
+catalog. Skill are described using the terms:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">skill(URI,</span> <span class="pre">Frontmatter,</span> <span class="pre">Resources)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">skill(URI,</span> <span class="pre">Frontmatter,</span> <span class="pre">Resources,</span> <span class="pre">Meta)</span></code></p></li>
+<li><p>a complete list of <code class="docutils literal notranslate"><span class="pre">skill_resource(URI,</span> <span class="pre">SHA256Digest,</span> <span class="pre">Size)</span></code> terms,
+or <code class="docutils literal notranslate"><span class="pre">(dynamic)</span></code>, for <code class="docutils literal notranslate"><span class="pre">Resources</span></code></p></li>
+</ul>
+<p>The digest string has the form <code class="docutils literal notranslate"><span class="pre">sha256:&lt;lowercase-hex&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">Size</span></code>
+is the raw file length in bytes. The server validates required
+frontmatter, the skill-name URI suffix, digest syntax, unique resource
+URIs, and the presence of the skill’s own <code class="docutils literal notranslate"><span class="pre">SKILL.md</span></code> in static
+manifests.</p>
+<p>Skill files are served using the normal <code class="docutils literal notranslate"><span class="pre">resource_read/3</span></code> predicate
+and do not need to be included in <code class="docutils literal notranslate"><span class="pre">resources/1</span></code>. The server implements
+<code class="docutils literal notranslate"><span class="pre">skills/list</span></code>, <code class="docutils literal notranslate"><span class="pre">skills/get</span></code>, and <code class="docutils literal notranslate"><span class="pre">resources/directory/read</span></code> with
+cache policy operations <code class="docutils literal notranslate"><span class="pre">skills_list</span></code>, <code class="docutils literal notranslate"><span class="pre">skills_get</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">resources_directory_read</span></code>.</p>
+</section>
 <section id="mcp-client-configuration">
 <h2>MCP client configuration<a class="headerlink" href="#mcp-client-configuration" title="Link to this heading"></a></h2>
 <p>Example <code class="docutils literal notranslate"><span class="pre">claude_desktop_config.json</span></code> for the 2025-06-18 path:</p>
@@ -1720,10 +1800,11 @@ details.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code> - returns the list of additional features needed by
 the application (e.g. <code class="docutils literal notranslate"><span class="pre">[elicitation]</span></code>, <code class="docutils literal notranslate"><span class="pre">[prompts]</span></code>,
-<code class="docutils literal notranslate"><span class="pre">[resources]</span></code>, <code class="docutils literal notranslate"><span class="pre">[completions]</span></code>, or
-<code class="docutils literal notranslate"><span class="pre">[completions,</span> <span class="pre">prompts,</span> <span class="pre">resources]</span></code>); <code class="docutils literal notranslate"><span class="pre">prompts</span></code>, <code class="docutils literal notranslate"><span class="pre">resources</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">completions</span></code> are server capabilities while <code class="docutils literal notranslate"><span class="pre">elicitation</span></code> is a
-required client capability; optional, defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<code class="docutils literal notranslate"><span class="pre">[resources]</span></code>, <code class="docutils literal notranslate"><span class="pre">[completions]</span></code>, <code class="docutils literal notranslate"><span class="pre">[skills]</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">[skills,</span> <span class="pre">skills_directory_read]</span></code>); <code class="docutils literal notranslate"><span class="pre">prompts</span></code>, <code class="docutils literal notranslate"><span class="pre">resources</span></code>,
+<code class="docutils literal notranslate"><span class="pre">completions</span></code>, and the Skills extension are server capabilities
+while <code class="docutils literal notranslate"><span class="pre">elicitation</span></code> is a required client capability; optional,
+defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tools/1</span></code> - returns the list of tool descriptors</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tool_call/3</span></code> - handles a tool call (optional; auto-dispatch is used
 when not defined)</p></li>
@@ -1757,6 +1838,15 @@ URI/template argument</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">resource_templates/1</span></code> - optionally returns resource template
 descriptors</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">resource_read/3</span></code> - handles a resource read request</p></li>
+</ul>
+</section>
+<section id="mcp-skill-protocol-2026-07-28">
+<h3><code class="docutils literal notranslate"><span class="pre">mcp_skill_protocol</span></code> (2026-07-28)<a class="headerlink" href="#mcp-skill-protocol-2026-07-28" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">skills/1</span></code> - returns the published skill catalog</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">skill/2</span></code> - directly retrieves listed or unlisted skill descriptors</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">resource_directory/2</span></code> - optionally returns direct directory
+children</p></li>
 </ul>
 </section>
 <section id="mcp-multiround-protocol-2026-07-28">
@@ -1904,41 +1994,55 @@ templates</p></td>
 <td><p>Read a resource
 (supports MRTR)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">subscriptions/listen</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">skills/list</span></code></p></td>
+<td><p>Request</p></td>
+<td><p>List skill entries</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">skills/get</span></code></p></td>
+<td><p>Request</p></td>
+<td><p>Get a listed or
+unlisted skill</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resources/directory/read</span></code></p></td>
+<td><p>Request</p></td>
+<td><p>Read direct
+directory children</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">subscriptions/listen</span></code></p></td>
 <td><p>Request</p></td>
 <td><p>Open a subscription</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/cancelled</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/cancelled</span></code></p></td>
 <td><p>Notification</p></td>
 <td><p>Cancel in-flight
 request</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/progress</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/progress</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Progress update</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/subscriptions/acknowledged</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/subscriptions/acknowledged</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Subscription ack</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/tools/list_changed</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/tools/list_changed</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Tools changed</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/prompts/list_changed</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/prompts/list_changed</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Prompts changed</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/resources/list_changed</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/resources/list_changed</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Resources changed</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/resources/updated</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/resources/updated</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Resource updated</p></td>
