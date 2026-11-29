@@ -869,8 +869,8 @@ SSE connections from ``subscriptions/listen`` receive matching events;
 ``notify/1`` isolates per-subscriber failures so a dead stream does not
 abort delivery to others.
 
-Tasks extension (2026-07-28 spec, stdio transport only)
--------------------------------------------------------
+Tasks extension (2026-07-28 spec)
+---------------------------------
 
 The Tasks extension (``io.modelcontextprotocol/tasks``) lets a
 ``tools/call`` request return a durable, pollable task handle
@@ -973,13 +973,12 @@ creation**, as required by the extension (``ttlMs`` on the wire;
 Task identifiers themselves are UUID version 7 atoms (``uuid`` library),
 so they are not sequential or enumerable.
 
-Not implemented from the Tasks extension
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Not implemented from the Tasks extension spec
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - ``notifications/tasks`` push notifications and the corresponding
   ``subscriptions/listen`` ``taskIds`` opt-in (clients must poll
   ``tasks/get``)
-- The Streamable HTTP transport (tasks are only available over stdio)
 - Eager/background TTL sweeping (expiry is lazy on access, as above)
 
 Prompts
@@ -1695,9 +1694,11 @@ Roots (deprecated) and sampling (deprecated) are not currently
 implemented.
 
 Synchronous elicitation is restricted to the stdio transport for the
-2025 specs. The Tasks extension (2026-07-28 spec) is likewise restricted
-to the stdio transport, and does not implement ``notifications/tasks``
-push notifications.
+2025 specs.
+
+The Tasks extension (2026-07-28 spec) supports both stdio and Streamable
+HTTP transports, but does not implement ``notifications/tasks`` push
+notifications.
 
 OpenTelemetry ``_meta`` propagation is currently not implemented. OAuth
 support does not include token acquisition, refresh, revocation,

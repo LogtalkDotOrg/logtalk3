@@ -24,9 +24,9 @@
 	imports(mcp_server_application)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-11-28,
+		date is 2026-11-29,
 		comment is 'Implements the Streamable HTTP transport for MCP servers. Uses Logtalk ``http_server::serve_until_shutdown/5`` and a dedicated ``http_handler_protocol`` handler object. Supports specs 2025-06-18, 2025-11-25, and 2026-07-28 selected via the ``spec/1`` option and delegated to the matching ``mcp_server_*_spec`` object. Supports optional OAuth protection and protected-resource metadata publication using the ``oauth/4`` option. Long-lived subscriptions/listen streams emit periodic SSE comment keep-alives (``http_sse_keepalive/1``). Requires a multi-threaded backend for subscriptions/listen.'
 	]).
 
@@ -420,7 +420,7 @@
 				;	http_needs_stream_path(Method, Params, Headers) ->
 					(	validate_2026(Method, Headers, Params, Id, Err) ->
 						HTTPResponse = Err
-					;	dispatch_method(Method, Params, Id, HTTPResponse)
+					;	dispatch_2026_request(Message, Method, Params, Id, HTTPResponse)
 					)
 				;	handle_via_protocol_2026(Message, Headers, HTTPResponse)
 				)
@@ -480,6 +480,46 @@
 		;	server_options_(Options),
 			mcp_server_2026_07_28_spec::handle_message(Message, Options, Outcome),
 			render_protocol_outcome_2026(Outcome, HTTPResponse)
+		).
+
+	% The HTTP adapter has dedicated dispatch code to support request-scoped
+	% SSE. Tasks, however, keep their durable state and worker lifecycle in
+	% the 2026 spec object. Route task lifecycle calls and tools that opt into
+	% the Tasks extension through that object, after the HTTP metadata/header
+	% validation above. This keeps the task state shared across HTTP requests.
+	dispatch_2026_request(Message, Method, Params, Id, HTTPResponse) :-
+		(	task_aware_request(Method, Params) ->
+			handle_task_via_protocol_2026(Message, HTTPResponse)
+		;	dispatch_method(Method, Params, Id, HTTPResponse)
+		).
+
+	handle_task_via_protocol_2026(Message, HTTPResponse) :-
+		server_options_(Options),
+		mcp_server_2026_07_28_spec::handle_message(Message, Options, Outcome),
+		render_protocol_outcome_2026(Outcome, HTTPResponse).
+
+	task_aware_request('tasks/get', _).
+	task_aware_request('tasks/update', _).
+	task_aware_request('tasks/cancel', _).
+	task_aware_request('tools/call', Params) :-
+		^^has_pair(Params, name, ToolName),
+		(	^^has_pair(Params, arguments, ToolArguments) ->
+			true
+		;	ToolArguments = {}
+		),
+		server_options_(Options),
+		^^option(application_capabilities(ApplicationCapabilities), Options),
+		member(tasks, ApplicationCapabilities),
+		^^option(application(Application), Options),
+		conforms_to_protocol(Application, mcp_task_protocol),
+		Application::tools(Tools),
+		member(tool(ToolName, _, _), Tools),
+		catch(
+			(	^^curly_to_pairs(ToolArguments, Arguments),
+				Application::task_policy(ToolName, Arguments, _, _)
+			),
+			_,
+			fail
 		).
 
 	render_protocol_outcome(reply(Response), http_response(200, ['Content-Type'-'application/json; charset=utf-8'], json_body(Response))) :-
@@ -810,10 +850,16 @@
 				SkillsExtension = {directoryRead- @true}
 			;	SkillsExtension = {}
 			),
-			ExtensionCapabilities = [
+			ExtensionCapabilities2 = [
 				'io.modelcontextprotocol/skills'-SkillsExtension
 			| ExtensionCapabilities1]
-		;	ExtensionCapabilities = ExtensionCapabilities1
+		;	ExtensionCapabilities2 = ExtensionCapabilities1
+		),
+		(	member(tasks, AppCaps) ->
+			ExtensionCapabilities = [
+				'io.modelcontextprotocol/tasks'-{}
+			| ExtensionCapabilities2]
+		;	ExtensionCapabilities = ExtensionCapabilities2
 		).
 
 	handle_tools_list(_, Id, HTTPResponse) :-

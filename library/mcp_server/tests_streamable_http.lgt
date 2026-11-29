@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 2:1:0,
+		version is 2:2:0,
 		author is 'Paulo Moura',
-		date is 2026-11-28,
+		date is 2026-11-29,
 		comment is 'Unit tests for the MCP Streamable HTTP transport (2026-07-28 spec over HTTP). Updated for json_body/1, text_body/1, and http_core response/5.'
 	]).
 
@@ -424,6 +424,94 @@
 		assertion(sub_atom(Body, _, _, _, 'data: ')),
 		assertion(sub_atom(Body, _, _, _, 'resultType')).
 
+	% Tasks extension: the HTTP transport delegates task-aware requests to
+	% the 2026 spec object, preserving task state between HTTP POSTs.
+
+	test(http_tasks_discover_extension_01, deterministic) :-
+		with_prepared(test_tasks_2026, [], (
+			call_prepared_json_rpc(discover_request(1), HTTPResponse),
+			http_json_response(HTTPResponse, Response),
+			result(Response, Result),
+			has_pair(Result, capabilities, Capabilities),
+			has_pair(Capabilities, extensions, Extensions),
+			assertion(has_pair(Extensions, 'io.modelcontextprotocol/tasks', _))
+		)).
+
+	test(http_tasks_create_get_cancel_01, deterministic) :-
+		with_prepared(test_tasks_2026, [], (
+			call_prepared_json_rpc(
+				tasks_tools_call_request(add_task, {'X'-2, 'Y'-3}, 1),
+				CreateHTTPResponse
+			),
+			http_json_response(CreateHTTPResponse, CreateResponse),
+			assertion(is_response(CreateResponse)),
+			assertion(\+ is_error_response(CreateResponse)),
+			result(CreateResponse, CreateResult),
+			assertion(has_pair(CreateResult, resultType, task)),
+			has_pair(CreateResult, taskId, TaskId),
+			call_prepared_json_rpc(tasks_get_request(TaskId, 2), GetHTTPResponse),
+			http_json_response(GetHTTPResponse, GetResponse),
+			result(GetResponse, GetResult),
+			assertion(has_pair(GetResult, taskId, TaskId)),
+			call_prepared_json_rpc(tasks_cancel_request(TaskId, 3), CancelHTTPResponse),
+			http_json_response(CancelHTTPResponse, CancelResponse),
+			assertion(is_response(CancelResponse)),
+			assertion(\+ is_error_response(CancelResponse))
+		)).
+
+	% A task creation request may carry a progress token. It must still
+	% create a task rather than taking the HTTP adapter's synchronous SSE
+	% tool-call path.
+	test(http_tasks_progress_request_01, deterministic) :-
+		with_prepared(test_tasks_2026, [], (
+			call_prepared_json_rpc(
+				tasks_tools_call_with_progress_request(add_task, {'X'-2, 'Y'-3}, t1, 1),
+				HTTPResponse
+			),
+			http_json_response(HTTPResponse, Response),
+			assertion(is_response(Response)),
+			assertion(\+ is_error_response(Response)),
+			result(Response, Result),
+			assertion(has_pair(Result, resultType, task))
+		)).
+
+	test(http_tasks_update_mrtr_01, deterministic) :-
+		with_prepared(test_tasks_mrtr_2026, [], (
+			call_prepared_json_rpc(
+				tasks_tools_call_request(ask_name_task, {}, 1),
+				CreateHTTPResponse
+			),
+			http_json_response(CreateHTTPResponse, CreateResponse),
+			result(CreateResponse, CreateResult),
+			has_pair(CreateResult, taskId, TaskId),
+			poll_prepared_task_until_status(TaskId, input_required, 200, _),
+			call_prepared_json_rpc(
+				tasks_update_request(
+					TaskId,
+					{name_key-{action-accept, content-{name-'Ada'}}},
+					2
+				),
+				UpdateHTTPResponse
+			),
+			http_json_response(UpdateHTTPResponse, UpdateResponse),
+			assertion(is_response(UpdateResponse)),
+			poll_prepared_task_until_status(TaskId, completed, 200, FinalResult),
+			has_pair(FinalResult, result, Result),
+			has_pair(Result, content, [Content| _]),
+			assertion(has_pair(Content, text, 'Hello, Ada!'))
+		)).
+
+	test(http_tasks_missing_client_capability_01, deterministic(Code == -32021)) :-
+		with_prepared(test_tasks_2026, [], (
+			call_prepared_json_rpc(
+				tools_call_request(add_task, {'X'-2, 'Y'-3}, 1),
+				HTTPResponse
+			),
+			http_json_response(HTTPResponse, Response),
+			is_error_response(Response),
+			error_code(Response, Code)
+		)).
+
 	% notify/1 error isolation
 
 	test(http_notify_no_subscribers_01, deterministic) :-
@@ -648,6 +736,27 @@
 			)
 		).
 
+	call_prepared_json_rpc(Spec, HTTPResponse) :-
+		spec_to_message(Spec, Message),
+		json_serialize_term(Message, Body),
+		request_headers(Message, Headers),
+		mcp_server_streamable_http_transport::handle_mcp_request(
+			'POST', Headers, Body, HTTPResponse
+		).
+
+	poll_prepared_task_until_status(TaskId, Status, Tries, FinalResult) :-
+		Tries > 0,
+		call_prepared_json_rpc(tasks_get_request(TaskId, 99), HTTPResponse),
+		http_json_response(HTTPResponse, Response),
+		result(Response, Result),
+		has_pair(Result, status, CurrentStatus),
+		(	CurrentStatus == Status ->
+			FinalResult = Result
+		;	sleep(0.01),
+			Tries1 is Tries - 1,
+			poll_prepared_task_until_status(TaskId, Status, Tries1, FinalResult)
+		).
+
 	% 2026 Streamable HTTP requires MCP-Protocol-Version, Mcp-Method, and
 	% Mcp-Name (for tools/call, prompts/get, resources/read).
 	request_headers(Message, Headers) :-
@@ -789,6 +898,27 @@
 			progressToken-Token
 		}.
 
+	meta_2026_tasks(Meta) :-
+		Meta = {
+			'io.modelcontextprotocol/protocolVersion'-'2026-07-28',
+			'io.modelcontextprotocol/clientCapabilities'-{
+				tools-{},
+				extensions-{'io.modelcontextprotocol/tasks'-{}}
+			}
+		}.
+
+	meta_2026_tasks_progress(Token, Meta) :-
+		meta_2026_tasks(TasksMeta),
+		TasksMeta = {
+			'io.modelcontextprotocol/protocolVersion'-Version,
+			'io.modelcontextprotocol/clientCapabilities'-Capabilities
+		},
+		Meta = {
+			'io.modelcontextprotocol/protocolVersion'-Version,
+			'io.modelcontextprotocol/clientCapabilities'-Capabilities,
+			progressToken-Token
+		}.
+
 	spec_to_message(discover_request(Id), Message) :-
 		meta_2026(Meta),
 		request('server/discover', {'_meta'-Meta}, Id, Message).
@@ -809,6 +939,25 @@
 	spec_to_message(tools_call_request(Name, Args, Id), Message) :-
 		meta_2026(Meta),
 		request('tools/call', {name-Name, arguments-Args, '_meta'-Meta}, Id, Message).
+	spec_to_message(tasks_tools_call_request(Name, Args, Id), Message) :-
+		meta_2026_tasks(Meta),
+		request('tools/call', {name-Name, arguments-Args, '_meta'-Meta}, Id, Message).
+	spec_to_message(tasks_tools_call_with_progress_request(Name, Args, Token, Id), Message) :-
+		meta_2026_tasks_progress(Token, Meta),
+		request('tools/call', {name-Name, arguments-Args, '_meta'-Meta}, Id, Message).
+	spec_to_message(tasks_get_request(TaskId, Id), Message) :-
+		meta_2026_tasks(Meta),
+		request('tasks/get', {taskId-TaskId, '_meta'-Meta}, Id, Message).
+	spec_to_message(tasks_cancel_request(TaskId, Id), Message) :-
+		meta_2026_tasks(Meta),
+		request('tasks/cancel', {taskId-TaskId, '_meta'-Meta}, Id, Message).
+	spec_to_message(tasks_update_request(TaskId, InputResponses, Id), Message) :-
+		meta_2026_tasks(Meta),
+		request('tasks/update', {
+			taskId-TaskId,
+			inputResponses-InputResponses,
+			'_meta'-Meta
+		}, Id, Message).
 	spec_to_message(tools_call_with_progress(Name, Args, Token, Id), Message) :-
 		meta_2026_progress(Token, Meta),
 		request('tools/call', {name-Name, arguments-Args, '_meta'-Meta}, Id, Message).

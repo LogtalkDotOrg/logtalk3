@@ -41,8 +41,8 @@ Library
 2026-07-28 spec via a new `mcp_skill_protocol` protocol.
 
 * ADDED: Support for the MCP Tasks extension to the `mcp_server` library
-2026-07-28 spec and stdio transport, allowing `tools/call` requests to run
-as durable, pollable tasks via a new `mcp_task_protocol` protocol.
+2026-07-28 spec allowing `tools/call` requests to run as durable, pollable
+tasks via a new `mcp_task_protocol` protocol.
 
 * ADDED: New `max_sat` library providing weighted partial MaxSAT solving by
 interfacing with external solver command-line tools.

@@ -304,12 +304,12 @@
 <li class="toctree-l3"><a class="reference internal" href="#caching-2026-07-28-spec">Caching (2026-07-28 spec)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#progress-2026-07-28-spec">Progress (2026-07-28 spec)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#subscriptions-and-notifications-2026-07-28-spec">Subscriptions and notifications (2026-07-28 spec)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#tasks-extension-2026-07-28-spec-stdio-transport-only">Tasks extension (2026-07-28 spec, stdio transport only)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#tasks-extension-2026-07-28-spec">Tasks extension (2026-07-28 spec)</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#enabling-tasks">Enabling tasks</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#lifecycle">Lifecycle</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#threading">Threading</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#ttl">TTL</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#not-implemented-from-the-tasks-extension">Not implemented from the Tasks extension</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#not-implemented-from-the-tasks-extension-spec">Not implemented from the Tasks extension spec</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#prompts">Prompts</a></li>
@@ -1388,8 +1388,8 @@ SSE connections from <code class="docutils literal notranslate"><span class="pre
 <code class="docutils literal notranslate"><span class="pre">notify/1</span></code> isolates per-subscriber failures so a dead stream does not
 abort delivery to others.</p>
 </section>
-<section id="tasks-extension-2026-07-28-spec-stdio-transport-only">
-<h2>Tasks extension (2026-07-28 spec, stdio transport only)<a class="headerlink" href="#tasks-extension-2026-07-28-spec-stdio-transport-only" title="Link to this heading"></a></h2>
+<section id="tasks-extension-2026-07-28-spec">
+<h2>Tasks extension (2026-07-28 spec)<a class="headerlink" href="#tasks-extension-2026-07-28-spec" title="Link to this heading"></a></h2>
 <p>The Tasks extension (<code class="docutils literal notranslate"><span class="pre">io.modelcontextprotocol/tasks</span></code>) lets a
 <code class="docutils literal notranslate"><span class="pre">tools/call</span></code> request return a durable, pollable task handle
 (<code class="docutils literal notranslate"><span class="pre">CreateTaskResult</span></code>) instead of blocking until the tool finishes. See
@@ -1483,13 +1483,12 @@ are soft-no-ops in that case.</p></li>
 <p>Task identifiers themselves are UUID version 7 atoms (<code class="docutils literal notranslate"><span class="pre">uuid</span></code> library),
 so they are not sequential or enumerable.</p>
 </section>
-<section id="not-implemented-from-the-tasks-extension">
-<h3>Not implemented from the Tasks extension<a class="headerlink" href="#not-implemented-from-the-tasks-extension" title="Link to this heading"></a></h3>
+<section id="not-implemented-from-the-tasks-extension-spec">
+<h3>Not implemented from the Tasks extension spec<a class="headerlink" href="#not-implemented-from-the-tasks-extension-spec" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">notifications/tasks</span></code> push notifications and the corresponding
 <code class="docutils literal notranslate"><span class="pre">subscriptions/listen</span></code> <code class="docutils literal notranslate"><span class="pre">taskIds</span></code> opt-in (clients must poll
 <code class="docutils literal notranslate"><span class="pre">tasks/get</span></code>)</p></li>
-<li><p>The Streamable HTTP transport (tasks are only available over stdio)</p></li>
 <li><p>Eager/background TTL sweeping (expiry is lazy on access, as above)</p></li>
 </ul>
 </section>
@@ -2258,9 +2257,10 @@ and <strong>Streamable HTTP</strong>. Spec:</p>
 <p>Roots (deprecated) and sampling (deprecated) are not currently
 implemented.</p>
 <p>Synchronous elicitation is restricted to the stdio transport for the
-2025 specs. The Tasks extension (2026-07-28 spec) is likewise restricted
-to the stdio transport, and does not implement <code class="docutils literal notranslate"><span class="pre">notifications/tasks</span></code>
-push notifications.</p>
+2025 specs.</p>
+<p>The Tasks extension (2026-07-28 spec) supports both stdio and Streamable
+HTTP transports, but does not implement <code class="docutils literal notranslate"><span class="pre">notifications/tasks</span></code> push
+notifications.</p>
 <p>OpenTelemetry <code class="docutils literal notranslate"><span class="pre">_meta</span></code> propagation is currently not implemented. OAuth
 support does not include token acquisition, refresh, revocation,
 method-specific scope policies, or active-subscription revalidation.</p>
