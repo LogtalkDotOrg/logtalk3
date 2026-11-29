@@ -4004,6 +4004,7 @@ To load an entity, always load the library that includes it using the goal ``log
       mcp_server_transport_protocol <mcp_server_transport_protocol_0>
       mcp_skill_protocol <mcp_skill_protocol_0>
       mcp_streamable_http_handler <mcp_streamable_http_handler_0>
+      mcp_task_protocol <mcp_task_protocol_0>
       mcp_tool_protocol <mcp_tool_protocol_0>
       mcp_ui_protocol <mcp_ui_protocol_0>
 
@@ -4025,6 +4026,7 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`mcp_server_transport_protocol <mcp_server_transport_protocol_0>`
    * :doc:`mcp_skill_protocol <mcp_skill_protocol_0>`
    * :doc:`mcp_streamable_http_handler <mcp_streamable_http_handler_0>`
+   * :doc:`mcp_task_protocol <mcp_task_protocol_0>`
    * :doc:`mcp_tool_protocol <mcp_tool_protocol_0>`
    * :doc:`mcp_ui_protocol <mcp_ui_protocol_0>`
 

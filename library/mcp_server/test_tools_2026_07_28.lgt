@@ -369,3 +369,97 @@
 	tool_call_round(ok_state_only, _Args, _Context, input_required([], waiting)).
 
 :- end_object.
+
+
+% Tasks extension (io.modelcontextprotocol/tasks): a single-round tool that
+% opts into task execution, plus a tool that does not (synchronous fallback)
+
+:- object(test_tasks_2026,
+	implements([mcp_tool_protocol, mcp_task_protocol])).
+
+	:- public(add_task/3).
+	:- mode(add_task(+integer, +integer, -integer), one).
+	:- info(add_task/3, [
+		comment is 'Adds two integers; eligible for task execution.',
+		argnames is ['X', 'Y', 'Sum']
+	]).
+
+	:- public(echo_task/2).
+	:- mode(echo_task(+atom, -atom), one).
+	:- info(echo_task/2, [
+		comment is 'Echoes the input atom; not eligible for task execution.',
+		argnames is ['Input', 'Output']
+	]).
+
+	capabilities([tasks]).
+
+	tools([
+		tool(add_task, add_task, 3),
+		tool(echo_task, echo_task, 2)
+	]).
+
+	add_task(X, Y, Sum) :-
+		Sum is X + Y.
+
+	echo_task(Input, Input).
+
+	% only ``add_task`` opts into task execution
+	task_policy(add_task, _Arguments, 5000, 50).
+
+:- end_object.
+
+
+% Tasks extension combined with MRTR: the first round always requests a
+% name and the second round completes, exercising ``tasks/update``
+
+:- object(test_tasks_mrtr_2026,
+	implements([mcp_tool_protocol, mcp_multiround_protocol, mcp_task_protocol])).
+
+	:- uses(list, [
+		member/2
+	]).
+
+	:- public(ask_name_task/0).
+	:- mode(ask_name_task, one).
+	:- info(ask_name_task/0, [
+		comment is 'Asks for a name (as a task ``inputRequests`` entry) then greets.'
+	]).
+
+	capabilities([tasks]).
+
+	tools([
+		tool(ask_name_task, ask_name_task, 0)
+	]).
+
+	% unlimited TTL (``0``), no poll interval suggestion (``0``)
+	task_policy(ask_name_task, _Arguments, 0, 0).
+
+	tool_call_round(ask_name_task, _Arguments, Context, RoundResult) :-
+		Context = request_context(_ClientCaps, InputResponses, RequestState, _Progress),
+		(	RequestState == none ->
+			RoundResult = input_required(
+				[input_request(name_key, form_elicitation('What is your name?', {type-object, properties-{name-{type-string}}, required-[name]}))],
+				waiting_for_name
+			)
+		;	RequestState == waiting_for_name,
+			member(input_response(name_key, accept(Content)), InputResponses),
+			extract_name(Content, Name) ->
+			atom_concat('Hello, ', Name, Temp),
+			atom_concat(Temp, '!', Text),
+			RoundResult = complete(text(Text))
+		;	RoundResult = complete(text('No name provided.'))
+		).
+
+	extract_name({Pairs}, Name) :-
+		!,
+		curly_member(name-Name, Pairs).
+	extract_name(_, unknown).
+
+	curly_member(Pair, (Pair, _)) :-
+		!.
+	curly_member(Pair, (_, Rest)) :-
+		!,
+		curly_member(Pair, Rest).
+	curly_member(Pair, Pair).
+
+:- end_object.

@@ -24,8 +24,8 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-28,
-		comment is 'Protocol for Logtalk objects that expose Agent Skills through the MCP Skills extension (io.modelcontextprotocol/skills) on protocol revision 2026-07-28 or later. Skill files are read using mcp_resource_protocol.',
+		date is 2026-11-29,
+		comment is 'Protocol for Logtalk objects that expose Agent Skills through the MCP Skills extension (``io.modelcontextprotocol/skills``) on protocol revision 2026-07-28 or later. Skill files are read using the ``mcp_resource_protocol`` API.',
 		remarks is [
 			'Capabilities' - 'Objects implementing this protocol declare ``skills`` in ``capabilities/1`` (from ``mcp_tool_protocol``) and implement ``mcp_resource_protocol``. Declare ``skills_directory_read`` as well to advertise and implement optional directory reads.',
 			'Skill descriptors' - 'Skills are represented by ``skill(URI, Frontmatter, Resources)`` or ``skill(URI, Frontmatter, Resources, Meta)``. Frontmatter and Meta are JSON curly terms. Resources is either ``dynamic`` or a complete list of ``skill_resource(URI, Digest, Size)`` terms; Digest is a ``sha256:<hex>`` atom and ``Size`` is the raw byte length.',

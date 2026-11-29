@@ -304,6 +304,14 @@
 <li class="toctree-l3"><a class="reference internal" href="#caching-2026-07-28-spec">Caching (2026-07-28 spec)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#progress-2026-07-28-spec">Progress (2026-07-28 spec)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#subscriptions-and-notifications-2026-07-28-spec">Subscriptions and notifications (2026-07-28 spec)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tasks-extension-2026-07-28-spec-stdio-transport-only">Tasks extension (2026-07-28 spec, stdio transport only)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#enabling-tasks">Enabling tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#lifecycle">Lifecycle</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#threading">Threading</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ttl">TTL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#not-implemented-from-the-tasks-extension">Not implemented from the Tasks extension</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#prompts">Prompts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#completions">Completions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#resources">Resources</a></li>
@@ -322,6 +330,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#mcp-skill-protocol-2026-07-28"><code class="docutils literal notranslate"><span class="pre">mcp_skill_protocol</span></code> (2026-07-28)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mcp-multiround-protocol-2026-07-28"><code class="docutils literal notranslate"><span class="pre">mcp_multiround_protocol</span></code> (2026-07-28)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mcp-cache-protocol-2026-07-28"><code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> (2026-07-28)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mcp-task-protocol-2026-07-28-tasks-extension"><code class="docutils literal notranslate"><span class="pre">mcp_task_protocol</span></code> (2026-07-28, Tasks extension)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#supported-mcp-methods-per-spec">Supported MCP methods per spec</a><ul>
@@ -560,7 +569,7 @@ enriched enum / form schemas (SEP-1330). Spec object:
 <code class="docutils literal notranslate"><span class="pre">mcp_server_2025_06_18_spec</span></code>).</p></li>
 <li><p><strong>2026-07-28</strong> - discovery, tools/prompts/resources/completions,
 Skills, multi-round tool results (MRTR), caching, progress,
-subscriptions, cancellation. Spec object:
+subscriptions, cancellation, Tasks. Spec object:
 <code class="docutils literal notranslate"><span class="pre">mcp_server_2026_07_28_spec</span></code>.</p></li>
 </ul>
 <p>The stdio transport is implemented by the <code class="docutils literal notranslate"><span class="pre">mcp_server_stdio_transport</span></code>
@@ -579,6 +588,7 @@ subscription fan-out via <code class="docutils literal notranslate"><span class=
 <li><p><a class="reference external" href="https://modelcontextprotocol.io/specification/2025-06-18">https://modelcontextprotocol.io/specification/2025-06-18</a></p></li>
 <li><p><a class="reference external" href="https://modelcontextprotocol.io/specification/2025-11-25">https://modelcontextprotocol.io/specification/2025-11-25</a></p></li>
 <li><p><a class="reference external" href="https://modelcontextprotocol.io/specification/2026-07-28">https://modelcontextprotocol.io/specification/2026-07-28</a></p></li>
+<li><p><a class="reference external" href="https://modelcontextprotocol.io/extensions/tasks/overview">https://modelcontextprotocol.io/extensions/tasks/overview</a></p></li>
 </ul>
 <p>The library uses the <code class="docutils literal notranslate"><span class="pre">json_rpc</span></code> library for JSON-RPC 2.0 message
 handling.</p>
@@ -592,6 +602,13 @@ transport using the <code class="docutils literal notranslate"><span class="pre"
 <p>The Streamable HTTP transport additionally depends on the
 <code class="docutils literal notranslate"><span class="pre">http_server</span></code> library (and optionally <code class="docutils literal notranslate"><span class="pre">http_sse</span></code> helpers) for
 listening and framing.</p>
+<p>The Tasks extension (<code class="docutils literal notranslate"><span class="pre">io.modelcontextprotocol/tasks</span></code>, stdio transport
+only; see below) isolates its <code class="docutils literal notranslate"><span class="pre">threaded_call/2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">threaded_cancel/1</span></code>, <code class="docutils literal notranslate"><span class="pre">threaded_peek/2</span></code>, and <code class="docutils literal notranslate"><span class="pre">threaded_exit/2</span></code>
+calls using conditional compilation directives depending on the backend
+multi-threading support, so that <code class="docutils literal notranslate"><span class="pre">mcp_server_2026_07_28_spec</span></code> itself
+(and, with it, this whole library) still compiles and runs, with tasks
+executed synchronously, on backends without multi-threading support.</p>
 <p>There’s also a set of protocols for the different MCP facets:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_tool_protocol</span></code></p></li>
@@ -601,6 +618,7 @@ listening and framing.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_skill_protocol</span></code> (2026 Skills extension)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_multiround_protocol</span></code> (2026 MRTR)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> (2026 cache policy)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mcp_task_protocol</span></code> (2026 Tasks extension)</p></li>
 </ul>
 <p>An application object is only required to implement protocols for the
 features it provides.</p>
@@ -1370,6 +1388,112 @@ SSE connections from <code class="docutils literal notranslate"><span class="pre
 <code class="docutils literal notranslate"><span class="pre">notify/1</span></code> isolates per-subscriber failures so a dead stream does not
 abort delivery to others.</p>
 </section>
+<section id="tasks-extension-2026-07-28-spec-stdio-transport-only">
+<h2>Tasks extension (2026-07-28 spec, stdio transport only)<a class="headerlink" href="#tasks-extension-2026-07-28-spec-stdio-transport-only" title="Link to this heading"></a></h2>
+<p>The Tasks extension (<code class="docutils literal notranslate"><span class="pre">io.modelcontextprotocol/tasks</span></code>) lets a
+<code class="docutils literal notranslate"><span class="pre">tools/call</span></code> request return a durable, pollable task handle
+(<code class="docutils literal notranslate"><span class="pre">CreateTaskResult</span></code>) instead of blocking until the tool finishes. See
+<a class="reference external" href="https://modelcontextprotocol.io/extensions/tasks/overview">https://modelcontextprotocol.io/extensions/tasks/overview</a> for the full
+extension specification.</p>
+<section id="enabling-tasks">
+<h3>Enabling tasks<a class="headerlink" href="#enabling-tasks" title="Link to this heading"></a></h3>
+<p>Implement <code class="docutils literal notranslate"><span class="pre">mcp_task_protocol</span></code> and declare <code class="docutils literal notranslate"><span class="pre">tasks</span></code> in
+<code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code>:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_tools,
+    <span class="k">implements</span>([mcp_tool_protocol, mcp_task_protocol])).
+
+    capabilities([tasks]).
+
+    tools([tool(slow_report, slow_report, <span class="m">2</span>)]).
+
+    <span class="c">% Name, Arguments (ArgumentName-Value pairs), TTLms, PollIntervalMs.</span>
+    <span class="c">% TTLms is the task lifetime from creation in milliseconds</span>
+    <span class="c">% (``0`` or less is unlimited / wire ``null``). After the TTL</span>
+    <span class="c">% elapses the server discards the task (see TTL below).</span>
+    <span class="c">% PollIntervalMs =&lt; 0 omits the ``pollIntervalMs`` suggestion.</span>
+    task_policy(slow_report, <span class="nv">_Arguments</span>, <span class="m">60000</span>, <span class="m">2000</span>).
+
+    slow_report(<span class="nv">Input</span>, <span class="nv">Report</span>) <span class="o">:-</span>
+        ...
+
+<span class="p">:- </span><span class="k">end_object</span>.
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code> is consulted only for <code class="docutils literal notranslate"><span class="pre">tools/call</span></code> requests whose
+client declared the extension
+(<code class="docutils literal notranslate"><span class="pre">_meta.io.modelcontextprotocol/clientCapabilities</span> <span class="pre">.extensions['io.modelcontextprotocol/tasks']</span></code>).
+When it succeeds for a client that did <strong>not</strong> declare the extension,
+the server returns a <code class="docutils literal notranslate"><span class="pre">-32021</span></code> (Missing Required Client Capability)
+error instead of silently running the tool synchronously; tools not
+covered by <code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code> always run synchronously, as usual.</p>
+</section>
+<section id="lifecycle">
+<h3>Lifecycle<a class="headerlink" href="#lifecycle" title="Link to this heading"></a></h3>
+<p>A task created from <code class="docutils literal notranslate"><span class="pre">tools/call</span></code> goes through the standard <code class="docutils literal notranslate"><span class="pre">working</span></code>
+-&gt; (optionally <code class="docutils literal notranslate"><span class="pre">input_required</span></code>) -&gt; <code class="docutils literal notranslate"><span class="pre">completed</span></code> / <code class="docutils literal notranslate"><span class="pre">failed</span></code> /
+<code class="docutils literal notranslate"><span class="pre">cancelled</span></code> lifecycle. Clients poll with <code class="docutils literal notranslate"><span class="pre">tasks/get</span></code>, supply
+mid-flight input with <code class="docutils literal notranslate"><span class="pre">tasks/update</span></code>, and request cancellation with
+<code class="docutils literal notranslate"><span class="pre">tasks/cancel</span></code>. All three methods require the client to have declared
+the extension and the application to declare <code class="docutils literal notranslate"><span class="pre">tasks</span></code> in
+<code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code>; otherwise the server returns <code class="docutils literal notranslate"><span class="pre">-32021</span></code> or
+<code class="docutils literal notranslate"><span class="pre">-32601</span></code> respectively.</p>
+<p>MRTR integrates directly with tasks: when a task’s tool implements
+<code class="docutils literal notranslate"><span class="pre">tool_call_round/4</span></code> (see MRTR above) and a round returns
+<code class="docutils literal notranslate"><span class="pre">input_required(InputRequests,</span> <span class="pre">RequestState)</span></code>, the task moves to
+<code class="docutils literal notranslate"><span class="pre">input_required</span></code> and <code class="docutils literal notranslate"><span class="pre">tasks/get</span></code> exposes <code class="docutils literal notranslate"><span class="pre">inputRequests</span></code>. The
+client answers via <code class="docutils literal notranslate"><span class="pre">tasks/update</span></code>’s <code class="docutils literal notranslate"><span class="pre">inputResponses</span></code>, which resumes
+the next round. Tasks never use <code class="docutils literal notranslate"><span class="pre">notifications/progress</span></code> or
+synchronous MRTR retries; the <code class="docutils literal notranslate"><span class="pre">Progress</span></code> closure in
+<code class="docutils literal notranslate"><span class="pre">request_context/4</span></code> is a no-op for task rounds, matching the
+extension’s specification.</p>
+</section>
+<section id="threading">
+<h3>Threading<a class="headerlink" href="#threading" title="Link to this heading"></a></h3>
+<p>On backends where the <code class="docutils literal notranslate"><span class="pre">threads</span></code> flag is <code class="docutils literal notranslate"><span class="pre">supported</span></code>, each task round
+runs in a background thread so that <code class="docutils literal notranslate"><span class="pre">tools/call</span></code> and <code class="docutils literal notranslate"><span class="pre">tasks/update</span></code>
+return immediately with the task’s current state. On backends without
+multi-threading support, each round still runs to completion before the
+triggering request returns; the returned <code class="docutils literal notranslate"><span class="pre">CreateTaskResult</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">tasks/update</span></code> acknowledgement) simply reports the task’s current,
+possibly already terminal, state. Either way, the task is durably
+recorded (and so observable via <code class="docutils literal notranslate"><span class="pre">tasks/get</span></code>) before the triggering
+request’s response is sent.</p>
+</section>
+<section id="ttl">
+<h3>TTL<a class="headerlink" href="#ttl" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code>’s <code class="docutils literal notranslate"><span class="pre">TTLms</span></code> argument is the task time-to-live <strong>from
+creation</strong>, as required by the extension (<code class="docutils literal notranslate"><span class="pre">ttlMs</span></code> on the wire;
+<code class="docutils literal notranslate"><span class="pre">null</span></code> when unlimited).</p>
+<ul class="simple">
+<li><p><strong>Unlimited.</strong> A value of <code class="docutils literal notranslate"><span class="pre">0</span></code> or less is stored as unlimited and
+reported to clients as JSON <code class="docutils literal notranslate"><span class="pre">null</span></code>. The task is kept until the
+client cancels it or the server process cleans up.</p></li>
+<li><p><strong>Finite.</strong> A positive <code class="docutils literal notranslate"><span class="pre">TTLms</span></code> is counted from the moment the task
+is created (wall-clock Unix epoch seconds, second resolution). Once
+<code class="docutils literal notranslate"><span class="pre">now</span> <span class="pre">&gt;=</span> <span class="pre">createdAt</span> <span class="pre">+</span> <span class="pre">floor(TTLms</span> <span class="pre">/</span> <span class="pre">1000)</span></code>, the task is <strong>discarded</strong>.</p></li>
+<li><p><strong>Lazy expiry.</strong> Expiry is checked on <code class="docutils literal notranslate"><span class="pre">tasks/get</span></code>, <code class="docutils literal notranslate"><span class="pre">tasks/update</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">tasks/cancel</span></code>. An expired task is removed entirely (including
+any in-flight round thread and resume context) and those methods
+return <code class="docutils literal notranslate"><span class="pre">-32602</span></code> (Unknown task). There is no background sweeper;
+untouched expired tasks are also dropped on full server <code class="docutils literal notranslate"><span class="pre">cleanup/0</span></code>.</p></li>
+<li><p><strong>Workers after expiry.</strong> A background round that finishes after the
+task was discarded does not recreate the record; result/error stores
+are soft-no-ops in that case.</p></li>
+</ul>
+<p>Task identifiers themselves are UUID version 7 atoms (<code class="docutils literal notranslate"><span class="pre">uuid</span></code> library),
+so they are not sequential or enumerable.</p>
+</section>
+<section id="not-implemented-from-the-tasks-extension">
+<h3>Not implemented from the Tasks extension<a class="headerlink" href="#not-implemented-from-the-tasks-extension" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">notifications/tasks</span></code> push notifications and the corresponding
+<code class="docutils literal notranslate"><span class="pre">subscriptions/listen</span></code> <code class="docutils literal notranslate"><span class="pre">taskIds</span></code> opt-in (clients must poll
+<code class="docutils literal notranslate"><span class="pre">tasks/get</span></code>)</p></li>
+<li><p>The Streamable HTTP transport (tasks are only available over stdio)</p></li>
+<li><p>Eager/background TTL sweeping (expiry is lazy on access, as above)</p></li>
+</ul>
+</section>
+</section>
 <section id="prompts">
 <h2>Prompts<a class="headerlink" href="#prompts" title="Link to this heading"></a></h2>
 <p>MCP prompts are templates for structured LLM interactions. They allow an
@@ -1800,11 +1924,11 @@ details.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code> - returns the list of additional features needed by
 the application (e.g. <code class="docutils literal notranslate"><span class="pre">[elicitation]</span></code>, <code class="docutils literal notranslate"><span class="pre">[prompts]</span></code>,
-<code class="docutils literal notranslate"><span class="pre">[resources]</span></code>, <code class="docutils literal notranslate"><span class="pre">[completions]</span></code>, <code class="docutils literal notranslate"><span class="pre">[skills]</span></code>, or
-<code class="docutils literal notranslate"><span class="pre">[skills,</span> <span class="pre">skills_directory_read]</span></code>); <code class="docutils literal notranslate"><span class="pre">prompts</span></code>, <code class="docutils literal notranslate"><span class="pre">resources</span></code>,
-<code class="docutils literal notranslate"><span class="pre">completions</span></code>, and the Skills extension are server capabilities
-while <code class="docutils literal notranslate"><span class="pre">elicitation</span></code> is a required client capability; optional,
-defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
+<code class="docutils literal notranslate"><span class="pre">[resources]</span></code>, <code class="docutils literal notranslate"><span class="pre">[completions]</span></code>, <code class="docutils literal notranslate"><span class="pre">[skills]</span></code>,
+<code class="docutils literal notranslate"><span class="pre">[skills,</span> <span class="pre">skills_directory_read]</span></code>, or <code class="docutils literal notranslate"><span class="pre">[tasks]</span></code>); <code class="docutils literal notranslate"><span class="pre">prompts</span></code>,
+<code class="docutils literal notranslate"><span class="pre">resources</span></code>, <code class="docutils literal notranslate"><span class="pre">completions</span></code>, the Skills extension, and the Tasks
+extension are server capabilities while <code class="docutils literal notranslate"><span class="pre">elicitation</span></code> is a required
+client capability; optional, defaults to <code class="docutils literal notranslate"><span class="pre">[]</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tools/1</span></code> - returns the list of tool descriptors</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">tool_call/3</span></code> - handles a tool call (optional; auto-dispatch is used
 when not defined)</p></li>
@@ -1862,6 +1986,13 @@ resource read</p></li>
 <h3><code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> (2026-07-28)<a class="headerlink" href="#mcp-cache-protocol-2026-07-28" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">cache_policy/4</span></code> - optional per-operation TTL and scope</p></li>
+</ul>
+</section>
+<section id="mcp-task-protocol-2026-07-28-tasks-extension">
+<h3><code class="docutils literal notranslate"><span class="pre">mcp_task_protocol</span></code> (2026-07-28, Tasks extension)<a class="headerlink" href="#mcp-task-protocol-2026-07-28-tasks-extension" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code> - opts a tool call into asynchronous task execution
+and sets its TTL and suggested poll interval</p></li>
 </ul>
 </section>
 </section>
@@ -2012,37 +2143,52 @@ directory children</p></td>
 <td><p>Request</p></td>
 <td><p>Open a subscription</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/cancelled</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tasks/get</span></code></p></td>
+<td><p>Request</p></td>
+<td><p>Poll a task (Tasks
+extension)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tasks/update</span></code></p></td>
+<td><p>Request</p></td>
+<td><p>Answer task
+inputRequests</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tasks/cancel</span></code></p></td>
+<td><p>Request</p></td>
+<td><p>Request task
+cancellation</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/cancelled</span></code></p></td>
 <td><p>Notification</p></td>
 <td><p>Cancel in-flight
 request</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/progress</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/progress</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Progress update</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/subscriptions/acknowledged</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/subscriptions/acknowledged</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Subscription ack</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/tools/list_changed</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/tools/list_changed</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Tools changed</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/prompts/list_changed</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/prompts/list_changed</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Prompts changed</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/resources/list_changed</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/resources/list_changed</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Resources changed</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/resources/updated</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/resources/updated</span></code></p></td>
 <td><p>Notification (server
 -&gt; client)</p></td>
 <td><p>Resource updated</p></td>
@@ -2109,10 +2255,12 @@ and <strong>Streamable HTTP</strong>. Spec:</p>
 </section>
 <section id="limitations">
 <h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
-<p>Roots (deprecated), sampling (deprecated), and experimental tasks are
-not currently implemented.</p>
+<p>Roots (deprecated) and sampling (deprecated) are not currently
+implemented.</p>
 <p>Synchronous elicitation is restricted to the stdio transport for the
-2025 specs.</p>
+2025 specs. The Tasks extension (2026-07-28 spec) is likewise restricted
+to the stdio transport, and does not implement <code class="docutils literal notranslate"><span class="pre">notifications/tasks</span></code>
+push notifications.</p>
 <p>OpenTelemetry <code class="docutils literal notranslate"><span class="pre">_meta</span></code> propagation is currently not implemented. OAuth
 support does not include token acquisition, refresh, revocation,
 method-specific scope policies, or active-subscription revalidation.</p>

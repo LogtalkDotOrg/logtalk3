@@ -8,14 +8,14 @@
 ``mcp_skill_protocol``
 ======================
 
-Protocol for Logtalk objects that expose Agent Skills through the MCP Skills extension (io.modelcontextprotocol/skills) on protocol revision 2026-07-28 or later. Skill files are read using mcp_resource_protocol.
+Protocol for Logtalk objects that expose Agent Skills through the MCP Skills extension (``io.modelcontextprotocol/skills``) on protocol revision 2026-07-28 or later. Skill files are read using the ``mcp_resource_protocol`` API.
 
 | **Availability:** 
 |    ``logtalk_load(mcp_server(loader))``
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-11-28
+| **Date:** 2026-11-29
 
 | **Compilation flags:**
 |    ``static``

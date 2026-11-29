@@ -21,40 +21,77 @@
 
 :- if(current_logtalk_flag(threads, supported)).
 
-	:- initialization(
-		logtalk_load(http_server(loader))
-	).
+	:- initialization((
+		logtalk_load(basic_types(loader)),
+		logtalk_load(format(loader)),
+		logtalk_load(http_oauth(loader)),
+		logtalk_load(http_server(loader)),
+		logtalk_load(json_rpc(loader)),
+		logtalk_load(options(loader)),
+		logtalk_load(term_io(loader)),
+		logtalk_load(uri_template(loader)),
+		logtalk_load([
+			mcp_tool_protocol,
+			mcp_completion_protocol,
+			mcp_prompt_protocol,
+			mcp_resource_protocol,
+			mcp_skill_protocol,
+			mcp_multiround_protocol,
+			mcp_cache_protocol,
+			mcp_task_protocol,
+			mcp_ui_protocol,
+			mcp_server_transport_protocol,
+			mcp_server_spec_protocol,
+			mcp_server_application,
+			mcp_server_2025_06_18_spec,
+			mcp_server_2025_11_25_spec,
+			mcp_server_2026_07_28_spec,
+			mcp_server_stdio_transport,
+			mcp_server_streamable_http_transport,
+			mcp_server
+		], [
+			source_data(on),
+			debug(on)
+		])
+	)).
+
+:- else.
+
+	:- initialization((
+		set_logtalk_flag(report, warnings),
+		logtalk_load(basic_types(loader)),
+		logtalk_load(json_rpc(loader)),
+		logtalk_load(options(loader)),
+		logtalk_load(term_io(loader)),
+		logtalk_load(uri_template(loader)),
+		logtalk_load(uuid(loader)),
+		logtalk_load([
+			mcp_tool_protocol,
+			mcp_completion_protocol,
+			mcp_prompt_protocol,
+			mcp_resource_protocol,
+			mcp_skill_protocol,
+			mcp_multiround_protocol,
+			mcp_cache_protocol,
+			mcp_task_protocol,
+			mcp_ui_protocol,
+			mcp_server_transport_protocol,
+			mcp_server_spec_protocol,
+			mcp_server_application,
+			mcp_server_2025_06_18_spec,
+			mcp_server_2025_11_25_spec,
+			mcp_server_2026_07_28_spec,
+			mcp_server_stdio_transport,
+			mcp_server
+		], [
+			source_data(on),
+			debug(on)
+		])
+	)).
 
 :- endif.
 
 :- initialization((
-	set_logtalk_flag(report, warnings),
-	logtalk_load(basic_types(loader)),
-	logtalk_load(json_rpc(loader)),
-	logtalk_load(options(loader)),
-	logtalk_load(term_io(loader)),
-	logtalk_load(uri_template(loader)),
-	logtalk_load([
-		mcp_tool_protocol,
-		mcp_completion_protocol,
-		mcp_prompt_protocol,
-		mcp_resource_protocol,
-		mcp_skill_protocol,
-		mcp_multiround_protocol,
-		mcp_cache_protocol,
-		mcp_ui_protocol,
-		mcp_server_transport_protocol,
-		mcp_server_spec_protocol,
-		mcp_server_application,
-		mcp_server_2025_06_18_spec,
-		mcp_server_2025_11_25_spec,
-		mcp_server_2026_07_28_spec,
-		mcp_server_stdio_transport,
-		mcp_server
-	], [
-		source_data(on),
-		debug(on)
-	]),
 	logtalk_load(test_tools_2025_06_18, [source_data(on), debug(on)]),
 	logtalk_load(test_tools_2025_11_25, [source_data(on), debug(on)]),
 	logtalk_load(test_tools_2026_07_28, [source_data(on), debug(on)]),
@@ -68,14 +105,6 @@
 :- if(current_logtalk_flag(threads, supported)).
 
 	:- initialization((
-		logtalk_load(format(loader)),
-		logtalk_load(http_oauth(loader)),
-		logtalk_load([
-			mcp_server_streamable_http_transport
-		], [
-			source_data(on),
-			debug(on)
-		]),
 		logtalk_load(test_oauth_verifier, [source_data(on), debug(on)]),
 		logtalk_load(tests_streamable_http, [hook(lgtunit)]),
 		lgtunit::run_test_sets([

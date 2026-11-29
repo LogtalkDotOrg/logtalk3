@@ -33,6 +33,7 @@
 	logtalk_load(options(loader)),
 	logtalk_load(term_io(loader)),
 	logtalk_load(uri_template(loader)),
+	logtalk_load(uuid(loader)),
 	logtalk_load([
 		mcp_tool_protocol,
 		mcp_completion_protocol,
@@ -41,6 +42,7 @@
 		mcp_skill_protocol,
 		mcp_multiround_protocol,
 		mcp_cache_protocol,
+		mcp_task_protocol,
 		mcp_ui_protocol,
 		mcp_server_transport_protocol,
 		mcp_server_spec_protocol,

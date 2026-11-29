@@ -60,7 +60,7 @@ progress and long-lived subscriptions):
   ``mcp_server_2025_06_18_spec``).
 - **2026-07-28** - discovery, tools/prompts/resources/completions,
   Skills, multi-round tool results (MRTR), caching, progress,
-  subscriptions, cancellation. Spec object:
+  subscriptions, cancellation, Tasks. Spec object:
   ``mcp_server_2026_07_28_spec``.
 
 The stdio transport is implemented by the ``mcp_server_stdio_transport``
@@ -82,6 +82,7 @@ Spec references:
 - https://modelcontextprotocol.io/specification/2025-06-18
 - https://modelcontextprotocol.io/specification/2025-11-25
 - https://modelcontextprotocol.io/specification/2026-07-28
+- https://modelcontextprotocol.io/extensions/tasks/overview
 
 The library uses the ``json_rpc`` library for JSON-RPC 2.0 message
 handling.
@@ -99,6 +100,14 @@ The Streamable HTTP transport additionally depends on the
 ``http_server`` library (and optionally ``http_sse`` helpers) for
 listening and framing.
 
+The Tasks extension (``io.modelcontextprotocol/tasks``, stdio transport
+only; see below) isolates its ``threaded_call/2``,
+``threaded_cancel/1``, ``threaded_peek/2``, and ``threaded_exit/2``
+calls using conditional compilation directives depending on the backend
+multi-threading support, so that ``mcp_server_2026_07_28_spec`` itself
+(and, with it, this whole library) still compiles and runs, with tasks
+executed synchronously, on backends without multi-threading support.
+
 There's also a set of protocols for the different MCP facets:
 
 - ``mcp_tool_protocol``
@@ -108,6 +117,7 @@ There's also a set of protocols for the different MCP facets:
 - ``mcp_skill_protocol`` (2026 Skills extension)
 - ``mcp_multiround_protocol`` (2026 MRTR)
 - ``mcp_cache_protocol`` (2026 cache policy)
+- ``mcp_task_protocol`` (2026 Tasks extension)
 
 An application object is only required to implement protocols for the
 features it provides.
@@ -859,6 +869,119 @@ SSE connections from ``subscriptions/listen`` receive matching events;
 ``notify/1`` isolates per-subscriber failures so a dead stream does not
 abort delivery to others.
 
+Tasks extension (2026-07-28 spec, stdio transport only)
+-------------------------------------------------------
+
+The Tasks extension (``io.modelcontextprotocol/tasks``) lets a
+``tools/call`` request return a durable, pollable task handle
+(``CreateTaskResult``) instead of blocking until the tool finishes. See
+https://modelcontextprotocol.io/extensions/tasks/overview for the full
+extension specification.
+
+Enabling tasks
+~~~~~~~~~~~~~~
+
+Implement ``mcp_task_protocol`` and declare ``tasks`` in
+``capabilities/1``:
+
+::
+
+   :- object(my_tools,
+       implements([mcp_tool_protocol, mcp_task_protocol])).
+
+       capabilities([tasks]).
+
+       tools([tool(slow_report, slow_report, 2)]).
+
+       % Name, Arguments (ArgumentName-Value pairs), TTLms, PollIntervalMs.
+       % TTLms is the task lifetime from creation in milliseconds
+       % (``0`` or less is unlimited / wire ``null``). After the TTL
+       % elapses the server discards the task (see TTL below).
+       % PollIntervalMs =< 0 omits the ``pollIntervalMs`` suggestion.
+       task_policy(slow_report, _Arguments, 60000, 2000).
+
+       slow_report(Input, Report) :-
+           ...
+
+   :- end_object.
+
+``task_policy/4`` is consulted only for ``tools/call`` requests whose
+client declared the extension
+(``_meta.io.modelcontextprotocol/clientCapabilities .extensions['io.modelcontextprotocol/tasks']``).
+When it succeeds for a client that did **not** declare the extension,
+the server returns a ``-32021`` (Missing Required Client Capability)
+error instead of silently running the tool synchronously; tools not
+covered by ``task_policy/4`` always run synchronously, as usual.
+
+Lifecycle
+~~~~~~~~~
+
+A task created from ``tools/call`` goes through the standard ``working``
+-> (optionally ``input_required``) -> ``completed`` / ``failed`` /
+``cancelled`` lifecycle. Clients poll with ``tasks/get``, supply
+mid-flight input with ``tasks/update``, and request cancellation with
+``tasks/cancel``. All three methods require the client to have declared
+the extension and the application to declare ``tasks`` in
+``capabilities/1``; otherwise the server returns ``-32021`` or
+``-32601`` respectively.
+
+MRTR integrates directly with tasks: when a task's tool implements
+``tool_call_round/4`` (see MRTR above) and a round returns
+``input_required(InputRequests, RequestState)``, the task moves to
+``input_required`` and ``tasks/get`` exposes ``inputRequests``. The
+client answers via ``tasks/update``'s ``inputResponses``, which resumes
+the next round. Tasks never use ``notifications/progress`` or
+synchronous MRTR retries; the ``Progress`` closure in
+``request_context/4`` is a no-op for task rounds, matching the
+extension's specification.
+
+Threading
+~~~~~~~~~
+
+On backends where the ``threads`` flag is ``supported``, each task round
+runs in a background thread so that ``tools/call`` and ``tasks/update``
+return immediately with the task's current state. On backends without
+multi-threading support, each round still runs to completion before the
+triggering request returns; the returned ``CreateTaskResult`` (or
+``tasks/update`` acknowledgement) simply reports the task's current,
+possibly already terminal, state. Either way, the task is durably
+recorded (and so observable via ``tasks/get``) before the triggering
+request's response is sent.
+
+TTL
+~~~
+
+``task_policy/4``'s ``TTLms`` argument is the task time-to-live **from
+creation**, as required by the extension (``ttlMs`` on the wire;
+``null`` when unlimited).
+
+- **Unlimited.** A value of ``0`` or less is stored as unlimited and
+  reported to clients as JSON ``null``. The task is kept until the
+  client cancels it or the server process cleans up.
+- **Finite.** A positive ``TTLms`` is counted from the moment the task
+  is created (wall-clock Unix epoch seconds, second resolution). Once
+  ``now >= createdAt + floor(TTLms / 1000)``, the task is **discarded**.
+- **Lazy expiry.** Expiry is checked on ``tasks/get``, ``tasks/update``,
+  and ``tasks/cancel``. An expired task is removed entirely (including
+  any in-flight round thread and resume context) and those methods
+  return ``-32602`` (Unknown task). There is no background sweeper;
+  untouched expired tasks are also dropped on full server ``cleanup/0``.
+- **Workers after expiry.** A background round that finishes after the
+  task was discarded does not recreate the record; result/error stores
+  are soft-no-ops in that case.
+
+Task identifiers themselves are UUID version 7 atoms (``uuid`` library),
+so they are not sequential or enumerable.
+
+Not implemented from the Tasks extension
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``notifications/tasks`` push notifications and the corresponding
+  ``subscriptions/listen`` ``taskIds`` opt-in (clients must poll
+  ``tasks/get``)
+- The Streamable HTTP transport (tasks are only available over stdio)
+- Eager/background TTL sweeping (expiry is lazy on access, as above)
+
 Prompts
 -------
 
@@ -1313,11 +1436,11 @@ details.
 
 - ``capabilities/1`` - returns the list of additional features needed by
   the application (e.g. ``[elicitation]``, ``[prompts]``,
-  ``[resources]``, ``[completions]``, ``[skills]``, or
-  ``[skills, skills_directory_read]``); ``prompts``, ``resources``,
-  ``completions``, and the Skills extension are server capabilities
-  while ``elicitation`` is a required client capability; optional,
-  defaults to ``[]``
+  ``[resources]``, ``[completions]``, ``[skills]``,
+  ``[skills, skills_directory_read]``, or ``[tasks]``); ``prompts``,
+  ``resources``, ``completions``, the Skills extension, and the Tasks
+  extension are server capabilities while ``elicitation`` is a required
+  client capability; optional, defaults to ``[]``
 - ``tools/1`` - returns the list of tool descriptors
 - ``tool_call/3`` - handles a tool call (optional; auto-dispatch is used
   when not defined)
@@ -1369,6 +1492,12 @@ details.
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - ``cache_policy/4`` - optional per-operation TTL and scope
+
+``mcp_task_protocol`` (2026-07-28, Tasks extension)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ``task_policy/4`` - opts a tool call into asynchronous task execution
+  and sets its TTL and suggested poll interval
 
 Supported MCP methods per spec
 ------------------------------
@@ -1462,6 +1591,15 @@ responses may include optional ``icons``. Form and URL modes of
 +----------------------------------------------+----------------------+----------------------+
 | ``subscriptions/listen``                     | Request              | Open a subscription  |
 +----------------------------------------------+----------------------+----------------------+
+| ``tasks/get``                                | Request              | Poll a task (Tasks   |
+|                                              |                      | extension)           |
++----------------------------------------------+----------------------+----------------------+
+| ``tasks/update``                             | Request              | Answer task          |
+|                                              |                      | inputRequests        |
++----------------------------------------------+----------------------+----------------------+
+| ``tasks/cancel``                             | Request              | Request task         |
+|                                              |                      | cancellation         |
++----------------------------------------------+----------------------+----------------------+
 | ``notifications/cancelled``                  | Notification         | Cancel in-flight     |
 |                                              |                      | request              |
 +----------------------------------------------+----------------------+----------------------+
@@ -1553,11 +1691,13 @@ Host <-> iframe JSON-RPC (``ui/initialize``, sandbox, ``postMessage``).
 Limitations
 -----------
 
-Roots (deprecated), sampling (deprecated), and experimental tasks are
-not currently implemented.
+Roots (deprecated) and sampling (deprecated) are not currently
+implemented.
 
 Synchronous elicitation is restricted to the stdio transport for the
-2025 specs.
+2025 specs. The Tasks extension (2026-07-28 spec) is likewise restricted
+to the stdio transport, and does not implement ``notifications/tasks``
+push notifications.
 
 OpenTelemetry ``_meta`` propagation is currently not implemented. OAuth
 support does not include token acquisition, refresh, revocation,

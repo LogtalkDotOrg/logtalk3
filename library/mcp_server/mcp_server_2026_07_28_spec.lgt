@@ -24,9 +24,9 @@
 	imports(mcp_server_application)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-11-28,
+		date is 2026-11-29,
 		comment is 'MCP 2026-07-28 protocol handler. Returns reply/1, reply_with_progress/2, subscribe/3, accepted, or no_reply outcomes. Does not write to streams; transports render outcomes.'
 	]).
 
@@ -35,6 +35,13 @@
 	:- info(run_stdio_loop/3, [
 		comment is 'Stdio read/dispatch loop. Called by the stdio transport.',
 		argnames is ['Input', 'Output', 'Options']
+	]).
+
+	:- public(run_task_round/3).
+	:- mode(run_task_round(+atom, +list, +nonvar), one).
+	:- info(run_task_round/3, [
+		comment is 'Runs (or re-runs, after a ``tasks/update``) one round of a Tasks extension (``io.modelcontextprotocol/tasks``) background task. Public so that ``mcp_server_task_runner`` can run it asynchronously (as a qualified message send) in a new thread on backends supporting multi-threading; called in-line otherwise. Always succeeds: outcomes are recorded as task state, never thrown or failed.',
+		argnames is ['TaskId', 'InputResponses', 'RequestState']
 	]).
 
 	:- public(emit_progress/6).
@@ -93,6 +100,51 @@
 		argnames is ['Options']
 	]).
 
+	:- private(task_/8).
+	:- dynamic(task_/8).
+	:- mode(task_(?atom, ?atom, ?atom, ?atom, ?atom, ?nonneg, ?nonneg, ?nonvar), zero_or_more).
+	:- info(task_/8, [
+		comment is 'Durable Tasks extension (``io.modelcontextprotocol/tasks``) record: identifier, status (``working``, ``input_required``, ``completed``, ``failed``, or ``cancelled``), status message, creation and last-update ISO 8601 timestamps, TTL in milliseconds (``0`` means unlimited), suggested poll interval in milliseconds, and a status-specific payload (``none``, ``input_requests(JsonMap, RequestState)``, ``result(Json)``, or ``error(Json)``).',
+		argnames is [
+			'TaskId', 'Status', 'StatusMessage', 'CreatedAt', 'LastUpdatedAt', 'TTLms', 'PollIntervalMs',
+			'Payload'
+		]
+	]).
+
+	:- private(task_runtime_/8).
+	:- dynamic(task_runtime_/8).
+	:- mode(task_runtime_(?atom, ?object_identifier, ?atom, ?atom, ?integer, ?list(pair), ?nonvar, ?nonvar), zero_or_one).
+	:- info(task_runtime_/8, [
+		comment is 'Resume context for a task: application object, tool name, tool predicate functor/arity, the already-parsed tool argument pairs and original curly-term arguments, and the client capabilities curly-term captured when the task was created.',
+		argnames is [
+			'TaskId', 'Application', 'ToolName', 'Functor', 'Arity', 'ArgPairs', 'ToolArguments',
+			'ClientCapabilities'
+		]
+	]).
+
+	:- private(task_tag_/2).
+	:- dynamic(task_tag_/2).
+	:- mode(task_tag_(?atom, ?nonvar), zero_or_one).
+	:- info(task_tag_/2, [
+		comment is 'Threaded call identifier tag for the currently running round thread of a task, when the backend Prolog compiler supports multi-threading.',
+		argnames is ['TaskId', 'Tag']
+	]).
+
+	:- private(task_created_epoch_/2).
+	:- dynamic(task_created_epoch_/2).
+	:- mode(task_created_epoch_(?atom, ?integer), zero_or_one).
+	:- info(task_created_epoch_/2, [
+		comment is 'Wall-clock Unix epoch seconds at task creation, used with ``TTLms`` for lazy expiry (``0``/absent TTL means unlimited).',
+		argnames is ['TaskId', 'EpochSeconds']
+	]).
+
+	:- synchronized([
+		create_task_/4, task_exists/1, task_snapshot/8, task_store_result/2,
+		task_store_error/2, task_store_input_required/3, task_store_cancelled/1, task_mark_working/1,
+		task_set_runtime/8, task_get_runtime/8, task_set_tag/2, task_get_tag/2, task_clear_tag/1,
+		discard_task/1, ensure_task_present/1
+	]).
+
 	:- uses(json_rpc, [
 		response/3, error_response/4, method_not_found/2, is_request/1, is_notification/1, id/2, method/2,
 		params/2, write_message/2, read_message/2
@@ -108,6 +160,10 @@
 
 	:- uses(user, [
 		atomic_concat/3
+	]).
+
+	:- uses(uuid, [
+		uuid_v7/1
 	]).
 
 	% implemented spec
@@ -176,13 +232,44 @@
 		;	true
 		).
 
-	cleanup :-
-		retractall(running_),
-		retractall(output_stream_(_)),
-		retractall(subscription_(_, _, _)),
-		retractall(reply_outcome_(_)),
-		retractall(progress_buffer_(_)),
-		retractall(current_options_(_)).
+	:- if(current_logtalk_flag(threads, supported)).
+
+		cleanup :-
+			retractall(running_),
+			retractall(output_stream_(_)),
+			retractall(subscription_(_, _, _)),
+			retractall(reply_outcome_(_)),
+			retractall(progress_buffer_(_)),
+			retractall(current_options_(_)),
+			cancel_all_task_threads,
+			retractall(task_(_, _, _, _, _, _, _, _)),
+			retractall(task_runtime_(_, _, _, _, _, _, _, _)),
+			retractall(task_tag_(_, _)),
+			retractall(task_created_epoch_(_, _)).
+
+		cancel_all_task_threads :-
+			forall(
+				task_tag_(TaskId, Tag),
+				(	cancel(Tag),
+					drain_task_tag(TaskId)
+				)
+			).
+
+	:- else.
+
+		cleanup :-
+			retractall(running_),
+			retractall(output_stream_(_)),
+			retractall(subscription_(_, _, _)),
+			retractall(reply_outcome_(_)),
+			retractall(progress_buffer_(_)),
+			retractall(current_options_(_)),
+			retractall(task_(_, _, _, _, _, _, _, _)),
+			retractall(task_runtime_(_, _, _, _, _, _, _, _)),
+			retractall(task_tag_(_, _)),
+			retractall(task_created_epoch_(_, _)).
+
+	:- endif.
 
 	% setup
 
@@ -358,6 +445,12 @@
 		handle_resources_directory_read(Params, Id, Output, Options).
 	do_dispatch_('subscriptions/listen', Params, Id, Output, _) :-
 		handle_subscriptions_listen(Params, Id, Output).
+	do_dispatch_('tasks/get', Params, Id, Output, Options) :-
+		handle_tasks_get(Params, Id, Output, Options).
+	do_dispatch_('tasks/update', Params, Id, Output, Options) :-
+		handle_tasks_update(Params, Id, Output, Options).
+	do_dispatch_('tasks/cancel', Params, Id, Output, Options) :-
+		handle_tasks_cancel(Params, Id, Output, Options).
 
 	% notifications
 
@@ -451,10 +544,16 @@
 				SkillsExtension = {directoryRead- @true}
 			;	SkillsExtension = {}
 			),
-			ExtensionCapabilities = [
+			ExtensionCapabilities2 = [
 				'io.modelcontextprotocol/skills'-SkillsExtension
 			| ExtensionCapabilities1]
-		;	ExtensionCapabilities = ExtensionCapabilities1
+		;	ExtensionCapabilities2 = ExtensionCapabilities1
+		),
+		(	member(tasks, ApplicationCapabilities) ->
+			ExtensionCapabilities = [
+				'io.modelcontextprotocol/tasks'-{}
+			| ExtensionCapabilities2]
+		;	ExtensionCapabilities = ExtensionCapabilities2
 		).
 
 	% tools/list
@@ -488,10 +587,23 @@
 		^^option(application(Application), Options),
 		(	Application::tools(ToolDescriptors),
 			member(tool(ToolName, Functor, Arity), ToolDescriptors) ->
-			execute_tool_round(
-				Application, ToolName, Functor, Arity,
-				ToolArguments, ClientCaps, InputResponses, RequestState,
-				ProgressToken, Id, Output, Options
+			^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+			^^curly_to_pairs(ToolArguments, ArgPairs),
+			(	member(tasks, ApplicationCapabilities),
+				conforms_to_protocol(Application, mcp_task_protocol),
+				Application::task_policy(ToolName, ArgPairs, TaskTTL, TaskPoll) ->
+				(	client_declares_tasks_extension(ClientCaps) ->
+					create_tool_task(
+						Application, ToolName, Functor, Arity, ArgPairs, ToolArguments,
+						ClientCaps, TaskTTL, TaskPoll, Id, Output
+					)
+				;	send_missing_tasks_capability(Id, Output)
+				)
+			;	execute_tool_round(
+					Application, ToolName, Functor, Arity,
+					ToolArguments, ClientCaps, InputResponses, RequestState,
+					ProgressToken, Id, Output, Options
+				)
 			)
 		;	send_error(Id, -32602, 'Unknown tool', Output)
 		).
@@ -687,6 +799,7 @@
 			)
 		;	send_error(Id, -32602, 'Unknown resource', Output)
 		).
+
 	handle_resources_read(_Params, Id, Output, _Options) :-
 		send_error(Id, -32602, 'Missing resource uri', Output).
 
@@ -899,41 +1012,10 @@
 
 	% format complete results for 2026 wire shape
 
-	format_complete_result(text(Text), tool, _, Id, Output, _) :-
+	format_complete_result(Result, tool, _, Id, Output, _) :-
+		tool_result_json(Result, Json),
 		!,
-		Content = [{type-text, text-Text}],
-		Result = {content-Content, resultType-complete},
-		send_result(Id, Result, Output).
-	format_complete_result(error(Error), tool, _, Id, Output, _) :-
-		!,
-		(	atom(Error) ->
-			ErrorText = Error
-		;	write_to_atom(Error, ErrorText)
-		),
-		Content = [{type-text, text-ErrorText}],
-		Result = {content-Content, isError- @true, resultType-complete},
-		send_result(Id, Result, Output).
-	format_complete_result(failure, tool, _, Id, Output, _) :-
-		!,
-		Content = [{type-text, text-'Tool predicate failed'}],
-		Result = {content-Content, isError- @true, resultType-complete},
-		send_result(Id, Result, Output).
-	format_complete_result(results(Items), tool, _, Id, Output, _) :-
-		!,
-		^^format_content_items(Items, Content),
-		Result = {content-Content, resultType-complete},
-		send_result(Id, Result, Output).
-	format_complete_result(structured(StructuredContent), tool, _, Id, Output, _) :-
-		!,
-		write_to_atom(StructuredContent, Text),
-		Content = [{type-text, text-Text}],
-		Result = {content-Content, structuredContent-StructuredContent, resultType-complete},
-		send_result(Id, Result, Output).
-	format_complete_result(structured(Items, StructuredContent), tool, _, Id, Output, _) :-
-		!,
-		^^format_content_items(Items, Content),
-		Result = {content-Content, structuredContent-StructuredContent, resultType-complete},
-		send_result(Id, Result, Output).
+		send_result(Id, Json, Output).
 	format_complete_result(messages(Messages), prompt, _, Id, Output, _) :-
 		!,
 		^^format_prompt_messages(Messages, JsonMessages),
@@ -971,6 +1053,32 @@
 		send_error(Id, -32603, ErrorText, Output).
 	format_complete_result(Other, _, _, Id, Output, _) :-
 		send_error(Id, -32603, Other, Output).
+
+	% shared JSON construction for tool-kind complete results; also used by
+	% the Tasks extension to compute a background task's ``result`` field
+
+	tool_result_json(text(Text), {content-Content, resultType-complete}) :-
+		!,
+		Content = [{type-text, text-Text}].
+	tool_result_json(error(Error), {content-Content, isError- @true, resultType-complete}) :-
+		!,
+		(	atom(Error) ->
+			ErrorText = Error
+		;	write_to_atom(Error, ErrorText)
+		),
+		Content = [{type-text, text-ErrorText}].
+	tool_result_json(failure, {content-[{type-text, text-'Tool predicate failed'}], isError- @true, resultType-complete}) :-
+		!.
+	tool_result_json(results(Items), {content-Content, resultType-complete}) :-
+		!,
+		^^format_content_items(Items, Content).
+	tool_result_json(structured(StructuredContent), {content-Content, structuredContent-StructuredContent, resultType-complete}) :-
+		!,
+		write_to_atom(StructuredContent, Text),
+		Content = [{type-text, text-Text}].
+	tool_result_json(structured(Items, StructuredContent), {content-Content, structuredContent-StructuredContent, resultType-complete}) :-
+		!,
+		^^format_content_items(Items, Content).
 
 	% progress
 
@@ -1090,6 +1198,442 @@
 			method-'notifications/resources/updated',
 			params-{uri-URI, '_meta'-{'io.modelcontextprotocol/subscriptionId'-SubscriptionId}}
 		}.
+
+	% Tasks extension (io.modelcontextprotocol/tasks)
+
+	% tools/call task creation: durably creates the task record, captures
+	% the resume context, and kicks off the first round (in a background
+	% thread when supported, synchronously otherwise) before replying with
+	% a CreateTaskResult
+
+	create_tool_task(Application, ToolName, Functor, Arity, ArgPairs, ToolArguments,
+			ClientCaps, TTLms0, PollIntervalMs0, Id, Output) :-
+		normalize_ttl(TTLms0, TTLms),
+		normalize_poll_interval(PollIntervalMs0, PollIntervalMs),
+		uuid_v7(TaskId),
+		now_iso8601(Now),
+		create_task_(TaskId, TTLms, PollIntervalMs, Now),
+		task_set_runtime(TaskId, Application, ToolName, Functor, Arity, ArgPairs, ToolArguments, ClientCaps),
+		spawn_task_round(TaskId, [], none),
+		build_task_json(TaskId, task, Json),
+		send_result(Id, Json, Output).
+
+	normalize_ttl(TTLms0, TTLms) :-
+		(	integer(TTLms0), TTLms0 > 0 ->
+			TTLms = TTLms0
+		;	TTLms = 0
+		).
+
+	normalize_poll_interval(PollIntervalMs0, PollIntervalMs) :-
+		(	integer(PollIntervalMs0), PollIntervalMs0 > 0 ->
+			PollIntervalMs = PollIntervalMs0
+		;	PollIntervalMs = 0
+		).
+
+	% runs (or re-runs after a ``tasks/update``) one round of a task; uses
+	% ``threaded_call/2`` when the backend supports multi-threading so that
+	% the triggering request (``tools/call`` or ``tasks/update``) returns
+	% immediately, and falls back to running the round in-line otherwise
+
+	:- if(current_logtalk_flag(threads, supported)).
+
+		:- threaded.
+
+		spawn_round(TaskId, InputResponses, RequestState, Tag) :-
+			threaded_call(run_task_round(TaskId, InputResponses, RequestState), Tag).
+
+		cancel(Tag) :-
+			catch(threaded_cancel(Tag), _, true).
+
+		drain(TaskId, Tag) :-
+			(	catch(threaded_peek(run_task_round(TaskId, _, _), Tag), _, fail) ->
+				catch(threaded_exit(run_task_round(TaskId, _, _), Tag), _, true)
+			;	true
+			).
+
+		spawn_task_round(TaskId, InputResponses, RequestState) :-
+			% drain the previous round's thread answer, if any, before
+			% starting a new one, so that the object message queue does
+			% not accumulate unclaimed answers across rounds
+				drain_task_tag(TaskId),
+				spawn_round(TaskId, InputResponses, RequestState, Tag),
+				task_set_tag(TaskId, Tag).
+
+		% best-effort, non-blocking retrieval (and discarding) of a finished
+		% round thread's answer so it does not accumulate in the object
+		% message queue (``threaded_call/2`` answers must be claimed via
+		% ``threaded_peek/2``/``threaded_exit/2``, unlike ``threaded_ignore/1``)
+		drain_task_tag(TaskId) :-
+			(	task_get_tag(TaskId, Tag) ->
+				task_clear_tag(TaskId),
+				drain(TaskId, Tag)
+			;	true
+			).
+
+		task_set_tag(TaskId, Tag) :-
+			retractall(task_tag_(TaskId, _)),
+			assertz(task_tag_(TaskId, Tag)).
+
+		task_get_tag(TaskId, Tag) :-
+			task_tag_(TaskId, Tag).
+
+	:- else.
+
+		drain_task_tag(_).
+
+		spawn_task_round(TaskId, InputResponses, RequestState) :-
+			task_clear_tag(TaskId),
+			run_task_round(TaskId, InputResponses, RequestState).
+
+	:- endif.
+
+	run_task_round(TaskId, InputResponses, RequestState) :-
+		(	catch(
+				run_task_round_(TaskId, InputResponses, RequestState),
+				Error,
+				recover_task_round_error(TaskId, Error)
+			) ->
+			true
+		;	ensure_task_terminal(TaskId)
+		).
+
+	recover_task_round_error(TaskId, Error) :-
+		build_error_object(-32603, Error, ErrorJson),
+		task_store_error(TaskId, ErrorJson).
+
+	ensure_task_terminal(TaskId) :-
+		(	\+ task_exists(TaskId) ->
+			% discarded (e.g. TTL expiry) while the round was running
+			true
+		;	task_snapshot(TaskId, Status, _, _, _, _, _, _),
+			terminal_status(Status) ->
+			true
+		;	build_error_object(-32603, 'Task execution failed', ErrorJson),
+			task_store_error(TaskId, ErrorJson)
+		).
+
+	run_task_round_(TaskId, InputResponses, RequestState) :-
+		task_get_runtime(TaskId, Application, ToolName, Functor, Arity, ArgPairs, ToolArguments, ClientCaps),
+		NoProgress = [_, _, _]>>true,
+		Context = request_context(ClientCaps, InputResponses, RequestState, NoProgress),
+		(	conforms_to_protocol(Application, mcp_multiround_protocol),
+			Application::tool_call_round(ToolName, ArgPairs, Context, RoundResult) ->
+			true
+		;	(	catch(
+					^^try_tool_call_3(Application, ToolName, Functor, Arity, ArgPairs, ToolArguments, Result),
+					Error,
+					Result = error(Error)
+				) ->
+				RoundResult = complete(Result)
+			;	RoundResult = complete(failure)
+			)
+		),
+		apply_task_round_result(RoundResult, TaskId).
+
+	apply_task_round_result(complete(Result), TaskId) :-
+		!,
+		(	tool_result_json(Result, Json) ->
+			task_store_result(TaskId, Json)
+		;	build_error_object(-32603, Result, ErrorJson),
+			task_store_error(TaskId, ErrorJson)
+		).
+	apply_task_round_result(input_required(InputRequests, RequestState), TaskId) :-
+		!,
+		(	(InputRequests = [_| _] ; RequestState \== none),
+			unique_keys(InputRequests) ->
+			(	InputRequests == [] ->
+				JsonRequests = {}
+			;	input_requests_to_json(InputRequests, JsonRequests)
+			),
+			task_store_input_required(TaskId, JsonRequests, RequestState)
+		;	build_error_object(-32603, 'Invalid multi-round result: must include nonempty inputRequests or a requestState', ErrorJson),
+			task_store_error(TaskId, ErrorJson)
+		).
+	apply_task_round_result(Other, TaskId) :-
+		build_error_object(-32603, Other, ErrorJson),
+		task_store_error(TaskId, ErrorJson).
+
+	% tasks/get, tasks/update, tasks/cancel
+
+	handle_tasks_get(Params, Id, Output, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+		(	member(tasks, ApplicationCapabilities) ->
+			extract_client_capabilities(Params, ClientCaps),
+			(	\+ client_declares_tasks_extension(ClientCaps) ->
+				send_missing_tasks_capability(Id, Output)
+			;	^^has_pair(Params, taskId, TaskId) ->
+				(	ensure_task_present(TaskId) ->
+					build_task_json(TaskId, complete, Json),
+					send_result(Id, Json, Output)
+				;	send_error(Id, -32602, 'Unknown task', Output)
+				)
+			;	send_error(Id, -32602, 'Missing taskId', Output)
+			)
+		;	send_error(Id, -32601, 'Method not found', Output)
+		).
+
+	handle_tasks_update(Params, Id, Output, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+		(	member(tasks, ApplicationCapabilities) ->
+			extract_client_capabilities(Params, ClientCaps),
+			(	\+ client_declares_tasks_extension(ClientCaps) ->
+				send_missing_tasks_capability(Id, Output)
+			;	^^has_pair(Params, taskId, TaskId),
+				^^has_pair(Params, inputResponses, Raw) ->
+				(	ensure_task_present(TaskId) ->
+					normalize_input_responses(Raw, InputResponses),
+					deliver_task_input_responses(TaskId, InputResponses),
+					send_result(Id, {resultType-complete}, Output)
+				;	send_error(Id, -32602, 'Unknown task', Output)
+				)
+			;	send_error(Id, -32602, 'Missing taskId or inputResponses', Output)
+			)
+		;	send_error(Id, -32601, 'Method not found', Output)
+		).
+
+	deliver_task_input_responses(TaskId, InputResponses) :-
+		(	task_snapshot(TaskId, input_required, _, _, _, _, _, input_requests(_, RequestState)) ->
+			task_mark_working(TaskId),
+			spawn_task_round(TaskId, InputResponses, RequestState)
+		;	% ignore: task not currently awaiting input (unknown, duplicate,
+			% or stale update); the acknowledgement is still sent
+			true
+		).
+
+	handle_tasks_cancel(Params, Id, Output, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+		(	member(tasks, ApplicationCapabilities) ->
+			extract_client_capabilities(Params, ClientCaps),
+			(	\+ client_declares_tasks_extension(ClientCaps) ->
+				send_missing_tasks_capability(Id, Output)
+			;	^^has_pair(Params, taskId, TaskId) ->
+				(	ensure_task_present(TaskId) ->
+					cancel_task(TaskId),
+					send_result(Id, {resultType-complete}, Output)
+				;	send_error(Id, -32602, 'Unknown task', Output)
+				)
+			;	send_error(Id, -32602, 'Missing taskId', Output)
+			)
+		;	send_error(Id, -32601, 'Method not found', Output)
+		).
+
+	:- if(current_logtalk_flag(threads, supported)).
+
+		cancel_task_worker(TaskId) :-
+			(	task_get_tag(TaskId, Tag) ->
+				cancel(Tag)
+			;	true
+			),
+			drain_task_tag(TaskId).
+
+		cancel_task(TaskId) :-
+			cancel_task_worker(TaskId),
+			(	task_snapshot(TaskId, Status, _, _, _, _, _, _),
+				\+ terminal_status(Status) ->
+				task_store_cancelled(TaskId)
+			;	true
+			).
+
+	:- else.
+
+		cancel_task_worker(TaskId) :-
+			drain_task_tag(TaskId).
+
+		cancel_task(TaskId) :-
+			cancel_task_worker(TaskId),
+			(	task_snapshot(TaskId, Status, _, _, _, _, _, _),
+				\+ terminal_status(Status) ->
+				task_store_cancelled(TaskId)
+			;	true
+			).
+
+	:- endif.
+
+	terminal_status(completed).
+	terminal_status(failed).
+	terminal_status(cancelled).
+
+	send_missing_tasks_capability(Id, Output) :-
+		Data = {requiredCapabilities-{extensions-{'io.modelcontextprotocol/tasks'-{}}}},
+		send_error_data(Id, -32021, 'Missing required client capability', Data, Output).
+
+	client_declares_tasks_extension(ClientCaps) :-
+		^^has_pair(ClientCaps, extensions, Extensions),
+		^^has_pair(Extensions, 'io.modelcontextprotocol/tasks', _).
+
+	% task record bookkeeping (synchronized: see the ``synchronized/1``
+	% directive declared alongside the dynamic task predicates)
+
+	create_task_(TaskId, TTLms, PollIntervalMs, Now) :-
+		now_epoch_seconds(Epoch),
+		assertz(task_(TaskId, working, '', Now, Now, TTLms, PollIntervalMs, none)),
+		retractall(task_created_epoch_(TaskId, _)),
+		assertz(task_created_epoch_(TaskId, Epoch)).
+
+	task_exists(TaskId) :-
+		task_(TaskId, _, _, _, _, _, _, _).
+
+	% Succeeds only if the task exists and has not exceeded its TTL.
+	% Expired tasks are discarded so subsequent lookups report unknown.
+	ensure_task_present(TaskId) :-
+		task_exists(TaskId),
+		(	task_expired(TaskId) ->
+			discard_task(TaskId),
+			fail
+		;	true
+		).
+
+	task_expired(TaskId) :-
+		task_(TaskId, _, _, _, _, TTLms, _, _),
+		TTLms > 0,
+		task_created_epoch_(TaskId, CreatedEpoch),
+		now_epoch_seconds(NowEpoch),
+		Deadline is CreatedEpoch + (TTLms // 1000),
+		NowEpoch >= Deadline.
+
+	% Drop task state entirely (TTL expiry). Cancels any in-flight round
+	% thread without leaving a ``cancelled`` terminal record.
+	discard_task(TaskId) :-
+		cancel_task_worker(TaskId),
+		retractall(task_(TaskId, _, _, _, _, _, _, _)),
+		retractall(task_runtime_(TaskId, _, _, _, _, _, _, _)),
+		retractall(task_tag_(TaskId, _)),
+		retractall(task_created_epoch_(TaskId, _)).
+
+	task_snapshot(TaskId, Status, StatusMessage, CreatedAt, LastUpdatedAt, TTLms, PollIntervalMs, Payload) :-
+		task_(TaskId, Status, StatusMessage, CreatedAt, LastUpdatedAt, TTLms, PollIntervalMs, Payload).
+
+	% Soft-fail when the task was discarded (TTL) while a worker was running.
+	task_update_(TaskId, Status, StatusMessage, Payload) :-
+		(	retract(task_(TaskId, _, _, CreatedAt, _, TTLms, PollIntervalMs, _)) ->
+			now_iso8601(Now),
+			assertz(task_(TaskId, Status, StatusMessage, CreatedAt, Now, TTLms, PollIntervalMs, Payload))
+		;	true
+		).
+
+	task_store_result(TaskId, ResultJson) :-
+		task_update_(TaskId, completed, '', result(ResultJson)).
+
+	task_store_error(TaskId, ErrorJson) :-
+		task_update_(TaskId, failed, '', error(ErrorJson)).
+
+	task_store_input_required(TaskId, InputRequestsJson, RequestState) :-
+		task_update_(TaskId, input_required, '', input_requests(InputRequestsJson, RequestState)).
+
+	task_store_cancelled(TaskId) :-
+		task_update_(TaskId, cancelled, '', none).
+
+	task_mark_working(TaskId) :-
+		task_update_(TaskId, working, '', none).
+
+	task_set_runtime(TaskId, Application, ToolName, Functor, Arity, ArgPairs, ToolArguments, ClientCaps) :-
+		retractall(task_runtime_(TaskId, _, _, _, _, _, _, _)),
+		assertz(task_runtime_(TaskId, Application, ToolName, Functor, Arity, ArgPairs, ToolArguments, ClientCaps)).
+
+	task_get_runtime(TaskId, Application, ToolName, Functor, Arity, ArgPairs, ToolArguments, ClientCaps) :-
+		task_runtime_(TaskId, Application, ToolName, Functor, Arity, ArgPairs, ToolArguments, ClientCaps).
+
+	task_clear_tag(TaskId) :-
+		retractall(task_tag_(TaskId, _)).
+
+	% JSON rendering of a task (``resultType`` is ``task`` for the initial
+	% ``CreateTaskResult`` and ``complete`` for ``tasks/get`` responses)
+
+	build_task_json(TaskId, ResultType, Json) :-
+		task_snapshot(TaskId, Status, StatusMessage, CreatedAt, LastUpdatedAt, TTLms, PollIntervalMs, Payload),
+		ttl_json(TTLms, TTLJson),
+		Pairs0 = [taskId-TaskId, status-Status, createdAt-CreatedAt, lastUpdatedAt-LastUpdatedAt, ttlMs-TTLJson],
+		(	PollIntervalMs > 0 ->
+			Pairs1 = [pollIntervalMs-PollIntervalMs| Pairs0]
+		;	Pairs1 = Pairs0
+		),
+		(	StatusMessage == '' ->
+			Pairs2 = Pairs1
+		;	Pairs2 = [statusMessage-StatusMessage| Pairs1]
+		),
+		payload_pairs(Payload, PayloadPairs),
+		append(PayloadPairs, Pairs2, Pairs3),
+		Pairs = [resultType-ResultType| Pairs3],
+		^^pairs_to_curly(Pairs, Json).
+
+	ttl_json(TTLms, @null) :-
+		TTLms =< 0,
+		!.
+	ttl_json(TTLms, TTLms).
+
+	payload_pairs(none, []) :-
+		!.
+	payload_pairs(input_requests(InputRequestsJson, RequestState), Pairs) :-
+		!,
+		(	InputRequestsJson == {} ->
+			Pairs0 = []
+		;	Pairs0 = [inputRequests-InputRequestsJson]
+		),
+		(	RequestState == none ->
+			Pairs = Pairs0
+		;	(	atom(RequestState) ->
+				StateAtom = RequestState
+			;	write_to_atom(RequestState, StateAtom)
+			),
+			Pairs = [requestState-StateAtom| Pairs0]
+		).
+	payload_pairs(result(ResultJson), [result-ResultJson]) :-
+		!.
+	payload_pairs(error(ErrorJson), [error-ErrorJson]) :-
+		!.
+
+	build_error_object(Code, Message, {code-Code, message-MessageAtom}) :-
+		(	atom(Message) ->
+			MessageAtom = Message
+		;	write_to_atom(Message, MessageAtom)
+		).
+
+	% local, dependency-free ISO 8601 timestamp (backend wall-clock time;
+	% see os::date_time/7 portability notes for sub-second accuracy and
+	% local versus UTC time caveats)
+
+	now_iso8601(Atom) :-
+		os::date_time(Year, Month, Day, Hour, Minute, Second, _Milliseconds),
+		pad2(Month, MM),
+		pad2(Day, DD),
+		pad2(Hour, HH),
+		pad2(Minute, Mi),
+		pad2(Second, SS),
+		atomic_concat(Year, '-', A1),
+		atomic_concat(A1, MM, A2),
+		atomic_concat(A2, '-', A3),
+		atomic_concat(A3, DD, A4),
+		atomic_concat(A4, 'T', A5),
+		atomic_concat(A5, HH, A6),
+		atomic_concat(A6, ':', A7),
+		atomic_concat(A7, Mi, A8),
+		atomic_concat(A8, ':', A9),
+		atomic_concat(A9, SS, A10),
+		atomic_concat(A10, 'Z', Atom).
+
+	% Portable wall-clock Unix epoch seconds from os::date_time/7
+	% (second resolution; sufficient for TTL checks expressed in ms).
+	now_epoch_seconds(Epoch) :-
+		os::date_time(Year, Month, Day, Hour, Minute, Second, _Milliseconds),
+		date_time_to_epoch(Year, Month, Day, Hour, Minute, Second, Epoch).
+
+	% Civil Gregorian date-time to Unix epoch seconds (UTC assumption,
+	% matching the Z suffix used by now_iso8601/1).
+	date_time_to_epoch(Year, Month, Day, Hour, Minute, Second, Epoch) :-
+		% Algorithm adapted from the civil-from-days / days-from-civil
+		% pair widely used for proleptic Gregorian conversions.
+		A is (14 - Month) // 12,
+		Y is Year - A,
+		M is Month + 12 * A - 3,
+		% days since 1970-01-01
+		Days is (153 * M + 2) // 5 + Day + 365 * Y + Y // 4 - Y // 100 + Y // 400 - 719469,
+		Epoch is Days * 86400 + Hour * 3600 + Minute * 60 + Second.
+
+	pad2(N, Atom) :-
+		(	N < 10 ->
+			atomic_concat('0', N, Atom)
+		;	atomic_concat('', N, Atom)
+		).
 
 	% cache resolution
 

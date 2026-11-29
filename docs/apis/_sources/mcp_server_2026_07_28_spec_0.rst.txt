@@ -14,11 +14,11 @@ MCP 2026-07-28 protocol handler. Returns reply/1, reply_with_progress/2, subscri
 |    ``logtalk_load(mcp_server(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-11-28
+| **Version:** 1:3:0
+| **Date:** 2026-11-29
 
 | **Compilation flags:**
-|    ``static, context_switching_calls``
+|    ``static, context_switching_calls, threaded``
 
 
 | **Implements:**
@@ -28,8 +28,10 @@ MCP 2026-07-28 protocol handler. Returns reply/1, reply_with_progress/2, subscri
 | **Uses:**
 |    :ref:`json_rpc <json_rpc/0>`
 |    :ref:`list <list/0>`
+|    :ref:`os <os/0>`
 |    :ref:`term_io <term_io/0>`
 |    :ref:`user <user/0>`
+|    :ref:`uuid <uuid/0>`
 
 | **Remarks:**
 |    (none)
@@ -59,6 +61,25 @@ Stdio read/dispatch loop. Called by the stdio transport.
 |    ``run_stdio_loop(Input,Output,Options)``
 | **Mode and number of proofs:**
 |    ``run_stdio_loop(+stream,+stream,+list)`` - ``one``
+
+
+------------
+
+.. index:: run_task_round/3
+.. _mcp_server_2026_07_28_spec/0::run_task_round/3:
+
+``run_task_round/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Runs (or re-runs, after a ``tasks/update``) one round of a Tasks extension (``io.modelcontextprotocol/tasks``) background task. Public so that ``mcp_server_task_runner`` can run it asynchronously (as a qualified message send) in a new thread on backends supporting multi-threading; called in-line otherwise. Always succeeds: outcomes are recorded as task state, never thrown or failed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``run_task_round(TaskId,InputResponses,RequestState)``
+| **Mode and number of proofs:**
+|    ``run_task_round(+atom,+list,+nonvar)`` - ``one``
 
 
 ------------
@@ -198,6 +219,82 @@ Merged options for the active prepare/handle session.
 |    ``current_options_(Options)``
 | **Mode and number of proofs:**
 |    ``current_options_(-list)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: task_/8
+.. _mcp_server_2026_07_28_spec/0::task_/8:
+
+``task_/8``
+^^^^^^^^^^^
+
+Durable Tasks extension (``io.modelcontextprotocol/tasks``) record: identifier, status (``working``, ``input_required``, ``completed``, ``failed``, or ``cancelled``), status message, creation and last-update ISO 8601 timestamps, TTL in milliseconds (``0`` means unlimited), suggested poll interval in milliseconds, and a status-specific payload (``none``, ``input_requests(JsonMap, RequestState)``, ``result(Json)``, or ``error(Json)``).
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``task_(TaskId,Status,StatusMessage,CreatedAt,LastUpdatedAt,TTLms,PollIntervalMs,Payload)``
+| **Mode and number of proofs:**
+|    ``task_(?atom,?atom,?atom,?atom,?atom,?nonneg,?nonneg,?nonvar)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: task_runtime_/8
+.. _mcp_server_2026_07_28_spec/0::task_runtime_/8:
+
+``task_runtime_/8``
+^^^^^^^^^^^^^^^^^^^
+
+Resume context for a task: application object, tool name, tool predicate functor/arity, the already-parsed tool argument pairs and original curly-term arguments, and the client capabilities curly-term captured when the task was created.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``task_runtime_(TaskId,Application,ToolName,Functor,Arity,ArgPairs,ToolArguments,ClientCapabilities)``
+| **Mode and number of proofs:**
+|    ``task_runtime_(?atom,?object_identifier,?atom,?atom,?integer,?list(pair),?nonvar,?nonvar)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: task_tag_/2
+.. _mcp_server_2026_07_28_spec/0::task_tag_/2:
+
+``task_tag_/2``
+^^^^^^^^^^^^^^^
+
+Threaded call identifier tag for the currently running round thread of a task, when the backend Prolog compiler supports multi-threading.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``task_tag_(TaskId,Tag)``
+| **Mode and number of proofs:**
+|    ``task_tag_(?atom,?nonvar)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: task_created_epoch_/2
+.. _mcp_server_2026_07_28_spec/0::task_created_epoch_/2:
+
+``task_created_epoch_/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Wall-clock Unix epoch seconds at task creation, used with ``TTLms`` for lazy expiry (``0``/absent TTL means unlimited).
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``task_created_epoch_(TaskId,EpochSeconds)``
+| **Mode and number of proofs:**
+|    ``task_created_epoch_(?atom,?integer)`` - ``zero_or_one``
 
 
 ------------

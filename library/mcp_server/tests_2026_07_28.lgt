@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-11-28,
+		date is 2026-11-29,
 		comment is 'Unit tests for the MCP 2026-07-28 adapter.'
 	]).
 
@@ -40,6 +40,10 @@
 
 	:- uses(list, [
 		member/2, memberchk/2
+	]).
+
+	:- uses(os, [
+		sleep/1
 	]).
 
 	cover(mcp_server).
@@ -572,6 +576,233 @@
 		% inputRequests may be omitted when empty
 		\+ (has_pair(Result, inputRequests, R), R = {_}).
 
+	% Tasks extension (io.modelcontextprotocol/tasks)
+
+	% server/discover advertises the extension only when the application
+	% declares the ``tasks`` capability
+
+	test(mcp26_tasks_discover_extension_01, true) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026(Meta),
+		call_message(test_tasks_2026, Options, 'server/discover', {'_meta'-Meta}, 1, Outcome),
+		Outcome = reply(Response),
+		result(Response, Result),
+		has_pair(Result, capabilities, Caps),
+		has_pair(Caps, extensions, Ext),
+		has_pair(Ext, 'io.modelcontextprotocol/tasks', _),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	test(mcp26_tasks_discover_no_extension_01, true) :-
+		run_2026(
+			test_tools_2026,
+			[discover_request(1)],
+			[Response]
+		),
+		result(Response, Result),
+		has_pair(Result, capabilities, Caps),
+		(	has_pair(Caps, extensions, Ext) ->
+			\+ has_pair(Ext, 'io.modelcontextprotocol/tasks', _)
+		;	true
+		).
+
+	% a client that does not negotiate the extension cannot be serviced
+	% with a ``CreateTaskResult``
+
+	test(mcp26_tasks_missing_capability_01, true(Code == -32021)) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026(Meta),
+		call_message(
+			test_tasks_2026, Options, 'tools/call',
+			{name-add_task, arguments-{'X'-2, 'Y'-3}, '_meta'-Meta}, 1, Outcome
+		),
+		Outcome = reply(Response),
+		is_error_response(Response),
+		error_code(Response, Code),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	% a tool not covered by ``task_policy/4`` still runs synchronously even
+	% when the client negotiates the extension
+
+	test(mcp26_tasks_sync_fallback_01, true) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(
+			test_tasks_2026, Options, 'tools/call',
+			{name-echo_task, arguments-{'Input'-hi}, '_meta'-Meta}, 1, Outcome
+		),
+		Outcome = reply(Response),
+		\+ is_error_response(Response),
+		result(Response, Result),
+		has_pair(Result, resultType, complete),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	% full single-round task lifecycle: create then poll until completed
+
+	test(mcp26_tasks_create_and_complete_01, true) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(
+			test_tasks_2026, Options, 'tools/call',
+			{name-add_task, arguments-{'X'-2, 'Y'-3}, '_meta'-Meta}, 1, Outcome1
+		),
+		Outcome1 = reply(Response1),
+		\+ is_error_response(Response1),
+		result(Response1, Result1),
+		has_pair(Result1, resultType, task),
+		has_pair(Result1, taskId, TaskId),
+		has_pair(Result1, status, _),
+		has_pair(Result1, ttlMs, 5000),
+		has_pair(Result1, pollIntervalMs, 50),
+		poll_task_until_terminal(test_tasks_2026, Options, TaskId, 200, FinalResult),
+		has_pair(FinalResult, status, completed),
+		has_pair(FinalResult, result, ResultJson),
+		has_pair(ResultJson, content, [FirstItem| _]),
+		has_pair(FirstItem, text, Text),
+		assertion(sub_atom(Text, _, _, _, '5')),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	% unlimited TTL / no poll interval suggestion are reported as such
+
+	test(mcp26_tasks_unlimited_ttl_01, true) :-
+		task_test_options(test_tasks_mrtr_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(
+			test_tasks_mrtr_2026, Options, 'tools/call',
+			{name-ask_name_task, arguments-{}, '_meta'-Meta}, 1, Outcome1
+		),
+		Outcome1 = reply(Response1),
+		result(Response1, Result1),
+		has_pair(Result1, ttlMs, @null),
+		\+ has_pair(Result1, pollIntervalMs, _),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	% a task combined with MRTR surfaces ``inputRequests`` via ``tasks/get``
+	% and is advanced using ``tasks/update``
+
+	test(mcp26_tasks_mrtr_flow_01, true) :-
+		task_test_options(test_tasks_mrtr_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(
+			test_tasks_mrtr_2026, Options, 'tools/call',
+			{name-ask_name_task, arguments-{}, '_meta'-Meta}, 1, Outcome1
+		),
+		Outcome1 = reply(Response1),
+		result(Response1, Result1),
+		has_pair(Result1, taskId, TaskId),
+		poll_task_until_status(test_tasks_mrtr_2026, Options, TaskId, input_required, 200, InputRequiredResult),
+		has_pair(InputRequiredResult, inputRequests, InputRequests),
+		InputRequests \== {},
+		call_message(
+			test_tasks_mrtr_2026, Options, 'tasks/update',
+			{taskId-TaskId, inputResponses-{name_key-{action-accept, content-{name-'Ada'}}}, '_meta'-Meta},
+			2, Outcome2
+		),
+		Outcome2 = reply(Response2),
+		\+ is_error_response(Response2),
+		poll_task_until_terminal(test_tasks_mrtr_2026, Options, TaskId, 200, FinalResult),
+		has_pair(FinalResult, status, completed),
+		has_pair(FinalResult, result, ResultJson),
+		has_pair(ResultJson, content, [FirstItem| _]),
+		has_pair(FirstItem, text, Text),
+		assertion(sub_atom(Text, _, _, _, 'Ada')),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	% a task awaiting input can be cancelled
+
+	test(mcp26_tasks_cancel_01, true) :-
+		task_test_options(test_tasks_mrtr_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(
+			test_tasks_mrtr_2026, Options, 'tools/call',
+			{name-ask_name_task, arguments-{}, '_meta'-Meta}, 1, Outcome1
+		),
+		Outcome1 = reply(Response1),
+		result(Response1, Result1),
+		has_pair(Result1, taskId, TaskId),
+		poll_task_until_status(test_tasks_mrtr_2026, Options, TaskId, input_required, 200, _),
+		call_message(
+			test_tasks_mrtr_2026, Options, 'tasks/cancel',
+			{taskId-TaskId, '_meta'-Meta}, 2, Outcome2
+		),
+		Outcome2 = reply(Response2),
+		\+ is_error_response(Response2),
+		call_message(
+			test_tasks_mrtr_2026, Options, 'tasks/get',
+			{taskId-TaskId, '_meta'-Meta}, 3, Outcome3
+		),
+		Outcome3 = reply(Response3),
+		result(Response3, Result3),
+		has_pair(Result3, status, cancelled),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	% error handling
+
+	test(mcp26_tasks_get_unknown_task_01, true(Code == -32602)) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(test_tasks_2026, Options, 'tasks/get', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
+		Outcome = reply(Response),
+		is_error_response(Response),
+		error_code(Response, Code),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	test(mcp26_tasks_get_missing_taskid_01, true(Code == -32602)) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(test_tasks_2026, Options, 'tasks/get', {'_meta'-Meta}, 1, Outcome),
+		Outcome = reply(Response),
+		is_error_response(Response),
+		error_code(Response, Code),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	test(mcp26_tasks_get_missing_capability_01, true(Code == -32021)) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026(Meta),
+		call_message(test_tasks_2026, Options, 'tasks/get', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
+		Outcome = reply(Response),
+		is_error_response(Response),
+		error_code(Response, Code),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	test(mcp26_tasks_method_not_found_01, true(Code == -32601)) :-
+		task_test_options(test_tools_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(test_tools_2026, Options, 'tasks/get', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
+		Outcome = reply(Response),
+		is_error_response(Response),
+		error_code(Response, Code),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	test(mcp26_tasks_update_unknown_task_01, true(Code == -32602)) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(
+			test_tasks_2026, Options, 'tasks/update',
+			{taskId-no_such_task, inputResponses-{}, '_meta'-Meta}, 1, Outcome
+		),
+		Outcome = reply(Response),
+		is_error_response(Response),
+		error_code(Response, Code),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	test(mcp26_tasks_update_missing_fields_01, true(Code == -32602)) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(test_tasks_2026, Options, 'tasks/update', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
+		Outcome = reply(Response),
+		is_error_response(Response),
+		error_code(Response, Code),
+		mcp_server_2026_07_28_spec::cleanup.
+
+	test(mcp26_tasks_cancel_unknown_task_01, true(Code == -32602)) :-
+		task_test_options(test_tasks_2026, Options),
+		meta_2026_tasks(Meta),
+		call_message(test_tasks_2026, Options, 'tasks/cancel', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
+		Outcome = reply(Response),
+		is_error_response(Response),
+		error_code(Response, Code),
+		mcp_server_2026_07_28_spec::cleanup.
+
 	% auxiliary predicates
 
 	% run exchanges against the 2026 adapter
@@ -631,6 +862,62 @@
 			'io.modelcontextprotocol/clientCapabilities'-{tools-{}, elicitation-{}},
 			'io.modelcontextprotocol/clientInfo'-{name-test, version-'1.0'}
 		}.
+
+	% Tasks extension test helpers: ``call_message/6`` issues one request
+	% directly (bypassing the stdio file-based harness, which cannot react
+	% to a server-generated ``taskId`` mid-sequence) while preserving task
+	% state across calls (only an explicit ``cleanup`` wipes it).
+
+	call_message(Application, Options, Method, Params, Id, Outcome) :-
+		mcp_server_2026_07_28_spec::prepare(Application, Options),
+		request(Method, Params, Id, Message),
+		mcp_server_2026_07_28_spec::handle_message(Message, Options, Outcome).
+
+	task_test_options(Application, Options) :-
+		(	conforms_to_protocol(Application, mcp_tool_protocol),
+			Application::capabilities(Capabilities) ->
+			true
+		;	Capabilities = []
+		),
+		Options = [
+			application(Application),
+			application_capabilities(Capabilities),
+			server_name('tasks-test'),
+			server_version('1.0.0'),
+			server_title('Tasks test'),
+			cache_ttl(0),
+			cache_scope(private)
+		].
+
+	meta_2026_tasks(Meta) :-
+		Meta = {
+			'io.modelcontextprotocol/protocolVersion'-'2026-07-28',
+			'io.modelcontextprotocol/clientCapabilities'-{
+				tools-{},
+				elicitation-{},
+				extensions-{'io.modelcontextprotocol/tasks'-{}}
+			}
+		}.
+
+	poll_task_until_terminal(Application, Options, TaskId, Tries, FinalResult) :-
+		poll_task_until(Application, Options, TaskId, [completed, failed, cancelled], Tries, FinalResult).
+
+	poll_task_until_status(Application, Options, TaskId, Status, Tries, FinalResult) :-
+		poll_task_until(Application, Options, TaskId, [Status], Tries, FinalResult).
+
+	poll_task_until(Application, Options, TaskId, StopStatuses, Tries, FinalResult) :-
+		Tries > 0,
+		meta_2026_tasks(Meta),
+		call_message(Application, Options, 'tasks/get', {taskId-TaskId, '_meta'-Meta}, 99, Outcome),
+		Outcome = reply(Response),
+		result(Response, Result),
+		has_pair(Result, status, Status),
+		(	member(Status, StopStatuses) ->
+			FinalResult = Result
+		;	sleep(0.01),
+			Tries1 is Tries - 1,
+			poll_task_until(Application, Options, TaskId, StopStatuses, Tries1, FinalResult)
+		).
 
 	error_message_atom(Response, Message) :-
 		has_pair(Response, error, Error),
