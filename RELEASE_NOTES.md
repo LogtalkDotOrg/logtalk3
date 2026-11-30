@@ -54,6 +54,10 @@ or a portable reference counter written in Logtalk.
 * ADDED: Support to the `linear_programming` library to use the CBC, GLPK,
 HiGHS, and SCIP solvers via their CLI interface.
 
+* IMPROVED: The `mcp_server` library now uses tool predicate declarations with
+an `info` directive `arguments` key to set the argument descriptions that are
+advertised by `tools/list` responses.
+
 * IMPROVED: The error-checking of the `asp`, `minizinc`, `omt`,  `otp`,
 `problog`, `sat`, `smt`, and `souffle` libraries.
 

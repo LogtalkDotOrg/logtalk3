@@ -23,9 +23,9 @@
 	extends(options)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-11-28,
+		date is 2026-11-30,
 		comment is 'Common predicates for MCP servers: tool/prompt/resource descriptor conversion, completion request handling, schema derivation from ``info/2`` and ``mode/2`` directives, auto-dispatch, canonical complete-result terms, curly-term predicates, and MCP Apps (``_meta.ui``) metadata.'
 	]).
 
@@ -229,7 +229,8 @@
 
 	tool_input_schema(Application, Functor, Arity, InputSchema) :-
 		tool_argument_names_and_modes(Application, Functor, Arity, ArgNames, ModeArgs),
-		build_schema_properties(ArgNames, ModeArgs, 1, Properties, Required),
+		tool_argument_descriptions(Application, Functor, Arity, ArgNames, Descriptions),
+		build_schema_properties(ArgNames, Descriptions, ModeArgs, 1, Properties, Required),
 		(	Properties == [] ->
 			InputSchema = {type-object, properties-{}}
 		;	pairs_to_curly(Properties, PropertiesCurly),
@@ -260,6 +261,27 @@
 		;	length(ModeArgs, Arity),
 			fill_default_modes(Arity, ModeArgs)
 		).
+
+	tool_argument_descriptions(Application, Functor, Arity, ArgNames, Descriptions) :-
+		functor(Head, Functor, Arity),
+		(	Application::predicate_property(Head, info(InfoPairs)),
+			info_pair_value(InfoPairs, arguments, Arguments) ->
+			descriptions_for_arguments(ArgNames, Arguments, Descriptions)
+		;	length(Descriptions, Arity),
+			fill_empty(Descriptions)
+		).
+
+	descriptions_for_arguments([], _, []).
+	descriptions_for_arguments([Name| Names], Arguments, [Description| Descriptions]) :-
+		(	memberchk(Name-Description, Arguments) ->
+			true
+		;	Description = ''
+		),
+		descriptions_for_arguments(Names, Arguments, Descriptions).
+
+	fill_empty([]).
+	fill_empty([''| Descriptions]) :-
+		fill_empty(Descriptions).
 
 	% prompt descriptors
 
@@ -693,17 +715,17 @@
 	is_output_mode(-).
 	is_output_mode(--).
 
-	build_schema_properties([], [], _, [], []).
-	build_schema_properties([Name| Names], [Mode| Modes], N, Properties, Required) :-
+	build_schema_properties([], [], [], _, [], []).
+	build_schema_properties([Name| Names], [Description| Descriptions], [Mode| Modes], N, Properties, Required) :-
 		N1 is N + 1,
 		(	is_input_mode(Mode) ->
 			mode_to_json_type(Mode, JsonType),
-			Properties = [Name-{type-JsonType}| RestProperties],
+			Properties = [Name-{type-JsonType, description-Description}| RestProperties],
 			Required = [Name| RestRequired]
 		;	Properties = RestProperties,
 			Required = RestRequired
 		),
-		build_schema_properties(Names, Modes, N1, RestProperties, RestRequired).
+		build_schema_properties(Names, Descriptions, Modes, N1, RestProperties, RestRequired).
 
 	build_output_schema_properties([], [], _, [], []).
 	build_output_schema_properties([Name| Names], [Mode| Modes], N, Properties, Required) :-

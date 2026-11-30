@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-11-29,
+		date is 2026-11-30,
 		comment is 'Unit tests for the MCP 2026-07-28 adapter.'
 	]).
 
@@ -144,6 +144,14 @@
 		has_pair(Result, resultType, complete),
 		has_pair(Result, tools, Tools),
 		Tools = [_| _],
+		once((
+			member(EchoTool, Tools),
+			has_pair(EchoTool, name, echo),
+			has_pair(EchoTool, inputSchema, EchoInputSchema),
+			has_pair(EchoInputSchema, properties, EchoProperties),
+			has_pair(EchoProperties, 'Input', InputProperty),
+			has_pair(InputProperty, description, '')
+		)),
 		has_pair(Result, ttlMs, 1000),
 		has_pair(Result, cacheScope, private).
 
