@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default library paths
-%  Last updated on November 28, 2026
+%  Last updated on November 29, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -485,8 +485,9 @@ logtalk_library_path(debug_hooks, examples('debug_hooks/')).
 logtalk_library_path(defaulty, examples('defaulty/')).
 logtalk_library_path(delegates, examples('delegates/')).
 logtalk_library_path(design_patterns, examples('design_patterns/')).
-logtalk_library_path(document_converter, examples('document_converter/')).
+logtalk_library_path(diagrams_mcp, examples('diagrams_mcp/')).
 logtalk_library_path(diamonds, examples('diamonds/')).
+logtalk_library_path(document_converter, examples('document_converter/')).
 logtalk_library_path(dynpred, examples('dynpred/')).
 logtalk_library_path(ebench, engines('ebench/')).
 logtalk_library_path(eclipse_tests_dsl, examples('eclipse_tests_dsl/')).

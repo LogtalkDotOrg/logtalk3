@@ -251,6 +251,10 @@ Follows a short description of each included example (in alphabetical order):
 	sample implementation of common object-oriented behavioral,
 	creational, and structural design patterns
 
+- `diagrams_mcp`  
+    example illustrating the `mcp_server` library support for MCP servers
+    making tasks available
+
 - `diamonds`  
 	examples of problems and solutions for the "diamond problem"
 	(multi-inheritance conflicts and ambiguities)

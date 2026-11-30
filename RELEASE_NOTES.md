@@ -98,6 +98,9 @@ Examples
 * ADDED: New `eggs_mcp` example illustrating the `mcp_server` library support
 for serving skills.
 
+* ADDED: New `diagrams_mcp` example illustrating the `mcp_server` library
+support for tasks.
+
 * FIXED: The `around_methods`, `books`, `hailstone`, `hello_world`,
 `localizations`, `patches`, and `slides` example tests for Trealla Prolog
 running on Windows.
