@@ -43,6 +43,7 @@
 		mcp_multiround_protocol,
 		mcp_cache_protocol,
 		mcp_task_protocol,
+		mcp_event_protocol,
 		mcp_ui_protocol,
 		mcp_server_transport_protocol,
 		mcp_server_spec_protocol,

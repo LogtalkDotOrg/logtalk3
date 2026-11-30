@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
 		date is 2026-11-30,
 		comment is 'Unit tests for the MCP 2026-07-28 adapter.'
@@ -540,23 +540,21 @@
 
 	% invalid: empty inputRequests and requestState = none → -32603
 
-	test(mrtr_validation_empty_requests_and_none_state_01, true) :-
+	test(mrtr_validation_empty_requests_and_none_state_01, deterministic(sub_atom(Message, _, _, _, 'inputRequests'))) :-
 		call_tools_call(bad_empty, {}, Outcome),
 		Outcome = reply(Response),
 		is_error_response(Response),
 		error_code(Response, -32603),
-		error_message_atom(Response, Message),
-		assertion(sub_atom(Message, _, _, _, 'inputRequests')).
+		error_message_atom(Response, Message).
 
 	% invalid: duplicate keys → -32603
 
-	test(mrtr_validation_duplicate_keys_01, true) :-
+	test(mrtr_validation_duplicate_keys_01, deterministic(sub_atom(Message, _, _, _, 'duplicate'))) :-
 		call_tools_call(bad_duplicate_keys, {}, Outcome),
 		Outcome = reply(Response),
 		is_error_response(Response),
 		error_code(Response, -32603),
-		error_message_atom(Response, Message),
-		assertion(sub_atom(Message, _, _, _, 'duplicate')).
+		error_message_atom(Response, Message).
 
 	% valid: nonempty inputRequests + state → resultType input_required
 
@@ -616,7 +614,7 @@
 	% a client that does not negotiate the extension cannot be serviced
 	% with a ``CreateTaskResult``
 
-	test(mcp26_tasks_missing_capability_01, true(Code == -32021)) :-
+	test(mcp26_tasks_missing_capability_01, deterministic(Code == -32021)) :-
 		task_test_options(test_tasks_2026, Options),
 		meta_2026(Meta),
 		call_message(
@@ -745,7 +743,7 @@
 
 	% error handling
 
-	test(mcp26_tasks_get_unknown_task_01, true(Code == -32602)) :-
+	test(mcp26_tasks_get_unknown_task_01, deterministic(Code == -32602)) :-
 		task_test_options(test_tasks_2026, Options),
 		meta_2026_tasks(Meta),
 		call_message(test_tasks_2026, Options, 'tasks/get', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
@@ -754,7 +752,7 @@
 		error_code(Response, Code),
 		mcp_server_2026_07_28_spec::cleanup.
 
-	test(mcp26_tasks_get_missing_taskid_01, true(Code == -32602)) :-
+	test(mcp26_tasks_get_missing_taskid_01, deterministic(Code == -32602)) :-
 		task_test_options(test_tasks_2026, Options),
 		meta_2026_tasks(Meta),
 		call_message(test_tasks_2026, Options, 'tasks/get', {'_meta'-Meta}, 1, Outcome),
@@ -763,7 +761,7 @@
 		error_code(Response, Code),
 		mcp_server_2026_07_28_spec::cleanup.
 
-	test(mcp26_tasks_get_missing_capability_01, true(Code == -32021)) :-
+	test(mcp26_tasks_get_missing_capability_01, deterministic(Code == -32021)) :-
 		task_test_options(test_tasks_2026, Options),
 		meta_2026(Meta),
 		call_message(test_tasks_2026, Options, 'tasks/get', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
@@ -772,7 +770,7 @@
 		error_code(Response, Code),
 		mcp_server_2026_07_28_spec::cleanup.
 
-	test(mcp26_tasks_method_not_found_01, true(Code == -32601)) :-
+	test(mcp26_tasks_method_not_found_01, deterministic(Code == -32601)) :-
 		task_test_options(test_tools_2026, Options),
 		meta_2026_tasks(Meta),
 		call_message(test_tools_2026, Options, 'tasks/get', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
@@ -781,7 +779,7 @@
 		error_code(Response, Code),
 		mcp_server_2026_07_28_spec::cleanup.
 
-	test(mcp26_tasks_update_unknown_task_01, true(Code == -32602)) :-
+	test(mcp26_tasks_update_unknown_task_01, deterministic(Code == -32602)) :-
 		task_test_options(test_tasks_2026, Options),
 		meta_2026_tasks(Meta),
 		call_message(
@@ -793,7 +791,7 @@
 		error_code(Response, Code),
 		mcp_server_2026_07_28_spec::cleanup.
 
-	test(mcp26_tasks_update_missing_fields_01, true(Code == -32602)) :-
+	test(mcp26_tasks_update_missing_fields_01, deterministic(Code == -32602)) :-
 		task_test_options(test_tasks_2026, Options),
 		meta_2026_tasks(Meta),
 		call_message(test_tasks_2026, Options, 'tasks/update', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
@@ -802,7 +800,7 @@
 		error_code(Response, Code),
 		mcp_server_2026_07_28_spec::cleanup.
 
-	test(mcp26_tasks_cancel_unknown_task_01, true(Code == -32602)) :-
+	test(mcp26_tasks_cancel_unknown_task_01, deterministic(Code == -32602)) :-
 		task_test_options(test_tasks_2026, Options),
 		meta_2026_tasks(Meta),
 		call_message(test_tasks_2026, Options, 'tasks/cancel', {taskId-no_such_task, '_meta'-Meta}, 1, Outcome),
@@ -810,6 +808,111 @@
 		is_error_response(Response),
 		error_code(Response, Code),
 		mcp_server_2026_07_28_spec::cleanup.
+
+
+	% Events extension (poll delivery)
+
+	test(mcp26_events_discover_extension_01, true) :-
+		run_2026(
+			test_events_2026,
+			[discover_request(1)],
+			[Response]
+		),
+		result(Response, Result),
+		has_pair(Result, capabilities, Caps),
+		has_pair(Caps, extensions, Ext),
+		has_pair(Ext, 'io.modelcontextprotocol/events', _).
+
+	test(mcp26_events_list_01, true) :-
+		run_2026(
+			test_events_2026,
+			[events_list_request(1)],
+			[Response]
+		),
+		is_response(Response),
+		result(Response, Result),
+		has_pair(Result, resultType, complete),
+		has_pair(Result, events, Events),
+		Events = [Event| _],
+		has_pair(Event, name, 'email.received'),
+		has_pair(Event, delivery, [poll]),
+		has_pair(Event, inputSchema, _),
+		has_pair(Event, payloadSchema, _),
+		has_pair(Result, ttlMs, 60000),
+		has_pair(Result, cacheScope, public).
+
+	test(mcp26_events_list_method_not_found_01, deterministic(Code == -32601)) :-
+		run_2026(
+			test_tools_2026,
+			[events_list_request(1)],
+			[Response]
+		),
+		is_error_response(Response),
+		error_code(Response, Code).
+
+	test(mcp26_events_poll_start_from_now_01, true) :-
+		run_2026(
+			test_events_2026,
+			[events_poll_request('noop.tick', {}, @null, 1)],
+			[Response]
+		),
+		is_response(Response),
+		result(Response, Result),
+		has_pair(Result, resultType, complete),
+		has_pair(Result, events, []),
+		has_pair(Result, cursor, next_0),
+		has_pair(Result, truncated, @false),
+		has_pair(Result, hasMore, @false),
+		has_pair(Result, nextPollMs, 1000).
+
+	test(mcp26_events_poll_batch_01, true) :-
+		run_2026(
+			test_events_2026,
+			[events_poll_request('email.received', {from-'alice@example.com'}, 'cursor_0', 1)],
+			[Response]
+		),
+		is_response(Response),
+		result(Response, Result),
+		has_pair(Result, events, [E1, E2]),
+		has_pair(E1, eventId, 'evt_001'),
+		has_pair(E1, name, 'email.received'),
+		has_pair(E1, data, Data1),
+		has_pair(Data1, from, 'alice@example.com'),
+		has_pair(E2, eventId, 'evt_002'),
+		has_pair(Result, cursor, 'cursor_2'),
+		has_pair(Result, hasMore, @false),
+		has_pair(Result, nextPollMs, 500).
+
+	test(mcp26_events_poll_max_events_01, true) :-
+		run_2026(
+			test_events_2026,
+			[events_poll_request('email.received', {}, 'cursor_0', 1, 1)],
+			[Response]
+		),
+		is_response(Response),
+		result(Response, Result),
+		has_pair(Result, events, [E1]),
+		has_pair(E1, eventId, 'evt_001'),
+		has_pair(Result, hasMore, @true),
+		has_pair(Result, cursor, 'cursor_1').
+
+	test(mcp26_events_poll_unknown_01, deterministic(Code == -32602)) :-
+		run_2026(
+			test_events_2026,
+			[events_poll_request('missing.event', {}, @null, 1)],
+			[Response]
+		),
+		is_error_response(Response),
+		error_code(Response, Code).
+
+	test(mcp26_events_poll_missing_name_01, deterministic(Code == -32602)) :-
+		run_2026(
+			test_events_2026,
+			[events_poll_missing_name(1)],
+			[Response]
+		),
+		is_error_response(Response),
+		error_code(Response, Code).
 
 	% auxiliary predicates
 
@@ -1013,6 +1116,24 @@
 	spec_to_message(unknown_method_request(Id), Message) :-
 		meta_2026(Meta),
 		request(totally_unknown, {'_meta'-Meta}, Id, Message).
+	spec_to_message(events_list_request(Id), Message) :-
+		meta_2026(Meta),
+		request('events/list', {'_meta'-Meta}, Id, Message).
+	spec_to_message(events_poll_request(Name, Args, Cursor, Id), Message) :-
+		meta_2026(Meta),
+		request('events/poll', {name-Name, arguments-Args, cursor-Cursor, '_meta'-Meta}, Id, Message).
+	spec_to_message(events_poll_request(Name, Args, Cursor, MaxEvents, Id), Message) :-
+		meta_2026(Meta),
+		request('events/poll', {
+			name-Name,
+			arguments-Args,
+			cursor-Cursor,
+			maxEvents-MaxEvents,
+			'_meta'-Meta
+		}, Id, Message).
+	spec_to_message(events_poll_missing_name(Id), Message) :-
+		meta_2026(Meta),
+		request('events/poll', {arguments-{}, cursor- @null, '_meta'-Meta}, Id, Message).
 
 	% curly-term predicates
 

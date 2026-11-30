@@ -74,6 +74,27 @@
 		argnames is ['Descriptor', 'Skill']
 	]).
 
+	:- protected(event_descriptors_to_json/2).
+	:- mode(event_descriptors_to_json(+list, -list), one_or_error).
+	:- info(event_descriptors_to_json/2, [
+		comment is 'Converts event type descriptors into Events extension JSON objects. Only the ``poll`` delivery mode is advertised by this library.',
+		argnames is ['Descriptors', 'Events']
+	]).
+
+	:- protected(event_descriptor_to_json/2).
+	:- mode(event_descriptor_to_json(+compound, -compound), one_or_error).
+	:- info(event_descriptor_to_json/2, [
+		comment is 'Converts one event type descriptor into an Events extension JSON object.',
+		argnames is ['Descriptor', 'Event']
+	]).
+
+	:- protected(event_occurrences_to_json/2).
+	:- mode(event_occurrences_to_json(+list, -list), one).
+	:- info(event_occurrences_to_json/2, [
+		comment is 'Converts ``event_occurrence/4`` and ``event_occurrence/5`` terms into Events extension occurrence JSON objects.',
+		argnames is ['Occurrences', 'Events']
+	]).
+
 	:- protected(application_resource_template_uri/2).
 	:- mode(application_resource_template_uri(+object_identifier, +atom), zero_or_one).
 	:- info(application_resource_template_uri/2, [
@@ -453,6 +474,64 @@
 		;	Code >= 97, Code =< 102
 		),
 		sha256_hex_codes(Codes).
+
+	% Events extension descriptors (poll delivery only)
+
+	event_descriptors_to_json([], []).
+	event_descriptors_to_json([Descriptor| Descriptors], [JsonEvent| JsonEvents]) :-
+		event_descriptor_to_json(Descriptor, JsonEvent),
+		event_descriptors_to_json(Descriptors, JsonEvents).
+
+	event_descriptor_to_json(event(Name, Description, _Delivery, InputSchema, PayloadSchema), JsonEvent) :-
+		!,
+		atom(Name), Name \== '',
+		atom(Description),
+		JsonEvent = {
+			name-Name,
+			description-Description,
+			delivery-[poll],
+			inputSchema-InputSchema,
+			payloadSchema-PayloadSchema
+		}.
+	event_descriptor_to_json(event(Name, Description, _Delivery, InputSchema, PayloadSchema, Meta), JsonEvent) :-
+		!,
+		atom(Name), Name \== '',
+		atom(Description),
+		JsonEvent = {
+			name-Name,
+			description-Description,
+			delivery-[poll],
+			inputSchema-InputSchema,
+			payloadSchema-PayloadSchema,
+			'_meta'-Meta
+		}.
+	event_descriptor_to_json(Descriptor, _) :-
+		domain_error(mcp_event_descriptor, Descriptor).
+
+	event_occurrences_to_json([], []).
+	event_occurrences_to_json([Occurrence| Occurrences], [Json| JsonEvents]) :-
+		event_occurrence_to_json(Occurrence, Json),
+		event_occurrences_to_json(Occurrences, JsonEvents).
+
+	event_occurrence_to_json(event_occurrence(EventId, Name, Timestamp, Data), Json) :-
+		!,
+		Json = {
+			eventId-EventId,
+			name-Name,
+			timestamp-Timestamp,
+			data-Data
+		}.
+	event_occurrence_to_json(event_occurrence(EventId, Name, Timestamp, Data, Meta), Json) :-
+		!,
+		Json = {
+			eventId-EventId,
+			name-Name,
+			timestamp-Timestamp,
+			data-Data,
+			'_meta'-Meta
+		}.
+	event_occurrence_to_json(Occurrence, _) :-
+		domain_error(mcp_event_occurrence, Occurrence).
 
 	application_resource_template_uri(Application, URI) :-
 		Application::resource_templates(ResourceTemplateDescriptors),

@@ -37,6 +37,9 @@ internal predicate to also expand paths that are just an environment variable.
 Library
 -------
 
+* ADDED: Support for the MCP Events extension to the `mcp_server` library
+2026-07-28 spec via a new `mcp_event_protocol` protocol.
+
 * ADDED: Support for the MCP Skills extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_skill_protocol` protocol.
 

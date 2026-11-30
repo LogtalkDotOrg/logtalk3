@@ -163,6 +163,63 @@ Converts one skill descriptor into a Skills extension JSON object.
 
 ------------
 
+.. index:: event_descriptors_to_json/2
+.. _mcp_server_application/0::event_descriptors_to_json/2:
+
+``event_descriptors_to_json/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts event type descriptors into Events extension JSON objects. Only the ``poll`` delivery mode is advertised by this library.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``event_descriptors_to_json(Descriptors,Events)``
+| **Mode and number of proofs:**
+|    ``event_descriptors_to_json(+list,-list)`` - ``one_or_error``
+
+
+------------
+
+.. index:: event_descriptor_to_json/2
+.. _mcp_server_application/0::event_descriptor_to_json/2:
+
+``event_descriptor_to_json/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts one event type descriptor into an Events extension JSON object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``event_descriptor_to_json(Descriptor,Event)``
+| **Mode and number of proofs:**
+|    ``event_descriptor_to_json(+compound,-compound)`` - ``one_or_error``
+
+
+------------
+
+.. index:: event_occurrences_to_json/2
+.. _mcp_server_application/0::event_occurrences_to_json/2:
+
+``event_occurrences_to_json/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts ``event_occurrence/4`` and ``event_occurrence/5`` terms into Events extension occurrence JSON objects.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``event_occurrences_to_json(Occurrences,Events)``
+| **Mode and number of proofs:**
+|    ``event_occurrences_to_json(+list,-list)`` - ``one``
+
+
+------------
+
 .. index:: application_resource_template_uri/2
 .. _mcp_server_application/0::application_resource_template_uri/2:
 

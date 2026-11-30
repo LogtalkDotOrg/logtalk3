@@ -312,10 +312,16 @@
 <li class="toctree-l4"><a class="reference internal" href="#not-implemented-from-the-tasks-extension-spec">Not implemented from the Tasks extension spec</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#events-extension-2026-07-28-spec-poll-delivery-only">Events extension (2026-07-28 spec, poll delivery only)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#enabling-events">Enabling events</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#poll-semantics">Poll semantics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#not-implemented-from-the-events-extension">Not implemented from the Events extension</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#prompts">Prompts</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#completions">Completions</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#resources">Resources</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#skills-2026-07-28-spec">Skills (2026-07-28 spec)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#skills-extension-2026-07-28-spec">Skills extension (2026-07-28 spec)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#mcp-client-configuration">MCP client configuration</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#error-handling">Error handling</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#spec">2025-06-18 spec</a></li>
@@ -331,6 +337,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#mcp-multiround-protocol-2026-07-28"><code class="docutils literal notranslate"><span class="pre">mcp_multiround_protocol</span></code> (2026-07-28)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mcp-cache-protocol-2026-07-28"><code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> (2026-07-28)</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#mcp-task-protocol-2026-07-28-tasks-extension"><code class="docutils literal notranslate"><span class="pre">mcp_task_protocol</span></code> (2026-07-28, Tasks extension)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mcp-event-protocol-2026-07-28-events-extension-poll-mode"><code class="docutils literal notranslate"><span class="pre">mcp_event_protocol</span></code> (2026-07-28, Events extension, poll mode)</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#supported-mcp-methods-per-spec">Supported MCP methods per spec</a><ul>
@@ -548,9 +555,9 @@ HTTP test sets.</p>
 <p>For live tests, you can use e.g. MCPJam, Postman, or VSCode as clients.
 These and other tools usually provide reliable support for the 2025
 family specs and the stdio transport. For the 2026-07-28 spec and the
-Streamable HTTP transport, support is currently more flaky but expected
-to evolve as implementations mature. Use preferably the latest versions
-of the clients for testing.</p>
+Streamable HTTP transport, client support is currently more flaky but
+expected to evolve as implementations mature. Use preferably the latest
+versions of the clients for testing.</p>
 </section>
 <section id="architecture">
 <h2>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h2>
@@ -569,8 +576,8 @@ enriched enum / form schemas (SEP-1330). Spec object:
 <code class="docutils literal notranslate"><span class="pre">mcp_server_2025_06_18_spec</span></code>).</p></li>
 <li><p><strong>2026-07-28</strong> - discovery, tools/prompts/resources/completions,
 Skills, multi-round tool results (MRTR), caching, progress,
-subscriptions, cancellation, Tasks. Spec object:
-<code class="docutils literal notranslate"><span class="pre">mcp_server_2026_07_28_spec</span></code>.</p></li>
+subscriptions, cancellation, Tasks, Events (poll delivery). Spec
+object: <code class="docutils literal notranslate"><span class="pre">mcp_server_2026_07_28_spec</span></code>.</p></li>
 </ul>
 <p>The stdio transport is implemented by the <code class="docutils literal notranslate"><span class="pre">mcp_server_stdio_transport</span></code>
 object. The Streamable HTTP transport is implemented by the
@@ -589,6 +596,7 @@ subscription fan-out via <code class="docutils literal notranslate"><span class=
 <li><p><a class="reference external" href="https://modelcontextprotocol.io/specification/2025-11-25">https://modelcontextprotocol.io/specification/2025-11-25</a></p></li>
 <li><p><a class="reference external" href="https://modelcontextprotocol.io/specification/2026-07-28">https://modelcontextprotocol.io/specification/2026-07-28</a></p></li>
 <li><p><a class="reference external" href="https://modelcontextprotocol.io/extensions/tasks/overview">https://modelcontextprotocol.io/extensions/tasks/overview</a></p></li>
+<li><p><a class="reference external" href="https://modelcontextprotocol.io/extensions/events/overview">https://modelcontextprotocol.io/extensions/events/overview</a></p></li>
 </ul>
 <p>The library uses the <code class="docutils literal notranslate"><span class="pre">json_rpc</span></code> library for JSON-RPC 2.0 message
 handling.</p>
@@ -619,6 +627,7 @@ executed synchronously, on backends without multi-threading support.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_multiround_protocol</span></code> (2026 MRTR)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> (2026 cache policy)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mcp_task_protocol</span></code> (2026 Tasks extension)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mcp_event_protocol</span></code> (2026 Events extension, poll mode)</p></li>
 </ul>
 <p>An application object is only required to implement protocols for the
 features it provides.</p>
@@ -923,7 +932,7 @@ transport, and TLS credential consistency when opening the listener.</p>
 <h2>OAuth protection<a class="headerlink" href="#oauth-protection" title="Link to this heading"></a></h2>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">oauth/4</span></code> option to protect all requests to a Streamable HTTP
 MCP server. OAuth is supported for all three MCP spec versions. It is
-not supported by the stdio transport.</p>
+not supported by the stdio transport. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> mcp_server<span class="o">::</span>start(<span class="s">&#39;my-server&#39;</span>, my_tools, [
         spec(<span class="s">&#39;2026-07-28&#39;</span>),
         transport(streamable_http),
@@ -1073,7 +1082,8 @@ if it throws an exception, the exception is returned as the tool error.</p>
 <section id="overriding-input-output-schemas">
 <h3>Overriding input/output schemas<a class="headerlink" href="#overriding-input-output-schemas" title="Link to this heading"></a></h3>
 <p>Tools can override an inferred input or output schema by defining
-<code class="docutils literal notranslate"><span class="pre">input_schema/2</span></code> or <code class="docutils literal notranslate"><span class="pre">output_schema/2</span></code> in their application object:</p>
+<code class="docutils literal notranslate"><span class="pre">input_schema/2</span></code> or <code class="docutils literal notranslate"><span class="pre">output_schema/2</span></code> in their application object.
+For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>input_schema(factorial, <span class="k">{</span>
     type<span class="o">-</span>object,
     properties<span class="o">-</span><span class="k">{</span><span class="s">&#39;N&#39;</span><span class="o">-</span><span class="k">{</span>type<span class="o">-</span>integer<span class="k">}}</span>, required<span class="o">-</span>[<span class="s">&#39;N&#39;</span>]
@@ -1091,7 +1101,7 @@ fields.</p>
 extension key <code class="docutils literal notranslate"><span class="pre">x-mcp-header</span></code> (SEP-2243). When present, conforming
 clients mirror that argument into an HTTP header <code class="docutils literal notranslate"><span class="pre">Mcp-Param-{suffix}</span></code>
 on <code class="docutils literal notranslate"><span class="pre">tools/call</span></code>. The value must be a non-empty atom; the property
-should be a top-level string, integer, or boolean. Example:</p>
+should be a top-level string, integer, or boolean. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>input_schema(execute_sql, <span class="k">{</span>
     type<span class="o">-</span>object,
     properties<span class="o">-</span><span class="k">{</span>
@@ -1144,8 +1154,7 @@ explicit content items</p></li>
 <code class="docutils literal notranslate"><span class="pre">resource_link/2</span></code>, <code class="docutils literal notranslate"><span class="pre">resource_link/4</span></code>)</p></li>
 </ul>
 <p>The <code class="docutils literal notranslate"><span class="pre">StructuredContent</span></code> argument must be a curly-term matching the
-schema.</p>
-<p>For example:</p>
+schema. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>tool_call(factorial, <span class="nv">Arguments</span>, <span class="nv">Result</span>) <span class="o">:-</span>
     member(<span class="s">&#39;N&#39;</span><span class="o">-</span><span class="nv">N</span>, <span class="nv">Arguments</span>),
     factorial(<span class="nv">N</span>, <span class="nv">F</span>),
@@ -1241,7 +1250,7 @@ Empty or omitted description omits the field.</p>
 <section id="icons-sep-973">
 <h3>Icons (SEP-973)<a class="headerlink" href="#icons-sep-973" title="Link to this heading"></a></h3>
 <p>Applications may define public predicates that return a list of icon
-objects for listing responses:</p>
+objects for listing responses. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">public</span>(tool_icons<span class="o">/</span><span class="m">2</span>).
 tool_icons(factorial, [
     <span class="k">{</span>src<span class="o">-</span><span class="s">&#39;https://example.com/icons/factorial.png&#39;</span>, mimeType<span class="o">-</span><span class="s">&#39;image/png&#39;</span><span class="k">}</span>
@@ -1263,7 +1272,8 @@ resource URI or a resource URI template.</p>
 <section id="url-mode-elicitation-sep-1036">
 <h3>URL-mode elicitation (SEP-1036)<a class="headerlink" href="#url-mode-elicitation-sep-1036" title="Link to this heading"></a></h3>
 <p>In addition to form elicitation via <code class="docutils literal notranslate"><span class="pre">elicit_request/5</span></code> (inherited),
-the 2025-11-25 handler exposes <code class="docutils literal notranslate"><span class="pre">elicit_url_request/5</span></code>:</p>
+the 2025-11-25 handler exposes <code class="docutils literal notranslate"><span class="pre">elicit_url_request/5</span></code>. Consider the
+example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>mcp_server_2025_11_25_spec<span class="o">::</span>elicit_url_request(
     <span class="nv">Input</span>, <span class="nv">Output</span>,
     <span class="s">&#39;Open the documentation to continue&#39;</span>,
@@ -1322,8 +1332,8 @@ Applications that use it for authorization or business decisions must
 integrity-protect and validate it themselves.</p>
 <p>Existing applications that do not implement the round hooks continue
 through <code class="docutils literal notranslate"><span class="pre">tool_call/3</span></code>, <code class="docutils literal notranslate"><span class="pre">prompt_get/3</span></code>, <code class="docutils literal notranslate"><span class="pre">resource_read/3</span></code>, or
-auto-dispatch; the 2026-07-28 spec wraps those outcomes as <code class="docutils literal notranslate"><span class="pre">complete</span></code>.</p>
-<p>Example:</p>
+auto-dispatch; the 2026-07-28 spec wraps those outcomes as <code class="docutils literal notranslate"><span class="pre">complete</span></code>.
+For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(interactive,
     <span class="k">implements</span>([mcp_tool_protocol, mcp_multiround_protocol])).
 
@@ -1348,7 +1358,8 @@ auto-dispatch; the 2026-07-28 spec wraps those outcomes as <code class="docutils
 </section>
 <section id="caching-2026-07-28-spec">
 <h2>Caching (2026-07-28 spec)<a class="headerlink" href="#caching-2026-07-28-spec" title="Link to this heading"></a></h2>
-<p>Optional <code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> with <code class="docutils literal notranslate"><span class="pre">cache_policy/4</span></code>:</p>
+<p>The optional <code class="docutils literal notranslate"><span class="pre">mcp_cache_protocol</span></code> protocol provides a
+<code class="docutils literal notranslate"><span class="pre">cache_policy/4</span></code> predicate. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>cache_policy(tools_list, <span class="nv">_</span>, <span class="m">1000</span>, private).
 cache_policy(resources_templates_list, <span class="nv">_</span>, <span class="m">1000</span>, public).
 cache_policy(resources_read, <span class="s">&#39;logtalk://app/data&#39;</span>, <span class="m">5000</span>, public).
@@ -1392,13 +1403,13 @@ abort delivery to others.</p>
 <h2>Tasks extension (2026-07-28 spec)<a class="headerlink" href="#tasks-extension-2026-07-28-spec" title="Link to this heading"></a></h2>
 <p>The Tasks extension (<code class="docutils literal notranslate"><span class="pre">io.modelcontextprotocol/tasks</span></code>) lets a
 <code class="docutils literal notranslate"><span class="pre">tools/call</span></code> request return a durable, pollable task handle
-(<code class="docutils literal notranslate"><span class="pre">CreateTaskResult</span></code>) instead of blocking until the tool finishes. See
-<a class="reference external" href="https://modelcontextprotocol.io/extensions/tasks/overview">https://modelcontextprotocol.io/extensions/tasks/overview</a> for the full
-extension specification.</p>
+(<code class="docutils literal notranslate"><span class="pre">CreateTaskResult</span></code>) instead of blocking until the tool finishes. For
+the full extension specification, see:</p>
+<p><a class="reference external" href="https://modelcontextprotocol.io/extensions/tasks/overview">https://modelcontextprotocol.io/extensions/tasks/overview</a></p>
 <section id="enabling-tasks">
 <h3>Enabling tasks<a class="headerlink" href="#enabling-tasks" title="Link to this heading"></a></h3>
 <p>Implement <code class="docutils literal notranslate"><span class="pre">mcp_task_protocol</span></code> and declare <code class="docutils literal notranslate"><span class="pre">tasks</span></code> in
-<code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code>:</p>
+<code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code>. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_tools,
     <span class="k">implements</span>([mcp_tool_protocol, mcp_task_protocol])).
 
@@ -1419,8 +1430,8 @@ extension specification.</p>
 <span class="p">:- </span><span class="k">end_object</span>.
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code> is consulted only for <code class="docutils literal notranslate"><span class="pre">tools/call</span></code> requests whose
-client declared the extension
+<p>The <code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code> predicate is consulted only for <code class="docutils literal notranslate"><span class="pre">tools/call</span></code>
+requests whose client declared the extension
 (<code class="docutils literal notranslate"><span class="pre">_meta.io.modelcontextprotocol/clientCapabilities</span> <span class="pre">.extensions['io.modelcontextprotocol/tasks']</span></code>).
 When it succeeds for a client that did <strong>not</strong> declare the extension,
 the server returns a <code class="docutils literal notranslate"><span class="pre">-32021</span></code> (Missing Required Client Capability)
@@ -1443,8 +1454,8 @@ the extension and the application to declare <code class="docutils literal notra
 <code class="docutils literal notranslate"><span class="pre">input_required</span></code> and <code class="docutils literal notranslate"><span class="pre">tasks/get</span></code> exposes <code class="docutils literal notranslate"><span class="pre">inputRequests</span></code>. The
 client answers via <code class="docutils literal notranslate"><span class="pre">tasks/update</span></code>’s <code class="docutils literal notranslate"><span class="pre">inputResponses</span></code>, which resumes
 the next round. Tasks never use <code class="docutils literal notranslate"><span class="pre">notifications/progress</span></code> or
-synchronous MRTR retries; the <code class="docutils literal notranslate"><span class="pre">Progress</span></code> closure in
-<code class="docutils literal notranslate"><span class="pre">request_context/4</span></code> is a no-op for task rounds, matching the
+synchronous MRTR retries; the <code class="docutils literal notranslate"><span class="pre">Progress</span></code> closure in the
+<code class="docutils literal notranslate"><span class="pre">request_context/4</span></code> term is a no-op for task rounds, matching the
 extension’s specification.</p>
 </section>
 <section id="threading">
@@ -1461,9 +1472,9 @@ request’s response is sent.</p>
 </section>
 <section id="ttl">
 <h3>TTL<a class="headerlink" href="#ttl" title="Link to this heading"></a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code>’s <code class="docutils literal notranslate"><span class="pre">TTLms</span></code> argument is the task time-to-live <strong>from
-creation</strong>, as required by the extension (<code class="docutils literal notranslate"><span class="pre">ttlMs</span></code> on the wire;
-<code class="docutils literal notranslate"><span class="pre">null</span></code> when unlimited).</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code> predicate <code class="docutils literal notranslate"><span class="pre">TTLms</span></code> argument is the task
+time-to-live <strong>from creation</strong>, as required by the extension (<code class="docutils literal notranslate"><span class="pre">ttlMs</span></code>
+on the wire; <code class="docutils literal notranslate"><span class="pre">null</span></code> when unlimited).</p>
 <ul class="simple">
 <li><p><strong>Unlimited.</strong> A value of <code class="docutils literal notranslate"><span class="pre">0</span></code> or less is stored as unlimited and
 reported to clients as JSON <code class="docutils literal notranslate"><span class="pre">null</span></code>. The task is kept until the
@@ -1493,13 +1504,92 @@ so they are not sequential or enumerable.</p>
 </ul>
 </section>
 </section>
+<section id="events-extension-2026-07-28-spec-poll-delivery-only">
+<h2>Events extension (2026-07-28 spec, poll delivery only)<a class="headerlink" href="#events-extension-2026-07-28-spec-poll-delivery-only" title="Link to this heading"></a></h2>
+<p>The Events extension (<code class="docutils literal notranslate"><span class="pre">io.modelcontextprotocol/events</span></code>, SEP-3415) lets
+a client discover upstream event types and poll for occurrences with
+arguments and an opaque cursor. For the full extension specification,
+see:</p>
+<p><a class="reference external" href="https://modelcontextprotocol.io/extensions/events/overview">https://modelcontextprotocol.io/extensions/events/overview</a></p>
+<p>This library implements <strong>poll delivery only</strong> (<code class="docutils literal notranslate"><span class="pre">events/list</span></code> and
+<code class="docutils literal notranslate"><span class="pre">events/poll</span></code>). Push (<code class="docutils literal notranslate"><span class="pre">events/stream</span></code>) and webhook
+(<code class="docutils literal notranslate"><span class="pre">events/subscribe</span></code>) are currently not implemented; event type
+descriptors always advertise <code class="docutils literal notranslate"><span class="pre">delivery:</span> <span class="pre">[&quot;poll&quot;]</span></code>.</p>
+<section id="enabling-events">
+<h3>Enabling events<a class="headerlink" href="#enabling-events" title="Link to this heading"></a></h3>
+<p>Implement <code class="docutils literal notranslate"><span class="pre">mcp_event_protocol</span></code> and declare <code class="docutils literal notranslate"><span class="pre">events</span></code> in
+<code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code> (optionally <code class="docutils literal notranslate"><span class="pre">events_list_changed</span></code> if you will emit
+<code class="docutils literal notranslate"><span class="pre">notifications/events/list_changed</span></code> later; this release does not send
+that notification yet). For example:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_events,
+    <span class="k">implements</span>([mcp_tool_protocol, mcp_event_protocol])).
+
+    capabilities([events]).
+
+    tools([]).
+
+    events([
+        event(
+            <span class="s">&#39;email.received&#39;</span>,
+            <span class="s">&#39;Fires when a new email arrives&#39;</span>,
+            [poll],
+            <span class="k">{</span>type<span class="o">-</span>object, properties<span class="o">-</span><span class="k">{</span>from<span class="o">-</span><span class="k">{</span>type<span class="o">-</span>string<span class="k">}}}</span>,
+            <span class="k">{</span>type<span class="o">-</span>object, properties<span class="o">-</span><span class="k">{</span>
+                messageId<span class="o">-</span><span class="k">{</span>type<span class="o">-</span>string<span class="k">}</span>,
+                from<span class="o">-</span><span class="k">{</span>type<span class="o">-</span>string<span class="k">}</span>,
+                subject<span class="o">-</span><span class="k">{</span>type<span class="o">-</span>string<span class="k">}</span>
+            <span class="k">}}</span>
+        )
+    ]).
+
+    event_poll(<span class="nv">Name</span>, <span class="nv">Arguments</span>, <span class="nv">Cursor</span>, <span class="nv">Options</span>, <span class="nv">Result</span>) <span class="o">:-</span>
+        <span class="c">% Cursor == @null means start from now.</span>
+        <span class="c">% Options may include max_age_ms(N) and max_events(N).</span>
+        <span class="c">% Result = poll_result(Occurrences, NextCursor, Truncated, HasMore, NextPollMs)</span>
+        ...
+
+<span class="p">:- </span><span class="k">end_object</span>.
+</pre></div>
+</div>
+<p>Descriptors may use the <code class="docutils literal notranslate"><span class="pre">event/5</span></code> term (or the <code class="docutils literal notranslate"><span class="pre">event/6</span></code> term with
+optional <code class="docutils literal notranslate"><span class="pre">_meta</span></code>). Occurrences use the
+<code class="docutils literal notranslate"><span class="pre">event_occurrence(EventId,</span> <span class="pre">Name,</span> <span class="pre">Timestamp,</span> <span class="pre">Data)</span></code> term or with a
+fifth <code class="docutils literal notranslate"><span class="pre">Meta</span></code> argument.</p>
+</section>
+<section id="poll-semantics">
+<h3>Poll semantics<a class="headerlink" href="#poll-semantics" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The adapter holds <strong>no</strong> per-client subscription state; each
+<code class="docutils literal notranslate"><span class="pre">events/poll</span></code> is self-contained.</p></li>
+<li><p>A request cursor of JSON <code class="docutils literal notranslate"><span class="pre">null</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;null</span></code> in Logtalk) means start
+from now: applications typically return an empty <code class="docutils literal notranslate"><span class="pre">events</span></code> array and
+a fresh cursor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">truncated:</span> <span class="pre">true</span></code> signals that the client missed events (for example
+a stale cursor outside retention).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hasMore:</span> <span class="pre">true</span></code> means the client should poll again immediately with
+the returned cursor; otherwise it should wait about <code class="docutils literal notranslate"><span class="pre">nextPollMs</span></code>
+milliseconds.</p></li>
+<li><p>Cache policy operation for <code class="docutils literal notranslate"><span class="pre">events/list</span></code> is <code class="docutils literal notranslate"><span class="pre">events_list</span></code>.</p></li>
+</ul>
+</section>
+<section id="not-implemented-from-the-events-extension">
+<h3>Not implemented from the Events extension<a class="headerlink" href="#not-implemented-from-the-events-extension" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Push delivery (<code class="docutils literal notranslate"><span class="pre">events/stream</span></code> and <code class="docutils literal notranslate"><span class="pre">notifications/events/*</span></code>)</p></li>
+<li><p>Webhook delivery (<code class="docutils literal notranslate"><span class="pre">events/subscribe</span></code> / <code class="docutils literal notranslate"><span class="pre">events/unsubscribe</span></code>,
+Standard Webhooks signing, endpoint verification)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">notifications/events/list_changed</span></code> (even when
+<code class="docutils literal notranslate"><span class="pre">events_list_changed</span></code> is declared)</p></li>
+</ul>
+</section>
+</section>
 <section id="prompts">
 <h2>Prompts<a class="headerlink" href="#prompts" title="Link to this heading"></a></h2>
 <p>MCP prompts are templates for structured LLM interactions. They allow an
 application to expose reusable prompt templates that MCP clients can
 discover and use. To add prompts, implement <code class="docutils literal notranslate"><span class="pre">mcp_prompt_protocol</span></code> in
 addition to <code class="docutils literal notranslate"><span class="pre">mcp_tool_protocol</span></code>, and declare <code class="docutils literal notranslate"><span class="pre">prompts</span></code> in
-capabilities:</p>
+capabilities. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_prompts,
     <span class="k">implements</span>([mcp_tool_protocol, mcp_prompt_protocol])).
 
@@ -1562,7 +1652,7 @@ description</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Role</span></code> - <code class="docutils literal notranslate"><span class="pre">user</span></code> or <code class="docutils literal notranslate"><span class="pre">assistant</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Content</span></code> - <code class="docutils literal notranslate"><span class="pre">text(Text)</span></code> where <code class="docutils literal notranslate"><span class="pre">Text</span></code> is an atom</p></li>
 </ul>
-<p>Multi-turn prompts can return multiple messages:</p>
+<p>Multi-turn prompts can return multiple messages. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>prompt_get(debate, <span class="nv">Arguments</span>, <span class="nv">Result</span>) <span class="o">:-</span>
     member(topic<span class="o">-</span><span class="nv">Topic</span>, <span class="nv">Arguments</span>),
     <span class="k">atom_concat</span>(<span class="s">&#39;Let us debate: &#39;</span>, <span class="nv">Topic</span>, <span class="nv">UserText</span>),
@@ -1579,7 +1669,8 @@ description</p></li>
 <p>MCP completions provide application-ranked suggestions for prompt
 arguments and resource URI or URI-template arguments. Implement
 <code class="docutils literal notranslate"><span class="pre">mcp_completion_protocol</span></code> together with the referenced prompt and
-resource protocols, and declare <code class="docutils literal notranslate"><span class="pre">completions</span></code> in <code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code>:</p>
+resource protocols, and declare <code class="docutils literal notranslate"><span class="pre">completions</span></code> in <code class="docutils literal notranslate"><span class="pre">capabilities/1</span></code>.
+For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_completions,
     <span class="k">implements</span>([
         mcp_tool_protocol,
@@ -1633,7 +1724,7 @@ fields.</p>
 <p>MCP resources expose data and content from the application that MCP
 clients can access. To add resources, implement
 <code class="docutils literal notranslate"><span class="pre">mcp_resource_protocol</span></code> in addition to <code class="docutils literal notranslate"><span class="pre">mcp_tool_protocol</span></code>, and
-declare <code class="docutils literal notranslate"><span class="pre">resources</span></code> in capabilities:</p>
+declare <code class="docutils literal notranslate"><span class="pre">resources</span></code> in capabilities. For example:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_resources,
     <span class="k">implements</span>([mcp_tool_protocol, mcp_resource_protocol])).
 
@@ -1722,8 +1813,8 @@ encoded as base64</p></li>
 </div>
 <p>For 2026 multi-round reads, implement <code class="docutils literal notranslate"><span class="pre">resource_read_round/4</span></code>.</p>
 </section>
-<section id="skills-2026-07-28-spec">
-<h2>Skills (2026-07-28 spec)<a class="headerlink" href="#skills-2026-07-28-spec" title="Link to this heading"></a></h2>
+<section id="skills-extension-2026-07-28-spec">
+<h2>Skills extension (2026-07-28 spec)<a class="headerlink" href="#skills-extension-2026-07-28-spec" title="Link to this heading"></a></h2>
 <p>Applications can publish Agent Skills over MCP using the Skills
 extension (<code class="docutils literal notranslate"><span class="pre">io.modelcontextprotocol/skills</span></code>):</p>
 <p><a class="reference external" href="https://modelcontextprotocol.io/extensions/skills/overview">https://modelcontextprotocol.io/extensions/skills/overview</a></p>
@@ -1994,6 +2085,14 @@ resource read</p></li>
 and sets its TTL and suggested poll interval</p></li>
 </ul>
 </section>
+<section id="mcp-event-protocol-2026-07-28-events-extension-poll-mode">
+<h3><code class="docutils literal notranslate"><span class="pre">mcp_event_protocol</span></code> (2026-07-28, Events extension, poll mode)<a class="headerlink" href="#mcp-event-protocol-2026-07-28-events-extension-poll-mode" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">events/1</span></code> - returns the published event type descriptors</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">event_poll/5</span></code> - polls for occurrences given name, arguments,
+cursor, and options</p></li>
+</ul>
+</section>
 </section>
 <section id="supported-mcp-methods-per-spec">
 <h2>Supported MCP methods per spec<a class="headerlink" href="#supported-mcp-methods-per-spec" title="Link to this heading"></a></h2>
@@ -2157,6 +2256,16 @@ inputRequests</p></td>
 <td><p>Request task
 cancellation</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">events/list</span></code></p></td>
+<td><p>Request</p></td>
+<td><p>List event types
+(Events, poll)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">events/poll</span></code></p></td>
+<td><p>Request</p></td>
+<td><p>Poll event
+occurrences (Events)</p></td>
+</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notifications/cancelled</span></code></p></td>
 <td><p>Notification</p></td>
 <td><p>Cancel in-flight
@@ -2210,10 +2319,8 @@ interactive HTML UI that hosts render in a sandboxed iframe. The
 <strong>server</strong> only serves tools and <code class="docutils literal notranslate"><span class="pre">ui://</span></code> resources; host &lt;-&gt; iframe
 traffic is handled by the host.</p>
 <p>Compatible with <strong>2025-06-18</strong> and <strong>2026-07-28</strong>, and with <strong>stdio</strong>
-and <strong>Streamable HTTP</strong>. Spec:</p>
-<ul class="simple">
-<li><p><a class="reference external" href="https://modelcontextprotocol.io/extensions/apps/overview">https://modelcontextprotocol.io/extensions/apps/overview</a></p></li>
-</ul>
+and <strong>Streamable HTTP</strong>. For the full extension specification, see:</p>
+<p><a class="reference external" href="https://modelcontextprotocol.io/extensions/apps/overview">https://modelcontextprotocol.io/extensions/apps/overview</a></p>
 <section id="declaring-the-extension">
 <h3>Declaring the extension<a class="headerlink" href="#declaring-the-extension" title="Link to this heading"></a></h3>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>capabilities([resources, ui]).
@@ -2261,6 +2368,8 @@ implemented.</p>
 <p>The Tasks extension (2026-07-28 spec) supports both stdio and Streamable
 HTTP transports, but does not implement <code class="docutils literal notranslate"><span class="pre">notifications/tasks</span></code> push
 notifications.</p>
+<p>The Events extension (2026-07-28) is implemented for <strong>poll delivery
+only</strong> on both transports; push and webhook modes are not offered.</p>
 <p>OpenTelemetry <code class="docutils literal notranslate"><span class="pre">_meta</span></code> propagation is currently not implemented. OAuth
 support does not include token acquisition, refresh, revocation,
 method-specific scope policies, or active-subscription revalidation.</p>

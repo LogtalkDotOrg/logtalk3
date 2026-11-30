@@ -23,15 +23,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 2:2:0,
+		version is 2:2:1,
 		author is 'Paulo Moura',
-		date is 2026-11-29,
+		date is 2026-11-30,
 		comment is 'Unit tests for the MCP Streamable HTTP transport (2026-07-28 spec over HTTP). Updated for json_body/1, text_body/1, and http_core response/5.'
 	]).
 
 	:- uses(json_rpc, [
-		request/4, is_response/1, is_error_response/1, result/2, error_code/2,
-		method/2, params/2
+		request/4, is_response/1, is_error_response/1, result/2, error_code/2, method/2, params/2
 	]).
 
 	:- uses(list, [
@@ -40,6 +39,10 @@
 
 	:- uses(lgtunit, [
 		assertion/1
+	]).
+
+	:- uses(os, [
+		sleep/1
 	]).
 
 	cover(mcp_server_streamable_http_transport).

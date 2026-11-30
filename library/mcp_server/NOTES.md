@@ -54,7 +54,7 @@ test sets.
 For live tests, you can use e.g. MCPJam, Postman, or VSCode as clients. These
 and other tools usually provide reliable support for the 2025 family specs and
 the stdio transport. For the 2026-07-28 spec and the Streamable HTTP transport,
-support is currently more flaky but expected to evolve as implementations
+client support is currently more flaky but expected to evolve as implementations
 mature. Use preferably the latest versions of the clients for testing.
 
 
@@ -75,7 +75,8 @@ progress and long-lived subscriptions):
   (extends `mcp_server_2025_06_18_spec`).
 - **2026-07-28** - discovery, tools/prompts/resources/completions, Skills,
   multi-round tool results (MRTR), caching, progress, subscriptions,
-  cancellation, Tasks. Spec object: `mcp_server_2026_07_28_spec`.
+  cancellation, Tasks, Events (poll delivery). Spec object:
+  `mcp_server_2026_07_28_spec`.
   
 The stdio transport is implemented by the `mcp_server_stdio_transport`
 object. The Streamable HTTP transport is implemented by the
@@ -96,6 +97,7 @@ Spec references:
 - https://modelcontextprotocol.io/specification/2025-11-25
 - https://modelcontextprotocol.io/specification/2026-07-28
 - https://modelcontextprotocol.io/extensions/tasks/overview
+- https://modelcontextprotocol.io/extensions/events/overview
 
 The library uses the `json_rpc` library for JSON-RPC 2.0 message handling.
 
@@ -128,6 +130,7 @@ There's also a set of protocols for the different MCP facets:
 - `mcp_multiround_protocol` (2026 MRTR)
 - `mcp_cache_protocol` (2026 cache policy)
 - `mcp_task_protocol` (2026 Tasks extension)
+- `mcp_event_protocol` (2026 Events extension, poll mode)
 
 An application object is only required to implement protocols for the
 features it provides.
@@ -319,7 +322,7 @@ OAuth protection
 
 Use the `oauth/4` option to protect all requests to a Streamable HTTP MCP
 server. OAuth is supported for all three MCP spec versions. It is not
-supported by the stdio transport.
+supported by the stdio transport. For example:
 
 	| ?- mcp_server::start('my-server', my_tools, [
 			spec('2026-07-28'),
@@ -442,7 +445,8 @@ tool error.
 ### Overriding input/output schemas
 
 Tools can override an inferred input or output schema by defining
-`input_schema/2` or `output_schema/2` in their application object:
+`input_schema/2` or `output_schema/2` in their application object.
+For example:
 
 	input_schema(factorial, {
 		type-object,
@@ -460,7 +464,7 @@ Custom `input_schema/2` properties may include the MCP Streamable HTTP
 extension key `x-mcp-header` (SEP-2243). When present, conforming clients
 mirror that argument into an HTTP header `Mcp-Param-{suffix}` on
 `tools/call`. The value must be a non-empty atom; the property should be a
-top-level string, integer, or boolean. Example:
+top-level string, integer, or boolean. For example:
 
 	input_schema(execute_sql, {
 		type-object,
@@ -511,7 +515,6 @@ The content items can be:
 - `results(List)` - content items (`text/1`, `error/1`, `resource_link/2`, `resource_link/4`)
 
 The `StructuredContent` argument must be a curly-term matching the schema.
-
 For example:
 
 	tool_call(factorial, Arguments, Result) :-
@@ -612,7 +615,7 @@ or omitted description omits the field.
 ### Icons (SEP-973)
 
 Applications may define public predicates that return a list of icon objects
-for listing responses:
+for listing responses. For example:
 
 	:- public(tool_icons/2).
 	tool_icons(factorial, [
@@ -633,7 +636,7 @@ omitted when the predicate is undefined or fails. The first argument of
 ### URL-mode elicitation (SEP-1036)
 
 In addition to form elicitation via `elicit_request/5` (inherited), the
-2025-11-25 handler exposes `elicit_url_request/5`:
+2025-11-25 handler exposes `elicit_url_request/5`. Consider the example:
 
 	mcp_server_2025_11_25_spec::elicit_url_request(
 		Input, Output,
@@ -690,9 +693,7 @@ and validate it themselves.
 
 Existing applications that do not implement the round hooks continue
 through `tool_call/3`, `prompt_get/3`, `resource_read/3`, or auto-dispatch;
-the 2026-07-28 spec wraps those outcomes as `complete`.
-
-Example:
+the 2026-07-28 spec wraps those outcomes as `complete`. For example:
 
 	:- object(interactive,
 		implements([mcp_tool_protocol, mcp_multiround_protocol])).
@@ -718,7 +719,8 @@ Example:
 Caching (2026-07-28 spec)
 -------------------------
 
-Optional `mcp_cache_protocol` with `cache_policy/4`:
+The optional `mcp_cache_protocol` protocol provides a `cache_policy/4`
+predicate. For example:
 
 	cache_policy(tools_list, _, 1000, private).
 	cache_policy(resources_templates_list, _, 1000, public).
@@ -767,13 +769,14 @@ Tasks extension (2026-07-28 spec)
 
 The Tasks extension (`io.modelcontextprotocol/tasks`) lets a `tools/call`
 request return a durable, pollable task handle (`CreateTaskResult`) instead
-of blocking until the tool finishes. See
-https://modelcontextprotocol.io/extensions/tasks/overview for the full
-extension specification.
+of blocking until the tool finishes. For the full extension specification, see:
+
+https://modelcontextprotocol.io/extensions/tasks/overview
 
 ### Enabling tasks
 
-Implement `mcp_task_protocol` and declare `tasks` in `capabilities/1`:
+Implement `mcp_task_protocol` and declare `tasks` in `capabilities/1`. For
+example:
 
 	:- object(my_tools,
 		implements([mcp_tool_protocol, mcp_task_protocol])).
@@ -794,13 +797,13 @@ Implement `mcp_task_protocol` and declare `tasks` in `capabilities/1`:
 
 	:- end_object.
 
-`task_policy/4` is consulted only for `tools/call` requests whose client
-declared the extension (`_meta.io.modelcontextprotocol/clientCapabilities
-.extensions['io.modelcontextprotocol/tasks']`). When it succeeds for a
-client that did **not** declare the extension, the server returns a
-`-32021` (Missing Required Client Capability) error instead of silently
-running the tool synchronously; tools not covered by `task_policy/4` always
-run synchronously, as usual.
+The `task_policy/4` predicate is consulted only for `tools/call` requests whose
+client declared the extension (`_meta.io.modelcontextprotocol/clientCapabilities
+.extensions['io.modelcontextprotocol/tasks']`). When it succeeds for a client
+that did **not** declare the extension, the server returns a `-32021` (Missing
+Required Client Capability) error instead of silently running the tool
+synchronously; tools not covered by `task_policy/4` always run synchronously,
+as usual.
 
 ### Lifecycle
 
@@ -818,8 +821,8 @@ MRTR integrates directly with tasks: when a task's tool implements
 `input_required` and `tasks/get` exposes `inputRequests`. The client
 answers via `tasks/update`'s `inputResponses`, which resumes the next
 round. Tasks never use `notifications/progress` or synchronous MRTR
-retries; the `Progress` closure in `request_context/4` is a no-op for task
-rounds, matching the extension's specification.
+retries; the `Progress` closure in the `request_context/4` term is a
+no-op for task rounds, matching the extension's specification.
 
 ### Threading
 
@@ -834,8 +837,9 @@ the triggering request's response is sent.
 
 ### TTL
 
-`task_policy/4`'s `TTLms` argument is the task time-to-live **from creation**,
-as required by the extension (`ttlMs` on the wire; `null` when unlimited).
+The `task_policy/4` predicate `TTLms` argument is the task time-to-live
+**from creation**, as required by the extension (`ttlMs` on the wire;
+`null` when unlimited).
 
 - **Unlimited.** A value of `0` or less is stored as unlimited and reported
   to clients as JSON `null`. The task is kept until the client cancels it or
@@ -862,13 +866,91 @@ they are not sequential or enumerable.
 - Eager/background TTL sweeping (expiry is lazy on access, as above)
 
 
+Events extension (2026-07-28 spec, poll delivery only)
+------------------------------------------------------
+
+The Events extension (`io.modelcontextprotocol/events`, SEP-3415) lets a
+client discover upstream event types and poll for occurrences with
+arguments and an opaque cursor. For the full extension specification, see:
+
+https://modelcontextprotocol.io/extensions/events/overview
+
+This library implements **poll delivery only** (`events/list` and
+`events/poll`). Push (`events/stream`) and webhook (`events/subscribe`)
+are currently not implemented; event type descriptors always advertise
+`delivery: ["poll"]`.
+
+### Enabling events
+
+Implement `mcp_event_protocol` and declare `events` in `capabilities/1`
+(optionally `events_list_changed` if you will emit
+`notifications/events/list_changed` later; this release does not send
+that notification yet). For example:
+
+	:- object(my_events,
+		implements([mcp_tool_protocol, mcp_event_protocol])).
+
+		capabilities([events]).
+
+		tools([]).
+
+		events([
+			event(
+				'email.received',
+				'Fires when a new email arrives',
+				[poll],
+				{type-object, properties-{from-{type-string}}},
+				{type-object, properties-{
+					messageId-{type-string},
+					from-{type-string},
+					subject-{type-string}
+				}}
+			)
+		]).
+
+		event_poll(Name, Arguments, Cursor, Options, Result) :-
+			% Cursor == @null means start from now.
+			% Options may include max_age_ms(N) and max_events(N).
+			% Result = poll_result(Occurrences, NextCursor, Truncated, HasMore, NextPollMs)
+			...
+
+	:- end_object.
+
+Descriptors may use the `event/5` term (or the `event/6` term with optional
+`_meta`). Occurrences use the `event_occurrence(EventId, Name, Timestamp, Data)`
+term or with a fifth `Meta` argument.
+
+### Poll semantics
+
+- The adapter holds **no** per-client subscription state; each
+  `events/poll` is self-contained.
+- A request cursor of JSON `null` (`@null` in Logtalk) means start from
+  now: applications typically return an empty `events` array and a fresh
+  cursor.
+- `truncated: true` signals that the client missed events (for example a
+  stale cursor outside retention).
+- `hasMore: true` means the client should poll again immediately with the
+  returned cursor; otherwise it should wait about `nextPollMs`
+  milliseconds.
+- Cache policy operation for `events/list` is `events_list`.
+
+### Not implemented from the Events extension
+
+- Push delivery (`events/stream` and `notifications/events/*`)
+- Webhook delivery (`events/subscribe` / `events/unsubscribe`, Standard
+  Webhooks signing, endpoint verification)
+- `notifications/events/list_changed` (even when `events_list_changed` is
+  declared)
+
+
 Prompts
 -------
 
 MCP prompts are templates for structured LLM interactions. They allow
 an application to expose reusable prompt templates that MCP clients can
 discover and use. To add prompts, implement `mcp_prompt_protocol` in
-addition to `mcp_tool_protocol`, and declare `prompts` in capabilities:
+addition to `mcp_tool_protocol`, and declare `prompts` in capabilities.
+For example:
 
 	:- object(my_prompts,
 		implements([mcp_tool_protocol, mcp_prompt_protocol])).
@@ -930,7 +1012,7 @@ Each message in the list is a `message(Role, Content)` term where:
 - `Role` - `user` or `assistant`
 - `Content` - `text(Text)` where `Text` is an atom
 
-Multi-turn prompts can return multiple messages:
+Multi-turn prompts can return multiple messages. For example:
 
 	prompt_get(debate, Arguments, Result) :-
 		member(topic-Topic, Arguments),
@@ -949,7 +1031,7 @@ Completions
 MCP completions provide application-ranked suggestions for prompt arguments
 and resource URI or URI-template arguments. Implement
 `mcp_completion_protocol` together with the referenced prompt and resource
-protocols, and declare `completions` in `capabilities/1`:
+protocols, and declare `completions` in `capabilities/1`. For example:
 
 	:- object(my_completions,
 		implements([
@@ -1003,7 +1085,7 @@ Resources
 MCP resources expose data and content from the application that MCP
 clients can access. To add resources, implement `mcp_resource_protocol`
 in addition to `mcp_tool_protocol`, and declare `resources` in
-capabilities:
+capabilities. For example:
 
 	:- object(my_resources,
 		implements([mcp_tool_protocol, mcp_resource_protocol])).
@@ -1091,8 +1173,8 @@ A resource can return multiple content items. For example:
 For 2026 multi-round reads, implement `resource_read_round/4`.
 
 
-Skills (2026-07-28 spec)
-------------------------
+Skills extension (2026-07-28 spec)
+----------------------------------
 
 Applications can publish Agent Skills over MCP using the Skills extension
 (`io.modelcontextprotocol/skills`):
@@ -1320,6 +1402,11 @@ implemented by an application. See the API documentation for full details.
 - `task_policy/4` - opts a tool call into asynchronous task execution and
   sets its TTL and suggested poll interval
 
+### `mcp_event_protocol` (2026-07-28, Events extension, poll mode)
+
+- `events/1` - returns the published event type descriptors
+- `event_poll/5` - polls for occurrences given name, arguments, cursor, and options
+
 
 Supported MCP methods per spec
 ------------------------------
@@ -1365,6 +1452,8 @@ responses may include optional `icons`. Form and URL modes of
 | `tasks/get`                                | Request                         | Poll a task (Tasks extension)    |
 | `tasks/update`                              | Request                         | Answer task inputRequests        |
 | `tasks/cancel`                              | Request                         | Request task cancellation        |
+| `events/list`                               | Request                         | List event types (Events, poll)  |
+| `events/poll`                               | Request                         | Poll event occurrences (Events)  |
 | `notifications/cancelled`                  | Notification                    | Cancel in-flight request         |
 | `notifications/progress`                   | Notification (server -> client) | Progress update                  |
 | `notifications/subscriptions/acknowledged` | Notification (server -> client) | Subscription ack                 |
@@ -1392,9 +1481,9 @@ serves tools and `ui://` resources; host <-> iframe traffic is handled by
 the host.
 
 Compatible with **2025-06-18** and **2026-07-28**, and with **stdio** and
-**Streamable HTTP**. Spec:
+**Streamable HTTP**. For the full extension specification, see:
 
-- https://modelcontextprotocol.io/extensions/apps/overview
+https://modelcontextprotocol.io/extensions/apps/overview
 
 ### Declaring the extension
 
@@ -1440,6 +1529,9 @@ specs.
 
 The Tasks extension (2026-07-28 spec) supports both stdio and Streamable HTTP
 transports, but does not implement `notifications/tasks` push notifications.
+
+The Events extension (2026-07-28) is implemented for **poll delivery only**
+on both transports; push and webhook modes are not offered.
 
 OpenTelemetry `_meta` propagation is currently not implemented. OAuth support
 does not include token acquisition, refresh, revocation, method-specific scope

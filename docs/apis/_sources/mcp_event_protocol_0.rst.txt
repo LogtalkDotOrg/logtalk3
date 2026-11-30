@@ -1,0 +1,96 @@
+.. index:: single: mcp_event_protocol
+.. _mcp_event_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``mcp_event_protocol``
+======================
+
+Optional protocol for the MCP Events extension (``io.modelcontextprotocol/events``, SEP-3415) used by the MCP 2026-07-28 specification. This library currently implements only the **poll** delivery mode (``events/list`` and ``events/poll``). Push and webhook modes are not offered. An application that implements this protocol and declares ``events`` in ``capabilities/1`` advertises event types whose ``delivery`` list includes ``poll``.
+
+| **Availability:** 
+|    ``logtalk_load(mcp_server(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-11-30
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+
+   - Descriptors: ``events/1`` returns a list of ``event(Name, Description, Delivery, InputSchema, PayloadSchema)`` or ``event(Name, Description, Delivery, InputSchema, PayloadSchema, Meta)`` terms. ``Delivery`` is a list of mode atoms; the adapter only advertises ``poll`` even if other modes are listed. ``InputSchema`` and ``PayloadSchema`` are curly-term JSON Schema objects.
+   - Poll: ``event_poll/5`` is called for each ``events/poll`` request. ``Cursor`` is ``null`` (start from now) or an opaque atom from a previous response. ``Options`` is a list that may include ``max_age_ms(N)`` and ``max_events(N)``. The result is ``poll_result(Occurrences, Cursor, Truncated, HasMore, NextPollMs)`` where each occurrence is ``event_occurrence(EventId, Name, Timestamp, Data)`` or ``event_occurrence(EventId, Name, Timestamp, Data, Meta)``.
+   - Stateless: The adapter holds no per-client poll subscription state. Cursors and retention are entirely application-defined.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: events/1
+.. _mcp_event_protocol/0::events/1:
+
+``events/1``
+^^^^^^^^^^^^
+
+Returns the list of published event type descriptors.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``events(EventDescriptors)``
+| **Mode and number of proofs:**
+|    ``events(-list)`` - ``one``
+
+
+------------
+
+.. index:: event_poll/5
+.. _mcp_event_protocol/0::event_poll/5:
+
+``event_poll/5``
+^^^^^^^^^^^^^^^^
+
+Polls for occurrences of event type ``Name`` with subscription ``Arguments`` (``Name-Value`` pairs) and opaque ``Cursor`` (``null`` means start from now). ``Options`` may include ``max_age_ms(NonNeg)`` and ``max_events(PositiveInteger)``. On success, unifies ``Result`` with ``poll_result(Occurrences, NextCursor, Truncated, HasMore, NextPollMs)``. Failure means the event type is unknown or the cursor/arguments are rejected (adapter maps to ``-32602``).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``event_poll(Name,Arguments,Cursor,Options,Result)``
+| **Mode and number of proofs:**
+|    ``event_poll(+atom,+list(pair),+nonvar,+list,-nonvar)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

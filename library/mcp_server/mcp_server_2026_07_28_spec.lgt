@@ -24,9 +24,9 @@
 	imports(mcp_server_application)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-11-29,
+		date is 2026-11-30,
 		comment is 'MCP 2026-07-28 protocol handler. Returns reply/1, reply_with_progress/2, subscribe/3, accepted, or no_reply outcomes. Does not write to streams; transports render outcomes.'
 	]).
 
@@ -139,10 +139,10 @@
 	]).
 
 	:- synchronized([
-		create_task_/4, task_exists/1, task_snapshot/8, task_store_result/2,
-		task_store_error/2, task_store_input_required/3, task_store_cancelled/1, task_mark_working/1,
-		task_set_runtime/8, task_get_runtime/8, task_set_tag/2, task_get_tag/2, task_clear_tag/1,
-		discard_task/1, ensure_task_present/1
+		create_task_/4, task_exists/1, task_snapshot/8, task_store_result/2, task_store_error/2,
+		task_store_input_required/3, task_store_cancelled/1, task_mark_working/1, task_set_runtime/8,
+		task_get_runtime/8, task_set_tag/2, task_get_tag/2, task_clear_tag/1, discard_task/1,
+		ensure_task_present/1
 	]).
 
 	:- uses(json_rpc, [
@@ -451,6 +451,10 @@
 		handle_tasks_update(Params, Id, Output, Options).
 	do_dispatch_('tasks/cancel', Params, Id, Output, Options) :-
 		handle_tasks_cancel(Params, Id, Output, Options).
+	do_dispatch_('events/list', Params, Id, Output, Options) :-
+		handle_events_list(Params, Id, Output, Options).
+	do_dispatch_('events/poll', Params, Id, Output, Options) :-
+		handle_events_poll(Params, Id, Output, Options).
 
 	% notifications
 
@@ -550,10 +554,20 @@
 		;	ExtensionCapabilities2 = ExtensionCapabilities1
 		),
 		(	member(tasks, ApplicationCapabilities) ->
-			ExtensionCapabilities = [
+			ExtensionCapabilities3 = [
 				'io.modelcontextprotocol/tasks'-{}
 			| ExtensionCapabilities2]
-		;	ExtensionCapabilities = ExtensionCapabilities2
+		;	ExtensionCapabilities3 = ExtensionCapabilities2
+		),
+		(	member(events, ApplicationCapabilities) ->
+			(	member(events_list_changed, ApplicationCapabilities) ->
+				EventsExtension = {listChanged- @true}
+			;	EventsExtension = {}
+			),
+			ExtensionCapabilities = [
+				'io.modelcontextprotocol/events'-EventsExtension
+			| ExtensionCapabilities3]
+		;	ExtensionCapabilities = ExtensionCapabilities3
 		).
 
 	% tools/list
@@ -928,6 +942,115 @@
 			)
 		;	send_error(Id, -32601, 'Method not found', Output)
 		).
+
+	% Events extension (io.modelcontextprotocol/events) — poll delivery only
+
+	handle_events_list(Params, Id, Output, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+		(	member(events, ApplicationCapabilities) ->
+			^^option(application(Application), Options),
+			(	conforms_to_protocol(Application, mcp_event_protocol),
+				Application::events(EventDescriptors) ->
+				^^event_descriptors_to_json(EventDescriptors, JsonEvents)
+			;	JsonEvents = []
+			),
+			resolve_cache(events_list, {}, TTL, Scope, Options),
+			% optional pagination cursor is accepted but currently unused
+			(	^^has_pair(Params, cursor, _) -> true ; true ),
+			Result = {
+				events-JsonEvents,
+				resultType-complete,
+				ttlMs-TTL,
+				cacheScope-Scope
+			},
+			send_result(Id, Result, Output)
+		;	send_error(Id, -32601, 'Method not found', Output)
+		).
+
+	handle_events_poll(Params, Id, Output, Options) :-
+		^^option(application_capabilities(ApplicationCapabilities), Options, application_capabilities([])),
+		(	member(events, ApplicationCapabilities) ->
+			(	^^has_pair(Params, name, Name) ->
+				(	^^has_pair(Params, arguments, Arguments0) ->
+					true
+				;	Arguments0 = {}
+				),
+				(	^^has_pair(Params, cursor, Cursor0) ->
+					Cursor = Cursor0
+				;	Cursor = @null
+				),
+				poll_options_from_params(Params, PollOptions),
+				^^option(application(Application), Options),
+				^^curly_to_pairs(Arguments0, ArgPairs),
+				(	conforms_to_protocol(Application, mcp_event_protocol),
+					catch(
+						Application::event_poll(Name, ArgPairs, Cursor, PollOptions, PollResult),
+						Error,
+						PollResult = error(Error)
+					) ->
+					(	PollResult = error(Error) ->
+						(	atom(Error) -> ErrorText = Error ; write_to_atom(Error, ErrorText) ),
+						send_error(Id, -32603, ErrorText, Output)
+					;	PollResult = poll_result(Occurrences, NextCursor, Truncated, HasMore, NextPollMs) ->
+						^^event_occurrences_to_json(Occurrences, JsonEvents),
+						cursor_json(NextCursor, CursorJson),
+						truncated_json(Truncated, TruncatedJson),
+						has_more_json(HasMore, HasMoreJson),
+						Pairs0 = [
+							events-JsonEvents,
+							cursor-CursorJson,
+							truncated-TruncatedJson,
+							hasMore-HasMoreJson,
+							resultType-complete
+						],
+						(	integer(NextPollMs), NextPollMs > 0 ->
+							Pairs1 = [nextPollMs-NextPollMs| Pairs0]
+						;	Pairs1 = Pairs0
+						),
+						^^pairs_to_curly(Pairs1, Result),
+						send_result(Id, Result, Output)
+					;	send_error(Id, -32603, 'Invalid event poll result', Output)
+					)
+				;	send_error(Id, -32602, 'Unknown event', Output)
+				)
+			;	send_error(Id, -32602, 'Missing event name', Output)
+			)
+		;	send_error(Id, -32601, 'Method not found', Output)
+		).
+
+	poll_options_from_params(Params, Options) :-
+		(	^^has_pair(Params, maxAgeMs, MaxAge), integer(MaxAge), MaxAge >= 0 ->
+			Options0 = [max_age_ms(MaxAge)]
+		;	Options0 = []
+		),
+		(	^^has_pair(Params, maxEvents, MaxEvents), integer(MaxEvents), MaxEvents > 0 ->
+			Options = [max_events(MaxEvents)| Options0]
+		;	Options = Options0
+		).
+
+	cursor_json(@null, @null) :-
+		!.
+	cursor_json(null, @null) :-
+		!.
+	cursor_json(Cursor, Cursor) :-
+		(	atom(Cursor)
+		;	integer(Cursor)
+		),
+		!.
+	cursor_json(Cursor, Atom) :-
+		write_to_atom(Cursor, Atom).
+
+	truncated_json(true, @true) :-
+		!.
+	truncated_json(@true, @true) :-
+		!.
+	truncated_json(_, @false).
+
+	has_more_json(true, @true) :-
+		!.
+	has_more_json(@true, @true) :-
+		!.
+	has_more_json(_, @false).
 
 	% round result handling (complete vs input_required)
 

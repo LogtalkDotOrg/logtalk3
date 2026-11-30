@@ -419,6 +419,10 @@
 		member/2
 	]).
 
+	:- uses(user, [
+		atomic_list_concat/2
+	]).
+
 	:- public(ask_name_task/0).
 	:- mode(ask_name_task, one).
 	:- info(ask_name_task/0, [
@@ -444,8 +448,7 @@
 		;	RequestState == waiting_for_name,
 			member(input_response(name_key, accept(Content)), InputResponses),
 			extract_name(Content, Name) ->
-			atom_concat('Hello, ', Name, Temp),
-			atom_concat(Temp, '!', Text),
+			atomic_list_concat(['Hello, ', Name, '!'], Text),
 			RoundResult = complete(text(Text))
 		;	RoundResult = complete(text('No name provided.'))
 		).
@@ -461,5 +464,102 @@
 		!,
 		curly_member(Pair, Rest).
 	curly_member(Pair, Pair).
+
+:- end_object.
+
+% Events extension (poll delivery)
+
+:- object(test_events_2026,
+	implements([mcp_tool_protocol, mcp_event_protocol, mcp_cache_protocol])).
+
+	:- uses(list, [
+		member/2
+	]).
+
+	capabilities([events]).
+
+	tools([]).
+
+	events([
+		event(
+			'email.received',
+			'Fires when a new email arrives',
+			[poll],
+			{type-object, properties-{from-{type-string}}, required-[]},
+			{type-object, properties-{
+				messageId-{type-string},
+				from-{type-string},
+				subject-{type-string}
+			}, required-['messageId', from, subject]}
+		),
+		event(
+			'noop.tick',
+			'Empty stream used to exercise start-from-now polls',
+			[poll],
+			{type-object, properties-{}},
+			{type-object, properties-{}}
+		)
+	]).
+
+	% null cursor: start from now → no events, fresh cursor
+	event_poll('noop.tick', _Args, Cursor, _Options, poll_result([], next_0, false, false, 1000)) :-
+		(	Cursor == @null
+		;	Cursor == null
+		;	var(Cursor)
+		),
+		!.
+	event_poll('noop.tick', _Args, _Cursor, _Options, poll_result([], next_0, false, false, 1000)).
+
+	event_poll('email.received', Args, Cursor, Options, Result) :-
+		(	member(from-From, Args) ->
+			true
+		;	From = ('*')
+		),
+		(	(	Cursor == @null
+			;	Cursor == null
+			) ->
+			Result = poll_result([], 'cursor_0', false, false, 500)
+		;	Cursor == 'cursor_0' ->
+			(	member(max_events(1), Options) ->
+				Occurrences = [
+					event_occurrence(
+						'evt_001',
+						'email.received',
+						'2026-11-30T08:00:00Z',
+						{messageId-'msg_1', from-From, subject-'Hello'}
+					)
+				],
+				Result = poll_result(Occurrences, 'cursor_1', false, true, 500)
+			;	Occurrences = [
+					event_occurrence(
+						'evt_001',
+						'email.received',
+						'2026-11-30T08:00:00Z',
+						{messageId-'msg_1', from-From, subject-'Hello'}
+					),
+					event_occurrence(
+						'evt_002',
+						'email.received',
+						'2026-11-30T08:01:00Z',
+						{messageId-'msg_2', from-From, subject-'World'}
+					)
+				],
+				Result = poll_result(Occurrences, 'cursor_2', false, false, 500)
+			)
+		;	Cursor == 'cursor_1' ->
+			Occurrences = [
+				event_occurrence(
+					'evt_002',
+					'email.received',
+					'2026-11-30T08:01:00Z',
+					{messageId-'msg_2', from-From, subject-'World'}
+				)
+			],
+			Result = poll_result(Occurrences, 'cursor_2', false, false, 500)
+		;	% stale cursor → truncated
+			Result = poll_result([], 'cursor_fresh', true, false, 1000)
+		).
+
+	cache_policy(events_list, _, 60000, public).
 
 :- end_object.
