@@ -30,8 +30,9 @@ protocols. Its `task_policy/4` selects tasks only for `generate_diagrams`.
 
 Generating diagrams is deliberately a two-stage workflow:
 
-1. The first `tools/call` round runs the `diagrams` tool for a source
-   directory, generating the Graphviz DOT sources in `dot_dias/`.
+1. The first `tools/call` round loads the requested source directory loader
+   file and runs the `diagrams` tool generating the Graphviz DOT sources in
+   that directory's `dot_dias/` subdirectory.
 2. The task moves to `input_required` and asks the client to choose `svg`,
    `png`, or `pdf`.
 3. A `tasks/update` resumes the task with the selected format. The task
@@ -101,7 +102,7 @@ After the client connects and discovers capabilities (look for
 	  "params": {
 	    "name": "generate_diagrams",
 	    "arguments": {
-	      "source": "."
+	      "Source": "."
 	    },
 	    "_meta": {
 	      "io.modelcontextprotocol/protocolVersion": "2026-07-28",

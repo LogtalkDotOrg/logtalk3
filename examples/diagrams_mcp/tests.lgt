@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-29,
+		date is 2026-11-30,
 		comment is 'Unit tests for the "diagrams_mcp" example.'
 	]).
 
@@ -54,7 +54,31 @@
 		memberchk(tool(generate_diagrams, generate_diagrams, 1), Tools).
 
 	test(diagrams_mcp_task_policy_01, deterministic(TTL-Poll == 600000-250)) :-
-		diagrams_mcp::task_policy(generate_diagrams, [source-'.'], TTL, Poll).
+		diagrams_mcp::task_policy(generate_diagrams, ['Source'-'.'], TTL, Poll).
+
+	test(diagrams_mcp_tools_list_schema_01, true) :-
+		prepare_server(Options),
+		meta_2026(Meta),
+		call_message(Options, 'tools/list', {'_meta'-Meta}, 1, Outcome),
+		Outcome = reply(Response),
+		is_response(Response),
+		\+ is_error_response(Response),
+		result(Response, Result),
+		has_pair(Result, tools, Tools),
+		member(Tool, Tools),
+		has_pair(Tool, name, generate_diagrams),
+		has_pair(Tool, inputSchema, InputSchema),
+		has_pair(InputSchema, properties, Properties),
+		has_pair(Properties, 'Source', SourceProperty),
+		has_pair(SourceProperty, type, string),
+		has_pair(
+			SourceProperty,
+			description,
+			'Source directory containing the Logtalk files.'
+		),
+		has_pair(InputSchema, required, Required),
+		memberchk('Source', Required),
+		\+ has_pair(Properties, source, _).
 
 	test(diagrams_mcp_tasks_discover_01, true) :-
 		prepare_server(Options),
@@ -75,7 +99,7 @@
 		call_message(
 			Options,
 			'tools/call',
-			{name-generate_diagrams, arguments-{source-Source}, '_meta'-Meta},
+			{name-generate_diagrams, arguments-{'Source'-Source}, '_meta'-Meta},
 			1,
 			Outcome1
 		),
@@ -145,7 +169,7 @@
 		call_message(
 			Options,
 			'tools/call',
-			{name-generate_diagrams, arguments-{source-Source}, '_meta'-Meta},
+			{name-generate_diagrams, arguments-{'Source'-Source}, '_meta'-Meta},
 			1,
 			Outcome1
 		),

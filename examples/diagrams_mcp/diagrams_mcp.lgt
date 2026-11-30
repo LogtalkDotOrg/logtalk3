@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-29,
+		date is 2026-11-30,
 		comment is 'MCP Tasks example that generates DOT diagrams and then asks the client to choose their final Graphviz format.'
 	]).
 
@@ -34,8 +34,7 @@
 	]).
 
 	:- uses(os, [
-		directory_files/3, path_concat/3,
-		resolve_command_path/2, shell/1
+		absolute_file_name/2, directory_files/3, path_concat/3, resolve_command_path/2, shell/1
 	]).
 
 	:- uses(user, [
@@ -46,13 +45,6 @@
 
 	tools([
 		tool(generate_diagrams, generate_diagrams, 1)
-	]).
-
-	:- public(output_schema/2).
-	:- mode(output_schema(+atom, -compound), zero_or_one).
-	:- info(output_schema/2, [
-		comment is 'Overrides the tool output schema with the final diagram artifact fields.',
-		argnames is ['Tool', 'Schema']
 	]).
 
 	output_schema(generate_diagrams, {
@@ -70,7 +62,9 @@
 	:- mode(generate_diagrams(+atom), one).
 	:- info(generate_diagrams/1, [
 		comment is 'Generates DOT diagrams for a source directory. Under MCP, the task-enabled multi-round implementation asks the client to select the final output format before conversion.',
-		argnames is ['Source']
+		arguments is [
+			'Source' - 'Source directory containing the Logtalk files.'
+		]
 	]).
 
 	% Synchronous predicate used by direct calls and normal auto-dispatch.
@@ -92,9 +86,11 @@
 		).
 
 	start_generation(Arguments, RoundResult) :-
-		(	member(source-Source, Arguments) ->
-			output_directory(Directory),
-			(	diagrams::directory(diagrams_mcp, Source, [output_directory(Directory)]),
+		(	member('Source'-Source, Arguments) ->
+			output_directory(Source, Directory),
+			(	path_concat(Source, loader, Loader),
+				logtalk_load(Loader),
+				diagrams::directory(diagrams_mcp, Source, [output_directory(Directory)]),
 				dot_files(Directory, DotFiles) ->
 				RoundResult = input_required(
 					[input_request(format, form_elicitation(
@@ -109,7 +105,7 @@
 					'The diagrams tool did not generate any DOT files in dot_dias.'
 				))
 			)
-		;	RoundResult = complete(error('Missing source argument.'))
+		;	RoundResult = complete(error('Missing Source argument.'))
 		).
 
 	finish_generation(Source, Directory, DotFiles, InputResponses, RoundResult) :-
@@ -156,10 +152,9 @@
 		),
 		DotFiles = [_| _].
 
-	output_directory(Directory) :-
-		this(This),
-		object_property(This, file(_, ExampleDirectory)),
-		path_concat(ExampleDirectory, dot_dias, Directory).
+	output_directory(Source, Directory) :-
+		absolute_file_name(Source, AbsoluteSource),
+		path_concat(AbsoluteSource, dot_dias, Directory).
 
 	convert_dot_files([], _Format, []).
 	convert_dot_files([DotFile| DotFiles], Format, [File| Files]) :-
