@@ -34,7 +34,7 @@ The `simplex` backend solves continuous models only and throws a
 types. Use `milp_branch_and_bound` to solve models containing integer or binary
 variables.
 
-The `glpk`, `cbc`, `highs`, and `scip` backends solve continuous and
+The `glpk`, `coin_or_cbc`, `highs`, and `scip` backends solve continuous and
 mixed-integer models by running the corresponding external solver's
 command-line tool (see the "External solvers" section). Unlike the
 `milp_branch_and_bound` backend, they can solve models with unbounded integer
@@ -120,21 +120,21 @@ For example:
 External solvers
 ----------------
 
-The `glpk`, `cbc`, `highs`, and `scip` backends implement the same protocol as
-the `simplex` and `milp_branch_and_bound` backends but delegate the solving to
-an external solver command-line tool. They follow the design of the similar
-libraries (e.g., `sat`): the model is written as a CPLEX LP format file, the
-solver is run in an isolated directory (with the problem, solution, and output
-files removed afterwards), and its output is decoded into the usual result
-term. Variables of any type can be used, and integer and binary variables are
-supported by all four backends.
+The `glpk`, `coin_or_cbc`, `highs`, and `scip` backends implement the same
+protocol as the `simplex` and `milp_branch_and_bound` backends but delegate
+the solving to an external solver command-line tool. They follow the design
+of the similar libraries (e.g., `sat`): the model is written as a CPLEX LP
+format file, the solver is run in an isolated directory (with the problem,
+solution, and output files removed afterwards), and its output is decoded
+into the usual result term. Variables of any type can be used, and integer
+and binary variables are supported by all four backends.
 
-| Backend | Solver                                         | Default executable | Notes |
-|---------|------------------------------------------------|--------------------|-------|
-| `cbc`   | [COIN-OR CBC](https://github.com/coin-or/Cbc)  | `cbc`              | |
-| `glpk`  | [GLPK](https://www.gnu.org/software/glpk/)     | `glpsol`           | `time_limit/1` is rounded up to whole seconds |
-| `highs` | [HiGHS](https://highs.dev/)                    | `highs`            | `mip_gap/1` is rejected (not supported by the CLI) |
-| `scip`  | [SCIP](https://www.scipopt.org/)               | `scip`             | |
+| Backend       | Solver                                         | Default executable | Notes |
+|---------------|------------------------------------------------|--------------------|-------|
+| `coin_or_cbc` | [COIN-OR CBC](https://github.com/coin-or/Cbc)  | `cbc`              | |
+| `glpk`        | [GLPK](https://www.gnu.org/software/glpk/)     | `glpsol`           | `time_limit/1` is rounded up to whole seconds |
+| `highs`       | [HiGHS](https://highs.dev/)                    | `highs`            | `mip_gap/1` is rejected (not supported by the CLI) |
+| `scip`        | [SCIP](https://www.scipopt.org/)               | `scip`             | |
 
 The solver executables must be installed and available in the system path (or
 their location given using the `executable/1` option). Tests of these backends

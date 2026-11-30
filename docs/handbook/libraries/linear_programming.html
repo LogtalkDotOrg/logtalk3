@@ -465,16 +465,17 @@ declarations. The <code class="docutils literal notranslate"><span class="pre">s
 throws a <code class="docutils literal notranslate"><span class="pre">domain_error(simplex_variable_type,</span> <span class="pre">Variable-Type)</span></code> error
 for other variable types. Use <code class="docutils literal notranslate"><span class="pre">milp_branch_and_bound</span></code> to solve models
 containing integer or binary variables.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">glpk</span></code>, <code class="docutils literal notranslate"><span class="pre">cbc</span></code>, <code class="docutils literal notranslate"><span class="pre">highs</span></code>, and <code class="docutils literal notranslate"><span class="pre">scip</span></code> backends solve continuous
-and mixed-integer models by running the corresponding external solver’s
-command-line tool (see the “External solvers” section). Unlike the
-<code class="docutils literal notranslate"><span class="pre">milp_branch_and_bound</span></code> backend, they can solve models with unbounded
-integer variables, and their production LP/MIP algorithms can handle
-larger and harder problems than the portable reference solvers. Limits
-on problem size and model features are determined by the selected
-external solver. These backends use the <code class="docutils literal notranslate"><span class="pre">process</span></code> library and thus are
-currently only supported when using the ECLiPSe, GNU Prolog, SICStus
-Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM backends.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">glpk</span></code>, <code class="docutils literal notranslate"><span class="pre">coin_or_cbc</span></code>, <code class="docutils literal notranslate"><span class="pre">highs</span></code>, and <code class="docutils literal notranslate"><span class="pre">scip</span></code> backends solve
+continuous and mixed-integer models by running the corresponding
+external solver’s command-line tool (see the “External solvers”
+section). Unlike the <code class="docutils literal notranslate"><span class="pre">milp_branch_and_bound</span></code> backend, they can solve
+models with unbounded integer variables, and their production LP/MIP
+algorithms can handle larger and harder problems than the portable
+reference solvers. Limits on problem size and model features are
+determined by the selected external solver. These backends use the
+<code class="docutils literal notranslate"><span class="pre">process</span></code> library and thus are currently only supported when using the
+ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla
+Prolog, and XVM backends.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the
@@ -544,15 +545,15 @@ breaking ties by the lowest column index.</p></li>
 </section>
 <section id="external-solvers">
 <h2>External solvers<a class="headerlink" href="#external-solvers" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">glpk</span></code>, <code class="docutils literal notranslate"><span class="pre">cbc</span></code>, <code class="docutils literal notranslate"><span class="pre">highs</span></code>, and <code class="docutils literal notranslate"><span class="pre">scip</span></code> backends implement the
-same protocol as the <code class="docutils literal notranslate"><span class="pre">simplex</span></code> and <code class="docutils literal notranslate"><span class="pre">milp_branch_and_bound</span></code> backends
-but delegate the solving to an external solver command-line tool. They
-follow the design of the similar libraries (e.g., <code class="docutils literal notranslate"><span class="pre">sat</span></code>): the model is
-written as a CPLEX LP format file, the solver is run in an isolated
-directory (with the problem, solution, and output files removed
-afterwards), and its output is decoded into the usual result term.
-Variables of any type can be used, and integer and binary variables are
-supported by all four backends.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">glpk</span></code>, <code class="docutils literal notranslate"><span class="pre">coin_or_cbc</span></code>, <code class="docutils literal notranslate"><span class="pre">highs</span></code>, and <code class="docutils literal notranslate"><span class="pre">scip</span></code> backends
+implement the same protocol as the <code class="docutils literal notranslate"><span class="pre">simplex</span></code> and
+<code class="docutils literal notranslate"><span class="pre">milp_branch_and_bound</span></code> backends but delegate the solving to an
+external solver command-line tool. They follow the design of the similar
+libraries (e.g., <code class="docutils literal notranslate"><span class="pre">sat</span></code>): the model is written as a CPLEX LP format
+file, the solver is run in an isolated directory (with the problem,
+solution, and output files removed afterwards), and its output is
+decoded into the usual result term. Variables of any type can be used,
+and integer and binary variables are supported by all four backends.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Backend</p></th>
@@ -563,7 +564,7 @@ executable</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cbc</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">coin_or_cbc</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/coin-or/Cbc">COIN-OR
 CBC</a></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cbc</span></code></p></td>

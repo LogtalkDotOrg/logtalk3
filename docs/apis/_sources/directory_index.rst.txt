@@ -3762,6 +3762,7 @@ To load an entity, always load the library that includes it using the goal ``log
    .. toctree::
       :maxdepth: 1
 
+      coin_or_cbc <coin_or_cbc_0>
       glpk <glpk_0>
       highs <highs_0>
       linear_programming_cli <linear_programming_cli_0>
@@ -3776,6 +3777,7 @@ To load an entity, always load the library that includes it using the goal ``log
 
 .. only:: latex
 
+   * :doc:`coin_or_cbc <coin_or_cbc_0>`
    * :doc:`glpk <glpk_0>`
    * :doc:`highs <highs_0>`
    * :doc:`linear_programming_cli <linear_programming_cli_0>`

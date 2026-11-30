@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-27,
+		date is 2026-11-30,
 		comment is 'Unit tests for the external solver backends of the "linear_programming" library (conditional on the solver executable being available).',
 		parnames is ['Solver']
 	]).
@@ -50,8 +50,8 @@
 		max/2, min/2, sum/2
 	]).
 
+	cover(coin_or_cbc).
 	cover(glpk).
-	cover(cbc).
 	cover(highs).
 	cover(scip).
 	cover(linear_programming_cli).
@@ -315,7 +315,7 @@
 		atom_codes(Name, NameCodes).
 
 	executable_name(glpk, glpsol).
-	executable_name(cbc, cbc).
+	executable_name(coin_or_cbc, cbc).
 	executable_name(highs, highs).
 	executable_name(scip, scip).
 

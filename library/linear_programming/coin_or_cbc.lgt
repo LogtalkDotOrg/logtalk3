@@ -19,13 +19,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(cbc,
+:- object(coin_or_cbc,
 	imports(linear_programming_cli)).
 
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-27,
+		date is 2026-11-30,
 		comment is 'COIN-OR CBC linear and mixed-integer programming backend using the ``cbc`` command-line tool. Supports the ``executable/1``, ``time_limit/1``, and ``mip_gap/1`` (relative gap) options.',
 		see_also is [simplex, milp_branch_and_bound, glpk, highs, scip]
 	]).

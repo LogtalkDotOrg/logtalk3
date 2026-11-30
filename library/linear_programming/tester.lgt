@@ -48,7 +48,7 @@
 			linear_programming_common,
 			linear_programming_process,
 			linear_programming_cli,
-			cbc,
+			coin_or_cbc,
 			glpk,
 			highs,
 			scip,
@@ -69,8 +69,8 @@
 		lgtunit::run_test_sets([
 			tests,
 			lp_format_tests,
+			external_tests(coin_or_cbc),
 			external_tests(glpk),
-			external_tests(cbc),
 			external_tests(highs),
 			external_tests(scip)
 		])

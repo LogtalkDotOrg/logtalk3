@@ -47,7 +47,7 @@
 			linear_programming_common,
 			linear_programming_process,
 			linear_programming_cli,
-			cbc,
+			coin_or_cbc,
 			glpk,
 			highs,
 			scip,
