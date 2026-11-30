@@ -54,9 +54,6 @@ or a portable reference counter written in Logtalk.
 * ADDED: Support to the `linear_programming` library to use the CBC, GLPK,
 HiGHS, and SCIP solvers via their CLI interface.
 
-* ADDED: Support for the MCP Skills extension to the `mcp_server` library
-2026-07-28 spec via a new `mcp_skill_protocol` protocol.
-
 * IMPROVED: The error-checking of the `asp`, `minizinc`, `omt`,  `otp`,
 `problog`, `sat`, `smt`, and `souffle` libraries.
 
