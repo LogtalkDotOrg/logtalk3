@@ -75,6 +75,8 @@ upper bound.
 object that could accept infeasible snapped integer candidates and discard
 a validated incumbent when the search stopped early.
 
+* FIXED: The `process` library when run using XVM 12.2.1 or a later version.
+
 Tools
 -----
 

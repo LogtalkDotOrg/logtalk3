@@ -22,9 +22,9 @@
 :- object(process).
 
 	:- info([
-		version is 2:4:0,
+		version is 2:4:1,
 		author is 'Paulo Moura',
-		date is 2026-11-12,
+		date is 2026-11-30,
 		comment is 'Portable process handling predicates.',
 		remarks is [
 			'Supported backend Prolog systems' - 'ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
@@ -348,18 +348,18 @@
 	:- elif(current_logtalk_flag(prolog_dialect, xvm)).
 
 		create(Executable, Arguments, Options) :-
-			translate_options(Options, NativeOptions),
+			translate_options(Options, Options, NativeOptions),
 			{process_create(Executable, Arguments, NativeOptions)}.
 
-		translate_options([], []).
-		translate_options([Option| Options], NativeOptions) :-
-			(	translate_option(Option, NativeOption) ->
+		translate_options([], _, []).
+		translate_options([Option| Options], AllOptions, NativeOptions) :-
+			(	translate_option(Option, AllOptions, NativeOption) ->
 				NativeOptions = [NativeOption| NativeOptionsTail]
 			;	NativeOptions = NativeOptionsTail
 			),
-			translate_options(Options, NativeOptionsTail).
+			translate_options(Options, AllOptions, NativeOptionsTail).
 
-		translate_option(process(Pid), process(Pid)).
+		translate_option(process(Pid), _, process(Pid)).
 		:- if((current_logtalk_flag(prolog_version, Version), Version @>= v(12, 2, 1))).
 			translate_option(stdin(Stream), Options, NativeOption) :-
 				(	{member(type(Type), Options)} ->
@@ -372,10 +372,10 @@
 				;	NativeOption = stdout(pipe(Stream))
 				).
 		:- else.
-			translate_option(stdin(Stream), stdin(pipe(Stream))).
-			translate_option(stdout(Stream), stdout(pipe(Stream))).
+			translate_option(stdin(Stream), _, stdin(pipe(Stream))).
+			translate_option(stdout(Stream), _, stdout(pipe(Stream))).
 		:- endif.
-		translate_option(stderr(Stream), stderr(pipe(Stream))).
+		translate_option(stderr(Stream), _, stderr(pipe(Stream))).
 
 		wait(Pid, Status) :-
 			{process_wait(Pid, Status)}.
