@@ -405,8 +405,11 @@ The `tools/1` predicate returns a list of `tool(Name, Functor, Arity)`
 descriptors. Tool descriptions, input schemas, and output schemas are derived
 from the `info/2` and `mode/2` directives. Input-mode arguments (`+`, `++`,
 and `@`) define `inputSchema`; output-mode arguments (`-` and `--`) define
-`outputSchema`. A `title` key in the predicate's `info/2` directive provides a
-human-friendly display name. If omitted, the predicate functor is used.
+`outputSchema`. A `title` key in the predicate's `info/2` directive provides
+a human-friendly display name. If omitted, the predicate functor is used.
+If you use the `info/2` directive `arguments` key instead of `argnames`,
+the descriptions of the arguments will be included in the tool description
+that's advertised to the clients.
 
 Supported Logtalk types and their JSON Schema counterparts:
 

@@ -1014,7 +1014,10 @@ schemas, and output schemas are derived from the <code class="docutils literal n
 define <code class="docutils literal notranslate"><span class="pre">inputSchema</span></code>; output-mode arguments (<code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">--</span></code>) define
 <code class="docutils literal notranslate"><span class="pre">outputSchema</span></code>. A <code class="docutils literal notranslate"><span class="pre">title</span></code> key in the predicate’s <code class="docutils literal notranslate"><span class="pre">info/2</span></code>
 directive provides a human-friendly display name. If omitted, the
-predicate functor is used.</p>
+predicate functor is used. If you use the <code class="docutils literal notranslate"><span class="pre">info/2</span></code> directive
+<code class="docutils literal notranslate"><span class="pre">arguments</span></code> key instead of <code class="docutils literal notranslate"><span class="pre">argnames</span></code>, the descriptions of the
+arguments will be included in the tool description that’s advertised to
+the clients.</p>
 <p>Supported Logtalk types and their JSON Schema counterparts:</p>
 <table class="docutils align-default">
 <thead>
