@@ -1,4 +1,4 @@
-.TH logtalk_tester 1 "November 17, 2026" "Logtalk 3.103.0" "Logtalk Documentation"
+.TH logtalk_tester 1 "November 30, 2026" "Logtalk 3.104.0" "Logtalk Documentation"
 
 .SH NAME
 logtalk_tester \- Logtalk script for automating running unit tests
@@ -196,6 +196,8 @@ tests/prolog/baz
 .fi
 
 .SH IMPLEMENTATION NOTES
+When printing the Logtalk version, the script appends the git short SHA when \fBLOGTALKHOME\fR is a git repository and git is available and the SHA can be retrieved successfully. This assumes that the \fBLOGTALKUSER\fR directory is up-to-date.
+.TP
 When the script detects either a \fItimeout\fR, \fIgtimeout\fR, or \fIgnutimeout\fR command (provided by the GNU \fIcoreutils\fR package), it will use it to run each test set if the timeout option is set to a value greater than zero. This package can be easily installed in POSIX operating-systems (including Linux and macOS) if not provided by default. On Windows operating-systems, the native timeout command is not usable for this purpose. But the Git for Windows installer includes the GNU \fIcoreutils\fR package, which can be used from the bundled Bash shell.
 .TP
 Installation of the GNU \fIsed\fR command, when not available by default, is strongly recommended. The Git for Windows installer includes this command, which can be used from the bundled Bash shell.

@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Unit testing automation script
-##   Last updated on November 17, 2026
+##   Last updated on November 30, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -32,7 +32,7 @@ function cleanup {
 trap cleanup EXIT
 
 print_version() {
-	echo "$(basename "$0") 44.0"
+	echo "$(basename "$0") 45.0"
 	exit 0
 }
 
@@ -799,7 +799,15 @@ if [ "$output" != 'quiet' ] ; then
 	echo "% Batch testing started @ $start_date"
 	echo "%"
 	$logtalk_call $versions_goal > "$results"/tester_versions.txt 2> /dev/null
-	grep -a "Logtalk version:" "$results"/tester_versions.txt
+	git_sha=''
+	if [ -n "$LOGTALKHOME" ] && [ -e "$LOGTALKHOME/.git" ] && command -v git > /dev/null 2>&1 ; then
+		git_sha=$(git -C "$LOGTALKHOME" rev-parse --short HEAD 2> /dev/null) || git_sha=''
+	fi
+	if [ -n "$git_sha" ] ; then
+		grep -a "Logtalk version:" "$results"/tester_versions.txt | $sed "s/$/ (git $git_sha)/"
+	else
+		grep -a "Logtalk version:" "$results"/tester_versions.txt
+	fi
 	grep -a "Prolog version:" "$results"/tester_versions.txt | $sed "s/Prolog/$prolog/"
 	grep -a "OS version:" "$results"/tester_versions.txt
 	echo "%"

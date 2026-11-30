@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Unit testing automation script
-##   Last updated on November 17, 2026
+##   Last updated on November 30, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -57,7 +57,7 @@ param(
 Function Write-Script-Version {
 	$myFullName = $MyInvocation.ScriptName
 	$myName = Split-Path -Path "$myFullName" -leaf -Resolve
-	Write-Output "$myName 37.0"
+	Write-Output "$myName 38.0"
 }
 
 Function Format-Decimal {
@@ -865,7 +865,19 @@ if ($o -ne "quiet") {
 	Write-Output "% Batch testing started @ $start_date"
 	Write-Output "%"
 	& $logtalk $backend_options $logtalk_option $versions_goal | Out-File $results/tester_versions.txt
-	Select-String -Path $results/tester_versions.txt -Pattern "Logtalk version:" -Raw -SimpleMatch
+	$git_sha = $null
+	if ($env:LOGTALKHOME -and (Test-Path "$env:LOGTALKHOME/.git") -and (Get-Command git -ErrorAction SilentlyContinue)) {
+		$git_output = & git -C $env:LOGTALKHOME rev-parse --short HEAD 2>$null
+		if ($LASTEXITCODE -eq 0 -and $git_output) {
+			$git_sha = (($git_output | Select-Object -First 1).ToString()).Trim()
+		}
+	}
+	$logtalk_version_line = Select-String -Path $results/tester_versions.txt -Pattern "Logtalk version:" -Raw -SimpleMatch
+	if ($git_sha) {
+		Write-Output "$logtalk_version_line (git $git_sha)"
+	} else {
+		Write-Output $logtalk_version_line
+	}
 	(Select-String -Path $results/tester_versions.txt -Pattern "Prolog version:" -Raw -SimpleMatch) -replace "Prolog", $prolog
 	Select-String -Path $results/tester_versions.txt -Pattern "OS version:" -Raw -SimpleMatch
 	Write-Output "%"

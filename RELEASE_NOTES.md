@@ -92,6 +92,12 @@ now required.
 * UPDATED: The `logtalk_http_server.sh` and `logtalk_http_server.ps1` scripts
 to also support Shumway Prolog.
 
+* UPDATED: The `logtalk_tester.sh` and `logtalk_tester.ps1` testing automation
+scripts to print the git short SHA when printing the Logtalk version iff the
+`$LOGTALKHOME` directory is a `git` repo, `git` is available, and the current
+commit SHA can be retrieved. Assumes that the `$LOGTALKUSER` directory is
+up-to-date.
+
 * FIXED: The `debug_messages` tool tests for Trealla Prolog running on Windows.
 
 * FIXED: The `issue_creator` tool tests when running on Windows.
