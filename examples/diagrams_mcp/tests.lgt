@@ -95,7 +95,7 @@
 	test(diagrams_mcp_tasks_lifecycle_01, true, [condition(os::resolve_command_path(dot, _))]) :-
 		prepare_server(Options),
 		meta_2026(Meta),
-		example_directory(Source),
+		ack_directory(Source),
 		call_message(
 			Options,
 			'tools/call',
@@ -165,7 +165,7 @@
 	test(diagrams_mcp_tasks_cancel_preserves_dot_files_01, true) :-
 		prepare_server(Options),
 		meta_2026(Meta),
-		example_directory(Source),
+		ack_directory(Source),
 		call_message(
 			Options,
 			'tools/call',
@@ -248,9 +248,8 @@
 			}
 		}.
 
-	example_directory(Directory) :-
-		this(This),
-		object_property(This, file(_, Directory)).
+	ack_directory(Directory) :-
+		object_property(ack, file(_, Directory)).
 
 	remove_output_directory :-
 		output_directory(Directory),
@@ -269,8 +268,8 @@
 		all_files_exist(Files).
 
 	output_directory(Directory) :-
-		example_directory(ExampleDirectory),
-		os::path_concat(ExampleDirectory, dot_dias, Directory).
+		ack_directory(AckDirectory),
+		os::path_concat(AckDirectory, dot_dias, Directory).
 
 	has_pair({Pairs}, Key, Value) :-
 		curly_member(Key-Value, Pairs).

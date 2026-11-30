@@ -24,6 +24,7 @@
 	logtalk_load(mcp_server(loader)),
 	logtalk_load(diagrams(loader)),
 	logtalk_load(os(loader)),
+	logtalk_load(ack(loader)),
 	logtalk_load(diagrams_mcp, [debug(on), source_data(on)]),
 	logtalk_load(lgtunit(loader)),
 	logtalk_load(tests, [hook(lgtunit)]),
