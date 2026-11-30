@@ -26,7 +26,7 @@
 	:- info([
 		version is 0:8:0,
 		author is 'Paulo Moura',
-		date is 2026-11-23,
+		date is 2026-11-29,
 		comment is 'Predicates for generating graph files using Mermaid. Requires Mermaid 12 or later.'
 	]).
 
@@ -488,9 +488,9 @@
 
 	write_node_tooltip_chars([], _).
 	write_node_tooltip_chars([Char| Chars], Stream) :-
-		(	Char == '<' ->
+		(	Char == ('<') ->
 			write(Stream, '#amp;lt;')
-		;	Char == '>' ->
+		;	Char == ('>') ->
 			write(Stream, '#amp;gt;')
 		;	Char == '&' ->
 			write(Stream, '#amp;amp;')

@@ -26,7 +26,7 @@
 	:- info([
 		version is 1:8:0,
 		author is 'Paulo Moura',
-		date is 2026-11-27,
+		date is 2026-11-29,
 		comment is 'Predicates for generating graph files in the D2 language (version 0.9.0 or later).'
 	]).
 
@@ -373,7 +373,7 @@
 			write(Stream, '\\r')
 		;	Char == '\t' ->
 			write(Stream, '\\t')
-		;	(Char == '\\'; Char == '"'; Char == '$') ->
+		;	(Char == ('\\'); Char == '"'; Char == '$') ->
 			put_char(Stream, '\\'),
 			put_char(Stream, Char)
 		;	put_char(Stream, Char)
@@ -396,7 +396,7 @@
 			write(Stream, '%09')
 		;	Char == '&' ->
 			write(Stream, '&amp;')
-		;	(Char == '\\'; Char == '('; Char == ')'; Char == '<'; Char == '>'; Char == '"') ->
+		;	(Char == ('\\'); Char == '('; Char == ')'; Char == ('<'); Char == ('>'); Char == '"') ->
 			put_char(Stream, '\\'),
 			put_char(Stream, Char)
 		;	put_char(Stream, Char)
@@ -417,7 +417,7 @@
 			write(Stream, '&#13;')
 		;	Char == '\t' ->
 			write(Stream, '&#9;')
-		;	(Char == '\\'; Char == '"') ->
+		;	(Char == ('\\'); Char == '"') ->
 			put_char(Stream, '\\'),
 			put_char(Stream, Char)
 		;	put_char(Stream, Char)
