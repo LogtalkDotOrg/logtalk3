@@ -14,8 +14,8 @@ Canonical weighted partial MaxSAT statement validation, WCNF source generation, 
 |    ``logtalk_load(max_sat(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-23
+| **Version:** 1:0:1
+| **Date:** 2026-12-01
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -167,6 +167,12 @@ Returns the top weight used by the ``old`` format: one plus the sum of the weigh
 |    ``top_weight(Statements,Top)``
 | **Mode and number of proofs:**
 |    ``top_weight(+list,-positive_integer)`` - ``one_or_error``
+
+| **Exceptions:**
+|    A soft clause weight is not a ground term:
+|        ``instantiation_error``
+|    A soft clause weight is not an evaluable arithmetic expression:
+|        ``type_error(evaluable,Weight)``
 
 
 ------------

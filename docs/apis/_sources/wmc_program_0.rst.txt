@@ -15,7 +15,7 @@ Canonical weighted model counting statement validation, DIMACS CNF source genera
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-11-25
+| **Date:** 2026-12-01
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -113,6 +113,14 @@ Returns the ordered ``Term-Number`` variable table that the serialization predic
 |    ``variables(Statements,Variables)``
 | **Mode and number of proofs:**
 |    ``variables(+list,-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Statements`` is not a ground term:
+|        ``instantiation_error``
+|    ``Statements`` is neither a partial list nor a list:
+|        ``type_error(list,Statements)``
+|    An element ``Statement`` of the list ``Statements`` is not a valid statement:
+|        ``domain_error(wmc_statement,Statement)``
 
 
 ------------

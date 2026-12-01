@@ -14,8 +14,8 @@ Protocol for flow network construction and inspection. A flow network is a direc
 |    ``logtalk_load(flow_networks(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-16
+| **Version:** 1:0:1
+| **Date:** 2026-12-01
 
 | **Compilation flags:**
 |    ``static``
@@ -124,6 +124,14 @@ Constructs a flow network from a weighted directed graph (created using the ``gr
 | **Mode and number of proofs:**
 |    ``from_graph(+compound,--compound)`` - ``one_or_error``
 
+| **Exceptions:**
+|    A graph vertex or edge weight is not ground:
+|        ``instantiation_error``
+|    An edge weight is not an integer:
+|        ``type_error(integer,Weight)``
+|    An edge weight is negative:
+|        ``domain_error(non_negative_integer,Weight)``
+
 
 ------------
 
@@ -217,6 +225,26 @@ Returns sorted ``Vertex-NetOutflow`` pairs for every vertex, including zero bala
 |    ``flow_balances(Network,Flow,Balances)``
 | **Mode and number of proofs:**
 |    ``flow_balances(+compound,+list(compound),-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Flow`` is a partial list or a list with an element ``Element`` which is a variable:
+|        ``instantiation_error``
+|    ``Flow`` is neither a variable nor a list:
+|        ``type_error(list(compound),Flow)``
+|    An element ``Element`` of the ``Flow`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Element)``
+|    An element ``Element`` of the ``Flow`` list is a compound term but not a ``flow/4`` term:
+|        ``domain_error(flow,Element)``
+|    A ``flow/4`` term arc ID or amount is not an integer:
+|        ``type_error(integer,Value)``
+|    A ``flow/4`` term arc ID or amount is not positive:
+|        ``domain_error(positive_integer,Value)``
+|    A ``flow/4`` term arc ID is not in the network:
+|        ``existence_error(arc,ArcId)``
+|    An element ``Element`` of the ``Flow`` list has incorrect endpoints:
+|        ``domain_error(flow_arc_endpoints,Element)``
+|    A ``flow/4`` term arc IDs are repeated or an arc bound is violated:
+|        ``domain_error(capacity_valid_flow,Element)``
 
 
 ------------

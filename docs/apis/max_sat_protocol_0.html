@@ -489,8 +489,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-11-23</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-01</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -670,6 +670,59 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">program(+compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Source</span></code> is not a ground term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Source</span></code> is ground but not a supported source, or is <code class="docutils literal notranslate"><span class="pre">object(Object)</span></code> where <code class="docutils literal notranslate"><span class="pre">Object</span></code> does not implement <code class="docutils literal notranslate"><span class="pre">max_sat_problem_protocol</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_source,Source)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> is ground but not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Statements)</span></code></div>
+</div>
+<div class="line">A statement is not a valid statement:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_statement,Statement)</span></code></div>
+</div>
+<div class="line">An origin enumerated by the provider object is invalid, or its origins and statements differ in length:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_origins,Origins)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Codes</span></code> is ground but not a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(codes,Codes)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is ground but not an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Code)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is an integer but not a valid character code:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(character_code,Code)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> is ground but not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Path)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(source_sink,Path)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> cannot be opened for reading:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(open,source_sink,Path)</span></code></div>
+</div>
+<div class="line">The current output stream does not allow writing:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(output,stream,Stream)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="program-2">
@@ -689,6 +742,55 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">program(+compound,-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Source</span></code> is not a ground term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Source</span></code> is ground but not a supported source, or is <code class="docutils literal notranslate"><span class="pre">object(Object)</span></code> where <code class="docutils literal notranslate"><span class="pre">Object</span></code> does not implement <code class="docutils literal notranslate"><span class="pre">max_sat_problem_protocol</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_source,Source)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> is ground but not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Statements)</span></code></div>
+</div>
+<div class="line">A statement is not a valid statement:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_statement,Statement)</span></code></div>
+</div>
+<div class="line">An origin enumerated by the provider object is invalid, or its origins and statements differ in length:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_origins,Origins)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Codes</span></code> is ground but not a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(codes,Codes)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is ground but not an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Code)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is an integer but not a valid character code:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(character_code,Code)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> is ground but not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Path)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(source_sink,Path)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> cannot be opened for reading:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(open,source_sink,Path)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -712,6 +814,75 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">program(+compound,-list(integer),+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Source</span></code> is not a ground term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Source</span></code> is ground but not a supported source, or is <code class="docutils literal notranslate"><span class="pre">object(Object)</span></code> where <code class="docutils literal notranslate"><span class="pre">Object</span></code> does not implement <code class="docutils literal notranslate"><span class="pre">max_sat_problem_protocol</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_source,Source)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> is ground but not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Statements)</span></code></div>
+</div>
+<div class="line">A statement is not a valid statement:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_statement,Statement)</span></code></div>
+</div>
+<div class="line">An origin enumerated by the provider object is invalid, or its origins and statements differ in length:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_origins,Origins)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Codes</span></code> is ground but not a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(codes,Codes)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is ground but not an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Code)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is an integer but not a valid character code:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(character_code,Code)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> is ground but not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Path)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(source_sink,Path)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Path</span></code> cannot be opened for reading:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(open,source_sink,Path)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="print-program-1">
@@ -731,6 +902,31 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">print_program(+list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Codes</span></code> is not a ground term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Codes</span></code> is ground but not a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(codes,Codes)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is ground but not an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Code)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is an integer but not a valid character code:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(character_code,Code)</span></code></div>
+</div>
+<div class="line">The current output stream does not allow writing:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(output,stream,Stream)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -815,6 +1011,23 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">print_result(+compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Result</span></code> is not a ground term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Result</span></code> is not a valid collected MaxSAT solver result:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(max_sat_result,Result)</span></code></div>
+</div>
+<div class="line">The current output stream does not allow writing:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(output,stream,Stream)</span></code></div>
+</div>
 </div>
 </div>
 </section>

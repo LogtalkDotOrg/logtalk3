@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-25,
+		date is 2026-12-01,
 		comment is 'Canonical weighted model counting statement validation, DIMACS CNF source generation with weights using the Model Counting Competition format, and variable table computation.'
 	]).
 
@@ -59,7 +59,12 @@
 	:- mode(variables(+list, -list(pair)), one_or_error).
 	:- info(variables/2, [
 		comment is 'Returns the ordered ``Term-Number`` variable table that the serialization predicates assign by first occurrence across clauses and weights.',
-		argnames is ['Statements', 'Variables']
+		argnames is ['Statements', 'Variables'],
+		exceptions is [
+			'``Statements`` is not a ground term' - instantiation_error,
+			'``Statements`` is neither a partial list nor a list' - type_error(list, 'Statements'),
+			'An element ``Statement`` of the list ``Statements`` is not a valid statement' - domain_error(wmc_statement, 'Statement')
+		]
 	]).
 
 	:- public(weighted/1).

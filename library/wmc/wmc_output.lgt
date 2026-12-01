@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-25,
+		date is 2026-12-01,
 		comment is 'Whole-document Ganak and SharpSAT-TD plain-text model counting output decoding using the Model Counting Competition output format.'
 	]).
 
@@ -67,7 +67,10 @@
 	:- mode(check_finite(+number), one_or_error).
 	:- info(check_finite/1, [
 		comment is 'Throws a float overflow evaluation error if a numeric result is not finite.',
-		argnames is ['Number']
+		argnames is ['Number'],
+		exceptions is [
+			'``Number`` is not finite' - evaluation_error(float_overflow)
+		]
 	]).
 
 	:- uses(type, [

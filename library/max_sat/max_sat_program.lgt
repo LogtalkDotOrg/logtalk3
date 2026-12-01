@@ -22,9 +22,9 @@
 :- object(max_sat_program).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-23,
+		date is 2026-12-01,
 		comment is 'Canonical weighted partial MaxSAT statement validation, WCNF source generation, and variable table computation.'
 	]).
 
@@ -83,7 +83,11 @@
 	:- mode(top_weight(+list, -positive_integer), one_or_error).
 	:- info(top_weight/2, [
 		comment is 'Returns the top weight used by the ``old`` format: one plus the sum of the weights of the soft clauses.',
-		argnames is ['Statements', 'Top']
+		argnames is ['Statements', 'Top'],
+		exceptions is [
+			'A soft clause weight is not a ground term' - instantiation_error,
+			'A soft clause weight is not an evaluable arithmetic expression' - type_error(evaluable, 'Weight')
+		]
 	]).
 
 	:- uses(type, [

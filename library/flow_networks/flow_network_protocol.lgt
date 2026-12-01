@@ -22,9 +22,9 @@
 :- protocol(flow_network_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-16,
+		date is 2026-12-01,
 		comment is 'Protocol for flow network construction and inspection. A flow network is a directed graph where each arc has a non-negative integer lower bound and capacity, with the lower bound not exceeding the capacity, and an integer cost.',
 		see_also is [flow_network(_), flow_network, max_flow_protocol, min_cost_flow_protocol]
 	]).
@@ -65,7 +65,12 @@
 	:- mode(from_graph(+compound, --compound), one_or_error).
 	:- info(from_graph/2, [
 		comment is 'Constructs a flow network from a weighted directed graph (created using the ``graphs`` library with the same dictionary object). Edge weights are interpreted as capacities and all costs are zero.',
-		argnames is ['Graph', 'Network']
+		argnames is ['Graph', 'Network'],
+		exceptions is [
+			'A graph vertex or edge weight is not ground' - instantiation_error,
+			'An edge weight is not an integer' - type_error(integer, 'Weight'),
+			'An edge weight is negative' - domain_error(non_negative_integer, 'Weight')
+		]
 	]).
 
 	:- public(vertices/2).
@@ -103,7 +108,18 @@
 	:- mode(flow_balances(+compound, +list(compound), -list(pair)), one_or_error).
 	:- info(flow_balances/3, [
 		comment is 'Returns sorted ``Vertex-NetOutflow`` pairs for every vertex, including zero balances. Positive balances indicate supplies and negative balances indicate demands. Self-loops contribute zero net outflow. Requires a capacity-valid flow with the same validation and exceptions as ``flow_cost/3``, but does not require conservation against particular supplies.',
-		argnames is ['Network', 'Flow', 'Balances']
+		argnames is ['Network', 'Flow', 'Balances'],
+		exceptions is [
+			'``Flow`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Flow`` is neither a variable nor a list' - type_error(list(compound), 'Flow'),
+			'An element ``Element`` of the ``Flow`` list is neither a variable nor a compound term' - type_error(compound, 'Element'),
+			'An element ``Element`` of the ``Flow`` list is a compound term but not a ``flow/4`` term' - domain_error(flow, 'Element'),
+			'A ``flow/4`` term arc ID or amount is not an integer' - type_error(integer, 'Value'),
+			'A ``flow/4`` term arc ID or amount is not positive' - domain_error(positive_integer, 'Value'),
+			'A ``flow/4`` term arc ID is not in the network' - existence_error(arc, 'ArcId'),
+			'An element ``Element`` of the ``Flow`` list has incorrect endpoints' - domain_error(flow_arc_endpoints, 'Element'),
+			'A ``flow/4`` term arc IDs are repeated or an arc bound is violated' - domain_error(capacity_valid_flow, 'Element')
+		]
 	]).
 
 	:- public(cut_capacity/3).

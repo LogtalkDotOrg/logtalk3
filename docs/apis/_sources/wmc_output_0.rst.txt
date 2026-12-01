@@ -15,7 +15,7 @@ Whole-document Ganak and SharpSAT-TD plain-text model counting output decoding u
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-11-25
+| **Date:** 2026-12-01
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -131,6 +131,10 @@ Throws a float overflow evaluation error if a numeric result is not finite.
 |    ``check_finite(Number)``
 | **Mode and number of proofs:**
 |    ``check_finite(+number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Number`` is not finite:
+|        ``evaluation_error(float_overflow)``
 
 
 ------------

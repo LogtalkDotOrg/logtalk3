@@ -15,7 +15,7 @@ Protocol for weighted model counting using external Ganak and SharpSAT-TD CLI co
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-11-25
+| **Date:** 2026-12-01
 
 | **Compilation flags:**
 |    ``static``
@@ -126,6 +126,34 @@ Generates and prints CNF source to the current output using default options, wit
 | **Mode and number of proofs:**
 |    ``program(+compound)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Source`` or a statement or origin enumerated by the provider object is not a ground term:
+|        ``instantiation_error``
+|    ``Source`` is ground but not a supported source, or is ``object(Object)`` where ``Object`` does not implement ``wmc_problem_protocol``:
+|        ``domain_error(wmc_source,Source)``
+|    ``Statements`` is ground but not a list:
+|        ``type_error(list,Statements)``
+|    A statement is not a valid statement:
+|        ``domain_error(wmc_statement,Statement)``
+|    The weight of a literal is given more than once:
+|        ``domain_error(wmc_duplicate_weight,Literal)``
+|    An origin enumerated by the provider object is invalid:
+|        ``domain_error(wmc_origins,Origins)``
+|    ``Codes`` is ground but not a list of character codes:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the list ``Codes`` is ground but not an integer:
+|        ``type_error(integer,Code)``
+|    An element ``Code`` of the list ``Codes`` is an integer but not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Path`` is ground but not an atom:
+|        ``type_error(atom,Path)``
+|    ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Path`` cannot be opened for reading:
+|        ``permission_error(open,source_sink,Path)``
+|    The current output stream does not allow writing:
+|        ``permission_error(output,stream,Stream)``
+
 
 ------------
 
@@ -144,6 +172,32 @@ Returns CNF source codes from ``object(Object)``, ``terms(Statements)``, ``codes
 |    ``program(Source,Codes)``
 | **Mode and number of proofs:**
 |    ``program(+compound,-list(integer))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` or a statement or origin enumerated by the provider object is not a ground term:
+|        ``instantiation_error``
+|    ``Source`` is ground but not a supported source, or is ``object(Object)`` where ``Object`` does not implement ``wmc_problem_protocol``:
+|        ``domain_error(wmc_source,Source)``
+|    ``Statements`` is ground but not a list:
+|        ``type_error(list,Statements)``
+|    A statement is not a valid statement:
+|        ``domain_error(wmc_statement,Statement)``
+|    The weight of a literal is given more than once:
+|        ``domain_error(wmc_duplicate_weight,Literal)``
+|    An origin enumerated by the provider object is invalid:
+|        ``domain_error(wmc_origins,Origins)``
+|    ``Codes`` is ground but not a list of character codes:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the list ``Codes`` is ground but not an integer:
+|        ``type_error(integer,Code)``
+|    An element ``Code`` of the list ``Codes`` is an integer but not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Path`` is ground but not an atom:
+|        ``type_error(atom,Path)``
+|    ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Path`` cannot be opened for reading:
+|        ``permission_error(open,source_sink,Path)``
 
 
 ------------
@@ -164,6 +218,42 @@ Returns CNF source codes using the ``embed_variables/1`` option, without invokin
 | **Mode and number of proofs:**
 |    ``program(+compound,-list(integer),+list(compound))`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Source`` or a statement or origin enumerated by the provider object is not a ground term:
+|        ``instantiation_error``
+|    ``Source`` is ground but not a supported source, or is ``object(Object)`` where ``Object`` does not implement ``wmc_problem_protocol``:
+|        ``domain_error(wmc_source,Source)``
+|    ``Statements`` is ground but not a list:
+|        ``type_error(list,Statements)``
+|    A statement is not a valid statement:
+|        ``domain_error(wmc_statement,Statement)``
+|    The weight of a literal is given more than once:
+|        ``domain_error(wmc_duplicate_weight,Literal)``
+|    An origin enumerated by the provider object is invalid:
+|        ``domain_error(wmc_origins,Origins)``
+|    ``Codes`` is ground but not a list of character codes:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the list ``Codes`` is ground but not an integer:
+|        ``type_error(integer,Code)``
+|    An element ``Code`` of the list ``Codes`` is an integer but not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Path`` is ground but not an atom:
+|        ``type_error(atom,Path)``
+|    ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Path`` cannot be opened for reading:
+|        ``permission_error(open,source_sink,Path)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
 
 ------------
 
@@ -182,6 +272,18 @@ Prints CNF character codes to the current output without adding a newline or inv
 |    ``print_program(Codes)``
 | **Mode and number of proofs:**
 |    ``print_program(+list(integer))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Codes`` is neither a partial list nor a list of character codes:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the list ``Codes`` is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    An element ``Code`` of the list ``Codes`` is an integer but not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    The current output stream does not allow writing:
+|        ``permission_error(output,stream,Stream)``
 
 
 ------------
@@ -239,6 +341,14 @@ Prints the status and value of a collected result using Model Counting Competiti
 |    ``print_result(Result)``
 | **Mode and number of proofs:**
 |    ``print_result(+compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Result`` is not a ground term:
+|        ``instantiation_error``
+|    ``Result`` is not a valid collected weighted model counting result:
+|        ``domain_error(wmc_result,Result)``
+|    The current output stream does not allow writing:
+|        ``permission_error(output,stream,Stream)``
 
 
 ------------

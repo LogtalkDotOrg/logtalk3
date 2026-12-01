@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-25,
+		date is 2026-12-01,
 		comment is 'Protocol for weighted model counting using external Ganak and SharpSAT-TD CLI counters or a reference counter written in Logtalk, CNF source generation, and result inspection.'
 	]).
 
@@ -65,28 +65,83 @@
 	:- mode(program(+compound), one_or_error).
 	:- info(program/1, [
 		comment is 'Generates and prints CNF source to the current output using default options, without invoking a solver.',
-		argnames is ['Source']
+		argnames is ['Source'],
+		exceptions is [
+			'``Source`` or a statement or origin enumerated by the provider object is not a ground term' - instantiation_error,
+			'``Source`` is ground but not a supported source, or is ``object(Object)`` where ``Object`` does not implement ``wmc_problem_protocol``' - domain_error(wmc_source, 'Source'),
+			'``Statements`` is ground but not a list' - type_error(list, 'Statements'),
+			'A statement is not a valid statement' - domain_error(wmc_statement, 'Statement'),
+			'The weight of a literal is given more than once' - domain_error(wmc_duplicate_weight, 'Literal'),
+			'An origin enumerated by the provider object is invalid' - domain_error(wmc_origins, 'Origins'),
+			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
+			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
+			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
+			'``Path`` is ground but not an atom' - type_error(atom, 'Path'),
+			'``Path`` does not exist' - existence_error(source_sink, 'Path'),
+			'``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path'),
+			'The current output stream does not allow writing' - permission_error(output, stream, 'Stream')
+		]
 	]).
 
 	:- public(program/2).
 	:- mode(program(+compound, -list(integer)), one_or_error).
 	:- info(program/2, [
 		comment is 'Returns CNF source codes from ``object(Object)``, ``terms(Statements)``, ``codes(Codes)``, or ``file(Path)`` using default options, without invoking a solver.',
-		argnames is ['Source', 'Codes']
+		argnames is ['Source', 'Codes'],
+		exceptions is [
+			'``Source`` or a statement or origin enumerated by the provider object is not a ground term' - instantiation_error,
+			'``Source`` is ground but not a supported source, or is ``object(Object)`` where ``Object`` does not implement ``wmc_problem_protocol``' - domain_error(wmc_source, 'Source'),
+			'``Statements`` is ground but not a list' - type_error(list, 'Statements'),
+			'A statement is not a valid statement' - domain_error(wmc_statement, 'Statement'),
+			'The weight of a literal is given more than once' - domain_error(wmc_duplicate_weight, 'Literal'),
+			'An origin enumerated by the provider object is invalid' - domain_error(wmc_origins, 'Origins'),
+			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
+			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
+			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
+			'``Path`` is ground but not an atom' - type_error(atom, 'Path'),
+			'``Path`` does not exist' - existence_error(source_sink, 'Path'),
+			'``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path')
+		]
 	]).
 
 	:- public(program/3).
 	:- mode(program(+compound, -list(integer), +list(compound)), one_or_error).
 	:- info(program/3, [
 		comment is 'Returns CNF source codes using the ``embed_variables/1`` option, without invoking a solver.',
-		argnames is ['Source', 'Codes', 'Options']
+		argnames is ['Source', 'Codes', 'Options'],
+		exceptions is [
+			'``Source`` or a statement or origin enumerated by the provider object is not a ground term' - instantiation_error,
+			'``Source`` is ground but not a supported source, or is ``object(Object)`` where ``Object`` does not implement ``wmc_problem_protocol``' - domain_error(wmc_source, 'Source'),
+			'``Statements`` is ground but not a list' - type_error(list, 'Statements'),
+			'A statement is not a valid statement' - domain_error(wmc_statement, 'Statement'),
+			'The weight of a literal is given more than once' - domain_error(wmc_duplicate_weight, 'Literal'),
+			'An origin enumerated by the provider object is invalid' - domain_error(wmc_origins, 'Origins'),
+			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
+			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
+			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
+			'``Path`` is ground but not an atom' - type_error(atom, 'Path'),
+			'``Path`` does not exist' - existence_error(source_sink, 'Path'),
+			'``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path'),
+			'``Options`` is a variable' - instantiation_error,
+			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
+			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
+			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option')
+		]
 	]).
 
 	:- public(print_program/1).
 	:- mode(print_program(+list(integer)), one_or_error).
 	:- info(print_program/1, [
 		comment is 'Prints CNF character codes to the current output without adding a newline or invoking a solver.',
-		argnames is ['Codes']
+		argnames is ['Codes'],
+		exceptions is [
+			'``Codes`` is a partial list or a list with an element ``Code`` which is a variable' - instantiation_error,
+			'``Codes`` is neither a partial list nor a list of character codes' - type_error(codes, 'Codes'),
+			'An element ``Code`` of the list ``Codes`` is neither a variable nor an integer' - type_error(integer, 'Code'),
+			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
+			'The current output stream does not allow writing' - permission_error(output, stream, 'Stream')
+		]
 	]).
 
 	:- public(value/2).
@@ -107,7 +162,12 @@
 	:- mode(print_result(+compound), one_or_error).
 	:- info(print_result/1, [
 		comment is 'Prints the status and value of a collected result using Model Counting Competition ``s`` and ``c s exact PRECISION KIND VALUE`` lines, without invoking a solver.',
-		argnames is ['Result']
+		argnames is ['Result'],
+		exceptions is [
+			'``Result`` is not a ground term' - instantiation_error,
+			'``Result`` is not a valid collected weighted model counting result' - domain_error(wmc_result, 'Result'),
+			'The current output stream does not allow writing' - permission_error(output, stream, 'Stream')
+		]
 	]).
 
 :- end_protocol.
