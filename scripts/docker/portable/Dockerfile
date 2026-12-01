@@ -1,7 +1,7 @@
 #############################################################################
 ## 
 ##   Logtalk Dockerfile
-##   Last updated on November 19, 2026
+##   Last updated on December 1, 2026
 ## 
 ##   This file is part of Logtalk <https://logtalk.org/>  
 ##   SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
@@ -77,6 +77,12 @@ RUN apt-get update \
         gh \
         openssl \
         socat \
+        coinor-cbc \
+        coinor-libcbc-dev \
+        glpk-utils \
+        libglpk-dev \
+        highs \
+        libhighs-dev \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m pip install pygments==2.20.0 \
     && python3 -m pip install sphinx==7.4.7 \
@@ -116,6 +122,18 @@ RUN apt-get update \
 # Install MiniZinc
 COPY --from=ghcr.io/minizinc/minizinc:2.10.1-dist /opt/minizinc /opt/minizinc
 ENV PATH=/opt/minizinc/bin:$PATH LD_LIBRARY_PATH=/opt/minizinc/lib
+
+# Intall SCIP Optimizatiuon Suite
+RUN curl -OL https://www.scipopt.org/download/release/scipoptsuite_10.1.0-1+jammy_amd64.deb \
+    && dpkg -i scipoptsuite_10.1.0-1+jammy_amd64.deb \
+    && rm -f scipoptsuite_10.1.0-1+jammy_amd64.deb
+
+# Install SharpSAT-TD
+WORKDIR /downloads
+RUN git clone https://github.com/Laakeri/sharpsat-td.git \
+    cd sharpsat-td \
+    bash setupdev.sh static
+ENV PATH=$PATH:/downloads/sharpsat-td/bin
 
 # Install Redis
 RUN curl -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg \
