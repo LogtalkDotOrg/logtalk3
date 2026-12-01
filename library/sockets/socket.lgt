@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 0:14:1,
+		version is 0:14:2,
 		author is 'Paulo Moura',
-		date is 2026-11-18,
+		date is 2026-12-01,
 		comment is 'Portable abstraction over TCP sockets. Provides a high-level API for client and server socket operations that works with selected backend Prolog systems.',
 		remarks is [
 			'Supported backends' - 'ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
@@ -442,6 +442,10 @@
 	:- uses(list, [
 		memberchk/2
 	]).
+
+	% workaround recent versions of SWI-Prolog defining tcp_connect/3
+	% as a meta-predicate using an ambiguous template
+	:- meta_predicate(socket:tcp_connect(*, *, *)).
 
 	client_open_(Host, Port, Input, Output, Options) :-
 		socket:tcp_connect(Host:Port, StreamPair, [domain(inet), nodelay(true)]),

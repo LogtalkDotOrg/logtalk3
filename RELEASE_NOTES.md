@@ -77,6 +77,10 @@ a validated incumbent when the search stopped early.
 
 * FIXED: The `process` library when run using XVM 12.2.1 or a later version.
 
+* FIXED: Workaround recent versions of SWI-Prolog defining `tcp_connect/3`
+as a meta-predicate using an ambiguous template causing a compilation error
+in the `sockets` library when using this backend.
+
 Tools
 -----
 
