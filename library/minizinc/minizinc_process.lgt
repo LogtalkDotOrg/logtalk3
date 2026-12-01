@@ -25,25 +25,10 @@
 	% Solver output goes to files so stdout and stderr cannot deadlock on full pipes.
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-09,
+		date is 2026-12-01,
 		comment is 'Isolated operating-system shell transport for the MiniZinc CLI.'
-	]).
-
-	:- public(quote/3).
-	:- mode(quote(+atom, +atom, -atom), one_or_error).
-	:- info(quote/3, [
-		comment is 'Quotes an atom as one POSIX shell or Windows PowerShell literal, without interpolation.',
-		argnames is ['Platform', 'Argument', 'Quoted'],
-		exceptions is [
-			'``Platform`` is a variable' - instantiation_error,
-			'``Argument`` is a variable' - instantiation_error,
-			'``Platform`` is neither a variable nor an atom' - type_error(atom, 'Platform'),
-			'``Argument`` is neither a variable nor an atom' - type_error(atom, 'Argument'),
-			'``Platform`` is an atom but neither ``posix`` nor ``windows``' - domain_error(minizinc_shell_platform, 'Platform'),
-			'``Argument`` is an atom but contains a null character' - domain_error(minizinc_shell_argument, 'Argument')
-		]
 	]).
 
 	:- public(run/8).
@@ -62,7 +47,7 @@
 			'An element of the list ``Arguments`` is neither a variable nor an atom' - type_error(atom, 'Argument'),
 			'``DataPath`` is neither ``none`` nor an atom' - type_error(atom, 'DataPath'),
 			'``Source`` is neither ``file(Path)`` nor ``codes(Codes)``' - domain_error(minizinc_process_source, 'Source'),
-			'An argument contains a null character' - domain_error(minizinc_shell_argument, 'Argument'),
+			'An argument contains a null character' - domain_error(shell_argument, 'Argument'),
 			'A launcher dependency does not exist' - existence_error(command, 'Command'),
 			'A source or capture file does not exist' - existence_error(source_sink, 'Path'),
 			'A source or capture file cannot be opened' - permission_error(open, source_sink, 'Path'),
@@ -75,6 +60,10 @@
 
 	:- uses(list, [
 		member/2, append/3
+	]).
+
+	:- uses(process, [
+		create/3, kill/1, quote/3, wait/2, wait/3
 	]).
 
 	:- uses(reader, [
@@ -218,7 +207,7 @@
 
 	control_process(Shell, Arguments, OutputBytes, ErrorBytes, RawStatus, Status) :-
 		process_arguments(Shell, Arguments, ProcessShell, ProcessArguments),
-		(	process::create(ProcessShell, ProcessArguments, [process(Pid), stdin(Input), stdout(Output), stderr(Error), type(binary)]) ->
+		(	create(ProcessShell, ProcessArguments, [process(Pid), stdin(Input), stdout(Output), stderr(Error), type(binary)]) ->
 			true
 		;	transport_error(spawn, unknown, [])
 		),
@@ -234,11 +223,11 @@
 				catch(close(Output), _, true),
 				catch(close(Error), _, true),
 				catch(terminate_owned_process(Pid), _, true),
-				catch(process::wait(Pid, _), _, true),
+				catch(wait(Pid, _), _, true),
 				throw(Exception)
 			)
 		),
-		process::wait(Pid, RawStatus, Status).
+		wait(Pid, RawStatus, Status).
 
 	% Windows capture failures require tree termination; POSIX exec leaves only MiniZinc.
 	terminate_owned_process(Pid) :-
@@ -247,7 +236,7 @@
 			number_codes(Pid, PidCodes),
 			atom_codes(PidAtom, PidCodes),
 			process_arguments(Taskkill, ['/F', '/T', '/PID', PidAtom], ProcessTaskkill, Arguments),
-			process::create(ProcessTaskkill, Arguments, [process(Killer), stdin(Input), stdout(Output), stderr(Error)]),
+			create(ProcessTaskkill, Arguments, [process(Killer), stdin(Input), stdout(Output), stderr(Error)]),
 			catch(
 				(	close(Input),
 					control_bytes(Output, _),
@@ -259,13 +248,13 @@
 				(	catch(close(Input), _, true),
 					catch(close(Output), _, true),
 					catch(close(Error), _, true),
-					catch(ignore(process::kill(Killer)), _, true),
-					catch(process::wait(Killer, _), _, true),
+					catch(ignore(kill(Killer)), _, true),
+					catch(wait(Killer, _), _, true),
 					throw(Exception)
 				)
 			),
-			process::wait(Killer, _)
-		;	ignore(process::kill(Pid))
+			wait(Killer, _)
+		;	ignore(kill(Pid))
 		).
 
 	control_bytes(Stream, Bytes) :-
@@ -345,42 +334,5 @@
 	transport_error(Stage, Status, Details) :-
 		context(Context),
 		throw(error(minizinc_transport(Stage, Status, Details), Context)).
-
-	quote(Platform, Argument, Quoted) :-
-		context(Context),
-		check(atom, Platform, Context),
-		check(atom, Argument, Context),
-		(	Platform == posix ->
-			true
-		;	Platform == windows ->
-			true
-		;	domain_error(minizinc_shell_platform, Platform)
-		),
-		atom_codes(Argument, Codes),
-		(	member(0, Codes) ->
-			domain_error(minizinc_shell_argument, Argument)
-		;	true
-		),
-		phrase(quoted(Platform, Codes), QuotedCodes),
-		atom_codes(Quoted, QuotedCodes).
-
-	quoted(Platform, Codes) -->
-		[39],
-		quoted_codes(Codes, Platform),
-		[39].
-
-	quoted_codes([], _) -->
-		[].
-	quoted_codes([39| Codes], posix) -->
-		!,
-		[39,34,39,34,39],
-		quoted_codes(Codes, posix).
-	quoted_codes([39| Codes], windows) -->
-		!,
-		[39,39],
-		quoted_codes(Codes, windows).
-	quoted_codes([Code| Codes], Platform) -->
-		[Code],
-		quoted_codes(Codes, Platform).
 
 :- end_object.

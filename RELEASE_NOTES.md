@@ -37,6 +37,17 @@ internal predicate to also expand paths that are just an environment variable.
 Library
 -------
 
+* REMOVED: The `quote/3` public predicate from the `asp`, `linear_programming`,
+`minizinc`, `problog`, `sat`, `smt`, and `souffle` libraries (moved to the
+`process` library).
+
+* ADDED: New `max_sat` library providing weighted partial MaxSAT solving by
+interfacing with external solver command-line tools.
+
+* ADDED: New `wmc` library providing weighted model counting (WMC) and plain
+model counting (#SAT) using either external model counter command-line tools
+or a portable reference counter written in Logtalk.
+
 * ADDED: Support for the MCP Events extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_event_protocol` protocol.
 
@@ -47,15 +58,11 @@ Library
 2026-07-28 spec allowing `tools/call` requests to run as durable, pollable
 tasks via a new `mcp_task_protocol` protocol.
 
-* ADDED: New `max_sat` library providing weighted partial MaxSAT solving by
-interfacing with external solver command-line tools.
-
-* ADDED: New `wmc` library providing weighted model counting (WMC) and plain
-model counting (#SAT) using either external model counter command-line tools
-or a portable reference counter written in Logtalk.
-
 * ADDED: Support to the `linear_programming` library to use the CBC, GLPK,
 HiGHS, and SCIP solvers via their CLI interface.
+
+* ADDED: New `process::quote/3` library predicate for quoting a process
+argument for safe use.
 
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are

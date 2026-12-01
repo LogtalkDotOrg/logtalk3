@@ -47,6 +47,8 @@ process handling:
   signal
 - ``kill(Process)`` - Terminates a process using the default signal
   (SIGKILL)
+- ``quote(Platform, Argument, Quoted)`` - Quotes a process argument for
+  safe use
 
 The ``wait/2`` predicate returns the backend's native status unchanged.
 For a successfully terminated process, ``Status`` is either ``0`` or
@@ -90,9 +92,14 @@ child's output while it is running, before waiting for termination.
 Waiting first can deadlock on a full pipe. Sequentially draining
 independent, unbounded stdout and stderr pipes can also deadlock.
 
-The ``type/1`` option is ignored on ECLiPSe, GNU Prolog, Trealla Prolog,
-and XVM as these systems don't provide the necessary support to set the
-streams type at process creation.
+The ``type/1`` option is ignored on ECLiPSe and GNU Prolog as these
+systems don't provide the necessary support to set the streams type at
+process creation.
+
+The ``create/3`` predicate doesn't quote the arguments to the process
+executable. When necessary for safety, call the ``quote/3`` predicate on
+those arguments a pass their quoted versions to the ``create/3``
+predicate.
 
 Example:
 

@@ -14,8 +14,8 @@ Protocol for process-backed ASP solving, source generation, and result inspectio
 |    ``logtalk_load(asp(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-11
+| **Version:** 2:0:0
+| **Date:** 2026-12-01
 
 | **Compilation flags:**
 |    ``static``
@@ -78,7 +78,7 @@ Solves a source with default options using the external Clingo CLI and returns a
 |    ``Path`` cannot be opened for reading:
 |        ``permission_error(open,source_sink,Path)``
 |    A launcher argument contains a null character:
-|        ``domain_error(asp_shell_argument,Argument)``
+|        ``domain_error(shell_argument,Argument)``
 |    The solver executable or a shell dependency does not exist:
 |        ``existence_error(command,Command)``
 |    An owned directory cannot be found during cleanup:
@@ -147,7 +147,7 @@ Solves a source using solver selection, executable, enumeration, optimization, r
 |    An effective option is unsupported by the selected solver:
 |        ``domain_error(asp_solver_option,Solver-Option)``
 |    A launcher argument contains a null character:
-|        ``domain_error(asp_shell_argument,Argument)``
+|        ``domain_error(shell_argument,Argument)``
 |    The solver executable or a shell dependency does not exist:
 |        ``existence_error(command,Command)``
 |    An owned directory cannot be found during cleanup:

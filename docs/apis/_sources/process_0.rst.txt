@@ -14,8 +14,8 @@ Portable process handling predicates.
 |    ``logtalk_load(process(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:4:1
-| **Date:** 2026-11-30
+| **Version:** 2:5:0
+| **Date:** 2026-12-01
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -136,6 +136,39 @@ Kills the given process using the default signal (``sigkill``).
 |    ``kill(Pid)``
 | **Mode and number of proofs:**
 |    ``kill(+integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: quote/3
+.. _process/0::quote/3:
+
+``quote/3``
+^^^^^^^^^^^
+
+Quotes a process argument as one POSIX shell or Windows PowerShell literal, without interpolation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``quote(Platform,Argument,Quoted)``
+| **Mode and number of proofs:**
+|    ``quote(+atom,+atom,-atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Platform`` is a variable:
+|        ``instantiation_error``
+|    ``Platform`` is neither a variable nor an atom:
+|        ``type_error(atom,Platform)``
+|    ``Platform`` is an atom but neither ``posix`` nor ``windows``:
+|        ``domain_error(shell_platform,Platform)``
+|    ``Argument`` is a variable:
+|        ``instantiation_error``
+|    ``Argument`` is neither a variable nor an atom:
+|        ``type_error(atom,Argument)``
+|    ``Argument`` is an atom but contains a null character:
+|        ``domain_error(shell_argument,Argument)``
 
 
 ------------

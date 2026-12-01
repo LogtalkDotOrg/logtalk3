@@ -22,9 +22,9 @@
 :- protocol(asp_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-11,
+		date is 2026-12-01,
 		comment is 'Protocol for process-backed ASP solving, source generation, and result inspection.'
 	]).
 
@@ -45,7 +45,7 @@
 			'``Path`` is ground but not an atom' - type_error(atom, 'Path'),
 			'``Path`` does not exist' - existence_error(source_sink, 'Path'),
 			'``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path'),
-			'A launcher argument contains a null character' - domain_error(asp_shell_argument, 'Argument'),
+			'A launcher argument contains a null character' - domain_error(shell_argument, 'Argument'),
 			'The solver executable or a shell dependency does not exist' - existence_error(command, 'Command'),
 			'An owned directory cannot be found during cleanup' - existence_error(directory, 'Directory'),
 			'An owned file or directory cannot be removed' - permission_error(delete, source_sink, 'Path'),
@@ -78,7 +78,7 @@
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'An effective option is unsupported by the selected solver' - domain_error(asp_solver_option, 'Solver'-'Option'),
-			'A launcher argument contains a null character' - domain_error(asp_shell_argument, 'Argument'),
+			'A launcher argument contains a null character' - domain_error(shell_argument, 'Argument'),
 			'The solver executable or a shell dependency does not exist' - existence_error(command, 'Command'),
 			'An owned directory cannot be found during cleanup' - existence_error(directory, 'Directory'),
 			'An owned file or directory cannot be removed' - permission_error(delete, source_sink, 'Path'),

@@ -22,25 +22,10 @@
 :- object(problog_process).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-12,
+		date is 2026-12-01,
 		comment is 'Isolated operating-system shell transport for the ProbLog CLI.'
-	]).
-
-	:- public(quote/3).
-	:- mode(quote(+atom, +atom, -atom), one_or_error).
-	:- info(quote/3, [
-		comment is 'Quotes an atom as one POSIX shell or Windows PowerShell literal, without interpolation.',
-		argnames is ['Platform', 'Argument', 'Quoted'],
-		exceptions is [
-			'``Platform`` is a variable' - instantiation_error,
-			'``Platform`` is neither a variable nor an atom' - type_error(atom, 'Platform'),
-			'``Platform`` is an atom but neither ``posix`` nor ``windows``' - domain_error(problog_shell_platform, 'Platform'),
-			'``Argument`` is a variable' - instantiation_error,
-			'``Argument`` is neither a variable nor an atom' - type_error(atom, 'Argument'),
-			'``Argument`` is an atom but contains a null character' - domain_error(problog_shell_argument, 'Argument')
-		]
 	]).
 
 	:- public(run/7).
@@ -57,7 +42,7 @@
 			'``Arguments`` is a partial list or a list with an element ``Argument`` which is a variable' - instantiation_error,
 			'``Arguments`` is neither a variable nor a list' - type_error(list(atom), 'Arguments'),
 			'An element ``Argument`` of the list ``Arguments`` is neither a variable nor an atom' - type_error(atom, 'Argument'),
-			'``Executable`` or an element ``Argument`` of the list ``Arguments`` contains a null character' - domain_error(problog_shell_argument, 'Argument'),
+			'``Executable`` or an element ``Argument`` of the list ``Arguments`` contains a null character' - domain_error(shell_argument, 'Argument'),
 			'``ProgramSource`` is not a ground term' - instantiation_error,
 			'``ProgramSource`` is neither ``file(Path)`` nor ``codes(Codes)``' - domain_error(problog_process_source, 'ProgramSource'),
 			'A launcher dependency does not exist' - existence_error(command, 'Command'),
@@ -84,7 +69,7 @@
 	]).
 
 	:- uses(process, [
-		create/3, kill/1, wait/2, wait/3
+		create/3, kill/1, wait/2, wait/3, quote/3
 	]).
 
 	:- uses(reader, [
@@ -107,7 +92,7 @@
 		create_workspace(Platform, Directory),
 		catch(
 			(	run_in_workspace(Platform, Directory, Executable, Arguments, ProgramSource, Codes, Diagnostics, RawStatus, NormalizedStatus) ->
-					Outcome = success
+				Outcome = success
 			;	transport_error(execution, unknown, [])
 			),
 			Error,
@@ -349,42 +334,5 @@
 	transport_error(Stage, Status, Details) :-
 		context(Context),
 		throw(error(problog_transport(Stage, Status, Details), Context)).
-
-	quote(Platform, Argument, Quoted) :-
-		context(Context),
-		check(atom, Platform, Context),
-		check(atom, Argument, Context),
-		(	Platform == posix ->
-			true
-		;	Platform == windows ->
-			true
-		;	domain_error(problog_shell_platform, Platform)
-		),
-		atom_codes(Argument, Codes),
-		(	member(0, Codes) ->
-			domain_error(problog_shell_argument, Argument)
-		;	true
-		),
-		phrase(quoted(Platform, Codes), QuotedCodes),
-		atom_codes(Quoted, QuotedCodes).
-
-	quoted(Platform, Codes) -->
-		[39],
-		quoted_codes(Codes, Platform),
-		[39].
-
-	quoted_codes([], _) -->
-		[].
-	quoted_codes([39| Codes], posix) -->
-		!,
-		[39,34,39,34,39],
-		quoted_codes(Codes, posix).
-	quoted_codes([39| Codes], windows) -->
-		!,
-		[39,39],
-		quoted_codes(Codes, windows).
-	quoted_codes([Code| Codes], Platform) -->
-		[Code],
-		quoted_codes(Codes, Platform).
 
 :- end_object.

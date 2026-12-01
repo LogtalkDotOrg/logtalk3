@@ -15,7 +15,7 @@ Isolated operating-system shell transport for the Ganak and SharpSAT-TD CLIs.
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-11-25
+| **Date:** 2026-12-01
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -42,39 +42,6 @@ Isolated operating-system shell transport for the Ganak and SharpSAT-TD CLIs.
 
 Public predicates
 -----------------
-
-.. index:: quote/3
-.. _wmc_process/0::quote/3:
-
-``quote/3``
-^^^^^^^^^^^
-
-Quotes an atom as one POSIX shell or Windows PowerShell literal, without interpolation.
-
-| **Compilation flags:**
-|    ``static``
-
-| **Template:**
-|    ``quote(Platform,Argument,Quoted)``
-| **Mode and number of proofs:**
-|    ``quote(+atom,+atom,-atom)`` - ``one_or_error``
-
-| **Exceptions:**
-|    ``Platform`` is a variable:
-|        ``instantiation_error``
-|    ``Platform`` is neither a variable nor an atom:
-|        ``type_error(atom,Platform)``
-|    ``Platform`` is an atom but neither ``posix`` nor ``windows``:
-|        ``domain_error(wmc_shell_platform,Platform)``
-|    ``Argument`` is a variable:
-|        ``instantiation_error``
-|    ``Argument`` is neither a variable nor an atom:
-|        ``type_error(atom,Argument)``
-|    ``Argument`` is an atom but contains a null character:
-|        ``domain_error(wmc_shell_argument,Argument)``
-
-
-------------
 
 .. index:: run/7
 .. _wmc_process/0::run/7:
@@ -104,7 +71,7 @@ Runs the CLI using an owned directory and separate UTF-8 output files, returning
 |    An element ``Argument`` of the list ``Arguments`` is neither a variable nor an atom:
 |        ``type_error(atom,Argument)``
 |    ``Executable`` or an element ``Argument`` of the list ``Arguments`` contains a null character:
-|        ``domain_error(wmc_shell_argument,Argument)``
+|        ``domain_error(shell_argument,Argument)``
 |    ``Source`` is not a ground term:
 |        ``instantiation_error``
 |    ``Source`` is neither ``file(Path)`` nor ``codes(Codes)``:

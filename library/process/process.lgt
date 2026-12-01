@@ -22,9 +22,9 @@
 :- object(process).
 
 	:- info([
-		version is 2:4:1,
+		version is 2:5:0,
 		author is 'Paulo Moura',
-		date is 2026-11-30,
+		date is 2026-12-01,
 		comment is 'Portable process handling predicates.',
 		remarks is [
 			'Supported backend Prolog systems' - 'ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
@@ -72,20 +72,35 @@
 		argnames is ['Pid']
 	]).
 
+	:- public(quote/3).
+	:- mode(quote(+atom, +atom, -atom), one_or_error).
+	:- info(quote/3, [
+		comment is 'Quotes a process argument as one POSIX shell or Windows PowerShell literal, without interpolation.',
+		argnames is ['Platform', 'Argument', 'Quoted'],
+		exceptions is [
+			'``Platform`` is a variable' - instantiation_error,
+			'``Platform`` is neither a variable nor an atom' - type_error(atom, 'Platform'),
+			'``Platform`` is an atom but neither ``posix`` nor ``windows``' - domain_error(shell_platform, 'Platform'),
+			'``Argument`` is a variable' - instantiation_error,
+			'``Argument`` is neither a variable nor an atom' - type_error(atom, 'Argument'),
+			'``Argument`` is an atom but contains a null character' - domain_error(shell_argument, 'Argument')
+		]
+	]).
+
 	:- if(current_logtalk_flag(prolog_dialect, eclipse)).
 
 		create(Executable, Arguments, Options) :-
 			build_streams_list(Options, Streams),
-			(	{member(process(Pid), Options)} ->
+			(	member(process(Pid), Options) ->
 				{exec([Executable| Arguments], Streams, Pid)}
 			;	{exec([Executable| Arguments], Streams, _)}
 			),
 			bind_streams(Options, Streams).
 
 		build_streams_list(Options, [Stdin, Stdout, Stderr]) :-
-			({member(stdin(_), Options)} -> true ; Stdin = null),
-			({member(stdout(_), Options)} -> true ; Stdout = null),
-			({member(stderr(_), Options)} -> true ; Stderr = null).
+			(member(stdin(_), Options) -> true ; Stdin = null),
+			(member(stdout(_), Options) -> true ; Stdout = null),
+			(member(stderr(_), Options) -> true ; Stderr = null).
 
 		bind_streams([], _).
 		bind_streams([Option| Options], [Stdin, Stdout, Stderr]) :-
@@ -189,12 +204,12 @@
 
 		translate_option(process(Pid), _, process(Pid)).
 		translate_option(stdin(Stream), Options, NativeOption) :-
-			(	{member(type(Type), Options)} ->
+			(	member(type(Type), Options) ->
 				NativeOption = stdin(pipe(Stream, [type(Type)]))
 			;	NativeOption = stdin(pipe(Stream))
 			).
 		translate_option(stdout(Stream), Options, NativeOption) :-
-			(	{member(type(Type), Options)} ->
+			(	member(type(Type), Options) ->
 				NativeOption = stdout(pipe(Stream, [type(Type)]))
 			;	NativeOption = stdout(pipe(Stream))
 			).
@@ -235,12 +250,12 @@
 
 		translate_option(process(Pid), _, process(Pid)).
 		translate_option(stdin(Stream), Options, NativeOption) :-
-			(	{member(type(Type), Options)} ->
+			(	member(type(Type), Options) ->
 				NativeOption = stdin(pipe(Stream, [type(Type)]))
 			;	NativeOption = stdin(pipe(Stream))
 			).
 		translate_option(stdout(Stream), Options, NativeOption) :-
-			(	{member(type(Type), Options)} ->
+			(	member(type(Type), Options) ->
 				NativeOption = stdout(pipe(Stream, [type(Type)]))
 			;	NativeOption = stdout(pipe(Stream))
 			).
@@ -281,12 +296,12 @@
 
 		translate_option(process(Pid), _, process(Pid)).
 		translate_option(stdin(Stream), Options, NativeOption) :-
-			(	{member(type(Type), Options)} ->
+			(	member(type(Type), Options) ->
 				NativeOption = stdin(pipe(Stream, [type(Type)]))
 			;	NativeOption = stdin(pipe(Stream))
 			).
 		translate_option(stdout(Stream), Options, NativeOption) :-
-			(	{member(type(Type), Options)} ->
+			(	member(type(Type), Options) ->
 				NativeOption = stdout(pipe(Stream, [type(Type)]))
 			;	NativeOption = stdout(pipe(Stream))
 			).
@@ -321,12 +336,12 @@
 
 		translate_option(process(Pid), _, process(Pid)).
 		translate_option(stdin(Stream), Options, NativeOption) :-
-			(	{member(type(Type), Options)} ->
+			(	member(type(Type), Options) ->
 				NativeOption = stdin(pipe(Stream, [type(Type)]))
 			;	NativeOption = stdin(pipe(Stream))
 			).
 		translate_option(stdout(Stream), Options, NativeOption) :-
-			(	{member(type(Type), Options)} ->
+			(	member(type(Type), Options) ->
 				NativeOption = stdout(pipe(Stream, [type(Type)]))
 			;	NativeOption = stdout(pipe(Stream))
 			).
@@ -362,12 +377,12 @@
 		translate_option(process(Pid), _, process(Pid)).
 		:- if((current_logtalk_flag(prolog_version, Version), Version @>= v(12, 2, 1))).
 			translate_option(stdin(Stream), Options, NativeOption) :-
-				(	{member(type(Type), Options)} ->
+				(	member(type(Type), Options) ->
 					NativeOption = stdin(pipe(Stream, [type(Type)]))
 				;	NativeOption = stdin(pipe(Stream))
 				).
 			translate_option(stdout(Stream), Options, NativeOption) :-
-				(	{member(type(Type), Options)} ->
+				(	member(type(Type), Options) ->
 					NativeOption = stdout(pipe(Stream, [type(Type)]))
 				;	NativeOption = stdout(pipe(Stream))
 				).
@@ -471,5 +486,55 @@
 	signal_number(sigint,   2).
 	signal_number(sigkill,  9).
 	signal_number(sigterm, 15).
+
+	quote(Platform, Argument, Quoted) :-
+		(	var(Platform) ->
+			instantiation_error
+		;	atom(Platform) ->
+			true
+		;	type_error(atom, Platform)
+		),
+		(	var(Argument) ->
+			instantiation_error
+		;	atom(Argument) ->
+			true
+		;	type_error(atom, Argument)
+		),
+		(	Platform == posix ->
+			true
+		;	Platform == windows ->
+			true
+		;	domain_error(shell_platform, Platform)
+		),
+		atom_codes(Argument, Codes),
+		(	member(0, Codes) ->
+			domain_error(shell_argument, Argument)
+		;	true
+		),
+		phrase(quoted(Platform, Codes), QuotedCodes),
+		atom_codes(Quoted, QuotedCodes).
+
+	quoted(Platform, Codes) -->
+		[39],
+		quoted_codes(Codes, Platform),
+		[39].
+
+	quoted_codes([], _) -->
+		[].
+	quoted_codes([39| Codes], posix) -->
+		!,
+		[39,34,39,34,39],
+		quoted_codes(Codes, posix).
+	quoted_codes([39| Codes], windows) -->
+		!,
+		[39,39],
+		quoted_codes(Codes, windows).
+	quoted_codes([Code| Codes], Platform) -->
+		[Code],
+		quoted_codes(Codes, Platform).
+
+	member(Element, [Element| _]).
+	member(Element, [_| List]) :-
+		member(Element, List).
 
 :- end_object.

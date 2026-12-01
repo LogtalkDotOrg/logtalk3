@@ -458,11 +458,6 @@
 		findall(Model, asp::model(Result, Model), Models),
 		assertion(Models == [model([function(q, [], positive)], none, [q])]).
 
-	test(asp_shell_posix_literal, deterministic(Codes == [39,97,39,34,39,34,39,98,59,36,40,41,39])) :-
-		atom_codes(Argument, [97,39,98,59,36,40,41]),
-		asp_process::quote(posix, Argument, Quoted),
-		atom_codes(Quoted, Codes).
-
 	test(asp_solve_reachability, deterministic(Status == satisfiable), [condition(resolve_command_path(clingo, _))]) :-
 		asp::solve(object(asp_reachability), asp_result(Status, [_], Properties)),
 		assertion(member(source_map([_| _]), Properties)).
@@ -481,11 +476,6 @@
 		asp::solve(codes(Program), Result, [constants([n-number(3)])]),
 		findall(Model, asp::model(Result, Model), Models),
 		assertion(Models == [model([function(p, [number(3)], positive)], none, ['p(3)'])]).
-
-	test(asp_shell_windows_literal, deterministic(Codes == [39,97,39,39,98,59,36,40,41,39])) :-
-		atom_codes(Argument, [97,39,98,59,36,40,41]),
-		asp_process::quote(windows, Argument, Quoted),
-		atom_codes(Quoted, Codes).
 
 	test(asp_transport_large_captures) :-
 		workspace_names(Before),

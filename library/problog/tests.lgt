@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-11-18,
+		date is 2026-12-01,
 		comment is 'Unit tests for the "problog" library.'
 	]).
 
@@ -197,16 +197,6 @@
 	test(problog_print_result, deterministic(Atom == 'a: 0.5\n')) :-
 		decode('problog_result(a, 0.5).', Result),
 		term_io::with_output_to(atom(Atom), problog::print_result(Result)).
-
-	test(problog_quote_posix, deterministic(Quoted == '\'a\'"\'"\' b\'')) :-
-		problog_process::quote(posix, 'a\' b', Quoted).
-
-	test(problog_quote_windows, deterministic(Quoted == '\'a\'\' b\'')) :-
-		problog_process::quote(windows, 'a\' b', Quoted).
-
-	test(problog_quote_null, error(domain_error(problog_shell_argument, _))) :-
-		atom_codes(Argument, [97,0,98]),
-		problog_process::quote(posix, Argument, _).
 
 	test(problog_bad_option, error(domain_error(option, symbolic(true)))) :-
 		problog::solve(terms([]), _, [symbolic(true)]).

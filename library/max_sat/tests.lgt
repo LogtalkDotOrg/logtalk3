@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-27,
+		date is 2026-12-01,
 		comment is 'Unit tests for the "max_sat" library.'
 	]).
 
@@ -150,22 +150,7 @@
 	test(max_sat_expansion_empty_clauses, deterministic(Statements == [p, false, soft(2, false)])) :-
 		findall(Statement, max_sat_empty_clause_fixture::wcnf_statement(Statement, _), Statements).
 
-	% max_sat_process quoting tests
-
-	test(max_sat_process_quote_posix, deterministic(Quoted == '\'abc\'')) :-
-		max_sat_process::quote(posix, abc, Quoted).
-
-	test(max_sat_process_quote_posix_single_quote, deterministic(Quoted == '\'a\'"\'"\'b\'')) :-
-		max_sat_process::quote(posix, 'a\'b', Quoted).
-
-	test(max_sat_process_quote_windows_single_quote, deterministic(Quoted == '\'a\'\'b\'')) :-
-		max_sat_process::quote(windows, 'a\'b', Quoted).
-
-	test(max_sat_process_quote_invalid_platform, error(domain_error(max_sat_shell_platform, plan9))) :-
-		max_sat_process::quote(plan9, abc, _).
-
-	test(max_sat_process_quote_unbound_argument, error(instantiation_error)) :-
-		max_sat_process::quote(posix, _, _).
+	% max_sat_process run tests
 
 	test(max_sat_process_run_invalid_source, error(domain_error(max_sat_process_source, foo))) :-
 		max_sat_process::run(sh, [], foo, _, _, _, _).

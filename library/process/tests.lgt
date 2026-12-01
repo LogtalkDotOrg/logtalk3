@@ -23,14 +23,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 2:1:0,
+		version is 2:2:0,
 		author is 'Paulo Moura',
-		date is 2026-11-05,
+		date is 2026-12-01,
 		comment is 'Unit tests for the "process" library.'
 	]).
 
 	:- uses(process, [
-		create/3, wait/2, wait/3, kill/1, kill/2
+		create/3, wait/2, wait/3, kill/1, kill/2, quote/3
 	]).
 
 	:- uses(lgtunit, [
@@ -140,6 +140,43 @@
 		),
 		get_char(Out, Char),
 		wait(Pid, _).
+
+	test(process_quote_posix_literal, deterministic(Quoted == '\'a\'"\'"\'b;$()\'')) :-
+		quote(posix, 'a\'b;$()', Quoted).
+
+	test(process_quote_windows_literal, deterministic(Quoted == '\'a\'\'b;$()\'')) :-
+		quote(windows, 'a\'b;$()', Quoted).
+
+	test(process_quote_posix_single_quote, deterministic(Quoted == '\'a\'"\'"\' b\'')) :-
+		quote(posix, 'a\' b', Quoted).
+
+	test(process_quote_windows_single_quote, deterministic(Quoted == '\'a\'\' b\'')) :-
+		quote(windows, 'a\' b', Quoted).
+
+	test(process_quote_posix_atom_unquoted, deterministic(Quoted == '\'abc\'')) :-
+		quote(posix, abc, Quoted).
+
+	test(process_quote_windows_atom_unquoted, deterministic(Quoted == '\'abc\'')) :-
+		quote(windows, abc, Quoted).
+
+	test(process_quote_unbound_platform, error(instantiation_error)) :-
+		quote(_, abc, _).
+
+	test(process_quote_unbound_argument, error(instantiation_error)) :-
+		quote(posix, _, _).
+
+	test(process_quote_non_atom_platform, error(type_error(atom, 42))) :-
+		quote(42, abc, _).
+
+	test(process_quote_non_atom_argument, error(type_error(atom, 42))) :-
+		quote(posix, 42, _).
+
+	test(process_quote_null, error(domain_error(shell_argument, _))) :-
+		atom_codes(Argument, [97,0,98]),
+		quote(posix, Argument, _).
+
+	test(process_quote_invalid_platform, error(domain_error(shell_platform, plan9))) :-
+		quote(plan9, abc, _).
 
 	% auxiliary predicates
 

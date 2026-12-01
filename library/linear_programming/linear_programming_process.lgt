@@ -19,7 +19,6 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-
 % Keep shell construction isolated here; all child communication uses process.
 % Solver output goes to files so stdout and stderr cannot deadlock on full pipes.
 
@@ -28,23 +27,8 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-27,
+		date is 2026-12-01,
 		comment is 'Isolated operating-system shell transport for the GLPK, CBC, HiGHS, and SCIP CLIs.'
-	]).
-
-	:- public(quote/3).
-	:- mode(quote(+atom, +atom, -atom), one_or_error).
-	:- info(quote/3, [
-		comment is 'Quotes an atom as one POSIX shell or Windows PowerShell literal, without interpolation.',
-		argnames is ['Platform', 'Argument', 'Quoted'],
-		exceptions is [
-			'``Platform`` is a variable' - instantiation_error,
-			'``Platform`` is neither a variable nor an atom' - type_error(atom, 'Platform'),
-			'``Platform`` is an atom but neither ``posix`` nor ``windows``' - domain_error(linear_programming_shell_platform, 'Platform'),
-			'``Argument`` is a variable' - instantiation_error,
-			'``Argument`` is neither a variable nor an atom' - type_error(atom, 'Argument'),
-			'``Argument`` is an atom but contains a null character' - domain_error(linear_programming_shell_argument, 'Argument')
-		]
 	]).
 
 	:- public(run/8).
@@ -58,7 +42,7 @@
 			'``Arguments`` is a partial list or a list with an element ``Argument`` which is a variable' - instantiation_error,
 			'``Arguments`` is neither a variable nor a list' - type_error(list, 'Arguments'),
 			'An element ``Argument`` of the list ``Arguments`` is neither an atom nor a list of atoms' - type_error(atom, 'Argument'),
-			'``Executable`` or an argument contains a null character' - domain_error(linear_programming_shell_argument, 'Argument'),
+			'``Executable`` or an argument contains a null character' - domain_error(shell_argument, 'Argument'),
 			'``Source`` is not a ground term' - instantiation_error,
 			'``Source`` is neither ``file(Path)`` nor ``codes(Codes)``' - domain_error(linear_programming_process_source, 'Source'),
 			'A launcher dependency does not exist' - existence_error(command, 'Command'),
@@ -81,7 +65,7 @@
 	]).
 
 	:- uses(process, [
-		create/3, kill/1, wait/2, wait/3
+		create/3, kill/1, wait/2, wait/3, quote/3
 	]).
 
 	:- uses(reader, [
@@ -399,42 +383,5 @@
 	transport_error(Stage, Status, Details) :-
 		context(Context),
 		throw(error(linear_programming_transport(Stage, Status, Details), Context)).
-
-	quote(Platform, Argument, Quoted) :-
-		context(Context),
-		check(atom, Platform, Context),
-		check(atom, Argument, Context),
-		(	Platform == posix ->
-			true
-		;	Platform == windows ->
-			true
-		;	domain_error(linear_programming_shell_platform, Platform)
-		),
-		atom_codes(Argument, Codes),
-		(	member(0, Codes) ->
-			domain_error(linear_programming_shell_argument, Argument)
-		;	true
-		),
-		phrase(quoted(Platform, Codes), QuotedCodes),
-		atom_codes(Quoted, QuotedCodes).
-
-	quoted(Platform, Codes) -->
-		[39],
-		quoted_codes(Codes, Platform),
-		[39].
-
-	quoted_codes([], _) -->
-		[].
-	quoted_codes([39| Codes], posix) -->
-		!,
-		[39,34,39,34,39],
-		quoted_codes(Codes, posix).
-	quoted_codes([39| Codes], windows) -->
-		!,
-		[39,39],
-		quoted_codes(Codes, windows).
-	quoted_codes([Code| Codes], Platform) -->
-		[Code],
-		quoted_codes(Codes, Platform).
 
 :- end_object.

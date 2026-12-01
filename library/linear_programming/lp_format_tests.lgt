@@ -34,9 +34,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-11-27,
+		date is 2026-12-01,
 		comment is 'Unit tests for the LP format generator and the process runner of the "linear_programming" library backends.'
 	]).
 
@@ -161,9 +161,6 @@
 
 	test(linear_programming_process_invalid_argument, error(type_error(atom, 1))) :-
 		linear_programming_process::run(sh, [['a', 1]], codes([]), _, _, _, _, _).
-
-	test(linear_programming_process_quote_posix, deterministic(Quoted == '\'a\'"\'"\'b\'')) :-
-		linear_programming_process::quote(posix, 'a\'b', Quoted).
 
 	% auxiliary predicates
 

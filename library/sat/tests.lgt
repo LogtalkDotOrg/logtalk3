@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-11-18,
+		date is 2026-12-01,
 		comment is 'Unit tests for the "sat" library.'
 	]).
 
@@ -410,16 +410,6 @@
 		sat::print_program([112| _]).
 
 	% process transport tests
-
-	test(sat_shell_posix_literal, deterministic(Codes == [39,97,39,34,39,34,39,98,59,36,40,41,39])) :-
-		atom_codes(Argument, [97,39,98,59,36,40,41]),
-		sat_process::quote(posix, Argument, Quoted),
-		atom_codes(Quoted, Codes).
-
-	test(sat_shell_windows_literal, deterministic(Codes == [39,97,39,39,98,59,36,40,41,39])) :-
-		atom_codes(Argument, [97,39,98,59,36,40,41]),
-		sat_process::quote(windows, Argument, Quoted),
-		atom_codes(Quoted, Codes).
 
 	test(sat_transport_large_captures) :-
 		workspace_names(Before),
