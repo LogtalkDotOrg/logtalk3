@@ -55,15 +55,27 @@
 		]
 	]).
 
-	:- uses(type, [
-		check/3
-	]).
 	:- uses(list, [
 		member/2, append/3
 	]).
+
+	:- uses(os, [
+		absolute_file_name/2, delete_directory/1, delete_file/1, directory_exists/1, file_exists/1,
+		operating_system_type/1, resolve_command_path/2, temporary_directory/1, working_directory/1
+	]).
+
+	:- uses(process, [
+		create/3, kill/1, quote/3, wait/2, wait/3
+	]).
+
 	:- uses(reader, [
 		stream_to_bytes/2, stream_to_codes/2, file_to_bytes/2
 	]).
+
+	:- uses(type, [
+		check/3
+	]).
+
 	:- uses(user, [
 		atomic_list_concat/2
 	]).
@@ -73,8 +85,8 @@
 		check(ground, Executable-Arguments-Source, Context),
 		check(atom, Executable, Context),
 		check(list(atom), Arguments, Context),
-		process::quote(posix, Executable, _),
-		forall(member(Argument, Arguments), process::quote(posix, Argument, _)),
+		quote(posix, Executable, _),
+		forall(member(Argument, Arguments), quote(posix, Argument, _)),
 		check_source(Source),
 		platform(Platform),
 		create_workspace(Platform, Directory),
@@ -94,7 +106,7 @@
 		!,
 		context(Context),
 		check(atom, Path, Context),
-		process::quote(posix, Path, _).
+		quote(posix, Path, _).
 	check_source(codes(Codes)) :-
 		!,
 		context(Context),
@@ -103,15 +115,15 @@
 		domain_error(asp_process_source, Source).
 
 	platform(Platform) :-
-		(	os::operating_system_type(windows) ->
+		(	operating_system_type(windows) ->
 			Platform = windows
 		;	Platform = posix
 		).
 
 	% The OS predicate selects the base; the launcher atomically reserves ownership.
 	create_workspace(Platform, Directory) :-
-		os::temporary_directory(Temporary),
-		os::absolute_file_name(Temporary, Base),
+		temporary_directory(Temporary),
+		absolute_file_name(Temporary, Base),
 		allocation_command(Platform, Base, Shell, Arguments),
 		control_process(Shell, Arguments, Bytes, Errors, _, Status),
 		(	Status == exit(0),
@@ -119,7 +131,7 @@
 			utf8_codes(Bytes, Codes),
 			path_line(Codes, PathCodes),
 			atom_codes(Directory, PathCodes),
-			(	Directory \== '', os::directory_exists(Directory) ->
+			(	Directory \== '', directory_exists(Directory) ->
 				true
 			;	transport_error(allocation, Status, Codes)
 			)
@@ -150,7 +162,7 @@
 		).
 
 	input_path(file(Path), _, Absolute) :-
-		os::absolute_file_name(Path, Absolute).
+		absolute_file_name(Path, Absolute).
 	input_path(codes(Codes), Directory, Path) :-
 		atom_concat(Directory, '/program.lp', Path),
 		( utf_8::codes_to_bytes(Codes, Bytes) -> true ; representation_error(utf_8) ),
@@ -169,7 +181,7 @@
 	% avoids PowerShell text redirection and its encoding changes, without Logtalk threads.
 	% Script-level failures kill the solver; control-stream failures terminate the tree below.
 	execution_command(windows, Executable, Arguments, Output, Error, Shell, ShellArguments) :-
-		os::working_directory(Working),
+		working_directory(Working),
 		Parameters = [Output, Error, Working, Executable| Arguments],
 		powershell_command(run, Parameters, Shell, ShellArguments).
 
@@ -180,7 +192,7 @@
 
 	control_process(Shell, Arguments, OutputBytes, ErrorBytes, RawStatus, Status) :-
 		process_arguments(Shell, Arguments, ProcessShell, ProcessArguments),
-		(	process::create(ProcessShell, ProcessArguments, [process(Pid), stdin(Input), stdout(Output), stderr(Error), type(binary)]) ->
+		(	create(ProcessShell, ProcessArguments, [process(Pid), stdin(Input), stdout(Output), stderr(Error), type(binary)]) ->
 			true
 		;	transport_error(spawn, unknown, [])
 		),
@@ -196,20 +208,20 @@
 				catch(close(Output), _, true),
 				catch(close(Error), _, true),
 				catch(terminate_owned_process(Pid), _, true),
-				catch(process::wait(Pid, _), _, true),
+				catch(wait(Pid, _), _, true),
 				throw(Exception)
 			)
 		),
-		process::wait(Pid, RawStatus, Status).
+		wait(Pid, RawStatus, Status).
 
 	% Windows capture failures require tree termination; POSIX exec leaves only Clingo.
 	terminate_owned_process(Pid) :-
-		(	os::operating_system_type(windows) ->
+		(	operating_system_type(windows) ->
 			resolve_command(taskkill, Taskkill),
 			number_codes(Pid, PidCodes),
 			atom_codes(PidAtom, PidCodes),
 			process_arguments(Taskkill, ['/F', '/T', '/PID', PidAtom], ProcessTaskkill, Arguments),
-			process::create(ProcessTaskkill, Arguments, [process(Killer), stdin(Input), stdout(Output), stderr(Error)]),
+			create(ProcessTaskkill, Arguments, [process(Killer), stdin(Input), stdout(Output), stderr(Error)]),
 			catch(
 				(	close(Input),
 					control_bytes(Output, _),
@@ -221,13 +233,13 @@
 				(	catch(close(Input), _, true),
 					catch(close(Output), _, true),
 					catch(close(Error), _, true),
-					catch(ignore(process::kill(Killer)), _, true),
-					catch(process::wait(Killer, _), _, true),
+					catch(ignore(kill(Killer)), _, true),
+					catch(wait(Killer, _), _, true),
 					throw(Exception)
 				)
 			),
-			process::wait(Killer, _)
-		;	ignore(process::kill(Pid))
+			wait(Killer, _)
+		;	ignore(kill(Pid))
 		).
 
 	control_bytes(Stream, Bytes) :-
@@ -245,7 +257,7 @@
 		process_arguments(Shell, Arguments, QuotedShell, QuotedArguments) :-
 			platform(Platform),
 			(	Platform == posix ->
-				process::quote(posix, Shell, QuotedShell),
+				quote(posix, Shell, QuotedShell),
 				posix_arguments(Arguments, QuotedArguments)
 			;	atom_concat('"', Shell, Prefix),
 				atom_concat(Prefix, '"', QuotedShell),
@@ -254,7 +266,7 @@
 
 		posix_arguments([], []).
 		posix_arguments([Argument| Arguments], [Quoted| QuotedArguments]) :-
-			process::quote(posix, Argument, Quoted),
+			quote(posix, Argument, Quoted),
 			posix_arguments(Arguments, QuotedArguments).
 	:- else.
 		process_arguments(Shell, Arguments, Shell, Arguments).
@@ -265,7 +277,7 @@
 		atom_concat(Directory, Name, Path).
 
 	resolve_command(Command, Path) :-
-		(	os::resolve_command_path(Command, Path) ->
+		(	resolve_command_path(Command, Path) ->
 			true
 		;	existence_error(command, Command)
 		).
@@ -296,12 +308,15 @@
 	% Remove only known owned files; a user-supplied native source is never deleted.
 	remove_workspace(Directory) :-
 		remove_capture_files(['program.lp', 'stdout.json', 'stderr.txt'], Directory),
-		os::delete_directory(Directory).
+		delete_directory(Directory).
 
 	remove_capture_files([], _).
 	remove_capture_files([Name| Names], Directory) :-
 		atomic_list_concat([Directory, '/', Name], Path),
-		( os::file_exists(Path) -> os::delete_file(Path) ; true ),
+		(	file_exists(Path) ->
+			delete_file(Path)
+		;	true
+		),
 		remove_capture_files(Names, Directory).
 
 	transport_error(Stage, Status, Details) :-

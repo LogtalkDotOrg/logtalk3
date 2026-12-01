@@ -90,10 +90,10 @@
 	symbol_codes(Symbol, Codes) :-
 		context(Context),
 		check(ground, Symbol, Context),
-		( ground_symbol(Symbol),
+		(	ground_symbol(Symbol),
 			phrase(term(Symbol), Codes) ->
 			true
-		; domain_error(asp_symbol, Symbol)
+		;	domain_error(asp_symbol, Symbol)
 		).
 
 	ground_symbol(number(Integer)) :-
