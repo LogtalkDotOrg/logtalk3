@@ -22,9 +22,9 @@
 :- protocol(sampling_protocol).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-08-10,
+		date is 2026-12-02,
 		comment is 'Predicates for sampling probability distributions.',
 		see_also is [random_protocol, pseudo_random_protocol]
 	]).
@@ -104,6 +104,13 @@
 	:- info(bernoulli/2, [
 		comment is 'Returns a Bernoulli distributed random value.',
 		argnames is ['Probability', 'Value']
+	]).
+
+	:- public(categorical/2).
+	:- mode(categorical(+list(non_negative_number), -positive_integer), zero_or_one).
+	:- info(categorical/2, [
+		comment is 'Returns the 1-based index of a categorical distributed random value given a list of non-negative (not necessarily normalized) weights. The probability of returning index ``I`` is the ``I``-th weight divided by the sum of all weights. Indexes of zero weights are never returned. Fails if the list is empty, contains an element that is not a non-negative number, or if all weights are zero.',
+		argnames is ['Weights', 'Index']
 	]).
 
 	:- public(beta/3).

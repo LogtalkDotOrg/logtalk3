@@ -82,6 +82,10 @@ a lower-triangular Cholesky factor.
 `multivariate_distributions` library for reusing a covariance factorization
 when repeatedly sampling from or evaluating the same multivariate normal.
 
+* ADDED: New `categorical/2` predicate to the `sampling_protocol` protocol
+implemented by the `random`, `fast_random`, and `backend_random` objects for
+sampling a 1-based index from a list of non-negative weights.
+
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are
 advertised by `tools/list` responses.

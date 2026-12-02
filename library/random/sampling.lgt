@@ -93,6 +93,37 @@
 	bernoulli(Probability, Value) :-
 		binomial(1, Probability, 0, Value).
 
+	categorical(Weights, Index) :-
+		categorical_total(Weights, 0.0, Total),
+		Total > 0.0,
+		random(Random),
+		Threshold is Random * Total,
+		categorical_select(Weights, Threshold, 1, 0, Index).
+
+	categorical_total([], Total, Total).
+	categorical_total([Weight| Weights], Total0, Total) :-
+		number(Weight),
+		Weight >= 0,
+		Total1 is Total0 + Weight,
+		categorical_total(Weights, Total1, Total).
+
+	% the last positive weight index is the fallback in case rounding
+	% errors make the threshold exceed the sum of the weights
+	categorical_select([Weight| Weights], Threshold, Index0, Last0, Index) :-
+		(	Weight > 0 ->
+			Last1 = Index0
+		;	Last1 = Last0
+		),
+		(	Weight > 0,
+			Threshold < Weight ->
+			Index = Index0
+		;	Weights == [] ->
+			Index = Last1
+		;	Threshold1 is Threshold - Weight,
+			Index1 is Index0 + 1,
+			categorical_select(Weights, Threshold1, Index1, Last1, Index)
+		).
+
 	beta(Alpha, Beta, Value) :-
 		standard_gamma(Alpha, AlphaValue),
 		standard_gamma(Beta, BetaValue),

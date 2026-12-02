@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:16:0,
+		version is 0:17:0,
 		author is 'Paulo Moura',
-		date is 2026-10-16,
+		date is 2026-12-02,
 		comment is 'Unit tests for the "random" library.',
 		parnames is ['RandomObject']
 	]).
@@ -148,6 +148,35 @@
 	% set_seed/1 tests
 
 	quick_check(random_set_seed_1_01, random_set_seed_1(-ground), [condition(not_backend_random_object), n(25)]).
+
+	% categorical/2 tests
+
+	test(random_categorical_2_01, true(Index == 3)) :-
+		_RandomObject_::categorical([0, 0, 2.5, 0], Index).
+
+	test(random_categorical_2_02, true((668 =< Length, Length =< 832))) :-
+		findall(1, (between(1,1000,_), _RandomObject_::categorical([1, 3], 2)), List),
+		length(List, Length).
+
+	test(random_categorical_2_03, true(Indexes == [])) :-
+		findall(Index, (between(1,1000,_), _RandomObject_::categorical([1, 0, 1, 0], Index), (Index == 2; Index == 4)), Indexes).
+
+	test(random_categorical_2_04, true((Min >= 1, Max =< 5))) :-
+		findall(Index, (between(1,200,_), _RandomObject_::categorical([0.2, 0.2, 0.2, 0.2, 0.2], Index)), Indexes),
+		min(Indexes, Min),
+		max(Indexes, Max).
+
+	test(random_categorical_2_05, false) :-
+		_RandomObject_::categorical([], _).
+
+	test(random_categorical_2_06, false) :-
+		_RandomObject_::categorical([0, 0.0], _).
+
+	test(random_categorical_2_07, false) :-
+		_RandomObject_::categorical([1, -1, 2], _).
+
+	test(random_categorical_2_08, false) :-
+		_RandomObject_::categorical([1, a, 2], _).
 
 	% maybe/0 tests
 

@@ -38,9 +38,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-10,
+		date is 2026-12-02,
 		comment is 'Unit tests for the sampling protocol implementation.'
 	]).
 
@@ -86,6 +86,18 @@
 
 	test(sampling_bernoulli_2_integer_result, deterministic(Value == 1)) :-
 		fixed_sampling_source::bernoulli(0.75, Value).
+
+	test(sampling_categorical_2_boundary, deterministic(Index == 2)) :-
+		fixed_sampling_source::categorical([1, 1], Index).
+
+	test(sampling_categorical_2_unnormalized, deterministic(Index == 2)) :-
+		fixed_sampling_source::categorical([2, 4, 2], Index).
+
+	test(sampling_categorical_2_trailing_zeros, deterministic(Index == 1)) :-
+		fixed_sampling_source::categorical([5, 0, 0], Index).
+
+	test(sampling_categorical_2_leading_zero_not_selected, deterministic(Index == 2)) :-
+		fixed_sampling_source::categorical([0, 1], Index).
 
 	test(sampling_power_2, deterministic(Value =~= Expected)) :-
 		Expected is sqrt(0.5),
