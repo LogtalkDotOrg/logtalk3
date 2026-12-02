@@ -74,6 +74,9 @@ advertised by `tools/list` responses.
 * FIXED: The `csv`, `format`, `hook_objects`, `http_directory_listing`,
 `listing`, and `reader` library tests for Trealla Prolog running on Windows.
 
+* FIXED: The `json` and `json_lines` libraries parser and generator accepting
+unescaped Unicode surrogate code points (U+D800 through U+DFFF) as strings.
+
 * FIXED: Bug in the `linear_programming` library portable `simplex` solver
 where it would return wrong optimal results when there's more than one finite
 upper bound.

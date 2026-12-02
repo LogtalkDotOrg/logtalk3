@@ -23,9 +23,9 @@
 	implements(json_lines_protocol)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-07-08,
+		date is 2026-12-02,
 		comment is 'JSON Lines parser and generator.',
 		parameters is [
 			'ObjectRepresentation' - 'Object representation to be used when decoding JSON objects. Possible values are ``curly`` (default) and ``list``.',
@@ -246,6 +246,7 @@
 	json_string(Code, _) -->
 		{control_character_code(Code)}, !, {fail}.
 	json_string(Code, [Code| Codes]) -->
+		{unicode_scalar_value(Code)},
 		[Next], json_string(Next, Codes).
 
 	java_string_escape(Code) -->
@@ -423,6 +424,7 @@
 		{control_character_code(Code), High is Code // 16, Low is Code mod 16, hex_digit(High, H1), hex_digit(Low, H2)},
 		!, [0'\\, 0'u, 0'0, 0'0, H1, H2], encode_string(Codes).
 	encode_string(Code, Codes) -->
+		{unicode_scalar_value(Code)},
 		[Code], encode_string(Codes).
 
 	codes([]) -->
@@ -472,6 +474,12 @@
 
 	control_character_code(Code) :-
 		0 =< Code, Code =< 31.
+
+	unicode_scalar_value(Code) :-
+		(	0 =< Code, Code =< 0xD7FF ->
+			true
+		;	0xE000 =< Code, Code =< 0x10FFFF
+		).
 
 	hex_digit(Value, Code) :-
 		( 	Value < 10 ->

@@ -24,9 +24,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura and Jacinto Dávila',
-		date is 2026-07-05,
+		date is 2026-12-02,
 		comment is 'Tests for different collections of JSON files and other media in JSON format.'
 	]).
 
@@ -205,6 +205,12 @@
 	test(parse_error_unicode_isolated_low_surrogate, error(domain_error(json, codes([34, 92, 117, 68, 68, 49, 69, 34])))) :-
 		json(codes)::parse(codes([34, 92, 117, 68, 68, 49, 69, 34]), _Term).
 
+	test(parse_error_unicode_raw_high_surrogate, error(domain_error(json, codes([34, 55296, 34])))) :-
+		json(codes)::parse(codes([34, 55296, 34]), _Term).
+
+	test(parse_error_unicode_raw_low_surrogate, error(domain_error(json, codes([34, 57343, 34])))) :-
+		json(codes)::parse(codes([34, 57343, 34]), _Term).
+
 	test(new_line_escape, true(Term == {a-'\n'})) :-
 		^^file_path('test_files/escape_sequences/new_line.json', Path),
 		parse(file(Path), Term).
@@ -248,6 +254,12 @@
 
 	test(json_generate_control_code_escape, true(Codes == [34, 92, 117, 48, 48, 48, 49, 34])) :-
 		json(codes)::generate(codes(Codes), codes([1])).
+
+	test(json_generate_error_high_surrogate, error(domain_error(json_term, codes([55296])))) :-
+		json(codes)::generate(codes(_), codes([55296])).
+
+	test(json_generate_error_low_surrogate, error(domain_error(json_term, codes([57343])))) :-
+		json(codes)::generate(codes(_), codes([57343])).
 
 	test(json_generate_error_number_key, error(domain_error(json_term, {1-a}))) :-
 		generate(chars(_), {1-a}).

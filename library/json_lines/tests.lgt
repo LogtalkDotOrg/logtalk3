@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2025-05-27,
+		date is 2025-12-02,
 		comment is 'Tests for the "json_lines" library.'
 	]).
 
@@ -146,6 +146,12 @@
 	test(parse_error_unicode_isolated_low_surrogate, error(domain_error(json_lines, codes([34,92,117,68,68,49,69,34])))) :-
 		json_lines(codes)::parse(codes([34,92,117,68,68,49,69,34]), _Terms).
 
+	test(parse_error_unicode_raw_high_surrogate, error(domain_error(json_lines, codes([34,55296,34])))) :-
+		json_lines(codes)::parse(codes([34,55296,34]), _Terms).
+
+	test(parse_error_unicode_raw_low_surrogate, error(domain_error(json_lines, codes([34,57343,34])))) :-
+		json_lines(codes)::parse(codes([34,57343,34]), _Terms).
+
 	test(parse_object_curly, deterministic(Terms == [{a-1,b-2,c-3}])) :-
 		json_lines(curly,dash,atom)::parse(atom('{"a":1, "b":2, "c":3}'), Terms).
 
@@ -161,6 +167,12 @@
 	test(generate_chars, deterministic(Terms == [{a-b}])) :-
 		generate(chars(Chars), [{a-b}]),
 		parse(chars(Chars), Terms).
+
+	test(generate_error_unicode_high_surrogate, error(domain_error(json_term, codes([55296])))) :-
+		json_lines(codes)::generate(codes(_), [codes([55296])]).
+
+	test(generate_error_unicode_low_surrogate, error(domain_error(json_term, codes([57343])))) :-
+		json_lines(codes)::generate(codes(_), [codes([57343])]).
 
 	test(generate_file, deterministic(Terms == [{a-b}])) :-
 		^^file_path('test_files/output01.jsonl', Path),
