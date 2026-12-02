@@ -27,7 +27,7 @@
 		version is 1:0:0,
 		author is 'Paulo Moura',
 		date is 2026-12-02,
-		comment is 'Shared predicates for Markov chain Monte Carlo samplers: option handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.',
+		comment is 'Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.',
 		see_also is [sampler_protocol, chain_diagnostics]
 	]).
 
@@ -85,6 +85,37 @@
 	:- info(sampler_valid_option/1, [
 		comment is 'True when the argument is a valid sampler-specific option.',
 		argnames is ['Option']
+	]).
+
+	:- protected(target_log_density/3).
+	:- mode(target_log_density(+object_identifier, +list(number), -float), zero_or_one).
+	:- info(target_log_density/3, [
+		comment is 'Evaluates the log-density of a target at a state. Fails when the target fails or returns the atom ``negative_infinity`` (state outside the support) or when the log-density is not finite.',
+		argnames is ['Target', 'State', 'LogDensity']
+	]).
+
+	:- protected(check_initial_state/3).
+	:- mode(check_initial_state(+object_identifier, +list(number), -float), one_or_error).
+	:- info(check_initial_state/3, [
+		comment is 'Evaluates the log-density of a target at an initial state. Throws a ``domain_error(target_support, State)`` error when the state is outside the support of the target.',
+		argnames is ['Target', 'State', 'LogDensity']
+	]).
+
+	:- protected(step_scales/3).
+	:- mode(step_scales(+nonvar, +positive_integer, -list(positive_number)), one_or_error).
+	:- info(step_scales/3, [
+		comment is 'Expands a step size, either a positive number or a list of positive numbers (one per state coordinate), into a list of scales with the given dimension.',
+		argnames is ['StepSize', 'Dimension', 'Scales'],
+		exceptions is [
+			'``StepSize`` is a list whose length is not the state dimension' - domain_error(step_size_dimension, 'Dimension')
+		]
+	]).
+
+	:- protected(valid_step_size/1).
+	:- mode(valid_step_size(@term), zero_or_one).
+	:- info(valid_step_size/1, [
+		comment is 'True when the argument is a positive number or a non-empty list of positive numbers.',
+		argnames is ['StepSize']
 	]).
 
 	:- uses(format, [
@@ -294,6 +325,52 @@
 	print_summary([summary(Index, Mean, StandardDeviation, ESS, MCSE)| Summary]) :-
 		format('~w: ~6f ~6f ~1f ~6f~n', [Index, Mean, StandardDeviation, ESS, MCSE]),
 		print_summary(Summary).
+
+	target_log_density(Target, State, LogDensity) :-
+		Target::log_density(State, LogDensity0),
+		number(LogDensity0),
+		LogDensity is float(LogDensity0),
+		LogDensity =:= LogDensity,
+		abs(LogDensity) =< 1.7976931348623157e308.
+
+	check_initial_state(Target, State, LogDensity) :-
+		(	target_log_density(Target, State, LogDensity) ->
+			true
+		;	domain_error(target_support, State)
+		).
+
+	step_scales(StepSize, Dimension, Scales) :-
+		(	number(StepSize) ->
+			Scale is float(StepSize),
+			scales(Dimension, Scale, Scales)
+		;	length(StepSize, Dimension) ->
+			float_scales(StepSize, Scales)
+		;	domain_error(step_size_dimension, Dimension)
+		).
+
+	scales(0, _, []) :-
+		!.
+	scales(Count, Scale, [Scale| Scales]) :-
+		Remaining is Count - 1,
+		scales(Remaining, Scale, Scales).
+
+	float_scales([], []).
+	float_scales([Scale0| Scales0], [Scale| Scales]) :-
+		Scale is float(Scale0),
+		float_scales(Scales0, Scales).
+
+	valid_step_size(StepSize) :-
+		(	number(StepSize) ->
+			StepSize > 0
+		;	StepSize = [_| _],
+			valid_step_sizes(StepSize)
+		).
+
+	valid_step_sizes([]).
+	valid_step_sizes([StepSize| StepSizes]) :-
+		number(StepSize),
+		StepSize > 0,
+		valid_step_sizes(StepSizes).
 
 	default_option(samples(1000)).
 	default_option(burn_in(500)).

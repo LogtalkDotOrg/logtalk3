@@ -314,6 +314,59 @@
 	test(sampler_common_print_chain_1_02, error(domain_error(chain, foo))) :-
 		counting_sampler::print_chain(foo).
 
+	% sampler_common: target log-density, initial state, and step size helpers
+
+	test(sampler_common_target_log_density_3_01, deterministic(LogDensity =~= -2.5)) :-
+		helper_sampler::density(standard_normal_target, [1.0, 2.0], LogDensity).
+
+	test(sampler_common_target_log_density_3_02, deterministic(LogDensity =~= -1.0)) :-
+		helper_sampler::density(truncated_exponential_target, [1], LogDensity).
+
+	test(sampler_common_target_log_density_3_03, false) :-
+		helper_sampler::density(truncated_exponential_target, [-0.5], _).
+
+	test(sampler_common_target_log_density_3_04, false) :-
+		helper_sampler::density(truncated_exponential_target, [3.5], _).
+
+	test(sampler_common_check_initial_state_3_01, deterministic(LogDensity =~= -2.5)) :-
+		helper_sampler::initial(standard_normal_target, [1.0, 2.0], LogDensity).
+
+	test(sampler_common_check_initial_state_3_02, error(domain_error(target_support, [-0.5]))) :-
+		helper_sampler::initial(truncated_exponential_target, [-0.5], _).
+
+	test(sampler_common_check_initial_state_3_03, error(domain_error(target_support, [3.5]))) :-
+		helper_sampler::initial(truncated_exponential_target, [3.5], _).
+
+	test(sampler_common_step_scales_3_01, deterministic(Scales == [2.0, 2.0, 2.0])) :-
+		helper_sampler::scales(2, 3, Scales).
+
+	test(sampler_common_step_scales_3_02, deterministic(Scales == [1.0, 2.5])) :-
+		helper_sampler::scales([1, 2.5], 2, Scales).
+
+	test(sampler_common_step_scales_3_03, error(domain_error(step_size_dimension, 3))) :-
+		helper_sampler::scales([1.0, 2.0], 3, _).
+
+	test(sampler_common_valid_step_size_1_01, true) :-
+		helper_sampler::valid_size(0.5).
+
+	test(sampler_common_valid_step_size_1_02, true) :-
+		helper_sampler::valid_size([1, 2.0]).
+
+	test(sampler_common_valid_step_size_1_03, false) :-
+		helper_sampler::valid_size(0).
+
+	test(sampler_common_valid_step_size_1_04, false) :-
+		helper_sampler::valid_size([]).
+
+	test(sampler_common_valid_step_size_1_05, false) :-
+		helper_sampler::valid_size([1.0, -1.0]).
+
+	test(sampler_common_valid_step_size_1_06, false) :-
+		helper_sampler::valid_size(foo).
+
+	test(sampler_common_valid_step_size_1_07, false) :-
+		helper_sampler::valid_size([1.0, a]).
+
 	% test targets
 
 	test(standard_normal_target_01, deterministic((LogDensity =~= -2.5, Gradient =~= [-1.0, -2.0]))) :-

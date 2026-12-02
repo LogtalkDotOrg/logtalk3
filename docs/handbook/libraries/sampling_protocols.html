@@ -556,7 +556,17 @@ of the current state and of the number of accepted and attempted
 proposals. Sampler specific options are defined using the
 <code class="docutils literal notranslate"><span class="pre">sampler_default_option/1</span></code> and <code class="docutils literal notranslate"><span class="pre">sampler_valid_option/1</span></code> predicates.
 The category takes care of option checking, seeding, burn-in, thinning,
-the acceptance rate over the sampling phase, and all the chain handling.</p>
+the acceptance rate over the sampling phase, and all the chain handling.
+The category also provides protected helpers shared by all samplers:
+<code class="docutils literal notranslate"><span class="pre">target_log_density/3</span></code> (evaluates a target log-density, treating
+failure, <code class="docutils literal notranslate"><span class="pre">negative_infinity</span></code>, and non-finite values as outside the
+support), <code class="docutils literal notranslate"><span class="pre">check_initial_state/3</span></code> (throws
+<code class="docutils literal notranslate"><span class="pre">domain_error(target_support,</span> <span class="pre">State)</span></code> when the initial state is
+outside the support), and <code class="docutils literal notranslate"><span class="pre">step_scales/3</span></code> and <code class="docutils literal notranslate"><span class="pre">valid_step_size/1</span></code>
+(for the <code class="docutils literal notranslate"><span class="pre">step_size(StepSize)</span></code> options that are either a positive
+number or a list of positive numbers, one per state coordinate). The
+<code class="docutils literal notranslate"><span class="pre">metropolis_hastings_common</span></code> category adds the log-space accept step
+and the random walk proposals.</p>
 </section>
 <section id="test-targets">
 <h2>Test targets<a class="headerlink" href="#test-targets" title="Link to this heading"></a></h2>

@@ -127,7 +127,16 @@ current state and of the number of accepted and attempted proposals. Sampler
 specific options are defined using the
 `sampler_default_option/1` and `sampler_valid_option/1` predicates. The
 category takes care of option checking, seeding, burn-in, thinning, the
-acceptance rate over the sampling phase, and all the chain handling.
+acceptance rate over the sampling phase, and all the chain handling. The
+category also provides protected helpers shared by all samplers:
+`target_log_density/3` (evaluates a target log-density, treating failure,
+`negative_infinity`, and non-finite values as outside the support),
+`check_initial_state/3` (throws `domain_error(target_support, State)` when the
+initial state is outside the support), and `step_scales/3` and
+`valid_step_size/1` (for the `step_size(StepSize)` options that are either a
+positive number or a list of positive numbers, one per state coordinate). The
+`metropolis_hastings_common` category adds the log-space accept step and the
+random walk proposals.
 
 
 Test targets

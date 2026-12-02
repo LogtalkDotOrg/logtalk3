@@ -88,3 +88,34 @@
 	random_generator(fast_random(xoshiro128pp)).
 
 :- end_object.
+
+
+% exposes the protected helpers provided by the sampler_common category
+
+:- object(helper_sampler,
+	imports(sampler_common)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-02,
+		comment is 'Test sampler exposing the protected helper predicates of the "sampler_common" category.'
+	]).
+
+	:- public(density/3).
+	density(Target, State, LogDensity) :-
+		^^target_log_density(Target, State, LogDensity).
+
+	:- public(initial/3).
+	initial(Target, State, LogDensity) :-
+		^^check_initial_state(Target, State, LogDensity).
+
+	:- public(scales/3).
+	scales(StepSize, Dimension, Scales) :-
+		^^step_scales(StepSize, Dimension, Scales).
+
+	:- public(valid_size/1).
+	valid_size(StepSize) :-
+		^^valid_step_size(StepSize).
+
+:- end_object.

@@ -8,7 +8,7 @@
 ``sampler_common``
 ==================
 
-Shared predicates for Markov chain Monte Carlo samplers: option handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.
+Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.
 
 | **Availability:** 
 |    ``logtalk_load(sampling_protocols(loader))``
@@ -197,6 +197,86 @@ True when the argument is a valid sampler-specific option.
 |    ``sampler_valid_option(Option)``
 | **Mode and number of proofs:**
 |    ``sampler_valid_option(@compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: target_log_density/3
+.. _sampler_common/0::target_log_density/3:
+
+``target_log_density/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Evaluates the log-density of a target at a state. Fails when the target fails or returns the atom ``negative_infinity`` (state outside the support) or when the log-density is not finite.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``target_log_density(Target,State,LogDensity)``
+| **Mode and number of proofs:**
+|    ``target_log_density(+object_identifier,+list(number),-float)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: check_initial_state/3
+.. _sampler_common/0::check_initial_state/3:
+
+``check_initial_state/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Evaluates the log-density of a target at an initial state. Throws a ``domain_error(target_support, State)`` error when the state is outside the support of the target.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_initial_state(Target,State,LogDensity)``
+| **Mode and number of proofs:**
+|    ``check_initial_state(+object_identifier,+list(number),-float)`` - ``one_or_error``
+
+
+------------
+
+.. index:: step_scales/3
+.. _sampler_common/0::step_scales/3:
+
+``step_scales/3``
+^^^^^^^^^^^^^^^^^
+
+Expands a step size, either a positive number or a list of positive numbers (one per state coordinate), into a list of scales with the given dimension.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``step_scales(StepSize,Dimension,Scales)``
+| **Mode and number of proofs:**
+|    ``step_scales(+nonvar,+positive_integer,-list(positive_number))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``StepSize`` is a list whose length is not the state dimension:
+|        ``domain_error(step_size_dimension,Dimension)``
+
+
+------------
+
+.. index:: valid_step_size/1
+.. _sampler_common/0::valid_step_size/1:
+
+``valid_step_size/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+True when the argument is a positive number or a non-empty list of positive numbers.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_step_size(StepSize)``
+| **Mode and number of proofs:**
+|    ``valid_step_size(@term)`` - ``zero_or_one``
 
 
 ------------
