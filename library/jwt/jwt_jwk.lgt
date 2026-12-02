@@ -11,9 +11,9 @@
 	imports(jwt_helpers)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-07-26,
+		date is 2026-12-02,
 		comment is 'JSON Web Key normalization and key material helpers.'
 	]).
 
@@ -56,7 +56,7 @@
 	symmetric_key_bytes(Key, Bytes) :-
 		atom(Key),
 		!,
-		atom_codes(Key, Bytes),
+		^^atom_bytes(Key, Bytes),
 		valid_symmetric_key_bytes(Key, Bytes).
 	symmetric_key_bytes(bytes(Bytes), Bytes) :-
 		byte_list(Bytes),
@@ -74,7 +74,7 @@
 
 	compatible_key(Key, 'HS256') :-
 		( 	atom(Key),
-			atom_codes(Key, Bytes),
+			^^atom_bytes(Key, Bytes),
 			symmetric_key_bytes_length(Bytes)
 		; 	Key = bytes(Bytes),
 			byte_list(Bytes),

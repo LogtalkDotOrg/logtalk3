@@ -77,6 +77,9 @@ advertised by `tools/list` responses.
 * FIXED: The `json` and `json_lines` libraries parser and generator accepting
 unescaped Unicode surrogate code points (U+D800 through U+DFFF) as strings.
 
+* FIXED: The `jwt` library corrupting non-ASCII characters when encoding and
+decoding UTF-8 JSON payloads.
+
 * FIXED: Bug in the `linear_programming` library portable `simplex` solver
 where it would return wrong optimal results when there's more than one finite
 upper bound.

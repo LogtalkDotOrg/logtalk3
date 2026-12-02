@@ -11,9 +11,9 @@
 	extends(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-06,
+		date is 2026-12-02,
 		comment is 'Internal shared helpers for the jwt library.'
 	]).
 
@@ -73,15 +73,19 @@
 	:- mode(atom_bytes(+atom, -list(byte)), one).
 	:- mode(atom_bytes(-atom, +list(byte)), one).
 	:- info(atom_bytes/2, [
-		comment is 'Converts between an atom and its byte list representation.',
+		comment is 'Converts between an atom and its UTF-8 byte list representation.',
 		argnames is ['Atom', 'Bytes']
 	]).
 
 	:- protected(bytes_atom/2).
 	:- mode(bytes_atom(+list(byte), -atom), one).
 	:- info(bytes_atom/2, [
-		comment is 'Converts a byte list into an atom.',
+		comment is 'Converts a UTF-8 byte list into an atom.',
 		argnames is ['Bytes', 'Atom']
+	]).
+
+	:- uses(utf_8, [
+		bytes_to_codes/2, codes_to_bytes/2
 	]).
 
 	:- protected(atom_list/1).
@@ -189,10 +193,12 @@
 		atom_codes(Atom, Codes).
 
 	atom_bytes(Atom, Bytes) :-
-		atom_codes(Atom, Bytes).
+		atom_codes(Atom, Codes),
+		codes_to_bytes(Codes, Bytes).
 
 	bytes_atom(Bytes, Atom) :-
-		atom_codes(Atom, Bytes).
+		bytes_to_codes(Bytes, Codes),
+		atom_codes(Atom, Codes).
 
 	atom_list([]).
 	atom_list([Atom| Atoms]) :-

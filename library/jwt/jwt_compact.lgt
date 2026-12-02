@@ -11,9 +11,9 @@
 	imports(jwt_helpers)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-06,
+		date is 2026-12-02,
 		comment is 'JWT compact serialization parsing and generation helpers.'
 	]).
 
@@ -155,11 +155,11 @@
 		atom(Segment),
 		!,
 		^^base64url_atom_bytes(Segment, Bytes),
-		atom_codes(Atom, Bytes),
+		^^bytes_atom(Bytes, Atom),
 		json::parse(atom(Atom), JSON).
 	json_segment(Segment, JSON) :-
 		json::generate(atom(Atom), JSON),
-		atom_codes(Atom, Bytes),
+		^^atom_bytes(Atom, Bytes),
 		^^base64url_atom_bytes(Segment, Bytes).
 
 	json_object_segment(Segment, JSON) :-

@@ -13,6 +13,7 @@
 
 	:- initialization((
 		logtalk_load(base64(loader)),
+		logtalk_load(character_sets(loader)),
 		logtalk_load(crypto(loader)),
 		logtalk_load(hashes(loader)),
 		logtalk_load(hmac(loader)),

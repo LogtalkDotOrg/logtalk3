@@ -14,8 +14,8 @@ Internal shared helpers for the jwt library.
 |    ``logtalk_load(jwt(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-06
+| **Version:** 1:0:1
+| **Date:** 2026-12-02
 
 | **Compilation flags:**
 |    ``static``
@@ -26,6 +26,7 @@ Internal shared helpers for the jwt library.
 | **Uses:**
 |    :ref:`base64url_no_padding <base64url_no_padding/0>`
 |    :ref:`list <list/0>`
+|    :ref:`utf_8 <utf_8/0>`
 
 | **Remarks:**
 |    (none)
@@ -180,7 +181,7 @@ Converts between unpadded Base64URL atoms and byte lists.
 ``atom_bytes/2``
 ^^^^^^^^^^^^^^^^
 
-Converts between an atom and its byte list representation.
+Converts between an atom and its UTF-8 byte list representation.
 
 | **Compilation flags:**
 |    ``static``
@@ -200,7 +201,7 @@ Converts between an atom and its byte list representation.
 ``bytes_atom/2``
 ^^^^^^^^^^^^^^^^
 
-Converts a byte list into an atom.
+Converts a UTF-8 byte list into an atom.
 
 | **Compilation flags:**
 |    ``static``

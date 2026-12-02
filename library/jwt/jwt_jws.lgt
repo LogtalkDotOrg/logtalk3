@@ -11,9 +11,9 @@
 	imports(jwt_helpers)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-06,
+		date is 2026-12-02,
 		comment is 'JWS signing input construction and signature algorithm dispatch.'
 	]).
 
@@ -103,7 +103,7 @@
 		jwt_jwa::hmac_hash(Algorithm, Hash),
 		!,
 		jwt_jwk::symmetric_key_bytes(Key, KeyBytes),
-		atom_codes(SigningInput, MessageBytes),
+		^^atom_bytes(SigningInput, MessageBytes),
 		hmac::digest(Hash, KeyBytes, MessageBytes, Signature).
 	signature(Algorithm, _SigningInput, _Key, _Signature, _Options) :-
 		domain_error(jwt_signing_algorithm, Algorithm).

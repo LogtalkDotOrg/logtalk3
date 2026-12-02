@@ -11,9 +11,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-06,
+		date is 2026-12-02,
 		comment is 'Unit tests for the "jwt" library.'
 	]).
 
@@ -97,6 +97,11 @@
 	test(jwt_sign_hs256_01, deterministic(Claims == {sub-'123', exp-4102444800})) :-
 		hs256_key(Key),
 		jwt::sign({alg-'HS256', typ-'JWT'}, {sub-'123', exp-4102444800}, Key, Token, []),
+		jwt::verify(Token, Key, Claims, [now(1700000001)]).
+
+	test(jwt_sign_hs256_unicode_01, deterministic(Claims == {name-'😀', exp-4102444800})) :-
+		hs256_key(Key),
+		jwt::sign({alg-'HS256', typ-'JWT'}, {name-'😀', exp-4102444800}, Key, Token, []),
 		jwt::verify(Token, Key, Claims, [now(1700000001)]).
 
 	test(jwt_sign_hs256_short_key_01, error(domain_error(jwt_symmetric_key, short))) :-
