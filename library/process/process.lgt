@@ -24,7 +24,7 @@
 	:- info([
 		version is 2:5:0,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-02,
 		comment is 'Portable process handling predicates.',
 		remarks is [
 			'Supported backend Prolog systems' - 'ECLiPSe, GNU Prolog, SICStus Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.',
@@ -139,7 +139,7 @@
 	:- elif(current_logtalk_flag(prolog_dialect, gnu)).
 
 		:- uses(user, [
-			atomic_list_concat/3, member/2
+			atomic_list_concat/3
 		]).
 
 		create(Executable, Arguments, Options) :-
