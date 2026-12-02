@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 2:2:0,
+		version is 2:3:0,
 		author is 'Paulo Moura',
-		date is 2026-10-21,
+		date is 2026-12-02,
 		comment is 'Unit tests for the "linear_algebra" library.'
 	]).
 
@@ -328,6 +328,41 @@
 		linear_algebra::matrix_value(CovarianceMatrix, 1, 1, Covariance11),
 		linear_algebra::matrix_value(CovarianceMatrix, 1, 2, Covariance12),
 		linear_algebra::matrix_value(CovarianceMatrix, 2, 2, Covariance22).
+
+	test(linear_algebra_cholesky_update_3_01, deterministic(Updated =~= Expected)) :-
+		linear_algebra::cholesky_decomposition([[4.0, 2.0, 0.6], [2.0, 5.0, 1.0], [0.6, 1.0, 3.0]], Factor),
+		linear_algebra::cholesky_update(Factor, [1.0, -2.0, 0.5], Updated),
+		linear_algebra::cholesky_decomposition([[5.0, 0.0, 1.1], [0.0, 9.0, 0.0], [1.1, 0.0, 3.25]], Expected).
+
+	test(linear_algebra_cholesky_update_3_02, deterministic(Updated =~= Expected)) :-
+		linear_algebra::cholesky_update([[2.0]], [3.0], Updated),
+		Expected = [[3.605551275463989]].
+
+	test(linear_algebra_cholesky_update_3_03, deterministic(Updated =~= Expected)) :-
+		linear_algebra::cholesky_update([[1.0, 0.0], [0.0, 1.0]], [0.0, 0.0], Updated),
+		Expected = [[1.0, 0.0], [0.0, 1.0]].
+
+	test(linear_algebra_cholesky_update_3_04, false) :-
+		linear_algebra::cholesky_update([[1.0, 0.0], [0.0, 1.0]], [1.0], _).
+
+	test(linear_algebra_cholesky_downdate_3_01, deterministic(Downdated =~= Expected)) :-
+		linear_algebra::cholesky_decomposition([[5.0, 0.0, 1.1], [0.0, 9.0, 0.0], [1.1, 0.0, 3.25]], Factor),
+		linear_algebra::cholesky_downdate(Factor, [1.0, 0.0, 0.5], Downdated),
+		linear_algebra::cholesky_decomposition([[4.0, 0.0, 0.6], [0.0, 9.0, 0.0], [0.6, 0.0, 3.0]], Expected).
+
+	test(linear_algebra_cholesky_downdate_3_02, deterministic(Restored =~= Factor)) :-
+		linear_algebra::cholesky_decomposition([[4.0, 2.0, 0.6], [2.0, 5.0, 1.0], [0.6, 1.0, 3.0]], Factor),
+		linear_algebra::cholesky_update(Factor, [1.0, -2.0, 0.5], Updated),
+		linear_algebra::cholesky_downdate(Updated, [1.0, -2.0, 0.5], Restored).
+
+	test(linear_algebra_cholesky_downdate_3_03, error(domain_error(positive_definite_downdate, [2.0]))) :-
+		linear_algebra::cholesky_downdate([[1.0]], [2.0], _).
+
+	test(linear_algebra_cholesky_downdate_3_04, error(domain_error(positive_definite_downdate, [1.0, 0.0]))) :-
+		linear_algebra::cholesky_downdate([[1.0, 0.0], [0.0, 1.0]], [1.0, 0.0], _).
+
+	test(linear_algebra_cholesky_downdate_3_05, false) :-
+		linear_algebra::cholesky_downdate([[1.0, 0.0], [0.0, 1.0]], [0.1], _).
 
 	test(linear_algebra_solve_cholesky_3, deterministic((X =~= 1.0, Y =~= 2.0))) :-
 		linear_algebra::cholesky_decomposition([[4.0, 2.0], [2.0, 2.0]], CholeskyFactor),

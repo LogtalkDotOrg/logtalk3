@@ -29,7 +29,8 @@ direct row and column lookup, tolerance-aware vector normalization and sign stab
 generic dense square-system solves, determinants, matrix inversion,
 thin QR decomposition, QR-backed least-squares solving, tolerance-aware rank estimation,
 real symmetric eigendecomposition, pseudo-inverse and null-space helpers,
-covariance helpers, and Cholesky-based linear solves.
+covariance helpers, Cholesky-based linear solves, and rank-one Cholesky
+updates and downdates.
 
 Vectors are represented as lists of numbers. Matrices are represented as lists
 of row lists, where each row is a numeric vector.

@@ -1,9 +1,9 @@
 :- protocol(linear_algebra_protocol).
 
 	:- info([
-		version is 2:1:0,
+		version is 2:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-12,
+		date is 2026-12-02,
 		comment is 'Linear algebra protocol.'
 	]).
 
@@ -697,6 +697,23 @@
 		argnames is ['Matrix', 'CholeskyFactor'],
 		exceptions is [
 			'``Matrix`` is not numerically positive definite' - domain_error(positive_definite_matrix, 'Matrix')
+		]
+	]).
+
+	:- public(cholesky_update/3).
+	:- mode(cholesky_update(+list(list(number)), +list(number), -list(list(float))), zero_or_one).
+	:- info(cholesky_update/3, [
+		comment is 'Computes the lower-triangular Cholesky factor of ``A + v * v^T`` from the lower-triangular Cholesky factor of ``A`` and a vector ``v`` (rank-one update) in quadratic time. Fails if the vector length differs from the factor size.',
+		argnames is ['CholeskyFactor', 'Vector', 'UpdatedCholeskyFactor']
+	]).
+
+	:- public(cholesky_downdate/3).
+	:- mode(cholesky_downdate(+list(list(number)), +list(number), -list(list(float))), zero_or_one_or_error).
+	:- info(cholesky_downdate/3, [
+		comment is 'Computes the lower-triangular Cholesky factor of ``A - v * v^T`` from the lower-triangular Cholesky factor of ``A`` and a vector ``v`` (rank-one downdate) in quadratic time. Fails if the vector length differs from the factor size.',
+		argnames is ['CholeskyFactor', 'Vector', 'DowndatedCholeskyFactor'],
+		exceptions is [
+			'The result of the downdate is not numerically positive definite' - domain_error(positive_definite_downdate, 'Vector')
 		]
 	]).
 

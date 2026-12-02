@@ -23,14 +23,14 @@
 	implements(linear_algebra_protocol)).
 
 	:- info([
-		version is 2:2:0,
+		version is 2:3:0,
 		author is 'Paulo Moura',
-		date is 2026-10-21,
+		date is 2026-12-02,
 		comment is 'Linear algebra predicates for numeric vectors and matrices implemented without dependencies on machine learning libraries.'
 	]).
 
 	:- uses(list, [
-		append/3, length/2, nth1/3
+		append/3, drop/3, length/2, nth1/3, take/3
 	]).
 
 	:- uses(type, [
@@ -993,6 +993,41 @@
 			NextColumnIndex is ColumnIndex + 1,
 			cholesky_row(NextColumnIndex, RowIndex, Size, Matrix, MatrixRow, PreviousRows, NextPrefix, CholeskyRow)
 		).
+
+	cholesky_update(CholeskyFactor, Vector, UpdatedCholeskyFactor) :-
+		cholesky_rank_one(1.0, CholeskyFactor, Vector, UpdatedCholeskyFactor).
+
+	cholesky_downdate(CholeskyFactor, Vector, DowndatedCholeskyFactor) :-
+		cholesky_rank_one(-1.0, CholeskyFactor, Vector, DowndatedCholeskyFactor).
+
+	% rank-one update (Sign = 1.0) or downdate (Sign = -1.0) processing the factor
+	% by columns; the leading zeros of each column are skipped and kept as is
+	cholesky_rank_one(Sign, CholeskyFactor, Vector, NewCholeskyFactor) :-
+		transpose_matrix(CholeskyFactor, Columns),
+		cholesky_rank_one_columns(Columns, Vector, Sign, 0, Vector, NewColumns),
+		transpose_matrix(NewColumns, NewCholeskyFactor).
+
+	cholesky_rank_one_columns([], [], _Sign, _Skip, _Vector, []).
+	cholesky_rank_one_columns([Column| Columns], [Value| Values], Sign, Skip, Vector, [NewColumn| NewColumns]) :-
+		take(Skip, Column, Prefix),
+		drop(Skip, Column, [Diagonal| Below]),
+		Radius0 is Diagonal * Diagonal + Sign * Value * Value,
+		(	Radius0 > 1.0e-12 ->
+			Radius is sqrt(Radius0)
+		;	domain_error(positive_definite_downdate, Vector)
+		),
+		Cosine is Radius / Diagonal,
+		Sine is Value / Diagonal,
+		cholesky_rank_one_column(Below, Values, Sign, Cosine, Sine, NewBelow, NewValues),
+		append(Prefix, [Radius| NewBelow], NewColumn),
+		NextSkip is Skip + 1,
+		cholesky_rank_one_columns(Columns, NewValues, Sign, NextSkip, Vector, NewColumns).
+
+	cholesky_rank_one_column([], [], _Sign, _Cosine, _Sine, [], []).
+	cholesky_rank_one_column([Entry| Entries], [Value| Values], Sign, Cosine, Sine, [NewEntry| NewEntries], [NewValue| NewValues]) :-
+		NewEntry is (Entry + Sign * Sine * Value) / Cosine,
+		NewValue is Cosine * Value - Sine * NewEntry,
+		cholesky_rank_one_column(Entries, Values, Sign, Cosine, Sine, NewEntries, NewValues).
 
 	solve_cholesky(CholeskyFactor, Values, Solution) :-
 		forward_substitution(CholeskyFactor, Values, ForwardSolution),

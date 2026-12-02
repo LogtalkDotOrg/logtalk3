@@ -72,6 +72,10 @@ use them instead of private implementations.
 * ADDED: New `autocovariance/3`, `autocorrelation/3`, and `autocorrelations/3`
 predicates to the `statistics` library.
 
+* ADDED: New `cholesky_update/3` and `cholesky_downdate/3` predicates to the
+`linear_algebra` library for quadratic-time rank-one updates and downdates of
+a lower-triangular Cholesky factor.
+
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are
 advertised by `tools/list` responses.
