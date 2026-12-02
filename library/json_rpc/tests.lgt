@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-28,
+		date is 2026-12-02,
 		comment is 'Unit tests for the "json_rpc" library.'
 	]).
 
@@ -41,6 +41,7 @@
 		^^clean_file('test_json_rpc_framed_3.tmp'),
 		^^clean_file('test_json_rpc_framed_4.tmp'),
 		^^clean_file('test_json_rpc_framed_5.tmp'),
+		^^clean_file('test_json_rpc_framed_unicode.tmp'),
 		^^clean_file('test_json_rpc_framed_multi_1.tmp'),
 		^^clean_file('test_json_rpc_framed_multi_2.tmp'),
 		^^clean_file('test_json_rpc_framed_eof_1.tmp'),
@@ -392,6 +393,17 @@
 		open(File, read, Input),
 		json_rpc::read_framed_message(Input, ReadMsg),
 		close(Input).
+
+	test(json_rpc_write_read_framed_message_unicode, true(Method == '😀')) :-
+		json_rpc::notification('😀', [], Notification),
+		^^file_path('test_json_rpc_framed_unicode.tmp', File),
+		open(File, write, Output),
+		json_rpc::write_framed_message(Output, Notification),
+		close(Output),
+		open(File, read, Input),
+		json_rpc::read_framed_message(Input, ReadMsg),
+		close(Input),
+		json_rpc::method(ReadMsg, Method).
 
 	% Write and read multiple framed messages sequentially
 	test(json_rpc_write_read_framed_multiple_01, true(M1-M2 == subtract-update)) :-

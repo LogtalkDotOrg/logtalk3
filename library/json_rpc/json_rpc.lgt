@@ -22,9 +22,9 @@
 :- object(json_rpc).
 
 	:- info([
-		version is 1:0:4,
+		version is 1:0:5,
 		author is 'Paulo Moura',
-		date is 2026-07-13,
+		date is 2026-12-02,
 		comment is 'JSON-RPC 2.0 protocol encoding and decoding. Provides predicates for constructing and parsing JSON-RPC 2.0 request, notification, response, and error objects. Uses the ``json`` library for JSON parsing and generation.',
 		remarks is [
 			'Specification' - 'Implements the JSON-RPC 2.0 specification (https://www.jsonrpc.org/specification).',
@@ -48,6 +48,10 @@
 
 	:- uses(reader, [
 		line_to_chars/2
+	]).
+
+	:- uses(utf_8, [
+		codes_to_bytes/2
 	]).
 
 	% request construction
@@ -397,7 +401,8 @@
 
 	write_framed_message(Output, Message) :-
 		generate(codes(Codes), Message),
-		length(Codes, Length),
+		codes_to_bytes(Codes, Bytes),
+		length(Bytes, Length),
 		write(Output, 'Content-Length: '),
 		write(Output, Length), nl(Output),
 		nl(Output),
@@ -407,7 +412,7 @@
 	read_framed_message(Input, Message) :-
 		read_content_length_header(Input, Length),
 		Length > 0,
-		read_n_codes(Input, Length, Codes),
+		read_n_utf8_bytes(Input, Length, Codes),
 		atom_codes(Atom, Codes),
 		parse(atom(Atom), Message).
 
@@ -500,13 +505,17 @@
 		;	skip_to_blank_line(Input)
 		).
 
-	% Read exactly N codes from a stream
-	read_n_codes(_, 0, []) :- !.
-	read_n_codes(Input, N, [Code| Codes]) :-
+	% Read exactly N UTF-8 bytes from a text stream as Unicode codes
+	read_n_utf8_bytes(_, 0, []) :-
+		!.
+	read_n_utf8_bytes(Input, N, [Code| Codes]) :-
 		N > 0,
 		get_code(Input, Code),
 		Code =\= -1,
-		N1 is N - 1,
-		read_n_codes(Input, N1, Codes).
+		codes_to_bytes([Code], Bytes),
+		length(Bytes, ByteLength),
+		N1 is N - ByteLength,
+		N1 >= 0,
+		read_n_utf8_bytes(Input, N1, Codes).
 
 :- end_object.

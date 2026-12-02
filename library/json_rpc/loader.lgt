@@ -21,6 +21,7 @@
 
 :- initialization((
 	logtalk_load(basic_types(loader)),
+	logtalk_load(character_sets(loader)),
 	logtalk_load(json(loader)),
 	logtalk_load(reader(loader)),
 	logtalk_load(json_rpc, [optimize(on)])

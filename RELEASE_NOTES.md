@@ -80,6 +80,9 @@ unescaped Unicode surrogate code points (U+D800 through U+DFFF) as strings.
 * FIXED: The `jwt` library corrupting non-ASCII characters when encoding and
 decoding UTF-8 JSON payloads.
 
+* FIXED: The `json_rpc` library `Content-Length` framing to count UTF-8 bytes
+instead of Unicode code points.
+
 * FIXED: Bug in the `linear_programming` library portable `simplex` solver
 where it would return wrong optimal results when there's more than one finite
 upper bound.

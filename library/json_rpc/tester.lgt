@@ -22,6 +22,7 @@
 :- initialization((
 	set_logtalk_flag(report, warnings),
 	logtalk_load(basic_types(loader)),
+	logtalk_load(character_sets(loader)),
 	logtalk_load(json(loader)),
 	logtalk_load(reader(loader)),
 	logtalk_load(json_rpc, [source_data(on), debug(on)]),

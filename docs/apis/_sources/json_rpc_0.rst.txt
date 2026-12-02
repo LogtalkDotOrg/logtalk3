@@ -14,8 +14,8 @@ JSON-RPC 2.0 protocol encoding and decoding. Provides predicates for constructin
 |    ``logtalk_load(json_rpc(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:4
-| **Date:** 2026-07-13
+| **Version:** 1:0:5
+| **Date:** 2026-12-02
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -25,6 +25,7 @@ JSON-RPC 2.0 protocol encoding and decoding. Provides predicates for constructin
 |    :ref:`json <json/0>`
 |    :ref:`list <list/0>`
 |    :ref:`reader <reader/0>`
+|    :ref:`utf_8 <utf_8/0>`
 
 | **Remarks:**
 
