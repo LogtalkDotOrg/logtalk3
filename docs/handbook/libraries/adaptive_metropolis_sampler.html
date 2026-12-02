@@ -471,8 +471,9 @@ option:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">haario</span></code> (default) - adaptive Metropolis of Haario, Saksman, and
 Tamminen. Proposals are drawn from a multivariate normal distribution
 with covariance <code class="docutils literal notranslate"><span class="pre">2.38^2/d</span></code> times the sample covariance of the chain
-plus <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> times the identity. The covariance is accumulated
-recursively from the first iteration (using
+plus <code class="docutils literal notranslate"><span class="pre">epsilon</span></code> times the identity (the
+<code class="docutils literal notranslate"><span class="pre">adaptation_epsilon(Epsilon)</span></code> option, default: <code class="docutils literal notranslate"><span class="pre">1.0e-6</span></code>). The
+covariance is accumulated recursively from the first iteration (using
 <code class="docutils literal notranslate"><span class="pre">add_scaled_outer_product/4</span></code> from the <code class="docutils literal notranslate"><span class="pre">linear_algebra</span></code> library)
 and used from iteration <code class="docutils literal notranslate"><span class="pre">adaptation_start(Count)</span></code> (default: <code class="docutils literal notranslate"><span class="pre">50</span></code>),
 being refreshed every <code class="docutils literal notranslate"><span class="pre">adaptation_interval(Count)</span></code> iterations
@@ -487,28 +488,40 @@ update or downdate (using <code class="docutils literal notranslate"><span class
 the acceptance rate approaches the <code class="docutils literal notranslate"><span class="pre">target_acceptance(Rate)</span></code> option
 (default: <code class="docutils literal notranslate"><span class="pre">0.234</span></code>). The adaptation step sizes are <code class="docutils literal notranslate"><span class="pre">n^-Gamma</span></code> where
 <code class="docutils literal notranslate"><span class="pre">Gamma</span></code> is the <code class="docutils literal notranslate"><span class="pre">adaptation_decay(Gamma)</span></code> option (default:
-<code class="docutils literal notranslate"><span class="pre">0.66</span></code>).</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">scaling</span></code> - a single global scale multiplying the initial proposal
-standard deviations is adapted towards the target acceptance rate.</p></li>
+<code class="docutils literal notranslate"><span class="pre">0.66</span></code>; must be in the interval <code class="docutils literal notranslate"><span class="pre">(0.5,</span> <span class="pre">1]</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scaling</span></code> - a single global scale multiplying the
+<code class="docutils literal notranslate"><span class="pre">step_size(StepSize)</span></code> option (the initial proposal standard
+deviations) is adapted towards the target acceptance rate (the
+<code class="docutils literal notranslate"><span class="pre">target_acceptance(Rate)</span></code> option, default: <code class="docutils literal notranslate"><span class="pre">0.234</span></code>). The
+adaptation step sizes are also <code class="docutils literal notranslate"><span class="pre">n^-Gamma</span></code>, where <code class="docutils literal notranslate"><span class="pre">Gamma</span></code> is the
+<code class="docutils literal notranslate"><span class="pre">adaptation_decay(Gamma)</span></code> option.</p></li>
 </ul>
 <p>The initial proposal standard deviations are set using the
 <code class="docutils literal notranslate"><span class="pre">step_size(StepSize)</span></code> option, which is either a positive number or a
-list of positive numbers (one per state coordinate).</p>
+list of positive numbers (one per state coordinate; default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>).</p>
 <p>By default, the adaptation only takes place during burn-in (the
 <code class="docutils literal notranslate"><span class="pre">adapt_during_sampling(false)</span></code> option), so the returned samples are
 drawn from a Markov chain with a fixed kernel having the target as
 invariant distribution. Choose a burn-in long enough for the adaptation
 to converge (at least a few times <code class="docutils literal notranslate"><span class="pre">adaptation_start(Count)</span></code> for the
-<code class="docutils literal notranslate"><span class="pre">haario</span></code> scheme). Use <code class="docutils literal notranslate"><span class="pre">adapt_during_sampling(true)</span></code> to keep adapting
-during sampling.</p>
+<code class="docutils literal notranslate"><span class="pre">haario</span></code> scheme). Without burn-in there is no adaptation unless the
+<code class="docutils literal notranslate"><span class="pre">adapt_during_sampling(true)</span></code> option is used. Use
+<code class="docutils literal notranslate"><span class="pre">adapt_during_sampling(true)</span></code> to keep adapting during sampling (the
+adaptation is diminishing but the chain is then not Markov).</p>
 <p>Proposals for which the target log-density fails or is the atom
 <code class="docutils literal notranslate"><span class="pre">negative_infinity</span></code> are rejected, which allows targets with bounded
-support. The final adapted proposal (covariance, Cholesky factor, or
-scale) is returned in the chain diagnostics. Common options
-(<code class="docutils literal notranslate"><span class="pre">samples/1</span></code>, <code class="docutils literal notranslate"><span class="pre">burn_in/1</span></code>, <code class="docutils literal notranslate"><span class="pre">thinning/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">seed/1</span></code>), chain
-accessors, diagnostics (effective sample size, Monte Carlo standard
-error, and split R-hat), multiple chains, and streaming chains are
-provided by the <code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code> library.</p>
+support. The initial state must be inside the support of the target. The
+final adapted proposal (covariance, Cholesky factor, or scale) is
+returned in the chain diagnostics. Common options (<code class="docutils literal notranslate"><span class="pre">samples/1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">burn_in/1</span></code>, <code class="docutils literal notranslate"><span class="pre">thinning/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">seed/1</span></code>), chain accessors,
+diagnostics (effective sample size, Monte Carlo standard error, and
+split R-hat), multiple chains, and streaming chains are provided by the
+<code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code> library.</p>
+<p>This library reuses the <code class="docutils literal notranslate"><span class="pre">linear_algebra</span></code> library (rank-one Cholesky
+updates and downdates, covariance accumulation), the
+<code class="docutils literal notranslate"><span class="pre">univariate_distributions</span></code> library (standard normal draws), and the
+<code class="docutils literal notranslate"><span class="pre">multivariate_distributions</span></code> library (covariance factorization reuse
+for multivariate normal proposals).</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the

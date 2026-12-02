@@ -31,14 +31,10 @@
 			'Target' - 'Target object implementing the ``conditional_target_protocol`` protocol (and the ``target_protocol`` protocol for Metropolis-within-Gibbs updates).',
 			'Random' - 'Random number generator object implementing the ``sampling_protocol`` protocol and providing the ``randomize/1`` predicate.'
 		],
-		remarks is [
-			'Blocks' - 'A block is a list of 1-based state coordinate indexes updated together (blocked Gibbs). The blocks are set using the ``blocks(Blocks)`` option, otherwise the target ``blocks/1`` predicate, otherwise each coordinate is its own block. Coordinates not in any block are never updated. Blocks are not automatically chosen.',
-			'Exact conditionals' - 'With the default ``conditionals(exact)`` option, each block is updated by sampling from its full conditional distribution using the target ``sample_conditional/4`` predicate (every update is accepted). Discrete conditionals can be implemented using the ``categorical/2`` predicate of the random number generator.',
-			'Metropolis-within-Gibbs' - 'With the ``conditionals(metropolis)`` option, each block is updated using a random walk Metropolis step with the ``step_size(StepSize)`` scale (default: ``1.0``) targeting the full conditional distribution, which only requires the target ``log_density/2`` predicate. The acceptance rate is then the fraction of accepted block updates.',
-			'Scan order' - 'The ``scan(Scan)`` option selects the order in which the blocks are updated in each sweep: ``systematic`` (default; always in the same order) or ``random`` (a new random permutation of the blocks in every sweep).',
-			'Reproducibility' - 'Use the ``seed(Seed)`` option to get reproducible chains.'
-		],
-		see_also is [sampler_protocol, conditional_target_protocol, target_protocol, metropolis_hastings_sampler(_, _), chain_diagnostics]
+		see_also is [
+			sampler_protocol, conditional_target_protocol, target_protocol, metropolis_hastings_sampler(_, _),
+			chain_diagnostics
+		]
 	]).
 
 	:- uses(list, [

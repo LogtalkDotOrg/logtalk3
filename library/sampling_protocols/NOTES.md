@@ -121,7 +121,10 @@ A sampler is an object that imports the `sampler_common` category (or the
 `metropolis_hastings_common` category for Metropolis-Hastings samplers) and
 defines a transition kernel using the protected predicates `kernel_start/3`,
 `kernel_step/5`, `kernel_state/2`, `kernel_counts/3`, `kernel_diagnostics/2`,
-and `random_generator/1`. Sampler specific options are defined using the
+and `random_generator/1`. A kernel is an opaque term created by
+`kernel_start/3` and advanced by `kernel_step/5`. It must keep track of the
+current state and of the number of accepted and attempted proposals. Sampler
+specific options are defined using the
 `sampler_default_option/1` and `sampler_valid_option/1` predicates. The
 category takes care of option checking, seeding, burn-in, thinning, the
 acceptance rate over the sampling phase, and all the chain handling.

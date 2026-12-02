@@ -33,8 +33,12 @@
 		op(700, xfx, =~=), (=~=)/2
 	]).
 
+	:- uses(integer, [
+		between/3
+	]).
+
 	:- uses(list, [
-		length/2, memberchk/2
+		append/3, length/2, member/2, memberchk/2, nth1/3
 	]).
 
 	cover(metropolis_hastings_sampler(_, _)).
@@ -44,13 +48,11 @@
 	% random walk kernel
 
 	test(mh_random_walk_standard_normal, true((abs(Mean) < 0.25, abs(Variance - 1.0) < 0.35, Rate > 0.3, Rate < 0.65))) :-
-		metropolis_hastings_sampler(standard_normal_target)::sample([0.0], Chain, [samples(4000), burn_in(500), step_size(2.4), seed(1)]),
-		metropolis_hastings_sampler(standard_normal_target)::acceptance_rate(Chain, Rate),
-		moments(Chain, 1, Mean, Variance).
+		pooled_samples(metropolis_hastings_sampler(standard_normal_target), [0.0], 8, 1, [samples(500), burn_in(100), step_size(2.4)], Samples, Rate, _),
+		moments(Samples, 1, Mean, Variance).
 
 	test(mh_random_walk_correlated_normal, true((abs(Correlation - 0.9) < 0.12, abs(Mean1) < 0.4, abs(Mean2) < 0.4))) :-
-		metropolis_hastings_sampler(correlated_normal_target)::sample([0.0, 0.0], Chain, [samples(8000), burn_in(500), step_size(0.8), seed(2)]),
-		metropolis_hastings_sampler(correlated_normal_target)::samples(Chain, Samples),
+		pooled_samples(metropolis_hastings_sampler(correlated_normal_target), [0.0, 0.0], 10, 2, [samples(800), burn_in(200), step_size(0.8)], Samples, _, _),
 		chain_diagnostics::dimension_values(Samples, 1, Xs),
 		chain_diagnostics::dimension_values(Samples, 2, Ys),
 		sample::correlation(Xs, Ys, Correlation),
@@ -58,49 +60,42 @@
 		sample::arithmetic_mean(Ys, Mean2).
 
 	test(mh_random_walk_per_coordinate_step_size, true((memberchk(step_size([0.5, 1.5]), Diagnostics), abs(Mean) < 0.5))) :-
-		metropolis_hastings_sampler(standard_normal_target)::sample([0.0, 0.0], Chain, [samples(3000), burn_in(300), step_size([0.5, 1.5]), seed(3)]),
-		metropolis_hastings_sampler(standard_normal_target)::diagnostics(Chain, Diagnostics),
-		moments(Chain, 2, Mean, _).
+		pooled_samples(metropolis_hastings_sampler(standard_normal_target), [0.0, 0.0], 6, 3, [samples(500), burn_in(100), step_size([0.5, 1.5])], Samples, _, Diagnostics),
+		moments(Samples, 2, Mean, _).
 
 	test(mh_random_walk_uniform_noise, true((abs(Mean) < 0.3, abs(Variance - 1.0) < 0.4))) :-
-		metropolis_hastings_sampler(standard_normal_target)::sample([0.0], Chain, [samples(4000), burn_in(500), step_size(3.0), proposal_distribution(uniform), seed(4)]),
-		moments(Chain, 1, Mean, Variance).
+		pooled_samples(metropolis_hastings_sampler(standard_normal_target), [0.0], 8, 4, [samples(500), burn_in(100), step_size(3.0), proposal_distribution(uniform)], Samples, _, _),
+		moments(Samples, 1, Mean, Variance).
 
 	test(mh_random_walk_student_t_noise, true((abs(Mean) < 0.3, abs(Variance - 1.0) < 0.4))) :-
-		metropolis_hastings_sampler(standard_normal_target)::sample([0.0], Chain, [samples(4000), burn_in(500), step_size(1.5), proposal_distribution(student_t(3)), seed(5)]),
-		moments(Chain, 1, Mean, Variance).
+		pooled_samples(metropolis_hastings_sampler(standard_normal_target), [0.0], 8, 5, [samples(500), burn_in(100), step_size(1.5), proposal_distribution(student_t(3))], Samples, _, _),
+		moments(Samples, 1, Mean, Variance).
 
 	test(mh_random_walk_truncated_support, true((all_between(Samples, 0.0, 3.0), abs(Mean - 0.8428) < 0.15, Rate < 1.0))) :-
-		metropolis_hastings_sampler(truncated_exponential_target)::sample([1.0], Chain, [samples(4000), burn_in(300), step_size(1.5), seed(6)]),
-		metropolis_hastings_sampler(truncated_exponential_target)::samples(Chain, Samples),
-		metropolis_hastings_sampler(truncated_exponential_target)::acceptance_rate(Chain, Rate),
-		moments(Chain, 1, Mean, _).
+		pooled_samples(metropolis_hastings_sampler(truncated_exponential_target), [1.0], 8, 6, [samples(500), burn_in(100), step_size(1.5)], Samples, Rate, _),
+		moments(Samples, 1, Mean, _).
 
 	% independent kernel
 
 	test(mh_independent_bimodal, true((abs(Mean) < 0.8, Fraction > 0.35, Fraction < 0.65))) :-
-		metropolis_hastings_sampler(gaussian_mixture_target)::sample([0.0], Chain, [samples(6000), burn_in(500), kernel(independent), step_size(4.0), seed(7)]),
-		metropolis_hastings_sampler(gaussian_mixture_target)::samples(Chain, Samples),
+		pooled_samples(metropolis_hastings_sampler(gaussian_mixture_target), [0.0], 12, 7, [samples(500), burn_in(100), kernel(independent), step_size(4.0)], Samples, _, _),
 		positive_fraction(Samples, Fraction),
-		moments(Chain, 1, Mean, _).
+		moments(Samples, 1, Mean, _).
 
 	test(mh_independent_proposal_center, true((memberchk(proposal_center([1.0]), Diagnostics), abs(Mean) < 0.8))) :-
-		metropolis_hastings_sampler(gaussian_mixture_target)::sample([1.0], Chain, [samples(3000), burn_in(300), kernel(independent), step_size(4.0), proposal_center([1.0]), seed(8)]),
-		metropolis_hastings_sampler(gaussian_mixture_target)::diagnostics(Chain, Diagnostics),
-		moments(Chain, 1, Mean, _).
+		pooled_samples(metropolis_hastings_sampler(gaussian_mixture_target), [1.0], 6, 8, [samples(500), burn_in(100), kernel(independent), step_size(4.0), proposal_center([1.0])], Samples, _, Diagnostics),
+		moments(Samples, 1, Mean, _).
 
 	% MALA kernel
 
 	test(mh_mala_standard_normal, true((abs(Mean) < 0.25, abs(Variance - 1.0) < 0.3, Rate > 0.7))) :-
-		metropolis_hastings_sampler(standard_normal_target)::sample([0.0], Chain, [samples(4000), burn_in(300), kernel(mala), step_size(1.0), seed(9)]),
-		metropolis_hastings_sampler(standard_normal_target)::acceptance_rate(Chain, Rate),
-		moments(Chain, 1, Mean, Variance).
+		pooled_samples(metropolis_hastings_sampler(standard_normal_target), [0.0], 8, 9, [samples(500), burn_in(100), kernel(mala), step_size(1.0)], Samples, Rate, _),
+		moments(Samples, 1, Mean, Variance).
 
 	test(mh_mala_banana, true((abs(MeanY) < 0.8, abs(MeanX) < 0.9, memberchk(kernel(mala), Diagnostics)))) :-
-		metropolis_hastings_sampler(banana_target)::sample([0.0, 0.0], Chain, [samples(6000), burn_in(500), kernel(mala), step_size(0.6), seed(10)]),
-		metropolis_hastings_sampler(banana_target)::diagnostics(Chain, Diagnostics),
-		moments(Chain, 1, MeanX, _),
-		moments(Chain, 2, MeanY, _).
+		pooled_samples(metropolis_hastings_sampler(banana_target), [0.0, 0.0], 10, 10, [samples(600), burn_in(200), kernel(mala), step_size(0.6)], Samples, _, Diagnostics),
+		moments(Samples, 1, MeanX, _),
+		moments(Samples, 2, MeanY, _).
 
 	test(mh_mala_non_differentiable_target, error(domain_error(differentiable_target, gaussian_mixture_target))) :-
 		metropolis_hastings_sampler(gaussian_mixture_target)::sample([0.0], _, [kernel(mala), samples(10)]).
@@ -111,16 +106,14 @@
 	% custom proposals
 
 	test(mh_custom_symmetric_discrete, true((abs(Frequency0 - 0.318) < 0.07, abs(Frequency1 - 0.364) < 0.07, abs(Frequency2 - 0.318) < 0.07, memberchk(kernel(custom), Diagnostics)))) :-
-		metropolis_hastings_sampler(discrete_pair_target)::sample([1, 1], Chain, [samples(8000), burn_in(300), proposal(integer_walk_proposal), seed(11)]),
-		metropolis_hastings_sampler(discrete_pair_target)::samples(Chain, Samples),
-		metropolis_hastings_sampler(discrete_pair_target)::diagnostics(Chain, Diagnostics),
+		pooled_samples(metropolis_hastings_sampler(discrete_pair_target), [1, 1], 16, 11, [samples(500), burn_in(100), proposal(integer_walk_proposal)], Samples, _, Diagnostics),
 		value_frequency(Samples, 1, 0, Frequency0),
 		value_frequency(Samples, 1, 1, Frequency1),
 		value_frequency(Samples, 1, 2, Frequency2).
 
 	test(mh_custom_asymmetric_proposal_ratio, true((abs(Mean - 1.0) < 0.2, abs(Variance - 1.0) < 0.4))) :-
-		metropolis_hastings_sampler(exponential_target)::sample([1.0], Chain, [samples(8000), burn_in(500), proposal(log_walk_proposal), seed(12)]),
-		moments(Chain, 1, Mean, Variance).
+		pooled_samples(metropolis_hastings_sampler(exponential_target), [1.0], 16, 12, [samples(500), burn_in(100), proposal(log_walk_proposal)], Samples, _, _),
+		moments(Samples, 1, Mean, Variance).
 
 	% reproducibility
 
@@ -145,7 +138,7 @@
 	% multiple chains and streaming
 
 	test(mh_multiple_chains_converge, true((RHat < 1.1, length(Chains, 3)))) :-
-		metropolis_hastings_sampler(standard_normal_target)::sample_chains([[-5.0], [0.0], [5.0]], Chains, [samples(2000), burn_in(500), step_size(2.4), seed(13)]),
+		independent_chains(metropolis_hastings_sampler(standard_normal_target), [[-5.0], [0.0], [5.0]], 13, [samples(2000), burn_in(500), step_size(2.4)], Chains),
 		chains_series(Chains, ChainsSeries),
 		chain_diagnostics::split_r_hat(ChainsSeries, RHat).
 
@@ -200,8 +193,48 @@
 
 	% auxiliary predicates
 
-	moments(Chain, Index, Mean, Variance) :-
-		metropolis_hastings_sampler(standard_normal_target)::samples(Chain, Samples),
+	% Each chain is run inside a failure-driven loop (findall/3) so that the memory
+	% used by the chain is reclaimed on backtracking (some backends don't reclaim
+	% it while a single deterministic goal runs, making the cost of long running
+	% tests grow faster than linearly), only keeping the samples (and acceptance
+	% rate). Chains use different seeds. Several short independent chains started
+	% from the same state are run and their samples pooled.
+	pooled_samples(Sampler, InitialState, ChainCount, Seed, Options, Samples, Rate, Diagnostics) :-
+		findall(
+			Index-(ChainSamples-ChainRate-ChainDiagnostics),
+			(	between(1, ChainCount, Index),
+				ChainSeed is Seed * 1000 + Index,
+				Sampler::sample(InitialState, Chain, [seed(ChainSeed)| Options]),
+				Sampler::samples(Chain, ChainSamples),
+				Sampler::acceptance_rate(Chain, ChainRate),
+				Sampler::diagnostics(Chain, ChainDiagnostics)
+			),
+			Results
+		),
+		Results = [_-(_-_-Diagnostics)| _],
+		pool_results(Results, Samples, Rates),
+		sample::arithmetic_mean(Rates, Rate).
+
+	% one chain per initial state returned as a list of chains (each a list of samples)
+	independent_chains(Sampler, InitialStates, Seed, Options, ChainsSamples) :-
+		length(InitialStates, Count),
+		findall(
+			ChainSamples,
+			(	between(1, Count, Index),
+				nth1(Index, InitialStates, InitialState),
+				ChainSeed is Seed * 1000 + Index,
+				Sampler::sample(InitialState, Chain, [seed(ChainSeed)| Options]),
+				Sampler::samples(Chain, ChainSamples)
+			),
+			ChainsSamples
+		).
+
+	pool_results([], [], []).
+	pool_results([_-(ChainSamples-ChainRate-_)| Results], Samples, [ChainRate| Rates]) :-
+		pool_results(Results, RemainingSamples, Rates),
+		append(ChainSamples, RemainingSamples, Samples).
+
+	moments(Samples, Index, Mean, Variance) :-
 		chain_diagnostics::dimension_values(Samples, Index, Series),
 		sample::arithmetic_mean(Series, Mean),
 		sample::variance(Series, Variance).
@@ -225,10 +258,9 @@
 		Frequency is Count / Total.
 
 	chains_series([], []).
-	chains_series([Chain| Chains], [Series| ChainsSeries]) :-
-		metropolis_hastings_sampler(standard_normal_target)::samples(Chain, Samples),
+	chains_series([Samples| ChainsSamples], [Series| ChainsSeries]) :-
 		chain_diagnostics::dimension_values(Samples, 1, Series),
-		chains_series(Chains, ChainsSeries).
+		chains_series(ChainsSamples, ChainsSeries).
 
 	stream_samples(0, Stream, Stream, []) :-
 		!.

@@ -550,7 +550,10 @@ the <code class="docutils literal notranslate"><span class="pre">metropolis_hast
 samplers) and defines a transition kernel using the protected predicates
 <code class="docutils literal notranslate"><span class="pre">kernel_start/3</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel_step/5</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel_state/2</span></code>,
 <code class="docutils literal notranslate"><span class="pre">kernel_counts/3</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel_diagnostics/2</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">random_generator/1</span></code>. Sampler specific options are defined using the
+<code class="docutils literal notranslate"><span class="pre">random_generator/1</span></code>. A kernel is an opaque term created by
+<code class="docutils literal notranslate"><span class="pre">kernel_start/3</span></code> and advanced by <code class="docutils literal notranslate"><span class="pre">kernel_step/5</span></code>. It must keep track
+of the current state and of the number of accepted and attempted
+proposals. Sampler specific options are defined using the
 <code class="docutils literal notranslate"><span class="pre">sampler_default_option/1</span></code> and <code class="docutils literal notranslate"><span class="pre">sampler_valid_option/1</span></code> predicates.
 The category takes care of option checking, seeding, burn-in, thinning,
 the acceptance rate over the sampling phase, and all the chain handling.</p>

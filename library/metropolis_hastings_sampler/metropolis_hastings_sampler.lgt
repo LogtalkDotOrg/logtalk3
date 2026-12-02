@@ -31,15 +31,10 @@
 			'Target' - 'Target object implementing the ``target_protocol`` protocol (and the ``differentiable_target_protocol`` protocol for the MALA kernel).',
 			'Random' - 'Random number generator object implementing the ``sampling_protocol`` protocol and providing the ``randomize/1`` predicate.'
 		],
-		remarks is [
-			'Kernels' - 'The ``kernel(Kernel)`` option selects the transition kernel: ``random_walk`` (default; symmetric noise added to the current state), ``independent`` (proposals drawn independently of the current state from a normal distribution centered at the ``proposal_center(Center)`` option, by default the initial state), or ``mala`` (Metropolis-adjusted Langevin algorithm; requires a target implementing the ``differentiable_target_protocol`` protocol).',
-			'Custom proposals' - 'The ``proposal(Object)`` option sets a custom proposal object implementing the ``proposal_protocol`` protocol, overriding the ``kernel(Kernel)`` option. Use it e.g. for discrete targets.',
-			'Step size' - 'The ``step_size(StepSize)`` option sets the proposal scale as either a positive number or a list of positive numbers, one per state coordinate (default: ``1.0``). It is the standard deviation of the normal noise (or the half-width of the uniform noise) for the random walk and independent kernels, and the Langevin step for the MALA kernel.',
-			'Random walk noise' - 'The ``proposal_distribution(Distribution)`` option sets the noise distribution of the random walk kernel: ``normal`` (default), ``uniform``, or ``student_t(DegreesOfFreedom)`` (heavy-tailed).',
-			'Target support' - 'Proposals for which the target log-density fails or is the atom ``negative_infinity`` are rejected. The initial state must be inside the support of the target.',
-			'Reproducibility' - 'Use the ``seed(Seed)`` option to get reproducible chains.'
-		],
-		see_also is [sampler_protocol, target_protocol, differentiable_target_protocol, proposal_protocol, adaptive_metropolis_sampler(_, _), gibbs_sampler(_, _), chain_diagnostics]
+		see_also is [
+			sampler_protocol, target_protocol, differentiable_target_protocol, proposal_protocol,
+			adaptive_metropolis_sampler(_, _), gibbs_sampler(_, _), chain_diagnostics
+		]
 	]).
 
 	:- uses(list, [

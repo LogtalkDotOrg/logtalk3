@@ -21,7 +21,8 @@ option):
 - ``random_walk`` (default) - symmetric noise added to the current
   state. The noise distribution is selected using the
   ``proposal_distribution(Distribution)`` option: ``normal`` (default),
-  ``uniform``, or ``student_t(DegreesOfFreedom)``.
+  ``uniform`` (uniform in ``[-Scale, Scale]``), or
+  ``student_t(DegreesOfFreedom)`` (heavy-tailed).
 - ``independent`` - proposals drawn independently of the current state
   from a normal distribution centered at the ``proposal_center(Center)``
   option (by default the initial state).
@@ -31,16 +32,20 @@ option):
 Custom (possibly asymmetric) proposals can be defined using objects
 implementing the ``proposal_protocol`` protocol and selected using the
 ``proposal(Object)`` option, which overrides the ``kernel(Kernel)``
-option.
+option. Use them e.g. for discrete targets.
 
 The proposal scale is set using the ``step_size(StepSize)`` option,
 which is either a positive number or a list of positive numbers (one per
-state coordinate). Common options (``samples/1``, ``burn_in/1``,
-``thinning/1``, and ``seed/1``) are described in the
-``sampling_protocols`` library documentation. Proposals for which the
-target log-density fails or is the atom ``negative_infinity`` are
-rejected, which allows targets with bounded support. The accept step
-reuses ``maybe/1`` from the random number generator object.
+state coordinate; default: ``1.0``). It is the standard deviation of the
+normal noise (or the half-width of the uniform noise) for the random
+walk and independent kernels, and the Langevin step for the MALA kernel.
+Common options (``samples/1``, ``burn_in/1``, ``thinning/1``, and
+``seed/1``) are described in the ``sampling_protocols`` library
+documentation. Use the ``seed(Seed)`` option to get reproducible chains.
+Proposals for which the target log-density fails or is the atom
+``negative_infinity`` are rejected, which allows targets with bounded
+support. The initial state must be inside the support of the target. The
+accept step reuses ``maybe/1`` from the random number generator object.
 
 The sampler interface is the ``sampler_protocol`` protocol:
 ``sample/2-3`` for complete chains, ``sample_chains/3`` for multiple

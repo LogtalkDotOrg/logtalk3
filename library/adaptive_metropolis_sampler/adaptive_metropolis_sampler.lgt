@@ -31,14 +31,6 @@
 			'Target' - 'Target object implementing the ``target_protocol`` protocol.',
 			'Random' - 'Random number generator object implementing the ``sampling_protocol`` protocol and providing the ``randomize/1`` predicate.'
 		],
-		remarks is [
-			'Adaptation' - 'The ``adaptation(Adaptation)`` option selects the adaptation scheme: ``haario`` (default; proposals are drawn from a multivariate normal with covariance ``2.38^2/d`` times the sample covariance of the chain plus ``epsilon`` times the identity), ``ram`` (robust adaptive Metropolis: the Cholesky factor of the proposal covariance is updated at every iteration using rank-one updates and downdates so that the acceptance rate approaches the ``target_acceptance(Rate)`` option, by default ``0.234``), or ``scaling`` (a single global scale multiplying the ``step_size(StepSize)`` option is adapted towards the target acceptance rate).',
-			'Initial proposal' - 'The ``step_size(StepSize)`` option (a positive number or a list with one positive number per state coordinate; default: ``1.0``) sets the initial proposal standard deviations.',
-			'Adaptation schedule' - 'The ``haario`` covariance is accumulated from the first iteration but only used from iteration ``adaptation_start(Count)`` (default: ``50``) and then updated every ``adaptation_interval(Count)`` iterations (default: ``25``), using ``adaptation_epsilon(Epsilon)`` (default: ``1.0e-6``). The ``ram`` and ``scaling`` schemes use step sizes ``n^-Gamma`` where ``Gamma`` is the ``adaptation_decay(Gamma)`` option (default: ``0.66``; must be in the interval ``(0.5, 1]``).',
-			'Validity of the chain' - 'By default adaptation only takes place during burn-in (``adapt_during_sampling(false)``), so the samples are drawn from a fixed-kernel Markov chain with the target as its invariant distribution. Set ``adapt_during_sampling(true)`` to keep adapting during sampling (the adaptation is diminishing but the chain is then not Markov). Without burn-in there is no adaptation unless this option is true.',
-			'Target support' - 'Proposals for which the target log-density fails or is the atom ``negative_infinity`` are rejected. The initial state must be inside the support of the target.',
-			'Dependencies' - 'Reuses the ``linear_algebra`` library (rank-one Cholesky updates and downdates, covariance accumulation), the ``univariate_distributions`` library (standard normal draws), and the ``multivariate_distributions`` library (covariance factorization reuse for multivariate normal proposals).'
-		],
 		see_also is [sampler_protocol, target_protocol, metropolis_hastings_sampler(_, _), gibbs_sampler(_, _), linear_algebra, univariate_distributions(_), multivariate_distributions(_)]
 	]).
 

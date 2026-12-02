@@ -22,8 +22,9 @@ option:
 - ``haario`` (default) - adaptive Metropolis of Haario, Saksman, and
   Tamminen. Proposals are drawn from a multivariate normal distribution
   with covariance ``2.38^2/d`` times the sample covariance of the chain
-  plus ``epsilon`` times the identity. The covariance is accumulated
-  recursively from the first iteration (using
+  plus ``epsilon`` times the identity (the
+  ``adaptation_epsilon(Epsilon)`` option, default: ``1.0e-6``). The
+  covariance is accumulated recursively from the first iteration (using
   ``add_scaled_outer_product/4`` from the ``linear_algebra`` library)
   and used from iteration ``adaptation_start(Count)`` (default: ``50``),
   being refreshed every ``adaptation_interval(Count)`` iterations
@@ -38,30 +39,43 @@ option:
   the acceptance rate approaches the ``target_acceptance(Rate)`` option
   (default: ``0.234``). The adaptation step sizes are ``n^-Gamma`` where
   ``Gamma`` is the ``adaptation_decay(Gamma)`` option (default:
-  ``0.66``).
-- ``scaling`` - a single global scale multiplying the initial proposal
-  standard deviations is adapted towards the target acceptance rate.
+  ``0.66``; must be in the interval ``(0.5, 1]``).
+- ``scaling`` - a single global scale multiplying the
+  ``step_size(StepSize)`` option (the initial proposal standard
+  deviations) is adapted towards the target acceptance rate (the
+  ``target_acceptance(Rate)`` option, default: ``0.234``). The
+  adaptation step sizes are also ``n^-Gamma``, where ``Gamma`` is the
+  ``adaptation_decay(Gamma)`` option.
 
 The initial proposal standard deviations are set using the
 ``step_size(StepSize)`` option, which is either a positive number or a
-list of positive numbers (one per state coordinate).
+list of positive numbers (one per state coordinate; default: ``1.0``).
 
 By default, the adaptation only takes place during burn-in (the
 ``adapt_during_sampling(false)`` option), so the returned samples are
 drawn from a Markov chain with a fixed kernel having the target as
 invariant distribution. Choose a burn-in long enough for the adaptation
 to converge (at least a few times ``adaptation_start(Count)`` for the
-``haario`` scheme). Use ``adapt_during_sampling(true)`` to keep adapting
-during sampling.
+``haario`` scheme). Without burn-in there is no adaptation unless the
+``adapt_during_sampling(true)`` option is used. Use
+``adapt_during_sampling(true)`` to keep adapting during sampling (the
+adaptation is diminishing but the chain is then not Markov).
 
 Proposals for which the target log-density fails or is the atom
 ``negative_infinity`` are rejected, which allows targets with bounded
-support. The final adapted proposal (covariance, Cholesky factor, or
-scale) is returned in the chain diagnostics. Common options
-(``samples/1``, ``burn_in/1``, ``thinning/1``, and ``seed/1``), chain
-accessors, diagnostics (effective sample size, Monte Carlo standard
-error, and split R-hat), multiple chains, and streaming chains are
-provided by the ``sampling_protocols`` library.
+support. The initial state must be inside the support of the target. The
+final adapted proposal (covariance, Cholesky factor, or scale) is
+returned in the chain diagnostics. Common options (``samples/1``,
+``burn_in/1``, ``thinning/1``, and ``seed/1``), chain accessors,
+diagnostics (effective sample size, Monte Carlo standard error, and
+split R-hat), multiple chains, and streaming chains are provided by the
+``sampling_protocols`` library.
+
+This library reuses the ``linear_algebra`` library (rank-one Cholesky
+updates and downdates, covariance accumulation), the
+``univariate_distributions`` library (standard normal draws), and the
+``multivariate_distributions`` library (covariance factorization reuse
+for multivariate normal proposals).
 
 API documentation
 -----------------

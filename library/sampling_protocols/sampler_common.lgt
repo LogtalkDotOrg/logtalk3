@@ -28,10 +28,6 @@
 		author is 'Paulo Moura',
 		date is 2026-12-02,
 		comment is 'Shared predicates for Markov chain Monte Carlo samplers: option handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.',
-		remarks is [
-			'Kernel' - 'A kernel is an opaque term created by ``kernel_start/3`` and advanced by ``kernel_step/5``. It must keep track of the current state and of the number of accepted and attempted proposals.',
-			'Sampler-specific options' - 'Samplers define their own options using the ``sampler_default_option/1`` and ``sampler_valid_option/1`` predicates.'
-		],
 		see_also is [sampler_protocol, chain_diagnostics]
 	]).
 

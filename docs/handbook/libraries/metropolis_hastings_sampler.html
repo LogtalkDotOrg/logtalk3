@@ -470,7 +470,8 @@ option):</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">random_walk</span></code> (default) - symmetric noise added to the current
 state. The noise distribution is selected using the
 <code class="docutils literal notranslate"><span class="pre">proposal_distribution(Distribution)</span></code> option: <code class="docutils literal notranslate"><span class="pre">normal</span></code> (default),
-<code class="docutils literal notranslate"><span class="pre">uniform</span></code>, or <code class="docutils literal notranslate"><span class="pre">student_t(DegreesOfFreedom)</span></code>.</p></li>
+<code class="docutils literal notranslate"><span class="pre">uniform</span></code> (uniform in <code class="docutils literal notranslate"><span class="pre">[-Scale,</span> <span class="pre">Scale]</span></code>), or
+<code class="docutils literal notranslate"><span class="pre">student_t(DegreesOfFreedom)</span></code> (heavy-tailed).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">independent</span></code> - proposals drawn independently of the current state
 from a normal distribution centered at the <code class="docutils literal notranslate"><span class="pre">proposal_center(Center)</span></code>
 option (by default the initial state).</p></li>
@@ -480,15 +481,19 @@ also implementing the <code class="docutils literal notranslate"><span class="pr
 <p>Custom (possibly asymmetric) proposals can be defined using objects
 implementing the <code class="docutils literal notranslate"><span class="pre">proposal_protocol</span></code> protocol and selected using the
 <code class="docutils literal notranslate"><span class="pre">proposal(Object)</span></code> option, which overrides the <code class="docutils literal notranslate"><span class="pre">kernel(Kernel)</span></code>
-option.</p>
+option. Use them e.g. for discrete targets.</p>
 <p>The proposal scale is set using the <code class="docutils literal notranslate"><span class="pre">step_size(StepSize)</span></code> option,
 which is either a positive number or a list of positive numbers (one per
-state coordinate). Common options (<code class="docutils literal notranslate"><span class="pre">samples/1</span></code>, <code class="docutils literal notranslate"><span class="pre">burn_in/1</span></code>,
-<code class="docutils literal notranslate"><span class="pre">thinning/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">seed/1</span></code>) are described in the
-<code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code> library documentation. Proposals for which the
-target log-density fails or is the atom <code class="docutils literal notranslate"><span class="pre">negative_infinity</span></code> are
-rejected, which allows targets with bounded support. The accept step
-reuses <code class="docutils literal notranslate"><span class="pre">maybe/1</span></code> from the random number generator object.</p>
+state coordinate; default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>). It is the standard deviation of the
+normal noise (or the half-width of the uniform noise) for the random
+walk and independent kernels, and the Langevin step for the MALA kernel.
+Common options (<code class="docutils literal notranslate"><span class="pre">samples/1</span></code>, <code class="docutils literal notranslate"><span class="pre">burn_in/1</span></code>, <code class="docutils literal notranslate"><span class="pre">thinning/1</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">seed/1</span></code>) are described in the <code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code> library
+documentation. Use the <code class="docutils literal notranslate"><span class="pre">seed(Seed)</span></code> option to get reproducible chains.
+Proposals for which the target log-density fails or is the atom
+<code class="docutils literal notranslate"><span class="pre">negative_infinity</span></code> are rejected, which allows targets with bounded
+support. The initial state must be inside the support of the target. The
+accept step reuses <code class="docutils literal notranslate"><span class="pre">maybe/1</span></code> from the random number generator object.</p>
 <p>The sampler interface is the <code class="docutils literal notranslate"><span class="pre">sampler_protocol</span></code> protocol:
 <code class="docutils literal notranslate"><span class="pre">sample/2-3</span></code> for complete chains, <code class="docutils literal notranslate"><span class="pre">sample_chains/3</span></code> for multiple
 chains (e.g. to compute the split R-hat convergence diagnostic), and

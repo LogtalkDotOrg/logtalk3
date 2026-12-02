@@ -21,10 +21,11 @@ iteration of the chain is a sweep updating all blocks. A block is a list
 of 1-based state coordinate indexes that are updated together. The
 blocks are, in order of precedence, the value of the ``blocks(Blocks)``
 option, the blocks returned by the target ``blocks/1`` predicate, or one
-block per coordinate. Automatic blocking is not supported. The
-``scan(Scan)`` option selects the order of the block updates in each
-sweep: ``systematic`` (default) or ``random`` (a new random permutation
-in every sweep).
+block per coordinate. Coordinates not in any block are never updated.
+Automatic blocking is not supported. The ``scan(Scan)`` option selects
+the order of the block updates in each sweep: ``systematic`` (default;
+always in the same order) or ``random`` (a new random permutation of the
+blocks in every sweep).
 
 By default (``conditionals(exact)``), each block is updated by sampling
 from its full conditional distribution using the target
@@ -33,13 +34,15 @@ the target only defines ``log_density/2``, the
 ``conditionals(metropolis)`` option selects Metropolis-within-Gibbs:
 each block is updated using a random walk Metropolis step (with the
 ``step_size(StepSize)`` option, a positive number or a list of positive
-numbers, one per state coordinate) targeting its full conditional
-distribution.
+numbers, one per state coordinate; default: ``1.0``) targeting its full
+conditional distribution. The acceptance rate is then the fraction of
+accepted block updates.
 
 Common options (``samples/1``, ``burn_in/1``, ``thinning/1``, and
 ``seed/1``), chain accessors, diagnostics (effective sample size, Monte
 Carlo standard error, and split R-hat), multiple chains, and streaming
-chains are provided by the ``sampling_protocols`` library.
+chains are provided by the ``sampling_protocols`` library. Use the
+``seed(Seed)`` option to get reproducible chains.
 
 API documentation
 -----------------
