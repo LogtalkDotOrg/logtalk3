@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:5:0,
+		version is 0:6:0,
 		author is 'Paulo Moura',
-		date is 2026-02-20,
+		date is 2026-12-02,
 		comment is 'Unit tests for the "statistics" library.'
 	]).
 
@@ -437,5 +437,107 @@
 
 	test(sample_root_mean_squared_error_3_03, deterministic(RMSE =~= 0.7071067811865476)) :-
 		sample::root_mean_squared_error([1,2,3,4], [1,3,3,5], RMSE).
+
+	test(sample_autocovariance_3_01, false) :-
+		sample::autocovariance([], 0, _).
+
+	test(sample_autocovariance_3_02, false) :-
+		sample::autocovariance([1,2,3], 3, _).
+
+	test(sample_autocovariance_3_03, deterministic(Autocovariance =~= 2.0)) :-
+		sample::autocovariance([1,2,3,4,5], 0, Autocovariance).
+
+	test(sample_autocovariance_3_04, deterministic(Autocovariance =~= -0.2)) :-
+		sample::autocovariance([1,2,3,4,5], 2, Autocovariance).
+
+	test(sample_autocovariance_3_05, deterministic(Autocovariance =~= 1.625)) :-
+		sample::autocovariance([2,4,4,4,5,5,7,9], 1, Autocovariance).
+
+	test(sample_autocorrelation_3_01, false) :-
+		sample::autocorrelation([], 0, _).
+
+	test(sample_autocorrelation_3_02, false) :-
+		sample::autocorrelation([3,3,3,3], 1, _).
+
+	test(sample_autocorrelation_3_03, false) :-
+		sample::autocorrelation([1,2,3], 3, _).
+
+	test(sample_autocorrelation_3_04, deterministic(Autocorrelation =~= 1.0)) :-
+		sample::autocorrelation([1,2,3,4,5], 0, Autocorrelation).
+
+	test(sample_autocorrelation_3_05, deterministic(Autocorrelation =~= 0.4)) :-
+		sample::autocorrelation([1,2,3,4,5], 1, Autocorrelation).
+
+	test(sample_autocorrelation_3_06, deterministic(Autocorrelation =~= -0.4)) :-
+		sample::autocorrelation([1,2,3,4,5], 4, Autocorrelation).
+
+	test(sample_autocorrelations_3_01, false) :-
+		sample::autocorrelations([], 0, _).
+
+	test(sample_autocorrelations_3_02, false) :-
+		sample::autocorrelations([1,1,1], 1, _).
+
+	test(sample_autocorrelations_3_03, false) :-
+		sample::autocorrelations([1,2,3], 3, _).
+
+	test(sample_autocorrelations_3_04, deterministic(Autocorrelations =~= [1.0, 0.4, -0.1, -0.4, -0.4])) :-
+		sample::autocorrelations([1,2,3,4,5], 4, Autocorrelations).
+
+	test(sample_autocorrelations_3_05, deterministic(Autocorrelations =~= [1.0, 0.40625, 0.125, 0.03125])) :-
+		sample::autocorrelations([2,4,4,4,5,5,7,9], 3, Autocorrelations).
+
+	test(sample_autocorrelations_3_06, deterministic(Autocorrelations =~= [1.0])) :-
+		sample::autocorrelations([1,2,4], 0, Autocorrelations).
+
+	test(population_autocovariance_3_01, false) :-
+		population::autocovariance([], 0, _).
+
+	test(population_autocovariance_3_02, false) :-
+		population::autocovariance([1,2,3], 3, _).
+
+	test(population_autocovariance_3_03, deterministic(Autocovariance =~= 2.0)) :-
+		population::autocovariance([1,2,3,4,5], 0, Autocovariance).
+
+	test(population_autocovariance_3_04, deterministic(Autocovariance =~= -0.2)) :-
+		population::autocovariance([1,2,3,4,5], 2, Autocovariance).
+
+	test(population_autocovariance_3_05, deterministic(Autocovariance =~= 1.625)) :-
+		population::autocovariance([2,4,4,4,5,5,7,9], 1, Autocovariance).
+
+	test(population_autocorrelation_3_01, false) :-
+		population::autocorrelation([], 0, _).
+
+	test(population_autocorrelation_3_02, false) :-
+		population::autocorrelation([3,3,3,3], 1, _).
+
+	test(population_autocorrelation_3_03, false) :-
+		population::autocorrelation([1,2,3], 3, _).
+
+	test(population_autocorrelation_3_04, deterministic(Autocorrelation =~= 1.0)) :-
+		population::autocorrelation([1,2,3,4,5], 0, Autocorrelation).
+
+	test(population_autocorrelation_3_05, deterministic(Autocorrelation =~= 0.4)) :-
+		population::autocorrelation([1,2,3,4,5], 1, Autocorrelation).
+
+	test(population_autocorrelation_3_06, deterministic(Autocorrelation =~= -0.4)) :-
+		population::autocorrelation([1,2,3,4,5], 4, Autocorrelation).
+
+	test(population_autocorrelations_3_01, false) :-
+		population::autocorrelations([], 0, _).
+
+	test(population_autocorrelations_3_02, false) :-
+		population::autocorrelations([1,1,1], 1, _).
+
+	test(population_autocorrelations_3_03, false) :-
+		population::autocorrelations([1,2,3], 3, _).
+
+	test(population_autocorrelations_3_04, deterministic(Autocorrelations =~= [1.0, 0.4, -0.1, -0.4, -0.4])) :-
+		population::autocorrelations([1,2,3,4,5], 4, Autocorrelations).
+
+	test(population_autocorrelations_3_05, deterministic(Autocorrelations =~= [1.0, 0.40625, 0.125, 0.03125])) :-
+		population::autocorrelations([2,4,4,4,5,5,7,9], 3, Autocorrelations).
+
+	test(population_autocorrelations_3_06, deterministic(Autocorrelations =~= [1.0])) :-
+		population::autocorrelations([1,2,4], 0, Autocorrelations).
 
 :- end_object.

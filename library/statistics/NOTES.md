@@ -31,7 +31,9 @@ The `variance/2`, `standard_deviation/2`, `skewness/2`, `kurtosis/2`,
 `covariance/3`, `standard_error/2`, `correlation/3`, and
 `rank_correlation/3` predicates use different formulas depending on whether
 the data represents a sample (dividing by _N-1_) or a population (dividing
-by _N_). All other predicates share the same implementation.
+by _N_). All other predicates share the same implementation, including
+`autocovariance/3`, `autocorrelation/3`, and `autocorrelations/3`, which
+always divide by _N_ as is conventional for autocovariance estimation.
 
 
 API documentation
@@ -126,6 +128,9 @@ API overview
 | `covariance/3` | Covariance (sample or population) |
 | `correlation/3` | Pearson correlation coefficient |
 | `rank_correlation/3` | Spearman rank correlation coefficient |
+| `autocovariance/3` | Autocovariance at a given lag (biased estimator, divides by _N_) |
+| `autocorrelation/3` | Autocorrelation at a given lag |
+| `autocorrelations/3` | Autocorrelations for lags zero to a maximum lag |
 
 ### Error Metrics
 

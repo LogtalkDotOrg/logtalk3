@@ -22,9 +22,9 @@
 :- protocol(statisticsp).
 
 	:- info([
-		version is 1:4:0,
+		version is 1:5:0,
 		author is 'Paulo Moura',
-		date is 2026-02-20,
+		date is 2026-12-02,
 		comment is 'Statistical calculations over a list of numbers protocol.',
 		see_also is [statistics, sample, population]
 	]).
@@ -225,6 +225,30 @@
 	:- info(correlation/3, [
 		comment is 'Calculates the Pearson correlation coefficient of two lists of numbers. Fails if the lists are empty or have different lengths.',
 		argnames is ['List1', 'List2', 'Correlation']
+	]).
+
+	:- public(autocovariance/3).
+	:- mode(autocovariance(+list(number), +non_negative_integer, -float), zero_or_one).
+	:- info(autocovariance/3, [
+		comment is 'Calculates the autocovariance of a list of numbers at the given lag using the standard biased estimator (sum of the products of mean-centered values lag positions apart divided by the list length, which guarantees a positive semi-definite autocovariance sequence). Fails if the list is empty or if the lag is not smaller than the list length.',
+		argnames is ['List', 'Lag', 'Autocovariance'],
+		remarks is [
+			'Sample and population' - 'The divisor is always the list length, independently of the receiving object, as is conventional for autocovariance estimation.'
+		]
+	]).
+
+	:- public(autocorrelation/3).
+	:- mode(autocorrelation(+list(number), +non_negative_integer, -float), zero_or_one).
+	:- info(autocorrelation/3, [
+		comment is 'Calculates the autocorrelation of a list of numbers at the given lag (the autocovariance at that lag divided by the autocovariance at lag zero). Fails if the list is empty, if the lag is not smaller than the list length, or if all values are equal (zero variance).',
+		argnames is ['List', 'Lag', 'Autocorrelation']
+	]).
+
+	:- public(autocorrelations/3).
+	:- mode(autocorrelations(+list(number), +non_negative_integer, -list(float)), zero_or_one).
+	:- info(autocorrelations/3, [
+		comment is 'Calculates the autocorrelations of a list of numbers for all lags from zero up to the given maximum lag (the first value is always ``1.0``). Fails if the list is empty, if the maximum lag is not smaller than the list length, or if all values are equal (zero variance).',
+		argnames is ['List', 'MaxLag', 'Autocorrelations']
 	]).
 
 	:- public(rank_correlation/3).

@@ -69,6 +69,9 @@ library predicates for numerically stable log-domain sums. The
 `gaussian_mixture_clusterer` and `multivariate_distributions` libraries now
 use them instead of private implementations.
 
+* ADDED: New `autocovariance/3`, `autocorrelation/3`, and `autocorrelations/3`
+predicates to the `statistics` library.
+
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are
 advertised by `tools/list` responses.

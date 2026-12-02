@@ -23,9 +23,9 @@
 	implements(statisticsp)).
 
 	:- info([
-		version is 1:8:0,
+		version is 1:9:0,
 		author is 'Paulo Moura',
-		date is 2026-02-20,
+		date is 2026-12-02,
 		comment is 'Statistical calculations over a list of numbers.'
 	]).
 
@@ -121,7 +121,7 @@
 	]).
 
 	:- uses(list, [
-		drop/3, nth1/3, take/3
+		drop/3, length/2, nth1/3, take/3
 	]).
 
 	:- uses(numberlist, [
@@ -312,6 +312,57 @@
 		::standard_deviation(Xs1, SD1),
 		::standard_deviation(Xs2, SD2),
 		Correlation is float(Covariance / (SD1 * SD2)).
+
+	autocovariance(List, Lag, Autocovariance) :-
+		centered(List, Centered, N),
+		Lag < N,
+		lagged_products(Centered, Lag, Sum),
+		Autocovariance is float(Sum / N).
+
+	autocorrelation(List, Lag, Autocorrelation) :-
+		centered(List, Centered, N),
+		Lag < N,
+		lagged_products(Centered, 0, Variance),
+		Variance > 0.0,
+		lagged_products(Centered, Lag, Sum),
+		Autocorrelation is float(Sum / Variance).
+
+	autocorrelations(List, MaxLag, Autocorrelations) :-
+		centered(List, Centered, N),
+		MaxLag < N,
+		lagged_products(Centered, 0, Variance),
+		Variance > 0.0,
+		autocorrelations(0, MaxLag, Centered, Variance, Autocorrelations).
+
+	autocorrelations(Lag, MaxLag, Centered, Variance, Autocorrelations) :-
+		(	Lag > MaxLag ->
+			Autocorrelations = []
+		;	lagged_products(Centered, Lag, Sum),
+			Autocorrelation is float(Sum / Variance),
+			Autocorrelations = [Autocorrelation| Rest],
+			NextLag is Lag + 1,
+			autocorrelations(NextLag, MaxLag, Centered, Variance, Rest)
+		).
+
+	centered([X| Xs], Centered, N) :-
+		arithmetic_mean([X| Xs], Mean),
+		length([X| Xs], N),
+		center([X| Xs], Mean, Centered).
+
+	center([], _, []).
+	center([X| Xs], Mean, [C| Cs]) :-
+		C is X - Mean,
+		center(Xs, Mean, Cs).
+
+	% sum of the products of the elements that are Lag positions apart
+	lagged_products(Centered, Lag, Sum) :-
+		drop(Lag, Centered, Lagged),
+		lagged_products(Lagged, Centered, 0.0, Sum).
+
+	lagged_products([], _, Sum, Sum).
+	lagged_products([Y| Ys], [X| Xs], Sum0, Sum) :-
+		Sum1 is Sum0 + X * Y,
+		lagged_products(Ys, Xs, Sum1, Sum).
 
 	rank_correlation(Xs, Ys, Correlation) :-
 		compute_ranks(Xs, Xs, RanksX),
