@@ -514,17 +514,10 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
+<div class="line-block">
+<div class="line">(none)</div>
 </div>
-<blockquote>
-<div><ul class="simple">
-<li><p>Kernels: The <code class="docutils literal notranslate"><span class="pre">kernel(Kernel)</span></code> option selects the transition kernel: <code class="docutils literal notranslate"><span class="pre">random_walk</span></code> (default; symmetric noise added to the current state), <code class="docutils literal notranslate"><span class="pre">independent</span></code> (proposals drawn independently of the current state from a normal distribution centered at the <code class="docutils literal notranslate"><span class="pre">proposal_center(Center)</span></code> option, by default the initial state), or <code class="docutils literal notranslate"><span class="pre">mala</span></code> (Metropolis-adjusted Langevin algorithm; requires a target implementing the <code class="docutils literal notranslate"><span class="pre">differentiable_target_protocol</span></code> protocol).</p></li>
-<li><p>Custom proposals: The <code class="docutils literal notranslate"><span class="pre">proposal(Object)</span></code> option sets a custom proposal object implementing the <code class="docutils literal notranslate"><span class="pre">proposal_protocol</span></code> protocol, overriding the <code class="docutils literal notranslate"><span class="pre">kernel(Kernel)</span></code> option. Use it e.g. for discrete targets.</p></li>
-<li><p>Step size: The <code class="docutils literal notranslate"><span class="pre">step_size(StepSize)</span></code> option sets the proposal scale as either a positive number or a list of positive numbers, one per state coordinate (default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>). It is the standard deviation of the normal noise (or the half-width of the uniform noise) for the random walk and independent kernels, and the Langevin step for the MALA kernel.</p></li>
-<li><p>Random walk noise: The <code class="docutils literal notranslate"><span class="pre">proposal_distribution(Distribution)</span></code> option sets the noise distribution of the random walk kernel: <code class="docutils literal notranslate"><span class="pre">normal</span></code> (default), <code class="docutils literal notranslate"><span class="pre">uniform</span></code>, or <code class="docutils literal notranslate"><span class="pre">student_t(DegreesOfFreedom)</span></code> (heavy-tailed).</p></li>
-<li><p>Target support: Proposals for which the target log-density fails or is the atom <code class="docutils literal notranslate"><span class="pre">negative_infinity</span></code> are rejected. The initial state must be inside the support of the target.</p></li>
-<li><p>Reproducibility: Use the <code class="docutils literal notranslate"><span class="pre">seed(Seed)</span></code> option to get reproducible chains.</p></li>
-</ul>
-</div></blockquote>
+</div>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">

@@ -14,7 +14,7 @@ Statistical calculations over a list of numbers protocol.
 |    ``logtalk_load(statistics(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:5:0
+| **Version:** 1:6:0
 | **Date:** 2026-12-02
 
 | **Compilation flags:**
@@ -628,6 +628,25 @@ Calculates the autocorrelations of a list of numbers for all lags from zero up t
 |    ``autocorrelations(List,MaxLag,Autocorrelations)``
 | **Mode and number of proofs:**
 |    ``autocorrelations(+list(number),+non_negative_integer,-list(float))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: ranks/2
+.. _statisticsp/0::ranks/2:
+
+``ranks/2``
+^^^^^^^^^^^
+
+Computes the ranks of a list of numbers (1.0 for the smallest value), in the order of the list elements. Tied values get the average of the ranks they span. Runs in ``O(n log n)`` time. Fails if the list is empty.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``ranks(List,Ranks)``
+| **Mode and number of proofs:**
+|    ``ranks(+list(number),-list(float))`` - ``zero_or_one``
 
 
 ------------

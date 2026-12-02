@@ -513,16 +513,10 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
+<div class="line-block">
+<div class="line">(none)</div>
 </div>
-<blockquote>
-<div><ul class="simple">
-<li><p>Blocks: A block is a list of 1-based state coordinate indexes updated together (blocked Gibbs). The blocks are set using the <code class="docutils literal notranslate"><span class="pre">blocks(Blocks)</span></code> option, otherwise the target <code class="docutils literal notranslate"><span class="pre">blocks/1</span></code> predicate, otherwise each coordinate is its own block. Coordinates not in any block are never updated. Blocks are not automatically chosen.</p></li>
-<li><p>Exact conditionals: With the default <code class="docutils literal notranslate"><span class="pre">conditionals(exact)</span></code> option, each block is updated by sampling from its full conditional distribution using the target <code class="docutils literal notranslate"><span class="pre">sample_conditional/4</span></code> predicate (every update is accepted). Discrete conditionals can be implemented using the <code class="docutils literal notranslate"><span class="pre">categorical/2</span></code> predicate of the random number generator.</p></li>
-<li><p>Metropolis-within-Gibbs: With the <code class="docutils literal notranslate"><span class="pre">conditionals(metropolis)</span></code> option, each block is updated using a random walk Metropolis step with the <code class="docutils literal notranslate"><span class="pre">step_size(StepSize)</span></code> scale (default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code>) targeting the full conditional distribution, which only requires the target <code class="docutils literal notranslate"><span class="pre">log_density/2</span></code> predicate. The acceptance rate is then the fraction of accepted block updates.</p></li>
-<li><p>Scan order: The <code class="docutils literal notranslate"><span class="pre">scan(Scan)</span></code> option selects the order in which the blocks are updated in each sweep: <code class="docutils literal notranslate"><span class="pre">systematic</span></code> (default; always in the same order) or <code class="docutils literal notranslate"><span class="pre">random</span></code> (a new random permutation of the blocks in every sweep).</p></li>
-<li><p>Reproducibility: Use the <code class="docutils literal notranslate"><span class="pre">seed(Seed)</span></code> option to get reproducible chains.</p></li>
-</ul>
-</div></blockquote>
+</div>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">

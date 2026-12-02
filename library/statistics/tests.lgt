@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:6:0,
+		version is 0:7:0,
 		author is 'Paulo Moura',
 		date is 2026-12-02,
 		comment is 'Unit tests for the "statistics" library.'
@@ -335,6 +335,64 @@
 
 	test(population_correlation_3_01, deterministic(Correlation =~= 0.7745966692414834)) :-
 		population::correlation([1,2,3,4,5], [2,4,5,4,5], Correlation).
+
+	% ranks/2 tests
+
+	test(sample_ranks_2_01, false) :-
+		sample::ranks([], _).
+
+	test(sample_ranks_2_02, deterministic(Ranks =~= [1.0])) :-
+		sample::ranks([7], Ranks).
+
+	test(sample_ranks_2_03, deterministic(Ranks =~= [3.0, 1.0, 2.0])) :-
+		sample::ranks([3, 1, 2], Ranks).
+
+	test(sample_ranks_2_04, deterministic(Ranks =~= [1.0, 2.5, 2.5, 4.0])) :-
+		sample::ranks([10, 20, 20, 30], Ranks).
+
+	test(sample_ranks_2_05, deterministic(Ranks =~= [2.0, 2.0, 2.0])) :-
+		sample::ranks([5, 5, 5], Ranks).
+
+	test(sample_ranks_2_06, deterministic(Ranks =~= [4.5, 1.5, 3.0, 1.5, 4.5])) :-
+		sample::ranks([5, 1, 4, 1, 5], Ranks).
+
+	test(sample_ranks_2_07, deterministic(Ranks =~= [1.5, 1.5, 3.0])) :-
+		sample::ranks([1, 1.0, 2], Ranks).
+
+	test(sample_ranks_2_08, deterministic(Ranks =~= [2.0, 1.0, 3.0])) :-
+		sample::ranks([-1.0, -3.0, 0.0], Ranks).
+
+	test(sample_ranks_2_09, deterministic(Sum =~= 210.0)) :-
+		sample::ranks([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3, 2, 3, 8, 4], Ranks),
+		numberlist::sum(Ranks, Sum).
+
+	test(population_ranks_2_01, false) :-
+		population::ranks([], _).
+
+	test(population_ranks_2_02, deterministic(Ranks =~= [1.0])) :-
+		population::ranks([7], Ranks).
+
+	test(population_ranks_2_03, deterministic(Ranks =~= [3.0, 1.0, 2.0])) :-
+		population::ranks([3, 1, 2], Ranks).
+
+	test(population_ranks_2_04, deterministic(Ranks =~= [1.0, 2.5, 2.5, 4.0])) :-
+		population::ranks([10, 20, 20, 30], Ranks).
+
+	test(population_ranks_2_05, deterministic(Ranks =~= [2.0, 2.0, 2.0])) :-
+		population::ranks([5, 5, 5], Ranks).
+
+	test(population_ranks_2_06, deterministic(Ranks =~= [4.5, 1.5, 3.0, 1.5, 4.5])) :-
+		population::ranks([5, 1, 4, 1, 5], Ranks).
+
+	test(population_ranks_2_07, deterministic(Ranks =~= [1.5, 1.5, 3.0])) :-
+		population::ranks([1, 1.0, 2], Ranks).
+
+	test(population_ranks_2_08, deterministic(Ranks =~= [2.0, 1.0, 3.0])) :-
+		population::ranks([-1.0, -3.0, 0.0], Ranks).
+
+	test(population_ranks_2_09, deterministic(Sum =~= 210.0)) :-
+		population::ranks([3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8, 9, 7, 9, 3, 2, 3, 8, 4], Ranks),
+		numberlist::sum(Ranks, Sum).
 
 	% rank_correlation/3 tests
 

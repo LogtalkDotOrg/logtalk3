@@ -72,6 +72,9 @@ use them instead of private implementations.
 * ADDED: New `autocovariance/3`, `autocorrelation/3`, and `autocorrelations/3`
 predicates to the `statistics` library.
 
+* ADDED: New `ranks/2` predicate to the `statistics` library computing average
+ranks in `O(n log n)` time. The `rank_correlation/3` predicate now uses it.
+
 * ADDED: New `cholesky_update/3` and `cholesky_downdate/3` predicates to the
 `linear_algebra` library for quadratic-time rank-one updates and downdates of
 a lower-triangular Cholesky factor.

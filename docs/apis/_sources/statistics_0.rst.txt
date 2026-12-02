@@ -14,7 +14,7 @@ Statistical calculations over a list of numbers.
 |    ``logtalk_load(statistics(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:9:0
+| **Version:** 1:10:0
 | **Date:** 2026-12-02
 
 | **Compilation flags:**
@@ -26,12 +26,13 @@ Statistical calculations over a list of numbers.
 | **Uses:**
 |    :ref:`list <list/0>`
 |    :ref:`numberlist <numberlist/0>`
+|    :ref:`pairs <pairs/0>`
 
 | **Remarks:**
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`statisticsp/0::arithmetic_mean/2`  :ref:`statisticsp/0::autocorrelation/3`  :ref:`statisticsp/0::autocorrelations/3`  :ref:`statisticsp/0::autocovariance/3`  :ref:`statisticsp/0::average_deviation/3`  :ref:`statisticsp/0::central_moment/3`  :ref:`statisticsp/0::coefficient_of_variation/2`  :ref:`statisticsp/0::correlation/3`  :ref:`statisticsp/0::covariance/3`  :ref:`statisticsp/0::fractile/3`  :ref:`statisticsp/0::frequency_distribution/2`  :ref:`statisticsp/0::geometric_mean/2`  :ref:`statisticsp/0::harmonic_mean/2`  :ref:`statisticsp/0::interquartile_range/2`  :ref:`statisticsp/0::kurtosis/2`  :ref:`statisticsp/0::max/2`  :ref:`statisticsp/0::mean_deviation/2`  :ref:`statisticsp/0::mean_squared_error/3`  :ref:`statisticsp/0::median/2`  :ref:`statisticsp/0::median_deviation/2`  :ref:`statisticsp/0::min/2`  :ref:`statisticsp/0::min_max/3`  :ref:`statisticsp/0::min_max_normalization/2`  :ref:`statisticsp/0::modes/2`  :ref:`statisticsp/0::percentile/3`  :ref:`statisticsp/0::product/2`  :ref:`statisticsp/0::quartiles/4`  :ref:`statisticsp/0::range/2`  :ref:`statisticsp/0::rank_correlation/3`  :ref:`statisticsp/0::relative_standard_deviation/2`  :ref:`statisticsp/0::root_mean_squared_error/3`  :ref:`statisticsp/0::skewness/2`  :ref:`statisticsp/0::standard_deviation/2`  :ref:`statisticsp/0::standard_error/2`  :ref:`statisticsp/0::sum/2`  :ref:`statisticsp/0::sum_of_squares/2`  :ref:`statisticsp/0::trimmed_mean/3`  :ref:`statisticsp/0::valid/1`  :ref:`statisticsp/0::variance/2`  :ref:`statisticsp/0::weighted_mean/3`  :ref:`statisticsp/0::z_normalization/2`  
+|     :ref:`statisticsp/0::arithmetic_mean/2`  :ref:`statisticsp/0::autocorrelation/3`  :ref:`statisticsp/0::autocorrelations/3`  :ref:`statisticsp/0::autocovariance/3`  :ref:`statisticsp/0::average_deviation/3`  :ref:`statisticsp/0::central_moment/3`  :ref:`statisticsp/0::coefficient_of_variation/2`  :ref:`statisticsp/0::correlation/3`  :ref:`statisticsp/0::covariance/3`  :ref:`statisticsp/0::fractile/3`  :ref:`statisticsp/0::frequency_distribution/2`  :ref:`statisticsp/0::geometric_mean/2`  :ref:`statisticsp/0::harmonic_mean/2`  :ref:`statisticsp/0::interquartile_range/2`  :ref:`statisticsp/0::kurtosis/2`  :ref:`statisticsp/0::max/2`  :ref:`statisticsp/0::mean_deviation/2`  :ref:`statisticsp/0::mean_squared_error/3`  :ref:`statisticsp/0::median/2`  :ref:`statisticsp/0::median_deviation/2`  :ref:`statisticsp/0::min/2`  :ref:`statisticsp/0::min_max/3`  :ref:`statisticsp/0::min_max_normalization/2`  :ref:`statisticsp/0::modes/2`  :ref:`statisticsp/0::percentile/3`  :ref:`statisticsp/0::product/2`  :ref:`statisticsp/0::quartiles/4`  :ref:`statisticsp/0::range/2`  :ref:`statisticsp/0::rank_correlation/3`  :ref:`statisticsp/0::ranks/2`  :ref:`statisticsp/0::relative_standard_deviation/2`  :ref:`statisticsp/0::root_mean_squared_error/3`  :ref:`statisticsp/0::skewness/2`  :ref:`statisticsp/0::standard_deviation/2`  :ref:`statisticsp/0::standard_error/2`  :ref:`statisticsp/0::sum/2`  :ref:`statisticsp/0::sum_of_squares/2`  :ref:`statisticsp/0::trimmed_mean/3`  :ref:`statisticsp/0::valid/1`  :ref:`statisticsp/0::variance/2`  :ref:`statisticsp/0::weighted_mean/3`  :ref:`statisticsp/0::z_normalization/2`  
 
 .. contents::
    :local:
@@ -259,40 +260,78 @@ Auxiliary predicate for computing mean squared error.
 
 ------------
 
-.. index:: compute_ranks/3
-.. _statistics/0::compute_ranks/3:
+.. index:: index_values/3
+.. _statistics/0::index_values/3:
 
-``compute_ranks/3``
-^^^^^^^^^^^^^^^^^^^
+``index_values/3``
+^^^^^^^^^^^^^^^^^^
 
-Auxiliary predicate for computing ranks of elements in a list.
+Auxiliary predicate for pairing the elements of a list with their positions.
 
 | **Compilation flags:**
 |    ``static``
 
 | **Template:**
-|    ``compute_ranks(List,All,Ranks)``
+|    ``index_values(List,Index,Pairs)``
 | **Mode and number of proofs:**
-|    ``compute_ranks(+list(number),+list(number),-list(float))`` - ``one``
+|    ``index_values(+list(number),+integer,-list(pair))`` - ``one``
 
 
 ------------
 
-.. index:: count_less_equal/6
-.. _statistics/0::count_less_equal/6:
+.. index:: sorted_ranks/3
+.. _statistics/0::sorted_ranks/3:
 
-``count_less_equal/6``
-^^^^^^^^^^^^^^^^^^^^^^
+``sorted_ranks/3``
+^^^^^^^^^^^^^^^^^^
 
-Auxiliary predicate for counting elements less than and equal to a value.
+Auxiliary predicate for computing the average ranks of a sorted list of value-position pairs.
 
 | **Compilation flags:**
 |    ``static``
 
 | **Template:**
-|    ``count_less_equal(List,Value,Less0,Less,Equal0,Equal)``
+|    ``sorted_ranks(Pairs,Position,IndexedRanks)``
 | **Mode and number of proofs:**
-|    ``count_less_equal(+list(number),+number,+integer,-integer,+integer,-integer)`` - ``one``
+|    ``sorted_ranks(+list(pair),+integer,-list(pair))`` - ``one``
+
+
+------------
+
+.. index:: tied/7
+.. _statistics/0::tied/7:
+
+``tied/7``
+^^^^^^^^^^
+
+Auxiliary predicate for collecting the positions of the leading elements of a sorted list of value-position pairs that are tied with a value.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``tied(Pairs,Value,Indexes0,Count0,Indexes,Count,Remaining)``
+| **Mode and number of proofs:**
+|    ``tied(+list(pair),+number,+list(integer),+integer,-list(integer),-integer,-list(pair))`` - ``one``
+
+
+------------
+
+.. index:: assign_rank/4
+.. _statistics/0::assign_rank/4:
+
+``assign_rank/4``
+^^^^^^^^^^^^^^^^^
+
+Auxiliary predicate for pairing the positions of a group of tied elements with their rank (as a difference list).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``assign_rank(Indexes,Rank,Tail,IndexedRanks)``
+| **Mode and number of proofs:**
+|    ``assign_rank(+list(integer),+float,?list(pair),-list(pair))`` - ``one``
 
 
 ------------

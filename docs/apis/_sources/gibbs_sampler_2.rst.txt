@@ -31,12 +31,7 @@ Gibbs sampler with coordinate-wise and blocked updates. Parameterized by a targe
 |    :ref:`list <list/0>`
 
 | **Remarks:**
-
-   - Blocks: A block is a list of 1-based state coordinate indexes updated together (blocked Gibbs). The blocks are set using the ``blocks(Blocks)`` option, otherwise the target ``blocks/1`` predicate, otherwise each coordinate is its own block. Coordinates not in any block are never updated. Blocks are not automatically chosen.
-   - Exact conditionals: With the default ``conditionals(exact)`` option, each block is updated by sampling from its full conditional distribution using the target ``sample_conditional/4`` predicate (every update is accepted). Discrete conditionals can be implemented using the ``categorical/2`` predicate of the random number generator.
-   - Metropolis-within-Gibbs: With the ``conditionals(metropolis)`` option, each block is updated using a random walk Metropolis step with the ``step_size(StepSize)`` scale (default: ``1.0``) targeting the full conditional distribution, which only requires the target ``log_density/2`` predicate. The acceptance rate is then the fraction of accepted block updates.
-   - Scan order: The ``scan(Scan)`` option selects the order in which the blocks are updated in each sweep: ``systematic`` (default; always in the same order) or ``random`` (a new random permutation of the blocks in every sweep).
-   - Reproducibility: Use the ``seed(Seed)`` option to get reproducible chains.
+|    (none)
 
 | **Inherited public predicates:**
 |     :ref:`sampler_protocol/0::acceptance_rate/2`  :ref:`sampler_protocol/0::chain_options/2`  :ref:`sampler_protocol/0::check_chain/1`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`sampler_protocol/0::diagnostic/2`  :ref:`sampler_protocol/0::diagnostics/2`  :ref:`sampler_protocol/0::export_to_clauses/3`  :ref:`sampler_protocol/0::export_to_file/3`  :ref:`sampler_protocol/0::next_sample/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`sampler_protocol/0::print_chain/1`  :ref:`sampler_protocol/0::sample/2`  :ref:`sampler_protocol/0::sample/3`  :ref:`sampler_protocol/0::sample_chains/3`  :ref:`sampler_protocol/0::samples/2`  :ref:`sampler_protocol/0::start/3`  :ref:`sampler_protocol/0::stream_diagnostics/2`  :ref:`sampler_protocol/0::summary/2`  :ref:`sampler_protocol/0::valid_chain/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  

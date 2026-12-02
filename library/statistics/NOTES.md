@@ -128,6 +128,7 @@ API overview
 | `covariance/3` | Covariance (sample or population) |
 | `correlation/3` | Pearson correlation coefficient |
 | `rank_correlation/3` | Spearman rank correlation coefficient |
+| `ranks/2` | Ranks of a list of numbers (average ranks for ties) |
 | `autocovariance/3` | Autocovariance at a given lag (biased estimator, divides by _N_) |
 | `autocorrelation/3` | Autocorrelation at a given lag |
 | `autocorrelations/3` | Autocorrelations for lags zero to a maximum lag |

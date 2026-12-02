@@ -22,7 +22,7 @@
 :- protocol(statisticsp).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
 		date is 2026-12-02,
 		comment is 'Statistical calculations over a list of numbers protocol.',
@@ -249,6 +249,13 @@
 	:- info(autocorrelations/3, [
 		comment is 'Calculates the autocorrelations of a list of numbers for all lags from zero up to the given maximum lag (the first value is always ``1.0``). Fails if the list is empty, if the maximum lag is not smaller than the list length, or if all values are equal (zero variance).',
 		argnames is ['List', 'MaxLag', 'Autocorrelations']
+	]).
+
+	:- public(ranks/2).
+	:- mode(ranks(+list(number), -list(float)), zero_or_one).
+	:- info(ranks/2, [
+		comment is 'Computes the ranks of a list of numbers (1.0 for the smallest value), in the order of the list elements. Tied values get the average of the ranks they span. Runs in ``O(n log n)`` time. Fails if the list is empty.',
+		argnames is ['List', 'Ranks']
 	]).
 
 	:- public(rank_correlation/3).

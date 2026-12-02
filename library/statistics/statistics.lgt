@@ -23,7 +23,7 @@
 	implements(statisticsp)).
 
 	:- info([
-		version is 1:9:0,
+		version is 1:10:0,
 		author is 'Paulo Moura',
 		date is 2026-12-02,
 		comment is 'Statistical calculations over a list of numbers.'
@@ -106,18 +106,32 @@
 		argnames is ['List1', 'List2', 'N0', 'Sum0', 'N', 'Sum']
 	]).
 
-	:- private(compute_ranks/3).
-	:- mode(compute_ranks(+list(number), +list(number), -list(float)), one).
-	:- info(compute_ranks/3, [
-		comment is 'Auxiliary predicate for computing ranks of elements in a list.',
-		argnames is ['List', 'All', 'Ranks']
+	:- private(index_values/3).
+	:- mode(index_values(+list(number), +integer, -list(pair)), one).
+	:- info(index_values/3, [
+		comment is 'Auxiliary predicate for pairing the elements of a list with their positions.',
+		argnames is ['List', 'Index', 'Pairs']
 	]).
 
-	:- private(count_less_equal/6).
-	:- mode(count_less_equal(+list(number), +number, +integer, -integer, +integer, -integer), one).
-	:- info(count_less_equal/6, [
-		comment is 'Auxiliary predicate for counting elements less than and equal to a value.',
-		argnames is ['List', 'Value', 'Less0', 'Less', 'Equal0', 'Equal']
+	:- private(sorted_ranks/3).
+	:- mode(sorted_ranks(+list(pair), +integer, -list(pair)), one).
+	:- info(sorted_ranks/3, [
+		comment is 'Auxiliary predicate for computing the average ranks of a sorted list of value-position pairs.',
+		argnames is ['Pairs', 'Position', 'IndexedRanks']
+	]).
+
+	:- private(tied/7).
+	:- mode(tied(+list(pair), +number, +list(integer), +integer, -list(integer), -integer, -list(pair)), one).
+	:- info(tied/7, [
+		comment is 'Auxiliary predicate for collecting the positions of the leading elements of a sorted list of value-position pairs that are tied with a value.',
+		argnames is ['Pairs', 'Value', 'Indexes0', 'Count0', 'Indexes', 'Count', 'Remaining']
+	]).
+
+	:- private(assign_rank/4).
+	:- mode(assign_rank(+list(integer), +float, ?list(pair), -list(pair)), one).
+	:- info(assign_rank/4, [
+		comment is 'Auxiliary predicate for pairing the positions of a group of tied elements with their rank (as a difference list).',
+		argnames is ['Indexes', 'Rank', 'Tail', 'IndexedRanks']
 	]).
 
 	:- uses(list, [
@@ -126,6 +140,10 @@
 
 	:- uses(numberlist, [
 		min/2, max/2, min_max/3, modes/2, product/2, sum/2 as sum_list/2
+	]).
+
+	:- uses(pairs, [
+		values/2
 	]).
 
 	arithmetic_mean([X| Xs], Mean) :-
@@ -364,9 +382,43 @@
 		Sum1 is Sum0 + X * Y,
 		lagged_products(Ys, Xs, Sum1, Sum).
 
+	ranks([X| Xs], Ranks) :-
+		index_values([X| Xs], 1, Pairs),
+		keysort(Pairs, SortedPairs),
+		sorted_ranks(SortedPairs, 1, IndexedRanks),
+		keysort(IndexedRanks, SortedIndexedRanks),
+		values(SortedIndexedRanks, Ranks).
+
+	index_values([], _, []).
+	index_values([Value| Values], Index, [Value-Index| Pairs]) :-
+		NextIndex is Index + 1,
+		index_values(Values, NextIndex, Pairs).
+
+	sorted_ranks([], _, []).
+	sorted_ranks([Value-Index| Pairs], Position, IndexedRanks) :-
+		tied(Pairs, Value, [Index], 1, Indexes, Count, Remaining),
+		Rank is Position + (Count - 1) / 2.0,
+		assign_rank(Indexes, Rank, IndexedRanks1, IndexedRanks),
+		NextPosition is Position + Count,
+		sorted_ranks(Remaining, NextPosition, IndexedRanks1).
+
+	tied([], _, Indexes, Count, Indexes, Count, []).
+	tied([Value1-Index1| Pairs], Value, Indexes0, Count0, Indexes, Count, Remaining) :-
+		(	Value1 =:= Value ->
+			Count1 is Count0 + 1,
+			tied(Pairs, Value, [Index1| Indexes0], Count1, Indexes, Count, Remaining)
+		;	Indexes = Indexes0,
+			Count = Count0,
+			Remaining = [Value1-Index1| Pairs]
+		).
+
+	assign_rank([], _, Tail, Tail).
+	assign_rank([Index| Indexes], Rank, Tail, [Index-Rank| IndexedRanks]) :-
+		assign_rank(Indexes, Rank, Tail, IndexedRanks).
+
 	rank_correlation(Xs, Ys, Correlation) :-
-		compute_ranks(Xs, Xs, RanksX),
-		compute_ranks(Ys, Ys, RanksY),
+		ranks(Xs, RanksX),
+		ranks(Ys, RanksY),
 		::correlation(RanksX, RanksY, Correlation).
 
 	trimmed_mean(Fraction, [X| Xs], Mean) :-
@@ -460,23 +512,6 @@
 	cross_deviation_sum([X| Xs], [Y| Ys], MeanX, MeanY, Sum0, Sum) :-
 		Sum1 is Sum0 + (X - MeanX) * (Y - MeanY),
 		cross_deviation_sum(Xs, Ys, MeanX, MeanY, Sum1, Sum).
-
-	compute_ranks([], _, []).
-	compute_ranks([X| Xs], All, [Rank| Ranks]) :-
-		count_less_equal(All, X, 0, Less, 0, Equal),
-		Rank is Less + (Equal + 1) / 2.0,
-		compute_ranks(Xs, All, Ranks).
-
-	count_less_equal([], _, Less, Less, Equal, Equal).
-	count_less_equal([Y| Ys], X, Less0, Less, Equal0, Equal) :-
-		(	Y < X ->
-			Less1 is Less0 + 1,
-			count_less_equal(Ys, X, Less1, Less, Equal0, Equal)
-		;	Y =:= X ->
-			Equal1 is Equal0 + 1,
-			count_less_equal(Ys, X, Less0, Less, Equal1, Equal)
-		;	count_less_equal(Ys, X, Less0, Less, Equal0, Equal)
-		).
 
 	valid((-)) :-		% catch variables and lists with unbound tails
 		!,
