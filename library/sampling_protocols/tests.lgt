@@ -37,6 +37,10 @@
 		length/2, memberchk/2
 	]).
 
+	:- uses(integer, [
+		between/3
+	]).
+
 	cover(sampler_common).
 	cover(chain_diagnostics).
 
@@ -443,12 +447,13 @@
 		Shifted is Value + Delta,
 		shift(Values, Delta, Shifteds).
 
-	% deterministic pseudo-random series in [0, 1) generated with a linear congruential generator
+	% deterministic pseudo-random series in [0, 1) generated with a linear congruential
+	% generator that doesn't overflow the integers of backends with bounded integers
 	lcg_series(0, _, []) :-
 		!.
 	lcg_series(Count, Seed0, [Value| Series]) :-
-		Seed is (1103515245 * Seed0 + 12345) mod 2147483648,
-		Value is Seed / 2147483648.0,
+		Seed is (75 * Seed0 + 74) mod 65537,
+		Value is Seed / 65537.0,
 		Remaining is Count - 1,
 		lcg_series(Remaining, Seed, Series).
 
