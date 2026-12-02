@@ -33,32 +33,19 @@
 		length/2
 	]).
 
+	:- uses(numberlist, [
+		scalar_product/3
+	]).
+
 	log_density(State, LogDensity) :-
-		sum_of_squares(State, 0.0, Sum),
-		LogDensity is -0.5 * Sum.
+		scalar_product(State, State, SumOfSquares),
+		LogDensity is -0.5 * SumOfSquares.
 
 	log_density_gradient(State, Gradient) :-
-		negate(State, Gradient).
+		linear_algebra::scale_vector(State, -1.0, Gradient).
 
 	sample_conditional(Block, _State, Random, Values) :-
 		length(Block, Count),
-		standard_normals(Count, Random, Values).
-
-	sum_of_squares([], Sum, Sum).
-	sum_of_squares([Value| Values], Sum0, Sum) :-
-		Sum1 is Sum0 + Value * Value,
-		sum_of_squares(Values, Sum1, Sum).
-
-	negate([], []).
-	negate([Value| Values], [Negated| Negateds]) :-
-		Negated is -Value,
-		negate(Values, Negateds).
-
-	standard_normals(0, _, []) :-
-		!.
-	standard_normals(Count, Random, [Value| Values]) :-
-		Random::standard_normal(Value),
-		Remaining is Count - 1,
-		standard_normals(Remaining, Random, Values).
+		univariate_distributions(Random)::standard_normal_samples(Count, Values).
 
 :- end_object.

@@ -37,15 +37,15 @@
 			'Adaptation schedule' - 'The ``haario`` covariance is accumulated from the first iteration but only used from iteration ``adaptation_start(Count)`` (default: ``50``) and then updated every ``adaptation_interval(Count)`` iterations (default: ``25``), using ``adaptation_epsilon(Epsilon)`` (default: ``1.0e-6``). The ``ram`` and ``scaling`` schemes use step sizes ``n^-Gamma`` where ``Gamma`` is the ``adaptation_decay(Gamma)`` option (default: ``0.66``; must be in the interval ``(0.5, 1]``).',
 			'Validity of the chain' - 'By default adaptation only takes place during burn-in (``adapt_during_sampling(false)``), so the samples are drawn from a fixed-kernel Markov chain with the target as its invariant distribution. Set ``adapt_during_sampling(true)`` to keep adapting during sampling (the adaptation is diminishing but the chain is then not Markov). Without burn-in there is no adaptation unless this option is true.',
 			'Target support' - 'Proposals for which the target log-density fails or is the atom ``negative_infinity`` are rejected. The initial state must be inside the support of the target.',
-			'Dependencies' - 'Reuses the ``linear_algebra`` library (rank-one Cholesky updates and downdates, covariance accumulation) and the ``multivariate_distributions`` library (covariance factorization reuse for multivariate normal proposals).'
+			'Dependencies' - 'Reuses the ``linear_algebra`` library (rank-one Cholesky updates and downdates, covariance accumulation), the ``univariate_distributions`` library (standard normal draws), and the ``multivariate_distributions`` library (covariance factorization reuse for multivariate normal proposals).'
 		],
-		see_also is [sampler_protocol, target_protocol, metropolis_hastings_sampler(_, _), gibbs_sampler(_, _), linear_algebra, multivariate_distributions(_)]
+		see_also is [sampler_protocol, target_protocol, metropolis_hastings_sampler(_, _), gibbs_sampler(_, _), linear_algebra, univariate_distributions(_), multivariate_distributions(_)]
 	]).
 
 	:- uses(linear_algebra, [
 		add_matrices/3, add_scaled_outer_product/4, add_vectors/3, cholesky_downdate/3, cholesky_update/3,
-		diagonal_matrix/2, euclidean_norm/2, matrix_vector_product/3, new_matrix/4, scale_matrix/3,
-		scale_vector/3, shift_matrix_diagonal/3, subtract_vectors/3, transpose_matrix/2
+		diagonal_matrix/2, euclidean_norm/2, matrix_matrix_product/3, matrix_vector_product/3, new_matrix/4,
+		scale_matrix/3, scale_vector/3, shift_matrix_diagonal/3, subtract_vectors/3, transpose_matrix/2
 	]).
 
 	:- uses(list, [
@@ -69,17 +69,13 @@
 
 	initial_adaptation(haario, Dimension, Scales, State, haario(1, State, ZeroMatrix, Factorization, Covariance)) :-
 		new_matrix(Dimension, Dimension, 0.0, ZeroMatrix),
-		squares(Scales, Variances),
-		diagonal_matrix(Variances, Covariance),
+		% initial covariance: diagonal matrix of the squared scales
+		diagonal_matrix(Scales, Diagonal),
+		matrix_matrix_product(Diagonal, Diagonal, Covariance),
 		multivariate_distributions(_Random_)::multivariate_normal_factorization(Covariance, Factorization).
 	initial_adaptation(ram, _, Scales, _, ram(CholeskyFactor)) :-
 		diagonal_matrix(Scales, CholeskyFactor).
 	initial_adaptation(scaling, _, _, _, scaling(0.0)).
-
-	squares([], []).
-	squares([Value| Values], [Square| Squares]) :-
-		Square is Value * Value,
-		squares(Values, Squares).
 
 	kernel_step(_Options, Iteration, Phase, kernel(State0, LogDensity0, Accepted0, Proposals0, Config, Adaptation0), kernel(State, LogDensity, Accepted, Proposals, Config, Adaptation)) :-
 		Proposals is Proposals0 + 1,
@@ -119,7 +115,7 @@
 	% Vihola robust adaptive Metropolis
 	adaptive_step(ram, Adapting, Iteration, Config, State0, LogDensity0, ram(CholeskyFactor0), State, LogDensity, Increment, Adaptation) :-
 		length(State0, Dimension),
-		standard_normals(Dimension, Noise),
+		univariate_distributions(_Random_)::standard_normal_samples(Dimension, Noise),
 		matrix_vector_product(CholeskyFactor0, Noise, Displacement),
 		add_vectors(State0, Displacement, Proposed),
 		metropolis_move(State0, LogDensity0, Proposed, State, LogDensity, Increment, Alpha),
@@ -163,13 +159,6 @@
 			Increment = 0,
 			Alpha = 0.0
 		).
-
-	standard_normals(0, []) :-
-		!.
-	standard_normals(Count, [Noise| Noises]) :-
-		_Random_::standard_normal(Noise),
-		Remaining is Count - 1,
-		standard_normals(Remaining, Noises).
 
 	% proposal covariance: 2.38^2/d * (sample covariance + epsilon * identity)
 	proposal_covariance(M2, Count, Dimension, Epsilon, Covariance) :-

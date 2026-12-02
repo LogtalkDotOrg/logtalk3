@@ -26,6 +26,7 @@
 	logtalk_load(statistics(loader)),
 	logtalk_load(linear_algebra(loader)),
 	logtalk_load(random(loader)),
+	logtalk_load(univariate_distributions(loader)),
 	logtalk_load(multivariate_distributions(loader)),
 	logtalk_load(sampling_protocols(loader)),
 	logtalk_load(adaptive_metropolis_sampler, [optimize(on)])
