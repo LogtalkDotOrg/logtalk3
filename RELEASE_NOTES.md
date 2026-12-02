@@ -107,6 +107,10 @@ conditionals, and Metropolis-within-Gibbs updates.
 adaptive Metropolis, robust adaptive Metropolis (RAM), and global scale
 adaptation MCMC samplers.
 
+* ADDED: New `slice_sampler` library implementing slice sampling with
+coordinate-wise (stepping-out and shrinkage) and multivariate hyperrectangle
+updates.
+
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are
 advertised by `tools/list` responses.

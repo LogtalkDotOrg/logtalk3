@@ -307,6 +307,7 @@ directory in the ``NOTES.md`` file.
    sgd_classifier
    simple_temporal_networks
    simulated_annealing
+   slice_sampler
    slope_one_recommender
    smt
    smtp

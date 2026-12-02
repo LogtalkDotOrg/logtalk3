@@ -3232,6 +3232,15 @@ To load any library (including developer tools, ports, and contributions), use t
    simulated_annealing(Problem,Random) <simulated_annealing_2>
    simulated_annealing_protocol <simulated_annealing_protocol_0>
 
+:ref:`slice_sampler <library_slice_sampler>`
+--------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   slice_sampler(Target) <slice_sampler_1>
+   slice_sampler(Target,Random) <slice_sampler_2>
+
 :ref:`slope_one_recommender <library_slope_one_recommender>`
 ------------------------------------------------------------
 

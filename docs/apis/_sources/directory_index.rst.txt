@@ -5470,6 +5470,22 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`simulated_annealing(Problem,Random) <simulated_annealing_2>`
    * :doc:`simulated_annealing_protocol <simulated_annealing_protocol_0>`
 
+``library/slice_sampler/``
+--------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      slice_sampler(Target) <slice_sampler_1>
+      slice_sampler(Target,Random) <slice_sampler_2>
+
+.. only:: latex
+
+   * :doc:`slice_sampler(Target) <slice_sampler_1>`
+   * :doc:`slice_sampler(Target,Random) <slice_sampler_2>`
+
 ``library/slope_one_recommender/``
 ----------------------------------
 

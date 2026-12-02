@@ -1044,6 +1044,8 @@ Objects
       size_metric <size_metric_0>
       sk_language_profile <sk_language_profile_0>
       sl_language_profile <sl_language_profile_0>
+      slice_sampler(Target) <slice_sampler_1>
+      slice_sampler(Target,Random) <slice_sampler_2>
       slope_one_recommender <slope_one_recommender_0>
       smt <smt_0>
       smt_expansion <smt_expansion_0>
@@ -2013,6 +2015,8 @@ Objects
    * :doc:`size_metric <size_metric_0>`
    * :doc:`sk_language_profile <sk_language_profile_0>`
    * :doc:`sl_language_profile <sl_language_profile_0>`
+   * :doc:`slice_sampler(Target) <slice_sampler_1>`
+   * :doc:`slice_sampler(Target,Random) <slice_sampler_2>`
    * :doc:`slope_one_recommender <slope_one_recommender_0>`
    * :doc:`smt <smt_0>`
    * :doc:`smt_expansion <smt_expansion_0>`

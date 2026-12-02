@@ -359,6 +359,7 @@
 <li class="toctree-l2"><a class="reference internal" href="sgd_classifier.html"><code class="docutils literal notranslate"><span class="pre">sgd_classifier</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="simple_temporal_networks.html"><code class="docutils literal notranslate"><span class="pre">simple_temporal_networks</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="simulated_annealing.html"><code class="docutils literal notranslate"><span class="pre">simulated_annealing</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="slice_sampler.html"><code class="docutils literal notranslate"><span class="pre">slice_sampler</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="slope_one_recommender.html"><code class="docutils literal notranslate"><span class="pre">slope_one_recommender</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="smt.html"><code class="docutils literal notranslate"><span class="pre">smt</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="smtp.html"><code class="docutils literal notranslate"><span class="pre">smtp</span></code></a></li>
@@ -467,6 +468,7 @@ Metropolis adjusted Langevin (MALA) kernels</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">gibbs_sampler</span></code> - coordinate-wise and blocked Gibbs sampling</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">adaptive_metropolis_sampler</span></code> - Haario, robust adaptive Metropolis,
 and global scale adaptation</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">slice_sampler</span></code> - coordinate-wise and hyperrectangle slice sampling</p></li>
 </ul>
 <p>These samplers draw from complex, typically unnormalized, target
 distributions. They consume random numbers and must not be confused with
@@ -685,10 +687,10 @@ four samples per chain.</p></li>
 <li><p>Diagnostics and summaries require the samples to be stored in the
 chain; streaming chains (<code class="docutils literal notranslate"><span class="pre">start/3</span></code> and <code class="docutils literal notranslate"><span class="pre">next_sample/3</span></code>) only
 expose the current sample and the acceptance rate.</p></li>
-<li><p>Only Markov chain Monte Carlo samplers based on Metropolis-Hastings
-and Gibbs kernels are currently available. Hamiltonian Monte Carlo
-(and NUTS), slice sampling, parallel tempering, and sequential Monte
-Carlo samplers are not yet provided.</p></li>
+<li><p>Only Markov chain Monte Carlo samplers based on Metropolis-Hastings,
+Gibbs, and slice sampling kernels are currently available. Hamiltonian
+Monte Carlo (and NUTS), parallel tempering, and sequential Monte Carlo
+samplers are not yet provided.</p></li>
 <li><p>The samplers are implemented in portable code using lists, so they are
 best suited to low and moderate dimensional problems and to targets
 whose log-density is relatively expensive to evaluate.</p></li>

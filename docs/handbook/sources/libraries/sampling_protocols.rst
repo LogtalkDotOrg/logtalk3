@@ -14,6 +14,7 @@ implement the protocols and import the shared categories:
 - ``gibbs_sampler`` - coordinate-wise and blocked Gibbs sampling
 - ``adaptive_metropolis_sampler`` - Haario, robust adaptive Metropolis,
   and global scale adaptation
+- ``slice_sampler`` - coordinate-wise and hyperrectangle slice sampling
 
 These samplers draw from complex, typically unnormalized, target
 distributions. They consume random numbers and must not be confused with
@@ -258,10 +259,10 @@ Limitations
 - Diagnostics and summaries require the samples to be stored in the
   chain; streaming chains (``start/3`` and ``next_sample/3``) only
   expose the current sample and the acceptance rate.
-- Only Markov chain Monte Carlo samplers based on Metropolis-Hastings
-  and Gibbs kernels are currently available. Hamiltonian Monte Carlo
-  (and NUTS), slice sampling, parallel tempering, and sequential Monte
-  Carlo samplers are not yet provided.
+- Only Markov chain Monte Carlo samplers based on Metropolis-Hastings,
+  Gibbs, and slice sampling kernels are currently available. Hamiltonian
+  Monte Carlo (and NUTS), parallel tempering, and sequential Monte Carlo
+  samplers are not yet provided.
 - The samplers are implemented in portable code using lists, so they are
   best suited to low and moderate dimensional problems and to targets
   whose log-density is relatively expensive to evaluate.

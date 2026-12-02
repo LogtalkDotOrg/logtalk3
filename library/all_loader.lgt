@@ -77,6 +77,7 @@
 		adaptive_metropolis_sampler(loader),
 		gibbs_sampler(loader),
 		metropolis_hastings_sampler(loader),
+		slice_sampler(loader),
 		ids(loader),
 		intervals(loader),
 		simple_temporal_networks(loader),

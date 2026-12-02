@@ -95,8 +95,8 @@ Library groups
 	`byte_order`, `ieee_754`, `linear_algebra`, `linear_programming`, `numerical_analysis`,
 	`univariate_distributions`, `multivariate_distributions`, and `statistics`,
 - Markov chain Monte Carlo sampling:
-	`sampling_protocols`, `adaptive_metropolis_sampler`, `gibbs_sampler`, and
-	`metropolis_hastings_sampler`.
+	`sampling_protocols`, `adaptive_metropolis_sampler`, `gibbs_sampler`,
+	`metropolis_hastings_sampler`, and `slice_sampler`.
 - Local and meta-heuristic optimization:
 	`local_optimization`, `constrained_optimization`,
 	`ant_colony`, `differential_evolution`, `genetic_algorithm`,

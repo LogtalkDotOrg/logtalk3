@@ -312,6 +312,7 @@ logtalk_library_path(sets, library('sets/')).
 logtalk_library_path(sgd_classifier, library('sgd_classifier/')).
 logtalk_library_path(simple_temporal_networks, library('simple_temporal_networks/')).
 logtalk_library_path(simulated_annealing, library('simulated_annealing/')).
+logtalk_library_path(slice_sampler, library('slice_sampler/')).
 logtalk_library_path(slope_one_recommender, library('slope_one_recommender/')).
 logtalk_library_path(smt, library('smt/')).
 logtalk_library_path(smtp, library('smtp/')).
