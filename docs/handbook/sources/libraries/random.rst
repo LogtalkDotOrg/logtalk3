@@ -10,7 +10,8 @@ floats and random integers in a given interval; predicates for
 generating random sequences and sets; predicates for randomly selecting,
 enumerating, and swapping elements from a list; predicates that succeed,
 fail, or call another predicate with a given probability; and predicates
-for sampling common probability distributions.
+for sampling common probability distributions, including categorical
+draws from a list of (not necessarily normalized) weights.
 
 API documentation
 -----------------

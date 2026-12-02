@@ -1,3 +1,5 @@
+.. _library_adaptive_metropolis_sampler:
+
 ``adaptive_metropolis_sampler``
 ===============================
 

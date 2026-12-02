@@ -84,7 +84,12 @@ still require substantial runtime and memory.
 Normal, Student's t, and logistic-normal sampling requires an
 eigendecomposition of the covariance or scale matrix. Batch sampling
 predicates factorize the matrix once and should be preferred when
-generating multiple samples.
+generating multiple samples. When repeatedly sampling from or evaluating
+the same multivariate normal with different means or points (e.g. in
+Markov chain Monte Carlo samplers), compute the factorization once using
+the ``multivariate_normal_factorization/2-3`` predicates and reuse it
+with the ``multivariate_normal_from_factorization/3`` and
+``multivariate_normal_log_density_from_factorization/4`` predicates.
 
 Examples
 --------
@@ -105,6 +110,21 @@ once:
 
    | ?- multivariate_distributions(random(xoshiro128pp))::multivariate_normal_samples(
             5, [0.0, 0.0], [[1.0, 0.5], [0.5, 1.0]], Samples
+        ).
+
+Factorize a covariance matrix once and reuse it to generate samples with
+different means and to compute log-densities:
+
+::
+
+   | ?- multivariate_distributions(random(xoshiro128pp))::multivariate_normal_factorization(
+            [[1.0, 0.5], [0.5, 1.0]], Factorization
+        ),
+        multivariate_distributions(random(xoshiro128pp))::multivariate_normal_from_factorization(
+            [0.0, 0.0], Factorization, Sample
+        ),
+        multivariate_distributions(random(xoshiro128pp))::multivariate_normal_log_density_from_factorization(
+            Sample, [0.0, 0.0], Factorization, LogDensity
         ).
 
 Compute a density and a Mahalanobis distance (these predicates do not

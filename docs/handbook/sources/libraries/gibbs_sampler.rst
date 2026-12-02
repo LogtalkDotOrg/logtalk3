@@ -1,3 +1,5 @@
+.. _library_gibbs_sampler:
+
 ``gibbs_sampler``
 =================
 

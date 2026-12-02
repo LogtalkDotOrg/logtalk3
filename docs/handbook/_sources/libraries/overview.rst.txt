@@ -80,6 +80,9 @@ Library groups
   ``linear_algebra``, ``linear_programming``, ``numerical_analysis``,
   ``univariate_distributions``, ``multivariate_distributions``, and
   ``statistics``,
+- Markov chain Monte Carlo sampling: ``sampling_protocols``,
+  ``adaptive_metropolis_sampler``, ``gibbs_sampler``, and
+  ``metropolis_hastings_sampler``.
 - Local and meta-heuristic optimization: ``local_optimization``,
   ``constrained_optimization``, ``ant_colony``,
   ``differential_evolution``, ``genetic_algorithm``,

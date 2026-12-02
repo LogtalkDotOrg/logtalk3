@@ -86,6 +86,7 @@
 <li><a class="reference internal" href="#accept-4"><code class="docutils literal notranslate"><span class="pre">accept/4</span></code></a></li>
 <li><a class="reference internal" href="#accept-sse-3"><code class="docutils literal notranslate"><span class="pre">accept_sse/3</span></code></a></li>
 <li><a class="reference internal" href="#accept-websocket-3"><code class="docutils literal notranslate"><span class="pre">accept_websocket/3</span></code></a></li>
+<li><a class="reference internal" href="#acceptance-rate-2"><code class="docutils literal notranslate"><span class="pre">acceptance_rate/2</span></code></a></li>
 <li><a class="reference internal" href="#ack-3"><code class="docutils literal notranslate"><span class="pre">ack/3</span></code></a></li>
 <li><a class="reference internal" href="#acquire-1"><code class="docutils literal notranslate"><span class="pre">acquire/1</span></code></a></li>
 <li><a class="reference internal" href="#activate-debug-handler-1"><code class="docutils literal notranslate"><span class="pre">activate_debug_handler/1</span></code></a></li>
@@ -212,6 +213,9 @@
 <li><a class="reference internal" href="#authorization-url-5"><code class="docutils literal notranslate"><span class="pre">authorization_url/5</span></code></a></li>
 <li><a class="reference internal" href="#authorize-request-3"><code class="docutils literal notranslate"><span class="pre">authorize_request/3</span></code></a></li>
 <li><a class="reference internal" href="#authorize-request-6"><code class="docutils literal notranslate"><span class="pre">authorize_request/6</span></code></a></li>
+<li><a class="reference internal" href="#autocorrelation-3"><code class="docutils literal notranslate"><span class="pre">autocorrelation/3</span></code></a></li>
+<li><a class="reference internal" href="#autocorrelations-3"><code class="docutils literal notranslate"><span class="pre">autocorrelations/3</span></code></a></li>
+<li><a class="reference internal" href="#autocovariance-3"><code class="docutils literal notranslate"><span class="pre">autocovariance/3</span></code></a></li>
 <li><a class="reference internal" href="#available-0"><code class="docutils literal notranslate"><span class="pre">available/0</span></code></a></li>
 <li><a class="reference internal" href="#available-1"><code class="docutils literal notranslate"><span class="pre">available/1</span></code></a></li>
 <li><a class="reference internal" href="#available-2"><code class="docutils literal notranslate"><span class="pre">available/2</span></code></a></li>
@@ -269,6 +273,7 @@
 <li><a class="reference internal" href="#blank-0"><code class="docutils literal notranslate"><span class="pre">blank//0</span></code></a></li>
 <li><a class="reference internal" href="#blanks-0"><code class="docutils literal notranslate"><span class="pre">blanks//0</span></code></a></li>
 <li><a class="reference internal" href="#block-size-1"><code class="docutils literal notranslate"><span class="pre">block_size/1</span></code></a></li>
+<li><a class="reference internal" href="#blocks-1"><code class="docutils literal notranslate"><span class="pre">blocks/1</span></code></a></li>
 <li><a class="reference internal" href="#body-1"><code class="docutils literal notranslate"><span class="pre">body/1</span></code></a></li>
 <li><a class="reference internal" href="#body-2"><code class="docutils literal notranslate"><span class="pre">body/2</span></code></a></li>
 <li><a class="reference internal" href="#body-3"><code class="docutils literal notranslate"><span class="pre">body/3</span></code></a></li>
@@ -329,6 +334,7 @@
 <li><a class="reference internal" href="#case-fold-2"><code class="docutils literal notranslate"><span class="pre">case_fold/2</span></code></a></li>
 <li><a class="reference internal" href="#cat-2"><code class="docutils literal notranslate"><span class="pre">cat/2</span></code></a></li>
 <li><a class="reference internal" href="#catalan-2"><code class="docutils literal notranslate"><span class="pre">catalan/2</span></code></a></li>
+<li><a class="reference internal" href="#categorical-2"><code class="docutils literal notranslate"><span class="pre">categorical/2</span></code></a></li>
 <li><a class="reference internal" href="#caverphone-2"><code class="docutils literal notranslate"><span class="pre">caverphone/2</span></code></a></li>
 <li><a class="reference internal" href="#caverphone-match-2"><code class="docutils literal notranslate"><span class="pre">caverphone_match/2</span></code></a></li>
 <li><a class="reference internal" href="#cell-dimensions-3"><code class="docutils literal notranslate"><span class="pre">cell_dimensions/3</span></code></a></li>
@@ -337,6 +343,7 @@
 <li><a class="reference internal" href="#central-moment-3"><code class="docutils literal notranslate"><span class="pre">central_moment/3</span></code></a></li>
 <li><a class="reference internal" href="#chacha20-block-4"><code class="docutils literal notranslate"><span class="pre">chacha20_block/4</span></code></a></li>
 <li><a class="reference internal" href="#chacha20-encrypt-5"><code class="docutils literal notranslate"><span class="pre">chacha20_encrypt/5</span></code></a></li>
+<li><a class="reference internal" href="#chain-options-2"><code class="docutils literal notranslate"><span class="pre">chain_options/2</span></code></a></li>
 <li><a class="reference internal" href="#challenge-2"><code class="docutils literal notranslate"><span class="pre">challenge/2</span></code></a></li>
 <li><a class="reference internal" href="#change-directory-1"><code class="docutils literal notranslate"><span class="pre">change_directory/1</span></code></a></li>
 <li><a class="reference internal" href="#changed-0"><code class="docutils literal notranslate"><span class="pre">changed/0</span></code></a></li>
@@ -354,6 +361,7 @@
 <li><a class="reference internal" href="#check-3"><code class="docutils literal notranslate"><span class="pre">check/3</span></code></a></li>
 <li><a class="reference internal" href="#check-anomaly-detector-1"><code class="docutils literal notranslate"><span class="pre">check_anomaly_detector/1</span></code></a></li>
 <li><a class="reference internal" href="#check-association-rule-miner-1"><code class="docutils literal notranslate"><span class="pre">check_association_rule_miner/1</span></code></a></li>
+<li><a class="reference internal" href="#check-chain-1"><code class="docutils literal notranslate"><span class="pre">check_chain/1</span></code></a></li>
 <li><a class="reference internal" href="#check-classifier-1"><code class="docutils literal notranslate"><span class="pre">check_classifier/1</span></code></a></li>
 <li><a class="reference internal" href="#check-clusterer-1"><code class="docutils literal notranslate"><span class="pre">check_clusterer/1</span></code></a></li>
 <li><a class="reference internal" href="#check-conversion-3"><code class="docutils literal notranslate"><span class="pre">check_conversion/3</span></code></a></li>
@@ -381,6 +389,8 @@
 <li><a class="reference internal" href="#chi-squared-samples-3"><code class="docutils literal notranslate"><span class="pre">chi_squared_samples/3</span></code></a></li>
 <li><a class="reference internal" href="#children-2"><code class="docutils literal notranslate"><span class="pre">children/2</span></code></a></li>
 <li><a class="reference internal" href="#cholesky-decomposition-2"><code class="docutils literal notranslate"><span class="pre">cholesky_decomposition/2</span></code></a></li>
+<li><a class="reference internal" href="#cholesky-downdate-3"><code class="docutils literal notranslate"><span class="pre">cholesky_downdate/3</span></code></a></li>
+<li><a class="reference internal" href="#cholesky-update-3"><code class="docutils literal notranslate"><span class="pre">cholesky_update/3</span></code></a></li>
 <li><a class="reference internal" href="#chr-is-2"><code class="docutils literal notranslate"><span class="pre">chr_is/2</span></code></a></li>
 <li><a class="reference internal" href="#chr-no-spy-1"><code class="docutils literal notranslate"><span class="pre">chr_no_spy/1</span></code></a></li>
 <li><a class="reference internal" href="#chr-nospy-0"><code class="docutils literal notranslate"><span class="pre">chr_nospy/0</span></code></a></li>
@@ -744,6 +754,7 @@
 <li><a class="reference internal" href="#digit-1"><code class="docutils literal notranslate"><span class="pre">digit//1</span></code></a></li>
 <li><a class="reference internal" href="#digits-1"><code class="docutils literal notranslate"><span class="pre">digits//1</span></code></a></li>
 <li><a class="reference internal" href="#dimension-reducer-options-2"><code class="docutils literal notranslate"><span class="pre">dimension_reducer_options/2</span></code></a></li>
+<li><a class="reference internal" href="#dimension-values-3"><code class="docutils literal notranslate"><span class="pre">dimension_values/3</span></code></a></li>
 <li><a class="reference internal" href="#directories-1"><code class="docutils literal notranslate"><span class="pre">directories/1</span></code></a></li>
 <li><a class="reference internal" href="#directories-2"><code class="docutils literal notranslate"><span class="pre">directories/2</span></code></a></li>
 <li><a class="reference internal" href="#directories-3"><code class="docutils literal notranslate"><span class="pre">directories/3</span></code></a></li>
@@ -851,6 +862,7 @@
 <li><a class="reference internal" href="#edges-2"><code class="docutils literal notranslate"><span class="pre">edges/2</span></code></a></li>
 <li><a class="reference internal" href="#edit-similarity-3"><code class="docutils literal notranslate"><span class="pre">edit_similarity/3</span></code></a></li>
 <li><a class="reference internal" href="#edit-similarity-4"><code class="docutils literal notranslate"><span class="pre">edit_similarity/4</span></code></a></li>
+<li><a class="reference internal" href="#effective-sample-size-2"><code class="docutils literal notranslate"><span class="pre">effective_sample_size/2</span></code></a></li>
 <li><a class="reference internal" href="#either-3"><code class="docutils literal notranslate"><span class="pre">either/3</span></code></a></li>
 <li><a class="reference internal" href="#elicit-request-5"><code class="docutils literal notranslate"><span class="pre">elicit_request/5</span></code></a></li>
 <li><a class="reference internal" href="#elicit-url-request-5"><code class="docutils literal notranslate"><span class="pre">elicit_url_request/5</span></code></a></li>
@@ -966,7 +978,9 @@
 <li><a class="reference internal" href="#exponential-samples-3"><code class="docutils literal notranslate"><span class="pre">exponential_samples/3</span></code></a></li>
 <li><a class="reference internal" href="#export-1"><code class="docutils literal notranslate"><span class="pre">export/1</span></code></a></li>
 <li><a class="reference internal" href="#export-2"><code class="docutils literal notranslate"><span class="pre">export/2</span></code></a></li>
+<li><a class="reference internal" href="#export-to-clauses-3"><code class="docutils literal notranslate"><span class="pre">export_to_clauses/3</span></code></a></li>
 <li><a class="reference internal" href="#export-to-clauses-4"><code class="docutils literal notranslate"><span class="pre">export_to_clauses/4</span></code></a></li>
+<li><a class="reference internal" href="#export-to-file-3"><code class="docutils literal notranslate"><span class="pre">export_to_file/3</span></code></a></li>
 <li><a class="reference internal" href="#export-to-file-4"><code class="docutils literal notranslate"><span class="pre">export_to_file/4</span></code></a></li>
 <li><a class="reference internal" href="#extend-catalog-3"><code class="docutils literal notranslate"><span class="pre">extend_catalog/3</span></code></a></li>
 <li><a class="reference internal" href="#extension-1"><code class="docutils literal notranslate"><span class="pre">extension/1</span></code></a></li>
@@ -1632,8 +1646,13 @@
 <li><a class="reference internal" href="#location-2"><code class="docutils literal notranslate"><span class="pre">location/2</span></code></a></li>
 <li><a class="reference internal" href="#locked-pairs-2"><code class="docutils literal notranslate"><span class="pre">locked_pairs/2</span></code></a></li>
 <li><a class="reference internal" href="#log-3"><code class="docutils literal notranslate"><span class="pre">log/3</span></code></a></li>
+<li><a class="reference internal" href="#log-add-exp-3"><code class="docutils literal notranslate"><span class="pre">log_add_exp/3</span></code></a></li>
+<li><a class="reference internal" href="#log-density-2"><code class="docutils literal notranslate"><span class="pre">log_density/2</span></code></a></li>
+<li><a class="reference internal" href="#log-density-gradient-2"><code class="docutils literal notranslate"><span class="pre">log_density_gradient/2</span></code></a></li>
 <li><a class="reference internal" href="#log-event-2"><code class="docutils literal notranslate"><span class="pre">log_event/2</span></code></a></li>
 <li><a class="reference internal" href="#log-file-2"><code class="docutils literal notranslate"><span class="pre">log_file/2</span></code></a></li>
+<li><a class="reference internal" href="#log-proposal-ratio-3"><code class="docutils literal notranslate"><span class="pre">log_proposal_ratio/3</span></code></a></li>
+<li><a class="reference internal" href="#log-sum-exp-2"><code class="docutils literal notranslate"><span class="pre">log_sum_exp/2</span></code></a></li>
 <li><a class="reference internal" href="#logging-1"><code class="docutils literal notranslate"><span class="pre">logging/1</span></code></a></li>
 <li><a class="reference internal" href="#logging-3"><code class="docutils literal notranslate"><span class="pre">logging/3</span></code></a></li>
 <li><a class="reference internal" href="#logistic-3"><code class="docutils literal notranslate"><span class="pre">logistic/3</span></code></a></li>
@@ -1727,6 +1746,7 @@
 <li><a class="reference internal" href="#maybe-2"><code class="docutils literal notranslate"><span class="pre">maybe/2</span></code></a></li>
 <li><a class="reference internal" href="#maybe-call-1"><code class="docutils literal notranslate"><span class="pre">maybe_call/1</span></code></a></li>
 <li><a class="reference internal" href="#maybe-call-2"><code class="docutils literal notranslate"><span class="pre">maybe_call/2</span></code></a></li>
+<li><a class="reference internal" href="#mcse-2"><code class="docutils literal notranslate"><span class="pre">mcse/2</span></code></a></li>
 <li><a class="reference internal" href="#mean-center-2"><code class="docutils literal notranslate"><span class="pre">mean_center/2</span></code></a></li>
 <li><a class="reference internal" href="#mean-deviation-2"><code class="docutils literal notranslate"><span class="pre">mean_deviation/2</span></code></a></li>
 <li><a class="reference internal" href="#mean-squared-error-3"><code class="docutils literal notranslate"><span class="pre">mean_squared_error/3</span></code></a></li>
@@ -1831,8 +1851,12 @@
 <li><a class="reference internal" href="#multivariate-normal-4"><code class="docutils literal notranslate"><span class="pre">multivariate_normal/4</span></code></a></li>
 <li><a class="reference internal" href="#multivariate-normal-density-4"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_density/4</span></code></a></li>
 <li><a class="reference internal" href="#multivariate-normal-density-5"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_density/5</span></code></a></li>
+<li><a class="reference internal" href="#multivariate-normal-factorization-2"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_factorization/2</span></code></a></li>
+<li><a class="reference internal" href="#multivariate-normal-factorization-3"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_factorization/3</span></code></a></li>
+<li><a class="reference internal" href="#multivariate-normal-from-factorization-3"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_from_factorization/3</span></code></a></li>
 <li><a class="reference internal" href="#multivariate-normal-log-density-4"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_log_density/4</span></code></a></li>
 <li><a class="reference internal" href="#multivariate-normal-log-density-5"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_log_density/5</span></code></a></li>
+<li><a class="reference internal" href="#multivariate-normal-log-density-from-factorization-4"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_log_density_from_factorization/4</span></code></a></li>
 <li><a class="reference internal" href="#multivariate-normal-samples-4"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_samples/4</span></code></a></li>
 <li><a class="reference internal" href="#multivariate-normal-samples-5"><code class="docutils literal notranslate"><span class="pre">multivariate_normal_samples/5</span></code></a></li>
 <li><a class="reference internal" href="#multivariate-t-4"><code class="docutils literal notranslate"><span class="pre">multivariate_t/4</span></code></a></li>
@@ -1893,6 +1917,7 @@
 <li><a class="reference internal" href="#next-partition-3"><code class="docutils literal notranslate"><span class="pre">next_partition/3</span></code></a></li>
 <li><a class="reference internal" href="#next-partition-4"><code class="docutils literal notranslate"><span class="pre">next_partition/4</span></code></a></li>
 <li><a class="reference internal" href="#next-permutation-2"><code class="docutils literal notranslate"><span class="pre">next_permutation/2</span></code></a></li>
+<li><a class="reference internal" href="#next-sample-3"><code class="docutils literal notranslate"><span class="pre">next_sample/3</span></code></a></li>
 <li><a class="reference internal" href="#nextto-3"><code class="docutils literal notranslate"><span class="pre">nextto/3</span></code></a></li>
 <li><a class="reference internal" href="#no-content-response-2"><code class="docutils literal notranslate"><span class="pre">no_content_response/2</span></code></a></li>
 <li><a class="reference internal" href="#node-2"><code class="docutils literal notranslate"><span class="pre">node/2</span></code></a></li>
@@ -2269,6 +2294,7 @@
 <li><a class="reference internal" href="#primary-office-bic-1"><code class="docutils literal notranslate"><span class="pre">primary_office_bic/1</span></code></a></li>
 <li><a class="reference internal" href="#print-anomaly-detector-1"><code class="docutils literal notranslate"><span class="pre">print_anomaly_detector/1</span></code></a></li>
 <li><a class="reference internal" href="#print-association-rule-miner-1"><code class="docutils literal notranslate"><span class="pre">print_association_rule_miner/1</span></code></a></li>
+<li><a class="reference internal" href="#print-chain-1"><code class="docutils literal notranslate"><span class="pre">print_chain/1</span></code></a></li>
 <li><a class="reference internal" href="#print-classifier-1"><code class="docutils literal notranslate"><span class="pre">print_classifier/1</span></code></a></li>
 <li><a class="reference internal" href="#print-clusterer-1"><code class="docutils literal notranslate"><span class="pre">print_clusterer/1</span></code></a></li>
 <li><a class="reference internal" href="#print-dimension-reducer-1"><code class="docutils literal notranslate"><span class="pre">print_dimension_reducer/1</span></code></a></li>
@@ -2328,6 +2354,7 @@
 <li><a class="reference internal" href="#property-1"><code class="docutils literal notranslate"><span class="pre">property/1</span></code></a></li>
 <li><a class="reference internal" href="#property-2"><code class="docutils literal notranslate"><span class="pre">property/2</span></code></a></li>
 <li><a class="reference internal" href="#property-3"><code class="docutils literal notranslate"><span class="pre">property/3</span></code></a></li>
+<li><a class="reference internal" href="#propose-3"><code class="docutils literal notranslate"><span class="pre">propose/3</span></code></a></li>
 <li><a class="reference internal" href="#protect-request-4"><code class="docutils literal notranslate"><span class="pre">protect_request/4</span></code></a></li>
 <li><a class="reference internal" href="#prove-2"><code class="docutils literal notranslate"><span class="pre">prove/2</span></code></a></li>
 <li><a class="reference internal" href="#prove-3"><code class="docutils literal notranslate"><span class="pre">prove/3</span></code></a></li>
@@ -2645,11 +2672,14 @@
 <li><a class="reference internal" href="#same-instant-2"><code class="docutils literal notranslate"><span class="pre">same_instant/2</span></code></a></li>
 <li><a class="reference internal" href="#same-length-2"><code class="docutils literal notranslate"><span class="pre">same_length/2</span></code></a></li>
 <li><a class="reference internal" href="#same-length-3"><code class="docutils literal notranslate"><span class="pre">same_length/3</span></code></a></li>
+<li><a class="reference internal" href="#sample-2"><code class="docutils literal notranslate"><span class="pre">sample/2</span></code></a></li>
 <li><a class="reference internal" href="#sample-3"><code class="docutils literal notranslate"><span class="pre">sample/3</span></code></a></li>
 <li><a class="reference internal" href="#sample-4"><code class="docutils literal notranslate"><span class="pre">sample/4</span></code></a></li>
 <li><a class="reference internal" href="#sample-arrangements-4"><code class="docutils literal notranslate"><span class="pre">sample_arrangements/4</span></code></a></li>
 <li><a class="reference internal" href="#sample-cartesian-tuples-3"><code class="docutils literal notranslate"><span class="pre">sample_cartesian_tuples/3</span></code></a></li>
+<li><a class="reference internal" href="#sample-chains-3"><code class="docutils literal notranslate"><span class="pre">sample_chains/3</span></code></a></li>
 <li><a class="reference internal" href="#sample-combinations-4"><code class="docutils literal notranslate"><span class="pre">sample_combinations/4</span></code></a></li>
+<li><a class="reference internal" href="#sample-conditional-4"><code class="docutils literal notranslate"><span class="pre">sample_conditional/4</span></code></a></li>
 <li><a class="reference internal" href="#sample-derangements-3"><code class="docutils literal notranslate"><span class="pre">sample_derangements/3</span></code></a></li>
 <li><a class="reference internal" href="#sample-distinct-arrangements-4"><code class="docutils literal notranslate"><span class="pre">sample_distinct_arrangements/4</span></code></a></li>
 <li><a class="reference internal" href="#sample-distinct-cartesian-tuples-3"><code class="docutils literal notranslate"><span class="pre">sample_distinct_cartesian_tuples/3</span></code></a></li>
@@ -2663,6 +2693,7 @@
 <li><a class="reference internal" href="#sample-partitions-3"><code class="docutils literal notranslate"><span class="pre">sample_partitions/3</span></code></a></li>
 <li><a class="reference internal" href="#sample-partitions-4"><code class="docutils literal notranslate"><span class="pre">sample_partitions/4</span></code></a></li>
 <li><a class="reference internal" href="#sample-permutations-3"><code class="docutils literal notranslate"><span class="pre">sample_permutations/3</span></code></a></li>
+<li><a class="reference internal" href="#samples-2"><code class="docutils literal notranslate"><span class="pre">samples/2</span></code></a></li>
 <li><a class="reference internal" href="#save-0"><code class="docutils literal notranslate"><span class="pre">save/0</span></code></a></li>
 <li><a class="reference internal" href="#save-1"><code class="docutils literal notranslate"><span class="pre">save/1</span></code></a></li>
 <li><a class="reference internal" href="#save-2"><code class="docutils literal notranslate"><span class="pre">save/2</span></code></a></li>
@@ -2851,6 +2882,8 @@
 <li><a class="reference internal" href="#split-4"><code class="docutils literal notranslate"><span class="pre">split/4</span></code></a></li>
 <li><a class="reference internal" href="#split-aos-packet-zone-3"><code class="docutils literal notranslate"><span class="pre">split_aos_packet_zone/3</span></code></a></li>
 <li><a class="reference internal" href="#split-packet-zone-4"><code class="docutils literal notranslate"><span class="pre">split_packet_zone/4</span></code></a></li>
+<li><a class="reference internal" href="#split-r-hat-2"><code class="docutils literal notranslate"><span class="pre">split_r_hat/2</span></code></a></li>
+<li><a class="reference internal" href="#split-r-hats-2"><code class="docutils literal notranslate"><span class="pre">split_r_hats/2</span></code></a></li>
 <li><a class="reference internal" href="#split-sentence-codes-3"><code class="docutils literal notranslate"><span class="pre">split_sentence_codes/3</span></code></a></li>
 <li><a class="reference internal" href="#split-sentences-2"><code class="docutils literal notranslate"><span class="pre">split_sentences/2</span></code></a></li>
 <li><a class="reference internal" href="#split-sentences-3"><code class="docutils literal notranslate"><span class="pre">split_sentences/3</span></code></a></li>
@@ -2911,6 +2944,7 @@
 <li><a class="reference internal" href="#stop-word-1"><code class="docutils literal notranslate"><span class="pre">stop_word/1</span></code></a></li>
 <li><a class="reference internal" href="#store-set-cookies-3"><code class="docutils literal notranslate"><span class="pre">store_set_cookies/3</span></code></a></li>
 <li><a class="reference internal" href="#strata-1"><code class="docutils literal notranslate"><span class="pre">strata/1</span></code></a></li>
+<li><a class="reference internal" href="#stream-diagnostics-2"><code class="docutils literal notranslate"><span class="pre">stream_diagnostics/2</span></code></a></li>
 <li><a class="reference internal" href="#stream-to-bytes-2"><code class="docutils literal notranslate"><span class="pre">stream_to_bytes/2</span></code></a></li>
 <li><a class="reference internal" href="#stream-to-bytes-3"><code class="docutils literal notranslate"><span class="pre">stream_to_bytes/3</span></code></a></li>
 <li><a class="reference internal" href="#stream-to-chars-2"><code class="docutils literal notranslate"><span class="pre">stream_to_chars/2</span></code></a></li>
@@ -2965,6 +2999,7 @@
 <li><a class="reference internal" href="#sum-2"><code class="docutils literal notranslate"><span class="pre">sum/2</span></code></a></li>
 <li><a class="reference internal" href="#sum-of-squares-2"><code class="docutils literal notranslate"><span class="pre">sum_of_squares/2</span></code></a></li>
 <li><a class="reference internal" href="#summary-1"><code class="docutils literal notranslate"><span class="pre">summary/1</span></code></a></li>
+<li><a class="reference internal" href="#summary-2"><code class="docutils literal notranslate"><span class="pre">summary/2</span></code></a></li>
 <li><a class="reference internal" href="#superclass-1"><code class="docutils literal notranslate"><span class="pre">superclass/1</span></code></a></li>
 <li><a class="reference internal" href="#superclasses-1"><code class="docutils literal notranslate"><span class="pre">superclasses/1</span></code></a></li>
 <li><a class="reference internal" href="#supplier-1"><code class="docutils literal notranslate"><span class="pre">supplier/1</span></code></a></li>
@@ -3167,6 +3202,7 @@
 <li><a class="reference internal" href="#valid-3"><code class="docutils literal notranslate"><span class="pre">valid/3</span></code></a></li>
 <li><a class="reference internal" href="#valid-anomaly-detector-1"><code class="docutils literal notranslate"><span class="pre">valid_anomaly_detector/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-association-rule-miner-1"><code class="docutils literal notranslate"><span class="pre">valid_association_rule_miner/1</span></code></a></li>
+<li><a class="reference internal" href="#valid-chain-1"><code class="docutils literal notranslate"><span class="pre">valid_chain/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-channel-reassembly-state-1"><code class="docutils literal notranslate"><span class="pre">valid_channel_reassembly_state/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-classifier-1"><code class="docutils literal notranslate"><span class="pre">valid_classifier/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-clusterer-1"><code class="docutils literal notranslate"><span class="pre">valid_clusterer/1</span></code></a></li>
@@ -3530,6 +3566,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">accept_websocket/3</span></code><a class="headerlink" href="#accept-websocket-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_server_core_0.html#http-server-core-0-accept-websocket-3"><span class="std std-ref">http_server_core</span></a></p></li>
+</ul>
+</section>
+<section id="acceptance-rate-2">
+<h2><code class="docutils literal notranslate"><span class="pre">acceptance_rate/2</span></code><a class="headerlink" href="#acceptance-rate-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-acceptance-rate-2"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="ack-3">
@@ -4326,6 +4368,24 @@
 <li><p><a class="reference internal" href="http_digest_0.html#http-digest-0-authorize-request-6"><span class="std std-ref">http_digest</span></a></p></li>
 </ul>
 </section>
+<section id="autocorrelation-3">
+<h2><code class="docutils literal notranslate"><span class="pre">autocorrelation/3</span></code><a class="headerlink" href="#autocorrelation-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="statisticsp_0.html#statisticsp-0-autocorrelation-3"><span class="std std-ref">statisticsp</span></a></p></li>
+</ul>
+</section>
+<section id="autocorrelations-3">
+<h2><code class="docutils literal notranslate"><span class="pre">autocorrelations/3</span></code><a class="headerlink" href="#autocorrelations-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="statisticsp_0.html#statisticsp-0-autocorrelations-3"><span class="std std-ref">statisticsp</span></a></p></li>
+</ul>
+</section>
+<section id="autocovariance-3">
+<h2><code class="docutils literal notranslate"><span class="pre">autocovariance/3</span></code><a class="headerlink" href="#autocovariance-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="statisticsp_0.html#statisticsp-0-autocovariance-3"><span class="std std-ref">statisticsp</span></a></p></li>
+</ul>
+</section>
 <section id="available-0">
 <h2><code class="docutils literal notranslate"><span class="pre">available/0</span></code><a class="headerlink" href="#available-0" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -4671,6 +4731,12 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="block_cipher_protocol_0.html#block-cipher-protocol-0-block-size-1"><span class="std std-ref">block_cipher_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="hash_digest_protocol_0.html#hash-digest-protocol-0-block-size-1"><span class="std std-ref">hash_digest_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="blocks-1">
+<h2><code class="docutils literal notranslate"><span class="pre">blocks/1</span></code><a class="headerlink" href="#blocks-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="conditional_target_protocol_0.html#conditional-target-protocol-0-blocks-1"><span class="std std-ref">conditional_target_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="body-1">
@@ -5037,6 +5103,12 @@
 <li><p><a class="reference internal" href="natural_0.html#natural-0-catalan-2"><span class="std std-ref">natural</span></a></p></li>
 </ul>
 </section>
+<section id="categorical-2">
+<h2><code class="docutils literal notranslate"><span class="pre">categorical/2</span></code><a class="headerlink" href="#categorical-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampling_protocol_0.html#sampling-protocol-0-categorical-2"><span class="std std-ref">sampling_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="caverphone-2">
 <h2><code class="docutils literal notranslate"><span class="pre">caverphone/2</span></code><a class="headerlink" href="#caverphone-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -5083,6 +5155,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">chacha20_encrypt/5</span></code><a class="headerlink" href="#chacha20-encrypt-5" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="xchacha20_poly1305_0.html#xchacha20-poly1305-0-chacha20-encrypt-5"><span class="std std-ref">xchacha20_poly1305</span></a></p></li>
+</ul>
+</section>
+<section id="chain-options-2">
+<h2><code class="docutils literal notranslate"><span class="pre">chain_options/2</span></code><a class="headerlink" href="#chain-options-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-chain-options-2"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="challenge-2">
@@ -5188,6 +5266,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">check_association_rule_miner/1</span></code><a class="headerlink" href="#check-association-rule-miner-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="association_rule_miner_protocol_0.html#association-rule-miner-protocol-0-check-association-rule-miner-1"><span class="std std-ref">association_rule_miner_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="check-chain-1">
+<h2><code class="docutils literal notranslate"><span class="pre">check_chain/1</span></code><a class="headerlink" href="#check-chain-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-check-chain-1"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="check-classifier-1">
@@ -5351,6 +5435,18 @@
 <h2><code class="docutils literal notranslate"><span class="pre">cholesky_decomposition/2</span></code><a class="headerlink" href="#cholesky-decomposition-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="linear_algebra_protocol_0.html#linear-algebra-protocol-0-cholesky-decomposition-2"><span class="std std-ref">linear_algebra_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="cholesky-downdate-3">
+<h2><code class="docutils literal notranslate"><span class="pre">cholesky_downdate/3</span></code><a class="headerlink" href="#cholesky-downdate-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="linear_algebra_protocol_0.html#linear-algebra-protocol-0-cholesky-downdate-3"><span class="std std-ref">linear_algebra_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="cholesky-update-3">
+<h2><code class="docutils literal notranslate"><span class="pre">cholesky_update/3</span></code><a class="headerlink" href="#cholesky-update-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="linear_algebra_protocol_0.html#linear-algebra-protocol-0-cholesky-update-3"><span class="std std-ref">linear_algebra_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="chr-is-2">
@@ -7473,6 +7569,7 @@
 <li><p><a class="reference internal" href="ranker_protocol_0.html#ranker-protocol-0-diagnostic-2"><span class="std std-ref">ranker_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="recommender_protocol_0.html#recommender-protocol-0-diagnostic-2"><span class="std std-ref">recommender_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="regressor_protocol_0.html#regressor-protocol-0-diagnostic-2"><span class="std std-ref">regressor_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-diagnostic-2"><span class="std std-ref">sampler_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="text_vectorizer_protocol_0.html#text-vectorizer-protocol-0-diagnostic-2"><span class="std std-ref">text_vectorizer_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="tool_diagnostics_protocol_0.html#tool-diagnostics-protocol-0-diagnostic-2"><span class="std std-ref">tool_diagnostics_protocol</span></a></p></li>
 </ul>
@@ -7515,6 +7612,7 @@
 <li><p><a class="reference internal" href="ranker_protocol_0.html#ranker-protocol-0-diagnostics-2"><span class="std std-ref">ranker_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="recommender_protocol_0.html#recommender-protocol-0-diagnostics-2"><span class="std std-ref">recommender_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="regressor_protocol_0.html#regressor-protocol-0-diagnostics-2"><span class="std std-ref">regressor_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-diagnostics-2"><span class="std std-ref">sampler_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="text_vectorizer_protocol_0.html#text-vectorizer-protocol-0-diagnostics-2"><span class="std std-ref">text_vectorizer_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="tool_diagnostics_protocol_0.html#tool-diagnostics-protocol-0-diagnostics-2"><span class="std std-ref">tool_diagnostics_protocol</span></a></p></li>
 </ul>
@@ -7653,6 +7751,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">dimension_reducer_options/2</span></code><a class="headerlink" href="#dimension-reducer-options-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="dimension_reducer_protocol_0.html#dimension-reducer-protocol-0-dimension-reducer-options-2"><span class="std std-ref">dimension_reducer_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="dimension-values-3">
+<h2><code class="docutils literal notranslate"><span class="pre">dimension_values/3</span></code><a class="headerlink" href="#dimension-values-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-dimension-values-3"><span class="std std-ref">chain_diagnostics_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="directories-1">
@@ -8335,6 +8439,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">edit_similarity/4</span></code><a class="headerlink" href="#edit-similarity-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="string_distance_1.html#string-distance-1-edit-similarity-4"><span class="std std-ref">string_distance(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="effective-sample-size-2">
+<h2><code class="docutils literal notranslate"><span class="pre">effective_sample_size/2</span></code><a class="headerlink" href="#effective-sample-size-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-effective-sample-size-2"><span class="std std-ref">chain_diagnostics_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="either-3">
@@ -9072,6 +9182,12 @@
 <li><p><a class="reference internal" href="sbom_0.html#sbom-0-export-2"><span class="std std-ref">sbom</span></a></p></li>
 </ul>
 </section>
+<section id="export-to-clauses-3">
+<h2><code class="docutils literal notranslate"><span class="pre">export_to_clauses/3</span></code><a class="headerlink" href="#export-to-clauses-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-export-to-clauses-3"><span class="std std-ref">sampler_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="export-to-clauses-4">
 <h2><code class="docutils literal notranslate"><span class="pre">export_to_clauses/4</span></code><a class="headerlink" href="#export-to-clauses-4" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -9086,6 +9202,12 @@
 <li><p><a class="reference internal" href="ranker_protocol_0.html#ranker-protocol-0-export-to-clauses-4"><span class="std std-ref">ranker_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="recommender_protocol_0.html#recommender-protocol-0-export-to-clauses-4"><span class="std std-ref">recommender_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="regressor_protocol_0.html#regressor-protocol-0-export-to-clauses-4"><span class="std std-ref">regressor_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="export-to-file-3">
+<h2><code class="docutils literal notranslate"><span class="pre">export_to_file/3</span></code><a class="headerlink" href="#export-to-file-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-export-to-file-3"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="export-to-file-4">
@@ -13296,6 +13418,24 @@
 <li><p><a class="reference internal" href="debuggerp_0.html#debuggerp-0-log-3"><span class="std std-ref">debuggerp</span></a></p></li>
 </ul>
 </section>
+<section id="log-add-exp-3">
+<h2><code class="docutils literal notranslate"><span class="pre">log_add_exp/3</span></code><a class="headerlink" href="#log-add-exp-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="numberlistp_0.html#numberlistp-0-log-add-exp-3"><span class="std std-ref">numberlistp</span></a></p></li>
+</ul>
+</section>
+<section id="log-density-2">
+<h2><code class="docutils literal notranslate"><span class="pre">log_density/2</span></code><a class="headerlink" href="#log-density-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="target_protocol_0.html#target-protocol-0-log-density-2"><span class="std std-ref">target_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="log-density-gradient-2">
+<h2><code class="docutils literal notranslate"><span class="pre">log_density_gradient/2</span></code><a class="headerlink" href="#log-density-gradient-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="differentiable_target_protocol_0.html#differentiable-target-protocol-0-log-density-gradient-2"><span class="std std-ref">differentiable_target_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="log-event-2">
 <h2><code class="docutils literal notranslate"><span class="pre">log_event/2</span></code><a class="headerlink" href="#log-event-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -13306,6 +13446,18 @@
 <h2><code class="docutils literal notranslate"><span class="pre">log_file/2</span></code><a class="headerlink" href="#log-file-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="loggingp_0.html#loggingp-0-log-file-2"><span class="std std-ref">loggingp</span></a></p></li>
+</ul>
+</section>
+<section id="log-proposal-ratio-3">
+<h2><code class="docutils literal notranslate"><span class="pre">log_proposal_ratio/3</span></code><a class="headerlink" href="#log-proposal-ratio-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="proposal_protocol_0.html#proposal-protocol-0-log-proposal-ratio-3"><span class="std std-ref">proposal_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="log-sum-exp-2">
+<h2><code class="docutils literal notranslate"><span class="pre">log_sum_exp/2</span></code><a class="headerlink" href="#log-sum-exp-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="numberlistp_0.html#numberlistp-0-log-sum-exp-2"><span class="std std-ref">numberlistp</span></a></p></li>
 </ul>
 </section>
 <section id="logging-1">
@@ -13886,6 +14038,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">maybe_call/2</span></code><a class="headerlink" href="#maybe-call-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="random_protocol_0.html#random-protocol-0-maybe-call-2"><span class="std std-ref">random_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="mcse-2">
+<h2><code class="docutils literal notranslate"><span class="pre">mcse/2</span></code><a class="headerlink" href="#mcse-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-mcse-2"><span class="std std-ref">chain_diagnostics_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="mean-center-2">
@@ -14530,6 +14688,24 @@
 <li><p><a class="reference internal" href="multivariate_distributions_protocol_0.html#multivariate-distributions-protocol-0-multivariate-normal-density-5"><span class="std std-ref">multivariate_distributions_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="multivariate-normal-factorization-2">
+<h2><code class="docutils literal notranslate"><span class="pre">multivariate_normal_factorization/2</span></code><a class="headerlink" href="#multivariate-normal-factorization-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="multivariate_distributions_protocol_0.html#multivariate-distributions-protocol-0-multivariate-normal-factorization-2"><span class="std std-ref">multivariate_distributions_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="multivariate-normal-factorization-3">
+<h2><code class="docutils literal notranslate"><span class="pre">multivariate_normal_factorization/3</span></code><a class="headerlink" href="#multivariate-normal-factorization-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="multivariate_distributions_protocol_0.html#multivariate-distributions-protocol-0-multivariate-normal-factorization-3"><span class="std std-ref">multivariate_distributions_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="multivariate-normal-from-factorization-3">
+<h2><code class="docutils literal notranslate"><span class="pre">multivariate_normal_from_factorization/3</span></code><a class="headerlink" href="#multivariate-normal-from-factorization-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="multivariate_distributions_protocol_0.html#multivariate-distributions-protocol-0-multivariate-normal-from-factorization-3"><span class="std std-ref">multivariate_distributions_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="multivariate-normal-log-density-4">
 <h2><code class="docutils literal notranslate"><span class="pre">multivariate_normal_log_density/4</span></code><a class="headerlink" href="#multivariate-normal-log-density-4" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -14540,6 +14716,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">multivariate_normal_log_density/5</span></code><a class="headerlink" href="#multivariate-normal-log-density-5" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="multivariate_distributions_protocol_0.html#multivariate-distributions-protocol-0-multivariate-normal-log-density-5"><span class="std std-ref">multivariate_distributions_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="multivariate-normal-log-density-from-factorization-4">
+<h2><code class="docutils literal notranslate"><span class="pre">multivariate_normal_log_density_from_factorization/4</span></code><a class="headerlink" href="#multivariate-normal-log-density-from-factorization-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="multivariate_distributions_protocol_0.html#multivariate-distributions-protocol-0-multivariate-normal-log-density-from-factorization-4"><span class="std std-ref">multivariate_distributions_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="multivariate-normal-samples-4">
@@ -14929,6 +15111,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">next_permutation/2</span></code><a class="headerlink" href="#next-permutation-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="permutations_protocol_0.html#permutations-protocol-0-next-permutation-2"><span class="std std-ref">permutations_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="next-sample-3">
+<h2><code class="docutils literal notranslate"><span class="pre">next_sample/3</span></code><a class="headerlink" href="#next-sample-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-next-sample-3"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="nextto-3">
@@ -17324,6 +17512,12 @@
 <li><p><a class="reference internal" href="association_rule_miner_protocol_0.html#association-rule-miner-protocol-0-print-association-rule-miner-1"><span class="std std-ref">association_rule_miner_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="print-chain-1">
+<h2><code class="docutils literal notranslate"><span class="pre">print_chain/1</span></code><a class="headerlink" href="#print-chain-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-print-chain-1"><span class="std std-ref">sampler_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="print-classifier-1">
 <h2><code class="docutils literal notranslate"><span class="pre">print_classifier/1</span></code><a class="headerlink" href="#print-classifier-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -17726,6 +17920,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">property/3</span></code><a class="headerlink" href="#property-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="open_id_discovery_0.html#open-id-discovery-0-property-3"><span class="std std-ref">open_id_discovery</span></a></p></li>
+</ul>
+</section>
+<section id="propose-3">
+<h2><code class="docutils literal notranslate"><span class="pre">propose/3</span></code><a class="headerlink" href="#propose-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="proposal_protocol_0.html#proposal-protocol-0-propose-3"><span class="std std-ref">proposal_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="protect-request-4">
@@ -19737,10 +19937,17 @@
 <li><p><a class="reference internal" href="listp_0.html#listp-0-same-length-3"><span class="std std-ref">listp</span></a></p></li>
 </ul>
 </section>
+<section id="sample-2">
+<h2><code class="docutils literal notranslate"><span class="pre">sample/2</span></code><a class="headerlink" href="#sample-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-sample-2"><span class="std std-ref">sampler_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="sample-3">
 <h2><code class="docutils literal notranslate"><span class="pre">sample/3</span></code><a class="headerlink" href="#sample-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="random_protocol_0.html#random-protocol-0-sample-3"><span class="std std-ref">random_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-sample-3"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="sample-4">
@@ -19761,10 +19968,22 @@
 <li><p><a class="reference internal" href="cartesian_products_protocol_0.html#cartesian-products-protocol-0-sample-cartesian-tuples-3"><span class="std std-ref">cartesian_products_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="sample-chains-3">
+<h2><code class="docutils literal notranslate"><span class="pre">sample_chains/3</span></code><a class="headerlink" href="#sample-chains-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-sample-chains-3"><span class="std std-ref">sampler_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="sample-combinations-4">
 <h2><code class="docutils literal notranslate"><span class="pre">sample_combinations/4</span></code><a class="headerlink" href="#sample-combinations-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="combinations_protocol_0.html#combinations-protocol-0-sample-combinations-4"><span class="std std-ref">combinations_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="sample-conditional-4">
+<h2><code class="docutils literal notranslate"><span class="pre">sample_conditional/4</span></code><a class="headerlink" href="#sample-conditional-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="conditional_target_protocol_0.html#conditional-target-protocol-0-sample-conditional-4"><span class="std std-ref">conditional_target_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="sample-derangements-3">
@@ -19847,6 +20066,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">sample_permutations/3</span></code><a class="headerlink" href="#sample-permutations-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="permutations_protocol_0.html#permutations-protocol-0-sample-permutations-3"><span class="std std-ref">permutations_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="samples-2">
+<h2><code class="docutils literal notranslate"><span class="pre">samples/2</span></code><a class="headerlink" href="#samples-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-samples-2"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="save-0">
@@ -21074,6 +21299,18 @@
 <li><p><a class="reference internal" href="ccsds_packet_services_0.html#ccsds-packet-services-0-split-packet-zone-4"><span class="std std-ref">ccsds_packet_services</span></a></p></li>
 </ul>
 </section>
+<section id="split-r-hat-2">
+<h2><code class="docutils literal notranslate"><span class="pre">split_r_hat/2</span></code><a class="headerlink" href="#split-r-hat-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-split-r-hat-2"><span class="std std-ref">chain_diagnostics_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="split-r-hats-2">
+<h2><code class="docutils literal notranslate"><span class="pre">split_r_hats/2</span></code><a class="headerlink" href="#split-r-hats-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-split-r-hats-2"><span class="std std-ref">chain_diagnostics_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="split-sentence-codes-3">
 <h2><code class="docutils literal notranslate"><span class="pre">split_sentence_codes/3</span></code><a class="headerlink" href="#split-sentence-codes-3" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -21297,6 +21534,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">start/3</span></code><a class="headerlink" href="#start-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="mcp_server_0.html#mcp-server-0-start-3"><span class="std std-ref">mcp_server</span></a></p></li>
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-start-3"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="start-4">
@@ -21451,6 +21689,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">strata/1</span></code><a class="headerlink" href="#strata-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="datalog_protocol_0.html#datalog-protocol-0-strata-1"><span class="std std-ref">datalog_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="stream-diagnostics-2">
+<h2><code class="docutils literal notranslate"><span class="pre">stream_diagnostics/2</span></code><a class="headerlink" href="#stream-diagnostics-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-stream-diagnostics-2"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="stream-to-bytes-2">
@@ -21788,6 +22032,13 @@
 <h2><code class="docutils literal notranslate"><span class="pre">summary/1</span></code><a class="headerlink" href="#summary-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="linter_reporter_0.html#linter-reporter-0-summary-1"><span class="std std-ref">linter_reporter</span></a></p></li>
+</ul>
+</section>
+<section id="summary-2">
+<h2><code class="docutils literal notranslate"><span class="pre">summary/2</span></code><a class="headerlink" href="#summary-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-summary-2"><span class="std std-ref">chain_diagnostics_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-summary-2"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="superclass-1">
@@ -23059,6 +23310,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">valid_association_rule_miner/1</span></code><a class="headerlink" href="#valid-association-rule-miner-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="association_rule_miner_protocol_0.html#association-rule-miner-protocol-0-valid-association-rule-miner-1"><span class="std std-ref">association_rule_miner_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="valid-chain-1">
+<h2><code class="docutils literal notranslate"><span class="pre">valid_chain/1</span></code><a class="headerlink" href="#valid-chain-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="sampler_protocol_0.html#sampler-protocol-0-valid-chain-1"><span class="std std-ref">sampler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="valid-channel-reassembly-state-1">

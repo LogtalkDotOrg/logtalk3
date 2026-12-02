@@ -1,3 +1,5 @@
+.. _library_sampling_protocols:
+
 ``sampling_protocols``
 ======================
 

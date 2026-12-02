@@ -1,0 +1,78 @@
+.. index:: single: differentiable_target_protocol
+.. _differentiable_target_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``differentiable_target_protocol``
+==================================
+
+Protocol for target distributions of Markov chain Monte Carlo samplers that provide the gradient of the log-density. Required by gradient-based kernels such as the Metropolis-adjusted Langevin algorithm.
+
+| **Availability:** 
+|    ``logtalk_load(sampling_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-02
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: log_density_gradient/2
+.. _differentiable_target_protocol/0::log_density_gradient/2:
+
+``log_density_gradient/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Computes the gradient of the log-density at a state as a list with the same length as the state. Fails for states outside the support of the target.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``log_density_gradient(State,Gradient)``
+| **Mode and number of proofs:**
+|    ``log_density_gradient(+list(number),-list(number))`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`target_protocol <target_protocol/0>`
+

@@ -14,7 +14,9 @@ The ``variance/2``, ``standard_deviation/2``, ``skewness/2``,
 ``correlation/3``, and ``rank_correlation/3`` predicates use different
 formulas depending on whether the data represents a sample (dividing by
 *N-1*) or a population (dividing by *N*). All other predicates share the
-same implementation.
+same implementation, including ``autocovariance/3``,
+``autocorrelation/3``, and ``autocorrelations/3``, which always divide
+by *N* as is conventional for autocovariance estimation.
 
 API documentation
 -----------------
@@ -150,13 +152,23 @@ Predicate            Description
 Measures of Association
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-====================== =====================================
-Predicate              Description
-====================== =====================================
-``covariance/3``       Covariance (sample or population)
-``correlation/3``      Pearson correlation coefficient
-``rank_correlation/3`` Spearman rank correlation coefficient
-====================== =====================================
++------------------------+---------------------------------------------+
+| Predicate              | Description                                 |
++========================+=============================================+
+| ``covariance/3``       | Covariance (sample or population)           |
++------------------------+---------------------------------------------+
+| ``correlation/3``      | Pearson correlation coefficient             |
++------------------------+---------------------------------------------+
+| ``rank_correlation/3`` | Spearman rank correlation coefficient       |
++------------------------+---------------------------------------------+
+| ``autocovariance/3``   | Autocovariance at a given lag (biased       |
+|                        | estimator, divides by *N*)                  |
++------------------------+---------------------------------------------+
+| ``autocorrelation/3``  | Autocorrelation at a given lag              |
++------------------------+---------------------------------------------+
+| ``autocorrelations/3`` | Autocorrelations for lags zero to a maximum |
+|                        | lag                                         |
++------------------------+---------------------------------------------+
 
 Error Metrics
 ~~~~~~~~~~~~~

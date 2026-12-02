@@ -29,6 +29,7 @@ directory in the ``NOTES.md`` file.
 
    overview
    adaptive_boosting_classifier
+   adaptive_metropolis_sampler
    agglomerative_clusterer
    amqp
    anomaly_detection_protocols
@@ -119,6 +120,7 @@ directory in the ``NOTES.md`` file.
    geohash
    geojson
    geospatial
+   gibbs_sampler
    git
    glicko2_periodic_ranker
    glicko2_ranker
@@ -231,6 +233,7 @@ directory in the ``NOTES.md`` file.
    message_pack
    meta
    meta_compiler
+   metropolis_hastings_sampler
    mime_types
    minizinc
    mlp_classifier
@@ -296,6 +299,7 @@ directory in the ``NOTES.md`` file.
    ripple_down_rules
    rrelieff_feature_selector
    s3
+   sampling_protocols
    sat
    schulze_ranker
    sequential_pattern_mining_protocols

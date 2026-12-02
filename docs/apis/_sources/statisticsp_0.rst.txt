@@ -14,8 +14,8 @@ Statistical calculations over a list of numbers protocol.
 |    ``logtalk_load(statistics(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:4:0
-| **Date:** 2026-02-20
+| **Version:** 1:5:0
+| **Date:** 2026-12-02
 
 | **Compilation flags:**
 |    ``static``
@@ -567,6 +567,67 @@ Calculates the Pearson correlation coefficient of two lists of numbers. Fails if
 |    ``correlation(List1,List2,Correlation)``
 | **Mode and number of proofs:**
 |    ``correlation(+list(number),+list(number),-float)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: autocovariance/3
+.. _statisticsp/0::autocovariance/3:
+
+``autocovariance/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Calculates the autocovariance of a list of numbers at the given lag using the standard biased estimator (sum of the products of mean-centered values lag positions apart divided by the list length, which guarantees a positive semi-definite autocovariance sequence). Fails if the list is empty or if the lag is not smaller than the list length.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``autocovariance(List,Lag,Autocovariance)``
+| **Mode and number of proofs:**
+|    ``autocovariance(+list(number),+non_negative_integer,-float)`` - ``zero_or_one``
+
+| **Remarks:**
+
+    - Sample and population: The divisor is always the list length, independently of the receiving object, as is conventional for autocovariance estimation.
+
+
+------------
+
+.. index:: autocorrelation/3
+.. _statisticsp/0::autocorrelation/3:
+
+``autocorrelation/3``
+^^^^^^^^^^^^^^^^^^^^^
+
+Calculates the autocorrelation of a list of numbers at the given lag (the autocovariance at that lag divided by the autocovariance at lag zero). Fails if the list is empty, if the lag is not smaller than the list length, or if all values are equal (zero variance).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``autocorrelation(List,Lag,Autocorrelation)``
+| **Mode and number of proofs:**
+|    ``autocorrelation(+list(number),+non_negative_integer,-float)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: autocorrelations/3
+.. _statisticsp/0::autocorrelations/3:
+
+``autocorrelations/3``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Calculates the autocorrelations of a list of numbers for all lags from zero up to the given maximum lag (the first value is always ``1.0``). Fails if the list is empty, if the maximum lag is not smaller than the list length, or if all values are equal (zero variance).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``autocorrelations(List,MaxLag,Autocorrelations)``
+| **Mode and number of proofs:**
+|    ``autocorrelations(+list(number),+non_negative_integer,-list(float))`` - ``zero_or_one``
 
 
 ------------

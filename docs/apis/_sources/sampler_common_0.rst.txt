@@ -1,0 +1,219 @@
+.. index:: single: sampler_common
+.. _sampler_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``sampler_common``
+==================
+
+Shared predicates for Markov chain Monte Carlo samplers: option handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.
+
+| **Availability:** 
+|    ``logtalk_load(sampling_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-02
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Implements:**
+|    ``public`` :ref:`sampler_protocol <sampler_protocol/0>`
+| **Extends:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`chain_diagnostics <chain_diagnostics/0>`
+|    :ref:`format <format/0>`
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+
+   - Kernel: A kernel is an opaque term created by ``kernel_start/3`` and advanced by ``kernel_step/5``. It must keep track of the current state and of the number of accepted and attempted proposals.
+   - Sampler-specific options: Samplers define their own options using the ``sampler_default_option/1`` and ``sampler_valid_option/1`` predicates.
+
+| **Inherited public predicates:**
+|     :ref:`sampler_protocol/0::acceptance_rate/2`  :ref:`sampler_protocol/0::chain_options/2`  :ref:`sampler_protocol/0::check_chain/1`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`sampler_protocol/0::diagnostic/2`  :ref:`sampler_protocol/0::diagnostics/2`  :ref:`sampler_protocol/0::export_to_clauses/3`  :ref:`sampler_protocol/0::export_to_file/3`  :ref:`sampler_protocol/0::next_sample/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`sampler_protocol/0::print_chain/1`  :ref:`sampler_protocol/0::sample/2`  :ref:`sampler_protocol/0::sample/3`  :ref:`sampler_protocol/0::sample_chains/3`  :ref:`sampler_protocol/0::samples/2`  :ref:`sampler_protocol/0::start/3`  :ref:`sampler_protocol/0::stream_diagnostics/2`  :ref:`sampler_protocol/0::summary/2`  :ref:`sampler_protocol/0::valid_chain/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: kernel_start/3
+.. _sampler_common/0::kernel_start/3:
+
+``kernel_start/3``
+^^^^^^^^^^^^^^^^^^
+
+Creates the initial kernel for an initial state. Throws an error if the initial state is not valid for the target.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``kernel_start(Options,State,Kernel)``
+| **Mode and number of proofs:**
+|    ``kernel_start(+list(compound),+list(number),-compound)`` - ``one_or_error``
+
+
+------------
+
+.. index:: kernel_step/5
+.. _sampler_common/0::kernel_step/5:
+
+``kernel_step/5``
+^^^^^^^^^^^^^^^^^
+
+Advances a kernel by one iteration. The iteration is a 1-based counter and the phase is either ``burn_in`` or ``sampling``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``kernel_step(Options,Iteration,Phase,Kernel0,Kernel)``
+| **Mode and number of proofs:**
+|    ``kernel_step(+list(compound),+positive_integer,+atom,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: kernel_state/2
+.. _sampler_common/0::kernel_state/2:
+
+``kernel_state/2``
+^^^^^^^^^^^^^^^^^^
+
+Returns the current state of a kernel.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``kernel_state(Kernel,State)``
+| **Mode and number of proofs:**
+|    ``kernel_state(+compound,-list(number))`` - ``one``
+
+
+------------
+
+.. index:: kernel_counts/3
+.. _sampler_common/0::kernel_counts/3:
+
+``kernel_counts/3``
+^^^^^^^^^^^^^^^^^^^
+
+Returns the number of accepted and attempted proposals so far.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``kernel_counts(Kernel,Accepted,Proposals)``
+| **Mode and number of proofs:**
+|    ``kernel_counts(+compound,-non_negative_integer,-non_negative_integer)`` - ``one``
+
+
+------------
+
+.. index:: kernel_diagnostics/2
+.. _sampler_common/0::kernel_diagnostics/2:
+
+``kernel_diagnostics/2``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the sampler-specific diagnostics of a kernel. Must include a ``sampler(Name)`` term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``kernel_diagnostics(Kernel,Diagnostics)``
+| **Mode and number of proofs:**
+|    ``kernel_diagnostics(+compound,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: random_generator/1
+.. _sampler_common/0::random_generator/1:
+
+``random_generator/1``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the random number generator object used by the sampler.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``random_generator(Random)``
+| **Mode and number of proofs:**
+|    ``random_generator(-object_identifier)`` - ``one``
+
+
+------------
+
+.. index:: sampler_default_option/1
+.. _sampler_common/0::sampler_default_option/1:
+
+``sampler_default_option/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Enumerates the default values of the sampler-specific options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sampler_default_option(Option)``
+| **Mode and number of proofs:**
+|    ``sampler_default_option(?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: sampler_valid_option/1
+.. _sampler_common/0::sampler_valid_option/1:
+
+``sampler_valid_option/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+True when the argument is a valid sampler-specific option.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sampler_valid_option(Option)``
+| **Mode and number of proofs:**
+|    ``sampler_valid_option(@compound)`` - ``zero_or_one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`sampler_protocol <sampler_protocol/0>`, :ref:`chain_diagnostics <chain_diagnostics/0>`
+

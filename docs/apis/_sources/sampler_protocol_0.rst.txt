@@ -1,0 +1,395 @@
+.. index:: single: sampler_protocol
+.. _sampler_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``sampler_protocol``
+====================
+
+Protocol for Markov chain Monte Carlo samplers. A state is a non-empty list of numbers. A chain is a compound term holding the samples (a list of states in chronological order), the effective options, and a list of diagnostics.
+
+| **Availability:** 
+|    ``logtalk_load(sampling_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-02
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: sample/3
+.. _sampler_protocol/0::sample/3:
+
+``sample/3``
+^^^^^^^^^^^^
+
+Runs a Markov chain from the given initial state using the specified options and returns the chain. The initial state must be inside the support of the target.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sample(InitialState,Chain,Options)``
+| **Mode and number of proofs:**
+|    ``sample(+list(number),-compound,+list(compound))`` - ``one_or_error``
+
+| **Remarks:**
+
+    - ``samples(N)`` option: Number of samples to collect after burn-in and thinning (default: ``1000``).
+    - ``burn_in(N)`` option: Number of initial iterations to discard (default: ``500``).
+    - ``thinning(N)`` option: Keep one sample every ``N`` iterations (default: ``1``).
+    - ``seed(S)`` option: Positive integer seed used to initialize the random number generator for reproducible chains (default: none). The random number generator object must implement the ``randomize/1`` predicate.
+
+
+------------
+
+.. index:: sample/2
+.. _sampler_protocol/0::sample/2:
+
+``sample/2``
+^^^^^^^^^^^^
+
+Runs a Markov chain from the given initial state using default options and returns the chain.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sample(InitialState,Chain)``
+| **Mode and number of proofs:**
+|    ``sample(+list(number),-compound)`` - ``one_or_error``
+
+
+------------
+
+.. index:: sample_chains/3
+.. _sampler_protocol/0::sample_chains/3:
+
+``sample_chains/3``
+^^^^^^^^^^^^^^^^^^^
+
+Runs one chain for each initial state in a list (e.g. over-dispersed starting points) using the specified options. The random number generator is seeded at most once (before the first chain) so that chains starting from the same state still differ.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sample_chains(InitialStates,Chains,Options)``
+| **Mode and number of proofs:**
+|    ``sample_chains(+list(list(number)),-list(compound),+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: start/3
+.. _sampler_protocol/0::start/3:
+
+``start/3``
+^^^^^^^^^^^
+
+Starts an incremental (streaming) chain from the given initial state, running the burn-in iterations. Use ``next_sample/3`` to draw samples one at a time from long or unbounded chains without storing them. The ``samples(N)`` option is ignored.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``start(InitialState,Options,Stream)``
+| **Mode and number of proofs:**
+|    ``start(+list(number),+list(compound),-compound)`` - ``one_or_error``
+
+
+------------
+
+.. index:: next_sample/3
+.. _sampler_protocol/0::next_sample/3:
+
+``next_sample/3``
+^^^^^^^^^^^^^^^^^
+
+Advances a streaming chain by ``thinning`` iterations and returns the updated stream and the new sample.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``next_sample(Stream0,Stream,Sample)``
+| **Mode and number of proofs:**
+|    ``next_sample(+compound,-compound,-list(number))`` - ``one``
+
+
+------------
+
+.. index:: stream_diagnostics/2
+.. _sampler_protocol/0::stream_diagnostics/2:
+
+``stream_diagnostics/2``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the diagnostics of a streaming chain accumulated so far (e.g. the acceptance rate since the burn-in ended).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``stream_diagnostics(Stream,Diagnostics)``
+| **Mode and number of proofs:**
+|    ``stream_diagnostics(+compound,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: samples/2
+.. _sampler_protocol/0::samples/2:
+
+``samples/2``
+^^^^^^^^^^^^^
+
+Returns the list of samples (states) of a chain in chronological order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``samples(Chain,Samples)``
+| **Mode and number of proofs:**
+|    ``samples(+compound,-list(list(number)))`` - ``one``
+
+
+------------
+
+.. index:: diagnostics/2
+.. _sampler_protocol/0::diagnostics/2:
+
+``diagnostics/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the diagnostics and metadata of a chain in a representation-independent way. Common diagnostics are ``sampler(Name)``, ``dimension(Dimension)``, ``samples(Count)``, ``burn_in(Count)``, ``thinning(Count)``, ``acceptance_rate(Rate)``, and ``final_state(State)``. Samplers add their own diagnostics.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``diagnostics(Chain,Diagnostics)``
+| **Mode and number of proofs:**
+|    ``diagnostics(+compound,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: diagnostic/2
+.. _sampler_protocol/0::diagnostic/2:
+
+``diagnostic/2``
+^^^^^^^^^^^^^^^^
+
+Tests or enumerates individual diagnostics terms of a chain.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``diagnostic(Chain,Diagnostic)``
+| **Mode and number of proofs:**
+|    ``diagnostic(+compound,?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: acceptance_rate/2
+.. _sampler_protocol/0::acceptance_rate/2:
+
+``acceptance_rate/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Returns the proposal acceptance rate of a chain computed over the sampling phase (excluding burn-in).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``acceptance_rate(Chain,Rate)``
+| **Mode and number of proofs:**
+|    ``acceptance_rate(+compound,-float)`` - ``one``
+
+
+------------
+
+.. index:: chain_options/2
+.. _sampler_protocol/0::chain_options/2:
+
+``chain_options/2``
+^^^^^^^^^^^^^^^^^^^
+
+Returns the effective options used to run a chain.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``chain_options(Chain,Options)``
+| **Mode and number of proofs:**
+|    ``chain_options(+compound,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: check_chain/1
+.. _sampler_protocol/0::check_chain/1:
+
+``check_chain/1``
+^^^^^^^^^^^^^^^^^
+
+Checks that a chain term is structurally valid. Throws an exception when the term is not a valid chain.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_chain(Chain)``
+| **Mode and number of proofs:**
+|    ``check_chain(@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Chain`` is a variable:
+|        ``instantiation_error``
+|    ``Chain`` is neither a variable nor a valid chain:
+|        ``domain_error(chain,Chain)``
+
+
+------------
+
+.. index:: valid_chain/1
+.. _sampler_protocol/0::valid_chain/1:
+
+``valid_chain/1``
+^^^^^^^^^^^^^^^^^
+
+True when a chain term is structurally valid. Succeeds iff ``check_chain/1`` succeeds without throwing an exception.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_chain(Chain)``
+| **Mode and number of proofs:**
+|    ``valid_chain(@compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: summary/2
+.. _sampler_protocol/0::summary/2:
+
+``summary/2``
+^^^^^^^^^^^^^
+
+Computes per-coordinate posterior summaries of a chain as a list of ``summary(Index, Mean, StandardDeviation, ESS, MCSE)`` terms (see the ``chain_diagnostics_protocol`` protocol).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``summary(Chain,Summary)``
+| **Mode and number of proofs:**
+|    ``summary(+compound,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: export_to_clauses/3
+.. _sampler_protocol/0::export_to_clauses/3:
+
+``export_to_clauses/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts a chain into a list with a single ``Functor(Samples, Options, Diagnostics)`` predicate clause. ``Functor`` is the functor for the generated clause.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``export_to_clauses(Chain,Functor,Clauses)``
+| **Mode and number of proofs:**
+|    ``export_to_clauses(+compound,+callable,-list(clause))`` - ``one``
+
+
+------------
+
+.. index:: export_to_file/3
+.. _sampler_protocol/0::export_to_file/3:
+
+``export_to_file/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Exports a chain to a file. ``Functor`` is the functor for the generated ``Functor(Samples, Options, Diagnostics)`` predicate clause.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``export_to_file(Chain,Functor,File)``
+| **Mode and number of proofs:**
+|    ``export_to_file(+compound,+callable,+atom)`` - ``one``
+
+
+------------
+
+.. index:: print_chain/1
+.. _sampler_protocol/0::print_chain/1:
+
+``print_chain/1``
+^^^^^^^^^^^^^^^^^
+
+Prints a chain summary (options, diagnostics, and per-coordinate posterior summaries) to the current output stream in a human-readable format.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``print_chain(Chain)``
+| **Mode and number of proofs:**
+|    ``print_chain(+compound)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`target_protocol <target_protocol/0>`, :ref:`differentiable_target_protocol <differentiable_target_protocol/0>`, :ref:`conditional_target_protocol <conditional_target_protocol/0>`, :ref:`proposal_protocol <proposal_protocol/0>`, :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0>`
+

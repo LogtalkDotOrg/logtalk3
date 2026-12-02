@@ -1,0 +1,64 @@
+.. index:: single: chain_diagnostics
+.. _chain_diagnostics/0:
+
+.. rst-class:: right
+
+**object**
+
+``chain_diagnostics``
+=====================
+
+Markov chain Monte Carlo convergence and efficiency diagnostics. Means, variances, and autocorrelations are computed using the ``sample`` object of the ``statistics`` library and coordinate extraction uses the ``linear_algebra`` library.
+
+| **Availability:** 
+|    ``logtalk_load(sampling_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-02
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0>`
+| **Uses:**
+|    :ref:`linear_algebra <linear_algebra/0>`
+|    :ref:`list <list/0>`
+|    :ref:`sample <sample/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`chain_diagnostics_protocol/0::dimension_values/3`  :ref:`chain_diagnostics_protocol/0::effective_sample_size/2`  :ref:`chain_diagnostics_protocol/0::mcse/2`  :ref:`chain_diagnostics_protocol/0::split_r_hat/2`  :ref:`chain_diagnostics_protocol/0::split_r_hats/2`  :ref:`chain_diagnostics_protocol/0::summary/2`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0>`, :ref:`sample <sample/0>`, :ref:`linear_algebra <linear_algebra/0>`
+

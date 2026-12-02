@@ -1,3 +1,5 @@
+.. _library_metropolis_hastings_sampler:
+
 ``metropolis_hastings_sampler``
 ===============================
 

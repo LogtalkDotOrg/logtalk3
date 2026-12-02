@@ -1,0 +1,197 @@
+.. index:: single: metropolis_hastings_common
+.. _metropolis_hastings_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``metropolis_hastings_common``
+==============================
+
+Shared predicates for Metropolis-Hastings samplers: the log-space accept step, target log-density evaluation, step size handling, and random walk proposals. All random draws use a random number generator object passed as an argument.
+
+| **Availability:** 
+|    ``logtalk_load(sampling_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-02
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Extends:**
+|    ``public`` :ref:`sampler_common <sampler_common/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`sampler_protocol/0::acceptance_rate/2`  :ref:`sampler_protocol/0::chain_options/2`  :ref:`sampler_protocol/0::check_chain/1`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`sampler_protocol/0::diagnostic/2`  :ref:`sampler_protocol/0::diagnostics/2`  :ref:`sampler_protocol/0::export_to_clauses/3`  :ref:`sampler_protocol/0::export_to_file/3`  :ref:`sampler_protocol/0::next_sample/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`sampler_protocol/0::print_chain/1`  :ref:`sampler_protocol/0::sample/2`  :ref:`sampler_protocol/0::sample/3`  :ref:`sampler_protocol/0::sample_chains/3`  :ref:`sampler_protocol/0::samples/2`  :ref:`sampler_protocol/0::start/3`  :ref:`sampler_protocol/0::stream_diagnostics/2`  :ref:`sampler_protocol/0::summary/2`  :ref:`sampler_protocol/0::valid_chain/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: metropolis_accept/2
+.. _metropolis_hastings_common/0::metropolis_accept/2:
+
+``metropolis_accept/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Accept step of the Metropolis-Hastings algorithm. Succeeds when a proposal with the given log acceptance ratio is accepted, i.e. with probability ``min(1, exp(LogAlpha))``. Always succeeds for non-negative ratios and always fails for ratios below -700.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``metropolis_accept(Random,LogAlpha)``
+| **Mode and number of proofs:**
+|    ``metropolis_accept(+object_identifier,+number)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: target_log_density/3
+.. _metropolis_hastings_common/0::target_log_density/3:
+
+``target_log_density/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Evaluates the log-density of a target at a state. Fails when the target fails or returns the atom ``negative_infinity`` (state outside the support) or when the log-density is not finite.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``target_log_density(Target,State,LogDensity)``
+| **Mode and number of proofs:**
+|    ``target_log_density(+object_identifier,+list(number),-float)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: check_initial_state/3
+.. _metropolis_hastings_common/0::check_initial_state/3:
+
+``check_initial_state/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Evaluates the log-density of a target at an initial state. Throws a ``domain_error(target_support, State)`` error when the state is outside the support of the target.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_initial_state(Target,State,LogDensity)``
+| **Mode and number of proofs:**
+|    ``check_initial_state(+object_identifier,+list(number),-float)`` - ``one_or_error``
+
+
+------------
+
+.. index:: step_scales/3
+.. _metropolis_hastings_common/0::step_scales/3:
+
+``step_scales/3``
+^^^^^^^^^^^^^^^^^
+
+Expands a step size, either a positive number or a list of positive numbers (one per state coordinate), into a list of scales with the given dimension.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``step_scales(StepSize,Dimension,Scales)``
+| **Mode and number of proofs:**
+|    ``step_scales(+nonvar,+positive_integer,-list(positive_number))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``StepSize`` is a list whose length is not the state dimension:
+|        ``domain_error(step_size_dimension,Dimension)``
+
+
+------------
+
+.. index:: valid_step_size/1
+.. _metropolis_hastings_common/0::valid_step_size/1:
+
+``valid_step_size/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+True when the argument is a positive number or a non-empty list of positive numbers.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_step_size(StepSize)``
+| **Mode and number of proofs:**
+|    ``valid_step_size(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: random_walk_propose/5
+.. _metropolis_hastings_common/0::random_walk_propose/5:
+
+``random_walk_propose/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Draws a symmetric random walk proposal by adding independent noise scaled per coordinate. The distribution is one of ``normal``, ``uniform`` (uniform in ``[-Scale, Scale]``), or ``student_t(DegreesOfFreedom)``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``random_walk_propose(Random,Distribution,Scales,State,Proposed)``
+| **Mode and number of proofs:**
+|    ``random_walk_propose(+object_identifier,+compound,+list(positive_number),+list(number),-list(float))`` - ``one``
+
+
+------------
+
+.. index:: valid_proposal_distribution/1
+.. _metropolis_hastings_common/0::valid_proposal_distribution/1:
+
+``valid_proposal_distribution/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+True when the argument is a valid random walk proposal distribution.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_proposal_distribution(Distribution)``
+| **Mode and number of proofs:**
+|    ``valid_proposal_distribution(@term)`` - ``zero_or_one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`sampler_common <sampler_common/0>`, :ref:`target_protocol <target_protocol/0>`, :ref:`proposal_protocol <proposal_protocol/0>`
+

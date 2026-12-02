@@ -14,8 +14,8 @@ List of numbers protocol.
 |    ``logtalk_load(types(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:13:0
-| **Date:** 2026-05-06
+| **Version:** 1:14:0
+| **Date:** 2026-12-02
 
 | **Compilation flags:**
 |    ``static``
@@ -502,6 +502,44 @@ Computes the softmax of a list of floats with the given temperature, returning a
     - ``Temperature > 1.0``: Makes the distribution more uniform.
     - ``Temperature < 1.0``: Makes the distribution more concentrated on the largest values.
     - ``Temperature = 1.0``: Standard softmax behavior.
+
+
+------------
+
+.. index:: log_sum_exp/2
+.. _numberlistp/0::log_sum_exp/2:
+
+``log_sum_exp/2``
+^^^^^^^^^^^^^^^^^
+
+Computes the logarithm of the sum of the exponentials of a list of numbers (log-values) in a numerically stable way. The atom ``negative_infinity`` is accepted as a list element (zero probability mass). Returns the atom ``negative_infinity`` for the empty list or when all elements are ``negative_infinity``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``log_sum_exp(LogValues,LogSum)``
+| **Mode and number of proofs:**
+|    ``log_sum_exp(+list(number),-atomic)`` - ``one``
+
+
+------------
+
+.. index:: log_add_exp/3
+.. _numberlistp/0::log_add_exp/3:
+
+``log_add_exp/3``
+^^^^^^^^^^^^^^^^^
+
+Computes the logarithm of the sum of the exponentials of two log-values in a numerically stable way. Either log-value can be the atom ``negative_infinity`` (zero probability mass).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``log_add_exp(LogValue1,LogValue2,LogSum)``
+| **Mode and number of proofs:**
+|    ``log_add_exp(+atomic,+atomic,-atomic)`` - ``one``
 
 
 ------------

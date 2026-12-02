@@ -176,6 +176,22 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`adaptive_boosting_classifier <adaptive_boosting_classifier_0>`
 
+``library/adaptive_metropolis_sampler/``
+----------------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      adaptive_metropolis_sampler(Target) <adaptive_metropolis_sampler_1>
+      adaptive_metropolis_sampler(Target,Random) <adaptive_metropolis_sampler_2>
+
+.. only:: latex
+
+   * :doc:`adaptive_metropolis_sampler(Target) <adaptive_metropolis_sampler_1>`
+   * :doc:`adaptive_metropolis_sampler(Target,Random) <adaptive_metropolis_sampler_2>`
+
 ``library/agglomerative_clusterer/``
 ------------------------------------
 
@@ -1803,6 +1819,22 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`geospatial <geospatial_0>`
    * :doc:`geospatial_protocol <geospatial_protocol_0>`
+
+``library/gibbs_sampler/``
+--------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      gibbs_sampler(Target) <gibbs_sampler_1>
+      gibbs_sampler(Target,Random) <gibbs_sampler_2>
+
+.. only:: latex
+
+   * :doc:`gibbs_sampler(Target) <gibbs_sampler_1>`
+   * :doc:`gibbs_sampler(Target,Random) <gibbs_sampler_2>`
 
 ``library/git/``
 ----------------
@@ -4092,6 +4124,22 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`meta_compiler <meta_compiler_0>`
 
+``library/metropolis_hastings_sampler/``
+----------------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      metropolis_hastings_sampler(Target) <metropolis_hastings_sampler_1>
+      metropolis_hastings_sampler(Target,Random) <metropolis_hastings_sampler_2>
+
+.. only:: latex
+
+   * :doc:`metropolis_hastings_sampler(Target) <metropolis_hastings_sampler_1>`
+   * :doc:`metropolis_hastings_sampler(Target,Random) <metropolis_hastings_sampler_2>`
+
 ``library/mime_types/``
 -----------------------
 
@@ -5267,6 +5315,36 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`s3_session(HTTPTransport) <s3_session_1>`
    * :doc:`s3_signing <s3_signing_0>`
    * :doc:`s3_xml <s3_xml_0>`
+
+``library/sampling_protocols/``
+-------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      chain_diagnostics <chain_diagnostics_0>
+      chain_diagnostics_protocol <chain_diagnostics_protocol_0>
+      conditional_target_protocol <conditional_target_protocol_0>
+      differentiable_target_protocol <differentiable_target_protocol_0>
+      metropolis_hastings_common <metropolis_hastings_common_0>
+      proposal_protocol <proposal_protocol_0>
+      sampler_common <sampler_common_0>
+      sampler_protocol <sampler_protocol_0>
+      target_protocol <target_protocol_0>
+
+.. only:: latex
+
+   * :doc:`chain_diagnostics <chain_diagnostics_0>`
+   * :doc:`chain_diagnostics_protocol <chain_diagnostics_protocol_0>`
+   * :doc:`conditional_target_protocol <conditional_target_protocol_0>`
+   * :doc:`differentiable_target_protocol <differentiable_target_protocol_0>`
+   * :doc:`metropolis_hastings_common <metropolis_hastings_common_0>`
+   * :doc:`proposal_protocol <proposal_protocol_0>`
+   * :doc:`sampler_common <sampler_common_0>`
+   * :doc:`sampler_protocol <sampler_protocol_0>`
+   * :doc:`target_protocol <target_protocol_0>`
 
 ``library/sat/``
 ----------------

@@ -16,6 +16,15 @@ To load any library (including developer tools, ports, and contributions), use t
 
    adaptive_boosting_classifier <adaptive_boosting_classifier_0>
 
+:ref:`adaptive_metropolis_sampler <library_adaptive_metropolis_sampler>`
+------------------------------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   adaptive_metropolis_sampler(Target) <adaptive_metropolis_sampler_1>
+   adaptive_metropolis_sampler(Target,Random) <adaptive_metropolis_sampler_2>
+
 :ref:`agglomerative_clusterer <library_agglomerative_clusterer>`
 ----------------------------------------------------------------
 
@@ -1065,6 +1074,15 @@ To load any library (including developer tools, ports, and contributions), use t
 
    geospatial <geospatial_0>
    geospatial_protocol <geospatial_protocol_0>
+
+:ref:`gibbs_sampler <library_gibbs_sampler>`
+--------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   gibbs_sampler(Target) <gibbs_sampler_1>
+   gibbs_sampler(Target,Random) <gibbs_sampler_2>
 
 :ref:`git <library_git>`
 ------------------------
@@ -2392,6 +2410,15 @@ To load any library (including developer tools, ports, and contributions), use t
    metagol <metagol_0>
    metagol_example_protocol <metagol_example_protocol_0>
 
+:ref:`metropolis_hastings_sampler <library_metropolis_hastings_sampler>`
+------------------------------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   metropolis_hastings_sampler(Target) <metropolis_hastings_sampler_1>
+   metropolis_hastings_sampler(Target,Random) <metropolis_hastings_sampler_2>
+
 :ref:`mime_types <library_mime_types>`
 --------------------------------------
 
@@ -3103,6 +3130,22 @@ To load any library (including developer tools, ports, and contributions), use t
    s3_session(HTTPTransport) <s3_session_1>
    s3_signing <s3_signing_0>
    s3_xml <s3_xml_0>
+
+:ref:`sampling_protocols <library_sampling_protocols>`
+------------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   chain_diagnostics <chain_diagnostics_0>
+   chain_diagnostics_protocol <chain_diagnostics_protocol_0>
+   conditional_target_protocol <conditional_target_protocol_0>
+   differentiable_target_protocol <differentiable_target_protocol_0>
+   metropolis_hastings_common <metropolis_hastings_common_0>
+   proposal_protocol <proposal_protocol_0>
+   sampler_common <sampler_common_0>
+   sampler_protocol <sampler_protocol_0>
+   target_protocol <target_protocol_0>
 
 :ref:`sarif <library_sarif>`
 ----------------------------

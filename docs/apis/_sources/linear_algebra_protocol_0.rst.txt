@@ -14,8 +14,8 @@ Linear algebra protocol.
 |    ``logtalk_load(linear_algebra(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:1:0
-| **Date:** 2026-10-12
+| **Version:** 2:2:0
+| **Date:** 2026-12-02
 
 | **Compilation flags:**
 |    ``static``
@@ -1656,6 +1656,48 @@ Computes the lower-triangular Cholesky factor of a positive definite numeric mat
 | **Exceptions:**
 |    ``Matrix`` is not numerically positive definite:
 |        ``domain_error(positive_definite_matrix,Matrix)``
+
+
+------------
+
+.. index:: cholesky_update/3
+.. _linear_algebra_protocol/0::cholesky_update/3:
+
+``cholesky_update/3``
+^^^^^^^^^^^^^^^^^^^^^
+
+Computes the lower-triangular Cholesky factor of ``A + v * v^T`` from the lower-triangular Cholesky factor of ``A`` and a vector ``v`` (rank-one update) in quadratic time. Fails if the vector length differs from the factor size.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``cholesky_update(CholeskyFactor,Vector,UpdatedCholeskyFactor)``
+| **Mode and number of proofs:**
+|    ``cholesky_update(+list(list(number)),+list(number),-list(list(float)))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: cholesky_downdate/3
+.. _linear_algebra_protocol/0::cholesky_downdate/3:
+
+``cholesky_downdate/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Computes the lower-triangular Cholesky factor of ``A - v * v^T`` from the lower-triangular Cholesky factor of ``A`` and a vector ``v`` (rank-one downdate) in quadratic time. Fails if the vector length differs from the factor size.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``cholesky_downdate(CholeskyFactor,Vector,DowndatedCholeskyFactor)``
+| **Mode and number of proofs:**
+|    ``cholesky_downdate(+list(list(number)),+list(number),-list(list(float)))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The result of the downdate is not numerically positive definite:
+|        ``domain_error(positive_definite_downdate,Vector)``
 
 
 ------------

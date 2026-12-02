@@ -71,6 +71,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">Libraries</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="overview.html">Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="adaptive_boosting_classifier.html"><code class="docutils literal notranslate"><span class="pre">adaptive_boosting_classifier</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="adaptive_metropolis_sampler.html"><code class="docutils literal notranslate"><span class="pre">adaptive_metropolis_sampler</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="agglomerative_clusterer.html"><code class="docutils literal notranslate"><span class="pre">agglomerative_clusterer</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="amqp.html"><code class="docutils literal notranslate"><span class="pre">amqp</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="anomaly_detection_protocols.html"><code class="docutils literal notranslate"><span class="pre">anomaly_detection_protocols</span></code></a></li>
@@ -161,6 +162,7 @@
 <li class="toctree-l2"><a class="reference internal" href="geohash.html"><code class="docutils literal notranslate"><span class="pre">geohash</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="geojson.html"><code class="docutils literal notranslate"><span class="pre">geojson</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="geospatial.html"><code class="docutils literal notranslate"><span class="pre">geospatial</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="gibbs_sampler.html"><code class="docutils literal notranslate"><span class="pre">gibbs_sampler</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="git.html"><code class="docutils literal notranslate"><span class="pre">git</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="glicko2_periodic_ranker.html"><code class="docutils literal notranslate"><span class="pre">glicko2_periodic_ranker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="glicko2_ranker.html"><code class="docutils literal notranslate"><span class="pre">glicko2_ranker</span></code></a></li>
@@ -273,6 +275,7 @@
 <li class="toctree-l2"><a class="reference internal" href="message_pack.html"><code class="docutils literal notranslate"><span class="pre">message_pack</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="meta.html"><code class="docutils literal notranslate"><span class="pre">meta</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="meta_compiler.html"><code class="docutils literal notranslate"><span class="pre">meta_compiler</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="metropolis_hastings_sampler.html"><code class="docutils literal notranslate"><span class="pre">metropolis_hastings_sampler</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mime_types.html"><code class="docutils literal notranslate"><span class="pre">mime_types</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="minizinc.html"><code class="docutils literal notranslate"><span class="pre">minizinc</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mlp_classifier.html"><code class="docutils literal notranslate"><span class="pre">mlp_classifier</span></code></a></li>
@@ -345,6 +348,7 @@
 <li class="toctree-l2"><a class="reference internal" href="ripple_down_rules.html"><code class="docutils literal notranslate"><span class="pre">ripple_down_rules</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rrelieff_feature_selector.html"><code class="docutils literal notranslate"><span class="pre">rrelieff_feature_selector</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="s3.html"><code class="docutils literal notranslate"><span class="pre">s3</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="sampling_protocols.html"><code class="docutils literal notranslate"><span class="pre">sampling_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sat.html"><code class="docutils literal notranslate"><span class="pre">sat</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="schulze_ranker.html"><code class="docutils literal notranslate"><span class="pre">schulze_ranker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sequential_pattern_mining_protocols.html"><code class="docutils literal notranslate"><span class="pre">sequential_pattern_mining_protocols</span></code></a></li>
@@ -516,7 +520,12 @@ still require substantial runtime and memory.</p>
 <p>Normal, Student’s t, and logistic-normal sampling requires an
 eigendecomposition of the covariance or scale matrix. Batch sampling
 predicates factorize the matrix once and should be preferred when
-generating multiple samples.</p>
+generating multiple samples. When repeatedly sampling from or evaluating
+the same multivariate normal with different means or points (e.g. in
+Markov chain Monte Carlo samplers), compute the factorization once using
+the <code class="docutils literal notranslate"><span class="pre">multivariate_normal_factorization/2-3</span></code> predicates and reuse it
+with the <code class="docutils literal notranslate"><span class="pre">multivariate_normal_from_factorization/3</span></code> and
+<code class="docutils literal notranslate"><span class="pre">multivariate_normal_log_density_from_factorization/4</span></code> predicates.</p>
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>
@@ -531,6 +540,19 @@ source:</p>
 once:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> multivariate_distributions(random(xoshiro128pp))<span class="o">::</span>multivariate_normal_samples(
          <span class="m">5</span>, [<span class="m">0.0</span>, <span class="m">0.0</span>], [[<span class="m">1.0</span>, <span class="m">0.5</span>], [<span class="m">0.5</span>, <span class="m">1.0</span>]], <span class="nv">Samples</span>
+     ).
+</pre></div>
+</div>
+<p>Factorize a covariance matrix once and reuse it to generate samples with
+different means and to compute log-densities:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> multivariate_distributions(random(xoshiro128pp))<span class="o">::</span>multivariate_normal_factorization(
+         [[<span class="m">1.0</span>, <span class="m">0.5</span>], [<span class="m">0.5</span>, <span class="m">1.0</span>]], <span class="nv">Factorization</span>
+     ),
+     multivariate_distributions(random(xoshiro128pp))<span class="o">::</span>multivariate_normal_from_factorization(
+         [<span class="m">0.0</span>, <span class="m">0.0</span>], <span class="nv">Factorization</span>, <span class="nv">Sample</span>
+     ),
+     multivariate_distributions(random(xoshiro128pp))<span class="o">::</span>multivariate_normal_log_density_from_factorization(
+         <span class="nv">Sample</span>, [<span class="m">0.0</span>, <span class="m">0.0</span>], <span class="nv">Factorization</span>, <span class="nv">LogDensity</span>
      ).
 </pre></div>
 </div>

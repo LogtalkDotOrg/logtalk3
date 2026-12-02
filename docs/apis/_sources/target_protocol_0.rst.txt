@@ -1,0 +1,79 @@
+.. index:: single: target_protocol
+.. _target_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``target_protocol``
+===================
+
+Protocol for target distributions of Markov chain Monte Carlo samplers. A state is a non-empty list of numbers.
+
+| **Availability:** 
+|    ``logtalk_load(sampling_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-02
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: log_density/2
+.. _target_protocol/0::log_density/2:
+
+``log_density/2``
+^^^^^^^^^^^^^^^^^
+
+Computes the logarithm of the (possibly unnormalized) target density at a state. Fails or returns the atom ``negative_infinity`` for states outside the support of the target; samplers reject proposals in both cases.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``log_density(State,LogDensity)``
+| **Mode and number of proofs:**
+|    ``log_density(+list(number),-number)`` - ``zero_or_one``
+|    ``log_density(+list(number),-atom)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`differentiable_target_protocol <differentiable_target_protocol/0>`, :ref:`conditional_target_protocol <conditional_target_protocol/0>`, :ref:`proposal_protocol <proposal_protocol/0>`, :ref:`sampler_protocol <sampler_protocol/0>`
+

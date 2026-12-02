@@ -1,0 +1,97 @@
+.. index:: single: conditional_target_protocol
+.. _conditional_target_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``conditional_target_protocol``
+===============================
+
+Protocol for target distributions of Gibbs samplers providing blocks of state coordinates and exact sampling from the full conditional distribution of a block given the remaining coordinates. Targets that also implement the ``target_protocol`` protocol can additionally be used with Metropolis-within-Gibbs updates.
+
+| **Availability:** 
+|    ``logtalk_load(sampling_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-02
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: blocks/1
+.. _conditional_target_protocol/0::blocks/1:
+
+``blocks/1``
+^^^^^^^^^^^^
+
+Returns the default blocks of state coordinates (as lists of 1-based indexes) to be updated together. Fails when the target doesn't define blocks, in which case samplers update each coordinate individually.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``blocks(Blocks)``
+| **Mode and number of proofs:**
+|    ``blocks(-list(list(positive_integer)))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: sample_conditional/4
+.. _conditional_target_protocol/0::sample_conditional/4:
+
+``sample_conditional/4``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Draws new values for the coordinates in a block from their full conditional distribution given the remaining coordinates of the current state. The random number generator object (which implements the ``sampling_protocol`` protocol) must be used for all random draws. The new values are returned in the same order as the block indexes. Fails when the target cannot sample exactly from the conditional distribution of the block.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sample_conditional(Block,State,Random,Values)``
+| **Mode and number of proofs:**
+|    ``sample_conditional(+list(positive_integer),+list(number),+object_identifier,-list(number))`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`target_protocol <target_protocol/0>`, :ref:`sampler_protocol <sampler_protocol/0>`
+

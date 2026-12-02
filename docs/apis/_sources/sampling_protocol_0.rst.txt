@@ -14,8 +14,8 @@ Predicates for sampling probability distributions.
 |    ``logtalk_load(random(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-08-10
+| **Version:** 1:2:0
+| **Date:** 2026-12-02
 
 | **Compilation flags:**
 |    ``static``
@@ -243,6 +243,25 @@ Returns a Bernoulli distributed random value.
 |    ``bernoulli(Probability,Value)``
 | **Mode and number of proofs:**
 |    ``bernoulli(+probability,-non_negative_integer)`` - ``one``
+
+
+------------
+
+.. index:: categorical/2
+.. _sampling_protocol/0::categorical/2:
+
+``categorical/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the 1-based index of a categorical distributed random value given a list of non-negative (not necessarily normalized) weights. The probability of returning index ``I`` is the ``I``-th weight divided by the sum of all weights. Indexes of zero weights are never returned. Fails if the list is empty, contains an element that is not a non-negative number, or if all weights are zero.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``categorical(Weights,Index)``
+| **Mode and number of proofs:**
+|    ``categorical(+list(non_negative_number),-positive_integer)`` - ``zero_or_one``
 
 
 ------------
