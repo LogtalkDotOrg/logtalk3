@@ -211,6 +211,11 @@ Several test targets with known analytic properties are included in the
 - ``standard_normal_target.lgt`` - standard normal target of any
   dimension with gradient and exact conditionals.
 
+- ``scaled_normal_target.lgt`` - trivariate normal target with
+  independent coordinates and widely different standard deviations (0.1,
+  1.0, and 10.0) with gradient; used to test step size and diagonal mass
+  matrix adaptation.
+
 - ``correlated_normal_target.lgt`` - bivariate normal target with
   correlation 0.9 with gradient and exact conditionals for the blocks
   ``[1]``, ``[2]``, and ``[1,2]``.

@@ -623,6 +623,19 @@
 		standard_normal_target::log_density([1.0, 2.0], LogDensity),
 		standard_normal_target::log_density_gradient([1.0, 2.0], Gradient).
 
+	test(scaled_normal_target_01, deterministic(StandardDeviations == [0.1, 1.0, 10.0])) :-
+		scaled_normal_target::standard_deviations(StandardDeviations).
+
+	test(scaled_normal_target_02, deterministic((LogDensity =~= -2.625, Gradient =~= [-10.0, -2.0, -0.05]))) :-
+		scaled_normal_target::log_density([0.1, 2.0, 5.0], LogDensity),
+		scaled_normal_target::log_density_gradient([0.1, 2.0, 5.0], Gradient).
+
+	test(scaled_normal_target_03, deterministic(LogDensity =~= 0.0)) :-
+		scaled_normal_target::log_density([0.0, 0.0, 0.0], LogDensity).
+
+	test(scaled_normal_target_04, false) :-
+		scaled_normal_target::log_density([0.0, 0.0], _).
+
 	test(correlated_normal_target_01, deterministic(LogDensity =~= 0.0)) :-
 		correlated_normal_target::log_density([0.0, 0.0], LogDensity).
 
@@ -696,6 +709,7 @@
 	% auxiliary predicates
 
 	differentiable_point(standard_normal_target, [0.7, -1.3, 2.1]).
+	differentiable_point(scaled_normal_target, [0.05, -1.3, 8.0]).
 	differentiable_point(correlated_normal_target, [0.4, -0.8]).
 	differentiable_point(banana_target, [1.5, 0.3]).
 	differentiable_point(funnel_target, [-0.6, 0.9]).

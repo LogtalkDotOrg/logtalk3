@@ -644,6 +644,10 @@ a probability, for adaptation schemes). The
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">standard_normal_target.lgt</span></code> - standard normal target of any
 dimension with gradient and exact conditionals.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scaled_normal_target.lgt</span></code> - trivariate normal target with
+independent coordinates and widely different standard deviations (0.1,
+1.0, and 10.0) with gradient; used to test step size and diagonal mass
+matrix adaptation.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">correlated_normal_target.lgt</span></code> - bivariate normal target with
 correlation 0.9 with gradient and exact conditionals for the blocks
 <code class="docutils literal notranslate"><span class="pre">[1]</span></code>, <code class="docutils literal notranslate"><span class="pre">[2]</span></code>, and <code class="docutils literal notranslate"><span class="pre">[1,2]</span></code>.</p></li>

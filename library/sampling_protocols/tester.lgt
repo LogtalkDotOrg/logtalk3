@@ -44,6 +44,7 @@
 	]),
 	logtalk_load([
 		'test_targets/standard_normal_target',
+		'test_targets/scaled_normal_target',
 		'test_targets/correlated_normal_target',
 		'test_targets/gaussian_mixture_target',
 		'test_targets/banana_target',
