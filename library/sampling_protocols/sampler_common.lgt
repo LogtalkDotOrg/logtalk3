@@ -1,0 +1,323 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  This file is part of Logtalk <https://logtalk.org/>
+%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-License-Identifier: Apache-2.0
+%
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+:- category(sampler_common,
+	implements(sampler_protocol),
+	extends(options)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-02,
+		comment is 'Shared predicates for Markov chain Monte Carlo samplers: option handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.',
+		remarks is [
+			'Kernel' - 'A kernel is an opaque term created by ``kernel_start/3`` and advanced by ``kernel_step/5``. It must keep track of the current state and of the number of accepted and attempted proposals.',
+			'Sampler-specific options' - 'Samplers define their own options using the ``sampler_default_option/1`` and ``sampler_valid_option/1`` predicates.'
+		],
+		see_also is [sampler_protocol, chain_diagnostics]
+	]).
+
+	:- protected(kernel_start/3).
+	:- mode(kernel_start(+list(compound), +list(number), -compound), one_or_error).
+	:- info(kernel_start/3, [
+		comment is 'Creates the initial kernel for an initial state. Throws an error if the initial state is not valid for the target.',
+		argnames is ['Options', 'State', 'Kernel']
+	]).
+
+	:- protected(kernel_step/5).
+	:- mode(kernel_step(+list(compound), +positive_integer, +atom, +compound, -compound), one).
+	:- info(kernel_step/5, [
+		comment is 'Advances a kernel by one iteration. The iteration is a 1-based counter and the phase is either ``burn_in`` or ``sampling``.',
+		argnames is ['Options', 'Iteration', 'Phase', 'Kernel0', 'Kernel']
+	]).
+
+	:- protected(kernel_state/2).
+	:- mode(kernel_state(+compound, -list(number)), one).
+	:- info(kernel_state/2, [
+		comment is 'Returns the current state of a kernel.',
+		argnames is ['Kernel', 'State']
+	]).
+
+	:- protected(kernel_counts/3).
+	:- mode(kernel_counts(+compound, -non_negative_integer, -non_negative_integer), one).
+	:- info(kernel_counts/3, [
+		comment is 'Returns the number of accepted and attempted proposals so far.',
+		argnames is ['Kernel', 'Accepted', 'Proposals']
+	]).
+
+	:- protected(kernel_diagnostics/2).
+	:- mode(kernel_diagnostics(+compound, -list(compound)), one).
+	:- info(kernel_diagnostics/2, [
+		comment is 'Returns the sampler-specific diagnostics of a kernel. Must include a ``sampler(Name)`` term.',
+		argnames is ['Kernel', 'Diagnostics']
+	]).
+
+	:- protected(random_generator/1).
+	:- mode(random_generator(-object_identifier), one).
+	:- info(random_generator/1, [
+		comment is 'Returns the random number generator object used by the sampler.',
+		argnames is ['Random']
+	]).
+
+	:- protected(sampler_default_option/1).
+	:- mode(sampler_default_option(?compound), zero_or_more).
+	:- info(sampler_default_option/1, [
+		comment is 'Enumerates the default values of the sampler-specific options.',
+		argnames is ['Option']
+	]).
+
+	:- protected(sampler_valid_option/1).
+	:- mode(sampler_valid_option(@compound), zero_or_one).
+	:- info(sampler_valid_option/1, [
+		comment is 'True when the argument is a valid sampler-specific option.',
+		argnames is ['Option']
+	]).
+
+	:- uses(format, [
+		format/2, format/3
+	]).
+
+	:- uses(list, [
+		length/2, member/2, memberchk/2, reverse/2
+	]).
+
+	:- uses(type, [
+		check/3, valid/2
+	]).
+
+	sample(InitialState, Chain) :-
+		sample(InitialState, Chain, []).
+
+	sample(InitialState, Chain, UserOptions) :-
+		^^check_options(UserOptions),
+		^^merge_options(UserOptions, Options),
+		check_state(InitialState),
+		seed_generator(Options),
+		run_chain(InitialState, Options, Chain).
+
+	sample_chains(InitialStates, Chains, UserOptions) :-
+		^^check_options(UserOptions),
+		^^merge_options(UserOptions, Options),
+		context(Context),
+		check(list(list(number)), InitialStates, Context),
+		check_states(InitialStates),
+		seed_generator(Options),
+		run_chains(InitialStates, Options, Chains).
+
+	run_chains([], _, []).
+	run_chains([InitialState| InitialStates], Options, [Chain| Chains]) :-
+		run_chain(InitialState, Options, Chain),
+		run_chains(InitialStates, Options, Chains).
+
+	check_states([]).
+	check_states([State| States]) :-
+		check_state(State),
+		check_states(States).
+
+	check_state(State) :-
+		context(Context),
+		check(list(number), State, Context),
+		(	State == [] ->
+			domain_error(non_empty_list, State)
+		;	true
+		).
+
+	seed_generator(Options) :-
+		(	^^option(seed(Seed), Options) ->
+			::random_generator(Random),
+			Random::randomize(Seed)
+		;	true
+		).
+
+	run_chain(InitialState, Options, chain(Samples, Options, Diagnostics)) :-
+		^^option(samples(Count), Options),
+		^^option(burn_in(BurnIn), Options),
+		^^option(thinning(Thinning), Options),
+		::kernel_start(Options, InitialState, Kernel0),
+		iterate(BurnIn, burn_in, Options, 0, Kernel0, Iteration1, Kernel1),
+		::kernel_counts(Kernel1, Accepted0, Proposals0),
+		collect(Count, Thinning, Options, Iteration1, Kernel1, Kernel, [], ReversedSamples),
+		reverse(ReversedSamples, Samples),
+		::kernel_counts(Kernel, Accepted, Proposals),
+		::kernel_state(Kernel, FinalState),
+		::kernel_diagnostics(Kernel, KernelDiagnostics),
+		acceptance_rate(Accepted0, Proposals0, Accepted, Proposals, Rate),
+		length(InitialState, Dimension),
+		Diagnostics = [
+			dimension(Dimension),
+			samples(Count),
+			burn_in(BurnIn),
+			thinning(Thinning),
+			acceptance_rate(Rate),
+			final_state(FinalState)
+			| KernelDiagnostics
+		].
+
+	acceptance_rate(Accepted0, Proposals0, Accepted, Proposals, Rate) :-
+		Attempted is Proposals - Proposals0,
+		(	Attempted > 0 ->
+			Rate is float(Accepted - Accepted0) / Attempted
+		;	Rate = 0.0
+		).
+
+	iterate(0, _, _, Iteration, Kernel, Iteration, Kernel) :-
+		!.
+	iterate(Count, Phase, Options, Iteration0, Kernel0, Iteration, Kernel) :-
+		Iteration1 is Iteration0 + 1,
+		::kernel_step(Options, Iteration1, Phase, Kernel0, Kernel1),
+		Remaining is Count - 1,
+		iterate(Remaining, Phase, Options, Iteration1, Kernel1, Iteration, Kernel).
+
+	collect(0, _, _, _, Kernel, Kernel, Samples, Samples) :-
+		!.
+	collect(Count, Thinning, Options, Iteration0, Kernel0, Kernel, Samples0, Samples) :-
+		iterate(Thinning, sampling, Options, Iteration0, Kernel0, Iteration, Kernel1),
+		::kernel_state(Kernel1, State),
+		Remaining is Count - 1,
+		collect(Remaining, Thinning, Options, Iteration, Kernel1, Kernel, [State| Samples0], Samples).
+
+	start(InitialState, UserOptions, stream(Options, Iteration, Kernel, Accepted, Proposals)) :-
+		^^check_options(UserOptions),
+		^^merge_options(UserOptions, Options),
+		check_state(InitialState),
+		seed_generator(Options),
+		^^option(burn_in(BurnIn), Options),
+		::kernel_start(Options, InitialState, Kernel0),
+		iterate(BurnIn, burn_in, Options, 0, Kernel0, Iteration, Kernel),
+		::kernel_counts(Kernel, Accepted, Proposals).
+
+	next_sample(stream(Options, Iteration0, Kernel0, Accepted, Proposals), stream(Options, Iteration, Kernel, Accepted, Proposals), Sample) :-
+		^^option(thinning(Thinning), Options),
+		iterate(Thinning, sampling, Options, Iteration0, Kernel0, Iteration, Kernel),
+		::kernel_state(Kernel, Sample).
+
+	stream_diagnostics(stream(Options, Iteration, Kernel, Accepted0, Proposals0), Diagnostics) :-
+		::kernel_counts(Kernel, Accepted, Proposals),
+		::kernel_state(Kernel, State),
+		::kernel_diagnostics(Kernel, KernelDiagnostics),
+		acceptance_rate(Accepted0, Proposals0, Accepted, Proposals, Rate),
+		^^option(burn_in(BurnIn), Options),
+		SamplingIterations is Iteration - BurnIn,
+		Diagnostics = [
+			iterations(Iteration),
+			sampling_iterations(SamplingIterations),
+			acceptance_rate(Rate),
+			final_state(State)
+			| KernelDiagnostics
+		].
+
+	samples(chain(Samples, _, _), Samples).
+
+	diagnostics(chain(_, _, Diagnostics), Diagnostics).
+
+	diagnostic(chain(_, _, Diagnostics), Diagnostic) :-
+		member(Diagnostic, Diagnostics).
+
+	acceptance_rate(chain(_, _, Diagnostics), Rate) :-
+		memberchk(acceptance_rate(Rate), Diagnostics).
+
+	chain_options(chain(_, Options, _), Options).
+
+	check_chain(Chain) :-
+		(	var(Chain) ->
+			instantiation_error
+		;	valid_chain_term(Chain) ->
+			true
+		;	domain_error(chain, Chain)
+		).
+
+	valid_chain(Chain) :-
+		nonvar(Chain),
+		valid_chain_term(Chain).
+
+	valid_chain_term(chain(Samples, Options, Diagnostics)) :-
+		valid(list(list(number)), Samples),
+		Samples = [State| _],
+		length(State, Dimension),
+		Dimension > 0,
+		valid_samples_dimension(Samples, Dimension),
+		valid(list(compound), Options),
+		catch(::check_options(Options), _, fail),
+		valid(list(compound), Diagnostics),
+		memberchk(sampler(_), Diagnostics),
+		memberchk(dimension(Dimension), Diagnostics),
+		memberchk(acceptance_rate(Rate), Diagnostics),
+		float(Rate).
+
+	valid_samples_dimension([], _).
+	valid_samples_dimension([State| States], Dimension) :-
+		length(State, Dimension),
+		valid_samples_dimension(States, Dimension).
+
+	summary(chain(Samples, _, _), Summary) :-
+		chain_diagnostics::summary(Samples, Summary).
+
+	export_to_clauses(Chain, Functor, [Clause]) :-
+		Chain =.. [_| Arguments],
+		Clause =.. [Functor| Arguments].
+
+	export_to_file(Chain, Functor, File) :-
+		export_to_clauses(Chain, Functor, [Clause]),
+		open(File, write, Stream),
+		format(Stream, '% Markov chain Monte Carlo chain exported by ~q~n', [Functor]),
+		write_canonical(Stream, Clause),
+		write(Stream, '.'),
+		nl(Stream),
+		close(Stream).
+
+	print_chain(Chain) :-
+		check_chain(Chain),
+		Chain = chain(_, Options, Diagnostics),
+		format('Markov chain Monte Carlo chain~n', []),
+		format('==============================~n~n', []),
+		format('Options: ~w~n~n', [Options]),
+		format('Diagnostics: ~w~n~n', [Diagnostics]),
+		format('Posterior summary (coordinate, mean, standard deviation, ESS, MCSE):~n', []),
+		summary(Chain, Summary),
+		print_summary(Summary).
+
+	print_summary([]).
+	print_summary([summary(Index, Mean, StandardDeviation, ESS, MCSE)| Summary]) :-
+		format('~w: ~6f ~6f ~1f ~6f~n', [Index, Mean, StandardDeviation, ESS, MCSE]),
+		print_summary(Summary).
+
+	default_option(samples(1000)).
+	default_option(burn_in(500)).
+	default_option(thinning(1)).
+	default_option(Option) :-
+		::sampler_default_option(Option).
+
+	valid_option(samples(Count)) :-
+		integer(Count),
+		Count >= 1.
+	valid_option(burn_in(Count)) :-
+		integer(Count),
+		Count >= 0.
+	valid_option(thinning(Count)) :-
+		integer(Count),
+		Count >= 1.
+	valid_option(seed(Seed)) :-
+		integer(Seed),
+		Seed >= 1.
+	valid_option(Option) :-
+		::sampler_valid_option(Option).
+
+:- end_category.
