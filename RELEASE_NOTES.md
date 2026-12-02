@@ -64,6 +64,11 @@ HiGHS, and SCIP solvers via their CLI interface.
 * ADDED: New `process::quote/3` library predicate for quoting a process
 argument for safe use.
 
+* ADDED: New `numberlist::log_sum_exp/2` and `numberlist::log_add_exp/3`
+library predicates for numerically stable log-domain sums. The
+`gaussian_mixture_clusterer` and `multivariate_distributions` libraries now
+use them instead of private implementations.
+
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are
 advertised by `tools/list` responses.

@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:26:0,
+		version is 0:27:0,
 		author is 'Paulo Moura',
-		date is 2026-05-13,
+		date is 2026-12-02,
 		comment is 'Unit tests for the "types" library.'
 	]).
 
@@ -440,6 +440,43 @@
 	test(numberlist_softmax_2_04, true(Sum =~= 1.0)) :-
 		numberlist::softmax([1001.0,1002.0,1003.0,1004.0], Softmax),
 		numberlist::sum(Softmax, Sum).
+
+	test(numberlist_log_sum_exp_2_01, true(LogSum == negative_infinity)) :-
+		numberlist::log_sum_exp([], LogSum).
+
+	test(numberlist_log_sum_exp_2_02, true(LogSum == negative_infinity)) :-
+		numberlist::log_sum_exp([negative_infinity, negative_infinity], LogSum).
+
+	test(numberlist_log_sum_exp_2_03, true(LogSum =~= 2.0)) :-
+		numberlist::log_sum_exp([2.0], LogSum).
+
+	test(numberlist_log_sum_exp_2_04, true(LogSum =~= 1.3862943611198906)) :-
+		numberlist::log_sum_exp([0.0, 0.0, 0.0, 0.0], LogSum).
+
+	test(numberlist_log_sum_exp_2_05, true(LogSum =~= 1000.4076059644443)) :-
+		numberlist::log_sum_exp([1000.0, 999.0, 998.0], LogSum).
+
+	test(numberlist_log_sum_exp_2_06, true(LogSum =~= -999.5923940355557)) :-
+		numberlist::log_sum_exp([-1000.0, -1001.0, -1002.0], LogSum).
+
+	test(numberlist_log_sum_exp_2_07, true(LogSum =~= 0.6931471805599453)) :-
+		numberlist::log_sum_exp([negative_infinity, 0.0, negative_infinity, 0.0], LogSum).
+
+	test(numberlist_log_add_exp_3_01, true(LogSum =~= 3.0)) :-
+		numberlist::log_add_exp(negative_infinity, 3.0, LogSum).
+
+	test(numberlist_log_add_exp_3_02, true(LogSum =~= 3.0)) :-
+		numberlist::log_add_exp(3.0, negative_infinity, LogSum).
+
+	test(numberlist_log_add_exp_3_03, true(LogSum == negative_infinity)) :-
+		numberlist::log_add_exp(negative_infinity, negative_infinity, LogSum).
+
+	test(numberlist_log_add_exp_3_04, true(LogSum =~= 0.6931471805599453)) :-
+		numberlist::log_add_exp(0.0, 0.0, LogSum).
+
+	test(numberlist_log_add_exp_3_05, true(LogSum1 =~= LogSum2)) :-
+		numberlist::log_add_exp(-2.0, 5.0, LogSum1),
+		numberlist::log_add_exp(5.0, -2.0, LogSum2).
 
 	test(numberlist_softmax_3_01, true(Softmax =~= [0.002144008783584634, 0.015842201178506925, 0.11705891323853292, 0.8649548767993755])) :-
 		numberlist::softmax([1.0,2.0,3.0,4.0], 0.5, Softmax).

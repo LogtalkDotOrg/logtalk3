@@ -22,9 +22,9 @@
 :- protocol(numberlistp).
 
 	:- info([
-		version is 1:13:0,
+		version is 1:14:0,
 		author is 'Paulo Moura',
-		date is 2026-05-06,
+		date is 2026-12-02,
 		comment is 'List of numbers protocol.',
 		see_also is [numberlist, listp, varlistp]
 	]).
@@ -206,6 +206,20 @@
 			'``Temperature < 1.0``' - 'Makes the distribution more concentrated on the largest values.',
 			'``Temperature = 1.0``' - 'Standard softmax behavior.'
 		]
+	]).
+
+	:- public(log_sum_exp/2).
+	:- mode(log_sum_exp(+list(number), -atomic), one).
+	:- info(log_sum_exp/2, [
+		comment is 'Computes the logarithm of the sum of the exponentials of a list of numbers (log-values) in a numerically stable way. The atom ``negative_infinity`` is accepted as a list element (zero probability mass). Returns the atom ``negative_infinity`` for the empty list or when all elements are ``negative_infinity``.',
+		argnames is ['LogValues', 'LogSum']
+	]).
+
+	:- public(log_add_exp/3).
+	:- mode(log_add_exp(+atomic, +atomic, -atomic), one).
+	:- info(log_add_exp/3, [
+		comment is 'Computes the logarithm of the sum of the exponentials of two log-values in a numerically stable way. Either log-value can be the atom ``negative_infinity`` (zero probability mass).',
+		argnames is ['LogValue1', 'LogValue2', 'LogSum']
 	]).
 
 	:- public(linear_regression/4).

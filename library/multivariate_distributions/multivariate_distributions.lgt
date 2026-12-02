@@ -23,9 +23,9 @@
 	implements(multivariate_distributions_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-08-12,
+		date is 2026-12-02,
 		comment is 'Multivariate probability distributions using an injected random source.',
 		parameters is [
 			'Random' - 'An object implementing the ``sampling_protocol`` protocol.'
@@ -51,7 +51,7 @@
 	]).
 
 	:- uses(numberlist, [
-		sum/2
+		log_add_exp/3, sum/2
 	]).
 
 	:- uses(type, [
@@ -627,20 +627,10 @@
 		abs(LogProbability1 - LogProbability2) =< Scale * 1.0e-12.
 
 	accumulate_to_quantile([LogProbability-Counts| Pairs], LogTarget, LogCumulativeMass0, Quantile) :-
-		log_sum_exp(LogCumulativeMass0, LogProbability, LogCumulativeMass),
+		log_add_exp(LogCumulativeMass0, LogProbability, LogCumulativeMass),
 		(	LogCumulativeMass >= LogTarget ->
 			Quantile = Counts
 		;	accumulate_to_quantile(Pairs, LogTarget, LogCumulativeMass, Quantile)
-		).
-
-	log_sum_exp(negative_infinity, LogValue, LogValue) :-
-		!.
-	log_sum_exp(LogValue, negative_infinity, LogValue) :-
-		!.
-	log_sum_exp(LogValue1, LogValue2, LogSum) :-
-		(	LogValue1 >= LogValue2 ->
-			LogSum is LogValue1 + log(1.0 + exp(LogValue2 - LogValue1))
-		;	LogSum is LogValue2 + log(1.0 + exp(LogValue1 - LogValue2))
 		).
 
 	check_multinomial_composition_count(Trials, Categories) :-

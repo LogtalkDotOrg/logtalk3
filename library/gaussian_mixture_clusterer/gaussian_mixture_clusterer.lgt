@@ -23,9 +23,9 @@
 	imports(clusterer_common)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-11-19,
+		date is 2026-12-02,
 		comment is 'Gaussian mixture model clusterer for continuous datasets. Learns from a dataset object implementing the ``clustering_dataset_protocol`` protocol and returns a clusterer term that can be used for assigning new instances to clusters and exported as predicate clauses.',
 		see_also is [clusterer_protocol, clustering_dataset_protocol, kmeans_clusterer]
 	]).
@@ -46,7 +46,7 @@
 	]).
 
 	:- uses(numberlist, [
-		rescale/3, sum/2
+		log_add_exp/3, rescale/3, sum/2
 	]).
 
 	:- uses(population, [
@@ -273,7 +273,7 @@
 	row_log_scores_summary(Features, [Component| Components], [Weight| Weights], Index, BestLogScore0, BestCluster0, LogSumExp0, [LogScore| LogScores], LogLikelihood, BestCluster) :-
 		component_log_score(Features, Component, Weight, LogScore),
 		update_best_component(Index, LogScore, BestLogScore0, BestCluster0, BestLogScore1, BestCluster1),
-		log_sum_exp(LogSumExp0, LogScore, LogSumExp1),
+		log_add_exp(LogSumExp0, LogScore, LogSumExp1),
 		NextIndex is Index + 1,
 		row_log_scores_summary(Features, Components, Weights, NextIndex, BestLogScore1, BestCluster1, LogSumExp1, LogScores, LogLikelihood, BestCluster).
 
@@ -286,7 +286,7 @@
 	row_log_score_summary(Features, [Component| Components], [Weight| Weights], Index, BestLogScore0, BestCluster0, LogSumExp0, LogLikelihood, BestCluster) :-
 		component_log_score(Features, Component, Weight, LogScore),
 		update_best_component(Index, LogScore, BestLogScore0, BestCluster0, BestLogScore1, BestCluster1),
-		log_sum_exp(LogSumExp0, LogScore, LogSumExp1),
+		log_add_exp(LogSumExp0, LogScore, LogSumExp1),
 		NextIndex is Index + 1,
 		row_log_score_summary(Features, Components, Weights, NextIndex, BestLogScore1, BestCluster1, LogSumExp1, LogLikelihood, BestCluster).
 
@@ -294,12 +294,6 @@
 		LogScore > BestLogScore0,
 		!.
 	update_best_component(_Index, _LogScore, BestLogScore, BestCluster, BestLogScore, BestCluster).
-
-	log_sum_exp(LogSumExp0, LogScore, LogSumExp) :-
-		(	LogScore > LogSumExp0 ->
-			LogSumExp is LogScore + log(1.0 + exp(LogSumExp0 - LogScore))
-		;	LogSumExp is LogSumExp0 + log(1.0 + exp(LogScore - LogSumExp0))
-		).
 
 	normalize_log_scores([], _LogLikelihood, []).
 	normalize_log_scores([LogScore| LogScores], LogLikelihood, [Responsibility| Responsibilities]) :-

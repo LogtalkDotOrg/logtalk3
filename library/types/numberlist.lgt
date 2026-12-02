@@ -24,9 +24,9 @@
 	extends(list)).
 
 	:- info([
-		version is 1:20:0,
+		version is 1:21:0,
 		author is 'Paulo Moura',
-		date is 2026-05-06,
+		date is 2026-12-02,
 		comment is 'List of numbers predicates.',
 		see_also is [list, list(_), varlist, difflist]
 	]).
@@ -312,6 +312,26 @@
 	softmax_exps_softmax([E| Es], Sum, [Y| Ys]) :-
 		Y is float(E / Sum),
 		softmax_exps_softmax(Es, Sum, Ys).
+
+	log_sum_exp([], negative_infinity) :-
+		!.
+	log_sum_exp([LogValue| LogValues], LogSum) :-
+		log_sum_exp(LogValues, LogValue, LogSum).
+
+	log_sum_exp([], LogSum, LogSum).
+	log_sum_exp([LogValue| LogValues], LogSum0, LogSum) :-
+		log_add_exp(LogSum0, LogValue, LogSum1),
+		log_sum_exp(LogValues, LogSum1, LogSum).
+
+	log_add_exp(negative_infinity, LogValue, LogValue) :-
+		!.
+	log_add_exp(LogValue, negative_infinity, LogValue) :-
+		!.
+	log_add_exp(LogValue1, LogValue2, LogSum) :-
+		(	LogValue1 >= LogValue2 ->
+			LogSum is LogValue1 + log(1.0 + exp(LogValue2 - LogValue1))
+		;	LogSum is LogValue2 + log(1.0 + exp(LogValue1 - LogValue2))
+		).
 
 	linear_regression([X1| Xs], [Y1| Ys], Slope, Intercept) :-
 		SumXX0 is X1 * X1,
