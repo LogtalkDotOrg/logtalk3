@@ -537,11 +537,76 @@ and <code class="docutils literal notranslate"><span class="pre">fast_random(_)<
 <section id="diagnostics">
 <h2>Diagnostics<a class="headerlink" href="#diagnostics" title="Link to this heading"></a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">chain_diagnostics</span></code> object implements the
-<code class="docutils literal notranslate"><span class="pre">chain_diagnostics_protocol</span></code> protocol and provides the effective
-sample size (Geyer’s initial positive sequence estimator), the Monte
-Carlo standard error, the split R-hat convergence diagnostic for
-multiple chains, and per-coordinate summaries. Means, variances, and
-autocorrelations are computed using the <code class="docutils literal notranslate"><span class="pre">statistics</span></code> library.</p>
+<code class="docutils literal notranslate"><span class="pre">chain_diagnostics_protocol</span></code> protocol. Means, variances,
+autocovariances, and ranks are computed using the <code class="docutils literal notranslate"><span class="pre">statistics</span></code> library
+and normal quantiles using the <code class="docutils literal notranslate"><span class="pre">univariate_distributions</span></code> library. A
+<em>series</em> is the list of draws of a single coordinate (use
+<code class="docutils literal notranslate"><span class="pre">dimension_values/3</span></code> to extract it from a list of samples, e.g. to
+plot a trace); the <code class="docutils literal notranslate"><span class="pre">*_hats/2</span></code> variants take the samples of each chain
+(lists of states) and return one value per coordinate.</p>
+<p>Single chain diagnostics:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">effective_sample_size/2</span></code> - Geyer’s initial positive sequence
+estimator of the integrated autocorrelation time.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mcse/2</span></code> - Monte Carlo standard error of the mean.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">summary/2</span></code> - per-coordinate mean, standard deviation, effective
+sample size, and Monte Carlo standard error.</p></li>
+</ul>
+<p>Multiple chain diagnostics (the chains are truncated to the length of
+the shortest one):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">effective_sample_size_chains/2</span></code> - pooled effective sample size
+using the multiple-chain estimator of Vehtari et al. (2021) as
+implemented in Stan. It combines the within-chain autocovariances with
+the between-chain variance, so chains stuck in different regions yield
+a small value even when each chain mixes well locally. For a single
+chain it is close to, but not identical to,
+<code class="docutils literal notranslate"><span class="pre">effective_sample_size/2</span></code>. Requires at least four draws per chain.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r_hat/2</span></code> and <code class="docutils literal notranslate"><span class="pre">r_hats/2</span></code> - classic Gelman-Rubin potential scale
+reduction factor. Requires at least two chains and two draws per
+chain. It cannot detect trends within a chain; prefer the split
+variants.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">split_r_hat/2</span></code> and <code class="docutils literal notranslate"><span class="pre">split_r_hats/2</span></code> - split R-hat; each chain is
+split in two halves that are treated as separate chains, which also
+detects non-stationary chains and works with a single chain. Requires
+at least four draws per chain.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rank_normalized_split_r_hat/2</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rank_normalized_split_r_hats/2</span></code> - rank-normalized split R-hat of
+Vehtari et al. (2021). The pooled draws are replaced by normal scores
+of their average ranks and the maximum of the split R-hat of the
+scores (location differences) and of the split R-hat of the scores of
+the draws folded around the median (scale and tail differences) is
+returned. Being rank-based, it is invariant under monotone
+transformations and well defined for heavy-tailed targets. Requires at
+least four draws per chain. This is the recommended convergence check:
+values below <code class="docutils literal notranslate"><span class="pre">1.01</span></code> are recommended and values above <code class="docutils literal notranslate"><span class="pre">1.1</span></code>
+indicate that the chains have not converged.</p></li>
+</ul>
+<p>When the within-chain variance is zero but the chain means differ (e.g.
+chains stuck at different points), the R-hat predicates return the atom
+<code class="docutils literal notranslate"><span class="pre">positive_infinity</span></code>; when all the draws are equal, they return <code class="docutils literal notranslate"><span class="pre">1.0</span></code>
+and the effective sample size is <code class="docutils literal notranslate"><span class="pre">1.0</span></code>. The autocorrelations of a
+series, e.g. for autocorrelation plots, can be computed using the
+<code class="docutils literal notranslate"><span class="pre">autocorrelations/3</span></code> predicate of the <code class="docutils literal notranslate"><span class="pre">statistics</span></code> library.</p>
+<p>Typical usage with several chains started from over-dispersed initial
+states:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="nv">Sampler</span><span class="o">::</span>sample_chains([[<span class="o">-</span><span class="m">5.0</span>], [<span class="m">0.0</span>], [<span class="m">5.0</span>]], <span class="nv">Chains</span>, [samples(<span class="m">500</span>)]),
+     <span class="k">findall</span>(
+         <span class="nv">Samples</span>,
+         (list<span class="o">::</span>member(<span class="nv">Chain</span>, <span class="nv">Chains</span>), <span class="nv">Sampler</span><span class="o">::</span>samples(<span class="nv">Chain</span>, <span class="nv">Samples</span>)),
+         <span class="nv">ChainsSamples</span>
+     ),
+     chain_diagnostics<span class="o">::</span>rank_normalized_split_r_hats(<span class="nv">ChainsSamples</span>, <span class="nv">RHats</span>),
+     <span class="k">findall</span>(
+         <span class="nv">Series</span>,
+         (   list<span class="o">::</span>member(<span class="nv">Samples</span>, <span class="nv">ChainsSamples</span>),
+             chain_diagnostics<span class="o">::</span>dimension_values(<span class="nv">Samples</span>, <span class="m">1</span>, <span class="nv">Series</span>)
+         ),
+         <span class="nv">ChainsSeries</span>
+     ),
+     chain_diagnostics<span class="o">::</span>effective_sample_size_chains(<span class="nv">ChainsSeries</span>, <span class="nv">ESS</span>).
+</pre></div>
+</div>
 </section>
 <section id="implementing-a-sampler">
 <h2>Implementing a sampler<a class="headerlink" href="#implementing-a-sampler" title="Link to this heading"></a></h2>
@@ -609,12 +674,14 @@ providing the <code class="docutils literal notranslate"><span class="pre">rando
 <code class="docutils literal notranslate"><span class="pre">fast_random(_)</span></code>; the <code class="docutils literal notranslate"><span class="pre">backend_random</span></code> object does not). Chains
 are reproducible for a given backend but are not guaranteed to be
 identical across backends due to floating-point differences.</p></li>
-<li><p>The effective sample size is estimated per coordinate and per chain
-using Geyer’s initial positive sequence estimator; there are no
-multivariate, bulk, or tail effective sample size estimators. The
-split R-hat is not rank-normalized and requires at least four samples
-per chain. Computing the autocorrelations costs time proportional to
-the chain length times the number of lags used by the estimator.</p></li>
+<li><p>The effective sample size is estimated per coordinate using Geyer’s
+initial positive sequence estimator (pooled across chains when using
+<code class="docutils literal notranslate"><span class="pre">effective_sample_size_chains/2</span></code>); there are no multivariate, bulk,
+or tail effective sample size estimators. Computing the
+autocorrelations costs time proportional to the chain length times the
+number of lags used by the estimator. The rank-normalized split R-hat
+pools and ranks all the draws of a coordinate and requires at least
+four samples per chain.</p></li>
 <li><p>Diagnostics and summaries require the samples to be stored in the
 chain; streaming chains (<code class="docutils literal notranslate"><span class="pre">start/3</span></code> and <code class="docutils literal notranslate"><span class="pre">next_sample/3</span></code>) only
 expose the current sample and the acceptance rate.</p></li>

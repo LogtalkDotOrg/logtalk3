@@ -43,6 +43,13 @@
 		argnames is ['Series', 'ESS']
 	]).
 
+	:- public(effective_sample_size_chains/2).
+	:- mode(effective_sample_size_chains(+list(list(number)), -float), zero_or_one).
+	:- info(effective_sample_size_chains/2, [
+		comment is 'Estimates the pooled effective sample size of the series of a single coordinate from one or more chains (all truncated to the length of the shortest one) using the multiple-chain estimator of Vehtari et al. (2021) with Geyer\'s initial monotone positive sequence. Autocorrelations are estimated from the within-chain autocovariances and the total variance estimate, which accounts for the between-chain variance; poorly mixing chains with different locations thus have a small effective sample size. Series with negligible variance have an effective sample size of ``1.0``. The estimate is capped at ``S*log10(S)`` where ``S`` is the total number of draws. For a single chain, the result is close to but not identical to ``effective_sample_size/2``. Fails if the list of chains is empty or if the shortest series has fewer than four values.',
+		argnames is ['Chains', 'ESS']
+	]).
+
 	:- public(mcse/2).
 	:- mode(mcse(+list(number), -float), zero_or_one).
 	:- info(mcse/2, [
@@ -61,6 +68,34 @@
 	:- mode(split_r_hats(+list(list(list(number))), -list(number)), zero_or_one).
 	:- info(split_r_hats/2, [
 		comment is 'Computes the split R-hat of every state coordinate from the samples of one or more chains. Fails if the shortest chain has fewer than four samples.',
+		argnames is ['ChainsSamples', 'RHats']
+	]).
+
+	:- public(r_hat/2).
+	:- mode(r_hat(+list(list(number)), -number), zero_or_one).
+	:- info(r_hat/2, [
+		comment is 'Computes the classic (non-split) potential scale reduction factor (R-hat) of Gelman and Rubin for the series of a single coordinate from two or more chains (all truncated to the length of the shortest one). Values close to ``1.0`` indicate convergence. Returns the atom ``positive_infinity`` when the within-chain variance is zero but the chain means differ. Fails if there are fewer than two chains or if the shortest series has fewer than two values. As it cannot detect trends within a chain, ``split_r_hat/2`` is preferred.',
+		argnames is ['Chains', 'RHat']
+	]).
+
+	:- public(r_hats/2).
+	:- mode(r_hats(+list(list(list(number))), -list(number)), zero_or_one).
+	:- info(r_hats/2, [
+		comment is 'Computes the classic R-hat of every state coordinate from the samples of two or more chains. Fails if there are fewer than two chains or if the shortest chain has fewer than two samples.',
+		argnames is ['ChainsSamples', 'RHats']
+	]).
+
+	:- public(rank_normalized_split_r_hat/2).
+	:- mode(rank_normalized_split_r_hat(+list(list(number)), -number), zero_or_one).
+	:- info(rank_normalized_split_r_hat/2, [
+		comment is 'Computes the rank-normalized split R-hat of Vehtari et al. (2021) for the series of a single coordinate from one or more chains (all truncated to the length of the shortest one). The chains are split in two halves, the pooled draws are replaced by normal scores of their average ranks, and the maximum of the split R-hat of the normal scores (sensitive to differences in location) and of the split R-hat of the normal scores of the draws folded around the median (sensitive to differences in scale, i.e. in the tails) is returned. Being rank-based, it is invariant to monotone transformations and well defined for heavy-tailed draws. A value below ``1.01`` is recommended for convergence. Returns the atom ``positive_infinity`` when the within-chain variance is zero but the chain means differ. Fails if the shortest series has fewer than four values.',
+		argnames is ['Chains', 'RHat']
+	]).
+
+	:- public(rank_normalized_split_r_hats/2).
+	:- mode(rank_normalized_split_r_hats(+list(list(list(number))), -list(number)), zero_or_one).
+	:- info(rank_normalized_split_r_hats/2, [
+		comment is 'Computes the rank-normalized split R-hat of every state coordinate from the samples of one or more chains. Fails if the shortest chain has fewer than four samples.',
 		argnames is ['ChainsSamples', 'RHats']
 	]).
 

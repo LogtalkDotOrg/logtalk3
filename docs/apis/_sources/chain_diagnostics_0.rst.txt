@@ -8,7 +8,7 @@
 ``chain_diagnostics``
 =====================
 
-Markov chain Monte Carlo convergence and efficiency diagnostics. Means, variances, and autocorrelations are computed using the ``sample`` object of the ``statistics`` library and coordinate extraction uses the ``linear_algebra`` library.
+Markov chain Monte Carlo convergence and efficiency diagnostics. Means, variances, autocorrelations, and ranks are computed using the ``sample`` object of the ``statistics`` library, normal quantiles use the ``univariate_distributions`` library, and coordinate extraction uses the ``linear_algebra`` library.
 
 | **Availability:** 
 |    ``logtalk_load(sampling_protocols(loader))``
@@ -27,12 +27,13 @@ Markov chain Monte Carlo convergence and efficiency diagnostics. Means, variance
 |    :ref:`linear_algebra <linear_algebra/0>`
 |    :ref:`list <list/0>`
 |    :ref:`sample <sample/0>`
+|    :ref:`univariate_distributions(Random) <univariate_distributions/1>`
 
 | **Remarks:**
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`chain_diagnostics_protocol/0::dimension_values/3`  :ref:`chain_diagnostics_protocol/0::effective_sample_size/2`  :ref:`chain_diagnostics_protocol/0::mcse/2`  :ref:`chain_diagnostics_protocol/0::split_r_hat/2`  :ref:`chain_diagnostics_protocol/0::split_r_hats/2`  :ref:`chain_diagnostics_protocol/0::summary/2`  
+|     :ref:`chain_diagnostics_protocol/0::dimension_values/3`  :ref:`chain_diagnostics_protocol/0::effective_sample_size/2`  :ref:`chain_diagnostics_protocol/0::effective_sample_size_chains/2`  :ref:`chain_diagnostics_protocol/0::mcse/2`  :ref:`chain_diagnostics_protocol/0::r_hat/2`  :ref:`chain_diagnostics_protocol/0::r_hats/2`  :ref:`chain_diagnostics_protocol/0::rank_normalized_split_r_hat/2`  :ref:`chain_diagnostics_protocol/0::rank_normalized_split_r_hats/2`  :ref:`chain_diagnostics_protocol/0::split_r_hat/2`  :ref:`chain_diagnostics_protocol/0::split_r_hats/2`  :ref:`chain_diagnostics_protocol/0::summary/2`  
 
 .. contents::
    :local:
@@ -60,5 +61,5 @@ Operators
 
 .. seealso::
 
-   :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0>`, :ref:`sample <sample/0>`, :ref:`linear_algebra <linear_algebra/0>`
+   :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0>`, :ref:`sample <sample/0>`, :ref:`linear_algebra <linear_algebra/0>`, :ref:`univariate_distributions(Random) <univariate_distributions/1>`
 

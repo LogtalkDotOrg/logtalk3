@@ -8999,6 +8999,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``effective_sample_size_chains/2``
+   ----------------------------------
+
+   * :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::effective_sample_size_chains/2>`
+
+.. only:: latex
+
+   * ``effective_sample_size_chains/2`` - :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::effective_sample_size_chains/2>`
+
+.. only:: not latex
+
    ``either/3``
    ------------
 
@@ -26410,6 +26421,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``r_hat/2``
+   -----------
+
+   * :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::r_hat/2>`
+
+.. only:: latex
+
+   * ``r_hat/2`` - :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::r_hat/2>`
+
+.. only:: not latex
+
+   ``r_hats/2``
+   ------------
+
+   * :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::r_hats/2>`
+
+.. only:: latex
+
+   * ``r_hats/2`` - :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::r_hats/2>`
+
+.. only:: not latex
+
    ``random/1``
    ------------
 
@@ -26742,6 +26775,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``rank_correlation/3`` - :ref:`statisticsp <statisticsp/0::rank_correlation/3>`
+
+.. only:: not latex
+
+   ``rank_normalized_split_r_hat/2``
+   ---------------------------------
+
+   * :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::rank_normalized_split_r_hat/2>`
+
+.. only:: latex
+
+   * ``rank_normalized_split_r_hat/2`` - :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::rank_normalized_split_r_hat/2>`
+
+.. only:: not latex
+
+   ``rank_normalized_split_r_hats/2``
+   ----------------------------------
+
+   * :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::rank_normalized_split_r_hats/2>`
+
+.. only:: latex
+
+   * ``rank_normalized_split_r_hats/2`` - :ref:`chain_diagnostics_protocol <chain_diagnostics_protocol/0::rank_normalized_split_r_hats/2>`
 
 .. only:: not latex
 

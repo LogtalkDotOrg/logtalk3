@@ -34,7 +34,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, memberchk/2
+		append/3, length/2, memberchk/2
 	]).
 
 	:- uses(integer, [
@@ -123,6 +123,12 @@
 		lcg_series(1001, 7, Series),
 		chain_diagnostics::split_r_hat([Series], RHat).
 
+	test(chain_diagnostics_split_r_hat_2_08, true(abs(RHat - 1.5750553239133631) < 1.0e-9)) :-
+		reference_chain(1, Chain1),
+		reference_chain(2, Chain2),
+		reference_chain(3, Chain3),
+		chain_diagnostics::split_r_hat([Chain1, Chain2, Chain3], RHat).
+
 	% chain_diagnostics::split_r_hats/2
 
 	test(chain_diagnostics_split_r_hats_2_01, true((RHat1 < 2.0, RHat2 > 5.0))) :-
@@ -132,6 +138,213 @@
 
 	test(chain_diagnostics_split_r_hats_2_02, false) :-
 		chain_diagnostics::split_r_hats([[[1.0], [2.0]]], _).
+
+	% chain_diagnostics::effective_sample_size_chains/2
+
+	% the reference values for the diagnostics tests were computed with a
+	% numpy/scipy implementation of the algorithms in Vehtari et al. (2021)
+	% as implemented in Stan and ArviZ
+
+	test(chain_diagnostics_effective_sample_size_chains_2_01, true(abs(ESS - 2.315194210583994) < 1.0e-9)) :-
+		reference_chain(1, Chain1),
+		reference_chain(2, Chain2),
+		reference_chain(3, Chain3),
+		chain_diagnostics::effective_sample_size_chains([Chain1, Chain2, Chain3], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_02, true(abs(ESS - 8.275790953509516) < 1.0e-9)) :-
+		reference_chain(5, Chain1),
+		reference_chain(6, Chain2),
+		chain_diagnostics::effective_sample_size_chains([Chain1, Chain2], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_03, true(abs(ESS - 4.249692856724975) < 1.0e-9)) :-
+		reference_chain(5, Chain),
+		chain_diagnostics::effective_sample_size_chains([Chain], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_04, true(abs(ESS - 26.020599913279618) < 1.0e-9)) :-
+		reference_chain(1, Chain1),
+		reference_chain(4, Chain2),
+		chain_diagnostics::effective_sample_size_chains([Chain1, Chain2], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_05, true(abs(ESS - 26.020599913279618) < 1.0e-9)) :-
+		reference_chain(1, Chain1),
+		reference_chain(3, Chain2),
+		chain_diagnostics::effective_sample_size_chains([Chain1, Chain2], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_06, true((ESS > 500.0, ESS < 1500.0))) :-
+		lcg_series(500, 12345, Series1),
+		lcg_series(500, 54321, Series2),
+		chain_diagnostics::effective_sample_size_chains([Series1, Series2], ESS).
+
+	% the theoretical effective sample size of an AR(1) process with
+	% coefficient 0.9 is N*(1-0.9)/(1+0.9), i.e. about 52.6 for 1000 draws
+	test(chain_diagnostics_effective_sample_size_chains_2_07, true((ESS > 20.0, ESS < 150.0))) :-
+		lcg_series(500, 12345, Noise1),
+		lcg_series(500, 54321, Noise2),
+		ar1_series(Noise1, 0.9, 0.0, Series1),
+		ar1_series(Noise2, 0.9, 0.0, Series2),
+		chain_diagnostics::effective_sample_size_chains([Series1, Series2], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_08, true(ESS < 20.0)) :-
+		lcg_series(200, 12345, Series1),
+		lcg_series(200, 54321, Series2),
+		shift(Series2, 5.0, Shifted),
+		chain_diagnostics::effective_sample_size_chains([Series1, Shifted], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_09, true(abs(ESS - Single) / Single < 0.05)) :-
+		lcg_series(1000, 12345, Series),
+		chain_diagnostics::effective_sample_size_chains([Series], ESS),
+		chain_diagnostics::effective_sample_size(Series, Single).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_10, deterministic(ESS =~= 1.0)) :-
+		chain_diagnostics::effective_sample_size_chains([[2.5, 2.5, 2.5, 2.5, 2.5], [2.5, 2.5, 2.5, 2.5, 2.5]], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_11, true(abs(ESS - 8.275790953509516) < 1.0e-9)) :-
+		reference_chain(5, Chain1),
+		reference_chain(6, Chain2),
+		append(Chain2, [9.0, 9.0], LongerChain2),
+		chain_diagnostics::effective_sample_size_chains([Chain1, LongerChain2], ESS).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_12, false) :-
+		chain_diagnostics::effective_sample_size_chains([], _).
+
+	test(chain_diagnostics_effective_sample_size_chains_2_13, false) :-
+		chain_diagnostics::effective_sample_size_chains([[1.0, 2.0, 3.0], [1.0, 2.0, 3.0]], _).
+
+	% chain_diagnostics::r_hat/2
+
+	test(chain_diagnostics_r_hat_2_01, true(abs(RHat - 1.7813276077349909) < 1.0e-9)) :-
+		reference_chain(1, Chain1),
+		reference_chain(2, Chain2),
+		reference_chain(3, Chain3),
+		chain_diagnostics::r_hat([Chain1, Chain2, Chain3], RHat).
+
+	test(chain_diagnostics_r_hat_2_02, true(abs(RHat - 0.9993917274376356) < 1.0e-9)) :-
+		reference_chain(1, Chain1),
+		reference_chain(3, Chain2),
+		chain_diagnostics::r_hat([Chain1, Chain2], RHat).
+
+	test(chain_diagnostics_r_hat_2_03, true(abs(RHat - 0.9993917274376356) < 1.0e-9)) :-
+		reference_chain(1, Chain1),
+		reference_chain(4, Chain2),
+		chain_diagnostics::r_hat([Chain1, Chain2], RHat).
+
+	test(chain_diagnostics_r_hat_2_04, true(abs(RHat - 1.0) < 0.05)) :-
+		lcg_series(1000, 1, Series1),
+		lcg_series(1000, 2, Series2),
+		chain_diagnostics::r_hat([Series1, Series2], RHat).
+
+	test(chain_diagnostics_r_hat_2_05, true(RHat > 1.5)) :-
+		lcg_series(200, 1, Series1),
+		lcg_series(200, 2, Series2),
+		shift(Series2, 5.0, Shifted),
+		chain_diagnostics::r_hat([Series1, Shifted], RHat).
+
+	test(chain_diagnostics_r_hat_2_06, deterministic(RHat =~= 1.0)) :-
+		chain_diagnostics::r_hat([[2.0, 2.0, 2.0], [2.0, 2.0, 2.0]], RHat).
+
+	test(chain_diagnostics_r_hat_2_07, deterministic(RHat == positive_infinity)) :-
+		chain_diagnostics::r_hat([[2.0, 2.0, 2.0], [3.0, 3.0, 3.0]], RHat).
+
+	% a single chain with a trend is not detected without splitting
+	test(chain_diagnostics_r_hat_2_08, false) :-
+		numbers(1, 100, Series),
+		chain_diagnostics::r_hat([Series], _).
+
+	test(chain_diagnostics_r_hat_2_09, false) :-
+		chain_diagnostics::r_hat([[1.0], [2.0]], _).
+
+	test(chain_diagnostics_r_hat_2_10, false) :-
+		chain_diagnostics::r_hat([], _).
+
+	% chain_diagnostics::r_hats/2
+
+	test(chain_diagnostics_r_hats_2_01, true((RHat1 < 2.0, RHat2 > 5.0))) :-
+		Chain1 = [[1.0, 5.0], [1.1, 5.1], [0.9, 4.9], [1.0, 5.0], [1.0, 5.0], [1.1, 5.1], [0.9, 4.9], [1.0, 5.0]],
+		Chain2 = [[1.0, 9.0], [1.1, 9.1], [0.9, 8.9], [1.0, 9.0], [1.0, 9.0], [1.1, 9.1], [0.9, 8.9], [1.0, 9.0]],
+		chain_diagnostics::r_hats([Chain1, Chain2], [RHat1, RHat2]).
+
+	test(chain_diagnostics_r_hats_2_02, false) :-
+		chain_diagnostics::r_hats([[[1.0], [2.0]]], _).
+
+	% chain_diagnostics::rank_normalized_split_r_hat/2
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_01, true(abs(RHat - 1.4911763243593117) < 1.0e-6)) :-
+		reference_chain(1, Chain1),
+		reference_chain(2, Chain2),
+		reference_chain(3, Chain3),
+		chain_diagnostics::rank_normalized_split_r_hat([Chain1, Chain2, Chain3], RHat).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_02, true(abs(RHat - 0.9773081591628788) < 1.0e-6)) :-
+		reference_chain(1, Chain1),
+		reference_chain(3, Chain2),
+		chain_diagnostics::rank_normalized_split_r_hat([Chain1, Chain2], RHat).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_03, true(abs(RHat - 0.9773081591628788) < 1.0e-6)) :-
+		reference_chain(1, Chain1),
+		reference_chain(4, Chain2),
+		chain_diagnostics::rank_normalized_split_r_hat([Chain1, Chain2], RHat).
+
+	% the location difference dominates and ranks are invariant to monotone transformations
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_04, true(abs(RHat - 1.4911763243593117) < 1.0e-6)) :-
+		reference_chain(1, Chain1),
+		reference_chain(2, Chain2),
+		reference_chain(3, Chain3),
+		exponentials(Chain1, Exp1),
+		exponentials(Chain2, Exp2),
+		exponentials(Chain3, Exp3),
+		chain_diagnostics::rank_normalized_split_r_hat([Exp1, Exp2, Exp3], RHat).
+
+	% chains with the same location but different scales are only detected by the folded draws
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_05, true((Split < 1.05, abs(RHat - 1.997371333747092) < 1.0e-6))) :-
+		Chain1 = [0.1, -0.1, 0.2, -0.2, 0.15, -0.15, 0.05, -0.05],
+		Chain2 = [2.0, -2.0, 3.0, -3.0, 2.5, -2.5, 1.0, -1.0],
+		chain_diagnostics::split_r_hat([Chain1, Chain2], Split),
+		chain_diagnostics::rank_normalized_split_r_hat([Chain1, Chain2], RHat).
+
+	% tied draws
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_06, true(abs(RHat - 0.9457310970696091) < 1.0e-6)) :-
+		chain_diagnostics::rank_normalized_split_r_hat([[1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 1.0, 2.0], [1.0, 2.0, 2.0, 3.0, 3.0, 1.0, 1.0, 2.0]], RHat).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_07, true(abs(RHat - 1.0) < 0.05)) :-
+		lcg_series(1000, 1, Series1),
+		lcg_series(1000, 2, Series2),
+		chain_diagnostics::rank_normalized_split_r_hat([Series1, Series2], RHat).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_08, true(RHat > 1.5)) :-
+		lcg_series(200, 1, Series1),
+		lcg_series(200, 2, Series2),
+		shift(Series2, 5.0, Shifted),
+		chain_diagnostics::rank_normalized_split_r_hat([Series1, Shifted], RHat).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_09, deterministic(RHat =~= 1.0)) :-
+		chain_diagnostics::rank_normalized_split_r_hat([[2.0, 2.0, 2.0, 2.0], [2.0, 2.0, 2.0, 2.0]], RHat).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_10, deterministic(RHat == positive_infinity)) :-
+		chain_diagnostics::rank_normalized_split_r_hat([[2.0, 2.0, 2.0, 2.0], [3.0, 3.0, 3.0, 3.0]], RHat).
+
+	% folded draws are constant within each chain with different values
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_11, deterministic(RHat == positive_infinity)) :-
+		chain_diagnostics::rank_normalized_split_r_hat([[-1.0, 1.0, -1.0, 1.0], [-2.0, 2.0, -2.0, 2.0]], RHat).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_12, true(RHat > 1.5)) :-
+		numbers(1, 100, Series),
+		chain_diagnostics::rank_normalized_split_r_hat([Series], RHat).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_13, false) :-
+		chain_diagnostics::rank_normalized_split_r_hat([[1.0, 2.0, 3.0]], _).
+
+	test(chain_diagnostics_rank_normalized_split_r_hat_2_14, false) :-
+		chain_diagnostics::rank_normalized_split_r_hat([], _).
+
+	% chain_diagnostics::rank_normalized_split_r_hats/2
+
+	test(chain_diagnostics_rank_normalized_split_r_hats_2_01, true((RHat1 < 1.5, RHat2 > 1.5))) :-
+		Chain1 = [[1.0, 5.0], [1.1, 5.1], [0.9, 4.9], [1.0, 5.0], [1.0, 5.0], [1.1, 5.1], [0.9, 4.9], [1.0, 5.0]],
+		Chain2 = [[1.0, 9.0], [1.1, 9.1], [0.9, 8.9], [1.0, 9.0], [1.0, 9.0], [1.1, 9.1], [0.9, 8.9], [1.0, 9.0]],
+		chain_diagnostics::rank_normalized_split_r_hats([Chain1, Chain2], [RHat1, RHat2]).
+
+	test(chain_diagnostics_rank_normalized_split_r_hats_2_02, false) :-
+		chain_diagnostics::rank_normalized_split_r_hats([[[1.0], [2.0]]], _).
 
 	% chain_diagnostics::summary/2
 
@@ -499,6 +712,24 @@
 	shift([Value| Values], Delta, [Shifted| Shifteds]) :-
 		Shifted is Value + Delta,
 		shift(Values, Delta, Shifteds).
+
+	exponentials([], []).
+	exponentials([Value| Values], [Exponential| Exponentials]) :-
+		Exponential is exp(Value),
+		exponentials(Values, Exponentials).
+
+	% AR(1) process driven by the given noise in [0, 1) (centered at zero)
+	ar1_series([], _, _, []).
+	ar1_series([Noise| Noises], Coefficient, Previous, [Value| Series]) :-
+		Value is Coefficient * Previous + Noise - 0.5,
+		ar1_series(Noises, Coefficient, Value, Series).
+
+	reference_chain(1, [1.2, 0.8, 1.9, 1.4, 0.7, 1.1, 1.6, 0.9, 1.3, 1.0]).
+	reference_chain(2, [2.1, 1.7, 2.4, 1.9, 2.8, 2.2, 1.6, 2.5, 2.0, 2.3]).
+	reference_chain(3, [0.5, 1.5, 1.0, 0.3, 1.2, 0.8, 1.8, 0.6, 1.4, 0.9]).
+	reference_chain(4, [0.5, 1.5, 1.0, 0.3, 1.2, 0.8, 1.8, 0.6, 1.4, 0.9, 0.7, 1.1]).
+	reference_chain(5, [0.1, 0.3, 0.5, 0.8, 1.0, 1.2, 1.1, 0.9, 0.6, 0.4, 0.2, 0.0, -0.2, -0.1, 0.2, 0.4]).
+	reference_chain(6, [0.5, 0.7, 0.9, 1.1, 1.0, 0.8, 0.6, 0.5, 0.3, 0.1, 0.2, 0.4, 0.6, 0.7, 0.9, 1.0]).
 
 	% deterministic pseudo-random series in [0, 1) generated with a linear congruential
 	% generator that doesn't overflow the integers of backends with bounded integers

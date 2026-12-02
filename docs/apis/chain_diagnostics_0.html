@@ -486,7 +486,7 @@
   <p class="right" id="chain-diagnostics-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="chain-diagnostics">
 <h1><code class="docutils literal notranslate"><span class="pre">chain_diagnostics</span></code><a class="headerlink" href="#chain-diagnostics" title="Link to this heading"></a></h1>
-<p>Markov chain Monte Carlo convergence and efficiency diagnostics. Means, variances, and autocorrelations are computed using the <code class="docutils literal notranslate"><span class="pre">sample</span></code> object of the <code class="docutils literal notranslate"><span class="pre">statistics</span></code> library and coordinate extraction uses the <code class="docutils literal notranslate"><span class="pre">linear_algebra</span></code> library.</p>
+<p>Markov chain Monte Carlo convergence and efficiency diagnostics. Means, variances, autocorrelations, and ranks are computed using the <code class="docutils literal notranslate"><span class="pre">sample</span></code> object of the <code class="docutils literal notranslate"><span class="pre">statistics</span></code> library, normal quantiles use the <code class="docutils literal notranslate"><span class="pre">univariate_distributions</span></code> library, and coordinate extraction uses the <code class="docutils literal notranslate"><span class="pre">linear_algebra</span></code> library.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -514,6 +514,7 @@
 <div class="line"><a class="reference internal" href="linear_algebra_0.html#linear-algebra-0"><span class="std std-ref">linear_algebra</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="sample_0.html#sample-0"><span class="std std-ref">sample</span></a></div>
+<div class="line"><a class="reference internal" href="univariate_distributions_1.html#univariate-distributions-1"><span class="std std-ref">univariate_distributions(Random)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -525,7 +526,7 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-dimension-values-3"><span class="std std-ref">dimension_values/3</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-effective-sample-size-2"><span class="std std-ref">effective_sample_size/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-mcse-2"><span class="std std-ref">mcse/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-split-r-hat-2"><span class="std std-ref">split_r_hat/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-split-r-hats-2"><span class="std std-ref">split_r_hats/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-summary-2"><span class="std std-ref">summary/2</span></a></div>
+<div class="line"> <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-dimension-values-3"><span class="std std-ref">dimension_values/3</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-effective-sample-size-2"><span class="std std-ref">effective_sample_size/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-effective-sample-size-chains-2"><span class="std std-ref">effective_sample_size_chains/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-mcse-2"><span class="std std-ref">mcse/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-r-hat-2"><span class="std std-ref">r_hat/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-r-hats-2"><span class="std std-ref">r_hats/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-rank-normalized-split-r-hat-2"><span class="std std-ref">rank_normalized_split_r_hat/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-rank-normalized-split-r-hats-2"><span class="std std-ref">rank_normalized_split_r_hats/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-split-r-hat-2"><span class="std std-ref">split_r_hat/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-split-r-hats-2"><span class="std std-ref">split_r_hats/2</span></a>  <a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0-summary-2"><span class="std std-ref">summary/2</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
@@ -553,7 +554,7 @@
 <p>(none)</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0"><span class="std std-ref">chain_diagnostics_protocol</span></a>, <a class="reference internal" href="sample_0.html#sample-0"><span class="std std-ref">sample</span></a>, <a class="reference internal" href="linear_algebra_0.html#linear-algebra-0"><span class="std std-ref">linear_algebra</span></a></p>
+<p><a class="reference internal" href="chain_diagnostics_protocol_0.html#chain-diagnostics-protocol-0"><span class="std std-ref">chain_diagnostics_protocol</span></a>, <a class="reference internal" href="sample_0.html#sample-0"><span class="std std-ref">sample</span></a>, <a class="reference internal" href="linear_algebra_0.html#linear-algebra-0"><span class="std std-ref">linear_algebra</span></a>, <a class="reference internal" href="univariate_distributions_1.html#univariate-distributions-1"><span class="std std-ref">univariate_distributions(Random)</span></a></p>
 </div>
 </section>
 </section>

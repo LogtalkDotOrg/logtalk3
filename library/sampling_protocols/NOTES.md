@@ -107,11 +107,78 @@ Diagnostics
 -----------
 
 The `chain_diagnostics` object implements the `chain_diagnostics_protocol`
-protocol and provides the effective sample size (Geyer's initial positive
-sequence estimator), the Monte Carlo standard error, the split R-hat
-convergence diagnostic for multiple chains, and per-coordinate summaries.
-Means, variances, and autocorrelations are computed using the `statistics`
-library.
+protocol. Means, variances, autocovariances, and ranks are computed using the
+`statistics` library and normal quantiles using the `univariate_distributions`
+library. A *series* is the list of draws of a single coordinate (use
+`dimension_values/3` to extract it from a list of samples, e.g. to plot a
+trace); the `*_hats/2` variants take the samples of each chain (lists of
+states) and return one value per coordinate.
+
+Single chain diagnostics:
+
+- `effective_sample_size/2` - Geyer's initial positive sequence estimator of
+  the integrated autocorrelation time.
+
+- `mcse/2` - Monte Carlo standard error of the mean.
+
+- `summary/2` - per-coordinate mean, standard deviation, effective sample
+  size, and Monte Carlo standard error.
+
+Multiple chain diagnostics (the chains are truncated to the length of the
+shortest one):
+
+- `effective_sample_size_chains/2` - pooled effective sample size using the
+  multiple-chain estimator of Vehtari et al. (2021) as implemented in Stan.
+  It combines the within-chain autocovariances with the between-chain
+  variance, so chains stuck in different regions yield a small value even
+  when each chain mixes well locally. For a single chain it is close to, but
+  not identical to, `effective_sample_size/2`. Requires at least four draws
+  per chain.
+
+- `r_hat/2` and `r_hats/2` - classic Gelman-Rubin potential scale reduction
+  factor. Requires at least two chains and two draws per chain. It cannot
+  detect trends within a chain; prefer the split variants.
+
+- `split_r_hat/2` and `split_r_hats/2` - split R-hat; each chain is split in
+  two halves that are treated as separate chains, which also detects
+  non-stationary chains and works with a single chain. Requires at least four
+  draws per chain.
+
+- `rank_normalized_split_r_hat/2` and `rank_normalized_split_r_hats/2` -
+  rank-normalized split R-hat of Vehtari et al. (2021). The pooled draws are
+  replaced by normal scores of their average ranks and the maximum of the
+  split R-hat of the scores (location differences) and of the split R-hat of
+  the scores of the draws folded around the median (scale and tail
+  differences) is returned. Being rank-based, it is invariant under monotone
+  transformations and well defined for heavy-tailed targets. Requires at
+  least four draws per chain. This is the recommended convergence check:
+  values below `1.01` are recommended and values above `1.1` indicate that the
+  chains have not converged.
+
+When the within-chain variance is zero but the chain means differ (e.g.
+chains stuck at different points), the R-hat predicates return the atom
+`positive_infinity`; when all the draws are equal, they return `1.0` and the
+effective sample size is `1.0`. The autocorrelations of a series, e.g. for
+autocorrelation plots, can be computed using the `autocorrelations/3`
+predicate of the `statistics` library.
+
+Typical usage with several chains started from over-dispersed initial states:
+
+	| ?- Sampler::sample_chains([[-5.0], [0.0], [5.0]], Chains, [samples(500)]),
+	     findall(
+             Samples,
+             (list::member(Chain, Chains), Sampler::samples(Chain, Samples)),
+             ChainsSamples
+         ),
+	     chain_diagnostics::rank_normalized_split_r_hats(ChainsSamples, RHats),
+	     findall(
+             Series,
+             (   list::member(Samples, ChainsSamples),
+                 chain_diagnostics::dimension_values(Samples, 1, Series)
+             ),
+             ChainsSeries
+         ),
+	     chain_diagnostics::effective_sample_size_chains(ChainsSeries, ESS).
 
 
 Implementing a sampler
@@ -185,12 +252,13 @@ Limitations
   `backend_random` object does not). Chains are reproducible for a given
   backend but are not guaranteed to be identical across backends due to
   floating-point differences.
-- The effective sample size is estimated per coordinate and per chain using
-  Geyer's initial positive sequence estimator; there are no multivariate,
-  bulk, or tail effective sample size estimators. The split R-hat is not
-  rank-normalized and requires at least four samples per chain. Computing the
-  autocorrelations costs time proportional to the chain length times the
-  number of lags used by the estimator.
+- The effective sample size is estimated per coordinate using Geyer's initial
+  positive sequence estimator (pooled across chains when using
+  `effective_sample_size_chains/2`); there are no multivariate, bulk, or tail
+  effective sample size estimators. Computing the autocorrelations costs time
+  proportional to the chain length times the number of lags used by the
+  estimator. The rank-normalized split R-hat pools and ranks all the draws of
+  a coordinate and requires at least four samples per chain.
 - Diagnostics and summaries require the samples to be stored in the chain;
   streaming chains (`start/3` and `next_sample/3`) only expose the current
   sample and the acceptance rate.

@@ -90,8 +90,10 @@ implemented by the `random`, `fast_random`, and `backend_random` objects for
 sampling a 1-based index from a list of non-negative weights.
 
 * ADDED: New `sampling_protocols` library providing protocols, shared code,
-chain diagnostics (effective sample size, Monte Carlo standard error, and
-split R-hat), and test targets for Markov chain Monte Carlo (MCMC) samplers.
+chain diagnostics (effective sample size, pooled multiple-chain effective
+sample size, Monte Carlo standard error, and classic, split, and
+rank-normalized split R-hat), and test targets for Markov chain Monte Carlo
+(MCMC) samplers.
 
 * ADDED: New `metropolis_hastings_sampler` library implementing the
 Metropolis-Hastings family of MCMC samplers: random walk, independent, and
