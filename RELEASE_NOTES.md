@@ -86,6 +86,22 @@ when repeatedly sampling from or evaluating the same multivariate normal.
 implemented by the `random`, `fast_random`, and `backend_random` objects for
 sampling a 1-based index from a list of non-negative weights.
 
+* ADDED: New `sampling_protocols` library providing protocols, shared code,
+chain diagnostics (effective sample size, Monte Carlo standard error, and
+split R-hat), and test targets for Markov chain Monte Carlo (MCMC) samplers.
+
+* ADDED: New `metropolis_hastings_sampler` library implementing the
+Metropolis-Hastings family of MCMC samplers: random walk, independent, and
+Metropolis-adjusted Langevin (MALA) kernels plus custom proposals.
+
+* ADDED: New `gibbs_sampler` library implementing Gibbs sampling with
+coordinate-wise and blocked updates, systematic and random scans, exact
+conditionals, and Metropolis-within-Gibbs updates.
+
+* ADDED: New `adaptive_metropolis_sampler` library implementing the Haario
+adaptive Metropolis, robust adaptive Metropolis (RAM), and global scale
+adaptation MCMC samplers.
+
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are
 advertised by `tools/list` responses.

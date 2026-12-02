@@ -31,6 +31,7 @@ wrapper
 @libraries|../../../library|libraries|NOTES.md|19
 .|NOTES.md|overview|
 adaptive_boosting_classifier
+adaptive_metropolis_sampler
 agglomerative_clusterer
 amqp
 anomaly_detection_protocols
@@ -101,6 +102,7 @@ gensym
 geojson
 geohash
 geospatial
+gibbs_sampler
 git
 glicko2_ranker
 glicko2_periodic_ranker
@@ -169,6 +171,7 @@ memcached
 message_pack
 meta
 meta_compiler
+metropolis_hastings_sampler
 mime_types
 modified_z_score_anomaly_detector
 mutations
@@ -212,6 +215,7 @@ regression_protocols
 regression_tree
 regularized_bradley_terry_ranker
 ridge_regression
+sampling_protocols
 schulze_ranker
 sequential_pattern_mining_protocols
 sets

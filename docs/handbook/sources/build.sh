@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on November 25, 2026
+##   Last updated on December 2, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -80,6 +80,7 @@ rm -f temp0
 
 sed '1,19d' ../../../library/NOTES.md | pandoc -f gfm -t rst -o libraries/overview.rst
 sed '1,19d' ../../../library/adaptive_boosting_classifier/NOTES.md | pandoc -f gfm -t rst -o libraries/adaptive_boosting_classifier.rst
+sed '1,19d' ../../../library/adaptive_metropolis_sampler/NOTES.md | pandoc -f gfm -t rst -o libraries/adaptive_metropolis_sampler.rst
 sed '1,19d' ../../../library/agglomerative_clusterer/NOTES.md | pandoc -f gfm -t rst -o libraries/agglomerative_clusterer.rst
 sed '1,19d' ../../../library/amqp/NOTES.md | pandoc -f gfm -t rst -o libraries/amqp.rst
 sed '1,19d' ../../../library/anomaly_detection_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/anomaly_detection_protocols.rst
@@ -170,6 +171,7 @@ sed '1,19d' ../../../library/gensym/NOTES.md | pandoc -f gfm -t rst -o libraries
 sed '1,19d' ../../../library/geojson/NOTES.md | pandoc -f gfm -t rst -o libraries/geojson.rst
 sed '1,19d' ../../../library/geohash/NOTES.md | pandoc -f gfm -t rst -o libraries/geohash.rst
 sed '1,19d' ../../../library/geospatial/NOTES.md | pandoc -f gfm -t rst -o libraries/geospatial.rst
+sed '1,19d' ../../../library/gibbs_sampler/NOTES.md | pandoc -f gfm -t rst -o libraries/gibbs_sampler.rst
 sed '1,19d' ../../../library/git/NOTES.md | pandoc -f gfm -t rst -o libraries/git.rst
 sed '1,19d' ../../../library/glicko2_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/glicko2_ranker.rst
 sed '1,19d' ../../../library/glicko2_periodic_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/glicko2_periodic_ranker.rst
@@ -282,6 +284,7 @@ sed '1,19d' ../../../library/memcached/NOTES.md | pandoc -f gfm -t rst -o librar
 sed '1,19d' ../../../library/message_pack/NOTES.md | pandoc -f gfm -t rst -o libraries/message_pack.rst
 sed '1,19d' ../../../library/meta/NOTES.md | pandoc -f gfm -t rst -o libraries/meta.rst
 sed '1,19d' ../../../library/meta_compiler/NOTES.md | pandoc -f gfm -t rst -o libraries/meta_compiler.rst
+sed '1,19d' ../../../library/metropolis_hastings_sampler/NOTES.md | pandoc -f gfm -t rst -o libraries/metropolis_hastings_sampler.rst
 sed '1,19d' ../../../library/mime_types/NOTES.md | pandoc -f gfm -t rst -o libraries/mime_types.rst
 sed '1,19d' ../../../library/minizinc/NOTES.md | pandoc -f gfm -t rst -o libraries/minizinc.rst
 sed '1,19d' ../../../library/mlp_classifier/NOTES.md | pandoc -f gfm -t rst -o libraries/mlp_classifier.rst
@@ -347,6 +350,7 @@ sed '1,19d' ../../../library/ridge_regression/NOTES.md | pandoc -f gfm -t rst -o
 sed '1,19d' ../../../library/ripple_down_rules/NOTES.md | pandoc -f gfm -t rst -o libraries/ripple_down_rules.rst
 sed '1,19d' ../../../library/rrelieff_feature_selector/NOTES.md | pandoc -f gfm -t rst -o libraries/rrelieff_feature_selector.rst
 sed '1,19d' ../../../library/s3/NOTES.md | pandoc -f gfm -t rst -o libraries/s3.rst
+sed '1,19d' ../../../library/sampling_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/sampling_protocols.rst
 sed '1,19d' ../../../library/sat/NOTES.md | pandoc -f gfm -t rst -o libraries/sat.rst
 sed '1,19d' ../../../library/schulze_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/schulze_ranker.rst
 sed '1,19d' ../../../library/sequential_pattern_mining_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/sequential_pattern_mining_protocols.rst

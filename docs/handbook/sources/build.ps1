@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on November 25, 2026
+##   Last updated on December 2, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -80,6 +80,7 @@ Foreach-Object {
 
 (Get-Content ../../../library/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/overview.rst
 (Get-Content ../../../library/adaptive_boosting_classifier/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/adaptive_boosting_classifier.rst
+(Get-Content ../../../library/adaptive_metropolis_sampler/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/adaptive_metropolis_sampler.rst
 (Get-Content ../../../library/agglomerative_clusterer/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/agglomerative_clusterer.rst
 (Get-Content ../../../library/amqp/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/amqp.rst
 (Get-Content ../../../library/anomaly_detection_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/anomaly_detection_protocols.rst
@@ -170,6 +171,7 @@ Foreach-Object {
 (Get-Content ../../../library/geojson/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/geojson.rst
 (Get-Content ../../../library/geohash/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/geohash.rst
 (Get-Content ../../../library/geospatial/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/geospatial.rst
+(Get-Content ../../../library/gibbs_sampler/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/gibbs_sampler.rst
 (Get-Content ../../../library/git/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/git.rst
 (Get-Content ../../../library/glicko2_ranker/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/glicko2_ranker.rst
 (Get-Content ../../../library/glicko2_periodic_ranker/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/glicko2_periodic_ranker.rst
@@ -282,6 +284,7 @@ Foreach-Object {
 (Get-Content ../../../library/message_pack/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/message_pack.rst
 (Get-Content ../../../library/meta/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/meta.rst
 (Get-Content ../../../library/meta_compiler/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/meta_compiler.rst
+(Get-Content ../../../library/metropolis_hastings_sampler/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/metropolis_hastings_sampler.rst
 (Get-Content ../../../library/mime_types/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/mime_types.rst
 (Get-Content ../../../library/minizinc/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/minizinc.rst
 (Get-Content ../../../library/mlp_classifier/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/mlp_classifier.rst
@@ -347,6 +350,7 @@ Foreach-Object {
 (Get-Content ../../../library/ripple_down_rules/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/ripple_down_rules.rst
 (Get-Content ../../../library/rrelieff_feature_selector/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rrelieff_feature_selector.rst
 (Get-Content ../../../library/s3/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/s3.rst
+(Get-Content ../../../library/sampling_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sampling_protocols.rst
 (Get-Content ../../../library/sat/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sat.rst
 (Get-Content ../../../library/schulze_ranker/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/schulze_ranker.rst
 (Get-Content ../../../library/sequential_pattern_mining_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sequential_pattern_mining_protocols.rst

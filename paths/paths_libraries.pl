@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default standard library paths
-%  Last updated on November 25, 2026
+%  Last updated on December 2, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -34,6 +34,7 @@
 logtalk_library_path(library, logtalk_user('library/')).
 
 logtalk_library_path(adaptive_boosting_classifier, library('adaptive_boosting_classifier/')).
+logtalk_library_path(adaptive_metropolis_sampler, library('adaptive_metropolis_sampler/')).
 logtalk_library_path(agglomerative_clusterer, library('agglomerative_clusterer/')).
 logtalk_library_path(amqp, library('amqp/')).
 logtalk_library_path(anomaly_detection_protocols, library('anomaly_detection_protocols/')).
@@ -124,6 +125,7 @@ logtalk_library_path(gensym, library('gensym/')).
 logtalk_library_path(geojson, library('geojson/')).
 logtalk_library_path(geohash, library('geohash/')).
 logtalk_library_path(geospatial, library('geospatial/')).
+logtalk_library_path(gibbs_sampler, library('gibbs_sampler/')).
 logtalk_library_path(git, library('git/')).
 logtalk_library_path(glicko2_ranker, library('glicko2_ranker/')).
 logtalk_library_path(glicko2_periodic_ranker, library('glicko2_periodic_ranker/')).
@@ -236,6 +238,7 @@ logtalk_library_path(memcached, library('memcached/')).
 logtalk_library_path(message_pack, library('message_pack/')).
 logtalk_library_path(meta, library('meta/')).
 logtalk_library_path(meta_compiler, library('meta_compiler/')).
+logtalk_library_path(metropolis_hastings_sampler, library('metropolis_hastings_sampler/')).
 logtalk_library_path(mime_types, library('mime_types/')).
 logtalk_library_path(minizinc, library('minizinc/')).
 logtalk_library_path(mlp_classifier, library('mlp_classifier/')).
@@ -301,6 +304,7 @@ logtalk_library_path(ridge_regression, library('ridge_regression/')).
 logtalk_library_path(ripple_down_rules, library('ripple_down_rules/')).
 logtalk_library_path(rrelieff_feature_selector, library('rrelieff_feature_selector/')).
 logtalk_library_path(s3, library('s3/')).
+logtalk_library_path(sampling_protocols, library('sampling_protocols/')).
 logtalk_library_path(sat, library('sat/')).
 logtalk_library_path(schulze_ranker, library('schulze_ranker/')).
 logtalk_library_path(sequential_pattern_mining_protocols, library('sequential_pattern_mining_protocols/')).
