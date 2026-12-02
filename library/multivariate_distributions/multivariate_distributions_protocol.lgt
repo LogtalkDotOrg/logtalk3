@@ -22,9 +22,9 @@
 :- protocol(multivariate_distributions_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-08-12,
+		date is 2026-12-02,
 		comment is 'Multivariate probability distribution predicates.',
 		see_also is [multivariate_distributions(_), linear_algebra, sampling_protocol]
 	]).
@@ -211,6 +211,75 @@
 			'``Tolerance`` is a variable' - instantiation_error,
 			'``Tolerance`` is neither a variable nor a number' - type_error(number, 'Tolerance'),
 			'``Tolerance`` is a nuber but not a non-negative number' - domain_error(non_negative_number, 'Tolerance')
+		]
+	]).
+
+	:- public(multivariate_normal_factorization/2).
+	:- mode(multivariate_normal_factorization(+list(list(number)), -compound), one_or_error).
+	:- info(multivariate_normal_factorization/2, [
+		comment is 'Computes an opaque factorization of a covariance matrix using the default numerical tolerance of 1.0e-12. The factorization can be reused with the ``multivariate_normal_from_factorization/3`` and ``multivariate_normal_log_density_from_factorization/4`` predicates to avoid repeating the cubic-time decomposition when sampling from or evaluating the same distribution many times.',
+		argnames is ['Covariance', 'Factorization'],
+		exceptions is [
+			'``Covariance`` is a variable or a partial list' - instantiation_error,
+			'``Covariance`` is neither a partial list nor a list' - type_error(list(list(number)), 'Covariance'),
+			'An element ``Element`` of the ``Covariance`` list is neither a variable nor a list of numbers' - type_error(list(number), 'Element'),
+			'``Covariance`` is empty' - domain_error(minimum_number_of_values(1), 'Covariance'),
+			'``Covariance`` is not a square matrix' - domain_error(covariance_dimensions(_), 'Covariance'),
+			'``Covariance`` is not symmetric' - domain_error(symmetric_matrix, 'Covariance'),
+			'``Covariance`` is not positive semidefinite' - domain_error(positive_semidefinite_matrix, 'Covariance')
+		]
+	]).
+
+	:- public(multivariate_normal_factorization/3).
+	:- mode(multivariate_normal_factorization(+list(list(number)), +number, -compound), one_or_error).
+	:- info(multivariate_normal_factorization/3, [
+		comment is 'Computes an opaque factorization of a covariance matrix using the given non-negative numerical tolerance. See also the ``multivariate_normal_factorization/2`` predicate.',
+		argnames is ['Covariance', 'Tolerance', 'Factorization'],
+		exceptions is [
+			'``Covariance`` is a variable or a partial list' - instantiation_error,
+			'``Covariance`` is neither a partial list nor a list' - type_error(list(list(number)), 'Covariance'),
+			'An element ``Element`` of the ``Covariance`` list is neither a variable nor a list of numbers' - type_error(list(number), 'Element'),
+			'``Covariance`` is empty' - domain_error(minimum_number_of_values(1), 'Covariance'),
+			'``Covariance`` is not a square matrix' - domain_error(covariance_dimensions(_), 'Covariance'),
+			'``Covariance`` is not symmetric' - domain_error(symmetric_matrix, 'Covariance'),
+			'``Covariance`` is not positive semidefinite' - domain_error(positive_semidefinite_matrix, 'Covariance'),
+			'``Tolerance`` is a variable' - instantiation_error,
+			'``Tolerance`` is neither a variable nor a number' - type_error(number, 'Tolerance'),
+			'``Tolerance`` is a number but not a non-negative number' - domain_error(non_negative_number, 'Tolerance')
+		]
+	]).
+
+	:- public(multivariate_normal_from_factorization/3).
+	:- mode(multivariate_normal_from_factorization(+list(number), +compound, -list(float)), one_or_error).
+	:- info(multivariate_normal_from_factorization/3, [
+		comment is 'Returns a multivariate normally distributed random vector given its mean and a covariance factorization computed using the ``multivariate_normal_factorization/2-3`` predicates. Equivalent to calling the ``multivariate_normal/3-4`` predicates with the covariance matrix used to compute the factorization.',
+		argnames is ['Mean', 'Factorization', 'Sample'],
+		exceptions is [
+			'``Mean`` is a variable or a partial list' - instantiation_error,
+			'``Mean`` is neither a partial list nor a list' - type_error(list, 'Mean'),
+			'An element ``Element`` of the ``Mean`` list is neither a variable nor a number' - type_error(number, 'Element'),
+			'``Factorization`` is a variable' - instantiation_error,
+			'``Factorization`` is not a covariance factorization' - type_error(covariance_factorization, 'Factorization'),
+			'``Mean`` dimensions do not match the factorization dimension' - domain_error(mean_dimensions(_), 'Mean')
+		]
+	]).
+
+	:- public(multivariate_normal_log_density_from_factorization/4).
+	:- mode(multivariate_normal_log_density_from_factorization(+list(number), +list(number), +compound, -atomic), one_or_error).
+	:- info(multivariate_normal_log_density_from_factorization/4, [
+		comment is 'Computes the multivariate normal log-density at a point given its mean and a covariance factorization computed using the ``multivariate_normal_factorization/2-3`` predicates. Equivalent to calling the ``multivariate_normal_log_density/4-5`` predicates with the covariance matrix used to compute the factorization. Returns the atom ``negative_infinity`` outside the affine support of a singular covariance matrix.',
+		argnames is ['Point', 'Mean', 'Factorization', 'LogDensity'],
+		exceptions is [
+			'``Point`` is a variable or a partial list' - instantiation_error,
+			'``Point`` is neither a partial list nor a list' - type_error(list, 'Point'),
+			'An element ``Element`` of the ``Point`` list is neither a variable nor a number' - type_error(number, 'Element'),
+			'``Mean`` is a variable or a partial list' - instantiation_error,
+			'``Mean`` is neither a partial list nor a list' - type_error(list, 'Mean'),
+			'An element ``Element`` of the ``Mean`` list is neither a variable nor a number' - type_error(number, 'Element'),
+			'``Factorization`` is a variable' - instantiation_error,
+			'``Factorization`` is not a covariance factorization' - type_error(covariance_factorization, 'Factorization'),
+			'``Point`` dimensions do not match the factorization dimension' - domain_error(point_dimensions(_), 'Point'),
+			'``Mean`` dimensions do not match the factorization dimension' - domain_error(mean_dimensions(_), 'Mean')
 		]
 	]).
 

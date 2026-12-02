@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-08-24,
+		date is 2026-12-02,
 		comment is 'Unit tests for the "multivariate_distributions" library.'
 	]).
 
@@ -33,6 +33,10 @@
 
 	:- uses(lgtunit, [
 		op(700, xfx, =~=), (=~=)/2, assertion/1
+	]).
+
+	:- uses(list, [
+		length/2
 	]).
 
 	test(multivariate_normal_3_full_rank, deterministic(Sample =~= [3.0, 3.0])) :-
@@ -303,5 +307,68 @@
 
 	test(multinomial_quantile_composition_resource_error, error(resource_error(multinomial_quantile_compositions))) :-
 		multivariate_distributions(fast_random)::multinomial_quantile(0.5, 20, [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], _).
+
+	test(multivariate_normal_factorization_2_01, deterministic(Sample =~= [3.0, 3.0])) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[4.0, 0.0], [0.0, 1.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_from_factorization([1.0, 2.0], Factorization, Sample).
+
+	test(multivariate_normal_factorization_3_01, deterministic(Sample =~= [3.0, 2.0])) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[4.0, 0.0], [0.0, 0.0]], 1.0e-12, Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_from_factorization([1.0, 2.0], Factorization, Sample).
+
+	test(multivariate_normal_factorization_2_02, deterministic(Sample1 =~= Sample2)) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal([1.0, 2.0], [[4.0, 1.0], [1.0, 2.0]], Sample1),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[4.0, 1.0], [1.0, 2.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_from_factorization([1.0, 2.0], Factorization, Sample2).
+
+	test(multivariate_normal_factorization_2_03, error(domain_error(minimum_number_of_values(1), []))) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([], _).
+
+	test(multivariate_normal_factorization_2_04, error(instantiation_error)) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization(_, _).
+
+	test(multivariate_normal_factorization_2_05, error(domain_error(symmetric_matrix, _))) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[1.0, 2.0], [0.0, 1.0]], _).
+
+	test(multivariate_normal_factorization_3_02, error(domain_error(non_negative_number, -1.0))) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[1.0]], -1.0, _).
+
+	test(multivariate_normal_from_factorization_3_01, error(type_error(covariance_factorization, foo))) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_from_factorization([0.0], foo, _).
+
+	test(multivariate_normal_from_factorization_3_02, error(instantiation_error)) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_from_factorization([0.0], _, _).
+
+	test(multivariate_normal_from_factorization_3_03, error(domain_error(mean_dimensions(2), [0.0]))) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[1.0, 0.0], [0.0, 1.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_from_factorization([0.0], Factorization, _).
+
+	test(multivariate_normal_log_density_from_factorization_4_01, deterministic(LogDensity1 =~= LogDensity2)) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_log_density([0.5, -1.0], [1.0, 2.0], [[4.0, 1.0], [1.0, 2.0]], LogDensity1),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[4.0, 1.0], [1.0, 2.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_log_density_from_factorization([0.5, -1.0], [1.0, 2.0], Factorization, LogDensity2).
+
+	test(multivariate_normal_log_density_from_factorization_4_02, deterministic(LogDensity =~= -0.9189385332046727)) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[1.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_log_density_from_factorization([0.0], [0.0], Factorization, LogDensity).
+
+	test(multivariate_normal_log_density_from_factorization_4_03, deterministic(LogDensity =~= -1.4189385332046727)) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[1.0, 0.0], [0.0, 0.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_log_density_from_factorization([1.0, 0.0], [0.0, 0.0], Factorization, LogDensity).
+
+	test(multivariate_normal_log_density_from_factorization_4_04, deterministic(LogDensity == negative_infinity)) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[1.0, 0.0], [0.0, 0.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_log_density_from_factorization([1.0, 1.0], [0.0, 0.0], Factorization, LogDensity).
+
+	test(multivariate_normal_log_density_from_factorization_4_05, error(domain_error(point_dimensions(2), [0.0]))) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[1.0, 0.0], [0.0, 1.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_log_density_from_factorization([0.0], [0.0, 0.0], Factorization, _).
+
+	test(multivariate_normal_log_density_from_factorization_4_06, error(domain_error(mean_dimensions(2), [0.0]))) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_factorization([[1.0, 0.0], [0.0, 1.0]], Factorization),
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_log_density_from_factorization([0.0, 0.0], [0.0], Factorization, _).
+
+	test(multivariate_normal_log_density_from_factorization_4_07, error(type_error(covariance_factorization, bar))) :-
+		multivariate_distributions(fixed_multivariate_sampler)::multivariate_normal_log_density_from_factorization([0.0], [0.0], bar, _).
 
 :- end_object.

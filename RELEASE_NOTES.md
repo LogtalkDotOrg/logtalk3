@@ -76,6 +76,12 @@ predicates to the `statistics` library.
 `linear_algebra` library for quadratic-time rank-one updates and downdates of
 a lower-triangular Cholesky factor.
 
+* ADDED: New `multivariate_normal_factorization/2-3`,
+`multivariate_normal_from_factorization/3`, and
+`multivariate_normal_log_density_from_factorization/4` predicates to the
+`multivariate_distributions` library for reusing a covariance factorization
+when repeatedly sampling from or evaluating the same multivariate normal.
+
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are
 advertised by `tools/list` responses.

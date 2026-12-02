@@ -23,7 +23,7 @@
 	implements(multivariate_distributions_protocol)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
 		date is 2026-12-02,
 		comment is 'Multivariate probability distributions using an injected random source.',
@@ -63,7 +63,40 @@
 
 	multivariate_normal(Mean, Covariance, Tolerance, Sample) :-
 		covariance_factorization(Mean, Covariance, Tolerance, Factorization),
-		multivariate_normal_from_factorization(Mean, Factorization, Sample).
+		normal_from_factorization(Mean, Factorization, Sample).
+
+	multivariate_normal_factorization(Covariance, Factorization) :-
+		multivariate_normal_factorization(Covariance, 1.0e-12, Factorization).
+
+	multivariate_normal_factorization(Covariance, Tolerance, Factorization) :-
+		context(Context),
+		check(list(list(number)), Covariance, Context),
+		length(Covariance, Dimension),
+		(	Dimension =:= 0 ->
+			domain_error(minimum_number_of_values(1), Covariance)
+		;	new_vector(Dimension, 0.0, Mean),
+			covariance_factorization(Mean, Covariance, Tolerance, Factorization)
+		).
+
+	multivariate_normal_from_factorization(Mean, Factorization, Sample) :-
+		context(Context),
+		check(list(number), Mean, Context),
+		check_factorization(Factorization, Dimension),
+		check_mean_dimension(Mean, Dimension),
+		normal_from_factorization(Mean, Factorization, Sample).
+
+	multivariate_normal_log_density_from_factorization(Point, Mean, Factorization, LogDensity) :-
+		context(Context),
+		check(list(number), Point, Context),
+		check(list(number), Mean, Context),
+		check_factorization(Factorization, Dimension),
+		check_mean_dimension(Mean, Dimension),
+		point_difference(Point, Mean, Dimension, Difference),
+		normal_evaluation_from_factorization(Difference, Factorization, Evaluation),
+		(	Evaluation = on_support(LogDensity, _SquaredDistance) ->
+			true
+		;	LogDensity = negative_infinity
+		).
 
 	multivariate_normal_samples(Count, Mean, Covariance, Samples) :-
 		multivariate_normal_samples(Count, Mean, Covariance, 1.0e-12, Samples).
@@ -271,7 +304,7 @@
 	generate_multivariate_normal_samples(0, _Mean, _Factorization, []) :-
 		!.
 	generate_multivariate_normal_samples(Count, Mean, Factorization, [Sample| Samples]) :-
-		multivariate_normal_from_factorization(Mean, Factorization, Sample),
+		normal_from_factorization(Mean, Factorization, Sample),
 		Remaining is Count - 1,
 		generate_multivariate_normal_samples(Remaining, Mean, Factorization, Samples).
 
@@ -285,7 +318,7 @@
 	generate_logistic_normal_samples(0, _Mean, _Factorization, []) :-
 		!.
 	generate_logistic_normal_samples(Count, Mean, Factorization, [Sample| Samples]) :-
-		multivariate_normal_from_factorization(Mean, Factorization, LatentSample),
+		normal_from_factorization(Mean, Factorization, LatentSample),
 		inverse_additive_log_ratio(LatentSample, Sample),
 		Remaining is Count - 1,
 		generate_logistic_normal_samples(Remaining, Mean, Factorization, Samples).
@@ -446,7 +479,7 @@
 		),
 		classify_eigenpairs(Eigenvectors, Eigenvalues, Tolerance, Covariance, RestPositiveEigenpairs, RestNullEigenvectors, LogPseudoDeterminant1, LogPseudoDeterminant).
 
-	multivariate_normal_from_factorization(Mean, factorization(Dimension, _Tolerance, PositiveEigenpairs, _NullEigenvectors, _LogPseudoDeterminant), Sample) :-
+	normal_from_factorization(Mean, factorization(Dimension, _Tolerance, PositiveEigenpairs, _NullEigenvectors, _LogPseudoDeterminant), Sample) :-
 		new_vector(Dimension, 0.0, ZeroVector),
 		random_displacement(PositiveEigenpairs, ZeroVector, Displacement),
 		add_vectors(Mean, Displacement, Sample).
@@ -474,14 +507,36 @@
 		check(list(number), Point, Context),
 		covariance_factorization(Mean, Covariance, Tolerance, Factorization),
 		Factorization = factorization(Dimension, _FactorizationTolerance, _PositiveEigenpairs, _NullEigenvectors, _LogPseudoDeterminant),
+		point_difference(Point, Mean, Dimension, Difference).
+
+	point_difference(Point, Mean, Dimension, Difference) :-
 		length(Point, PointDimension),
 		(	PointDimension =:= Dimension ->
 			subtract_vectors(Point, Mean, Difference)
 		;	domain_error(point_dimensions(Dimension), Point)
 		).
 
+	check_factorization(Factorization, Dimension) :-
+		(	var(Factorization) ->
+			instantiation_error
+		;	Factorization = factorization(Dimension, _Tolerance, _PositiveEigenpairs, _NullEigenvectors, _LogPseudoDeterminant),
+			integer(Dimension) ->
+			true
+		;	type_error(covariance_factorization, Factorization)
+		).
+
+	check_mean_dimension(Mean, Dimension) :-
+		length(Mean, MeanDimension),
+		(	MeanDimension =:= Dimension ->
+			true
+		;	domain_error(mean_dimensions(Dimension), Mean)
+		).
+
 	normal_evaluation(Point, Mean, Covariance, Tolerance, Evaluation) :-
 		point_factorization(Point, Mean, Covariance, Tolerance, Difference, Factorization),
+		normal_evaluation_from_factorization(Difference, Factorization, Evaluation).
+
+	normal_evaluation_from_factorization(Difference, Factorization, Evaluation) :-
 		factorization_quadratic(Difference, Factorization, QuadraticEvaluation),
 		(	QuadraticEvaluation = on_support(SquaredDistance) ->
 			Factorization = factorization(_Dimension, _FactorizationTolerance, PositiveEigenpairs, _NullEigenvectors, LogPseudoDeterminant),
