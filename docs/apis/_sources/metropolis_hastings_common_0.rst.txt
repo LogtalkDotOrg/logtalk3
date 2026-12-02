@@ -8,7 +8,7 @@
 ``metropolis_hastings_common``
 ==============================
 
-Shared predicates for Metropolis-Hastings samplers: the log-space accept step and random walk proposals. All random draws use a random number generator object passed as an argument.
+Shared predicates for Metropolis-Hastings samplers: random walk proposals. All random draws use a random number generator object passed as an argument.
 
 | **Availability:** 
 |    ``logtalk_load(sampling_protocols(loader))``
@@ -41,25 +41,6 @@ Public predicates
 
 Protected predicates
 --------------------
-
-.. index:: metropolis_accept/2
-.. _metropolis_hastings_common/0::metropolis_accept/2:
-
-``metropolis_accept/2``
-^^^^^^^^^^^^^^^^^^^^^^^
-
-Accept step of the Metropolis-Hastings algorithm. Succeeds when a proposal with the given log acceptance ratio is accepted, i.e. with probability ``min(1, exp(LogAlpha))``. Always succeeds for non-negative ratios and always fails for ratios below -700.
-
-| **Compilation flags:**
-|    ``static``
-
-| **Template:**
-|    ``metropolis_accept(Random,LogAlpha)``
-| **Mode and number of proofs:**
-|    ``metropolis_accept(+object_identifier,+number)`` - ``zero_or_one``
-
-
-------------
 
 .. index:: random_walk_propose/5
 .. _metropolis_hastings_common/0::random_walk_propose/5:

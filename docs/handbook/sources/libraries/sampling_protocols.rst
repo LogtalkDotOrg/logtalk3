@@ -196,9 +196,11 @@ support), ``check_initial_state/3`` (throws
 ``domain_error(target_support, State)`` when the initial state is
 outside the support), and ``step_scales/3`` and ``valid_step_size/1``
 (for the ``step_size(StepSize)`` options that are either a positive
-number or a list of positive numbers, one per state coordinate). The
-``metropolis_hastings_common`` category adds the log-space accept step
-and the random walk proposals.
+number or a list of positive numbers, one per state coordinate), and
+``metropolis_accept/2`` and ``acceptance_probability/2`` (the log-space
+Metropolis accept step and the conversion of a log acceptance ratio into
+a probability, for adaptation schemes). The
+``metropolis_hastings_common`` category adds the random walk proposals.
 
 Test targets
 ------------

@@ -27,7 +27,7 @@
 		version is 1:0:0,
 		author is 'Paulo Moura',
 		date is 2026-12-02,
-		comment is 'Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.',
+		comment is 'Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the log-space Metropolis accept step, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.',
 		see_also is [sampler_protocol, chain_diagnostics]
 	]).
 
@@ -116,6 +116,20 @@
 	:- info(valid_step_size/1, [
 		comment is 'True when the argument is a positive number or a non-empty list of positive numbers.',
 		argnames is ['StepSize']
+	]).
+
+	:- protected(metropolis_accept/2).
+	:- mode(metropolis_accept(+object_identifier, +number), zero_or_one).
+	:- info(metropolis_accept/2, [
+		comment is 'Accept step of Metropolis-type samplers. Succeeds when a proposal with the given log acceptance ratio is accepted, i.e. with probability ``min(1, exp(LogAlpha))``. Always succeeds for non-negative ratios and always fails for ratios below -700.',
+		argnames is ['Random', 'LogAlpha']
+	]).
+
+	:- protected(acceptance_probability/2).
+	:- mode(acceptance_probability(+number, -float), one).
+	:- info(acceptance_probability/2, [
+		comment is 'Converts a log acceptance ratio into the acceptance probability ``min(1, exp(LogAlpha))``. Ratios below -700 are clamped, i.e. the probability is never smaller than ``exp(-700)``.',
+		argnames is ['LogAlpha', 'Probability']
 	]).
 
 	:- uses(format, [
@@ -371,6 +385,17 @@
 		number(StepSize),
 		StepSize > 0,
 		valid_step_sizes(StepSizes).
+
+	metropolis_accept(Random, LogAlpha) :-
+		(	LogAlpha >= 0.0 ->
+			true
+		;	LogAlpha > -700.0,
+			Probability is exp(LogAlpha),
+			Random::maybe(Probability)
+		).
+
+	acceptance_probability(LogAlpha, Probability) :-
+		Probability is exp(min(0.0, max(LogAlpha, -700.0))).
 
 	default_option(samples(1000)).
 	default_option(burn_in(500)).

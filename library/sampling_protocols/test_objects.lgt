@@ -118,4 +118,12 @@
 	valid_size(StepSize) :-
 		^^valid_step_size(StepSize).
 
+	:- public(accept/2).
+	accept(Random, LogAlpha) :-
+		^^metropolis_accept(Random, LogAlpha).
+
+	:- public(probability/2).
+	probability(LogAlpha, Probability) :-
+		^^acceptance_probability(LogAlpha, Probability).
+
 :- end_object.

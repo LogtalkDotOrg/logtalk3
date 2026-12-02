@@ -8,7 +8,7 @@
 ``sampler_common``
 ==================
 
-Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.
+Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the log-space Metropolis accept step, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.
 
 | **Availability:** 
 |    ``logtalk_load(sampling_protocols(loader))``
@@ -277,6 +277,44 @@ True when the argument is a positive number or a non-empty list of positive numb
 |    ``valid_step_size(StepSize)``
 | **Mode and number of proofs:**
 |    ``valid_step_size(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: metropolis_accept/2
+.. _sampler_common/0::metropolis_accept/2:
+
+``metropolis_accept/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Accept step of Metropolis-type samplers. Succeeds when a proposal with the given log acceptance ratio is accepted, i.e. with probability ``min(1, exp(LogAlpha))``. Always succeeds for non-negative ratios and always fails for ratios below -700.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``metropolis_accept(Random,LogAlpha)``
+| **Mode and number of proofs:**
+|    ``metropolis_accept(+object_identifier,+number)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: acceptance_probability/2
+.. _sampler_common/0::acceptance_probability/2:
+
+``acceptance_probability/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts a log acceptance ratio into the acceptance probability ``min(1, exp(LogAlpha))``. Ratios below -700 are clamped, i.e. the probability is never smaller than ``exp(-700)``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``acceptance_probability(LogAlpha,Probability)``
+| **Mode and number of proofs:**
+|    ``acceptance_probability(+number,-float)`` - ``one``
 
 
 ------------

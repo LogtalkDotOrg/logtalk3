@@ -137,7 +137,7 @@
 	metropolis_move(State0, LogDensity0, Proposed, State, LogDensity, Increment, Alpha) :-
 		(	^^target_log_density(_Target_, Proposed, LogDensity1) ->
 			LogAlpha is LogDensity1 - LogDensity0,
-			Alpha is exp(min(0.0, max(LogAlpha, -700.0))),
+			^^acceptance_probability(LogAlpha, Alpha),
 			(	^^metropolis_accept(_Random_, LogAlpha) ->
 				State = Proposed,
 				LogDensity = LogDensity1,

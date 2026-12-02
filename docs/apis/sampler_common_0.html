@@ -487,7 +487,7 @@
   <p class="right" id="sampler-common-0"><span id="index-0"></span><strong>category</strong></p>
 <section id="sampler-common">
 <h1><code class="docutils literal notranslate"><span class="pre">sampler_common</span></code><a class="headerlink" href="#sampler-common" title="Link to this heading"></a></h1>
-<p>Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.</p>
+<p>Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the log-space Metropolis accept step, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -551,10 +551,12 @@
 <li><p><a class="reference internal" href="#check-initial-state-3" id="id12"><code class="docutils literal notranslate"><span class="pre">check_initial_state/3</span></code></a></p></li>
 <li><p><a class="reference internal" href="#step-scales-3" id="id13"><code class="docutils literal notranslate"><span class="pre">step_scales/3</span></code></a></p></li>
 <li><p><a class="reference internal" href="#valid-step-size-1" id="id14"><code class="docutils literal notranslate"><span class="pre">valid_step_size/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#metropolis-accept-2" id="id15"><code class="docutils literal notranslate"><span class="pre">metropolis_accept/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#acceptance-probability-2" id="id16"><code class="docutils literal notranslate"><span class="pre">acceptance_probability/2</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#private-predicates" id="id15">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id16">Operators</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id17">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id18">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -820,6 +822,48 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">valid_step_size(&#64;term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="metropolis-accept-2">
+<span id="sampler-common-0-metropolis-accept-2"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">metropolis_accept/2</span></code></a><a class="headerlink" href="#metropolis-accept-2" title="Link to this heading"></a></h3>
+<p>Accept step of Metropolis-type samplers. Succeeds when a proposal with the given log acceptance ratio is accepted, i.e. with probability <code class="docutils literal notranslate"><span class="pre">min(1,</span> <span class="pre">exp(LogAlpha))</span></code>. Always succeeds for non-negative ratios and always fails for ratios below -700.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">metropolis_accept(Random,LogAlpha)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">metropolis_accept(+object_identifier,+number)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="acceptance-probability-2">
+<span id="sampler-common-0-acceptance-probability-2"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">acceptance_probability/2</span></code></a><a class="headerlink" href="#acceptance-probability-2" title="Link to this heading"></a></h3>
+<p>Converts a log acceptance ratio into the acceptance probability <code class="docutils literal notranslate"><span class="pre">min(1,</span> <span class="pre">exp(LogAlpha))</span></code>. Ratios below -700 are clamped, i.e. the probability is never smaller than <code class="docutils literal notranslate"><span class="pre">exp(-700)</span></code>.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">acceptance_probability(LogAlpha,Probability)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">acceptance_probability(+number,-float)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
 </div>
 </div>
 </section>

@@ -631,9 +631,11 @@ support), <code class="docutils literal notranslate"><span class="pre">check_ini
 <code class="docutils literal notranslate"><span class="pre">domain_error(target_support,</span> <span class="pre">State)</span></code> when the initial state is
 outside the support), and <code class="docutils literal notranslate"><span class="pre">step_scales/3</span></code> and <code class="docutils literal notranslate"><span class="pre">valid_step_size/1</span></code>
 (for the <code class="docutils literal notranslate"><span class="pre">step_size(StepSize)</span></code> options that are either a positive
-number or a list of positive numbers, one per state coordinate). The
-<code class="docutils literal notranslate"><span class="pre">metropolis_hastings_common</span></code> category adds the log-space accept step
-and the random walk proposals.</p>
+number or a list of positive numbers, one per state coordinate), and
+<code class="docutils literal notranslate"><span class="pre">metropolis_accept/2</span></code> and <code class="docutils literal notranslate"><span class="pre">acceptance_probability/2</span></code> (the log-space
+Metropolis accept step and the conversion of a log acceptance ratio into
+a probability, for adaptation schemes). The
+<code class="docutils literal notranslate"><span class="pre">metropolis_hastings_common</span></code> category adds the random walk proposals.</p>
 </section>
 <section id="test-targets">
 <h2>Test targets<a class="headerlink" href="#test-targets" title="Link to this heading"></a></h2>

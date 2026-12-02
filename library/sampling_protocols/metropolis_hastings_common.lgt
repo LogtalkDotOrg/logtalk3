@@ -26,16 +26,10 @@
 		version is 1:0:0,
 		author is 'Paulo Moura',
 		date is 2026-12-02,
-		comment is 'Shared predicates for Metropolis-Hastings samplers: the log-space accept step and random walk proposals. All random draws use a random number generator object passed as an argument.',
+		comment is 'Shared predicates for Metropolis-Hastings samplers: random walk proposals. All random draws use a random number generator object passed as an argument.',
 		see_also is [sampler_common, target_protocol, proposal_protocol]
 	]).
 
-	:- protected(metropolis_accept/2).
-	:- mode(metropolis_accept(+object_identifier, +number), zero_or_one).
-	:- info(metropolis_accept/2, [
-		comment is 'Accept step of the Metropolis-Hastings algorithm. Succeeds when a proposal with the given log acceptance ratio is accepted, i.e. with probability ``min(1, exp(LogAlpha))``. Always succeeds for non-negative ratios and always fails for ratios below -700.',
-		argnames is ['Random', 'LogAlpha']
-	]).
 
 	:- protected(random_walk_propose/5).
 	:- mode(random_walk_propose(+object_identifier, +compound, +list(positive_number), +list(number), -list(float)), one).
@@ -50,14 +44,6 @@
 		comment is 'True when the argument is a valid random walk proposal distribution.',
 		argnames is ['Distribution']
 	]).
-
-	metropolis_accept(Random, LogAlpha) :-
-		(	LogAlpha >= 0.0 ->
-			true
-		;	LogAlpha > -700.0,
-			Probability is exp(LogAlpha),
-			Random::maybe(Probability)
-		).
 
 	random_walk_propose(Random, Distribution, Scales, State, Proposed) :-
 		random_walk(State, Scales, Distribution, Random, Proposed).

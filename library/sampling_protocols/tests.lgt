@@ -580,6 +580,43 @@
 	test(sampler_common_valid_step_size_1_07, false) :-
 		helper_sampler::valid_size([1.0, a]).
 
+	% sampler_common::metropolis_accept/2
+
+	test(sampler_common_metropolis_accept_2_01, true) :-
+		helper_sampler::accept(random(xoshiro128pp), 0.0).
+
+	test(sampler_common_metropolis_accept_2_02, true) :-
+		helper_sampler::accept(random(xoshiro128pp), 12.5).
+
+	test(sampler_common_metropolis_accept_2_03, false) :-
+		helper_sampler::accept(random(xoshiro128pp), -700.0).
+
+	test(sampler_common_metropolis_accept_2_04, false) :-
+		helper_sampler::accept(random(xoshiro128pp), -1000.0).
+
+	test(sampler_common_metropolis_accept_2_05, true(abs(Frequency - 0.3) < 0.05)) :-
+		random(xoshiro128pp)::randomize(42),
+		LogAlpha is log(0.3),
+		findall(x, (between(1, 1000, _), helper_sampler::accept(random(xoshiro128pp), LogAlpha)), Accepted),
+		length(Accepted, Count),
+		Frequency is Count / 1000.
+
+	% sampler_common::acceptance_probability/2
+
+	test(sampler_common_acceptance_probability_2_01, deterministic(Probability =~= 1.0)) :-
+		helper_sampler::probability(3.0, Probability).
+
+	test(sampler_common_acceptance_probability_2_02, deterministic(Probability =~= 1.0)) :-
+		helper_sampler::probability(0.0, Probability).
+
+	test(sampler_common_acceptance_probability_2_03, deterministic(Probability =~= 0.25)) :-
+		LogAlpha is log(0.25),
+		helper_sampler::probability(LogAlpha, Probability).
+
+	test(sampler_common_acceptance_probability_2_04, deterministic(Probability =~= Clamped)) :-
+		Clamped is exp(-700.0),
+		helper_sampler::probability(-5000.0, Probability).
+
 	% test targets
 
 	test(standard_normal_target_01, deterministic((LogDensity =~= -2.5, Gradient =~= [-1.0, -2.0]))) :-
