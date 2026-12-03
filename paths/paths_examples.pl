@@ -160,6 +160,7 @@ logtalk_library_path(module_aliases, examples('module_aliases/')).
 logtalk_library_path(msglog, examples('msglog/')).
 logtalk_library_path(mtbatch, threads('mtbatch/')).
 logtalk_library_path(multifile, examples('multifile/')).
+logtalk_library_path(multiple_dispatch, examples('multiple_dispatch/')).
 logtalk_library_path(my_types, examples('my_types/')).
 logtalk_library_path(named_databases, examples('named_databases/')).
 logtalk_library_path(ncl, examples('ncl/')).

@@ -500,6 +500,10 @@ Follows a short description of each included example (in alphabetical order):
 	example illustrates how to use multifile predicates within
 	Logtalk objects and categories
 
+- `multiple_dispatch`  
+	example illustrates how to implement multiple dispatch using
+    protocols and the reflection API
+
 - `my_types`  
 	example of defining new types using the user-extensible `type`
 	library object
