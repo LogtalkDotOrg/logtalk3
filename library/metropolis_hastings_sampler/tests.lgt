@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Unit tests for the "metropolis_hastings_sampler" library. Statistical tests use fixed seeds and tolerances of several standard errors.'
 	]).
 
@@ -143,7 +143,7 @@
 		chain_diagnostics::split_r_hat(ChainsSeries, RHat).
 
 	test(mh_streaming, true((length(Samples, 200), Rate > 0.2, Rate < 0.9))) :-
-		metropolis_hastings_sampler(standard_normal_target)::start([0.0], [burn_in(100), step_size(2.4), seed(14)], Stream0),
+		metropolis_hastings_sampler(standard_normal_target)::start([0.0], Stream0, [burn_in(100), step_size(2.4), seed(14)]),
 		stream_samples(200, Stream0, Stream, Samples),
 		metropolis_hastings_sampler(standard_normal_target)::stream_diagnostics(Stream, Diagnostics),
 		memberchk(acceptance_rate(Rate), Diagnostics).

@@ -26,23 +26,27 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Shared predicates for Markov chain Monte Carlo samplers: option handling, target log-density evaluation and initial state checking, step size handling, the log-space Metropolis accept step, the burn-in and thinning driver loop, chain construction and validation, streaming chains, summaries, and export. Samplers import this category and define a transition kernel using the protected kernel predicates.',
 		see_also is [sampler_protocol, chain_diagnostics]
 	]).
 
 	:- protected(kernel_start/3).
-	:- mode(kernel_start(+list(compound), +list(number), -compound), one_or_error).
+	:- mode(kernel_start(+list(number), -compound, +list(compound)), one_or_error).
 	:- info(kernel_start/3, [
 		comment is 'Creates the initial kernel for an initial state. Throws an error if the initial state is not valid for the target.',
-		argnames is ['Options', 'State', 'Kernel']
+		argnames is ['State', 'Kernel', 'Options'],
+		exceptions is [
+			'``State`` is outside the support of the target' - domain_error(target_support, 'State'),
+			'The sampler target or options are not valid for the sampler' - domain_error('Domain', 'Culprit')
+		]
 	]).
 
 	:- protected(kernel_step/5).
-	:- mode(kernel_step(+list(compound), +positive_integer, +atom, +compound, -compound), one).
+	:- mode(kernel_step(+positive_integer, +atom, +compound, -compound, +list(compound)), one).
 	:- info(kernel_step/5, [
 		comment is 'Advances a kernel by one iteration. The iteration is a 1-based counter and the phase is either ``burn_in`` or ``sampling``.',
-		argnames is ['Options', 'Iteration', 'Phase', 'Kernel0', 'Kernel']
+		argnames is ['Iteration', 'Phase', 'Kernel0', 'Kernel', 'Options']
 	]).
 
 	:- protected(kernel_state/2).
@@ -105,7 +109,10 @@
 	:- mode(check_initial_state(+object_identifier, +list(number), -float), one_or_error).
 	:- info(check_initial_state/3, [
 		comment is 'Evaluates the log-density of a target at an initial state. Throws a ``domain_error(target_support, State)`` error when the state is outside the support of the target.',
-		argnames is ['Target', 'State', 'LogDensity']
+		argnames is ['Target', 'State', 'LogDensity'],
+		exceptions is [
+			'``State`` is outside the support of the target' - domain_error(target_support, 'State')
+		]
 	]).
 
 	:- protected(step_scales/3).
@@ -159,7 +166,7 @@
 		^^merge_options(UserOptions, Options),
 		check_state(InitialState),
 		seed_generator(Options),
-		run_chain(InitialState, Options, Chain).
+		run_chain(InitialState, Chain, Options).
 
 	sample_chains(InitialStates, Chains, UserOptions) :-
 		^^check_options(UserOptions),
@@ -168,12 +175,12 @@
 		check(list(list(number)), InitialStates, Context),
 		check_states(InitialStates),
 		seed_generator(Options),
-		run_chains(InitialStates, Options, Chains).
+		run_chains(InitialStates, Chains, Options).
 
-	run_chains([], _, []).
-	run_chains([InitialState| InitialStates], Options, [Chain| Chains]) :-
-		run_chain(InitialState, Options, Chain),
-		run_chains(InitialStates, Options, Chains).
+	run_chains([], [], _).
+	run_chains([InitialState| InitialStates], [Chain| Chains], Options) :-
+		run_chain(InitialState, Chain, Options),
+		run_chains(InitialStates, Chains, Options).
 
 	check_states([]).
 	check_states([State| States]) :-
@@ -195,14 +202,14 @@
 		;	true
 		).
 
-	run_chain(InitialState, Options, chain(Samples, Options, Diagnostics)) :-
+	run_chain(InitialState, chain(Samples, Options, Diagnostics), Options) :-
 		^^option(samples(Count), Options),
 		^^option(burn_in(BurnIn), Options),
 		^^option(thinning(Thinning), Options),
-		::kernel_start(Options, InitialState, Kernel0),
-		iterate(BurnIn, burn_in, Options, 0, Kernel0, Iteration1, Kernel1),
+		::kernel_start(InitialState, Kernel0, Options),
+		iterate(BurnIn, burn_in, 0, Kernel0, Iteration1, Kernel1, Options),
 		::kernel_counts(Kernel1, Accepted0, Proposals0),
-		collect(Count, Thinning, Options, Iteration1, Kernel1, Kernel, [], ReversedSamples),
+		collect(Count, Thinning, Iteration1, Kernel1, Kernel, [], ReversedSamples, Options),
 		reverse(ReversedSamples, Samples),
 		::kernel_counts(Kernel, Accepted, Proposals),
 		::kernel_state(Kernel, FinalState),
@@ -226,35 +233,35 @@
 		;	Rate = 0.0
 		).
 
-	iterate(0, _, _, Iteration, Kernel, Iteration, Kernel) :-
+	iterate(0, _, Iteration, Kernel, Iteration, Kernel, _) :-
 		!.
-	iterate(Count, Phase, Options, Iteration0, Kernel0, Iteration, Kernel) :-
+	iterate(Count, Phase, Iteration0, Kernel0, Iteration, Kernel, Options) :-
 		Iteration1 is Iteration0 + 1,
-		::kernel_step(Options, Iteration1, Phase, Kernel0, Kernel1),
+		::kernel_step(Iteration1, Phase, Kernel0, Kernel1, Options),
 		Remaining is Count - 1,
-		iterate(Remaining, Phase, Options, Iteration1, Kernel1, Iteration, Kernel).
+		iterate(Remaining, Phase, Iteration1, Kernel1, Iteration, Kernel, Options).
 
-	collect(0, _, _, _, Kernel, Kernel, Samples, Samples) :-
+	collect(0, _, _, Kernel, Kernel, Samples, Samples, _) :-
 		!.
-	collect(Count, Thinning, Options, Iteration0, Kernel0, Kernel, Samples0, Samples) :-
-		iterate(Thinning, sampling, Options, Iteration0, Kernel0, Iteration, Kernel1),
+	collect(Count, Thinning, Iteration0, Kernel0, Kernel, Samples0, Samples, Options) :-
+		iterate(Thinning, sampling, Iteration0, Kernel0, Iteration, Kernel1, Options),
 		::kernel_state(Kernel1, State),
 		Remaining is Count - 1,
-		collect(Remaining, Thinning, Options, Iteration, Kernel1, Kernel, [State| Samples0], Samples).
+		collect(Remaining, Thinning, Iteration, Kernel1, Kernel, [State| Samples0], Samples, Options).
 
-	start(InitialState, UserOptions, stream(Options, Iteration, Kernel, Accepted, Proposals)) :-
+	start(InitialState, stream(Options, Iteration, Kernel, Accepted, Proposals), UserOptions) :-
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		check_state(InitialState),
 		seed_generator(Options),
 		^^option(burn_in(BurnIn), Options),
-		::kernel_start(Options, InitialState, Kernel0),
-		iterate(BurnIn, burn_in, Options, 0, Kernel0, Iteration, Kernel),
+		::kernel_start(InitialState, Kernel0, Options),
+		iterate(BurnIn, burn_in, 0, Kernel0, Iteration, Kernel, Options),
 		::kernel_counts(Kernel, Accepted, Proposals).
 
 	next_sample(stream(Options, Iteration0, Kernel0, Accepted, Proposals), stream(Options, Iteration, Kernel, Accepted, Proposals), Sample) :-
 		^^option(thinning(Thinning), Options),
-		iterate(Thinning, sampling, Options, Iteration0, Kernel0, Iteration, Kernel),
+		iterate(Thinning, sampling, Iteration0, Kernel0, Iteration, Kernel, Options),
 		::kernel_state(Kernel, Sample).
 
 	stream_diagnostics(stream(Options, Iteration, Kernel, Accepted0, Proposals0), Diagnostics) :-

@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Unit tests for the "gibbs_sampler" library. Statistical tests use fixed seeds and tolerances of several standard errors.'
 	]).
 
@@ -120,7 +120,7 @@
 		chain_diagnostics::split_r_hats(ChainsSamples, RHats).
 
 	test(gibbs_streaming, true((State = [_, _], Sample = [_, _]))) :-
-		gibbs_sampler(correlated_normal_target)::start([0.0, 0.0], [burn_in(10), seed(14)], Stream0),
+		gibbs_sampler(correlated_normal_target)::start([0.0, 0.0], Stream0, [burn_in(10), seed(14)]),
 		gibbs_sampler(correlated_normal_target)::next_sample(Stream0, Stream1, State),
 		gibbs_sampler(correlated_normal_target)::next_sample(Stream1, _, Sample).
 

@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Unit tests for the "slice_sampler" library. Statistical tests use fixed seeds and tolerances of several standard errors.'
 	]).
 
@@ -156,13 +156,13 @@
 		chain_diagnostics::effective_sample_size_chains(Chains, ESS).
 
 	test(slice_streaming, true((State = [_, _], Sample = [_, _], memberchk(density_evaluations(_), Diagnostics)))) :-
-		slice_sampler(correlated_normal_target)::start([0.0, 0.0], [burn_in(10), seed(24)], Stream0),
+		slice_sampler(correlated_normal_target)::start([0.0, 0.0], Stream0, [burn_in(10), seed(24)]),
 		slice_sampler(correlated_normal_target)::next_sample(Stream0, Stream1, State),
 		slice_sampler(correlated_normal_target)::next_sample(Stream1, Stream, Sample),
 		slice_sampler(correlated_normal_target)::stream_diagnostics(Stream, Diagnostics).
 
 	test(slice_streaming_before_first_update, true((memberchk(density_evaluations(0), Diagnostics), memberchk(average_evaluations_per_update(Average), Diagnostics), Average =~= 0.0))) :-
-		slice_sampler(standard_normal_target)::start([0.0], [burn_in(0), seed(25)], Stream),
+		slice_sampler(standard_normal_target)::start([0.0], Stream, [burn_in(0), seed(25)]),
 		slice_sampler(standard_normal_target)::stream_diagnostics(Stream, Diagnostics).
 
 	test(slice_valid_chain, true) :-

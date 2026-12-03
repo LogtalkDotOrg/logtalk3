@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Hamiltonian Monte Carlo sampler with a fixed number of leapfrog steps, optional step size jitter, and identity, diagonal, or dense metrics. During burn-in, the step size is adapted using dual averaging and the diagonal or dense metric is estimated from the draws in windows of increasing size (as in Stan). Parameterized by a target object implementing the ``target_protocol`` and ``differentiable_target_protocol`` protocols and by a random number generator object (e.g. ``fast_random(xoshiro128pp)``) implementing the ``sampling_protocol`` protocol and the ``randomize/1`` predicate.',
 		parameters is [
 			'Target' - 'Target object implementing the ``target_protocol`` and ``differentiable_target_protocol`` protocols.',
@@ -45,7 +45,7 @@
 		valid/2
 	]).
 
-	kernel_start(Options, State, kernel(State, LogDensity, Gradient, 0, 0, Config, stats(0, 0.0, Evaluations), Adaptation)) :-
+	kernel_start(State, kernel(State, LogDensity, Gradient, 0, 0, Config, stats(0, 0.0, Evaluations), Adaptation), Options) :-
 		(	conforms_to_protocol(_Target_, differentiable_target_protocol) ->
 			true
 		;	domain_error(differentiable_target, _Target_)
@@ -88,7 +88,7 @@
 		^^option(adaptation_term_buffer(TerminalBuffer), Options),
 		^^option(adaptation_base_window(BaseWindow), Options).
 
-	kernel_step(_Options, _Iteration, Phase, kernel(State0, LogDensity0, Gradient0, Accepted0, Proposals0, Config0, Stats0, Adaptation0), kernel(State, LogDensity, Gradient, Accepted, Proposals, Config, Stats, Adaptation)) :-
+	kernel_step(_Iteration, Phase, kernel(State0, LogDensity0, Gradient0, Accepted0, Proposals0, Config0, Stats0, Adaptation0), kernel(State, LogDensity, Gradient, Accepted, Proposals, Config, Stats, Adaptation), _Options) :-
 		Config0 = config(StepSize0, Steps, Jitter, Kind, Metric0, TargetAcceptance),
 		Stats0 = stats(Divergences0, AcceptSum0, Evaluations0),
 		Proposals is Proposals0 + 1,

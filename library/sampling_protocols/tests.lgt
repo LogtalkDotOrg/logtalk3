@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Tests for the "sampling_protocols" library: diagnostics, shared sampler predicates, and test targets.'
 	]).
 
@@ -431,13 +431,13 @@
 	% sampler_common: streaming chains
 
 	test(sampler_common_next_sample_3_01, deterministic((Sample1 == [4.0], Sample2 == [6.0], Sample3 == [8.0]))) :-
-		counting_sampler::start([0.0], [burn_in(2), thinning(2)], Stream0),
+		counting_sampler::start([0.0], Stream0, [burn_in(2), thinning(2)]),
 		counting_sampler::next_sample(Stream0, Stream1, Sample1),
 		counting_sampler::next_sample(Stream1, Stream2, Sample2),
 		counting_sampler::next_sample(Stream2, _, Sample3).
 
 	test(sampler_common_stream_diagnostics_2_01, deterministic((Rate =~= 0.5, memberchk(final_state([8.0]), Diagnostics), memberchk(iterations(8), Diagnostics), memberchk(sampling_iterations(6), Diagnostics)))) :-
-		counting_sampler::start([0.0], [burn_in(2), thinning(2)], Stream0),
+		counting_sampler::start([0.0], Stream0, [burn_in(2), thinning(2)]),
 		counting_sampler::next_sample(Stream0, Stream1, _),
 		counting_sampler::next_sample(Stream1, Stream2, _),
 		counting_sampler::next_sample(Stream2, Stream3, _),
@@ -445,7 +445,7 @@
 		memberchk(acceptance_rate(Rate), Diagnostics).
 
 	test(sampler_common_start_3_01, error(domain_error(non_empty_list, []))) :-
-		counting_sampler::start([], [], _).
+		counting_sampler::start([], _, []).
 
 	% sampler_common: chain accessors
 

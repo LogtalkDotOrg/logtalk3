@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Metropolis-Hastings Markov chain Monte Carlo sampler with random walk, independent, and Metropolis-adjusted Langevin (MALA) kernels, and custom proposals. Parameterized by a target object implementing the ``target_protocol`` protocol and by a random number generator object (e.g. ``fast_random(xoshiro128pp)``) implementing the ``sampling_protocol`` protocol and the ``randomize/1`` predicate.',
 		parameters is [
 			'Target' - 'Target object implementing the ``target_protocol`` protocol (and the ``differentiable_target_protocol`` protocol for the MALA kernel).',
@@ -41,7 +41,7 @@
 		length/2
 	]).
 
-	kernel_start(Options, State, kernel(State, LogDensity, Gradient, 0, 0, Config)) :-
+	kernel_start(State, kernel(State, LogDensity, Gradient, 0, 0, Config), Options) :-
 		length(State, Dimension),
 		^^check_initial_state(_Target_, State, LogDensity),
 		^^option(step_size(StepSize), Options),
@@ -75,7 +75,7 @@
 		;	domain_error(differentiable_target, _Target_)
 		).
 
-	kernel_step(_Options, _Iteration, _Phase, kernel(State0, LogDensity0, Gradient0, Accepted0, Proposals0, Config), kernel(State, LogDensity, Gradient, Accepted, Proposals, Config)) :-
+	kernel_step(_Iteration, _Phase, kernel(State0, LogDensity0, Gradient0, Accepted0, Proposals0, Config), kernel(State, LogDensity, Gradient, Accepted, Proposals, Config), _Options) :-
 		Proposals is Proposals0 + 1,
 		transition(Config, State0, LogDensity0, Gradient0, State, LogDensity, Gradient, Increment),
 		Accepted is Accepted0 + Increment.

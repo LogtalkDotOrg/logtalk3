@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Unit tests for the "hamiltonian_monte_carlo_sampler" library. Statistical tests use fixed seeds and tolerances of several standard errors.'
 	]).
 
@@ -301,7 +301,7 @@
 		hamiltonian_monte_carlo_sampler(correlated_normal_target)::diagnostics(Chain, Diagnostics).
 
 	test(hmc_stream_diagnostics_before_first_iteration, true((memberchk(mean_accept_stat(MeanAccept), Diagnostics), MeanAccept =~= 0.0, memberchk(gradient_evaluations(1), Diagnostics)))) :-
-		hamiltonian_monte_carlo_sampler(standard_normal_target)::start([0.0], [burn_in(0), step_size(0.5), seed(12)], Stream),
+		hamiltonian_monte_carlo_sampler(standard_normal_target)::start([0.0], Stream, [burn_in(0), step_size(0.5), seed(12)]),
 		hamiltonian_monte_carlo_sampler(standard_normal_target)::stream_diagnostics(Stream, Diagnostics).
 
 	% comparison with random walk Metropolis-Hastings, reproducibility, chains, and streaming
@@ -330,7 +330,7 @@
 		hamiltonian_monte_carlo_sampler(correlated_normal_target)::samples(Chain2, Samples2).
 
 	test(hmc_streaming, true((State = [_, _], Sample = [_, _], memberchk(gradient_evaluations(_), Diagnostics)))) :-
-		hamiltonian_monte_carlo_sampler(correlated_normal_target)::start([0.0, 0.0], [burn_in(10), seed(24)], Stream0),
+		hamiltonian_monte_carlo_sampler(correlated_normal_target)::start([0.0, 0.0], Stream0, [burn_in(10), seed(24)]),
 		hamiltonian_monte_carlo_sampler(correlated_normal_target)::next_sample(Stream0, Stream1, State),
 		hamiltonian_monte_carlo_sampler(correlated_normal_target)::next_sample(Stream1, Stream, Sample),
 		hamiltonian_monte_carlo_sampler(correlated_normal_target)::stream_diagnostics(Stream, Diagnostics).
@@ -516,7 +516,7 @@
 		hamiltonian_monte_carlo_sampler(correlated_normal_target)::diagnostics(Chain, Diagnostics).
 
 	test(hmc_adaptation_streaming, true((memberchk(adaptation(true), Diagnostics), memberchk(metric_updates(1), Diagnostics), Sample = [_, _]))) :-
-		hamiltonian_monte_carlo_sampler(correlated_normal_target)::start([0.0, 0.0], [burn_in(40), steps(4), seed(30)], Stream0),
+		hamiltonian_monte_carlo_sampler(correlated_normal_target)::start([0.0, 0.0], Stream0, [burn_in(40), steps(4), seed(30)]),
 		hamiltonian_monte_carlo_sampler(correlated_normal_target)::next_sample(Stream0, Stream, Sample),
 		hamiltonian_monte_carlo_sampler(correlated_normal_target)::stream_diagnostics(Stream, Diagnostics).
 

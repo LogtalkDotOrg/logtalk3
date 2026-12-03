@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Slice sampler (Neal, 2003) with coordinate-wise stepping-out and shrinkage updates or multivariate hyperrectangle updates. Parameterized by a target object implementing the ``target_protocol`` protocol and by a random number generator object (e.g. ``fast_random(xoshiro128pp)``) implementing the ``sampling_protocol`` protocol and the ``randomize/1`` predicate. One iteration of the chain updates all the state coordinates.',
 		parameters is [
 			'Target' - 'Target object implementing the ``target_protocol`` protocol.',
@@ -45,7 +45,7 @@
 	% floating-point rounding); the current state is kept when it's reached
 	shrinkage_limit(1000).
 
-	kernel_start(Options, State, kernel(State, LogDensity, 0, stats(0, 0), config(Update, Scan, MaxSteps, Widths, Indexes))) :-
+	kernel_start(State, kernel(State, LogDensity, 0, stats(0, 0), config(Update, Scan, MaxSteps, Widths, Indexes)), Options) :-
 		length(State, Dimension),
 		^^check_initial_state(_Target_, State, LogDensity),
 		^^option(step_size(StepSize), Options),
@@ -63,7 +63,7 @@
 			indexes(NextIndex, Dimension, Rest)
 		).
 
-	kernel_step(_Options, _Iteration, _Phase, kernel(State0, LogDensity0, Updates0, Stats0, Config), kernel(State, LogDensity, Updates, Stats, Config)) :-
+	kernel_step(_Iteration, _Phase, kernel(State0, LogDensity0, Updates0, Stats0, Config), kernel(State, LogDensity, Updates, Stats, Config), _Options) :-
 		Config = config(Update, Scan, MaxSteps, Widths, Indexes),
 		(	Update == coordinatewise ->
 			(	Scan == random ->

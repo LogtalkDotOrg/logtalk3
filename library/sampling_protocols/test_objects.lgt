@@ -28,13 +28,13 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Deterministic test sampler used to test the shared sampler predicates.'
 	]).
 
-	kernel_start(_Options, State, kernel(State, 0, 0)).
+	kernel_start(State, kernel(State, 0, 0), _Options).
 
-	kernel_step(Options, Iteration, _Phase, kernel([Value| Values], Accepted0, Proposals0), kernel([NewValue| Values], Accepted, Proposals)) :-
+	kernel_step(Iteration, _Phase, kernel([Value| Values], Accepted0, Proposals0), kernel([NewValue| Values], Accepted, Proposals), Options) :-
 		^^option(step(Step), Options),
 		NewValue is Value + Step,
 		Proposals is Proposals0 + 1,
@@ -67,13 +67,13 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Random test sampler used to test seeding and multiple chains.'
 	]).
 
-	kernel_start(_Options, State, kernel(State, 0, 0)).
+	kernel_start(State, kernel(State, 0, 0), _Options).
 
-	kernel_step(_Options, _Iteration, _Phase, kernel([Value| Values], Accepted0, Proposals0), kernel([NewValue| Values], Accepted, Proposals)) :-
+	kernel_step(_Iteration, _Phase, kernel([Value| Values], Accepted0, Proposals0), kernel([NewValue| Values], Accepted, Proposals), _Options) :-
 		fast_random(xoshiro128pp)::random(Noise),
 		NewValue is Value + Noise,
 		Accepted is Accepted0 + 1,

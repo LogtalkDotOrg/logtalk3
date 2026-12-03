@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Unit tests for the "adaptive_metropolis_sampler" library, including cross-sampler comparison tests. Statistical tests use fixed seeds and tolerances of several standard errors.'
 	]).
 
@@ -142,7 +142,7 @@
 		chain_diagnostics::split_r_hats(ChainsSamples, RHats).
 
 	test(am_streaming, true((Sample = [_, _], memberchk(adaptation(haario), Diagnostics)))) :-
-		adaptive_metropolis_sampler(correlated_normal_target)::start([0.0, 0.0], [burn_in(100), seed(15)], Stream0),
+		adaptive_metropolis_sampler(correlated_normal_target)::start([0.0, 0.0], Stream0, [burn_in(100), seed(15)]),
 		adaptive_metropolis_sampler(correlated_normal_target)::next_sample(Stream0, Stream, Sample),
 		adaptive_metropolis_sampler(correlated_normal_target)::stream_diagnostics(Stream, Diagnostics).
 

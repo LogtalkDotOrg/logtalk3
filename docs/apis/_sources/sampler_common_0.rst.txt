@@ -15,7 +15,7 @@ Shared predicates for Markov chain Monte Carlo samplers: option handling, target
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-02
+| **Date:** 2026-12-03
 
 | **Compilation flags:**
 |    ``static``
@@ -61,9 +61,15 @@ Creates the initial kernel for an initial state. Throws an error if the initial 
 |    ``static``
 
 | **Template:**
-|    ``kernel_start(Options,State,Kernel)``
+|    ``kernel_start(State,Kernel,Options)``
 | **Mode and number of proofs:**
-|    ``kernel_start(+list(compound),+list(number),-compound)`` - ``one_or_error``
+|    ``kernel_start(+list(number),-compound,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``State`` is outside the support of the target:
+|        ``domain_error(target_support,State)``
+|    The sampler target or options are not valid for the sampler:
+|        ``domain_error(Domain,Culprit)``
 
 
 ------------
@@ -80,9 +86,9 @@ Advances a kernel by one iteration. The iteration is a 1-based counter and the p
 |    ``static``
 
 | **Template:**
-|    ``kernel_step(Options,Iteration,Phase,Kernel0,Kernel)``
+|    ``kernel_step(Iteration,Phase,Kernel0,Kernel,Options)``
 | **Mode and number of proofs:**
-|    ``kernel_step(+list(compound),+positive_integer,+atom,+compound,-compound)`` - ``one``
+|    ``kernel_step(+positive_integer,+atom,+compound,-compound,+list(compound))`` - ``one``
 
 
 ------------
@@ -254,6 +260,10 @@ Evaluates the log-density of a target at an initial state. Throws a ``domain_err
 |    ``check_initial_state(Target,State,LogDensity)``
 | **Mode and number of proofs:**
 |    ``check_initial_state(+object_identifier,+list(number),-float)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``State`` is outside the support of the target:
+|        ``domain_error(target_support,State)``
 
 
 ------------

@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Gibbs sampler with coordinate-wise and blocked updates. Parameterized by a target object implementing the ``conditional_target_protocol`` protocol and by a random number generator object (e.g. ``fast_random(xoshiro128pp)``) implementing the ``sampling_protocol`` protocol and the ``randomize/1`` predicate. One iteration of the chain is a sweep updating all blocks.',
 		parameters is [
 			'Target' - 'Target object implementing the ``conditional_target_protocol`` protocol (and the ``target_protocol`` protocol for Metropolis-within-Gibbs updates).',
@@ -41,7 +41,7 @@
 		length/2, nth1/3, nth1/4
 	]).
 
-	kernel_start(Options, State, kernel(State, LogDensity, 0, 0, config(Scan, Conditionals, Blocks, Scales))) :-
+	kernel_start(State, kernel(State, LogDensity, 0, 0, config(Scan, Conditionals, Blocks, Scales)), Options) :-
 		length(State, Dimension),
 		^^option(conditionals(Conditionals), Options),
 		(	Conditionals == exact,
@@ -103,7 +103,7 @@
 		),
 		valid_indexes(Indexes, Dimension).
 
-	kernel_step(_Options, _Iteration, _Phase, kernel(State0, LogDensity0, Accepted0, Proposals0, Config), kernel(State, LogDensity, Accepted, Proposals, Config)) :-
+	kernel_step(_Iteration, _Phase, kernel(State0, LogDensity0, Accepted0, Proposals0, Config), kernel(State, LogDensity, Accepted, Proposals, Config), _Options) :-
 		Config = config(Scan, Conditionals, Blocks, Scales),
 		(	Scan == random ->
 			_Random_::permutation(Blocks, Order)

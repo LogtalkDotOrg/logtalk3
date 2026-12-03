@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Adaptive random walk Metropolis sampler. Parameterized by a target object implementing the ``target_protocol`` protocol and by a random number generator object (e.g. ``fast_random(xoshiro128pp)``) implementing the ``sampling_protocol`` protocol and the ``randomize/1`` predicate. Supports the Haario et al. adaptive Metropolis algorithm (proposal covariance learned from the chain history), the Vihola robust adaptive Metropolis algorithm (shape adapted towards a target acceptance rate), and a global proposal scale adaptation towards a target acceptance rate.',
 		parameters is [
 			'Target' - 'Target object implementing the ``target_protocol`` protocol.',
@@ -44,7 +44,7 @@
 		length/2
 	]).
 
-	kernel_start(Options, State, kernel(State, LogDensity, 0, 0, Config, Adaptation)) :-
+	kernel_start(State, kernel(State, LogDensity, 0, 0, Config, Adaptation), Options) :-
 		length(State, Dimension),
 		^^check_initial_state(_Target_, State, LogDensity),
 		^^option(step_size(StepSize), Options),
@@ -69,7 +69,7 @@
 		diagonal_matrix(Scales, CholeskyFactor).
 	initial_adaptation(scaling, _, _, _, scaling(0.0)).
 
-	kernel_step(_Options, Iteration, Phase, kernel(State0, LogDensity0, Accepted0, Proposals0, Config, Adaptation0), kernel(State, LogDensity, Accepted, Proposals, Config, Adaptation)) :-
+	kernel_step(Iteration, Phase, kernel(State0, LogDensity0, Accepted0, Proposals0, Config, Adaptation0), kernel(State, LogDensity, Accepted, Proposals, Config, Adaptation), _Options) :-
 		Proposals is Proposals0 + 1,
 		Config = config(Mode, _, _, _, _, _, _, _, DuringSampling),
 		(	(	Phase == burn_in
