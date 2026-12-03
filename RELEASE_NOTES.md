@@ -180,6 +180,9 @@ up-to-date.
 Examples
 --------
 
+* ADDED: New `mcmc` example illustrating the Markov chain Monte Carlo sampling
+libraries.
+
 * ADDED: New `eggs_mcp` example illustrating the `mcp_server` library support
 for serving skills.
 

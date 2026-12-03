@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default library paths
-%  Last updated on December 2, 2026
+%  Last updated on December 3, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -558,6 +558,7 @@ logtalk_library_path(logic, examples('logic/')).
 logtalk_library_path(logs, examples('logs/')).
 logtalk_library_path(lpa_faults, examples('lpa/faults/')).
 logtalk_library_path(lpa_timetables, examples('lpa/timetables/')).
+logtalk_library_path(mcmc, examples('mcmc/')).
 logtalk_library_path(metaclasses, examples('metaclasses/')).
 logtalk_library_path(metainterpreters, examples('metainterpreters/')).
 logtalk_library_path(metapredicates, examples('metapredicates/')).

@@ -455,6 +455,12 @@ Follows a short description of each included example (in alphabetical order):
 	examples adapted from the LPA Prolog++ system (an expert system for
 	automobile fault diagnosis and a timetables example)
 
+- `mcmc`  
+	illustrates the Markov chain Monte Carlo sampling libraries by inferring
+	the mean and standard deviation of a normal distribution using random walk
+	Metropolis-Hastings, MALA, adaptive Metropolis, Gibbs, slice sampling, and
+	Hamiltonian Monte Carlo samplers
+
 - `metaclasses`
 	example of using classes and metaclasses
 
