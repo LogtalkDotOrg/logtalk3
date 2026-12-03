@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-09-02,
+		date is 2026-12-03,
 		comment is 'Unit tests for the MCP 2025-06-18 adapter.'
 	]).
 
@@ -40,6 +40,7 @@
 
 	cover(mcp_server).
 	cover(mcp_server_2025_06_18_spec).
+	cover(mcp_server_application).
 	cover(mcp_server_stdio_transport).
 
 	setup :-

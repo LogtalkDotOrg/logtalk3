@@ -15,7 +15,7 @@ Common predicates for MCP servers: tool/prompt/resource descriptor conversion, c
 
 | **Author:** Paulo Moura
 | **Version:** 1:2:0
-| **Date:** 2026-11-30
+| **Date:** 2026-12-03
 
 | **Compilation flags:**
 |    ``static``
@@ -141,6 +141,10 @@ Converts ``skill/3`` and ``skill/4`` descriptors into Skills extension JSON obje
 | **Mode and number of proofs:**
 |    ``skill_descriptors_to_json(+list,-list)`` - ``one_or_error``
 
+| **Exceptions:**
+|    An element ``Descriptor`` of the ``Descriptors`` list is not a valid skill descriptor:
+|        ``domain_error(mcp_skill_descriptor,Descriptor)``
+
 
 ------------
 
@@ -159,6 +163,10 @@ Converts one skill descriptor into a Skills extension JSON object.
 |    ``skill_descriptor_to_json(Descriptor,Skill)``
 | **Mode and number of proofs:**
 |    ``skill_descriptor_to_json(+compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Descriptor`` is not a valid skill descriptor:
+|        ``domain_error(mcp_skill_descriptor,Descriptor)``
 
 
 ------------
@@ -179,6 +187,10 @@ Converts event type descriptors into Events extension JSON objects. Only the ``p
 | **Mode and number of proofs:**
 |    ``event_descriptors_to_json(+list,-list)`` - ``one_or_error``
 
+| **Exceptions:**
+|    An element ``Descriptor`` of the ``Descriptors`` list is not a valid event descriptor:
+|        ``domain_error(mcp_event_descriptor,Descriptor)``
+
 
 ------------
 
@@ -197,6 +209,10 @@ Converts one event type descriptor into an Events extension JSON object.
 |    ``event_descriptor_to_json(Descriptor,Event)``
 | **Mode and number of proofs:**
 |    ``event_descriptor_to_json(+compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Descriptor`` is not a valid event descriptor:
+|        ``domain_error(mcp_event_descriptor,Descriptor)``
 
 
 ------------

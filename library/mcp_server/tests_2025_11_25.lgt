@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-08-31,
+		date is 2026-12-03,
 		comment is 'Unit tests for MCP 2025-11-25: version negotiation, serverInfo.description, icons (SEP-973), URL elicitation (SEP-1036), enum schema pass-through (SEP-1330).'
 	]).
 
@@ -43,6 +43,7 @@
 	]).
 
 	cover(mcp_server_2025_11_25_spec).
+	cover(mcp_server_application).
 	cover(test_tools_2025_11_25).
 
 	setup :-

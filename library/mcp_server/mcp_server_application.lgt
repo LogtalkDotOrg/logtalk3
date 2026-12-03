@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-11-30,
+		date is 2026-12-03,
 		comment is 'Common predicates for MCP servers: tool/prompt/resource descriptor conversion, completion request handling, schema derivation from ``info/2`` and ``mode/2`` directives, auto-dispatch, canonical complete-result terms, curly-term predicates, and MCP Apps (``_meta.ui``) metadata.'
 	]).
 
@@ -64,28 +64,40 @@
 	:- mode(skill_descriptors_to_json(+list, -list), one_or_error).
 	:- info(skill_descriptors_to_json/2, [
 		comment is 'Converts ``skill/3`` and ``skill/4`` descriptors into Skills extension JSON objects, including complete manifests or ``resources: "dynamic"``.',
-		argnames is ['Descriptors', 'Skills']
+		argnames is ['Descriptors', 'Skills'],
+		exceptions is [
+			'An element ``Descriptor`` of the ``Descriptors`` list is not a valid skill descriptor' - domain_error(mcp_skill_descriptor, 'Descriptor')
+		]
 	]).
 
 	:- protected(skill_descriptor_to_json/2).
 	:- mode(skill_descriptor_to_json(+compound, -compound), one_or_error).
 	:- info(skill_descriptor_to_json/2, [
 		comment is 'Converts one skill descriptor into a Skills extension JSON object.',
-		argnames is ['Descriptor', 'Skill']
+		argnames is ['Descriptor', 'Skill'],
+		exceptions is [
+			'``Descriptor`` is not a valid skill descriptor' - domain_error(mcp_skill_descriptor, 'Descriptor')
+		]
 	]).
 
 	:- protected(event_descriptors_to_json/2).
 	:- mode(event_descriptors_to_json(+list, -list), one_or_error).
 	:- info(event_descriptors_to_json/2, [
 		comment is 'Converts event type descriptors into Events extension JSON objects. Only the ``poll`` delivery mode is advertised by this library.',
-		argnames is ['Descriptors', 'Events']
+		argnames is ['Descriptors', 'Events'],
+		exceptions is [
+			'An element ``Descriptor`` of the ``Descriptors`` list is not a valid event descriptor' - domain_error(mcp_event_descriptor, 'Descriptor')
+		]
 	]).
 
 	:- protected(event_descriptor_to_json/2).
 	:- mode(event_descriptor_to_json(+compound, -compound), one_or_error).
 	:- info(event_descriptor_to_json/2, [
 		comment is 'Converts one event type descriptor into an Events extension JSON object.',
-		argnames is ['Descriptor', 'Event']
+		argnames is ['Descriptor', 'Event'],
+		exceptions is [
+			'``Descriptor`` is not a valid event descriptor' - domain_error(mcp_event_descriptor, 'Descriptor')
+		]
 	]).
 
 	:- protected(event_occurrences_to_json/2).
@@ -868,14 +880,16 @@
 		info_pair_value(Pairs, Key, Value).
 
 	format_output_pairs([], '').
-	format_output_pairs([Name-Value| Pairs], Text) :-
+	format_output_pairs([Pair| Pairs], Text) :-
+		format_output_pairs(Pairs, Pair, '', Text).
+
+	format_output_pairs([], Name-Value, Text0, Text) :-
 		write_to_atom(Value, ValueAtom),
-		(	Pairs == [] ->
-			atomic_list_concat([Name, ': ', ValueAtom], Text)
-		;	atomic_list_concat([Name, ': ', ValueAtom], Line),
-			format_output_pairs(Pairs, PairsText),
-			atomic_list_concat([Line, '\n', PairsText], Text)
-		).
+		atomic_list_concat([Text0, Name, ': ', ValueAtom], Text).
+	format_output_pairs([Pair| Pairs], Name-Value, Text0, Text) :-
+		write_to_atom(Value, ValueAtom),
+		atomic_list_concat([Text0, Name, ': ', ValueAtom, '\n'], Text1),
+		format_output_pairs(Pairs, Pair, Text1, Text).
 
 	% curly-term predicates (shared)
 

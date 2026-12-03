@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-11-30,
+		date is 2026-12-03,
 		comment is 'Unit tests for the MCP 2026-07-28 adapter.'
 	]).
 
@@ -48,6 +48,7 @@
 
 	cover(mcp_server).
 	cover(mcp_server_2026_07_28_spec).
+	cover(mcp_server_application).
 	cover(mcp_server_stdio_transport).
 
 	setup :-
