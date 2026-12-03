@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-27,
+		date is 2026-12-03,
 		comment is 'HiGHS linear and mixed-integer programming backend using the ``highs`` command-line tool. Supports the ``executable/1`` and ``time_limit/1`` options. The ``mip_gap/1`` option is not supported (the HiGHS command-line tool can only set it using an options file) and is rejected.',
 		see_also is [simplex, milp_branch_and_bound, glpk, cbc, scip]
 	]).
@@ -95,8 +95,8 @@
 	join([Word], Word) :-
 		!.
 	join([Word| Words], Joined) :-
-		join(Words, Rest),
-		append(Word, [32| Rest], Joined).
+		append(Word, [32| Rest], Joined),
+		join(Words, Rest).
 
 	% the solution file starts with "Model status" followed by the status on the next line
 	solution_status(Lines, Text) :-

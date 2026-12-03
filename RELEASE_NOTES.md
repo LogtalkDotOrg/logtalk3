@@ -189,7 +189,7 @@ for serving skills.
 * ADDED: New `diagrams_mcp` example illustrating the `mcp_server` library
 support for tasks.
 
-* ADDED: New `multiple_dispatch` example illustrates how to implement multiple
+* ADDED: New `multiple_dispatch` example illustrating how to implement multiple
 dispatch using protocols and the reflection API.
 
 * FIXED: The `around_methods`, `books`, `hailstone`, `hello_world`,

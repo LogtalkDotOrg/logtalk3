@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
+		date is 2026-12-03,
 		comment is 'Shared predicates for Hamiltonian Monte Carlo samplers: metrics (inverse mass matrices), momentum draws, kinetic energy, leapfrog integration, the Hamiltonian proposal, the step size heuristic, and the burn-in adaptation of the step size (dual averaging) and of the metric (windowed estimation). All random draws use a random number generator object passed as an argument.',
 		see_also is [sampler_common, differentiable_target_protocol]
 	]).
@@ -314,21 +314,21 @@
 			Direction = 1.0
 		;	Direction = -1.0
 		),
-		search_step_size(60, Direction, Target, Metric, StepSize0, State, LogDensity, Momentum, Gradient, StepSize, Count),
+		search_step_size(60, Direction, Target, Metric, StepSize0, State, LogDensity, Momentum, Gradient, StepSize, 1, Count),
 		Evaluations is Count + 1.
 
 	% the search stops when the acceptance probability of a leapfrog step
 	% crosses 0.5 (or after a bounded number of doublings or halvings)
-	search_step_size(Remaining, Direction, Target, Metric, StepSize0, State, LogDensity, Momentum, Gradient, StepSize, Count) :-
+	search_step_size(Remaining, Direction, Target, Metric, StepSize0, State, LogDensity, Momentum, Gradient, StepSize, Count0, Count) :-
 		StepSize1 is StepSize0 * 2.0 ** Direction,
 		trial_log_ratio(Target, Metric, StepSize1, State, LogDensity, Momentum, Gradient, LogRatio),
 		(	Direction * LogRatio > -Direction * 0.6931471805599453,
 			Remaining > 1 ->
 			NextRemaining is Remaining - 1,
-			search_step_size(NextRemaining, Direction, Target, Metric, StepSize1, State, LogDensity, Momentum, Gradient, StepSize, Count0),
-			Count is Count0 + 1
+			Count1 is Count0 + 1,
+			search_step_size(NextRemaining, Direction, Target, Metric, StepSize1, State, LogDensity, Momentum, Gradient, StepSize, Count1, Count)
 		;	StepSize = StepSize1,
-			Count = 1
+			Count = Count0
 		).
 
 	% a failed trial step is a rejection (a very negative log ratio)

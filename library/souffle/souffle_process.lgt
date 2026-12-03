@@ -28,7 +28,7 @@
 	:- info([
 		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-03,
 		comment is 'Isolated operating-system shell transport for the Souffle CLI, including owned facts and output directories.'
 	]).
 
@@ -214,8 +214,8 @@
 	rows_codes([], []).
 	rows_codes([Row| Rows], Codes) :-
 		row_codes(Row, RowCodes),
-		rows_codes(Rows, RestCodes),
-		append(RowCodes, RestCodes, Codes).
+		append(RowCodes, RestCodes, Codes),
+		rows_codes(Rows, RestCodes).
 
 	row_codes(Row, Codes) :-
 		column_codes_list(Row, ColumnCodesList),

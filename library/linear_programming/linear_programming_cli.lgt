@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-27,
+		date is 2026-12-03,
 		comment is 'Support for linear programming backends that run an external solver command-line tool: the problem is written using the CPLEX LP format, the solver is run in an isolated directory, and its output is decoded into a result term. Importing objects must define the ``solver_name/1``, ``default_executable/1``, ``solver_arguments/2``, and ``decode_output/6`` protected predicates.'
 	]).
 
@@ -316,8 +316,8 @@
 	join_words([Word], Word) :-
 		!.
 	join_words([Word| Words], Joined) :-
-		join_words(Words, Rest),
-		append(Word, [32| Rest], Joined).
+		append(Word, [32| Rest], Joined),
+		join_words(Words, Rest).
 
 	number_atom(Number, Atom) :-
 		number_codes(Number, Codes),
