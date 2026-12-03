@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2024-08-13,
+		date is 2026-12-03,
 		comment is 'Unit tests for the ``tail_recursive`` linter flag.'
 	]).
 
@@ -45,10 +45,13 @@
 	test(tail_recursive_linter_flag_02, exists(Term == foo//1)) :-
 		tail_recursive(_, _, object, tail_recursive, Term).
 
-	test(tail_recursive_linter_flag_03, true(type::valid(ground(list), Tokens))) :-
-		phrase(logtalk::message_tokens(non_tail_recursive_non_terminal(file, 1-2, object, tail_recursive, foo//1), core), Tokens).
+	test(tail_recursive_linter_flag_03, exists(Term == baz/1)) :-
+		tail_recursive(_, _, object, tail_recursive, Term).
 
 	test(tail_recursive_linter_flag_04, true(type::valid(ground(list), Tokens))) :-
+		phrase(logtalk::message_tokens(non_tail_recursive_non_terminal(file, 1-2, object, tail_recursive, foo//1), core), Tokens).
+
+	test(tail_recursive_linter_flag_05, true(type::valid(ground(list), Tokens))) :-
 		phrase(logtalk::message_tokens(non_tail_recursive_predicate(file, 1-2, object, tail_recursive, foo/1), core), Tokens).
 
 	:- multifile(logtalk::message_hook/4).

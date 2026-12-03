@@ -416,8 +416,8 @@
 
 % '$lgt_pp_non_tail_recursive_predicate_'(Functor, Arity, File, Lines)
 :- dynamic('$lgt_pp_non_tail_recursive_predicate_'/4).
-% '$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Counter)
-:- dynamic('$lgt_pp_predicate_recursive_calls_'/3).
+% '$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Lines, Counter)
+:- dynamic('$lgt_pp_predicate_recursive_calls_'/4).
 % '$lgt_pp_calls_predicate_'(Functor, Arity, TFunctor/TArity, HeadFunctor/HeadArity, File, Lines)
 :- dynamic('$lgt_pp_calls_predicate_'/6).
 % '$lgt_pp_calls_self_predicate_'(Functor, Arity, HeadFunctor/HeadArity, File, Lines)
@@ -8463,7 +8463,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_add_entity_predicate_properties'(Entity, MainFile) :-
 	'$lgt_pp_defines_predicate_'(_, Functor/Arity, _, _, _, Origin),
-	(	'$lgt_pp_predicate_recursive_calls_'(Functor, Arity, _) ->
+	(	'$lgt_pp_predicate_recursive_calls_'(Functor, Arity, _, _) ->
 		Flags0 is 8
 	;	Flags0 is 0
 	),
@@ -9024,7 +9024,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	retractall('$lgt_pp_defines_predicate_'(_, _, _, _, _, _)),
 	retractall('$lgt_pp_inline_predicate_'(_, _)),
 	retractall('$lgt_pp_non_tail_recursive_predicate_'(_, _, _, _)),
-	retractall('$lgt_pp_predicate_recursive_calls_'(_, _, _)),
+	retractall('$lgt_pp_predicate_recursive_calls_'(_, _, _, _)),
 	retractall('$lgt_pp_calls_predicate_'(_, _, _, _, _, _)),
 	retractall('$lgt_pp_calls_self_predicate_'(_, _, _, _, _)),
 	retractall('$lgt_pp_calls_super_predicate_'(_, _, _, _, _)),
@@ -18097,7 +18097,8 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 % '$lgt_remember_called_predicate'(@compilation_mode, +predicate_indicator, +predicate_indicator, @callable)
 %
-% used for checking calls to undefined predicates and for collecting cross-referencing information
+% used for checking calls to undefined predicates, collecting cross-referencing information, and detect
+% non-recursive predicate definitions
 
 '$lgt_remember_called_predicate'(runtime, _, _, _).
 
@@ -18121,10 +18122,10 @@ create_logtalk_flag(Flag, Value, Options) :-
 	),
 	(	Caller == Functor/Arity ->
 		% recursive call
-		(	retract('$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Count0)) ->
+		(	retract('$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Lines, Count0)) ->
 			Count is Count0 + 1,
-			assertz('$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Count))
-		;	assertz('$lgt_pp_predicate_recursive_calls_'(Functor, Arity, 1))
+			assertz('$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Lines, Count))
+		;	assertz('$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Lines, 1))
 		)
 	;	'$lgt_pp_calls_predicate_'(Functor, Arity, _, Caller, File, Lines) ->
 		% already recorded for the current clause being compiled
@@ -23886,7 +23887,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_report_non_tail_recursive_predicates'(Type, Entity) :-
 	'$lgt_compiler_flag'(tail_recursive, warning),
 	'$lgt_pp_non_tail_recursive_predicate_'(Functor, Arity, File, Lines),
-	'$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Count),
+	'$lgt_pp_predicate_recursive_calls_'(Functor, Arity, Lines, Count),
 	Count =:= 1,
 	'$lgt_increment_compiling_warnings_counter',
 	(	'$lgt_pp_defines_non_terminal_'(Functor, Arity2, Arity) ->

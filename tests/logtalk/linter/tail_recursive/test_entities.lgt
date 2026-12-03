@@ -30,6 +30,16 @@
 		foo(Xs),
 		bar(X).
 
-	bar(X) --> [X].
+	bar(X) -->
+		[X].
+
+	baz([]).
+	baz([X, Y]) :-
+		baz(X),
+		quux(Y).
+	baz([_]) :-
+		baz([]).
+
+	quux(_).
 
 :- end_object.

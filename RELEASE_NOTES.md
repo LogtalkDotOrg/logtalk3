@@ -25,6 +25,12 @@ RELEASE NOTES
 3.104.0 - December ??, 2026
 ===========================
 
+Logtalk compiler and runtime
+----------------------------
+
+* FIXED: Compiler bug where a non-tail-recursive predicate clause would not be
+reported when another clause of the same predicate is tail-recursive.
+
 Prolog adapter and integration files
 ------------------------------------
 
