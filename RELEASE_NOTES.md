@@ -111,6 +111,12 @@ adaptation MCMC samplers.
 coordinate-wise (stepping-out and shrinkage) and multivariate hyperrectangle
 updates.
 
+* ADDED: New `hamiltonian_monte_carlo_sampler` library implementing Hamiltonian
+Monte Carlo with leapfrog integration, identity, diagonal, and dense metrics,
+step size jitter, divergence detection, an initial step size heuristic, and
+Stan-style burn-in adaptation of the step size (dual averaging) and of the
+diagonal or dense mass matrix.
+
 * IMPROVED: The `mcp_server` library now uses tool predicate declarations with
 an `info` directive `arguments` key to set the argument descriptions that are
 advertised by `tools/list` responses.

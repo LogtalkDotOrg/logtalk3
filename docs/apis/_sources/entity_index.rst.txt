@@ -67,6 +67,7 @@ Categories
       graph_common <graph_common_0>
       graph_types <graph_types_0>
       grouped_strength_ranker_common <grouped_strength_ranker_common_0>
+      hamiltonian_monte_carlo_common <hamiltonian_monte_carlo_common_0>
       html <html_0>
       http_authentication_helpers <http_authentication_helpers_0>
       http_docroot_paths <http_docroot_paths_0>
@@ -210,6 +211,7 @@ Categories
    * :doc:`graph_common <graph_common_0>`
    * :doc:`graph_types <graph_types_0>`
    * :doc:`grouped_strength_ranker_common <grouped_strength_ranker_common_0>`
+   * :doc:`hamiltonian_monte_carlo_common <hamiltonian_monte_carlo_common_0>`
    * :doc:`html <html_0>`
    * :doc:`http_authentication_helpers <http_authentication_helpers_0>`
    * :doc:`http_docroot_paths <http_docroot_paths_0>`
@@ -592,6 +594,8 @@ Objects
       ha_language_profile <ha_language_profile_0>
       halstead_metric <halstead_metric_0>
       halstead_metric(Stroud) <halstead_metric_1>
+      hamiltonian_monte_carlo_sampler(Target) <hamiltonian_monte_carlo_sampler_1>
+      hamiltonian_monte_carlo_sampler(Target,Random) <hamiltonian_monte_carlo_sampler_2>
       hash_common_32 <hash_common_32_0>
       hash_common_64 <hash_common_64_0>
       hdbscan_clusterer <hdbscan_clusterer_0>
@@ -1563,6 +1567,8 @@ Objects
    * :doc:`ha_language_profile <ha_language_profile_0>`
    * :doc:`halstead_metric <halstead_metric_0>`
    * :doc:`halstead_metric(Stroud) <halstead_metric_1>`
+   * :doc:`hamiltonian_monte_carlo_sampler(Target) <hamiltonian_monte_carlo_sampler_1>`
+   * :doc:`hamiltonian_monte_carlo_sampler(Target,Random) <hamiltonian_monte_carlo_sampler_2>`
    * :doc:`hash_common_32 <hash_common_32_0>`
    * :doc:`hash_common_64 <hash_common_64_0>`
    * :doc:`hdbscan_clusterer <hdbscan_clusterer_0>`

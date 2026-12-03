@@ -601,6 +601,26 @@
 		length(Accepted, Count),
 		Frequency is Count / 1000.
 
+	% sampler_common::finite_number/1
+
+	test(sampler_common_finite_number_1_01, true) :-
+		helper_sampler::finite(0).
+
+	test(sampler_common_finite_number_1_02, true) :-
+		helper_sampler::finite(-2.5).
+
+	test(sampler_common_finite_number_1_03, true) :-
+		helper_sampler::finite(1.0e300).
+
+	test(sampler_common_finite_number_1_04, true) :-
+		helper_sampler::finite(-123456789).
+
+	test(sampler_common_finite_number_1_05, false) :-
+		helper_sampler::finite(foo).
+
+	test(sampler_common_finite_number_1_06, false) :-
+		helper_sampler::finite(_).
+
 	% sampler_common::acceptance_probability/2
 
 	test(sampler_common_acceptance_probability_2_01, deterministic(Probability =~= 1.0)) :-

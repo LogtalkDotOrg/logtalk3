@@ -182,6 +182,7 @@ sed '1,19d' ../../../library/grammars/NOTES.md | pandoc -f gfm -t rst -o librari
 sed '1,19d' ../../../library/graphs/NOTES.md | pandoc -f gfm -t rst -o libraries/graphs.rst
 sed '1,19d' ../../../library/gravatar/NOTES.md | pandoc -f gfm -t rst -o libraries/gravatar.rst
 sed '1,19d' ../../../library/gsp_pattern_miner/NOTES.md | pandoc -f gfm -t rst -o libraries/gsp_pattern_miner.rst
+sed '1,19d' ../../../library/hamiltonian_monte_carlo_sampler/NOTES.md | pandoc -f gfm -t rst -o libraries/hamiltonian_monte_carlo_sampler.rst
 sed '1,19d' ../../../library/hashes/NOTES.md | pandoc -f gfm -t rst -o libraries/hashes.rst
 sed '1,19d' ../../../library/hdbscan_clusterer/NOTES.md | pandoc -f gfm -t rst -o libraries/hdbscan_clusterer.rst
 sed '1,19d' ../../../library/heaps/NOTES.md | pandoc -f gfm -t rst -o libraries/heaps.rst

@@ -131,6 +131,7 @@ directory in the ``NOTES.md`` file.
    graphs
    gravatar
    gsp_pattern_miner
+   hamiltonian_monte_carlo_sampler
    hashes
    hdbscan_clusterer
    heaps

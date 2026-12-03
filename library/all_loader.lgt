@@ -76,6 +76,7 @@
 		sampling_protocols(loader),
 		adaptive_metropolis_sampler(loader),
 		gibbs_sampler(loader),
+		hamiltonian_monte_carlo_sampler(loader),
 		metropolis_hastings_sampler(loader),
 		slice_sampler(loader),
 		ids(loader),

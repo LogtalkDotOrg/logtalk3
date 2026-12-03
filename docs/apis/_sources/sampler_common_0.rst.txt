@@ -220,6 +220,25 @@ Evaluates the log-density of a target at a state. Fails when the target fails or
 
 ------------
 
+.. index:: finite_number/1
+.. _sampler_common/0::finite_number/1:
+
+``finite_number/1``
+^^^^^^^^^^^^^^^^^^^
+
+True when the argument is a finite number, i.e. a number that is neither infinite nor not-a-number.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``finite_number(Number)``
+| **Mode and number of proofs:**
+|    ``finite_number(@term)`` - ``zero_or_one``
+
+
+------------
+
 .. index:: check_initial_state/3
 .. _sampler_common/0::check_initial_state/3:
 

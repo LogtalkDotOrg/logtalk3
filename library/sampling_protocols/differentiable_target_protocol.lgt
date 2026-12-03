@@ -25,7 +25,7 @@
 		version is 1:0:0,
 		author is 'Paulo Moura',
 		date is 2026-12-02,
-		comment is 'Protocol for target distributions of Markov chain Monte Carlo samplers that provide the gradient of the log-density. Required by gradient-based kernels such as the Metropolis-adjusted Langevin algorithm.',
+		comment is 'Protocol for target distributions of Markov chain Monte Carlo samplers that provide the gradient of the log-density. Required by gradient-based kernels such as the Metropolis-adjusted Langevin algorithm and Hamiltonian Monte Carlo.',
 		see_also is [target_protocol]
 	]).
 

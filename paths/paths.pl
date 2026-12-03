@@ -211,6 +211,7 @@ logtalk_library_path(grammars, library('grammars/')).
 logtalk_library_path(graphs, library('graphs/')).
 logtalk_library_path(gravatar, library('gravatar/')).
 logtalk_library_path(gsp_pattern_miner, library('gsp_pattern_miner/')).
+logtalk_library_path(hamiltonian_monte_carlo_sampler, library('hamiltonian_monte_carlo_sampler/')).
 logtalk_library_path(hashes, library('hashes/')).
 logtalk_library_path(hdbscan_clusterer, library('hdbscan_clusterer/')).
 logtalk_library_path(heaps, library('heaps/')).

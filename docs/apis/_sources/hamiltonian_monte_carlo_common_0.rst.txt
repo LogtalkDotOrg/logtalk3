@@ -1,0 +1,414 @@
+.. index:: single: hamiltonian_monte_carlo_common
+.. _hamiltonian_monte_carlo_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``hamiltonian_monte_carlo_common``
+==================================
+
+Shared predicates for Hamiltonian Monte Carlo samplers: metrics (inverse mass matrices), momentum draws, kinetic energy, leapfrog integration, the Hamiltonian proposal, the step size heuristic, and the burn-in adaptation of the step size (dual averaging) and of the metric (windowed estimation). All random draws use a random number generator object passed as an argument.
+
+| **Availability:** 
+|    ``logtalk_load(hamiltonian_monte_carlo_sampler(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-02
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Extends:**
+|    ``public`` :ref:`sampler_common <sampler_common/0>`
+| **Uses:**
+|    :ref:`linear_algebra <linear_algebra/0>`
+|    :ref:`list <list/0>`
+|    :ref:`sample <sample/0>`
+|    :ref:`type <type/0>`
+|    :ref:`univariate_distributions(Random) <univariate_distributions/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`sampler_protocol/0::acceptance_rate/2`  :ref:`sampler_protocol/0::chain_options/2`  :ref:`sampler_protocol/0::check_chain/1`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`sampler_protocol/0::diagnostic/2`  :ref:`sampler_protocol/0::diagnostics/2`  :ref:`sampler_protocol/0::export_to_clauses/3`  :ref:`sampler_protocol/0::export_to_file/3`  :ref:`sampler_protocol/0::next_sample/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`sampler_protocol/0::print_chain/1`  :ref:`sampler_protocol/0::sample/2`  :ref:`sampler_protocol/0::sample/3`  :ref:`sampler_protocol/0::sample_chains/3`  :ref:`sampler_protocol/0::samples/2`  :ref:`sampler_protocol/0::start/3`  :ref:`sampler_protocol/0::stream_diagnostics/2`  :ref:`sampler_protocol/0::summary/2`  :ref:`sampler_protocol/0::valid_chain/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: build_metric/4
+.. _hamiltonian_monte_carlo_common/0::build_metric/4:
+
+``build_metric/4``
+^^^^^^^^^^^^^^^^^^
+
+Builds a metric from the kind of mass matrix (``identity``, ``diagonal``, or ``dense``), the state dimension, and the inverse mass matrix or the atom ``none`` for the identity matrix. The inverse mass matrix is a square matrix (list of lists); for the ``diagonal`` kind it must be a diagonal matrix with positive diagonal entries and ``0.0`` off-diagonal entries and for the ``identity`` kind it is ignored. A metric is a term ``diagonal(InverseDiagonal)`` or ``dense(InverseMatrix, CholeskyFactor)`` where the Cholesky factor is the lower-triangular factor of the inverse mass matrix.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``build_metric(Kind,Dimension,InverseMass,Metric)``
+| **Mode and number of proofs:**
+|    ``build_metric(+atom,+positive_integer,+term,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The inverse mass matrix is not a list of lists of numbers, or (diagonal kind) is not a diagonal matrix with positive entries:
+|        ``domain_error(inverse_mass_matrix,InverseMass)``
+|    The inverse mass matrix is not a square matrix with the state dimension:
+|        ``domain_error(inverse_mass_matrix_dimension,Dimension)``
+|    The dense inverse mass matrix is not positive definite:
+|        ``domain_error(positive_definite_matrix,InverseMass)``
+
+
+------------
+
+.. index:: inverse_mass/2
+.. _hamiltonian_monte_carlo_common/0::inverse_mass/2:
+
+``inverse_mass/2``
+^^^^^^^^^^^^^^^^^^
+
+Returns the inverse mass matrix of a metric as a matrix (list of lists); for diagonal metrics it is a diagonal matrix.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``inverse_mass(Metric,InverseMass)``
+| **Mode and number of proofs:**
+|    ``inverse_mass(+compound,-list(list(number)))`` - ``one``
+
+
+------------
+
+.. index:: draw_momentum/3
+.. _hamiltonian_monte_carlo_common/0::draw_momentum/3:
+
+``draw_momentum/3``
+^^^^^^^^^^^^^^^^^^^
+
+Draws a momentum vector from the zero-mean normal distribution whose covariance is the mass matrix (the inverse of the inverse mass matrix of the metric).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``draw_momentum(Random,Metric,Momentum)``
+| **Mode and number of proofs:**
+|    ``draw_momentum(+object_identifier,+compound,-list(float))`` - ``one``
+
+
+------------
+
+.. index:: kinetic_energy/3
+.. _hamiltonian_monte_carlo_common/0::kinetic_energy/3:
+
+``kinetic_energy/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Kinetic energy of a momentum vector: half of the product of the momentum by the inverse mass matrix times the momentum.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``kinetic_energy(Metric,Momentum,Energy)``
+| **Mode and number of proofs:**
+|    ``kinetic_energy(+compound,+list(number),-float)`` - ``one``
+
+
+------------
+
+.. index:: target_gradient/3
+.. _hamiltonian_monte_carlo_common/0::target_gradient/3:
+
+``target_gradient/3``
+^^^^^^^^^^^^^^^^^^^^^
+
+Evaluates the gradient of the log-density of a target at a state. Fails when the target fails or when the gradient is not a list of finite numbers with the same length as the state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``target_gradient(Target,State,Gradient)``
+| **Mode and number of proofs:**
+|    ``target_gradient(+object_identifier,+list(number),-list(number))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: leapfrog/10
+.. _hamiltonian_monte_carlo_common/0::leapfrog/10:
+
+``leapfrog/10``
+^^^^^^^^^^^^^^^
+
+Integrates the Hamiltonian dynamics using the given number of leapfrog steps starting from a state, momentum, and log-density gradient, returning the final state, momentum, and gradient. Fails when the gradient cannot be computed at some step.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``leapfrog(Target,Metric,StepSize,Steps,State0,Momentum0,Gradient0,State,Momentum,Gradient)``
+| **Mode and number of proofs:**
+|    ``leapfrog(+object_identifier,+compound,+positive_number,+positive_integer,+list(number),+list(number),+list(number),-list(number),-list(number),-list(number))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: hamiltonian_proposal/12
+.. _hamiltonian_monte_carlo_common/0::hamiltonian_proposal/12:
+
+``hamiltonian_proposal/12``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Computes a Hamiltonian proposal: integrates the dynamics and returns the proposed state, its log-density and gradient, and the log acceptance ratio (the negated change in the total energy). Fails for divergent trajectories: when the gradient or log-density cannot be computed, when an arithmetic evaluation error occurs, or when the energy increases by more than 1000.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``hamiltonian_proposal(Target,Metric,StepSize,Steps,State0,LogDensity0,Momentum0,Gradient0,State,LogDensity,Gradient,LogAlpha)``
+| **Mode and number of proofs:**
+|    ``hamiltonian_proposal(+object_identifier,+compound,+positive_number,+positive_integer,+list(number),+float,+list(number),+list(number),-list(number),-float,-list(number),-float)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: find_step_size/9
+.. _hamiltonian_monte_carlo_common/0::find_step_size/9:
+
+``find_step_size/9``
+^^^^^^^^^^^^^^^^^^^^
+
+Heuristic to find a reasonable step size (Hoffman and Gelman, 2014): starting from the given step size, doubles or halves it until the acceptance probability of a single leapfrog step crosses ``0.5``. Also returns the number of gradient evaluations used.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``find_step_size(Target,Random,Metric,State,LogDensity,Gradient,InitialStepSize,StepSize,Evaluations)``
+| **Mode and number of proofs:**
+|    ``find_step_size(+object_identifier,+object_identifier,+compound,+list(number),+float,+list(number),+positive_number,-positive_number,-positive_integer)`` - ``one``
+
+
+------------
+
+.. index:: adaptation_schedule/5
+.. _hamiltonian_monte_carlo_common/0::adaptation_schedule/5:
+
+``adaptation_schedule/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Computes the initial schedule of the windowed adaptation (Stan) given the number of warm-up (burn-in) iterations and the sizes of the initial buffer, terminal buffer, and base window. When the buffers and window do not fit in the warm-up, the initial buffer is 15% and the terminal buffer 10% of it and the first window uses the remaining iterations. Fails for fewer than 20 warm-up iterations. The schedule is a term ``schedule(WindowSize, NextWindowEnd, InitialBuffer, TerminalBuffer)``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``adaptation_schedule(NumWarmup,InitialBuffer,TerminalBuffer,BaseWindow,Schedule)``
+| **Mode and number of proofs:**
+|    ``adaptation_schedule(+integer,+non_negative_integer,+positive_integer,+positive_integer,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: schedule_in_window/3
+.. _hamiltonian_monte_carlo_common/0::schedule_in_window/3:
+
+``schedule_in_window/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+True when the given 0-based warm-up iteration counter is inside a slow adaptation window, i.e. after the initial buffer and before the terminal buffer.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``schedule_in_window(Schedule,Counter,NumWarmup)``
+| **Mode and number of proofs:**
+|    ``schedule_in_window(+compound,+non_negative_integer,+integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: schedule_window_end/2
+.. _hamiltonian_monte_carlo_common/0::schedule_window_end/2:
+
+``schedule_window_end/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+True when the given 0-based warm-up iteration counter is the last iteration of the current slow adaptation window.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``schedule_window_end(Schedule,Counter)``
+| **Mode and number of proofs:**
+|    ``schedule_window_end(+compound,+non_negative_integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: schedule_advance/4
+.. _hamiltonian_monte_carlo_common/0::schedule_advance/4:
+
+``schedule_advance/4``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Computes the schedule after the end of a slow adaptation window: the next window is twice as large unless it would leave no room for a following window of the same size, in which case it extends up to the terminal buffer.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``schedule_advance(Schedule0,NumWarmup,Counter,Schedule)``
+| **Mode and number of proofs:**
+|    ``schedule_advance(+compound,+integer,+non_negative_integer,-compound)`` - ``one``
+
+
+------------
+
+.. index:: dual_averaging_start/2
+.. _hamiltonian_monte_carlo_common/0::dual_averaging_start/2:
+
+``dual_averaging_start/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Starts (or restarts) the dual averaging step size adaptation (Nesterov, 2009; Hoffman and Gelman, 2014) shrinking towards ``log(10*StepSize)``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``dual_averaging_start(StepSize,DualAveraging)``
+| **Mode and number of proofs:**
+|    ``dual_averaging_start(+positive_number,-compound)`` - ``one``
+
+
+------------
+
+.. index:: dual_averaging_update/8
+.. _hamiltonian_monte_carlo_common/0::dual_averaging_update/8:
+
+``dual_averaging_update/8``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Updates the dual averaging state with the acceptance statistic of an iteration given the target acceptance statistic, the regularization scale (gamma), the iteration offset (t0), and the decay exponent (kappa), returning the step size to use for the next iteration (the logarithm of the step size is clamped to the interval [-50, 50]).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``dual_averaging_update(DualAveraging0,TargetAcceptance,Gamma,T0,Kappa,AcceptStat,StepSize,DualAveraging)``
+| **Mode and number of proofs:**
+|    ``dual_averaging_update(+compound,+number,+number,+number,+number,+number,-positive_number,-compound)`` - ``one``
+
+
+------------
+
+.. index:: dual_averaging_step_size/2
+.. _hamiltonian_monte_carlo_common/0::dual_averaging_step_size/2:
+
+``dual_averaging_step_size/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Final step size of the dual averaging: the exponential of the averaged iterates.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``dual_averaging_step_size(DualAveraging,StepSize)``
+| **Mode and number of proofs:**
+|    ``dual_averaging_step_size(+compound,-positive_number)`` - ``one``
+
+
+------------
+
+.. index:: window_metric/4
+.. _hamiltonian_monte_carlo_common/0::window_metric/4:
+
+``window_metric/4``
+^^^^^^^^^^^^^^^^^^^
+
+Estimates a new metric from the draws of a slow adaptation window: the regularized sample variances (``diagonal`` kind) or covariance matrix (``dense`` kind). The regularization shrinks the estimate towards a small multiple of the identity matrix as in Stan: ``n/(n+5) * estimate + 1e-3 * 5/(n+5) * identity``. The previous metric is returned when the dense estimate is not positive definite.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``window_metric(Kind,Draws,Metric0,Metric)``
+| **Mode and number of proofs:**
+|    ``window_metric(+atom,+list(list(number)),+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: adaptation_start/5
+.. _hamiltonian_monte_carlo_common/0::adaptation_start/5:
+
+``adaptation_start/5``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Starts the burn-in adaptation of the step size (dual averaging) and, except for the ``identity`` metric kind, of the metric (windowed estimation). The parameters are a term ``parameters(TargetAcceptance, Gamma, T0, Kappa, InitialBuffer, TerminalBuffer, BaseWindow)``. Fails when there are fewer than 20 burn-in iterations.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``adaptation_start(Kind,NumWarmup,Parameters,StepSize,Adaptation)``
+| **Mode and number of proofs:**
+|    ``adaptation_start(+atom,+integer,+compound,+positive_number,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: adaptation_step/12
+.. _hamiltonian_monte_carlo_common/0::adaptation_step/12:
+
+``adaptation_step/12``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Advances the adaptation after a burn-in iteration given its acceptance statistic and the resulting state, log-density, and gradient: updates the step size using dual averaging and, at the end of a slow window, the metric (restarting the dual averaging from a step size found using the current state). Returns the new step size and metric, the adaptation state (a term ``finished(MetricUpdates)`` after the last burn-in iteration, when the final step size is the dual averaging final step size), and the number of gradient evaluations used.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``adaptation_step(Target,Random,Adaptation0,AcceptStat,State,LogDensity,Gradient,Metric0,StepSize,Metric,Adaptation,Evaluations)``
+| **Mode and number of proofs:**
+|    ``adaptation_step(+object_identifier,+object_identifier,+compound,+number,+list(number),+float,+list(number),+compound,-positive_number,-compound,-compound,-non_negative_integer)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`sampler_common <sampler_common/0>`, :ref:`differentiable_target_protocol <differentiable_target_protocol/0>`
+

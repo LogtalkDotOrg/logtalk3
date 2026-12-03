@@ -8,7 +8,7 @@
 ``differentiable_target_protocol``
 ==================================
 
-Protocol for target distributions of Markov chain Monte Carlo samplers that provide the gradient of the log-density. Required by gradient-based kernels such as the Metropolis-adjusted Langevin algorithm.
+Protocol for target distributions of Markov chain Monte Carlo samplers that provide the gradient of the log-density. Required by gradient-based kernels such as the Metropolis-adjusted Langevin algorithm and Hamiltonian Monte Carlo.
 
 | **Availability:** 
 |    ``logtalk_load(sampling_protocols(loader))``

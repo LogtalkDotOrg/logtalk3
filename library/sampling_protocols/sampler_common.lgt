@@ -94,6 +94,13 @@
 		argnames is ['Target', 'State', 'LogDensity']
 	]).
 
+	:- protected(finite_number/1).
+	:- mode(finite_number(@term), zero_or_one).
+	:- info(finite_number/1, [
+		comment is 'True when the argument is a finite number, i.e. a number that is neither infinite nor not-a-number.',
+		argnames is ['Number']
+	]).
+
 	:- protected(check_initial_state/3).
 	:- mode(check_initial_state(+object_identifier, +list(number), -float), one_or_error).
 	:- info(check_initial_state/3, [
@@ -344,8 +351,13 @@
 		Target::log_density(State, LogDensity0),
 		number(LogDensity0),
 		LogDensity is float(LogDensity0),
-		LogDensity =:= LogDensity,
-		abs(LogDensity) =< 1.7976931348623157e308.
+		finite_number(LogDensity).
+
+	% a number minus itself is zero only for finite numbers (infinities and NaN
+	% give NaN), which avoids relying on a backend-specific largest float value
+	finite_number(Number) :-
+		number(Number),
+		Number - Number =:= 0.
 
 	check_initial_state(Target, State, LogDensity) :-
 		(	target_log_density(Target, State, LogDensity) ->

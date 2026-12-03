@@ -173,6 +173,7 @@
 <li class="toctree-l2"><a class="reference internal" href="graphs.html"><code class="docutils literal notranslate"><span class="pre">graphs</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="gravatar.html"><code class="docutils literal notranslate"><span class="pre">gravatar</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="gsp_pattern_miner.html"><code class="docutils literal notranslate"><span class="pre">gsp_pattern_miner</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="hamiltonian_monte_carlo_sampler.html"><code class="docutils literal notranslate"><span class="pre">hamiltonian_monte_carlo_sampler</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="hashes.html"><code class="docutils literal notranslate"><span class="pre">hashes</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="hdbscan_clusterer.html"><code class="docutils literal notranslate"><span class="pre">hdbscan_clusterer</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="heaps.html"><code class="docutils literal notranslate"><span class="pre">heaps</span></code></a></li>
@@ -469,6 +470,9 @@ Metropolis adjusted Langevin (MALA) kernels</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">adaptive_metropolis_sampler</span></code> - Haario, robust adaptive Metropolis,
 and global scale adaptation</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">slice_sampler</span></code> - coordinate-wise and hyperrectangle slice sampling</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hamiltonian_monte_carlo_sampler</span></code> - Hamiltonian Monte Carlo with
+dual averaging step size adaptation and diagonal or dense mass matrix
+adaptation</p></li>
 </ul>
 <p>These samplers draw from complex, typically unnormalized, target
 distributions. They consume random numbers and must not be confused with
@@ -512,8 +516,8 @@ target; samplers reject proposals in both cases. Targets can optionally
 implement:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">differentiable_target_protocol</span></code> - <code class="docutils literal notranslate"><span class="pre">log_density_gradient/2</span></code>,
-required by gradient-based kernels such as MALA (and, in the future,
-HMC/NUTS);</p></li>
+required by gradient-based kernels such as MALA and Hamiltonian Monte
+Carlo;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">conditional_target_protocol</span></code> - blocks of coordinates and exact
 sampling from full conditional distributions, required by Gibbs
 samplers;</p></li>
@@ -631,11 +635,16 @@ support), <code class="docutils literal notranslate"><span class="pre">check_ini
 <code class="docutils literal notranslate"><span class="pre">domain_error(target_support,</span> <span class="pre">State)</span></code> when the initial state is
 outside the support), and <code class="docutils literal notranslate"><span class="pre">step_scales/3</span></code> and <code class="docutils literal notranslate"><span class="pre">valid_step_size/1</span></code>
 (for the <code class="docutils literal notranslate"><span class="pre">step_size(StepSize)</span></code> options that are either a positive
-number or a list of positive numbers, one per state coordinate), and
+number or a list of positive numbers, one per state coordinate),
+<code class="docutils literal notranslate"><span class="pre">finite_number/1</span></code> (true for numbers that are neither infinite nor NaN,
+without depending on backend-specific float limits), and
 <code class="docutils literal notranslate"><span class="pre">metropolis_accept/2</span></code> and <code class="docutils literal notranslate"><span class="pre">acceptance_probability/2</span></code> (the log-space
 Metropolis accept step and the conversion of a log acceptance ratio into
 a probability, for adaptation schemes). The
-<code class="docutils literal notranslate"><span class="pre">metropolis_hastings_common</span></code> category adds the random walk proposals.</p>
+<code class="docutils literal notranslate"><span class="pre">metropolis_hastings_common</span></code> category adds the random walk proposals
+and the <code class="docutils literal notranslate"><span class="pre">hamiltonian_monte_carlo_common</span></code> category of the
+<code class="docutils literal notranslate"><span class="pre">hamiltonian_monte_carlo_sampler</span></code> library adds leapfrog integration,
+metrics, and the adaptation predicates.</p>
 </section>
 <section id="test-targets">
 <h2>Test targets<a class="headerlink" href="#test-targets" title="Link to this heading"></a></h2>
@@ -694,9 +703,9 @@ four samples per chain.</p></li>
 chain; streaming chains (<code class="docutils literal notranslate"><span class="pre">start/3</span></code> and <code class="docutils literal notranslate"><span class="pre">next_sample/3</span></code>) only
 expose the current sample and the acceptance rate.</p></li>
 <li><p>Only Markov chain Monte Carlo samplers based on Metropolis-Hastings,
-Gibbs, and slice sampling kernels are currently available. Hamiltonian
-Monte Carlo (and NUTS), parallel tempering, and sequential Monte Carlo
-samplers are not yet provided.</p></li>
+Gibbs, slice sampling, and Hamiltonian Monte Carlo kernels are
+currently available. The No-U-Turn sampler (NUTS), parallel tempering,
+and sequential Monte Carlo samplers are not yet provided.</p></li>
 <li><p>The samplers are implemented in portable code using lists, so they are
 best suited to low and moderate dimensional problems and to targets
 whose log-density is relatively expensive to evaluate.</p></li>

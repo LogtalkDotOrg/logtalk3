@@ -15,6 +15,9 @@ implement the protocols and import the shared categories:
 - ``adaptive_metropolis_sampler`` - Haario, robust adaptive Metropolis,
   and global scale adaptation
 - ``slice_sampler`` - coordinate-wise and hyperrectangle slice sampling
+- ``hamiltonian_monte_carlo_sampler`` - Hamiltonian Monte Carlo with
+  dual averaging step size adaptation and diagonal or dense mass matrix
+  adaptation
 
 These samplers draw from complex, typically unnormalized, target
 distributions. They consume random numbers and must not be confused with
@@ -66,8 +69,8 @@ target; samplers reject proposals in both cases. Targets can optionally
 implement:
 
 - ``differentiable_target_protocol`` - ``log_density_gradient/2``,
-  required by gradient-based kernels such as MALA (and, in the future,
-  HMC/NUTS);
+  required by gradient-based kernels such as MALA and Hamiltonian Monte
+  Carlo;
 - ``conditional_target_protocol`` - blocks of coordinates and exact
   sampling from full conditional distributions, required by Gibbs
   samplers;
@@ -196,11 +199,16 @@ support), ``check_initial_state/3`` (throws
 ``domain_error(target_support, State)`` when the initial state is
 outside the support), and ``step_scales/3`` and ``valid_step_size/1``
 (for the ``step_size(StepSize)`` options that are either a positive
-number or a list of positive numbers, one per state coordinate), and
+number or a list of positive numbers, one per state coordinate),
+``finite_number/1`` (true for numbers that are neither infinite nor NaN,
+without depending on backend-specific float limits), and
 ``metropolis_accept/2`` and ``acceptance_probability/2`` (the log-space
 Metropolis accept step and the conversion of a log acceptance ratio into
 a probability, for adaptation schemes). The
-``metropolis_hastings_common`` category adds the random walk proposals.
+``metropolis_hastings_common`` category adds the random walk proposals
+and the ``hamiltonian_monte_carlo_common`` category of the
+``hamiltonian_monte_carlo_sampler`` library adds leapfrog integration,
+metrics, and the adaptation predicates.
 
 Test targets
 ------------
@@ -267,9 +275,9 @@ Limitations
   chain; streaming chains (``start/3`` and ``next_sample/3``) only
   expose the current sample and the acceptance rate.
 - Only Markov chain Monte Carlo samplers based on Metropolis-Hastings,
-  Gibbs, and slice sampling kernels are currently available. Hamiltonian
-  Monte Carlo (and NUTS), parallel tempering, and sequential Monte Carlo
-  samplers are not yet provided.
+  Gibbs, slice sampling, and Hamiltonian Monte Carlo kernels are
+  currently available. The No-U-Turn sampler (NUTS), parallel tempering,
+  and sequential Monte Carlo samplers are not yet provided.
 - The samplers are implemented in portable code using lists, so they are
   best suited to low and moderate dimensional problems and to targets
   whose log-density is relatively expensive to evaluate.

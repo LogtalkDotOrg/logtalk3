@@ -2022,6 +2022,24 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`gsp_pattern_miner <gsp_pattern_miner_0>`
 
+``library/hamiltonian_monte_carlo_sampler/``
+--------------------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      hamiltonian_monte_carlo_common <hamiltonian_monte_carlo_common_0>
+      hamiltonian_monte_carlo_sampler(Target) <hamiltonian_monte_carlo_sampler_1>
+      hamiltonian_monte_carlo_sampler(Target,Random) <hamiltonian_monte_carlo_sampler_2>
+
+.. only:: latex
+
+   * :doc:`hamiltonian_monte_carlo_common <hamiltonian_monte_carlo_common_0>`
+   * :doc:`hamiltonian_monte_carlo_sampler(Target) <hamiltonian_monte_carlo_sampler_1>`
+   * :doc:`hamiltonian_monte_carlo_sampler(Target,Random) <hamiltonian_monte_carlo_sampler_2>`
+
 ``library/hashes/``
 -------------------
 

@@ -122,6 +122,10 @@
 	accept(Random, LogAlpha) :-
 		^^metropolis_accept(Random, LogAlpha).
 
+	:- public(finite/1).
+	finite(Number) :-
+		^^finite_number(Number).
+
 	:- public(probability/2).
 	probability(LogAlpha, Probability) :-
 		^^acceptance_probability(LogAlpha, Probability).

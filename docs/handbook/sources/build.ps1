@@ -182,6 +182,7 @@ Foreach-Object {
 (Get-Content ../../../library/graphs/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/graphs.rst
 (Get-Content ../../../library/gravatar/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/gravatar.rst
 (Get-Content ../../../library/gsp_pattern_miner/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/gsp_pattern_miner.rst
+(Get-Content ../../../library/hamiltonian_monte_carlo_sampler/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/hamiltonian_monte_carlo_sampler.rst
 (Get-Content ../../../library/hashes/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/hashes.rst
 (Get-Content ../../../library/hdbscan_clusterer/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/hdbscan_clusterer.rst
 (Get-Content ../../../library/heaps/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/heaps.rst
