@@ -1,0 +1,41 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for tff1
+% SZS output start Proof for tff1
+tff(type_def_5,type,list: $tType).
+tff(func_def_0,type,nil: list).
+tff(func_def_1,type,len: list > $int).
+tff(f1,axiom,(
+  len(nil) = 0),
+  file('tff1.p','ax1')).
+tff(f3,conjecture,(
+  $less(len(nil),1)),
+  file('tff1.p','goal')).
+tff(f4,negated_conjecture,(
+  ~ $less(len(nil),1)),
+  inference(conjecture_negation,[status(cth)],[f3])).
+tff(f18,plain,(
+  ~ $less(len(nil),1)),
+  inference(flattening,[],[f4])).
+tff(f19,plain,(
+  len(nil) = 0),
+  inference(cnf_transformation,[],[f1])).
+tff(f21,plain,(
+  ~ $less(len(nil),1)),
+  inference(cnf_transformation,[],[f18])).
+tff(f22,plain,(
+  ~ $less(0,1)),
+  inference(superposition,[],[f21,f19])).
+tff(f23,plain,(
+  $false),
+  inference(evaluation,[],[f22])).
+% SZS output end Proof for tff1
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 NOTFOUND
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.008 s
+% Peak memory usage: 10 MB
+% ------------------------------
+% ------------------------------

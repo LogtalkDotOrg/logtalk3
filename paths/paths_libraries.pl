@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default standard library paths
-%  Last updated on December 2, 2026
+%  Last updated on December 4, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -346,6 +346,7 @@ logtalk_library_path(tle_orbits, library('tle_orbits/')).
 logtalk_library_path(tokenization, library('tokenization/')).
 logtalk_library_path(toml, library('toml/')).
 logtalk_library_path(toon, library('toon/')).
+logtalk_library_path(tptp, library('tptp/')).
 logtalk_library_path(tries, library('tries/')).
 logtalk_library_path(trueskill_ranker, library('trueskill_ranker/')).
 logtalk_library_path(truncated_svd_projection, library('truncated_svd_projection/')).

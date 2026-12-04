@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 2, 2026
+##   Last updated on December 4, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -392,6 +392,7 @@ sed '1,19d' ../../../library/tle_orbits/NOTES.md | pandoc -f gfm -t rst -o libra
 sed '1,19d' ../../../library/tokenization/NOTES.md | pandoc -f gfm -t rst -o libraries/tokenization.rst
 sed '1,19d' ../../../library/toml/NOTES.md | pandoc -f gfm -t rst -o libraries/toml.rst
 sed '1,19d' ../../../library/toon/NOTES.md | pandoc -f gfm -t rst -o libraries/toon.rst
+sed '1,19d' ../../../library/tptp/NOTES.md | pandoc -f gfm -t rst -o libraries/tptp.rst
 sed '1,19d' ../../../library/tries/NOTES.md | pandoc -f gfm -t rst -o libraries/tries.rst
 sed '1,19d' ../../../library/trueskill_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/trueskill_ranker.rst
 sed '1,19d' ../../../library/truncated_svd_projection/NOTES.md | pandoc -f gfm -t rst -o libraries/truncated_svd_projection.rst

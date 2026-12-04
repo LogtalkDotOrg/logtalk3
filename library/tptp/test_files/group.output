@@ -1,0 +1,68 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for group
+% SZS output start Proof for group
+fof(f1,axiom,(
+  ! [X0] : (mult(e,X0) = X0)),
+  file('group.p','left_identity')).
+fof(f2,axiom,(
+  ! [X0] : (mult(inv(X0),X0) = e)),
+  file('group.p','left_inverse')).
+fof(f3,axiom,(
+  ! [X0, X1, X2] : (mult(mult(X0,X1),X2) = mult(X0,mult(X1,X2)))),
+  file('group.p','associativity')).
+fof(f4,conjecture,(
+  ! [X0] : (mult(X0,e) = X0)),
+  file('group.p','right_identity')).
+fof(f5,negated_conjecture,(
+  ~ ! [X0] : (mult(X0,e) = X0)),
+  inference(conjecture_negation,[status(cth)],[f4])).
+fof(f6,plain,(
+  ? [X0] : (mult(X0,e) != X0)),
+  inference(ennf_transformation,[],[f5])).
+fof(f7,plain,(
+  sK0 != mult(sK0,e)),
+  inference(skolemize,[status(esa),new_symbols(skolem,[sK0]),skolemize(X0,sK0)],[f6])).
+fof(f8,plain,(
+  (! [X0] : (mult(e,X0) = X0))),
+  inference(cnf_transformation,[],[f1])).
+fof(f9,plain,(
+  (! [X0] : (e = mult(inv(X0),X0)))),
+  inference(cnf_transformation,[],[f2])).
+fof(f10,plain,(
+  (! [X0,X1,X2] : (mult(mult(X0,X1),X2) = mult(X0,mult(X1,X2))))),
+  inference(cnf_transformation,[],[f3])).
+fof(f11,plain,(
+  sK0 != mult(sK0,e)),
+  inference(cnf_transformation,[],[f7])).
+fof(f13,plain,(
+  (! [X0,X1] : (mult(inv(X0),mult(X0,X1)) = mult(e,X1)))),
+  inference(superposition,[],[f10,f9])).
+fof(f16,plain,(
+  (! [X0,X1] : (mult(inv(X0),mult(X0,X1)) = X1))),
+  inference(forward_demodulation,[],[f13,f8])).
+fof(f19,plain,(
+  (! [X0] : (mult(inv(inv(X0)),e) = X0))),
+  inference(superposition,[],[f16,f9])).
+fof(f21,plain,(
+  (! [X0,X1] : (mult(X1,X0) = mult(inv(inv(X1)),X0)))),
+  inference(superposition,[],[f16,f16])).
+fof(f24,plain,(
+  (! [X0] : (mult(X0,e) = X0))),
+  inference(forward_demodulation,[],[f19,f21])).
+fof(f31,plain,(
+  sK0 != sK0),
+  inference(superposition,[],[f11,f24])).
+fof(f32,plain,(
+  $false),
+  inference(trivial_inequality_removal,[],[f31])).
+% SZS output end Proof for group
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 NOTFOUND
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.005 s
+% Peak memory usage: 10 MB
+% ------------------------------
+% ------------------------------

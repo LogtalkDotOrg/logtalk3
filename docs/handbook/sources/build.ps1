@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 2, 2026
+##   Last updated on December 4, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -392,6 +392,7 @@ Foreach-Object {
 (Get-Content ../../../library/tokenization/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/tokenization.rst
 (Get-Content ../../../library/toml/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/toml.rst
 (Get-Content ../../../library/toon/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/toon.rst
+(Get-Content ../../../library/tptp/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/tptp.rst
 (Get-Content ../../../library/tries/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/tries.rst
 (Get-Content ../../../library/trueskill_ranker/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/trueskill_ranker.rst
 (Get-Content ../../../library/truncated_svd_projection/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/truncated_svd_projection.rst

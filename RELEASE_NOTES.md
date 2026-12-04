@@ -54,6 +54,9 @@ interfacing with external solver command-line tools.
 model counting (#SAT) using either external model counter command-line tools
 or a portable reference counter written in Logtalk.
 
+* ADDED: New `tptp` library providing a parser and generator for the TPTP
+format plus Vampire and E prover integration using their command-line tools.
+
 * ADDED: Support for the MCP Events extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_event_protocol` protocol.
 

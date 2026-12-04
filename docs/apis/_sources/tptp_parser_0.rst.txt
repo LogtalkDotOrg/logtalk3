@@ -1,0 +1,102 @@
+.. index:: single: tptp_parser
+.. _tptp_parser/0:
+
+.. rst-class:: right
+
+**object**
+
+``tptp_parser``
+===============
+
+Parser for TPTP THF, TFF, TCF, FOF, CNF, and TPI annotated formulae, include directives, and comments using the tokens produced by the ``tptp_lexer`` object.
+
+| **Availability:** 
+|    ``logtalk_load(tptp(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: parse/3
+.. _tptp_parser/0::parse/3:
+
+``parse/3``
+^^^^^^^^^^^
+
+Parses tokens into a list of items: ``annotated(Language, Name, Role, Formula, Annotations)``, ``include(File, Names)``, and, if the second argument is ``true``, ``comment(Kind, Text)``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Tokens,Comments,Items)``
+| **Mode and number of proofs:**
+|    ``parse(+list(compound),+boolean,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The tokens are not valid TPTP syntax:
+|        ``syntax_error(tptp(Line,Column,Message))``
+
+
+------------
+
+.. index:: parse_formula/3
+.. _tptp_parser/0::parse_formula/3:
+
+``parse_formula/3``
+^^^^^^^^^^^^^^^^^^^
+
+Parses the tokens of a single THF, TFF, TCF, FOF, or TPI formula, or CNF clause, without an annotated formula wrapper.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_formula(Language,Tokens,Formula)``
+| **Mode and number of proofs:**
+|    ``parse_formula(+atom,+list(compound),-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Language`` is unsupported:
+|        ``domain_error(tptp_language,Language)``
+|    The tokens do not contain valid TPTP formula syntax:
+|        ``syntax_error(tptp(Line,Column,Message))``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -1,0 +1,52 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for tff2
+% SZS output start Proof for tff2
+tff(func_def_0,type,f: ($int * $int) > $int).
+tff(pred_def_1,type,p: $int > $o).
+tff(f1,axiom,(
+  ! [X0 : $int, X1 : $int] : (p(f(X0,X1)) <=> $less(X0,X1))),
+  file('tff2.p','a1')).
+tff(f3,conjecture,(
+  ? [X0 : $int] : p(X0)),
+  file('tff2.p','c1')).
+tff(f4,negated_conjecture,(
+  ~ ? [X0 : $int] : p(X0)),
+  inference(conjecture_negation,[status(cth)],[f3])).
+tff(f10,axiom,(
+  (! [X0 : $int] : (~ $less(X0,X0)))),
+  introduced(theory,[tha_non_reflexivity],[])).
+tff(f14,axiom,(
+  (! [X0 : $int,X1 : $int] : ($less(X1,$sum(X0,1)) | $less(X0,X1)))),
+  introduced(theory,[tha_order_plus_one_dichotomy],[])).
+tff(f17,plain,(
+  ! [X0 : $int] : ~p(X0)),
+  inference(ennf_transformation,[],[f4])).
+tff(f18,plain,(
+  ! [X0 : $int, X1 : $int] : ((p(f(X0,X1)) | ~ $less(X0,X1)) & ($less(X0,X1) | ~p(f(X0,X1))))),
+  inference(nnf_transformation,[],[f1])).
+tff(f20,plain,(
+  (! [X0 : $int,X1 : $int] : (p(f(X0,X1)) | ~ $less(X0,X1)))),
+  inference(cnf_transformation,[],[f18])).
+tff(f22,plain,(
+  (! [X0 : $int] : (~p(X0)))),
+  inference(cnf_transformation,[],[f17])).
+tff(f23,plain,(
+  (! [X0 : $int,X1 : $int] : (~ $less(X0,X1)))),
+  inference(forward_subsumption_resolution,[],[f20,f22])).
+tff(f31,plain,(
+  (! [X0 : $int] : ($less(X0,$sum(X0,1))))),
+  inference(resolution,[],[f14,f10])).
+tff(f36,plain,(
+  $false),
+  inference(forward_subsumption_resolution,[],[f31,f23])).
+% SZS output end Proof for tff2
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 NOTFOUND
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.005 s
+% Peak memory usage: 10 MB
+% ------------------------------
+% ------------------------------

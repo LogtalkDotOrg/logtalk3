@@ -1,0 +1,80 @@
+.. index:: single: tptp_lexer
+.. _tptp_lexer/0:
+
+.. rst-class:: right
+
+**object**
+
+``tptp_lexer``
+==============
+
+Lexer for the TPTP language: converts character codes into a list of ``token(Type, Value, Line, Column)`` terms ending with a ``token(end, none, Line, Column)`` term. Token types are ``word`` (lower words and single quoted atoms), ``variable`` (upper words), ``dollar`` (defined and system words, including the dollar signs), ``distinct`` (distinct objects), ``integer``, ``rational`` (value ``Numerator/Denominator``), ``real`` (value is the lexical form as an atom), ``punctuation`` (operators and punctuation), and ``comment`` (value ``Kind-Text`` where kind is ``line`` or ``block``).
+
+| **Availability:** 
+|    ``logtalk_load(tptp(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: tokens/2
+.. _tptp_lexer/0::tokens/2:
+
+``tokens/2``
+^^^^^^^^^^^^
+
+Converts character codes into tokens.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``tokens(Codes,Tokens)``
+| **Mode and number of proofs:**
+|    ``tokens(+list(code),-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Codes`` is not a list of character codes:
+|        ``type_error(codes,Codes)``
+|    A character cannot start a token, or a quoted atom, distinct object, or block comment is not terminated:
+|        ``syntax_error(tptp(Line,Column,Message))``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

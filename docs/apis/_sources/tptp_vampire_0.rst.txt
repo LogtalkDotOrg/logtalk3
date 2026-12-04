@@ -1,0 +1,58 @@
+.. index:: single: tptp_vampire
+.. _tptp_vampire/0:
+
+.. rst-class:: right
+
+**object**
+
+``tptp_vampire``
+================
+
+Vampire command-line adapter for TPTP problem solving.
+
+| **Availability:** 
+|    ``logtalk_load(tptp(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`tptp_prover_protocol <tptp_prover_protocol/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`tptp_prover_protocol/0::arguments/2`  :ref:`tptp_prover_protocol/0::default_executable/1`  :ref:`tptp_prover_protocol/0::name/1`  :ref:`tptp_prover_protocol/0::termination/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

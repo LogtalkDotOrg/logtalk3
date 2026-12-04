@@ -1088,6 +1088,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``arguments/2``
+   ---------------
+
+   * :ref:`tptp_prover_protocol <tptp_prover_protocol/0::arguments/2>`
+
+.. only:: latex
+
+   * ``arguments/2`` - :ref:`tptp_prover_protocol <tptp_prover_protocol/0::arguments/2>`
+
+.. only:: not latex
+
    ``arithmetic_mean/2``
    ---------------------
 
@@ -6250,11 +6261,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`asp_output <asp_output/0::decode/8>`
    * :ref:`sat_output <sat_output/0::decode/8>`
    * :ref:`souffle_output <souffle_output/0::decode/8>`
+   * :ref:`tptp_output <tptp_output/0::decode/8>`
    * :ref:`wmc_output <wmc_output/0::decode/8>`
 
 .. only:: latex
 
-   * ``decode/8`` - :ref:`asp_output <asp_output/0::decode/8>`, :ref:`sat_output <sat_output/0::decode/8>`, :ref:`souffle_output <souffle_output/0::decode/8>`, :ref:`wmc_output <wmc_output/0::decode/8>`
+   * ``decode/8`` - :ref:`asp_output <asp_output/0::decode/8>`, :ref:`sat_output <sat_output/0::decode/8>`, :ref:`souffle_output <souffle_output/0::decode/8>`, :ref:`tptp_output <tptp_output/0::decode/8>`, :ref:`wmc_output <wmc_output/0::decode/8>`
 
 .. only:: not latex
 
@@ -6555,6 +6567,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``default/1`` - :ref:`command_line_option <command_line_option/0::default/1>`
+
+.. only:: not latex
+
+   ``default_executable/1``
+   ------------------------
+
+   * :ref:`tptp_prover_protocol <tptp_prover_protocol/0::default_executable/1>`
+
+.. only:: latex
+
+   * ``default_executable/1`` - :ref:`tptp_prover_protocol <tptp_prover_protocol/0::default_executable/1>`
 
 .. only:: not latex
 
@@ -12428,6 +12451,8 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`sarif <sarif/0::generate/2>`
    * :ref:`toml_protocol <toml_protocol/0::generate/2>`
    * :ref:`toon_protocol <toon_protocol/0::generate/2>`
+   * :ref:`tptp_protocol <tptp_protocol/0::generate/2>`
+   * :ref:`tptp_writer <tptp_writer/0::generate/2>`
    * :ref:`typeid_protocol <typeid_protocol/0::generate/2>`
    * :ref:`ulid_protocol <ulid_protocol/0::generate/2>`
    * :ref:`url(Representation) <url/1::generate/2>`
@@ -12436,7 +12461,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``generate/2`` - :ref:`base32 <base32/0::generate/2>`, :ref:`base58 <base58/0::generate/2>`, :ref:`base64 <base64/0::generate/2>`, :ref:`base64url <base64url/0::generate/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::generate/2>`, :ref:`base85 <base85/0::generate/2>`, :ref:`bson(StringRepresentation) <bson/1::generate/2>`, :ref:`cbor(StringRepresentation) <cbor/1::generate/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::generate/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::generate/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::generate/2>`, :ref:`crontab(Representation) <crontab/1::generate/2>`, :ref:`geojson_protocol <geojson_protocol/0::generate/2>`, :ref:`gpx_protocol <gpx_protocol/0::generate/2>`, :ref:`html <html/0::generate/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::generate/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::generate/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::generate/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::generate/2>`, :ref:`json_path_protocol <json_path_protocol/0::generate/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::generate/2>`, :ref:`json_protocol <json_protocol/0::generate/2>`, :ref:`lp_format <lp_format/0::generate/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::generate/2>`, :ref:`open_api <open_api/0::generate/2>`, :ref:`sarif <sarif/0::generate/2>`, :ref:`toml_protocol <toml_protocol/0::generate/2>`, :ref:`toon_protocol <toon_protocol/0::generate/2>`, :ref:`typeid_protocol <typeid_protocol/0::generate/2>`, :ref:`ulid_protocol <ulid_protocol/0::generate/2>`, :ref:`url(Representation) <url/1::generate/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::generate/2>`, :ref:`yaml_protocol <yaml_protocol/0::generate/2>`
+   * ``generate/2`` - :ref:`base32 <base32/0::generate/2>`, :ref:`base58 <base58/0::generate/2>`, :ref:`base64 <base64/0::generate/2>`, :ref:`base64url <base64url/0::generate/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::generate/2>`, :ref:`base85 <base85/0::generate/2>`, :ref:`bson(StringRepresentation) <bson/1::generate/2>`, :ref:`cbor(StringRepresentation) <cbor/1::generate/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::generate/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::generate/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::generate/2>`, :ref:`crontab(Representation) <crontab/1::generate/2>`, :ref:`geojson_protocol <geojson_protocol/0::generate/2>`, :ref:`gpx_protocol <gpx_protocol/0::generate/2>`, :ref:`html <html/0::generate/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::generate/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::generate/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::generate/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::generate/2>`, :ref:`json_path_protocol <json_path_protocol/0::generate/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::generate/2>`, :ref:`json_protocol <json_protocol/0::generate/2>`, :ref:`lp_format <lp_format/0::generate/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::generate/2>`, :ref:`open_api <open_api/0::generate/2>`, :ref:`sarif <sarif/0::generate/2>`, :ref:`toml_protocol <toml_protocol/0::generate/2>`, :ref:`toon_protocol <toon_protocol/0::generate/2>`, :ref:`tptp_protocol <tptp_protocol/0::generate/2>`, :ref:`tptp_writer <tptp_writer/0::generate/2>`, :ref:`typeid_protocol <typeid_protocol/0::generate/2>`, :ref:`ulid_protocol <ulid_protocol/0::generate/2>`, :ref:`url(Representation) <url/1::generate/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::generate/2>`, :ref:`yaml_protocol <yaml_protocol/0::generate/2>`
 
 .. only:: not latex
 
@@ -12551,6 +12576,18 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``generate_cookie/2`` - :ref:`http_cookies(Representation) <http_cookies/1::generate_cookie/2>`
+
+.. only:: not latex
+
+   ``generate_formula/2``
+   ----------------------
+
+   * :ref:`tptp_protocol <tptp_protocol/0::generate_formula/2>`
+   * :ref:`tptp_writer <tptp_writer/0::generate_formula/2>`
+
+.. only:: latex
+
+   * ``generate_formula/2`` - :ref:`tptp_protocol <tptp_protocol/0::generate_formula/2>`, :ref:`tptp_writer <tptp_writer/0::generate_formula/2>`
 
 .. only:: not latex
 
@@ -14238,6 +14275,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``inequality_jacobian/2`` - :ref:`constrained_optimization_problem_protocol <constrained_optimization_problem_protocol/0::inequality_jacobian/2>`
+
+.. only:: not latex
+
+   ``inference/4``
+   ---------------
+
+   * :ref:`tptp_protocol <tptp_protocol/0::inference/4>`
+
+.. only:: latex
+
+   * ``inference/4`` - :ref:`tptp_protocol <tptp_protocol/0::inference/4>`
 
 .. only:: not latex
 
@@ -20475,10 +20523,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`command_line_option <command_line_option/0::name/1>`
    * :ref:`pack_protocol <pack_protocol/0::name/1>`
    * :ref:`registry_protocol <registry_protocol/0::name/1>`
+   * :ref:`tptp_prover_protocol <tptp_prover_protocol/0::name/1>`
 
 .. only:: latex
 
-   * ``name/1`` - :ref:`application_protocol <application_protocol/0::name/1>`, :ref:`character_set_protocol <character_set_protocol/0::name/1>`, :ref:`command_line_option <command_line_option/0::name/1>`, :ref:`pack_protocol <pack_protocol/0::name/1>`, :ref:`registry_protocol <registry_protocol/0::name/1>`
+   * ``name/1`` - :ref:`application_protocol <application_protocol/0::name/1>`, :ref:`character_set_protocol <character_set_protocol/0::name/1>`, :ref:`command_line_option <command_line_option/0::name/1>`, :ref:`pack_protocol <pack_protocol/0::name/1>`, :ref:`registry_protocol <registry_protocol/0::name/1>`, :ref:`tptp_prover_protocol <tptp_prover_protocol/0::name/1>`
 
 .. only:: not latex
 
@@ -23319,6 +23368,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`
    * :ref:`toml_protocol <toml_protocol/0::parse/2>`
    * :ref:`toon_protocol <toon_protocol/0::parse/2>`
+   * :ref:`tptp_protocol <tptp_protocol/0::parse/2>`
    * :ref:`url(Representation) <url/1::parse/2>`
    * :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`
    * :ref:`xml <xml/0::parse/2>`
@@ -23326,7 +23376,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``parse/2`` - :ref:`asp_symbols <asp_symbols/0::parse/2>`, :ref:`avro <avro/0::parse/2>`, :ref:`base32 <base32/0::parse/2>`, :ref:`base58 <base58/0::parse/2>`, :ref:`base64 <base64/0::parse/2>`, :ref:`base64url <base64url/0::parse/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::parse/2>`, :ref:`base85 <base85/0::parse/2>`, :ref:`bson(StringRepresentation) <bson/1::parse/2>`, :ref:`cbor(StringRepresentation) <cbor/1::parse/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::parse/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::parse/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::parse/2>`, :ref:`crontab(Representation) <crontab/1::parse/2>`, :ref:`geojson_protocol <geojson_protocol/0::parse/2>`, :ref:`gpx_protocol <gpx_protocol/0::parse/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`, :ref:`json_path_protocol <json_path_protocol/0::parse/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::parse/2>`, :ref:`json_protocol <json_protocol/0::parse/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::parse/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::parse/2>`, :ref:`nmea_protocol <nmea_protocol/0::parse/2>`, :ref:`open_api <open_api/0::parse/2>`, :ref:`protobuf <protobuf/0::parse/2>`, :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`, :ref:`toml_protocol <toml_protocol/0::parse/2>`, :ref:`toon_protocol <toon_protocol/0::parse/2>`, :ref:`url(Representation) <url/1::parse/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`, :ref:`xml <xml/0::parse/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
+   * ``parse/2`` - :ref:`asp_symbols <asp_symbols/0::parse/2>`, :ref:`avro <avro/0::parse/2>`, :ref:`base32 <base32/0::parse/2>`, :ref:`base58 <base58/0::parse/2>`, :ref:`base64 <base64/0::parse/2>`, :ref:`base64url <base64url/0::parse/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::parse/2>`, :ref:`base85 <base85/0::parse/2>`, :ref:`bson(StringRepresentation) <bson/1::parse/2>`, :ref:`cbor(StringRepresentation) <cbor/1::parse/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::parse/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::parse/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::parse/2>`, :ref:`crontab(Representation) <crontab/1::parse/2>`, :ref:`geojson_protocol <geojson_protocol/0::parse/2>`, :ref:`gpx_protocol <gpx_protocol/0::parse/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`, :ref:`json_path_protocol <json_path_protocol/0::parse/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::parse/2>`, :ref:`json_protocol <json_protocol/0::parse/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::parse/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::parse/2>`, :ref:`nmea_protocol <nmea_protocol/0::parse/2>`, :ref:`open_api <open_api/0::parse/2>`, :ref:`protobuf <protobuf/0::parse/2>`, :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`, :ref:`toml_protocol <toml_protocol/0::parse/2>`, :ref:`toon_protocol <toon_protocol/0::parse/2>`, :ref:`tptp_protocol <tptp_protocol/0::parse/2>`, :ref:`url(Representation) <url/1::parse/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`, :ref:`xml <xml/0::parse/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
 
 .. only:: not latex
 
@@ -23338,12 +23388,14 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`crontab(Representation) <crontab/1::parse/3>`
    * :ref:`nmea_protocol <nmea_protocol/0::parse/3>`
    * :ref:`protobuf <protobuf/0::parse/3>`
+   * :ref:`tptp_parser <tptp_parser/0::parse/3>`
+   * :ref:`tptp_protocol <tptp_protocol/0::parse/3>`
    * :ref:`url(Representation) <url/1::parse/3>`
    * :ref:`xml <xml/0::parse/3>`
 
 .. only:: latex
 
-   * ``parse/3`` - :ref:`avro <avro/0::parse/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`, :ref:`crontab(Representation) <crontab/1::parse/3>`, :ref:`nmea_protocol <nmea_protocol/0::parse/3>`, :ref:`protobuf <protobuf/0::parse/3>`, :ref:`url(Representation) <url/1::parse/3>`, :ref:`xml <xml/0::parse/3>`
+   * ``parse/3`` - :ref:`avro <avro/0::parse/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`, :ref:`crontab(Representation) <crontab/1::parse/3>`, :ref:`nmea_protocol <nmea_protocol/0::parse/3>`, :ref:`protobuf <protobuf/0::parse/3>`, :ref:`tptp_parser <tptp_parser/0::parse/3>`, :ref:`tptp_protocol <tptp_protocol/0::parse/3>`, :ref:`url(Representation) <url/1::parse/3>`, :ref:`xml <xml/0::parse/3>`
 
 .. only:: not latex
 
@@ -23470,6 +23522,18 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``parse_error/1`` - :ref:`json_rpc <json_rpc/0::parse_error/1>`
+
+.. only:: not latex
+
+   ``parse_formula/3``
+   -------------------
+
+   * :ref:`tptp_parser <tptp_parser/0::parse_formula/3>`
+   * :ref:`tptp_protocol <tptp_protocol/0::parse_formula/3>`
+
+.. only:: latex
+
+   * ``parse_formula/3`` - :ref:`tptp_parser <tptp_parser/0::parse_formula/3>`, :ref:`tptp_protocol <tptp_protocol/0::parse_formula/3>`
 
 .. only:: not latex
 
@@ -25426,11 +25490,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`sat_protocol <sat_protocol/0::print_result/1>`
    * :ref:`smt_protocol <smt_protocol/0::print_result/1>`
    * :ref:`souffle_protocol <souffle_protocol/0::print_result/1>`
+   * :ref:`tptp_protocol <tptp_protocol/0::print_result/1>`
    * :ref:`wmc_protocol <wmc_protocol/0::print_result/1>`
 
 .. only:: latex
 
-   * ``print_result/1`` - :ref:`asp_protocol <asp_protocol/0::print_result/1>`, :ref:`max_sat_protocol <max_sat_protocol/0::print_result/1>`, :ref:`minizinc_protocol <minizinc_protocol/0::print_result/1>`, :ref:`omt_protocol <omt_protocol/0::print_result/1>`, :ref:`problog_protocol <problog_protocol/0::print_result/1>`, :ref:`sat_protocol <sat_protocol/0::print_result/1>`, :ref:`smt_protocol <smt_protocol/0::print_result/1>`, :ref:`souffle_protocol <souffle_protocol/0::print_result/1>`, :ref:`wmc_protocol <wmc_protocol/0::print_result/1>`
+   * ``print_result/1`` - :ref:`asp_protocol <asp_protocol/0::print_result/1>`, :ref:`max_sat_protocol <max_sat_protocol/0::print_result/1>`, :ref:`minizinc_protocol <minizinc_protocol/0::print_result/1>`, :ref:`omt_protocol <omt_protocol/0::print_result/1>`, :ref:`problog_protocol <problog_protocol/0::print_result/1>`, :ref:`sat_protocol <sat_protocol/0::print_result/1>`, :ref:`smt_protocol <smt_protocol/0::print_result/1>`, :ref:`souffle_protocol <souffle_protocol/0::print_result/1>`, :ref:`tptp_protocol <tptp_protocol/0::print_result/1>`, :ref:`wmc_protocol <wmc_protocol/0::print_result/1>`
 
 .. only:: not latex
 
@@ -25744,6 +25809,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``pronouns/2`` - :ref:`gravatar <gravatar/0::pronouns/2>`
+
+.. only:: not latex
+
+   ``proof/2``
+   -----------
+
+   * :ref:`tptp_protocol <tptp_protocol/0::proof/2>`
+
+.. only:: latex
+
+   * ``proof/2`` - :ref:`tptp_protocol <tptp_protocol/0::proof/2>`
 
 .. only:: not latex
 
@@ -28963,11 +29039,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`sat_protocol <sat_protocol/0::result_property/2>`
    * :ref:`smt_protocol <smt_protocol/0::result_property/2>`
    * :ref:`souffle_protocol <souffle_protocol/0::result_property/2>`
+   * :ref:`tptp_protocol <tptp_protocol/0::result_property/2>`
    * :ref:`wmc_protocol <wmc_protocol/0::result_property/2>`
 
 .. only:: latex
 
-   * ``result_property/2`` - :ref:`asp_protocol <asp_protocol/0::result_property/2>`, :ref:`max_sat_protocol <max_sat_protocol/0::result_property/2>`, :ref:`minizinc_protocol <minizinc_protocol/0::result_property/2>`, :ref:`omt_protocol <omt_protocol/0::result_property/2>`, :ref:`problog_protocol <problog_protocol/0::result_property/2>`, :ref:`sat_protocol <sat_protocol/0::result_property/2>`, :ref:`smt_protocol <smt_protocol/0::result_property/2>`, :ref:`souffle_protocol <souffle_protocol/0::result_property/2>`, :ref:`wmc_protocol <wmc_protocol/0::result_property/2>`
+   * ``result_property/2`` - :ref:`asp_protocol <asp_protocol/0::result_property/2>`, :ref:`max_sat_protocol <max_sat_protocol/0::result_property/2>`, :ref:`minizinc_protocol <minizinc_protocol/0::result_property/2>`, :ref:`omt_protocol <omt_protocol/0::result_property/2>`, :ref:`problog_protocol <problog_protocol/0::result_property/2>`, :ref:`sat_protocol <sat_protocol/0::result_property/2>`, :ref:`smt_protocol <smt_protocol/0::result_property/2>`, :ref:`souffle_protocol <souffle_protocol/0::result_property/2>`, :ref:`tptp_protocol <tptp_protocol/0::result_property/2>`, :ref:`wmc_protocol <wmc_protocol/0::result_property/2>`
 
 .. only:: not latex
 
@@ -29469,11 +29546,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`problog_process <problog_process/0::run/7>`
    * :ref:`sat_process <sat_process/0::run/7>`
    * :ref:`smt_process <smt_process/0::run/7>`
+   * :ref:`tptp_process <tptp_process/0::run/7>`
    * :ref:`wmc_process <wmc_process/0::run/7>`
 
 .. only:: latex
 
-   * ``run/7`` - :ref:`asp_process <asp_process/0::run/7>`, :ref:`max_sat_process <max_sat_process/0::run/7>`, :ref:`problog_process <problog_process/0::run/7>`, :ref:`sat_process <sat_process/0::run/7>`, :ref:`smt_process <smt_process/0::run/7>`, :ref:`wmc_process <wmc_process/0::run/7>`
+   * ``run/7`` - :ref:`asp_process <asp_process/0::run/7>`, :ref:`max_sat_process <max_sat_process/0::run/7>`, :ref:`problog_process <problog_process/0::run/7>`, :ref:`sat_process <sat_process/0::run/7>`, :ref:`smt_process <smt_process/0::run/7>`, :ref:`tptp_process <tptp_process/0::run/7>`, :ref:`wmc_process <wmc_process/0::run/7>`
 
 .. only:: not latex
 
@@ -31696,11 +31774,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`sat_protocol <sat_protocol/0::solve/2>`
    * :ref:`smt_protocol <smt_protocol/0::solve/2>`
    * :ref:`souffle_protocol <souffle_protocol/0::solve/2>`
+   * :ref:`tptp_protocol <tptp_protocol/0::solve/2>`
    * :ref:`wmc_protocol <wmc_protocol/0::solve/2>`
 
 .. only:: latex
 
-   * ``solve/2`` - :ref:`asp_protocol <asp_protocol/0::solve/2>`, :ref:`linear_programming_protocol <linear_programming_protocol/0::solve/2>`, :ref:`max_sat_protocol <max_sat_protocol/0::solve/2>`, :ref:`minizinc_protocol <minizinc_protocol/0::solve/2>`, :ref:`omt_protocol <omt_protocol/0::solve/2>`, :ref:`problog_protocol <problog_protocol/0::solve/2>`, :ref:`sat_protocol <sat_protocol/0::solve/2>`, :ref:`smt_protocol <smt_protocol/0::solve/2>`, :ref:`souffle_protocol <souffle_protocol/0::solve/2>`, :ref:`wmc_protocol <wmc_protocol/0::solve/2>`
+   * ``solve/2`` - :ref:`asp_protocol <asp_protocol/0::solve/2>`, :ref:`linear_programming_protocol <linear_programming_protocol/0::solve/2>`, :ref:`max_sat_protocol <max_sat_protocol/0::solve/2>`, :ref:`minizinc_protocol <minizinc_protocol/0::solve/2>`, :ref:`omt_protocol <omt_protocol/0::solve/2>`, :ref:`problog_protocol <problog_protocol/0::solve/2>`, :ref:`sat_protocol <sat_protocol/0::solve/2>`, :ref:`smt_protocol <smt_protocol/0::solve/2>`, :ref:`souffle_protocol <souffle_protocol/0::solve/2>`, :ref:`tptp_protocol <tptp_protocol/0::solve/2>`, :ref:`wmc_protocol <wmc_protocol/0::solve/2>`
 
 .. only:: not latex
 
@@ -31716,11 +31795,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`sat_protocol <sat_protocol/0::solve/3>`
    * :ref:`smt_protocol <smt_protocol/0::solve/3>`
    * :ref:`souffle_protocol <souffle_protocol/0::solve/3>`
+   * :ref:`tptp_protocol <tptp_protocol/0::solve/3>`
    * :ref:`wmc_protocol <wmc_protocol/0::solve/3>`
 
 .. only:: latex
 
-   * ``solve/3`` - :ref:`asp_protocol <asp_protocol/0::solve/3>`, :ref:`linear_programming_protocol <linear_programming_protocol/0::solve/3>`, :ref:`max_sat_protocol <max_sat_protocol/0::solve/3>`, :ref:`minizinc_protocol <minizinc_protocol/0::solve/3>`, :ref:`omt_protocol <omt_protocol/0::solve/3>`, :ref:`problog_protocol <problog_protocol/0::solve/3>`, :ref:`sat_protocol <sat_protocol/0::solve/3>`, :ref:`smt_protocol <smt_protocol/0::solve/3>`, :ref:`souffle_protocol <souffle_protocol/0::solve/3>`, :ref:`wmc_protocol <wmc_protocol/0::solve/3>`
+   * ``solve/3`` - :ref:`asp_protocol <asp_protocol/0::solve/3>`, :ref:`linear_programming_protocol <linear_programming_protocol/0::solve/3>`, :ref:`max_sat_protocol <max_sat_protocol/0::solve/3>`, :ref:`minizinc_protocol <minizinc_protocol/0::solve/3>`, :ref:`omt_protocol <omt_protocol/0::solve/3>`, :ref:`problog_protocol <problog_protocol/0::solve/3>`, :ref:`sat_protocol <sat_protocol/0::solve/3>`, :ref:`smt_protocol <smt_protocol/0::solve/3>`, :ref:`souffle_protocol <souffle_protocol/0::solve/3>`, :ref:`tptp_protocol <tptp_protocol/0::solve/3>`, :ref:`wmc_protocol <wmc_protocol/0::solve/3>`
 
 .. only:: not latex
 
@@ -33576,6 +33656,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``szs_class/2``
+   ---------------
+
+   * :ref:`tptp_protocol <tptp_protocol/0::szs_class/2>`
+
+.. only:: latex
+
+   * ``szs_class/2`` - :ref:`tptp_protocol <tptp_protocol/0::szs_class/2>`
+
+.. only:: not latex
+
+   ``szs_status/3``
+   ----------------
+
+   * :ref:`tptp_protocol <tptp_protocol/0::szs_status/3>`
+
+.. only:: latex
+
+   * ``szs_status/3`` - :ref:`tptp_protocol <tptp_protocol/0::szs_status/3>`
+
+.. only:: not latex
+
    ``t/4``
    -------
 
@@ -34019,6 +34121,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``termination/3``
+   -----------------
+
+   * :ref:`tptp_prover_protocol <tptp_prover_protocol/0::termination/3>`
+
+.. only:: latex
+
+   * ``termination/3`` - :ref:`tptp_prover_protocol <tptp_prover_protocol/0::termination/3>`
+
+.. only:: not latex
+
    ``terms_to_array/2``
    --------------------
 
@@ -34328,6 +34441,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``tokens/2``
+   ------------
+
+   * :ref:`tptp_lexer <tptp_lexer/0::tokens/2>`
+
+.. only:: latex
+
+   * ``tokens/2`` - :ref:`tptp_lexer <tptp_lexer/0::tokens/2>`
+
+.. only:: not latex
+
    ``tolerance_equal/4``
    ---------------------
 
@@ -34513,6 +34637,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``touch/3`` - :ref:`memcached <memcached/0::touch/3>`
+
+.. only:: not latex
+
+   ``tptp_item/2``
+   ---------------
+
+   * :ref:`tptp_problem_protocol <tptp_problem_protocol/0::tptp_item/2>`
+
+.. only:: latex
+
+   * ``tptp_item/2`` - :ref:`tptp_problem_protocol <tptp_problem_protocol/0::tptp_item/2>`
 
 .. only:: not latex
 

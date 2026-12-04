@@ -289,6 +289,7 @@
 		omt(loader),
 		souffle(loader),
 		wmc(loader),
+		tptp(loader),
 		uri_template(loader),
 		url(loader),
 		sqids(loader),

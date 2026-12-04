@@ -6236,6 +6236,42 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`toon(ObjectRepresentation,PairRepresentation,StringRepresentation) <toon_3>`
    * :doc:`toon_protocol <toon_protocol_0>`
 
+``library/tptp/``
+-----------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      tptp <tptp_0>
+      tptp_eprover <tptp_eprover_0>
+      tptp_expansion <tptp_expansion_0>
+      tptp_lexer <tptp_lexer_0>
+      tptp_output <tptp_output_0>
+      tptp_parser <tptp_parser_0>
+      tptp_problem_protocol <tptp_problem_protocol_0>
+      tptp_process <tptp_process_0>
+      tptp_protocol <tptp_protocol_0>
+      tptp_prover_protocol <tptp_prover_protocol_0>
+      tptp_vampire <tptp_vampire_0>
+      tptp_writer <tptp_writer_0>
+
+.. only:: latex
+
+   * :doc:`tptp <tptp_0>`
+   * :doc:`tptp_eprover <tptp_eprover_0>`
+   * :doc:`tptp_expansion <tptp_expansion_0>`
+   * :doc:`tptp_lexer <tptp_lexer_0>`
+   * :doc:`tptp_output <tptp_output_0>`
+   * :doc:`tptp_parser <tptp_parser_0>`
+   * :doc:`tptp_problem_protocol <tptp_problem_protocol_0>`
+   * :doc:`tptp_process <tptp_process_0>`
+   * :doc:`tptp_protocol <tptp_protocol_0>`
+   * :doc:`tptp_prover_protocol <tptp_prover_protocol_0>`
+   * :doc:`tptp_vampire <tptp_vampire_0>`
+   * :doc:`tptp_writer <tptp_writer_0>`
+
 ``library/tries/``
 ------------------
 

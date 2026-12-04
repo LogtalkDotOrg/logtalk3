@@ -1,0 +1,141 @@
+.. index:: single: tptp_prover_protocol
+.. _tptp_prover_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``tptp_prover_protocol``
+========================
+
+Protocol for TPTP prover command-line adapters.
+
+| **Availability:** 
+|    ``logtalk_load(tptp(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: name/1
+.. _tptp_prover_protocol/0::name/1:
+
+``name/1``
+^^^^^^^^^^
+
+Returns the public backend name.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``name(Name)``
+| **Mode and number of proofs:**
+|    ``name(-atom)`` - ``one``
+
+
+------------
+
+.. index:: default_executable/1
+.. _tptp_prover_protocol/0::default_executable/1:
+
+``default_executable/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the default executable name.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``default_executable(Executable)``
+| **Mode and number of proofs:**
+|    ``default_executable(-atom)`` - ``one``
+
+
+------------
+
+.. index:: arguments/2
+.. _tptp_prover_protocol/0::arguments/2:
+
+``arguments/2``
+^^^^^^^^^^^^^^^
+
+Translates merged public options into prover arguments, excluding the input path.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``arguments(Options,Arguments)``
+| **Mode and number of proofs:**
+|    ``arguments(+list(compound),-list(atom))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The adapter cannot translate an option combination:
+|        ``domain_error(tptp_prover_option,Option)``
+
+
+------------
+
+.. index:: termination/3
+.. _tptp_prover_protocol/0::termination/3:
+
+``termination/3``
+^^^^^^^^^^^^^^^^^
+
+Normalizes the process status and SZS status into a termination category.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``termination(ProcessStatus,Status,Termination)``
+| **Mode and number of proofs:**
+|    ``termination(+compound,+atom,-atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``ProcessStatus`` or ``Status`` is not ground:
+|        ``instantiation_error``
+|    The process status is fatal or inconsistent with the SZS status:
+|        ``domain_error(tptp_process_status,ProcessStatus)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

@@ -341,6 +341,7 @@ directory in the ``NOTES.md`` file.
    tokenization
    toml
    toon
+   tptp
    tries
    trueskill_ranker
    truncated_svd_projection

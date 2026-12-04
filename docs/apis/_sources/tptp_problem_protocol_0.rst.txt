@@ -1,0 +1,78 @@
+.. index:: single: tptp_problem_protocol
+.. _tptp_problem_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``tptp_problem_protocol``
+=========================
+
+Protocol for ordered, ground TPTP item providers.
+
+| **Availability:** 
+|    ``logtalk_load(tptp(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: tptp_item/2
+.. _tptp_problem_protocol/0::tptp_item/2:
+
+``tptp_item/2``
+^^^^^^^^^^^^^^^
+
+Enumerates TPTP items in source order together with their origins.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``tptp_item(Item,Origin)``
+| **Mode and number of proofs:**
+|    ``tptp_item(-compound,-term)`` - ``zero_or_more``
+
+| **Remarks:**
+
+    - Origin: Either ``object(Object)``, ``source(File, Start, End)``, or ``unknown``.
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

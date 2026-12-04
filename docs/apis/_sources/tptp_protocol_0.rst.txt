@@ -1,0 +1,429 @@
+.. index:: single: tptp_protocol
+.. _tptp_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``tptp_protocol``
+=================
+
+TPTP and TSTP parser, generator, and process-backed Vampire and E proving protocol.
+
+| **Availability:** 
+|    ``logtalk_load(tptp(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+
+   - Items: A TPTP file is represented as a list of items: ``annotated(Language, Name, Role, Formula, Annotations)`` with ``Language`` one of ``thf``, ``tff``, ``tcf``, ``fof``, ``cnf``, or ``tpi``; ``Name`` an atom or a non-negative integer; ``Role`` an atom; and ``Annotations`` equal to ``none``, ``source(Source)``, or ``source(Source, UsefulInfo)``. Include directives and comments use ``include(File, Names)`` and ``comment(Kind, Text)``.
+   - Terms: Common terms use ``var(Name)``, ``fun(Symbol, Arguments)``, ``integer(Integer)``, ``rational(Numerator, Denominator)``, ``real(Text)``, and ``distinct_object(Text)``. Defined and system words keep their dollar signs. TXF terms additionally use ``tuple(Items)``, ``conditional(Condition, Then, Else)``, and ``let(Declarations, Definitions, Body)``; let declarations use ``typing(Atom, Type)`` and definitions use ``assignment(Left, Right)``.
+   - First-order formulas: FOF and TFF formulas use ``atom/2``, ``equal/2``, ``not_equal/2``, ``not/1``, ``and/1``, ``or/1``, ``implies/2``, ``implied_by/2``, ``equiv/2``, ``xor/2``, ``nor/2``, ``nand/2``, ``forall/2``, and ``exists/2``. A CNF clause is a literal or an ``or(Literals)`` term. TCF supports a typed ``forall/2`` over a clause or a ``typing/2`` formula.
+   - Higher-order formulas: THF adds ``apply(Function, Argument)``, ``lambda(Variables, Body)``, ``choice(Variables, Body)``, ``description(Variables, Body)``, ``typing(Atom, Type)``, ``subtype(Left, Right)``, ``definition(Left, Right)``, ``sequent(Left, Right)``, and ``connective(Symbol)``. Application nesting records associativity.
+   - Types: Types use ``fun(Name, Arguments)``, ``var(Name)``, ``tuple_type(Types)``, ``mapping(ArgumentTypes, ResultType)``, ``product(Types)``, ``union(Left, Right)``, ``apply(Type, Argument)``, ``forall_type(Variables, Type)``, and ``exists_type(Variables, Type)``. A type annotation uses ``type(Symbol, Type)``.
+   - General terms: The source and useful information use terms, lists, ``colon/2``, and ``formula_data(Language, Formula)`` for ``$thf(...)``, ``$tff(...)``, ``$fof(...)``, ``$cnf(...)``, and ``$fot(...)``.
+   - Unsupported: Non-classical NTF/NHF/NXF constructs and unrelated TPTP syntax extensions are not supported.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: parse/2
+.. _tptp_protocol/0::parse/2:
+
+``parse/2``
+^^^^^^^^^^^
+
+Parses the TPTP source read from the given source (``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``stream(Stream)``, or ``file(Path)``) into a list of items. Comments are discarded.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Source,Items)``
+| **Mode and number of proofs:**
+|    ``parse(++compound,--list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is not a ground term:
+|        ``instantiation_error``
+|    ``Source`` is not a valid source:
+|        ``domain_error(tptp_source,Source)``
+|    A source component has an invalid type:
+|        ``type_error(Type,Term)``
+|    A source component has an invalid value:
+|        ``domain_error(Kind,Term)``
+|    A source file does not exist or cannot be opened:
+|        ``existence_error(source_sink,Path)``
+|    The source is not valid TPTP syntax:
+|        ``syntax_error(tptp(Line,Column,Message))``
+
+
+------------
+
+.. index:: parse/3
+.. _tptp_protocol/0::parse/3:
+
+``parse/3``
+^^^^^^^^^^^
+
+Parses the TPTP source into a list of items using the given options. The ``comments(Boolean)`` option (default ``false``) returns the comments between statements as ``comment/2`` items.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Source,Items,Options)``
+| **Mode and number of proofs:**
+|    ``parse(++compound,--list(compound),++list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is not a ground term:
+|        ``instantiation_error``
+|    ``Source`` is not a valid source:
+|        ``domain_error(tptp_source,Source)``
+|    A source component has an invalid type:
+|        ``type_error(Type,Term)``
+|    A source component has an invalid value:
+|        ``domain_error(Kind,Term)``
+|    A source file does not exist or cannot be opened:
+|        ``existence_error(source_sink,Path)``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The source is not valid TPTP syntax:
+|        ``syntax_error(tptp(Line,Column,Message))``
+
+
+------------
+
+.. index:: parse_formula/3
+.. _tptp_protocol/0::parse_formula/3:
+
+``parse_formula/3``
+^^^^^^^^^^^^^^^^^^^
+
+Parses a single THF, TFF, TCF, FOF, or TPI formula, or a CNF clause, read from the given source without an annotated formula wrapper.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_formula(Language,Source,Formula)``
+| **Mode and number of proofs:**
+|    ``parse_formula(+atom,++compound,--compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Language`` or ``Source`` is not ground:
+|        ``instantiation_error``
+|    ``Language`` is unsupported:
+|        ``domain_error(tptp_language,Language)``
+|    ``Source`` is not a valid source:
+|        ``domain_error(tptp_source,Source)``
+|    A source component has an invalid type or value:
+|        ``type_error(Type,Term)``
+|    The source is not valid TPTP formula syntax:
+|        ``syntax_error(tptp(Line,Column,Message))``
+
+
+------------
+
+.. index:: generate/2
+.. _tptp_protocol/0::generate/2:
+
+``generate/2``
+^^^^^^^^^^^^^^
+
+Generates the TPTP source for a list of items using the representation specified in the first argument (``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``stream(Stream)``, or ``file(Path)``).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate(Sink,Items)``
+| **Mode and number of proofs:**
+|    ``generate(+compound,++list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` or ``Items`` is not ground:
+|        ``instantiation_error``
+|    ``Sink`` is not a valid sink:
+|        ``domain_error(tptp_sink,Sink)``
+|    ``Items`` is not a list:
+|        ``type_error(list,Items)``
+|    An item or one of its components is not valid:
+|        ``domain_error(Kind,Term)``
+
+
+------------
+
+.. index:: generate_formula/2
+.. _tptp_protocol/0::generate_formula/2:
+
+``generate_formula/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Generates the TPTP source for a single formula, clause, term, or type (without any annotated formula wrapper).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_formula(Sink,Formula)``
+| **Mode and number of proofs:**
+|    ``generate_formula(+compound,++compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is not a valid sink:
+|        ``domain_error(tptp_sink,Sink)``
+|    ``Formula`` is not ground:
+|        ``instantiation_error``
+|    The formula, clause, term, or type is invalid:
+|        ``domain_error(Kind,Term)``
+
+
+------------
+
+.. index:: solve/2
+.. _tptp_protocol/0::solve/2:
+
+``solve/2``
+^^^^^^^^^^^
+
+Solves a TPTP source using Vampire with default options and returns a collected SZS/proof result. Select E with solve/3 and ``prover(eprover)``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``solve(Source,Result)``
+| **Mode and number of proofs:**
+|    ``solve(++compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is not a ground term:
+|        ``instantiation_error``
+|    ``Source`` is not a supported source or provider object:
+|        ``domain_error(tptp_source,Source)``
+|    A source item, origin, component, or path has an invalid type or value:
+|        ``type_error(Type,Term)``
+|    A source file does not exist or cannot be opened:
+|        ``existence_error(source_sink,Path)``
+|    The selected executable or a launcher dependency does not exist:
+|        ``existence_error(command,Command)``
+|    An owned file or directory cannot be removed:
+|        ``permission_error(delete,source_sink,Path)``
+|    A character sequence is not valid UTF-8:
+|        ``representation_error(utf_8)``
+|    A transport operation fails:
+|        ``tptp_transport(Stage,Status,Details)``
+|    Prover output or process metadata is invalid or inconsistent:
+|        ``tptp_prover_error(Formal,Status,Diagnostics,SourceMap)``
+
+
+------------
+
+.. index:: solve/3
+.. _tptp_protocol/0::solve/3:
+
+``solve/3``
+^^^^^^^^^^^
+
+Solves a TPTP source using the given prover, executable, resource-limit, proof, and backend-argument options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``solve(Source,Result,Options)``
+| **Mode and number of proofs:**
+|    ``solve(++compound,-compound,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is not a ground term:
+|        ``instantiation_error``
+|    ``Source`` is not a supported source or provider object:
+|        ``domain_error(tptp_source,Source)``
+|    A source item, origin, component, or path has an invalid type or value:
+|        ``type_error(Type,Term)``
+|    A source file does not exist or cannot be opened:
+|        ``existence_error(source_sink,Path)``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The selected executable or a launcher dependency does not exist:
+|        ``existence_error(command,Command)``
+|    An owned file or directory cannot be removed:
+|        ``permission_error(delete,source_sink,Path)``
+|    A character sequence is not valid UTF-8:
+|        ``representation_error(utf_8)``
+|    A transport operation fails:
+|        ``tptp_transport(Stage,Status,Details)``
+|    Prover output or process metadata is invalid or inconsistent:
+|        ``tptp_prover_error(Formal,Status,Diagnostics,SourceMap)``
+
+
+------------
+
+.. index:: proof/2
+.. _tptp_protocol/0::proof/2:
+
+``proof/2``
+^^^^^^^^^^^
+
+Enumerates TSTP proof items from a collected prover result.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``proof(Result,Item)``
+| **Mode and number of proofs:**
+|    ``proof(+compound,-compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: result_property/2
+.. _tptp_protocol/0::result_property/2:
+
+``result_property/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Enumerates the status and stored properties of a collected prover result.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``result_property(Result,Property)``
+| **Mode and number of proofs:**
+|    ``result_property(+compound,?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: print_result/1
+.. _tptp_protocol/0::print_result/1:
+
+``print_result/1``
+^^^^^^^^^^^^^^^^^^
+
+Prints a concise SZS status and, when available, proof summary.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``print_result(Result)``
+| **Mode and number of proofs:**
+|    ``print_result(+compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Result`` is not a valid collected TPTP prover result:
+|        ``domain_error(tptp_result,Result)``
+|    The current output stream does not allow writing:
+|        ``permission_error(output,stream,Stream)``
+
+
+------------
+
+.. index:: szs_status/3
+.. _tptp_protocol/0::szs_status/3:
+
+``szs_status/3``
+^^^^^^^^^^^^^^^^
+
+Extracts the first SZS status (e.g., ``Theorem``, ``Unsatisfiable``, ``CounterSatisfiable``, or ``GaveUp``) and the problem name (or ``none``) from theorem prover output read from the given source (using the format of the ``% SZS status Status for Problem`` comment lines). Fails if there is no SZS status line.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``szs_status(Source,Status,Problem)``
+| **Mode and number of proofs:**
+|    ``szs_status(++compound,-atom,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: szs_class/2
+.. _tptp_protocol/0::szs_class/2:
+
+``szs_class/2``
+^^^^^^^^^^^^^^^
+
+Classifies an SZS status as ``success`` (e.g., ``Theorem``, ``Unsatisfiable``, ``Satisfiable``, ``CounterSatisfiable``) or ``no_success`` (e.g., ``GaveUp``, ``Timeout``, ``Unknown``). Fails for unknown statuses.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``szs_class(Status,Class)``
+| **Mode and number of proofs:**
+|    ``szs_class(+atom,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: inference/4
+.. _tptp_protocol/0::inference/4:
+
+``inference/4``
+^^^^^^^^^^^^^^^
+
+Decomposes the source of a derived formula in a TSTP proof, ``inference(Rule, Info, Parents)``, returning the rule, the information list (general terms), and the list of parent formula names. Fails if the source is not an inference record.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``inference(Source,Rule,Info,Parents)``
+| **Mode and number of proofs:**
+|    ``inference(+nonvar,-atom,-list,-list)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

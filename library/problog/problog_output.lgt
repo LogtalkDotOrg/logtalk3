@@ -56,7 +56,7 @@
 
 	decode(Codes, Diagnostics, RawStatus, Status, SourceMap, Result) :-
 		context(Context),
-		check(ground, Codes-Diagnostics-RawStatus-Status-SourceMap, Context),
+		check(ground, RawStatus-Status-SourceMap, Context),
 		check(codes, Codes, Context),
 		check(codes, Diagnostics, Context),
 		check(list, SourceMap, Context),

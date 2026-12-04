@@ -1,0 +1,138 @@
+% Running in auto input_syntax mode. Trying TPTP
+% Refutation found. Thanks to Tanya!
+% SZS status Theorem for setpr
+% SZS output start Proof for setpr
+fof(f1,axiom,(
+  ! [X0, X1] : ((subset(X0,X1) & subset(X1,X0)) => (X0 = X1))),
+  file('setpr.p','ax1')).
+fof(f2,axiom,(
+  ! [X0] : subset(X0,X0)),
+  file('setpr.p','ax2')).
+fof(f4,conjecture,(
+  ! [X0, X1] : ((subset(X0,X1) & subset(X1,X0)) <=> (X0 = X1))),
+  file('setpr.p','c')).
+fof(f5,negated_conjecture,(
+  ~ ! [X0, X1] : ((subset(X0,X1) & subset(X1,X0)) <=> (X0 = X1))),
+  inference(conjecture_negation,[status(cth)],[f4])).
+fof(f6,plain,(
+  ! [X0, X1] : ((X0 = X1) | (~subset(X0,X1) | ~subset(X1,X0)))),
+  inference(ennf_transformation,[],[f1])).
+fof(f7,plain,(
+  ! [X0, X1] : ((X0 = X1) | ~subset(X0,X1) | ~subset(X1,X0))),
+  inference(flattening,[],[f6])).
+fof(f10,plain,(
+  ? [X0, X1] : ((subset(X0,X1) & subset(X1,X0)) <~> (X0 = X1))),
+  inference(ennf_transformation,[],[f5])).
+fof(f11,plain,(
+  ? [X0, X1] : (((X0 != X1) | (~subset(X0,X1) | ~subset(X1,X0))) & ((X0 = X1) | (subset(X0,X1) & subset(X1,X0))))),
+  inference(nnf_transformation,[],[f10])).
+fof(f12,plain,(
+  ? [X0, X1] : (((X0 != X1) | ~subset(X0,X1) | ~subset(X1,X0)) & ((X0 = X1) | (subset(X0,X1) & subset(X1,X0))))),
+  inference(flattening,[],[f11])).
+fof(f13,plain,(
+  ((sK0 != sK1) | ~subset(sK0,sK1) | ~subset(sK1,sK0)) & ((sK0 = sK1) | (subset(sK0,sK1) & subset(sK1,sK0)))),
+  inference(skolemize,[status(esa),new_symbols(skolem,[sK0,sK1]),skolemize(X0,sK0),skolemize(X1,sK1)],[f12])).
+fof(f14,plain,(
+  (! [X0,X1] : (~subset(X1,X0) | ~subset(X0,X1) | X0 = X1))),
+  inference(cnf_transformation,[],[f7])).
+fof(f15,plain,(
+  (! [X0] : (subset(X0,X0)))),
+  inference(cnf_transformation,[],[f2])).
+fof(f17,plain,(
+  sK0 = sK1 | subset(sK1,sK0)),
+  inference(cnf_transformation,[],[f13])).
+fof(f18,plain,(
+  sK0 = sK1 | subset(sK0,sK1)),
+  inference(cnf_transformation,[],[f13])).
+fof(f19,plain,(
+  sK0 != sK1 | ~subset(sK0,sK1) | ~subset(sK1,sK0)),
+  inference(cnf_transformation,[],[f13])).
+fof(f21,definition,(
+  spl2_1 <=> subset(sK1,sK0)),
+  introduced(definition,[new_symbols(definition,[spl2_1])],[avatar_definition])).
+fof(f22,plain,(
+  ~subset(sK1,sK0) | spl2_1),
+  inference(avatar_component_clause,[],[f21])).
+fof(f23,plain,(
+  subset(sK1,sK0) | ~spl2_1),
+  inference(avatar_component_clause,[],[f21])).
+fof(f25,definition,(
+  spl2_2 <=> (sK0 = sK1)),
+  introduced(definition,[new_symbols(definition,[spl2_2])],[avatar_definition])).
+fof(f26,plain,(
+  sK0 != sK1 | spl2_2),
+  inference(avatar_component_clause,[],[f25])).
+fof(f27,plain,(
+  sK0 = sK1 | ~spl2_2),
+  inference(avatar_component_clause,[],[f25])).
+fof(f28,plain,(
+  spl2_1 | spl2_2),
+  inference(avatar_split_clause,[],[f17,f25,f21])).
+fof(f30,definition,(
+  spl2_3 <=> subset(sK0,sK1)),
+  introduced(definition,[new_symbols(definition,[spl2_3])],[avatar_definition])).
+fof(f31,plain,(
+  ~subset(sK0,sK1) | spl2_3),
+  inference(avatar_component_clause,[],[f30])).
+fof(f32,plain,(
+  subset(sK0,sK1) | ~spl2_3),
+  inference(avatar_component_clause,[],[f30])).
+fof(f33,plain,(
+  spl2_3 | spl2_2),
+  inference(avatar_split_clause,[],[f18,f25,f30])).
+fof(f34,plain,(
+  ~spl2_1 | ~spl2_3 | ~spl2_2),
+  inference(avatar_split_clause,[],[f19,f25,f30,f21])).
+fof(f35,plain,(
+  ~subset(sK0,sK0) | (~spl2_2 | spl2_3)),
+  inference(forward_demodulation,[],[f31,f27])).
+fof(f36,plain,(
+  $false | (~spl2_2 | spl2_3)),
+  inference(forward_subsumption_resolution,[],[f35,f15])).
+fof(f37,plain,(
+  ~spl2_2 | spl2_3),
+  inference(avatar_contradiction_clause,[],[f36])).
+fof(f38,plain,(
+  ~subset(sK0,sK0) | (spl2_1 | ~spl2_2)),
+  inference(forward_demodulation,[],[f22,f27])).
+fof(f40,plain,(
+  $false | (spl2_1 | ~spl2_2)),
+  inference(forward_subsumption_resolution,[],[f38,f15])).
+fof(f41,plain,(
+  spl2_1 | ~spl2_2),
+  inference(avatar_contradiction_clause,[],[f40])).
+fof(f42,plain,(
+  ~subset(sK0,sK1) | sK0 = sK1 | ~spl2_1),
+  inference(resolution,[],[f14,f23])).
+fof(f46,plain,(
+  sK0 = sK1 | (~spl2_1 | ~spl2_3)),
+  inference(forward_subsumption_resolution,[],[f42,f32])).
+fof(f49,plain,(
+  $false | (~spl2_1 | spl2_2 | ~spl2_3)),
+  inference(forward_subsumption_resolution,[],[f46,f26])).
+fof(f50,plain,(
+  ~spl2_1 | spl2_2 | ~spl2_3),
+  inference(avatar_contradiction_clause,[],[f49])).
+cnf(s1, plain, (spl2_1 | spl2_2), inference(sat_conversion,[],[f28])).
+cnf(s2, plain, (spl2_2 | spl2_3), inference(sat_conversion,[],[f33])).
+cnf(s3, plain, (~spl2_1 | ~spl2_2 | ~spl2_3), inference(sat_conversion,[],[f34])).
+cnf(s4, plain, (~spl2_2 | spl2_3), inference(sat_conversion,[],[f37])).
+cnf(s5, plain, (spl2_1 | ~spl2_2), inference(sat_conversion,[],[f41])).
+cnf(s7, plain, (~spl2_1 | spl2_2 | ~spl2_3), inference(sat_conversion,[],[f50])).
+cnf(s8, plain, (spl2_1), inference(rat,[],[s1,s5])).
+cnf(s9, plain, (spl2_2), inference(rat,[],[s2,s7,s8])).
+cnf(s10, plain, (spl2_3), inference(rat,[],[s4,s9])).
+cnf(s11, plain, ($false), inference(rat,[],[s3,s8,s10,s9])).
+fof(f51,plain,(
+  $false),
+  inference(avatar_sat_refutation,[],[s11])).
+% SZS output end Proof for setpr
+% ------------------------------
+% Version: Vampire 5.1.2 (Release build, commit ace333a on 2026-11-23 18:19:57 +0000)
+% Linked with Z3 4.14.0.0 3c47fd96cf5645d0c42b2c819d9e9a84380aa721 NOTFOUND
+% CaDiCaL version: 2.1.3
+% Termination reason: Refutation
+% Time elapsed: 0.009 s
+% Peak memory usage: 11 MB
+% ------------------------------
+% ------------------------------

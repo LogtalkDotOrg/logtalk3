@@ -1,0 +1,89 @@
+.. index:: single: tptp_output
+.. _tptp_output/0:
+
+.. rst-class:: right
+
+**object**
+
+``tptp_output``
+===============
+
+Decodes TPTP prover stdout, stderr, SZS status, and TSTP proof data.
+
+| **Availability:** 
+|    ``logtalk_load(tptp(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: decode/8
+.. _tptp_output/0::decode/8:
+
+``decode/8``
+^^^^^^^^^^^^
+
+Decodes a prover run into a collected ``tptp_result(Status, Problem, Proof, Properties)`` term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``decode(Backend,Codes,RawStatus,NormalizedStatus,Diagnostics,SourceMap,ProofRequested,Result)``
+| **Mode and number of proofs:**
+|    ``decode(+object,+list(code),+term,+compound,+list(code),+list(compound),+boolean,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input argument is not ground:
+|        ``instantiation_error``
+|    ``Codes`` or ``Diagnostics`` is not a list of character codes:
+|        ``type_error(codes,Codes)``
+|    ``SourceMap`` is not a list:
+|        ``type_error(list,SourceMap)``
+|    ``ProofRequested`` is not a boolean:
+|        ``domain_error(tptp_output,proof-ProofRequested)``
+|    No SZS status line is present:
+|        ``domain_error(tptp_output,status-missing)``
+|    The process status is fatal or inconsistent:
+|        ``domain_error(tptp_process_status,Status)``
+|    Requested proof output is not valid TPTP/TSTP syntax:
+|        ``syntax_error(tptp(Line,Column,Message))``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

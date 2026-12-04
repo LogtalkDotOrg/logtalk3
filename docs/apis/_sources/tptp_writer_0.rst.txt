@@ -1,0 +1,108 @@
+.. index:: single: tptp_writer
+.. _tptp_writer/0:
+
+.. rst-class:: right
+
+**object**
+
+``tptp_writer``
+===============
+
+Writer for the TPTP language: generates TPTP source codes from items and formulas using the abstract syntax produced by the ``tptp_parser`` object.
+
+| **Availability:** 
+|    ``logtalk_load(tptp(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`tptp_lexer <tptp_lexer/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: generate/2
+.. _tptp_writer/0::generate/2:
+
+``generate/2``
+^^^^^^^^^^^^^^
+
+Generates the TPTP source codes for a list of items (``annotated/5``, ``include/2``, and ``comment/2`` terms). Every item is terminated by a newline.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate(Items,Codes)``
+| **Mode and number of proofs:**
+|    ``generate(+list(compound),-list(code))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Items`` is a partial list or contains a variable:
+|        ``instantiation_error``
+|    ``Items`` is not a list:
+|        ``type_error(list,Items)``
+|    An item or one of its components is not valid:
+|        ``domain_error(Kind,Term)``
+
+
+------------
+
+.. index:: generate_formula/2
+.. _tptp_writer/0::generate_formula/2:
+
+``generate_formula/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Generates the TPTP source codes for a formula, clause, term, or type (without any annotated formula wrapper).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_formula(Formula,Codes)``
+| **Mode and number of proofs:**
+|    ``generate_formula(+compound,-list(code))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Formula`` is not ground:
+|        ``instantiation_error``
+|    The formula, clause, term, or type is invalid:
+|        ``domain_error(Kind,Term)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
