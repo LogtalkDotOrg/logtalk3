@@ -14,8 +14,8 @@ Protocol for process-backed Souffle Datalog solving, source generation, and coll
 |    ``logtalk_load(souffle(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-11
+| **Version:** 1:0:1
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static``
@@ -65,6 +65,8 @@ Solves a source with default options using the external Souffle CLI and returns 
 |        ``domain_error(souffle_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(souffle_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -122,6 +124,8 @@ Solves a source using executable, parallelism, warning, compilation, EDB facts, 
 |        ``domain_error(souffle_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(souffle_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -193,6 +197,8 @@ Generates and prints Datalog source to the current output, equivalent to ``progr
 |        ``domain_error(souffle_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(souffle_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -238,6 +244,8 @@ Returns Datalog source codes from ``object(Object)``, ``terms(Statements)``, ``c
 |        ``domain_error(souffle_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(souffle_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -271,7 +279,7 @@ Prints Datalog character codes to the current output without adding a newline or
 |    ``print_program(+list(integer))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Codes`` is not a ground term:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``

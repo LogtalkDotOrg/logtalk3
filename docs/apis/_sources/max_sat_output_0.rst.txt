@@ -14,8 +14,8 @@ Whole-document RC2, Open-WBO, and Z3 plain-text MaxSAT output decoding.
 |    ``logtalk_load(max_sat(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-23
+| **Version:** 1:0:1
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -59,7 +59,7 @@ Decodes captured stdout and process metadata into a collected ``max_sat_result(S
 |        ``instantiation_error``
 |    ``Solver`` is neither a variable nor an atom:
 |        ``type_error(atom,Solver)``
-|    ``Codes`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is neither a partial list nor a list of character codes:
 |        ``type_error(codes,Codes)``

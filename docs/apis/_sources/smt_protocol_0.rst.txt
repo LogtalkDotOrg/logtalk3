@@ -14,8 +14,8 @@ Protocol for process-backed Z3, cvc5, Bitwuzla, and Yices 2 CLI solving, SMT-LIB
 |    ``logtalk_load(smt(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-11
+| **Version:** 1:0:1
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static``
@@ -65,6 +65,8 @@ Solves a source with default options using the external SMT solver CLI and retur
 |        ``domain_error(smt_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(smt_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -122,6 +124,8 @@ Solves a source using ``solver/1``, ``executable/1``, and ``time_limit/1`` optio
 |        ``domain_error(smt_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(smt_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -189,6 +193,8 @@ Generates and prints SMT-LIB 2 source to the current output, equivalent to ``pro
 |        ``domain_error(smt_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(smt_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -234,6 +240,8 @@ Returns SMT-LIB 2 source codes from ``object(Object)``, ``terms(Statements)``, `
 |        ``domain_error(smt_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(smt_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -267,7 +275,7 @@ Prints SMT-LIB 2 character codes to the current output without adding a newline 
 |    ``print_program(+list(integer))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Codes`` is not a ground term:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``

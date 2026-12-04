@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-04,
 		comment is 'Whole-document Ganak and SharpSAT-TD plain-text model counting output decoding using the Model Counting Competition output format.'
 	]).
 
@@ -36,7 +36,7 @@
 		exceptions is [
 			'``Solver`` is a variable' - instantiation_error,
 			'``Solver`` is neither a variable nor an atom' - type_error(atom, 'Solver'),
-			'``Codes`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is neither a partial list nor a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Element`` of the ``Codes`` list is neither a variable nor an integer' - type_error(integer, 'Element'),
 			'An element ``Element`` of the ``Codes`` list is an integer but not a valid character code' - domain_error(character_code, 'Element'),
@@ -44,11 +44,11 @@
 			'``RawStatus`` is not a ground term' - instantiation_error,
 			'``NormalizedStatus`` is not a ground term' - instantiation_error,
 			'``NormalizedStatus`` is a ground term bit not a valid status' - domain_error(wmc_process_status, 'NormalizedStatus'),
-			'``Diagnostics`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Diagnostics`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Diagnostics`` is neither a partial list nor a list of character codes' - type_error(codes, 'Diagnostics'),
 			'An element ``Element`` of the ``Diagnostics`` list is neither a variable nor an integer' - type_error(integer, 'Element'),
 			'An element ``Element`` of the ``Diagnostics`` list is an integer but not a valid character code' - domain_error(character_code, 'Element'),
-			'``SourceMap`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``SourceMap`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``SourceMap`` is neither a partial list nor a list of ground compound terms' - type_error(list(ground(compound)), 'SourceMap'),
 			'An element ``Element`` of the ``SourceMap`` list is neither a variable nor a compound' - type_error(compound, 'Element'),
 			'``Variables`` is a not a ground term' - instantiation_error,

@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-04,
 		comment is 'Protocol for flow network construction and inspection. A flow network is a directed graph where each arc has a non-negative integer lower bound and capacity, with the lower bound not exceeding the capacity, and an integer cost.',
 		see_also is [flow_network(_), flow_network, max_flow_protocol, min_cost_flow_protocol]
 	]).
@@ -110,7 +110,7 @@
 		comment is 'Returns sorted ``Vertex-NetOutflow`` pairs for every vertex, including zero balances. Positive balances indicate supplies and negative balances indicate demands. Self-loops contribute zero net outflow. Requires a capacity-valid flow with the same validation and exceptions as ``flow_cost/3``, but does not require conservation against particular supplies.',
 		argnames is ['Network', 'Flow', 'Balances'],
 		exceptions is [
-			'``Flow`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Flow`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Flow`` is neither a variable nor a list' - type_error(list(compound), 'Flow'),
 			'An element ``Element`` of the ``Flow`` list is neither a variable nor a compound term' - type_error(compound, 'Element'),
 			'An element ``Element`` of the ``Flow`` list is a compound term but not a ``flow/4`` term' - domain_error(flow, 'Element'),

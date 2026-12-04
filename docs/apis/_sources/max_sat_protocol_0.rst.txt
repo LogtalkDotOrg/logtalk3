@@ -15,7 +15,7 @@ Protocol for process-backed RC2, Open-WBO, and Z3 CLI weighted partial MaxSAT so
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:1
-| **Date:** 2026-12-01
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static``
@@ -137,6 +137,8 @@ Generates and prints WCNF source to the current output using default options, wi
 |        ``domain_error(max_sat_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(max_sat_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -182,6 +184,8 @@ Returns WCNF source codes from ``object(Object)``, ``terms(Statements)``, ``code
 |        ``domain_error(max_sat_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(max_sat_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -225,6 +229,8 @@ Returns WCNF source codes using the ``embed_variables/1`` and ``wcnf_format/1`` 
 |        ``domain_error(max_sat_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(max_sat_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -268,7 +274,7 @@ Prints WCNF character codes to the current output without adding a newline or in
 |    ``print_program(+list(integer))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Codes`` is not a ground term:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``

@@ -22,9 +22,9 @@
 :- object(smt_output).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-14,
+		date is 2026-12-04,
 		comment is 'Whole-document S-expression tokenizing, parsing, and content-based response classification for Z3, cvc5, Bitwuzla, and Yices 2 plain-text output decoding.'
 	]).
 
@@ -36,7 +36,7 @@
 		exceptions is [
 			'``Solver`` is not a ground term' - instantiation_error,
 			'``Solver`` is neither a variable nor an atom' - type_error(atom, 'Solver'),
-			'``Codes`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is neither a partial list nor a list of character codes' - type_error(codes, 'Codes'),
 			'``Codes`` contains an unrecognized character or an unbalanced parenthesis' - domain_error(smt_output, 'Field'-'Value'),
 			'A model, unsat core, or get-value response appears before any status response' - domain_error(smt_output, 'Response'-unexpected),
@@ -46,9 +46,9 @@
 			'``NormalizedStatus`` is not a ground term' - instantiation_error,
 			'``NormalizedStatus`` is neither a variable nor one of ``exit(Code)``, ``unknown(Details)``, nor ``killed(Details)``' - domain_error(smt_process_status, 'NormalizedStatus'),
 			'No response was parsed and the process did not exit cleanly' - domain_error(smt_process_status, 'NormalizedStatus'),
-			'``Diagnostics`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Diagnostics`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Diagnostics`` is neither a partial list nor a list of character codes' - type_error(codes, 'Diagnostics'),
-			'``SourceMap`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``SourceMap`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``SourceMap`` is neither a variable nor a list' - type_error(list, 'SourceMap')
 		]
 	]).

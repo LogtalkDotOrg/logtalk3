@@ -15,7 +15,7 @@ Protocol for process-backed ASP solving, source generation, and result inspectio
 
 | **Author:** Paulo Moura
 | **Version:** 2:0:0
-| **Date:** 2026-12-01
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static``
@@ -65,6 +65,8 @@ Solves a source with default options using the external Clingo CLI and returns a
 |        ``domain_error(asp_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(asp_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -122,6 +124,8 @@ Solves a source using solver selection, executable, enumeration, optimization, r
 |        ``domain_error(asp_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(asp_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -191,6 +195,8 @@ Generates and prints ASP source to the current output, equivalent to ``program/2
 |        ``domain_error(asp_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(asp_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -236,6 +242,8 @@ Returns ASP source codes from ``object(Object)``, ``terms(Statements)``, ``codes
 |        ``domain_error(asp_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(asp_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -269,7 +277,7 @@ Prints ASP character codes to the current output without adding a newline or inv
 |    ``print_program(+list(integer))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Codes`` is not a ground term:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``

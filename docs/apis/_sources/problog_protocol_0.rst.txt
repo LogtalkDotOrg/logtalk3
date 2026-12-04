@@ -14,8 +14,8 @@ Process-backed ProbLog exact inference, source generation, and collected query p
 |    ``logtalk_load(problog(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-14
+| **Version:** 1:0:1
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static``
@@ -177,7 +177,7 @@ Prints character codes to the current output without adding a newline.
 |    ``print_program(+list(integer))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Codes`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is is neither a partial list nor a list:
 |        ``type_error(codes,Codes)``

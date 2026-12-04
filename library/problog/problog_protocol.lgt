@@ -22,9 +22,9 @@
 :- protocol(problog_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-14,
+		date is 2026-12-04,
 		comment is 'Process-backed ProbLog exact inference, source generation, and collected query probabilities.'
 	]).
 
@@ -89,7 +89,7 @@
 		comment is 'Prints character codes to the current output without adding a newline.',
 		argnames is ['Codes'],
 		exceptions is [
-			'``Codes`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is is neither a partial list nor a list' - type_error(codes, 'Codes'),
 			'An element ``Element`` of the ``Codes`` list is neither a variable nor an integer' - type_error(integer, 'Element'),
 			'An element ``Element`` of the ``Codes`` list is an integer but not a valid character code' - domain_error(character_code, 'Element')

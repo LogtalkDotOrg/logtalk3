@@ -22,9 +22,9 @@
 :- object(asp_output).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-15,
+		date is 2026-12-04,
 		comment is 'Whole-document Clingo and Zetesis JSON output decoding.'
 	]).
 
@@ -39,7 +39,7 @@
 			'``Solver`` is a variable' - instantiation_error,
 			'``Solver`` is neither a variable nor an atom' - type_error(atom, 'Solver'),
 			'``Solver`` is an atom but not a valid ASP solver' - domain_error(asp_solver, 'Solver'),
-			'``Codes`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is neither a partial list nor a list of character codes' - type_error(codes, 'Codes'),
 			'``Codes`` does not contain parsable JSON' - domain_error(json, codes('Codes')),
 			'A JSON field has an invalid type or value' - domain_error(asp_output, 'Field'-'Value'),
@@ -50,9 +50,9 @@
 			'``RawStatus`` is not a ground term' - instantiation_error,
 			'``NormalizedStatus``` is not a ground term' - instantiation_error,
 			'``NormalizedStatus`` is fatal or inconsistent with the decoded solver result' - domain_error(asp_process_status, 'NormalizedStatus'),
-			'``Diagnostics`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Diagnostics`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Diagnostics`` is neither a partial list nor a list of character codes' - type_error(codes, 'Diagnostics'),
-			'``SourceMap`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``SourceMap`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``SourceMap`` is neither a variable nor a list' - type_error(list, 'SourceMap'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),

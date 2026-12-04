@@ -15,7 +15,7 @@ Protocol for weighted model counting using external Ganak and SharpSAT-TD CLI co
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-01
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static``
@@ -139,6 +139,8 @@ Generates and prints CNF source to the current output using default options, wit
 |        ``domain_error(wmc_duplicate_weight,Literal)``
 |    An origin enumerated by the provider object is invalid:
 |        ``domain_error(wmc_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -186,6 +188,8 @@ Returns CNF source codes from ``object(Object)``, ``terms(Statements)``, ``codes
 |        ``domain_error(wmc_duplicate_weight,Literal)``
 |    An origin enumerated by the provider object is invalid:
 |        ``domain_error(wmc_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -231,6 +235,8 @@ Returns CNF source codes using the ``embed_variables/1`` option, without invokin
 |        ``domain_error(wmc_duplicate_weight,Literal)``
 |    An origin enumerated by the provider object is invalid:
 |        ``domain_error(wmc_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:

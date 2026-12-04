@@ -15,7 +15,7 @@ Protocol for flow network construction and inspection. A flow network is a direc
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:1
-| **Date:** 2026-12-01
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static``
@@ -227,7 +227,7 @@ Returns sorted ``Vertex-NetOutflow`` pairs for every vertex, including zero bala
 |    ``flow_balances(+compound,+list(compound),-list(pair))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Flow`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``Flow`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Flow`` is neither a variable nor a list:
 |        ``type_error(list(compound),Flow)``

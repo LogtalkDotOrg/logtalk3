@@ -22,9 +22,9 @@
 :- object(max_sat_output).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-23,
+		date is 2026-12-04,
 		comment is 'Whole-document RC2, Open-WBO, and Z3 plain-text MaxSAT output decoding.'
 	]).
 
@@ -39,7 +39,7 @@
 		exceptions is [
 			'``Solver`` is not a ground term' - instantiation_error,
 			'``Solver`` is neither a variable nor an atom' - type_error(atom, 'Solver'),
-			'``Codes`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is neither a partial list nor a list of character codes' - type_error(codes, 'Codes'),
 			'``Codes`` has no status line or an unsupported status label' - domain_error(max_sat_output, 'Field'-'Value'),
 			'A witness literal number has no entry in the variable table' - domain_error(max_sat_output, variable('Number')),

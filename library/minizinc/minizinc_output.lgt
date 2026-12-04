@@ -22,9 +22,9 @@
 :- object(minizinc_output).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-11,
+		date is 2026-12-04,
 		comment is 'Decoding of the MiniZinc ``--json-stream`` message sequence into a collected result.'
 	]).
 
@@ -34,7 +34,7 @@
 		comment is 'Decodes CLI JSON-stream output and process metadata into a collected ``minizinc_result(Status, Solutions, Properties)`` term.',
 		argnames is ['Codes', 'RawStatus', 'NormalizedStatus', 'Diagnostics', 'Result'],
 		exceptions is [
-			'``Codes`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is neither a partial list nor a list of character codes' - type_error(codes, 'Codes'),
 			'A ``--json-stream`` line is not valid JSON' - domain_error(minizinc_output, json-'Line'),
 			'A JSON message field has an invalid type or value' - domain_error(minizinc_output, 'Field'-'Value'),
@@ -42,7 +42,7 @@
 			'``RawStatus`` is not a ground term' - instantiation_error,
 			'``NormalizedStatus`` is not a ground term' - instantiation_error,
 			'``NormalizedStatus`` is not ``exit(0)`` and no JSON-stream message was produced' - domain_error(minizinc_process_status, 'NormalizedStatus'),
-			'``Diagnostics`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Diagnostics`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Diagnostics`` is neither a partial list nor a list of character codes' - type_error(codes, 'Diagnostics')
 		]
 	]).

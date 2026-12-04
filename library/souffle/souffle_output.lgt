@@ -22,9 +22,9 @@
 :- object(souffle_output).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-15,
+		date is 2026-12-04,
 		comment is 'Decoding of captured stdout (``.printsize`` lines) and per-relation tab-separated CSV file content into a collected result.'
 	]).
 
@@ -37,9 +37,9 @@
 			'Printsizes', 'Result'
 		],
 		exceptions is [
-			'``Codes`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is neither a partial list nor a list of character codes' - type_error(codes, 'Codes'),
-			'``Diagnostics`` is a partial list or a list with an element ``Element`` which is a variable' - instantiation_error,
+			'``Diagnostics`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Diagnostics`` is neither a partial list nor a list of character codes' - type_error(codes, 'Diagnostics'),
 			'``RelationCodes``, ``Outputs``, or ``Printsizes`` is a partial list or has a variable element' - instantiation_error,
 			'``RelationCodes``, ``Outputs``, or ``Printsizes`` is neither a partial list nor a list' - type_error(list, 'RelationCodes'),

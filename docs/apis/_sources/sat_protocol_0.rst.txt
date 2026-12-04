@@ -14,8 +14,8 @@ Protocol for process-backed Kissat, CaDiCaL, Glucose, and Z3 CLI solving, source
 |    ``logtalk_load(sat(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-11
+| **Version:** 1:0:1
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static``
@@ -65,6 +65,8 @@ Solves a source with default options using the external SAT solver CLI and retur
 |        ``domain_error(sat_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(sat_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -122,6 +124,8 @@ Solves a source using ``solver/1``, ``executable/1``, ``time_limit/1``, ``confli
 |        ``domain_error(sat_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(sat_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -189,6 +193,8 @@ Generates and prints DIMACS CNF source to the current output using default optio
 |        ``domain_error(sat_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(sat_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -234,6 +240,8 @@ Returns DIMACS CNF source codes from ``object(Object)``, ``terms(Statements)``, 
 |        ``domain_error(sat_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(sat_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -277,6 +285,8 @@ Returns DIMACS CNF source codes from ``object(Object)``, ``terms(Statements)``, 
 |        ``domain_error(sat_statement,Statement)``
 |    An origin enumerated by the provider object is invalid, or its origins and statements differ in length:
 |        ``domain_error(sat_origins,Origins)``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``
 |    An element ``Code`` of the list ``Codes`` is ground but not an integer:
@@ -321,6 +331,8 @@ Prints DIMACS CNF character codes to the current output without adding a newline
 
 | **Exceptions:**
 |    ``Codes`` is not a ground term:
+|        ``instantiation_error``
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is ground but not a list of character codes:
 |        ``type_error(codes,Codes)``

@@ -24,7 +24,7 @@
 	:- info([
 		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-04,
 		comment is 'Protocol for process-backed ASP solving, source generation, and result inspection.'
 	]).
 
@@ -39,6 +39,7 @@
 			'``Statements`` is ground but not a list' - type_error(list, 'Statements'),
 			'A statement enumerated by the provider object is not a valid statement' - domain_error(asp_statement, 'Statement'),
 			'An origin enumerated by the provider object is invalid, or its origins and statements differ in length' - domain_error(asp_origins, 'Origins'),
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
 			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
@@ -66,6 +67,7 @@
 			'``Statements`` is ground but not a list' - type_error(list, 'Statements'),
 			'A statement enumerated by the provider object is not a valid statement' - domain_error(asp_statement, 'Statement'),
 			'An origin enumerated by the provider object is invalid, or its origins and statements differ in length' - domain_error(asp_origins, 'Origins'),
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
 			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
@@ -99,6 +101,7 @@
 			'``Statements`` is ground but not a list' - type_error(list, 'Statements'),
 			'A statement enumerated by the provider object is not a valid statement' - domain_error(asp_statement, 'Statement'),
 			'An origin enumerated by the provider object is invalid, or its origins and statements differ in length' - domain_error(asp_origins, 'Origins'),
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
 			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
@@ -120,6 +123,7 @@
 			'``Statements`` is ground but not a list' - type_error(list, 'Statements'),
 			'A statement enumerated by the provider object is not a valid statement' - domain_error(asp_statement, 'Statement'),
 			'An origin enumerated by the provider object is invalid, or its origins and statements differ in length' - domain_error(asp_origins, 'Origins'),
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
 			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
@@ -135,7 +139,7 @@
 		comment is 'Prints ASP character codes to the current output without adding a newline or invoking Clingo.',
 		argnames is ['Codes'],
 		exceptions is [
-			'``Codes`` is not a ground term' - instantiation_error,
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
 			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),

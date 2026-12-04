@@ -14,8 +14,8 @@ Decoding of the MiniZinc ``--json-stream`` message sequence into a collected res
 |    ``logtalk_load(minizinc(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-11
+| **Version:** 1:0:1
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -56,7 +56,7 @@ Decodes CLI JSON-stream output and process metadata into a collected ``minizinc_
 |    ``decode(+list(code),+term,+compound,+list(code),-compound)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Codes`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is neither a partial list nor a list of character codes:
 |        ``type_error(codes,Codes)``
@@ -72,7 +72,7 @@ Decodes CLI JSON-stream output and process metadata into a collected ``minizinc_
 |        ``instantiation_error``
 |    ``NormalizedStatus`` is not ``exit(0)`` and no JSON-stream message was produced:
 |        ``domain_error(minizinc_process_status,NormalizedStatus)``
-|    ``Diagnostics`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``Diagnostics`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Diagnostics`` is neither a partial list nor a list of character codes:
 |        ``type_error(codes,Diagnostics)``

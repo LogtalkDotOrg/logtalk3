@@ -14,8 +14,8 @@ Whole-document S-expression tokenizing, parsing, and content-based response clas
 |    ``logtalk_load(smt(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-14
+| **Version:** 1:0:1
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -59,7 +59,7 @@ Decodes captured stdout and process metadata into a list of collected ``smt_resu
 |        ``instantiation_error``
 |    ``Solver`` is neither a variable nor an atom:
 |        ``type_error(atom,Solver)``
-|    ``Codes`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is neither a partial list nor a list of character codes:
 |        ``type_error(codes,Codes)``
@@ -79,11 +79,11 @@ Decodes captured stdout and process metadata into a list of collected ``smt_resu
 |        ``domain_error(smt_process_status,NormalizedStatus)``
 |    No response was parsed and the process did not exit cleanly:
 |        ``domain_error(smt_process_status,NormalizedStatus)``
-|    ``Diagnostics`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``Diagnostics`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Diagnostics`` is neither a partial list nor a list of character codes:
 |        ``type_error(codes,Diagnostics)``
-|    ``SourceMap`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``SourceMap`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``SourceMap`` is neither a variable nor a list:
 |        ``type_error(list,SourceMap)``

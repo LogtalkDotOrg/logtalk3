@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-04,
 		comment is 'Protocol for weighted model counting using external Ganak and SharpSAT-TD CLI counters or a reference counter written in Logtalk, CNF source generation, and result inspection.'
 	]).
 
@@ -73,6 +73,7 @@
 			'A statement is not a valid statement' - domain_error(wmc_statement, 'Statement'),
 			'The weight of a literal is given more than once' - domain_error(wmc_duplicate_weight, 'Literal'),
 			'An origin enumerated by the provider object is invalid' - domain_error(wmc_origins, 'Origins'),
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
 			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
@@ -95,6 +96,7 @@
 			'A statement is not a valid statement' - domain_error(wmc_statement, 'Statement'),
 			'The weight of a literal is given more than once' - domain_error(wmc_duplicate_weight, 'Literal'),
 			'An origin enumerated by the provider object is invalid' - domain_error(wmc_origins, 'Origins'),
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
 			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
@@ -116,6 +118,7 @@
 			'A statement is not a valid statement' - domain_error(wmc_statement, 'Statement'),
 			'The weight of a literal is given more than once' - domain_error(wmc_duplicate_weight, 'Literal'),
 			'An origin enumerated by the provider object is invalid' - domain_error(wmc_origins, 'Origins'),
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
 			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
 			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),

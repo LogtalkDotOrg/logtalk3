@@ -15,7 +15,7 @@ Reference weighted model counter written in Logtalk (no external solver required
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-11-25
+| **Date:** 2026-12-04
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -57,7 +57,7 @@ Computes the weighted model count of CNF source (optional ``p cnf`` header, ``c 
 |    ``count(+list(code),-number)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Codes`` is a partial list or a list with an element ``Element`` which is a variable:
+|    ``Codes`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
 |    ``Codes`` is neither a partial list nor a list of character codes:
 |        ``type_error(codes,Codes)``
