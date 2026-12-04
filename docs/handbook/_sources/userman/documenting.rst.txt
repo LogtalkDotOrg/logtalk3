@@ -278,7 +278,10 @@ Instantiation error when an argument (typically atomic) cannot be a variable
    ``Argument1`` and ``Argument2`` are variables
 
 Instantiation error when a closed list with bound elements is required
-   ``Argument`` is a partial list or a list with an element ``Element`` which is a variable
+   ``Argument`` is a partial list or a list with an element which is a variable
+
+Instantiation error when a closed list with bound and ground elements is required
+   ``Argument`` is a partial list or a list with an element which is not ground
 
 Instantiation error when a compound term (but not a list) must be ground
    ``Argument`` is not a ground term
