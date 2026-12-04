@@ -39,8 +39,7 @@ Available solvers:
 
 All solvers share the same problem protocol and the same `run/2-4` API.
 For problems with general equality or inequality constraints, see the
-companion [`constrained_optimization`](../constrained_optimization/NOTES.md)
-library.
+companion `constrained_optimization` library.
 
 
 API documentation
