@@ -223,10 +223,13 @@ Installers and installation scripts
 * UPDATED: The Shumway Prolog embedding scripts to also support creating
 WebAssembly bundles.
 
-* FIXED: Build script for the RPM installer to set `LC_ALL=C`.
+* UPDATED: The portable Docker image to provide some of the dependencies
+required by new libraries.
 
 * FIXED: Building of the latest Shumway Prolog git version in the portable
 Docker image.
+
+* FIXED: Build script for the RPM installer to set `LC_ALL=C`.
 
 
 3.103.0 - November 19, 2026

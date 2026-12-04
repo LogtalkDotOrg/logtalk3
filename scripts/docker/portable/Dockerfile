@@ -1,7 +1,7 @@
 #############################################################################
 ## 
 ##   Logtalk Dockerfile
-##   Last updated on December 1, 2026
+##   Last updated on December 4, 2026
 ## 
 ##   This file is part of Logtalk <https://logtalk.org/>  
 ##   SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
@@ -81,8 +81,7 @@ RUN apt-get update \
         coinor-libcbc-dev \
         glpk-utils \
         libglpk-dev \
-        highs \
-        libhighs-dev \
+        libmpfr-dev \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m pip install pygments==2.20.0 \
     && python3 -m pip install sphinx==7.4.7 \
@@ -124,16 +123,24 @@ COPY --from=ghcr.io/minizinc/minizinc:2.10.1-dist /opt/minizinc /opt/minizinc
 ENV PATH=/opt/minizinc/bin:$PATH LD_LIBRARY_PATH=/opt/minizinc/lib
 
 # Intall SCIP Optimizatiuon Suite
-RUN curl -OL https://www.scipopt.org/download/release/scipoptsuite_10.1.0-1+jammy_amd64.deb \
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y \
+        libboost-program-options1.74.0 \
+        libboost-serialization1.74.0 \
+        libopenblas0 \
+        libopenmpi3 \
+        libtbb12 \
+        libjansson4 \
+    && curl -OL https://www.scipopt.org/download/release/scipoptsuite_10.1.0-1+jammy_amd64.deb \
     && dpkg -i scipoptsuite_10.1.0-1+jammy_amd64.deb \
     && rm -f scipoptsuite_10.1.0-1+jammy_amd64.deb
 
-# Install SharpSAT-TD
+# Install HiGHS
 WORKDIR /downloads
-RUN git clone https://github.com/Laakeri/sharpsat-td.git \
-    cd sharpsat-td \
-    bash setupdev.sh static
-ENV PATH=$PATH:/downloads/sharpsat-td/bin
+RUN curl --fail --location --remote-name https://github.com/ERGO-Code/HiGHS/releases/download/v1.16.1/highs-1.16.1-x86_64-linux-gnu-static-apache.tar.gz \
+    && mkdir -p highs-1.16.1-x86_64-linux-gnu-static-apache \
+    && tar --extract --gzip --file highs-1.16.1-x86_64-linux-gnu-static-apache.tar.gz --directory ./highs-1.16.1-x86_64-linux-gnu-static-apache
+ENV PATH=$PATH:/downloads/highs-1.16.1-x86_64-linux-gnu-static-apache/bin
 
 # Install Redis
 RUN curl -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg \
@@ -147,6 +154,12 @@ RUN wget https://souffle-lang.github.io/ppa/souffle-key.public -O /usr/share/key
     && echo "deb [signed-by=/usr/share/keyrings/souffle-archive-keyring.gpg] https://souffle-lang.github.io/ppa/ubuntu/ stable main" | tee /etc/apt/sources.list.d/souffle.list \
     && apt-get update \
     && apt-get install --no-install-recommends -y souffle
+
+# Install Vampire
+RUN curl -OL https://github.com/vprover/vampire/releases/download/v5.1.2/vampire-Linux-X64.zip \
+    && unzip vampire-Linux-X64.zip -d . \
+    && mv vampire /usr/local/bin \
+    && rm vampire-Linux-X64.zip
 
 # Install glab
 RUN curl -OL https://gitlab.com/gitlab-org/cli/-/releases/v1.130.0/downloads/glab_1.130.0_linux_amd64.deb \
@@ -210,6 +223,13 @@ RUN rm -rf /var/lib/apt/lists/* \
         xxd \
         zlib1g-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# Install SharpSAT-TD
+WORKDIR /downloads
+RUN git clone --depth 1 https://github.com/Laakeri/sharpsat-td.git \
+    && cd sharpsat-td \
+    && ./setupdev.sh static
+ENV PATH=$PATH:/downloads/sharpsat-td/bin
 
 # Install DotNet for Shumway Prolog
 RUN add-apt-repository ppa:dotnet/backports \
