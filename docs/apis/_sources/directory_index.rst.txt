@@ -1234,6 +1234,126 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`dbscan_clusterer <dbscan_clusterer_0>`
 
+``library/dempster_shafer/``
+----------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      conjunctive_rule <conjunctive_rule_0>
+      dempster_rule <dempster_rule_0>
+      dempster_shafer <dempster_shafer_0>
+      deng_rule <deng_rule_0>
+      disjunctive_rule <disjunctive_rule_0>
+      dubois_prade_rule <dubois_prade_rule_0>
+      hurwicz_decision_rule <hurwicz_decision_rule_0>
+      interval_dominance_decision_rule <interval_dominance_decision_rule_0>
+      joussel_distance <joussel_distance_0>
+      murphy_averaging <murphy_averaging_0>
+      pignistic_decision_rule <pignistic_decision_rule_0>
+      plausibility_decision_rule <plausibility_decision_rule_0>
+      weighted_evidence_common <weighted_evidence_common_0>
+      yager_rule <yager_rule_0>
+      zhang_rule <zhang_rule_0>
+
+.. only:: latex
+
+   * :doc:`conjunctive_rule <conjunctive_rule_0>`
+   * :doc:`dempster_rule <dempster_rule_0>`
+   * :doc:`dempster_shafer <dempster_shafer_0>`
+   * :doc:`deng_rule <deng_rule_0>`
+   * :doc:`disjunctive_rule <disjunctive_rule_0>`
+   * :doc:`dubois_prade_rule <dubois_prade_rule_0>`
+   * :doc:`hurwicz_decision_rule <hurwicz_decision_rule_0>`
+   * :doc:`interval_dominance_decision_rule <interval_dominance_decision_rule_0>`
+   * :doc:`joussel_distance <joussel_distance_0>`
+   * :doc:`murphy_averaging <murphy_averaging_0>`
+   * :doc:`pignistic_decision_rule <pignistic_decision_rule_0>`
+   * :doc:`plausibility_decision_rule <plausibility_decision_rule_0>`
+   * :doc:`weighted_evidence_common <weighted_evidence_common_0>`
+   * :doc:`yager_rule <yager_rule_0>`
+   * :doc:`zhang_rule <zhang_rule_0>`
+
+``library/dempster_shafer_classifiers/``
+----------------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      evidential_classifier <evidential_classifier_0>
+
+.. only:: latex
+
+   * :doc:`evidential_classifier <evidential_classifier_0>`
+
+``library/dempster_shafer_protocols/``
+--------------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      combination_rule_common <combination_rule_common_0>
+      combination_rule_protocol <combination_rule_protocol_0>
+      decision_rule_common <decision_rule_common_0>
+      decision_rule_protocol <decision_rule_protocol_0>
+      evidence_distance_protocol <evidence_distance_protocol_0>
+      evidential_classifier_protocol <evidential_classifier_protocol_0>
+      join_tree_protocol <join_tree_protocol_0>
+      mass_function_protocol <mass_function_protocol_0>
+      partial_decision_rule_protocol <partial_decision_rule_protocol_0>
+      valuation_combination_protocol <valuation_combination_protocol_0>
+      valuation_protocol <valuation_protocol_0>
+
+.. only:: latex
+
+   * :doc:`combination_rule_common <combination_rule_common_0>`
+   * :doc:`combination_rule_protocol <combination_rule_protocol_0>`
+   * :doc:`decision_rule_common <decision_rule_common_0>`
+   * :doc:`decision_rule_protocol <decision_rule_protocol_0>`
+   * :doc:`evidence_distance_protocol <evidence_distance_protocol_0>`
+   * :doc:`evidential_classifier_protocol <evidential_classifier_protocol_0>`
+   * :doc:`join_tree_protocol <join_tree_protocol_0>`
+   * :doc:`mass_function_protocol <mass_function_protocol_0>`
+   * :doc:`partial_decision_rule_protocol <partial_decision_rule_protocol_0>`
+   * :doc:`valuation_combination_protocol <valuation_combination_protocol_0>`
+   * :doc:`valuation_protocol <valuation_protocol_0>`
+
+``library/dempster_shafer_symbolic_adapters/``
+----------------------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      dempster_shafer_adapters <dempster_shafer_adapters_0>
+
+.. only:: latex
+
+   * :doc:`dempster_shafer_adapters <dempster_shafer_adapters_0>`
+
+``library/dempster_shafer_valuation_networks/``
+-----------------------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      dempster_shafer_join_tree <dempster_shafer_join_tree_0>
+      dempster_shafer_valuation <dempster_shafer_valuation_0>
+
+.. only:: latex
+
+   * :doc:`dempster_shafer_join_tree <dempster_shafer_join_tree_0>`
+   * :doc:`dempster_shafer_valuation <dempster_shafer_valuation_0>`
+
 ``library/dependents/``
 -----------------------
 

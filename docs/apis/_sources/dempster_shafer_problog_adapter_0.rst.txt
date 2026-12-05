@@ -1,0 +1,84 @@
+.. index:: single: dempster_shafer_problog_adapter
+.. _dempster_shafer_problog_adapter/0:
+
+.. rst-class:: right
+
+**object**
+
+``dempster_shafer_problog_adapter``
+===================================
+
+Dempster-Shafer adapter for ProbLog query distributions.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_symbolic_adapters(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`dempster_shafer <dempster_shafer/0>`
+|    :ref:`problog <problog/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: problog_result_mass/2
+.. _dempster_shafer_problog_adapter/0::problog_result_mass/2:
+
+``problog_result_mass/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts a collected ProbLog query-probability distribution into a Bayesian mass function.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``problog_result_mass(Result,MassFunction)``
+| **Mode and number of proofs:**
+|    ``problog_result_mass(+compound,-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Result`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Result`` is not a valid collected ProbLog result:
+|        ``domain_error(problog_result,Result)``
+|    The result contains no usable atomic query/probability distribution:
+|        ``domain_error(problog_distribution,Result)``
+|    The probabilities do not define a valid Bayesian mass function:
+|        ``domain_error(mass,Probability)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

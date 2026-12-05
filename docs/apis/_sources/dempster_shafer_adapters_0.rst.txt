@@ -1,0 +1,157 @@
+.. index:: single: dempster_shafer_adapters
+.. _dempster_shafer_adapters/0:
+
+.. rst-class:: right
+
+**object**
+
+``dempster_shafer_adapters``
+============================
+
+Optional adapters between Dempster-Shafer mass functions and ATMS, SAT, WMC, and ProbLog results.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_symbolic_adapters(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`atms <atms/0>`
+|    :ref:`dempster_shafer <dempster_shafer/0>`
+|    :ref:`list <list/0>`
+|    :ref:`problog <problog/0>`
+|    :ref:`sat <sat/0>`
+|    :ref:`set <set/0>`
+|    :ref:`wmc <wmc/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: sat_result_mass/2
+.. _dempster_shafer_adapters/0::sat_result_mass/2:
+
+``sat_result_mass/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Converts a collected SAT witness into a categorical mass function whose focal set contains the true literals.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sat_result_mass(Result,MassFunction)``
+| **Mode and number of proofs:**
+|    ``sat_result_mass(+compound,-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: wmc_result_support/4
+.. _dempster_shafer_adapters/0::wmc_result_support/4:
+
+``wmc_result_support/4``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts a WMC result value into simple support for a subset of a supplied frame.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``wmc_result_support(Subset,Frame,Result,MassFunction)``
+| **Mode and number of proofs:**
+|    ``wmc_result_support(+list(ground),+list(ground),+compound,-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: problog_result_mass/2
+.. _dempster_shafer_adapters/0::problog_result_mass/2:
+
+``problog_result_mass/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts a collected ProbLog query-probability distribution into a Bayesian mass function.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``problog_result_mass(Result,MassFunction)``
+| **Mode and number of proofs:**
+|    ``problog_result_mass(+compound,-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: atms_probability/4
+.. _dempster_shafer_adapters/0::atms_probability/4:
+
+``atms_probability/4``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Computes the probability that an ATMS node is provable from independent assumption probabilities using bounded exact assignment enumeration.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``atms_probability(Node,AssumptionProbabilities,State,Probability)``
+| **Mode and number of proofs:**
+|    ``atms_probability(+atms_node,+list(pair),+atms_state,-number)`` - ``one_or_error``
+
+
+------------
+
+.. index:: atms_probability/5
+.. _dempster_shafer_adapters/0::atms_probability/5:
+
+``atms_probability/5``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Computes ATMS provability probability using a maximum assignment-count option.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``atms_probability(Node,AssumptionProbabilities,State,Probability,Options)``
+| **Mode and number of proofs:**
+|    ``atms_probability(+atms_node,+list(pair),+atms_state,-number,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -1,0 +1,243 @@
+.. index:: single: combination_rule_protocol
+.. _combination_rule_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``combination_rule_protocol``
+=============================
+
+Protocol for Dempster-Shafer combination rules.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: combine/3
+.. _combination_rule_protocol/0::combine/3:
+
+``combine/3``
+^^^^^^^^^^^^^
+
+Combines two mass functions defined on the same frame using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``combine(MassFunction1,MassFunction2,MassFunction)``
+| **Mode and number of proofs:**
+|    ``combine(+mass_function,+mass_function,-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An operand is insufficiently instantiated:
+|        ``instantiation_error``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+|    The operands use different frames:
+|        ``consistency_error(mass_function_frame,Frame1,Frame2)``
+|    The rule cannot process the computed conflict:
+|        ``domain_error(combination,Term)``
+
+
+------------
+
+.. index:: combine/4
+.. _combination_rule_protocol/0::combine/4:
+
+``combine/4``
+^^^^^^^^^^^^^
+
+Combines two mass functions defined on the same frame using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``combine(MassFunction1,MassFunction2,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``combine(+mass_function,+mass_function,-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An operand or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is not a list:
+|        ``type_error(list,Options)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+|    The rule cannot process the computed conflict:
+|        ``domain_error(combination,Conflict)``
+
+
+------------
+
+.. index:: combine_all/2
+.. _combination_rule_protocol/0::combine_all/2:
+
+``combine_all/2``
+^^^^^^^^^^^^^^^^^
+
+Combines a non-empty list of mass functions on the same frame using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``combine_all(MassFunctions,MassFunction)``
+| **Mode and number of proofs:**
+|    ``combine_all(+list(mass_function),-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunctions`` or an element is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunctions`` is not a list:
+|        ``type_error(list,MassFunctions)``
+|    ``MassFunctions`` is empty:
+|        ``domain_error(non_empty_list,MassFunctions)``
+|    An element or frame is invalid:
+|        ``domain_error(mass_function,Term)``
+
+
+------------
+
+.. index:: combine_all/3
+.. _combination_rule_protocol/0::combine_all/3:
+
+``combine_all/3``
+^^^^^^^^^^^^^^^^^
+
+Combines a non-empty list of mass functions on the same frame using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``combine_all(MassFunctions,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``combine_all(+list(mass_function),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunctions`` or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    ``MassFunctions`` is empty:
+|        ``domain_error(non_empty_list,MassFunctions)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+
+
+------------
+
+.. index:: conflict/3
+.. _combination_rule_protocol/0::conflict/3:
+
+``conflict/3``
+^^^^^^^^^^^^^^
+
+Returns the aggregate pairwise empty-intersection mass before rule-specific normalization.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``conflict(MassFunction1,MassFunction2,Conflict)``
+| **Mode and number of proofs:**
+|    ``conflict(+mass_function,+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An operand is insufficiently instantiated:
+|        ``instantiation_error``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+|    The operands use different frames:
+|        ``consistency_error(mass_function_frame,Frame1,Frame2)``
+
+
+------------
+
+.. index:: conflict/4
+.. _combination_rule_protocol/0::conflict/4:
+
+``conflict/4``
+^^^^^^^^^^^^^^
+
+Returns pairwise conflict using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``conflict(MassFunction1,MassFunction2,Conflict,Options)``
+| **Mode and number of proofs:**
+|    ``conflict(+mass_function,+mass_function,-number,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is not a list:
+|        ``type_error(list,Options)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+|    The operands use different frames:
+|        ``consistency_error(mass_function_frame,Frame1,Frame2)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`mass_function_protocol <mass_function_protocol/0>`, :ref:`dempster_rule <dempster_rule/0>`, :ref:`conjunctive_rule <conjunctive_rule/0>`
+

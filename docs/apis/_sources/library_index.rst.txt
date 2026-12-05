@@ -683,6 +683,71 @@ To load any library (including developer tools, ports, and contributions), use t
    debuggerp <debuggerp_0>
    dump_trace <dump_trace_0>
 
+:ref:`dempster_shafer <library_dempster_shafer>`
+------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   conjunctive_rule <conjunctive_rule_0>
+   dempster_rule <dempster_rule_0>
+   dempster_shafer <dempster_shafer_0>
+   deng_rule <deng_rule_0>
+   disjunctive_rule <disjunctive_rule_0>
+   dubois_prade_rule <dubois_prade_rule_0>
+   hurwicz_decision_rule <hurwicz_decision_rule_0>
+   interval_dominance_decision_rule <interval_dominance_decision_rule_0>
+   joussel_distance <joussel_distance_0>
+   murphy_averaging <murphy_averaging_0>
+   pignistic_decision_rule <pignistic_decision_rule_0>
+   plausibility_decision_rule <plausibility_decision_rule_0>
+   weighted_evidence_common <weighted_evidence_common_0>
+   yager_rule <yager_rule_0>
+   zhang_rule <zhang_rule_0>
+
+:ref:`dempster_shafer_classifiers <library_dempster_shafer_classifiers>`
+------------------------------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   evidential_classifier <evidential_classifier_0>
+
+:ref:`dempster_shafer_protocols <library_dempster_shafer_protocols>`
+--------------------------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   combination_rule_common <combination_rule_common_0>
+   combination_rule_protocol <combination_rule_protocol_0>
+   decision_rule_common <decision_rule_common_0>
+   decision_rule_protocol <decision_rule_protocol_0>
+   evidence_distance_protocol <evidence_distance_protocol_0>
+   evidential_classifier_protocol <evidential_classifier_protocol_0>
+   join_tree_protocol <join_tree_protocol_0>
+   mass_function_protocol <mass_function_protocol_0>
+   partial_decision_rule_protocol <partial_decision_rule_protocol_0>
+   valuation_combination_protocol <valuation_combination_protocol_0>
+   valuation_protocol <valuation_protocol_0>
+
+:ref:`dempster_shafer_symbolic_adapters <library_dempster_shafer_symbolic_adapters>`
+------------------------------------------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   dempster_shafer_adapters <dempster_shafer_adapters_0>
+
+:ref:`dempster_shafer_valuation_networks <library_dempster_shafer_valuation_networks>`
+--------------------------------------------------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   dempster_shafer_join_tree <dempster_shafer_join_tree_0>
+   dempster_shafer_valuation <dempster_shafer_valuation_0>
+
 :ref:`dependents <library_dependents>`
 --------------------------------------
 

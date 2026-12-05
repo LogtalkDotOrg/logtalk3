@@ -1,0 +1,115 @@
+.. index:: single: decision_rule_protocol
+.. _decision_rule_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``decision_rule_protocol``
+==========================
+
+Protocol for decisions derived from Dempster-Shafer mass functions.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: rank/3
+.. _decision_rule_protocol/0::rank/3:
+
+``rank/3``
+^^^^^^^^^^
+
+Ranks hypotheses as ``Hypothesis-Score`` pairs using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``rank(MassFunction,Ranking,Options)``
+| **Mode and number of proofs:**
+|    ``rank(+mass_function,-list(pair),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` or ``Options`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is not a list:
+|        ``type_error(list,Options)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    ``MassFunction`` is invalid:
+|        ``domain_error(mass_function,MassFunction)``
+
+
+------------
+
+.. index:: decide/3
+.. _decision_rule_protocol/0::decide/3:
+
+``decide/3``
+^^^^^^^^^^^^
+
+Selects a hypothesis using the ranking, tie, and rejection options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``decide(MassFunction,Hypothesis,Options)``
+| **Mode and number of proofs:**
+|    ``decide(+mass_function,-ground,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` or ``Options`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    An option is malformed or unsupported:
+|        ``domain_error(option,Option)``
+|    All leading scores are tied when ``tie_break(error)`` is selected:
+|        ``domain_error(decision_tie,Hypotheses)``
+|    No hypothesis meets ``minimum_score/1``:
+|        ``domain_error(rejected_mass_function,Score)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

@@ -1,0 +1,1072 @@
+.. index:: single: dempster_shafer
+.. _dempster_shafer/0:
+
+.. rst-class:: right
+
+**object**
+
+``dempster_shafer``
+===================
+
+Portable Dempster-Shafer mass functions, measures, discounting, conditioning, and probability transforms.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`mass_function_protocol <mass_function_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`list <list/0>`
+|    :ref:`set <set/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`mass_function_protocol/0::bayesian/2`  :ref:`mass_function_protocol/0::bayesian/3`  :ref:`mass_function_protocol/0::categorical/3`  :ref:`mass_function_protocol/0::categorical/4`  :ref:`mass_function_protocol/0::check_mass_function/1`  :ref:`mass_function_protocol/0::check_mass_function/2`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`mass_function_protocol/0::equivalent/3`  :ref:`mass_function_protocol/0::focal_elements/2`  :ref:`mass_function_protocol/0::frame/2`  :ref:`mass_function_protocol/0::mass/3`  :ref:`mass_function_protocol/0::new/3`  :ref:`mass_function_protocol/0::new/4`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`mass_function_protocol/0::options/2`  :ref:`mass_function_protocol/0::simple_support/4`  :ref:`mass_function_protocol/0::simple_support/5`  :ref:`mass_function_protocol/0::vacuous/2`  :ref:`mass_function_protocol/0::vacuous/3`  :ref:`mass_function_protocol/0::valid_mass_function/1`  :ref:`mass_function_protocol/0::valid_mass_function/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  :ref:`mass_function_protocol/0::world/2`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: operation_tolerance/4
+.. _dempster_shafer/0::operation_tolerance/4:
+
+``operation_tolerance/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the explicit operation tolerance or the maximum stored tolerance of two operands.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``operation_tolerance(MassFunction1,MassFunction2,Tolerance,Options)``
+| **Mode and number of proofs:**
+|    ``operation_tolerance(+mass_function,+mass_function,-float,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An operand is insufficiently instantiated:
+|        ``instantiation_error``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: operation_tolerance/3
+.. _dempster_shafer/0::operation_tolerance/3:
+
+``operation_tolerance/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the explicit operation tolerance or the maximum stored tolerance in a mass-function list.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``operation_tolerance(MassFunctions,Tolerance,Options)``
+| **Mode and number of proofs:**
+|    ``operation_tolerance(+list(mass_function),-float,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunctions`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunctions`` is empty or not a list:
+|        ``type_error(list,MassFunctions)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: belief/3
+.. _dempster_shafer/0::belief/3:
+
+``belief/3``
+^^^^^^^^^^^^
+
+Computes the belief of a subset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``belief(Subset,MassFunction,Belief)``
+| **Mode and number of proofs:**
+|    ``belief(+list(ground),+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Subset`` is not a list or the mass function is malformed:
+|        ``type_error(list,Subset)``
+|    ``Subset`` contains an element outside the frame:
+|        ``domain_error(invalid_subset,Element)``
+
+
+------------
+
+.. index:: plausibility/3
+.. _dempster_shafer/0::plausibility/3:
+
+``plausibility/3``
+^^^^^^^^^^^^^^^^^^
+
+Computes the plausibility of a subset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``plausibility(Subset,MassFunction,Plausibility)``
+| **Mode and number of proofs:**
+|    ``plausibility(+list(ground),+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Subset`` is not a list or the mass function is malformed:
+|        ``type_error(list,Subset)``
+|    ``Subset`` contains an element outside the frame:
+|        ``domain_error(invalid_subset,Element)``
+
+
+------------
+
+.. index:: commonality/3
+.. _dempster_shafer/0::commonality/3:
+
+``commonality/3``
+^^^^^^^^^^^^^^^^^
+
+Computes the commonality of a subset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``commonality(Subset,MassFunction,Commonality)``
+| **Mode and number of proofs:**
+|    ``commonality(+list(ground),+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Subset`` is not a list or the mass function is malformed:
+|        ``type_error(list,Subset)``
+|    ``Subset`` contains an element outside the frame:
+|        ``domain_error(invalid_subset,Element)``
+
+
+------------
+
+.. index:: doubt/3
+.. _dempster_shafer/0::doubt/3:
+
+``doubt/3``
+^^^^^^^^^^^
+
+Computes the belief in the complement of a subset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``doubt(Subset,MassFunction,Doubt)``
+| **Mode and number of proofs:**
+|    ``doubt(+list(ground),+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Subset`` is not a list or the mass function is malformed:
+|        ``type_error(list,Subset)``
+|    ``Subset`` contains an element outside the frame:
+|        ``domain_error(invalid_subset,Element)``
+
+
+------------
+
+.. index:: interval/3
+.. _dempster_shafer/0::interval/3:
+
+``interval/3``
+^^^^^^^^^^^^^^
+
+Returns the belief-plausibility interval of a subset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``interval(Subset,MassFunction,Interval)``
+| **Mode and number of proofs:**
+|    ``interval(+list(ground),+mass_function,-pair)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Subset`` or the mass function is malformed:
+|        ``type_error(list,Subset)``
+|    ``Subset`` contains an element outside the frame:
+|        ``domain_error(invalid_subset,Element)``
+
+
+------------
+
+.. index:: belief_table/2
+.. _dempster_shafer/0::belief_table/2:
+
+``belief_table/2``
+^^^^^^^^^^^^^^^^^^
+
+Returns the bounded full subset-lattice belief table.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``belief_table(MassFunction,BeliefTable)``
+| **Mode and number of proofs:**
+|    ``belief_table(+mass_function,-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed or open-world:
+|        ``domain_error(open_world_mass_function,World)``
+|    The lattice exceeds the configured frame or subset bound:
+|        ``domain_error(lattice_bound,Size)``
+
+
+------------
+
+.. index:: belief_table/3
+.. _dempster_shafer/0::belief_table/3:
+
+``belief_table/3``
+^^^^^^^^^^^^^^^^^^
+
+Returns the full belief table using explicit lattice bounds and tolerance.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``belief_table(MassFunction,BeliefTable,Options)``
+| **Mode and number of proofs:**
+|    ``belief_table(+mass_function,-list(pair),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    The mass function is open-world or the lattice exceeds a bound:
+|        ``domain_error(lattice_bound,Size)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: commonality_table/2
+.. _dempster_shafer/0::commonality_table/2:
+
+``commonality_table/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the bounded full subset-lattice commonality table.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``commonality_table(MassFunction,CommonalityTable)``
+| **Mode and number of proofs:**
+|    ``commonality_table(+mass_function,-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed or open-world:
+|        ``domain_error(open_world_mass_function,World)``
+|    The lattice exceeds the configured frame or subset bound:
+|        ``domain_error(lattice_bound,Size)``
+
+
+------------
+
+.. index:: commonality_table/3
+.. _dempster_shafer/0::commonality_table/3:
+
+``commonality_table/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the full commonality table using explicit lattice bounds and tolerance.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``commonality_table(MassFunction,CommonalityTable,Options)``
+| **Mode and number of proofs:**
+|    ``commonality_table(+mass_function,-list(pair),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    The mass function is open-world or the lattice exceeds a bound:
+|        ``domain_error(lattice_bound,Size)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: mass_from_belief/3
+.. _dempster_shafer/0::mass_from_belief/3:
+
+``mass_from_belief/3``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Recovers a closed-world mass function from a complete belief table by Möbius inversion.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mass_from_belief(Frame,BeliefTable,MassFunction)``
+| **Mode and number of proofs:**
+|    ``mass_from_belief(+list(ground),+list(pair),-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or table value is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` or ``BeliefTable`` is not a list:
+|        ``type_error(list,List)``
+|    The table is incomplete, duplicated, invalid, or yields a negative/non-normal mass:
+|        ``domain_error(lattice_table,Term)``
+
+
+------------
+
+.. index:: mass_from_belief/4
+.. _dempster_shafer/0::mass_from_belief/4:
+
+``mass_from_belief/4``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Recovers a mass function from a complete belief table using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mass_from_belief(Frame,BeliefTable,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``mass_from_belief(+list(ground),+list(pair),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` or ``BeliefTable`` is not a list:
+|        ``type_error(list,List)``
+|    An entry is not a ``Subset-Value`` pair:
+|        ``type_error(pair,Entry)``
+|    The table is incomplete or duplicated:
+|        ``domain_error(lattice_table,Table)``
+|    A lattice value or reconstructed mass is invalid:
+|        ``domain_error(mass,Mass)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: mass_from_commonality/3
+.. _dempster_shafer/0::mass_from_commonality/3:
+
+``mass_from_commonality/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Recovers a closed-world mass function from a complete commonality table by Möbius inversion.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mass_from_commonality(Frame,CommonalityTable,MassFunction)``
+| **Mode and number of proofs:**
+|    ``mass_from_commonality(+list(ground),+list(pair),-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or table value is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` or ``CommonalityTable`` is not a list:
+|        ``type_error(list,List)``
+|    The table is incomplete, duplicated, invalid, or yields an invalid mass:
+|        ``domain_error(lattice_table,Term)``
+
+
+------------
+
+.. index:: mass_from_commonality/4
+.. _dempster_shafer/0::mass_from_commonality/4:
+
+``mass_from_commonality/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Recovers a mass function from a complete commonality table using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mass_from_commonality(Frame,CommonalityTable,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``mass_from_commonality(+list(ground),+list(pair),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` or ``CommonalityTable`` is not a list:
+|        ``type_error(list,List)``
+|    An entry is not a ``Subset-Value`` pair:
+|        ``type_error(pair,Entry)``
+|    The table is incomplete or duplicated:
+|        ``domain_error(lattice_table,Table)``
+|    A lattice value or reconstructed mass is invalid:
+|        ``domain_error(mass,Mass)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: discount/3
+.. _dempster_shafer/0::discount/3:
+
+``discount/3``
+^^^^^^^^^^^^^^
+
+Discounts a mass function by the reliability factor using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``discount(MassFunction,Reliability,Discounted)``
+| **Mode and number of proofs:**
+|    ``discount(+mass_function,+number,-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Reliability`` is not numeric:
+|        ``type_error(number,Reliability)``
+|    The mass function is invalid or ``Reliability`` is outside ``[0,1]``:
+|        ``domain_error(reliability,Reliability)``
+
+
+------------
+
+.. index:: discount/4
+.. _dempster_shafer/0::discount/4:
+
+``discount/4``
+^^^^^^^^^^^^^^
+
+Discounts a mass function by the reliability factor using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``discount(MassFunction,Reliability,Discounted,Options)``
+| **Mode and number of proofs:**
+|    ``discount(+mass_function,+number,-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Reliability`` is not numeric:
+|        ``type_error(number,Reliability)``
+|    The mass function is invalid:
+|        ``domain_error(mass_function,MassFunction)``
+|    The tolerance or an option is invalid:
+|        ``domain_error(option,Option)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: contextual_discount/3
+.. _dempster_shafer/0::contextual_discount/3:
+
+``contextual_discount/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Discounts evidence independently in every context of a disjoint frame partition.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``contextual_discount(MassFunction,ContextReliabilities,Discounted)``
+| **Mode and number of proofs:**
+|    ``contextual_discount(+mass_function,+list(pair),-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``ContextReliabilities`` is not a list:
+|        ``type_error(list,ContextReliabilities)``
+|    A context is empty/invalid/outside the frame, overlaps another context, has invalid reliability, or does not cover the frame:
+|        ``domain_error(context,Term)``
+
+
+------------
+
+.. index:: contextual_discount/4
+.. _dempster_shafer/0::contextual_discount/4:
+
+``contextual_discount/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Contextually discounts evidence using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``contextual_discount(MassFunction,ContextReliabilities,Discounted,Options)``
+| **Mode and number of proofs:**
+|    ``contextual_discount(+mass_function,+list(pair),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``ContextReliabilities`` is not a list:
+|        ``type_error(list,ContextReliabilities)``
+|    A context entry is not a pair or a reliability is not numeric:
+|        ``type_error(pair,Pair)``
+|    The context partition, reliability, mass function, or option is invalid:
+|        ``domain_error(context,Term)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: condition/3
+.. _dempster_shafer/0::condition/3:
+
+``condition/3``
+^^^^^^^^^^^^^^^
+
+Dempster-conditions a mass function on evidence using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``condition(Evidence,MassFunction,Conditioned)``
+| **Mode and number of proofs:**
+|    ``condition(+list(ground),+mass_function,-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Evidence`` is not a list:
+|        ``type_error(list,Evidence)``
+|    The evidence is outside the frame or has zero plausibility:
+|        ``domain_error(zero_plausibility,Evidence)``
+
+
+------------
+
+.. index:: condition/4
+.. _dempster_shafer/0::condition/4:
+
+``condition/4``
+^^^^^^^^^^^^^^^
+
+Dempster-conditions a mass function on evidence using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``condition(Evidence,MassFunction,Conditioned,Options)``
+| **Mode and number of proofs:**
+|    ``condition(+list(ground),+mass_function,-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Evidence`` is not a list:
+|        ``type_error(list,Evidence)``
+|    The evidence is outside the frame:
+|        ``domain_error(invalid_evidence,Element)``
+|    The mass function is invalid:
+|        ``domain_error(mass_function,MassFunction)``
+|    The evidence has zero plausibility:
+|        ``domain_error(zero_plausibility,Evidence)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: pignistic/2
+.. _dempster_shafer/0::pignistic/2:
+
+``pignistic/2``
+^^^^^^^^^^^^^^^
+
+Returns the pignistic probability transform in canonical frame order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pignistic(MassFunction,Probabilities)``
+| **Mode and number of proofs:**
+|    ``pignistic(+mass_function,-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed:
+|        ``domain_error(mass_function,MassFunction)``
+|    The open-world mass leaves no normalizing non-conflict mass:
+|        ``domain_error(total_open_world_mass,Mass)``
+
+
+------------
+
+.. index:: pignistic/3
+.. _dempster_shafer/0::pignistic/3:
+
+``pignistic/3``
+^^^^^^^^^^^^^^^
+
+Returns the pignistic probability transform using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pignistic(MassFunction,Probabilities,Options)``
+| **Mode and number of proofs:**
+|    ``pignistic(+mass_function,-list(pair),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    The mass function is invalid:
+|        ``domain_error(mass_function,MassFunction)``
+|    The open-world mass leaves no normalizing mass:
+|        ``domain_error(total_open_world_mass,Mass)``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: plausibility_transform/2
+.. _dempster_shafer/0::plausibility_transform/2:
+
+``plausibility_transform/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns normalized singleton plausibilities.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``plausibility_transform(MassFunction,Probabilities)``
+| **Mode and number of proofs:**
+|    ``plausibility_transform(+mass_function,-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed:
+|        ``domain_error(mass_function,MassFunction)``
+|    All singleton plausibilities sum to zero:
+|        ``domain_error(plausibility_transform_total,Total)``
+
+
+------------
+
+.. index:: interval_dominance/3
+.. _dempster_shafer/0::interval_dominance/3:
+
+``interval_dominance/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+True when the first singleton belief interval strictly dominates the second.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``interval_dominance(MassFunction,Hypothesis1,Hypothesis2)``
+| **Mode and number of proofs:**
+|    ``interval_dominance(+mass_function,+ground,+ground)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: interval_dominance/4
+.. _dempster_shafer/0::interval_dominance/4:
+
+``interval_dominance/4``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Tests interval dominance using the given tolerance.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``interval_dominance(MassFunction,Hypothesis1,Hypothesis2,Options)``
+| **Mode and number of proofs:**
+|    ``interval_dominance(+mass_function,+ground,+ground,+list(compound))`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: nonspecificity/2
+.. _dempster_shafer/0::nonspecificity/2:
+
+``nonspecificity/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Computes generalized Hartley nonspecificity for a closed-world mass function.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``nonspecificity(MassFunction,Nonspecificity)``
+| **Mode and number of proofs:**
+|    ``nonspecificity(+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is open-world where a closed-world measure is required:
+|        ``domain_error(open_world_mass_function,World)``
+
+
+------------
+
+.. index:: discord/2
+.. _dempster_shafer/0::discord/2:
+
+``discord/2``
+^^^^^^^^^^^^^
+
+Computes the standard focal-set discord measure for a closed-world mass function.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``discord(MassFunction,Discord)``
+| **Mode and number of proofs:**
+|    ``discord(+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is open-world or malformed:
+|        ``domain_error(mass_function,MassFunction)``
+
+
+------------
+
+.. index:: strife/2
+.. _dempster_shafer/0::strife/2:
+
+``strife/2``
+^^^^^^^^^^^^
+
+Computes the standard focal-set strife measure for a closed-world mass function.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``strife(MassFunction,Strife)``
+| **Mode and number of proofs:**
+|    ``strife(+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is open-world or malformed:
+|        ``domain_error(mass_function,MassFunction)``
+
+
+------------
+
+.. index:: total_uncertainty/2
+.. _dempster_shafer/0::total_uncertainty/2:
+
+``total_uncertainty/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns pignistic Shannon entropy plus generalized Hartley nonspecificity.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``total_uncertainty(MassFunction,TotalUncertainty)``
+| **Mode and number of proofs:**
+|    ``total_uncertainty(+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is open-world or malformed:
+|        ``domain_error(mass_function,MassFunction)``
+
+
+------------
+
+.. index:: vacuous_extension/3
+.. _dempster_shafer/0::vacuous_extension/3:
+
+``vacuous_extension/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Reinterprets a mass function on a superset frame without changing its focal masses.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``vacuous_extension(MassFunction,ExtendedFrame,ExtendedMassFunction)``
+| **Mode and number of proofs:**
+|    ``vacuous_extension(+mass_function,+list(ground),-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``ExtendedFrame`` is not a list:
+|        ``type_error(list,ExtendedFrame)``
+|    ``ExtendedFrame`` is not a superset of the original frame:
+|        ``domain_error(frame_superset,ExtendedFrame)``
+
+
+------------
+
+.. index:: marginalize/3
+.. _dempster_shafer/0::marginalize/3:
+
+``marginalize/3``
+^^^^^^^^^^^^^^^^^
+
+Coarsens a mass function with a complete ``OldHypothesis-NewHypothesis`` mapping.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``marginalize(MassFunction,Mapping,Marginalized)``
+| **Mode and number of proofs:**
+|    ``marginalize(+mass_function,+list(pair),-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Mapping`` is not a list:
+|        ``type_error(list,Mapping)``
+|    The mapping is incomplete, contains duplicates, or names an unknown frame element:
+|        ``domain_error(frame_mapping,Term)``
+
+
+------------
+
+.. index:: bayesian_approximation/2
+.. _dempster_shafer/0::bayesian_approximation/2:
+
+``bayesian_approximation/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns a Bayesian mass function using the pignistic transform.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bayesian_approximation(MassFunction,Approximation)``
+| **Mode and number of proofs:**
+|    ``bayesian_approximation(+mass_function,-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed or cannot be pignistically normalized:
+|        ``domain_error(mass_function,MassFunction)``
+
+
+------------
+
+.. index:: summarize/3
+.. _dempster_shafer/0::summarize/3:
+
+``summarize/3``
+^^^^^^^^^^^^^^^
+
+Caps the focal-element count by assigning unretained mass to the frame.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``summarize(MassFunction,MaximumFocalElements,Summary)``
+| **Mode and number of proofs:**
+|    ``summarize(+mass_function,+positive_integer,-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` or ``MaximumFocalElements`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MaximumFocalElements`` is not an integer:
+|        ``type_error(integer,MaximumFocalElements)``
+|    ``MaximumFocalElements`` is not positive or the mass is open-world:
+|        ``domain_error(positive_integer,MaximumFocalElements)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

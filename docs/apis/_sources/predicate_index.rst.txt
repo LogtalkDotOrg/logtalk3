@@ -1475,6 +1475,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``atms_probability/4``
+   ----------------------
+
+   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::atms_probability/4>`
+
+.. only:: latex
+
+   * ``atms_probability/4`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::atms_probability/4>`
+
+.. only:: not latex
+
+   ``atms_probability/5``
+   ----------------------
+
+   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::atms_probability/5>`
+
+.. only:: latex
+
+   * ``atms_probability/5`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::atms_probability/5>`
+
+.. only:: not latex
+
    ``atom_string/2``
    -----------------
 
@@ -1914,6 +1936,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``bayesian/2``
+   --------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::bayesian/2>`
+
+.. only:: latex
+
+   * ``bayesian/2`` - :ref:`mass_function_protocol <mass_function_protocol/0::bayesian/2>`
+
+.. only:: not latex
+
+   ``bayesian/3``
+   --------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::bayesian/3>`
+
+.. only:: latex
+
+   * ``bayesian/3`` - :ref:`mass_function_protocol <mass_function_protocol/0::bayesian/3>`
+
+.. only:: not latex
+
+   ``bayesian_approximation/2``
+   ----------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::bayesian_approximation/2>`
+
+.. only:: latex
+
+   * ``bayesian_approximation/2`` - :ref:`dempster_shafer <dempster_shafer/0::bayesian_approximation/2>`
+
+.. only:: not latex
+
    ``bbox_contains/2``
    -------------------
 
@@ -2077,6 +2132,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``begin_transaction/3`` - :ref:`stomp <stomp/0::begin_transaction/3>`
+
+.. only:: not latex
+
+   ``belief/3``
+   ------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::belief/3>`
+
+.. only:: latex
+
+   * ``belief/3`` - :ref:`dempster_shafer <dempster_shafer/0::belief/3>`
+
+.. only:: not latex
+
+   ``belief_table/2``
+   ------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::belief_table/2>`
+
+.. only:: latex
+
+   * ``belief_table/2`` - :ref:`dempster_shafer <dempster_shafer/0::belief_table/2>`
+
+.. only:: not latex
+
+   ``belief_table/3``
+   ------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::belief_table/3>`
+
+.. only:: latex
+
+   * ``belief_table/3`` - :ref:`dempster_shafer <dempster_shafer/0::belief_table/3>`
 
 .. only:: not latex
 
@@ -2758,6 +2846,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``calibrate/2``
+   ---------------
+
+   * :ref:`join_tree_protocol <join_tree_protocol/0::calibrate/2>`
+
+.. only:: latex
+
+   * ``calibrate/2`` - :ref:`join_tree_protocol <join_tree_protocol/0::calibrate/2>`
+
+.. only:: not latex
+
+   ``calibrate/3``
+   ---------------
+
+   * :ref:`join_tree_protocol <join_tree_protocol/0::calibrate/3>`
+
+.. only:: latex
+
+   * ``calibrate/3`` - :ref:`join_tree_protocol <join_tree_protocol/0::calibrate/3>`
+
+.. only:: not latex
+
    ``call_with_timeout/2``
    -----------------------
 
@@ -3031,6 +3141,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``categorical/2`` - :ref:`sampling_protocol <sampling_protocol/0::categorical/2>`
+
+.. only:: not latex
+
+   ``categorical/3``
+   -----------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::categorical/3>`
+
+.. only:: latex
+
+   * ``categorical/3`` - :ref:`mass_function_protocol <mass_function_protocol/0::categorical/3>`
+
+.. only:: not latex
+
+   ``categorical/4``
+   -----------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::categorical/4>`
+
+.. only:: latex
+
+   * ``categorical/4`` - :ref:`mass_function_protocol <mass_function_protocol/0::categorical/4>`
 
 .. only:: not latex
 
@@ -3422,6 +3554,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``check_join_tree/1``
+   ---------------------
+
+   * :ref:`join_tree_protocol <join_tree_protocol/0::check_join_tree/1>`
+
+.. only:: latex
+
+   * ``check_join_tree/1`` - :ref:`join_tree_protocol <join_tree_protocol/0::check_join_tree/1>`
+
+.. only:: not latex
+
+   ``check_mass_function/1``
+   -------------------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::check_mass_function/1>`
+
+.. only:: latex
+
+   * ``check_mass_function/1`` - :ref:`mass_function_protocol <mass_function_protocol/0::check_mass_function/1>`
+
+.. only:: not latex
+
+   ``check_mass_function/2``
+   -------------------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::check_mass_function/2>`
+
+.. only:: latex
+
+   * ``check_mass_function/2`` - :ref:`mass_function_protocol <mass_function_protocol/0::check_mass_function/2>`
+
+.. only:: not latex
+
    ``check_model/1``
    -----------------
 
@@ -3518,6 +3683,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``check_selector/1`` - :ref:`feature_selector_protocol <feature_selector_protocol/0::check_selector/1>`
+
+.. only:: not latex
+
+   ``check_valuation/1``
+   ---------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::check_valuation/1>`
+
+.. only:: latex
+
+   * ``check_valuation/1`` - :ref:`valuation_protocol <valuation_protocol/0::check_valuation/1>`
+
+.. only:: not latex
+
+   ``check_valuation/2``
+   ---------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::check_valuation/2>`
+
+.. only:: latex
+
+   * ``check_valuation/2`` - :ref:`valuation_protocol <valuation_protocol/0::check_valuation/2>`
 
 .. only:: not latex
 
@@ -4048,6 +4235,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``cliques/2``
+   -------------
+
+   * :ref:`join_tree_protocol <join_tree_protocol/0::cliques/2>`
+
+.. only:: latex
+
+   * ``cliques/2`` - :ref:`join_tree_protocol <join_tree_protocol/0::cliques/2>`
+
+.. only:: not latex
+
    ``clockwise_polygon/2``
    -----------------------
 
@@ -4369,6 +4567,52 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``combine/3``
+   -------------
+
+   * :ref:`combination_rule_protocol <combination_rule_protocol/0::combine/3>`
+   * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::combine/3>`
+
+.. only:: latex
+
+   * ``combine/3`` - :ref:`combination_rule_protocol <combination_rule_protocol/0::combine/3>`, :ref:`valuation_combination_protocol <valuation_combination_protocol/0::combine/3>`
+
+.. only:: not latex
+
+   ``combine/4``
+   -------------
+
+   * :ref:`combination_rule_protocol <combination_rule_protocol/0::combine/4>`
+   * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::combine/4>`
+
+.. only:: latex
+
+   * ``combine/4`` - :ref:`combination_rule_protocol <combination_rule_protocol/0::combine/4>`, :ref:`valuation_combination_protocol <valuation_combination_protocol/0::combine/4>`
+
+.. only:: not latex
+
+   ``combine_all/2``
+   -----------------
+
+   * :ref:`combination_rule_protocol <combination_rule_protocol/0::combine_all/2>`
+
+.. only:: latex
+
+   * ``combine_all/2`` - :ref:`combination_rule_protocol <combination_rule_protocol/0::combine_all/2>`
+
+.. only:: not latex
+
+   ``combine_all/3``
+   -----------------
+
+   * :ref:`combination_rule_protocol <combination_rule_protocol/0::combine_all/3>`
+
+.. only:: latex
+
+   * ``combine_all/3`` - :ref:`combination_rule_protocol <combination_rule_protocol/0::combine_all/3>`
+
+.. only:: not latex
+
    ``command_line_arguments/1``
    ----------------------------
 
@@ -4498,6 +4742,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``common_subsequences/3`` - :ref:`subsequences_protocol <subsequences_protocol/0::common_subsequences/3>`
+
+.. only:: not latex
+
+   ``commonality/3``
+   -----------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::commonality/3>`
+
+.. only:: latex
+
+   * ``commonality/3`` - :ref:`dempster_shafer <dempster_shafer/0::commonality/3>`
+
+.. only:: not latex
+
+   ``commonality_table/2``
+   -----------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::commonality_table/2>`
+
+.. only:: latex
+
+   * ``commonality_table/2`` - :ref:`dempster_shafer <dempster_shafer/0::commonality_table/2>`
+
+.. only:: not latex
+
+   ``commonality_table/3``
+   -----------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::commonality_table/3>`
+
+.. only:: latex
+
+   * ``commonality_table/3`` - :ref:`dempster_shafer <dempster_shafer/0::commonality_table/3>`
 
 .. only:: not latex
 
@@ -4658,6 +4935,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``condition/3``
+   ---------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::condition/3>`
+
+.. only:: latex
+
+   * ``condition/3`` - :ref:`dempster_shafer <dempster_shafer/0::condition/3>`
+
+.. only:: not latex
+
+   ``condition/4``
+   ---------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::condition/4>`
+
+.. only:: latex
+
+   * ``condition/4`` - :ref:`dempster_shafer <dempster_shafer/0::condition/4>`
+
+.. only:: not latex
+
    ``confirm_select/1``
    --------------------
 
@@ -4666,6 +4965,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``confirm_select/1`` - :ref:`amqp <amqp/0::confirm_select/1>`
+
+.. only:: not latex
+
+   ``conflict/3``
+   --------------
+
+   * :ref:`combination_rule_protocol <combination_rule_protocol/0::conflict/3>`
+
+.. only:: latex
+
+   * ``conflict/3`` - :ref:`combination_rule_protocol <combination_rule_protocol/0::conflict/3>`
+
+.. only:: not latex
+
+   ``conflict/4``
+   --------------
+
+   * :ref:`combination_rule_protocol <combination_rule_protocol/0::conflict/4>`
+
+.. only:: latex
+
+   * ``conflict/4`` - :ref:`combination_rule_protocol <combination_rule_protocol/0::conflict/4>`
 
 .. only:: not latex
 
@@ -4865,6 +5186,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``contains/2`` - :ref:`interval_protocol <interval_protocol/0::contains/2>`
+
+.. only:: not latex
+
+   ``contextual_discount/3``
+   -------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::contextual_discount/3>`
+
+.. only:: latex
+
+   * ``contextual_discount/3`` - :ref:`dempster_shafer <dempster_shafer/0::contextual_discount/3>`
+
+.. only:: not latex
+
+   ``contextual_discount/4``
+   -------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::contextual_discount/4>`
+
+.. only:: latex
+
+   * ``contextual_discount/4`` - :ref:`dempster_shafer <dempster_shafer/0::contextual_discount/4>`
 
 .. only:: not latex
 
@@ -6223,6 +6566,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``decide/3``
+   ------------
+
+   * :ref:`decision_rule_protocol <decision_rule_protocol/0::decide/3>`
+
+.. only:: latex
+
+   * ``decide/3`` - :ref:`decision_rule_protocol <decision_rule_protocol/0::decide/3>`
+
+.. only:: not latex
+
    ``decode/2``
    ------------
 
@@ -7485,6 +7839,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`dimension_reducer_protocol <dimension_reducer_protocol/0::diagnostic/2>`
    * :ref:`feature_selector_protocol <feature_selector_protocol/0::diagnostic/2>`
    * :ref:`forecaster_protocol <forecaster_protocol/0::diagnostic/2>`
+   * :ref:`join_tree_protocol <join_tree_protocol/0::diagnostic/2>`
    * :ref:`pattern_miner_protocol <pattern_miner_protocol/0::diagnostic/2>`
    * :ref:`ranker_protocol <ranker_protocol/0::diagnostic/2>`
    * :ref:`recommender_protocol <recommender_protocol/0::diagnostic/2>`
@@ -7495,7 +7850,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``diagnostic/2`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::diagnostic/2>`, :ref:`association_rule_miner_protocol <association_rule_miner_protocol/0::diagnostic/2>`, :ref:`classifier_protocol <classifier_protocol/0::diagnostic/2>`, :ref:`clusterer_protocol <clusterer_protocol/0::diagnostic/2>`, :ref:`dimension_reducer_protocol <dimension_reducer_protocol/0::diagnostic/2>`, :ref:`feature_selector_protocol <feature_selector_protocol/0::diagnostic/2>`, :ref:`forecaster_protocol <forecaster_protocol/0::diagnostic/2>`, :ref:`pattern_miner_protocol <pattern_miner_protocol/0::diagnostic/2>`, :ref:`ranker_protocol <ranker_protocol/0::diagnostic/2>`, :ref:`recommender_protocol <recommender_protocol/0::diagnostic/2>`, :ref:`regressor_protocol <regressor_protocol/0::diagnostic/2>`, :ref:`sampler_protocol <sampler_protocol/0::diagnostic/2>`, :ref:`text_vectorizer_protocol <text_vectorizer_protocol/0::diagnostic/2>`, :ref:`tool_diagnostics_protocol <tool_diagnostics_protocol/0::diagnostic/2>`
+   * ``diagnostic/2`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::diagnostic/2>`, :ref:`association_rule_miner_protocol <association_rule_miner_protocol/0::diagnostic/2>`, :ref:`classifier_protocol <classifier_protocol/0::diagnostic/2>`, :ref:`clusterer_protocol <clusterer_protocol/0::diagnostic/2>`, :ref:`dimension_reducer_protocol <dimension_reducer_protocol/0::diagnostic/2>`, :ref:`feature_selector_protocol <feature_selector_protocol/0::diagnostic/2>`, :ref:`forecaster_protocol <forecaster_protocol/0::diagnostic/2>`, :ref:`join_tree_protocol <join_tree_protocol/0::diagnostic/2>`, :ref:`pattern_miner_protocol <pattern_miner_protocol/0::diagnostic/2>`, :ref:`ranker_protocol <ranker_protocol/0::diagnostic/2>`, :ref:`recommender_protocol <recommender_protocol/0::diagnostic/2>`, :ref:`regressor_protocol <regressor_protocol/0::diagnostic/2>`, :ref:`sampler_protocol <sampler_protocol/0::diagnostic/2>`, :ref:`text_vectorizer_protocol <text_vectorizer_protocol/0::diagnostic/2>`, :ref:`tool_diagnostics_protocol <tool_diagnostics_protocol/0::diagnostic/2>`
 
 .. only:: not latex
 
@@ -7553,6 +7908,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`dimension_reducer_protocol <dimension_reducer_protocol/0::diagnostics/2>`
    * :ref:`feature_selector_protocol <feature_selector_protocol/0::diagnostics/2>`
    * :ref:`forecaster_protocol <forecaster_protocol/0::diagnostics/2>`
+   * :ref:`join_tree_protocol <join_tree_protocol/0::diagnostics/2>`
    * :ref:`pattern_miner_protocol <pattern_miner_protocol/0::diagnostics/2>`
    * :ref:`ranker_protocol <ranker_protocol/0::diagnostics/2>`
    * :ref:`recommender_protocol <recommender_protocol/0::diagnostics/2>`
@@ -7563,7 +7919,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``diagnostics/2`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::diagnostics/2>`, :ref:`association_rule_miner_protocol <association_rule_miner_protocol/0::diagnostics/2>`, :ref:`classifier_protocol <classifier_protocol/0::diagnostics/2>`, :ref:`clusterer_protocol <clusterer_protocol/0::diagnostics/2>`, :ref:`dimension_reducer_protocol <dimension_reducer_protocol/0::diagnostics/2>`, :ref:`feature_selector_protocol <feature_selector_protocol/0::diagnostics/2>`, :ref:`forecaster_protocol <forecaster_protocol/0::diagnostics/2>`, :ref:`pattern_miner_protocol <pattern_miner_protocol/0::diagnostics/2>`, :ref:`ranker_protocol <ranker_protocol/0::diagnostics/2>`, :ref:`recommender_protocol <recommender_protocol/0::diagnostics/2>`, :ref:`regressor_protocol <regressor_protocol/0::diagnostics/2>`, :ref:`sampler_protocol <sampler_protocol/0::diagnostics/2>`, :ref:`text_vectorizer_protocol <text_vectorizer_protocol/0::diagnostics/2>`, :ref:`tool_diagnostics_protocol <tool_diagnostics_protocol/0::diagnostics/2>`
+   * ``diagnostics/2`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::diagnostics/2>`, :ref:`association_rule_miner_protocol <association_rule_miner_protocol/0::diagnostics/2>`, :ref:`classifier_protocol <classifier_protocol/0::diagnostics/2>`, :ref:`clusterer_protocol <clusterer_protocol/0::diagnostics/2>`, :ref:`dimension_reducer_protocol <dimension_reducer_protocol/0::diagnostics/2>`, :ref:`feature_selector_protocol <feature_selector_protocol/0::diagnostics/2>`, :ref:`forecaster_protocol <forecaster_protocol/0::diagnostics/2>`, :ref:`join_tree_protocol <join_tree_protocol/0::diagnostics/2>`, :ref:`pattern_miner_protocol <pattern_miner_protocol/0::diagnostics/2>`, :ref:`ranker_protocol <ranker_protocol/0::diagnostics/2>`, :ref:`recommender_protocol <recommender_protocol/0::diagnostics/2>`, :ref:`regressor_protocol <regressor_protocol/0::diagnostics/2>`, :ref:`sampler_protocol <sampler_protocol/0::diagnostics/2>`, :ref:`text_vectorizer_protocol <text_vectorizer_protocol/0::diagnostics/2>`, :ref:`tool_diagnostics_protocol <tool_diagnostics_protocol/0::diagnostics/2>`
 
 .. only:: not latex
 
@@ -8112,6 +8468,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``discord/2``
+   -------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::discord/2>`
+
+.. only:: latex
+
+   * ``discord/2`` - :ref:`dempster_shafer <dempster_shafer/0::discord/2>`
+
+.. only:: not latex
+
+   ``discount/3``
+   --------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::discount/3>`
+
+.. only:: latex
+
+   * ``discount/3`` - :ref:`dempster_shafer <dempster_shafer/0::discount/3>`
+
+.. only:: not latex
+
+   ``discount/4``
+   --------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::discount/4>`
+
+.. only:: latex
+
+   * ``discount/4`` - :ref:`dempster_shafer <dempster_shafer/0::discount/4>`
+
+.. only:: not latex
+
    ``discover/3``
    --------------
 
@@ -8223,15 +8612,27 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``distance/3``
+   --------------
+
+   * :ref:`evidence_distance_protocol <evidence_distance_protocol/0::distance/3>`
+
+.. only:: latex
+
+   * ``distance/3`` - :ref:`evidence_distance_protocol <evidence_distance_protocol/0::distance/3>`
+
+.. only:: not latex
+
    ``distance/4``
    --------------
 
+   * :ref:`evidence_distance_protocol <evidence_distance_protocol/0::distance/4>`
    * :ref:`geospatial_protocol <geospatial_protocol/0::distance/4>`
    * :ref:`stn_protocol <stn_protocol/0::distance/4>`
 
 .. only:: latex
 
-   * ``distance/4`` - :ref:`geospatial_protocol <geospatial_protocol/0::distance/4>`, :ref:`stn_protocol <stn_protocol/0::distance/4>`
+   * ``distance/4`` - :ref:`evidence_distance_protocol <evidence_distance_protocol/0::distance/4>`, :ref:`geospatial_protocol <geospatial_protocol/0::distance/4>`, :ref:`stn_protocol <stn_protocol/0::distance/4>`
 
 .. only:: not latex
 
@@ -8764,6 +9165,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``domains/2``
+   -------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::domains/2>`
+
+.. only:: latex
+
+   * ``domains/2`` - :ref:`valuation_protocol <valuation_protocol/0::domains/2>`
+
+.. only:: not latex
+
+   ``dominates/3``
+   ---------------
+
+   * :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0::dominates/3>`
+
+.. only:: latex
+
+   * ``dominates/3`` - :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0::dominates/3>`
+
+.. only:: not latex
+
+   ``dominates/4``
+   ---------------
+
+   * :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0::dominates/4>`
+
+.. only:: latex
+
+   * ``dominates/4`` - :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0::dominates/4>`
+
+.. only:: not latex
+
    ``dot//1``
    ----------
 
@@ -8805,6 +9239,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``double_metaphone_match/2`` - :ref:`string_distance(Representation) <string_distance/1::double_metaphone_match/2>`
+
+.. only:: not latex
+
+   ``doubt/3``
+   -----------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::doubt/3>`
+
+.. only:: latex
+
+   * ``doubt/3`` - :ref:`dempster_shafer <dempster_shafer/0::doubt/3>`
 
 .. only:: not latex
 
@@ -9741,6 +10186,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``equivalent/3``
+   ----------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::equivalent/3>`
+
+.. only:: latex
+
+   * ``equivalent/3`` - :ref:`mass_function_protocol <mass_function_protocol/0::equivalent/3>`
+
+.. only:: not latex
+
    ``erase/1``
    -----------
 
@@ -10478,6 +10934,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``export_to_file/4`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::export_to_file/4>`, :ref:`association_rule_miner_protocol <association_rule_miner_protocol/0::export_to_file/4>`, :ref:`classifier_protocol <classifier_protocol/0::export_to_file/4>`, :ref:`clusterer_protocol <clusterer_protocol/0::export_to_file/4>`, :ref:`dimension_reducer_protocol <dimension_reducer_protocol/0::export_to_file/4>`, :ref:`feature_selector_protocol <feature_selector_protocol/0::export_to_file/4>`, :ref:`forecaster_protocol <forecaster_protocol/0::export_to_file/4>`, :ref:`pattern_miner_protocol <pattern_miner_protocol/0::export_to_file/4>`, :ref:`ranker_protocol <ranker_protocol/0::export_to_file/4>`, :ref:`recommender_protocol <recommender_protocol/0::export_to_file/4>`, :ref:`regressor_protocol <regressor_protocol/0::export_to_file/4>`
+
+.. only:: not latex
+
+   ``extend/3``
+   ------------
+
+   * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::extend/3>`
+
+.. only:: latex
+
+   * ``extend/3`` - :ref:`valuation_combination_protocol <valuation_combination_protocol/0::extend/3>`
+
+.. only:: not latex
+
+   ``extend/4``
+   ------------
+
+   * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::extend/4>`
+
+.. only:: latex
+
+   * ``extend/4`` - :ref:`valuation_combination_protocol <valuation_combination_protocol/0::extend/4>`
 
 .. only:: not latex
 
@@ -11557,6 +12035,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``focal_constraints/2``
+   -----------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::focal_constraints/2>`
+
+.. only:: latex
+
+   * ``focal_constraints/2`` - :ref:`valuation_protocol <valuation_protocol/0::focal_constraints/2>`
+
+.. only:: not latex
+
+   ``focal_elements/2``
+   --------------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::focal_elements/2>`
+
+.. only:: latex
+
+   * ``focal_elements/2`` - :ref:`mass_function_protocol <mass_function_protocol/0::focal_elements/2>`
+
+.. only:: not latex
+
    ``fold_diacritics/2``
    ---------------------
 
@@ -12014,11 +12514,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``frame/2``
    -----------
 
+   * :ref:`mass_function_protocol <mass_function_protocol/0::frame/2>`
    * :ref:`open_ai_event_stream <open_ai_event_stream/0::frame/2>`
 
 .. only:: latex
 
-   * ``frame/2`` - :ref:`open_ai_event_stream <open_ai_event_stream/0::frame/2>`
+   * ``frame/2`` - :ref:`mass_function_protocol <mass_function_protocol/0::frame/2>`, :ref:`open_ai_event_stream <open_ai_event_stream/0::frame/2>`
 
 .. only:: not latex
 
@@ -15054,6 +15555,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``intersection/4`` - :ref:`setp <setp/0::intersection/4>`
+
+.. only:: not latex
+
+   ``interval/3``
+   --------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::interval/3>`
+
+.. only:: latex
+
+   * ``interval/3`` - :ref:`dempster_shafer <dempster_shafer/0::interval/3>`
+
+.. only:: not latex
+
+   ``interval_dominance/3``
+   ------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::interval_dominance/3>`
+
+.. only:: latex
+
+   * ``interval_dominance/3`` - :ref:`dempster_shafer <dempster_shafer/0::interval_dominance/3>`
+
+.. only:: not latex
+
+   ``interval_dominance/4``
+   ------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::interval_dominance/4>`
+
+.. only:: latex
+
+   * ``interval_dominance/4`` - :ref:`dempster_shafer <dempster_shafer/0::interval_dominance/4>`
 
 .. only:: not latex
 
@@ -18810,6 +19344,29 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``marginalize/3``
+   -----------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::marginalize/3>`
+   * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::marginalize/3>`
+
+.. only:: latex
+
+   * ``marginalize/3`` - :ref:`dempster_shafer <dempster_shafer/0::marginalize/3>`, :ref:`valuation_combination_protocol <valuation_combination_protocol/0::marginalize/3>`
+
+.. only:: not latex
+
+   ``marginalize/4``
+   -----------------
+
+   * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::marginalize/4>`
+
+.. only:: latex
+
+   * ``marginalize/4`` - :ref:`valuation_combination_protocol <valuation_combination_protocol/0::marginalize/4>`
+
+.. only:: not latex
+
    ``mask32/1``
    ------------
 
@@ -18829,6 +19386,84 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``mask64/1`` - :ref:`hash_common_64 <hash_common_64/0::mask64/1>`
+
+.. only:: not latex
+
+   ``mass/3``
+   ----------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::mass/3>`
+   * :ref:`valuation_protocol <valuation_protocol/0::mass/3>`
+
+.. only:: latex
+
+   * ``mass/3`` - :ref:`mass_function_protocol <mass_function_protocol/0::mass/3>`, :ref:`valuation_protocol <valuation_protocol/0::mass/3>`
+
+.. only:: not latex
+
+   ``mass_from_belief/3``
+   ----------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::mass_from_belief/3>`
+
+.. only:: latex
+
+   * ``mass_from_belief/3`` - :ref:`dempster_shafer <dempster_shafer/0::mass_from_belief/3>`
+
+.. only:: not latex
+
+   ``mass_from_belief/4``
+   ----------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::mass_from_belief/4>`
+
+.. only:: latex
+
+   * ``mass_from_belief/4`` - :ref:`dempster_shafer <dempster_shafer/0::mass_from_belief/4>`
+
+.. only:: not latex
+
+   ``mass_from_commonality/3``
+   ---------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::mass_from_commonality/3>`
+
+.. only:: latex
+
+   * ``mass_from_commonality/3`` - :ref:`dempster_shafer <dempster_shafer/0::mass_from_commonality/3>`
+
+.. only:: not latex
+
+   ``mass_from_commonality/4``
+   ---------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::mass_from_commonality/4>`
+
+.. only:: latex
+
+   * ``mass_from_commonality/4`` - :ref:`dempster_shafer <dempster_shafer/0::mass_from_commonality/4>`
+
+.. only:: not latex
+
+   ``mass_function_to_valuation/4``
+   --------------------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::mass_function_to_valuation/4>`
+
+.. only:: latex
+
+   * ``mass_function_to_valuation/4`` - :ref:`valuation_protocol <valuation_protocol/0::mass_function_to_valuation/4>`
+
+.. only:: not latex
+
+   ``mass_function_to_valuation/5``
+   --------------------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::mass_function_to_valuation/5>`
+
+.. only:: latex
+
+   * ``mass_function_to_valuation/5`` - :ref:`valuation_protocol <valuation_protocol/0::mass_function_to_valuation/5>`
 
 .. only:: not latex
 
@@ -20846,6 +21481,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`graph_protocol <graph_protocol/0::new/2>`
    * :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::new/2>`
    * :ref:`java_access_protocol <java_access_protocol/0::new/2>`
+   * :ref:`join_tree_protocol <join_tree_protocol/0::new/2>`
    * :ref:`lru_cache_protocol <lru_cache_protocol/0::new/2>`
    * :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::new/2>`
    * :ref:`stn_protocol <stn_protocol/0::new/2>`
@@ -20854,7 +21490,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``new/2`` - :ref:`atms_protocol <atms_protocol/0::new/2>`, :ref:`flow_network_protocol <flow_network_protocol/0::new/2>`, :ref:`graph_protocol <graph_protocol/0::new/2>`, :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::new/2>`, :ref:`java_access_protocol <java_access_protocol/0::new/2>`, :ref:`lru_cache_protocol <lru_cache_protocol/0::new/2>`, :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::new/2>`, :ref:`stn_protocol <stn_protocol/0::new/2>`, :ref:`streamvars <streamvars/0::new/2>`, :ref:`union_find_protocol <union_find_protocol/0::new/2>`
+   * ``new/2`` - :ref:`atms_protocol <atms_protocol/0::new/2>`, :ref:`flow_network_protocol <flow_network_protocol/0::new/2>`, :ref:`graph_protocol <graph_protocol/0::new/2>`, :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::new/2>`, :ref:`java_access_protocol <java_access_protocol/0::new/2>`, :ref:`join_tree_protocol <join_tree_protocol/0::new/2>`, :ref:`lru_cache_protocol <lru_cache_protocol/0::new/2>`, :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::new/2>`, :ref:`stn_protocol <stn_protocol/0::new/2>`, :ref:`streamvars <streamvars/0::new/2>`, :ref:`union_find_protocol <union_find_protocol/0::new/2>`
 
 .. only:: not latex
 
@@ -20864,10 +21500,23 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`flow_network_protocol <flow_network_protocol/0::new/3>`
    * :ref:`graph_protocol <graph_protocol/0::new/3>`
    * :ref:`interval_protocol <interval_protocol/0::new/3>`
+   * :ref:`join_tree_protocol <join_tree_protocol/0::new/3>`
+   * :ref:`mass_function_protocol <mass_function_protocol/0::new/3>`
 
 .. only:: latex
 
-   * ``new/3`` - :ref:`flow_network_protocol <flow_network_protocol/0::new/3>`, :ref:`graph_protocol <graph_protocol/0::new/3>`, :ref:`interval_protocol <interval_protocol/0::new/3>`
+   * ``new/3`` - :ref:`flow_network_protocol <flow_network_protocol/0::new/3>`, :ref:`graph_protocol <graph_protocol/0::new/3>`, :ref:`interval_protocol <interval_protocol/0::new/3>`, :ref:`join_tree_protocol <join_tree_protocol/0::new/3>`, :ref:`mass_function_protocol <mass_function_protocol/0::new/3>`
+
+.. only:: not latex
+
+   ``new/4``
+   ---------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::new/4>`
+
+.. only:: latex
+
+   * ``new/4`` - :ref:`mass_function_protocol <mass_function_protocol/0::new/4>`
 
 .. only:: not latex
 
@@ -21274,6 +21923,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``nondominated/2``
+   ------------------
+
+   * :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0::nondominated/2>`
+
+.. only:: latex
+
+   * ``nondominated/2`` - :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0::nondominated/2>`
+
+.. only:: not latex
+
+   ``nondominated/3``
+   ------------------
+
+   * :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0::nondominated/3>`
+
+.. only:: latex
+
+   * ``nondominated/3`` - :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0::nondominated/3>`
+
+.. only:: not latex
+
    ``nonempty_subsequence/2``
    --------------------------
 
@@ -21293,6 +21964,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``nonempty_subsequences/2`` - :ref:`subsequences_protocol <subsequences_protocol/0::nonempty_subsequences/2>`
+
+.. only:: not latex
+
+   ``nonspecificity/2``
+   --------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::nonspecificity/2>`
+
+.. only:: latex
+
+   * ``nonspecificity/2`` - :ref:`dempster_shafer <dempster_shafer/0::nonspecificity/2>`
 
 .. only:: not latex
 
@@ -21379,10 +22061,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`interval_relation_set_protocol <interval_relation_set_protocol/0::normalize/2>`
    * :ref:`url(Representation) <url/1::normalize/2>`
+   * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::normalize/2>`
 
 .. only:: latex
 
-   * ``normalize/2`` - :ref:`interval_relation_set_protocol <interval_relation_set_protocol/0::normalize/2>`, :ref:`url(Representation) <url/1::normalize/2>`
+   * ``normalize/2`` - :ref:`interval_relation_set_protocol <interval_relation_set_protocol/0::normalize/2>`, :ref:`url(Representation) <url/1::normalize/2>`, :ref:`valuation_combination_protocol <valuation_combination_protocol/0::normalize/2>`
+
+.. only:: not latex
+
+   ``normalize/3``
+   ---------------
+
+   * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::normalize/3>`
+
+.. only:: latex
+
+   * ``normalize/3`` - :ref:`valuation_combination_protocol <valuation_combination_protocol/0::normalize/3>`
 
 .. only:: not latex
 
@@ -22660,6 +23354,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``operation_tolerance/3``
+   -------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::operation_tolerance/3>`
+
+.. only:: latex
+
+   * ``operation_tolerance/3`` - :ref:`dempster_shafer <dempster_shafer/0::operation_tolerance/3>`
+
+.. only:: not latex
+
+   ``operation_tolerance/4``
+   -------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::operation_tolerance/4>`
+
+.. only:: latex
+
+   * ``operation_tolerance/4`` - :ref:`dempster_shafer <dempster_shafer/0::operation_tolerance/4>`
+
+.. only:: not latex
+
    ``operation_url/4``
    -------------------
 
@@ -22702,6 +23418,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``option/3`` - :ref:`options_protocol <options_protocol/0::option/3>`
+
+.. only:: not latex
+
+   ``options/2``
+   -------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::options/2>`
+
+.. only:: latex
+
+   * ``options/2`` - :ref:`mass_function_protocol <mass_function_protocol/0::options/2>`
 
 .. only:: not latex
 
@@ -24353,6 +25080,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``pignistic/2``
+   ---------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::pignistic/2>`
+
+.. only:: latex
+
+   * ``pignistic/2`` - :ref:`dempster_shafer <dempster_shafer/0::pignistic/2>`
+
+.. only:: not latex
+
+   ``pignistic/3``
+   ---------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::pignistic/3>`
+
+.. only:: latex
+
+   * ``pignistic/3`` - :ref:`dempster_shafer <dempster_shafer/0::pignistic/3>`
+
+.. only:: not latex
+
    ``pin/0``
    ---------
 
@@ -24394,6 +25143,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``pinned/1`` - :ref:`packs_common <packs_common/0::pinned/1>`
+
+.. only:: not latex
+
+   ``plausibility/3``
+   ------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::plausibility/3>`
+
+.. only:: latex
+
+   * ``plausibility/3`` - :ref:`dempster_shafer <dempster_shafer/0::plausibility/3>`
+
+.. only:: not latex
+
+   ``plausibility_transform/2``
+   ----------------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::plausibility_transform/2>`
+
+.. only:: latex
+
+   * ``plausibility_transform/2`` - :ref:`dempster_shafer <dempster_shafer/0::plausibility_transform/2>`
 
 .. only:: not latex
 
@@ -24939,12 +25710,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------
 
    * :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::predict/4>`
+   * :ref:`evidential_classifier <evidential_classifier/0::predict/4>`
    * :ref:`knn_classifier <knn_classifier/0::predict/4>`
    * :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict/4>`
 
 .. only:: latex
 
-   * ``predict/4`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::predict/4>`, :ref:`knn_classifier <knn_classifier/0::predict/4>`, :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict/4>`
+   * ``predict/4`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::predict/4>`, :ref:`evidential_classifier <evidential_classifier/0::predict/4>`, :ref:`knn_classifier <knn_classifier/0::predict/4>`, :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict/4>`
 
 .. only:: not latex
 
@@ -24957,6 +25729,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``predict_distribution/3`` - :ref:`bayesian_ridge_regression <bayesian_ridge_regression/0::predict_distribution/3>`, :ref:`gaussian_process_regression <gaussian_process_regression/0::predict_distribution/3>`
+
+.. only:: not latex
+
+   ``predict_mass_function/3``
+   ---------------------------
+
+   * :ref:`evidential_classifier_protocol <evidential_classifier_protocol/0::predict_mass_function/3>`
+
+.. only:: latex
+
+   * ``predict_mass_function/3`` - :ref:`evidential_classifier_protocol <evidential_classifier_protocol/0::predict_mass_function/3>`
+
+.. only:: not latex
+
+   ``predict_mass_function/4``
+   ---------------------------
+
+   * :ref:`evidential_classifier_protocol <evidential_classifier_protocol/0::predict_mass_function/4>`
+
+.. only:: latex
+
+   * ``predict_mass_function/4`` - :ref:`evidential_classifier_protocol <evidential_classifier_protocol/0::predict_mass_function/4>`
 
 .. only:: not latex
 
@@ -24974,12 +25768,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``predict_probabilities/4``
    ---------------------------
 
+   * :ref:`evidential_classifier <evidential_classifier/0::predict_probabilities/4>`
    * :ref:`knn_classifier <knn_classifier/0::predict_probabilities/4>`
    * :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict_probabilities/4>`
 
 .. only:: latex
 
-   * ``predict_probabilities/4`` - :ref:`knn_classifier <knn_classifier/0::predict_probabilities/4>`, :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict_probabilities/4>`
+   * ``predict_probabilities/4`` - :ref:`evidential_classifier <evidential_classifier/0::predict_probabilities/4>`, :ref:`knn_classifier <knn_classifier/0::predict_probabilities/4>`, :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict_probabilities/4>`
 
 .. only:: not latex
 
@@ -25687,6 +26482,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``problem_response_descriptor/3`` - :ref:`open_api <open_api/0::problem_response_descriptor/3>`
+
+.. only:: not latex
+
+   ``problog_result_mass/2``
+   -------------------------
+
+   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::problog_result_mass/2>`
+
+.. only:: latex
+
+   * ``problog_result_mass/2`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::problog_result_mass/2>`
 
 .. only:: not latex
 
@@ -26437,11 +27243,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``query/3``
    -----------
 
+   * :ref:`join_tree_protocol <join_tree_protocol/0::query/3>`
    * :ref:`json_path_protocol <json_path_protocol/0::query/3>`
 
 .. only:: latex
 
-   * ``query/3`` - :ref:`json_path_protocol <json_path_protocol/0::query/3>`
+   * ``query/3`` - :ref:`join_tree_protocol <join_tree_protocol/0::query/3>`, :ref:`json_path_protocol <json_path_protocol/0::query/3>`
 
 .. only:: not latex
 
@@ -26449,10 +27256,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------
 
    * :ref:`http_client <http_client/0::query/4>`
+   * :ref:`join_tree_protocol <join_tree_protocol/0::query/4>`
 
 .. only:: latex
 
-   * ``query/4`` - :ref:`http_client <http_client/0::query/4>`
+   * ``query/4`` - :ref:`http_client <http_client/0::query/4>`, :ref:`join_tree_protocol <join_tree_protocol/0::query/4>`
 
 .. only:: not latex
 
@@ -26937,11 +27745,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``rank/3``
    ----------
 
+   * :ref:`decision_rule_protocol <decision_rule_protocol/0::rank/3>`
    * :ref:`ranker_protocol <ranker_protocol/0::rank/3>`
 
 .. only:: latex
 
-   * ``rank/3`` - :ref:`ranker_protocol <ranker_protocol/0::rank/3>`
+   * ``rank/3`` - :ref:`decision_rule_protocol <decision_rule_protocol/0::rank/3>`, :ref:`ranker_protocol <ranker_protocol/0::rank/3>`
 
 .. only:: not latex
 
@@ -29508,10 +30317,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------
 
    * :ref:`git_protocol <git_protocol/0::root/2>`
+   * :ref:`join_tree_protocol <join_tree_protocol/0::root/2>`
 
 .. only:: latex
 
-   * ``root/2`` - :ref:`git_protocol <git_protocol/0::root/2>`
+   * ``root/2`` - :ref:`git_protocol <git_protocol/0::root/2>`, :ref:`join_tree_protocol <join_tree_protocol/0::root/2>`
 
 .. only:: not latex
 
@@ -30119,6 +30929,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``sat_result_mass/2``
+   ---------------------
+
+   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::sat_result_mass/2>`
+
+.. only:: latex
+
+   * ``sat_result_mass/2`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::sat_result_mass/2>`
+
+.. only:: not latex
+
    ``save/0``
    ----------
 
@@ -30288,6 +31109,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``schema/2`` - :ref:`http_router <http_router/0::schema/2>`, :ref:`open_api_provider_protocol <open_api_provider_protocol/0::schema/2>`
+
+.. only:: not latex
+
+   ``scope/2``
+   -----------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::scope/2>`
+
+.. only:: latex
+
+   * ``scope/2`` - :ref:`valuation_protocol <valuation_protocol/0::scope/2>`
 
 .. only:: not latex
 
@@ -30853,6 +31685,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``sentence_type/2`` - :ref:`nmea_protocol <nmea_protocol/0::sentence_type/2>`
+
+.. only:: not latex
+
+   ``separators/2``
+   ----------------
+
+   * :ref:`join_tree_protocol <join_tree_protocol/0::separators/2>`
+
+.. only:: latex
+
+   * ``separators/2`` - :ref:`join_tree_protocol <join_tree_protocol/0::separators/2>`
 
 .. only:: not latex
 
@@ -31755,11 +32598,45 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``similarity/3``
    ----------------
 
+   * :ref:`evidence_distance_protocol <evidence_distance_protocol/0::similarity/3>`
    * :ref:`similarity_metric_protocol <similarity_metric_protocol/0::similarity/3>`
 
 .. only:: latex
 
-   * ``similarity/3`` - :ref:`similarity_metric_protocol <similarity_metric_protocol/0::similarity/3>`
+   * ``similarity/3`` - :ref:`evidence_distance_protocol <evidence_distance_protocol/0::similarity/3>`, :ref:`similarity_metric_protocol <similarity_metric_protocol/0::similarity/3>`
+
+.. only:: not latex
+
+   ``similarity/4``
+   ----------------
+
+   * :ref:`evidence_distance_protocol <evidence_distance_protocol/0::similarity/4>`
+
+.. only:: latex
+
+   * ``similarity/4`` - :ref:`evidence_distance_protocol <evidence_distance_protocol/0::similarity/4>`
+
+.. only:: not latex
+
+   ``simple_support/4``
+   --------------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::simple_support/4>`
+
+.. only:: latex
+
+   * ``simple_support/4`` - :ref:`mass_function_protocol <mass_function_protocol/0::simple_support/4>`
+
+.. only:: not latex
+
+   ``simple_support/5``
+   --------------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::simple_support/5>`
+
+.. only:: latex
+
+   * ``simple_support/5`` - :ref:`mass_function_protocol <mass_function_protocol/0::simple_support/5>`
 
 .. only:: not latex
 
@@ -33109,6 +33986,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``strife/2``
+   ------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::strife/2>`
+
+.. only:: latex
+
+   * ``strife/2`` - :ref:`dempster_shafer <dempster_shafer/0::strife/2>`
+
+.. only:: not latex
+
    ``string_chars/2``
    ------------------
 
@@ -33603,6 +34491,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``sum_of_squares/2`` - :ref:`statisticsp <statisticsp/0::sum_of_squares/2>`
+
+.. only:: not latex
+
+   ``summarize/3``
+   ---------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::summarize/3>`
+
+.. only:: latex
+
+   * ``summarize/3`` - :ref:`dempster_shafer <dempster_shafer/0::summarize/3>`
 
 .. only:: not latex
 
@@ -34823,6 +35722,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``total_uncertainty/2``
+   -----------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::total_uncertainty/2>`
+
+.. only:: latex
+
+   * ``total_uncertainty/2`` - :ref:`dempster_shafer <dempster_shafer/0::total_uncertainty/2>`
+
+.. only:: not latex
+
    ``totp/5``
    ----------
 
@@ -35896,6 +36806,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``vacuous/2``
+   -------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::vacuous/2>`
+
+.. only:: latex
+
+   * ``vacuous/2`` - :ref:`mass_function_protocol <mass_function_protocol/0::vacuous/2>`
+
+.. only:: not latex
+
+   ``vacuous/3``
+   -------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::vacuous/3>`
+
+.. only:: latex
+
+   * ``vacuous/3`` - :ref:`mass_function_protocol <mass_function_protocol/0::vacuous/3>`
+
+.. only:: not latex
+
+   ``vacuous_extension/3``
+   -----------------------
+
+   * :ref:`dempster_shafer <dempster_shafer/0::vacuous_extension/3>`
+
+.. only:: latex
+
+   * ``vacuous_extension/3`` - :ref:`dempster_shafer <dempster_shafer/0::vacuous_extension/3>`
+
+.. only:: not latex
+
    ``valid/0``
    -----------
 
@@ -36212,6 +37155,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``valid_join_tree/1``
+   ---------------------
+
+   * :ref:`join_tree_protocol <join_tree_protocol/0::valid_join_tree/1>`
+
+.. only:: latex
+
+   * ``valid_join_tree/1`` - :ref:`join_tree_protocol <join_tree_protocol/0::valid_join_tree/1>`
+
+.. only:: not latex
+
    ``valid_map_dispatch/1``
    ------------------------
 
@@ -36220,6 +37174,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``valid_map_dispatch/1`` - :ref:`ccsds_tc_services <ccsds_tc_services/0::valid_map_dispatch/1>`
+
+.. only:: not latex
+
+   ``valid_mass_function/1``
+   -------------------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::valid_mass_function/1>`
+
+.. only:: latex
+
+   * ``valid_mass_function/1`` - :ref:`mass_function_protocol <mass_function_protocol/0::valid_mass_function/1>`
+
+.. only:: not latex
+
+   ``valid_mass_function/2``
+   -------------------------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::valid_mass_function/2>`
+
+.. only:: latex
+
+   * ``valid_mass_function/2`` - :ref:`mass_function_protocol <mass_function_protocol/0::valid_mass_function/2>`
 
 .. only:: not latex
 
@@ -36453,6 +37429,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``valid_until_date/1`` - :ref:`application_protocol <application_protocol/0::valid_until_date/1>`
+
+.. only:: not latex
+
+   ``valid_valuation/1``
+   ---------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::valid_valuation/1>`
+
+.. only:: latex
+
+   * ``valid_valuation/1`` - :ref:`valuation_protocol <valuation_protocol/0::valid_valuation/1>`
+
+.. only:: not latex
+
+   ``valid_valuation/2``
+   ---------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::valid_valuation/2>`
+
+.. only:: latex
+
+   * ``valid_valuation/2`` - :ref:`valuation_protocol <valuation_protocol/0::valid_valuation/2>`
 
 .. only:: not latex
 
@@ -36786,6 +37784,50 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``valids/2`` - :ref:`validated <validated/0::valids/2>`
+
+.. only:: not latex
+
+   ``valuation_new/4``
+   -------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::valuation_new/4>`
+
+.. only:: latex
+
+   * ``valuation_new/4`` - :ref:`valuation_protocol <valuation_protocol/0::valuation_new/4>`
+
+.. only:: not latex
+
+   ``valuation_new/5``
+   -------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::valuation_new/5>`
+
+.. only:: latex
+
+   * ``valuation_new/5`` - :ref:`valuation_protocol <valuation_protocol/0::valuation_new/5>`
+
+.. only:: not latex
+
+   ``valuation_to_mass_function/2``
+   --------------------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::valuation_to_mass_function/2>`
+
+.. only:: latex
+
+   * ``valuation_to_mass_function/2`` - :ref:`valuation_protocol <valuation_protocol/0::valuation_to_mass_function/2>`
+
+.. only:: not latex
+
+   ``valuation_to_mass_function/3``
+   --------------------------------
+
+   * :ref:`valuation_protocol <valuation_protocol/0::valuation_to_mass_function/3>`
+
+.. only:: latex
+
+   * ``valuation_to_mass_function/3`` - :ref:`valuation_protocol <valuation_protocol/0::valuation_to_mass_function/3>`
 
 .. only:: not latex
 
@@ -37577,6 +38619,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``wmc_result_support/4``
+   ------------------------
+
+   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::wmc_result_support/4>`
+
+.. only:: latex
+
+   * ``wmc_result_support/4`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::wmc_result_support/4>`
+
+.. only:: not latex
+
    ``wmc_statement/2``
    -------------------
 
@@ -37651,6 +38704,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``working_tree_status/2`` - :ref:`git_protocol <git_protocol/0::working_tree_status/2>`
+
+.. only:: not latex
+
+   ``world/2``
+   -----------
+
+   * :ref:`mass_function_protocol <mass_function_protocol/0::world/2>`
+
+.. only:: latex
+
+   * ``world/2`` - :ref:`mass_function_protocol <mass_function_protocol/0::world/2>`
 
 .. only:: not latex
 

@@ -1,0 +1,61 @@
+.. index:: single: evidential_knn_classifier
+.. _evidential_knn_classifier/0:
+
+.. rst-class:: right
+
+**object**
+
+``evidential_knn_classifier``
+=============================
+
+Evidential adapter for the existing knn_classifier, converting its probability output into a Bayesian mass function.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_classifiers(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`evidential_classifier_protocol <evidential_classifier_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`probabilistic_classifier_common <probabilistic_classifier_common/0>`
+| **Uses:**
+|    :ref:`dempster_shafer <dempster_shafer/0>`
+|    :ref:`knn_classifier <knn_classifier/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`classifier_protocol/0::check_classifier/1`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`classifier_protocol/0::classifier_options/2`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`classifier_protocol/0::diagnostic/2`  :ref:`classifier_protocol/0::diagnostics/2`  :ref:`classifier_protocol/0::export_to_clauses/4`  :ref:`classifier_protocol/0::export_to_file/4`  :ref:`classifier_protocol/0::learn/2`  :ref:`classifier_protocol/0::learn/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`classifier_protocol/0::predict/3`  :ref:`evidential_classifier_protocol/0::predict_mass_function/3`  :ref:`evidential_classifier_protocol/0::predict_mass_function/4`  :ref:`probabilistic_classifier_protocol/0::predict_probabilities/3`  :ref:`classifier_protocol/0::print_classifier/1`  :ref:`classifier_protocol/0::valid_classifier/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

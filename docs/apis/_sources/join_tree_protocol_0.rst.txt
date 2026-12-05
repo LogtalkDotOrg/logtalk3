@@ -1,0 +1,306 @@
+.. index:: single: join_tree_protocol
+.. _join_tree_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``join_tree_protocol``
+======================
+
+Protocol for functional Dempster-Shafer join-tree construction, calibration, and queries.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: new/2
+.. _join_tree_protocol/0::new/2:
+
+``new/2``
+^^^^^^^^^
+
+Builds an immutable join tree from valuations using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(Valuations,JoinTree)``
+| **Mode and number of proofs:**
+|    ``new(+list(valuation),-join_tree)`` - ``one_or_error``
+
+
+------------
+
+.. index:: new/3
+.. _join_tree_protocol/0::new/3:
+
+``new/3``
+^^^^^^^^^
+
+Builds an immutable join tree using the given elimination and bound options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(Valuations,JoinTree,Options)``
+| **Mode and number of proofs:**
+|    ``new(+list(valuation),-join_tree,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: check_join_tree/1
+.. _join_tree_protocol/0::check_join_tree/1:
+
+``check_join_tree/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+Checks clique, separator, and running-intersection invariants.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_join_tree(JoinTree)``
+| **Mode and number of proofs:**
+|    ``check_join_tree(@join_tree)`` - ``one_or_error``
+
+
+------------
+
+.. index:: valid_join_tree/1
+.. _join_tree_protocol/0::valid_join_tree/1:
+
+``valid_join_tree/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+True when the tree satisfies all structural invariants.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_join_tree(JoinTree)``
+| **Mode and number of proofs:**
+|    ``valid_join_tree(@join_tree)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: root/2
+.. _join_tree_protocol/0::root/2:
+
+``root/2``
+^^^^^^^^^^
+
+Returns the stable root clique identifier.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``root(JoinTree,Root)``
+| **Mode and number of proofs:**
+|    ``root(+join_tree,-ground)`` - ``one_or_error``
+
+
+------------
+
+.. index:: cliques/2
+.. _join_tree_protocol/0::cliques/2:
+
+``cliques/2``
+^^^^^^^^^^^^^
+
+Returns canonical clique-valuation pairs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``cliques(JoinTree,Cliques)``
+| **Mode and number of proofs:**
+|    ``cliques(+join_tree,-list(pair))`` - ``one_or_error``
+
+
+------------
+
+.. index:: separators/2
+.. _join_tree_protocol/0::separators/2:
+
+``separators/2``
+^^^^^^^^^^^^^^^^
+
+Returns canonical directed or undirected separator descriptors.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``separators(JoinTree,Separators)``
+| **Mode and number of proofs:**
+|    ``separators(+join_tree,-list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: calibrate/2
+.. _join_tree_protocol/0::calibrate/2:
+
+``calibrate/2``
+^^^^^^^^^^^^^^^
+
+Runs functional collect/distribute message passing using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``calibrate(JoinTree,Calibrated)``
+| **Mode and number of proofs:**
+|    ``calibrate(+join_tree,-join_tree)`` - ``one_or_error``
+
+
+------------
+
+.. index:: calibrate/3
+.. _join_tree_protocol/0::calibrate/3:
+
+``calibrate/3``
+^^^^^^^^^^^^^^^
+
+Calibrates a join tree using the given rule and numeric options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``calibrate(JoinTree,Calibrated,Options)``
+| **Mode and number of proofs:**
+|    ``calibrate(+join_tree,-join_tree,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: query/3
+.. _join_tree_protocol/0::query/3:
+
+``query/3``
+^^^^^^^^^^^
+
+Returns the exact calibrated marginal on a covered scope.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``query(JoinTree,Scope,Marginal)``
+| **Mode and number of proofs:**
+|    ``query(+join_tree,+list(atom),-valuation)`` - ``one_or_error``
+
+
+------------
+
+.. index:: query/4
+.. _join_tree_protocol/0::query/4:
+
+``query/4``
+^^^^^^^^^^^
+
+Returns a calibrated marginal using finalization and approximation options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``query(JoinTree,Scope,Marginal,Options)``
+| **Mode and number of proofs:**
+|    ``query(+join_tree,+list(atom),-valuation,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: diagnostics/2
+.. _join_tree_protocol/0::diagnostics/2:
+
+``diagnostics/2``
+^^^^^^^^^^^^^^^^^
+
+Returns immutable structural and message-growth diagnostics.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``diagnostics(JoinTree,Diagnostics)``
+| **Mode and number of proofs:**
+|    ``diagnostics(+join_tree,-list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: diagnostic/2
+.. _join_tree_protocol/0::diagnostic/2:
+
+``diagnostic/2``
+^^^^^^^^^^^^^^^^
+
+Enumerates individual join-tree diagnostics.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``diagnostic(JoinTree,Diagnostic)``
+| **Mode and number of proofs:**
+|    ``diagnostic(+join_tree,?compound)`` - ``zero_or_more``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`valuation_protocol <valuation_protocol/0>`, :ref:`valuation_combination_protocol <valuation_combination_protocol/0>`
+

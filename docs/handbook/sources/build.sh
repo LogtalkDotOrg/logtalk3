@@ -140,6 +140,11 @@ sed '1,19d' ../../../library/datalog/NOTES.md | pandoc -f gfm -t rst -o librarie
 sed '1,19d' ../../../library/dates/NOTES.md | pandoc -f gfm -t rst -o libraries/dates.rst
 sed '1,19d' ../../../library/dates_tz/NOTES.md | pandoc -f gfm -t rst -o libraries/dates_tz.rst
 sed '1,19d' ../../../library/dbscan_clusterer/NOTES.md | pandoc -f gfm -t rst -o libraries/dbscan_clusterer.rst
+sed '1,19d' ../../../library/dempster_shafer/NOTES.md | pandoc -f gfm -t rst -o libraries/dempster_shafer.rst
+sed '1,19d' ../../../library/dempster_shafer_classifiers/NOTES.md | pandoc -f gfm -t rst -o libraries/dempster_shafer_classifiers.rst
+sed '1,19d' ../../../library/dempster_shafer_symbolic_adapters/NOTES.md | pandoc -f gfm -t rst -o libraries/dempster_shafer_symbolic_adapters.rst
+sed '1,19d' ../../../library/dempster_shafer_valuation_networks/NOTES.md | pandoc -f gfm -t rst -o libraries/dempster_shafer_valuation_networks.rst
+sed '1,19d' ../../../library/dempster_shafer_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/dempster_shafer_protocols.rst
 sed '1,19d' ../../../library/dependents/NOTES.md | pandoc -f gfm -t rst -o libraries/dependents.rst
 sed '1,19d' ../../../library/deques/NOTES.md | pandoc -f gfm -t rst -o libraries/deques.rst
 sed '1,19d' ../../../library/derangements/NOTES.md | pandoc -f gfm -t rst -o libraries/derangements.rst

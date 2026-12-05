@@ -1,0 +1,68 @@
+.. index:: single: dempster_shafer_join_tree
+.. _dempster_shafer_join_tree/0:
+
+.. rst-class:: right
+
+**object**
+
+``dempster_shafer_join_tree``
+=============================
+
+Immutable Dempster-Shafer join trees using unnormalized conjunctive local message passing.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_valuation_networks(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`join_tree_protocol <join_tree_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`dempster_shafer_valuation <dempster_shafer_valuation/0>`
+|    :ref:`list <list/0>`
+|    :ref:`set <set/0>`
+|    :ref:`unweighted_undirected_graph(Dictionary) <unweighted_undirected_graph/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`join_tree_protocol/0::calibrate/2`  :ref:`join_tree_protocol/0::calibrate/3`  :ref:`join_tree_protocol/0::check_join_tree/1`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`join_tree_protocol/0::cliques/2`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`join_tree_protocol/0::diagnostic/2`  :ref:`join_tree_protocol/0::diagnostics/2`  :ref:`join_tree_protocol/0::new/2`  :ref:`join_tree_protocol/0::new/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`join_tree_protocol/0::query/3`  :ref:`join_tree_protocol/0::query/4`  :ref:`join_tree_protocol/0::root/2`  :ref:`join_tree_protocol/0::separators/2`  :ref:`join_tree_protocol/0::valid_join_tree/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`valuation_protocol <valuation_protocol/0>`, :ref:`valuation_combination_protocol <valuation_combination_protocol/0>`, :ref:`dempster_shafer_valuation <dempster_shafer_valuation/0>`
+

@@ -1,0 +1,85 @@
+.. index:: single: combination_rule_common
+.. _combination_rule_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``combination_rule_common``
+===========================
+
+Shared option processing and list combination support for combination rules.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Implements:**
+|    ``public`` :ref:`combination_rule_protocol <combination_rule_protocol/0>`
+| **Extends:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`combination_rule_protocol/0::combine/3`  :ref:`combination_rule_protocol/0::combine/4`  :ref:`combination_rule_protocol/0::combine_all/2`  :ref:`combination_rule_protocol/0::combine_all/3`  :ref:`combination_rule_protocol/0::conflict/3`  :ref:`combination_rule_protocol/0::conflict/4`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: check_combination_input/2
+.. _combination_rule_common/0::check_combination_input/2:
+
+``check_combination_input/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks one mass function accepted by the importing combination rule.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_combination_input(MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``check_combination_input(+mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    The mass function is invalid:
+|        ``domain_error(mass_function,MassFunction)``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -90,6 +90,11 @@ directory in the ``NOTES.md`` file.
    dates
    dates_tz
    dbscan_clusterer
+   dempster_shafer
+   dempster_shafer_classifiers
+   dempster_shafer_symbolic_adapters
+   dempster_shafer_valuation_networks
+   dempster_shafer_protocols
    dependents
    deques
    derangements

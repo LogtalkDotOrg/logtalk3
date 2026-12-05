@@ -1,0 +1,84 @@
+.. index:: single: dempster_shafer_sat_adapter
+.. _dempster_shafer_sat_adapter/0:
+
+.. rst-class:: right
+
+**object**
+
+``dempster_shafer_sat_adapter``
+===============================
+
+Dempster-Shafer adapter for collected SAT witnesses.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_symbolic_adapters(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`dempster_shafer <dempster_shafer/0>`
+|    :ref:`sat <sat/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: sat_result_mass/2
+.. _dempster_shafer_sat_adapter/0::sat_result_mass/2:
+
+``sat_result_mass/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Converts a collected SAT witness into a categorical mass function whose focal set contains the true literals.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sat_result_mass(Result,MassFunction)``
+| **Mode and number of proofs:**
+|    ``sat_result_mass(+compound,-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Result`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Result`` is not a valid collected SAT result:
+|        ``domain_error(sat_result,Result)``
+|    The result has no witness or contains an invalid literal:
+|        ``domain_error(sat_witness,Result)``
+|    The constructed focal set is invalid as a mass function:
+|        ``domain_error(mass_function,Term)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

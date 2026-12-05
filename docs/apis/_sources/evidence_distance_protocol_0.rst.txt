@@ -1,0 +1,179 @@
+.. index:: single: evidence_distance_protocol
+.. _evidence_distance_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``evidence_distance_protocol``
+==============================
+
+Protocol for distances and similarities between mass functions.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: distance/3
+.. _evidence_distance_protocol/0::distance/3:
+
+``distance/3``
+^^^^^^^^^^^^^^
+
+Computes distance using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``distance(MassFunction1,MassFunction2,Distance)``
+| **Mode and number of proofs:**
+|    ``distance(+mass_function,+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An operand is insufficiently instantiated:
+|        ``instantiation_error``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+|    The operands use different frames:
+|        ``consistency_error(mass_function_frame,Frame1,Frame2)``
+|    Floating-point distance computation produces an invalid value:
+|        ``domain_error(evidence_distance,Value)``
+
+
+------------
+
+.. index:: distance/4
+.. _evidence_distance_protocol/0::distance/4:
+
+``distance/4``
+^^^^^^^^^^^^^^
+
+Computes distance using tolerance and alignment options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``distance(MassFunction1,MassFunction2,Distance,Options)``
+| **Mode and number of proofs:**
+|    ``distance(+mass_function,+mass_function,-number,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is not a list:
+|        ``type_error(list,Options)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+|    The operands use different frames:
+|        ``consistency_error(mass_function_frame,Frame1,Frame2)``
+|    The computed distance is invalid:
+|        ``domain_error(evidence_distance,Value)``
+
+
+------------
+
+.. index:: similarity/3
+.. _evidence_distance_protocol/0::similarity/3:
+
+``similarity/3``
+^^^^^^^^^^^^^^^^
+
+Computes normalized similarity using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``similarity(MassFunction1,MassFunction2,Similarity)``
+| **Mode and number of proofs:**
+|    ``similarity(+mass_function,+mass_function,-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An operand is insufficiently instantiated:
+|        ``instantiation_error``
+|    An operand or frame is invalid:
+|        ``domain_error(mass_function,Term)``
+
+
+------------
+
+.. index:: similarity/4
+.. _evidence_distance_protocol/0::similarity/4:
+
+``similarity/4``
+^^^^^^^^^^^^^^^^
+
+Computes normalized similarity using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``similarity(MassFunction1,MassFunction2,Similarity,Options)``
+| **Mode and number of proofs:**
+|    ``similarity(+mass_function,+mass_function,-number,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    An operand is not a valid mass function:
+|        ``domain_error(mass_function,MassFunction)``
+|    The operands use different frames:
+|        ``consistency_error(mass_function_frame,Frame1,Frame2)``
+|    The computed distance is invalid:
+|        ``domain_error(evidence_distance,Value)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`mass_function_protocol <mass_function_protocol/0>`, :ref:`combination_rule_protocol <combination_rule_protocol/0>`
+

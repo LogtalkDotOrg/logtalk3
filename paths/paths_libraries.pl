@@ -94,6 +94,11 @@ logtalk_library_path(datalog, library('datalog/')).
 logtalk_library_path(dates, library('dates/')).
 logtalk_library_path(dates_tz, library('dates_tz/')).
 logtalk_library_path(dbscan_clusterer, library('dbscan_clusterer/')).
+logtalk_library_path(dempster_shafer, library('dempster_shafer/')).
+logtalk_library_path(dempster_shafer_classifiers, library('dempster_shafer_classifiers/')).
+logtalk_library_path(dempster_shafer_symbolic_adapters, library('dempster_shafer_symbolic_adapters/')).
+logtalk_library_path(dempster_shafer_valuation_networks, library('dempster_shafer_valuation_networks/')).
+logtalk_library_path(dempster_shafer_protocols, library('dempster_shafer_protocols/')).
 logtalk_library_path(dependents, library('dependents/')).
 logtalk_library_path(deques, library('deques/')).
 logtalk_library_path(derangements, library('derangements/')).

@@ -71,8 +71,11 @@ Library groups
 - System and external integration: ``crontab``, ``git``, ``java``,
   ``os``, and ``sockets``.
 - Logic and symbolic computing: ``asp``, ``atms``, ``datalog``,
-  ``jtms``, ``max_sat``, ``minizinc``, ``omt``, ``problog``, ``sat``,
-  ``smt``, ``souffle``, ``tptp``, and ``wmc``.
+  ``dempster_shafer_protocols``, ``dempster_shafer``,
+  ``dempster_shafer_symbolic_adapters``,
+  ``dempster_shafer_valuation_networks``, ``jtms``, ``max_sat``,
+  ``minizinc``, ``omt``, ``problog``, ``sat``, ``smt``, ``souffle``,
+  ``tptp``, and ``wmc``.
 - Security and integrity: ``block_ciphers``, ``cmac``, ``crypto``,
   ``hashes``, ``hmac``, ``jwt``, ``otp``, and ``paseto``.
 - Randomness: ``arbitrary``, ``mutations``, and ``random``.
@@ -92,13 +95,13 @@ Library groups
 - Machine learning:
 
   - Classification: ``classification_protocols``,
-    ``adaptive_boosting_classifier``, ``c45_classifier``,
-    ``gradient_boosting_classifier``, ``kernel_svm_classifier``,
-    ``knn_classifier``, ``lda_classifier``, ``linear_svm_classifier``,
-    ``logistic_regression_classifier``, ``mlp_classifier``,
-    ``naive_bayes_classifier``, ``nearest_centroid_classifier``,
-    ``qda_classifier``, ``random_forest_classifier``, and
-    ``sgd_classifier``.
+    ``dempster_shafer_classifiers``, ``adaptive_boosting_classifier``,
+    ``c45_classifier``, ``gradient_boosting_classifier``,
+    ``kernel_svm_classifier``, ``knn_classifier``, ``lda_classifier``,
+    ``linear_svm_classifier``, ``logistic_regression_classifier``,
+    ``mlp_classifier``, ``naive_bayes_classifier``,
+    ``nearest_centroid_classifier``, ``qda_classifier``,
+    ``random_forest_classifier``, and ``sgd_classifier``.
   - Anomaly detection: ``anomaly_detection_protocols``,
     ``cusum_anomaly_detector``, ``ewma_anomaly_detector``,
     ``iqr_anomaly_detector``, ``isolation_forest_anomaly_detector``,

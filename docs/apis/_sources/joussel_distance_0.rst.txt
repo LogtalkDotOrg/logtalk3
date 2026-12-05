@@ -1,0 +1,62 @@
+.. index:: single: joussel_distance
+.. _joussel_distance/0:
+
+.. rst-class:: right
+
+**object**
+
+``joussel_distance``
+====================
+
+Jousselme-style mass-function distance using Jaccard focal-set overlap.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`evidence_distance_protocol <evidence_distance_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`dempster_shafer <dempster_shafer/0>`
+|    :ref:`list <list/0>`
+|    :ref:`set <set/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`evidence_distance_protocol/0::distance/3`  :ref:`evidence_distance_protocol/0::distance/4`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`evidence_distance_protocol/0::similarity/3`  :ref:`evidence_distance_protocol/0::similarity/4`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

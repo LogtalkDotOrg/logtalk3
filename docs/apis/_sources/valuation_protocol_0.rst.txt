@@ -1,0 +1,325 @@
+.. index:: single: valuation_protocol
+.. _valuation_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``valuation_protocol``
+======================
+
+Protocol for opaque multi-variable Dempster-Shafer valuations.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: valuation_new/4
+.. _valuation_protocol/0::valuation_new/4:
+
+``valuation_new/4``
+^^^^^^^^^^^^^^^^^^^
+
+Constructs a valuation from a scope, variable domains, and ``Constraint-Mass`` focal pairs using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valuation_new(Scope,Domains,FocalConstraints,Valuation)``
+| **Mode and number of proofs:**
+|    ``valuation_new(+list(atom),+list(pair),+list(pair),-valuation)`` - ``one_or_error``
+
+
+------------
+
+.. index:: valuation_new/5
+.. _valuation_protocol/0::valuation_new/5:
+
+``valuation_new/5``
+^^^^^^^^^^^^^^^^^^^
+
+Constructs a valuation using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valuation_new(Scope,Domains,FocalConstraints,Valuation,Options)``
+| **Mode and number of proofs:**
+|    ``valuation_new(+list(atom),+list(pair),+list(pair),-valuation,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: check_valuation/1
+.. _valuation_protocol/0::check_valuation/1:
+
+``check_valuation/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+Checks a valuation and throws an exception when it is malformed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_valuation(Valuation)``
+| **Mode and number of proofs:**
+|    ``check_valuation(@valuation)`` - ``one_or_error``
+
+
+------------
+
+.. index:: check_valuation/2
+.. _valuation_protocol/0::check_valuation/2:
+
+``check_valuation/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Checks a valuation using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_valuation(Valuation,Options)``
+| **Mode and number of proofs:**
+|    ``check_valuation(@valuation,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: valid_valuation/1
+.. _valuation_protocol/0::valid_valuation/1:
+
+``valid_valuation/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+True when a term is a valid valuation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_valuation(Valuation)``
+| **Mode and number of proofs:**
+|    ``valid_valuation(@valuation)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: valid_valuation/2
+.. _valuation_protocol/0::valid_valuation/2:
+
+``valid_valuation/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+True when a term is valid under the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_valuation(Valuation,Options)``
+| **Mode and number of proofs:**
+|    ``valid_valuation(@valuation,+list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: scope/2
+.. _valuation_protocol/0::scope/2:
+
+``scope/2``
+^^^^^^^^^^^
+
+Returns the canonical valuation scope.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``scope(Valuation,Scope)``
+| **Mode and number of proofs:**
+|    ``scope(+valuation,-list(atom))`` - ``one_or_error``
+
+
+------------
+
+.. index:: domains/2
+.. _valuation_protocol/0::domains/2:
+
+``domains/2``
+^^^^^^^^^^^^^
+
+Returns the canonical variable-domain pairs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``domains(Valuation,Domains)``
+| **Mode and number of proofs:**
+|    ``domains(+valuation,-list(pair))`` - ``one_or_error``
+
+
+------------
+
+.. index:: focal_constraints/2
+.. _valuation_protocol/0::focal_constraints/2:
+
+``focal_constraints/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the canonical ``Constraint-Mass`` pairs without expanding their Cartesian assignments.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``focal_constraints(Valuation,FocalConstraints)``
+| **Mode and number of proofs:**
+|    ``focal_constraints(+valuation,-list(pair))`` - ``one_or_error``
+
+
+------------
+
+.. index:: mass/3
+.. _valuation_protocol/0::mass/3:
+
+``mass/3``
+^^^^^^^^^^
+
+Returns the mass of a canonical product constraint, or zero when it is not focal.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mass(Valuation,Constraint,Mass)``
+| **Mode and number of proofs:**
+|    ``mass(+valuation,+list(pair),-number)`` - ``one_or_error``
+
+
+------------
+
+.. index:: valuation_to_mass_function/2
+.. _valuation_protocol/0::valuation_to_mass_function/2:
+
+``valuation_to_mass_function/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Expands a bounded local valuation into an ordinary mass function using ground assignment hypotheses.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valuation_to_mass_function(Valuation,MassFunction)``
+| **Mode and number of proofs:**
+|    ``valuation_to_mass_function(+valuation,-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: valuation_to_mass_function/3
+.. _valuation_protocol/0::valuation_to_mass_function/3:
+
+``valuation_to_mass_function/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Expands a bounded valuation using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valuation_to_mass_function(Valuation,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``valuation_to_mass_function(+valuation,-mass_function,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: mass_function_to_valuation/4
+.. _valuation_protocol/0::mass_function_to_valuation/4:
+
+``mass_function_to_valuation/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Imports an ordinary assignment-frame mass function into a valuation with the supplied scope and domains.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mass_function_to_valuation(MassFunction,Scope,Domains,Valuation)``
+| **Mode and number of proofs:**
+|    ``mass_function_to_valuation(+mass_function,+list(atom),+list(pair),-valuation)`` - ``one_or_error``
+
+
+------------
+
+.. index:: mass_function_to_valuation/5
+.. _valuation_protocol/0::mass_function_to_valuation/5:
+
+``mass_function_to_valuation/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Imports an ordinary mass function using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mass_function_to_valuation(MassFunction,Scope,Domains,Valuation,Options)``
+| **Mode and number of proofs:**
+|    ``mass_function_to_valuation(+mass_function,+list(atom),+list(pair),-valuation,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`valuation_combination_protocol <valuation_combination_protocol/0>`, :ref:`join_tree_protocol <join_tree_protocol/0>`, :ref:`mass_function_protocol <mass_function_protocol/0>`
+

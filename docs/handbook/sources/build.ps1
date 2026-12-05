@@ -140,6 +140,11 @@ Foreach-Object {
 (Get-Content ../../../library/dates/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dates.rst
 (Get-Content ../../../library/dates_tz/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dates_tz.rst
 (Get-Content ../../../library/dbscan_clusterer/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dbscan_clusterer.rst
+(Get-Content ../../../library/dempster_shafer/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dempster_shafer.rst
+(Get-Content ../../../library/dempster_shafer_classifiers/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dempster_shafer_classifiers.rst
+(Get-Content ../../../library/dempster_shafer_symbolic_adapters/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dempster_shafer_symbolic_adapters.rst
+(Get-Content ../../../library/dempster_shafer_valuation_networks/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dempster_shafer_valuation_networks.rst
+(Get-Content ../../../library/dempster_shafer_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dempster_shafer_protocols.rst
 (Get-Content ../../../library/dependents/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dependents.rst
 (Get-Content ../../../library/deques/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/deques.rst
 (Get-Content ../../../library/derangements/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/derangements.rst

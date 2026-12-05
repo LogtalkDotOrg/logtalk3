@@ -1,0 +1,439 @@
+.. index:: single: mass_function_protocol
+.. _mass_function_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``mass_function_protocol``
+==========================
+
+Protocol for constructing and accessing opaque Dempster-Shafer mass functions.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: new/3
+.. _mass_function_protocol/0::new/3:
+
+``new/3``
+^^^^^^^^^
+
+Constructs a closed-world mass function from a frame and a list of ``FocalSet-Mass`` pairs using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(Frame,FocalElements,MassFunction)``
+| **Mode and number of proofs:**
+|    ``new(+list(ground),+list(pair),-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: new/4
+.. _mass_function_protocol/0::new/4:
+
+``new/4``
+^^^^^^^^^
+
+Constructs a mass function from a frame and a list of ``FocalSet-Mass`` pairs using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(Frame,FocalElements,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``new(+list(ground),+list(pair),-mass_function,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: vacuous/2
+.. _mass_function_protocol/0::vacuous/2:
+
+``vacuous/2``
+^^^^^^^^^^^^^
+
+Constructs a vacuous mass function that assigns all mass to the frame.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``vacuous(Frame,MassFunction)``
+| **Mode and number of proofs:**
+|    ``vacuous(+list(ground),-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: vacuous/3
+.. _mass_function_protocol/0::vacuous/3:
+
+``vacuous/3``
+^^^^^^^^^^^^^
+
+Constructs a vacuous mass function using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``vacuous(Frame,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``vacuous(+list(ground),-mass_function,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: simple_support/4
+.. _mass_function_protocol/0::simple_support/4:
+
+``simple_support/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Constructs a simple-support mass function assigning ``Support`` to the given focal set and the remainder to the frame.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``simple_support(FocalSet,Support,Frame,MassFunction)``
+| **Mode and number of proofs:**
+|    ``simple_support(+list(ground),+number,+list(ground),-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: simple_support/5
+.. _mass_function_protocol/0::simple_support/5:
+
+``simple_support/5``
+^^^^^^^^^^^^^^^^^^^^
+
+Constructs a simple-support mass function using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``simple_support(FocalSet,Support,Frame,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``simple_support(+list(ground),+number,+list(ground),-mass_function,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: bayesian/2
+.. _mass_function_protocol/0::bayesian/2:
+
+``bayesian/2``
+^^^^^^^^^^^^^^
+
+Constructs a Bayesian mass function from ``Hypothesis-Mass`` pairs using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bayesian(Probabilities,MassFunction)``
+| **Mode and number of proofs:**
+|    ``bayesian(+list(pair),-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: bayesian/3
+.. _mass_function_protocol/0::bayesian/3:
+
+``bayesian/3``
+^^^^^^^^^^^^^^
+
+Constructs a Bayesian mass function from ``Hypothesis-Mass`` pairs using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bayesian(Probabilities,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``bayesian(+list(pair),-mass_function,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: categorical/3
+.. _mass_function_protocol/0::categorical/3:
+
+``categorical/3``
+^^^^^^^^^^^^^^^^^
+
+Constructs a mass function assigning all mass to a singleton hypothesis.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``categorical(Hypothesis,Frame,MassFunction)``
+| **Mode and number of proofs:**
+|    ``categorical(+ground,+list(ground),-mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: categorical/4
+.. _mass_function_protocol/0::categorical/4:
+
+``categorical/4``
+^^^^^^^^^^^^^^^^^
+
+Constructs a categorical mass function using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``categorical(Hypothesis,Frame,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``categorical(+ground,+list(ground),-mass_function,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: check_mass_function/1
+.. _mass_function_protocol/0::check_mass_function/1:
+
+``check_mass_function/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks that a term is a valid mass function and throws an exception otherwise.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_mass_function(MassFunction)``
+| **Mode and number of proofs:**
+|    ``check_mass_function(@mass_function)`` - ``one_or_error``
+
+
+------------
+
+.. index:: check_mass_function/2
+.. _mass_function_protocol/0::check_mass_function/2:
+
+``check_mass_function/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks that a term is a valid mass function using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_mass_function(MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``check_mass_function(@mass_function,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: valid_mass_function/1
+.. _mass_function_protocol/0::valid_mass_function/1:
+
+``valid_mass_function/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+True when the term is a valid mass function.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_mass_function(MassFunction)``
+| **Mode and number of proofs:**
+|    ``valid_mass_function(@mass_function)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: valid_mass_function/2
+.. _mass_function_protocol/0::valid_mass_function/2:
+
+``valid_mass_function/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+True when the term is a valid mass function under the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_mass_function(MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``valid_mass_function(@mass_function,+list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: frame/2
+.. _mass_function_protocol/0::frame/2:
+
+``frame/2``
+^^^^^^^^^^^
+
+Returns the canonical frame of discernment.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``frame(MassFunction,Frame)``
+| **Mode and number of proofs:**
+|    ``frame(+mass_function,-list(ground))`` - ``one_or_error``
+
+
+------------
+
+.. index:: focal_elements/2
+.. _mass_function_protocol/0::focal_elements/2:
+
+``focal_elements/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Returns the canonical sorted list of ``FocalSet-Mass`` pairs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``focal_elements(MassFunction,FocalElements)``
+| **Mode and number of proofs:**
+|    ``focal_elements(+mass_function,-list(pair))`` - ``one_or_error``
+
+
+------------
+
+.. index:: mass/3
+.. _mass_function_protocol/0::mass/3:
+
+``mass/3``
+^^^^^^^^^^
+
+Returns the mass of a subset, or zero when the subset is not a focal element.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``mass(MassFunction,Subset,Mass)``
+| **Mode and number of proofs:**
+|    ``mass(+mass_function,+list(ground),-number)`` - ``one_or_error``
+
+
+------------
+
+.. index:: world/2
+.. _mass_function_protocol/0::world/2:
+
+``world/2``
+^^^^^^^^^^^
+
+Returns ``closed`` or ``open``, identifying whether the mass is closed-world or permits non-zero mass on the empty set.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``world(MassFunction,World)``
+| **Mode and number of proofs:**
+|    ``world(+mass_function,-atomic)`` - ``one_or_error``
+
+
+------------
+
+.. index:: options/2
+.. _mass_function_protocol/0::options/2:
+
+``options/2``
+^^^^^^^^^^^^^
+
+Returns the effective options recorded when the mass function was constructed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``options(MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``options(+mass_function,-list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: equivalent/3
+.. _mass_function_protocol/0::equivalent/3:
+
+``equivalent/3``
+^^^^^^^^^^^^^^^^
+
+True when two mass functions have the same frame, world, and masses within the given tolerance option.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``equivalent(MassFunction1,MassFunction2,Options)``
+| **Mode and number of proofs:**
+|    ``equivalent(+mass_function,+mass_function,+list(compound))`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`combination_rule_protocol <combination_rule_protocol/0>`, :ref:`decision_rule_protocol <decision_rule_protocol/0>`, :ref:`dempster_shafer <dempster_shafer/0>`
+

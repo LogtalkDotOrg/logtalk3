@@ -1,0 +1,118 @@
+.. index:: single: evidential_classifier_protocol
+.. _evidential_classifier_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``evidential_classifier_protocol``
+==================================
+
+Protocol for classifiers that expose their uncertainty as a Dempster-Shafer mass function.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_classifiers(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Extends:**
+|    ``public`` :ref:`probabilistic_classifier_protocol <probabilistic_classifier_protocol/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`classifier_protocol/0::check_classifier/1`  :ref:`classifier_protocol/0::classifier_options/2`  :ref:`classifier_protocol/0::diagnostic/2`  :ref:`classifier_protocol/0::diagnostics/2`  :ref:`classifier_protocol/0::export_to_clauses/4`  :ref:`classifier_protocol/0::export_to_file/4`  :ref:`classifier_protocol/0::learn/2`  :ref:`classifier_protocol/0::learn/3`  :ref:`classifier_protocol/0::predict/3`  :ref:`probabilistic_classifier_protocol/0::predict_probabilities/3`  :ref:`classifier_protocol/0::print_classifier/1`  :ref:`classifier_protocol/0::valid_classifier/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: predict_mass_function/3
+.. _evidential_classifier_protocol/0::predict_mass_function/3:
+
+``predict_mass_function/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Predicts a mass function for a new instance using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``predict_mass_function(Classifier,Instance,MassFunction)``
+| **Mode and number of proofs:**
+|    ``predict_mass_function(+compound,+list,-mass_function)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Classifier`` or ``Instance`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Instance`` is not a valid attribute-value list:
+|        ``type_error(list,Instance)``
+|    The classifier or an instance value is invalid:
+|        ``domain_error(classifier,Term)``
+
+
+------------
+
+.. index:: predict_mass_function/4
+.. _evidential_classifier_protocol/0::predict_mass_function/4:
+
+``predict_mass_function/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Predicts a mass function for a new instance using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``predict_mass_function(Classifier,Instance,MassFunction,Options)``
+| **Mode and number of proofs:**
+|    ``predict_mass_function(+compound,+list,-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Classifier`` or ``Instance`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`classifier_protocol <classifier_protocol/0>`, :ref:`probabilistic_classifier_protocol <probabilistic_classifier_protocol/0>`, :ref:`evidential_knn_classifier <evidential_knn_classifier/0>`
+

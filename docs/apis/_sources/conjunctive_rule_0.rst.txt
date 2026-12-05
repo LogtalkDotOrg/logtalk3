@@ -1,0 +1,60 @@
+.. index:: single: conjunctive_rule
+.. _conjunctive_rule/0:
+
+.. rst-class:: right
+
+**object**
+
+``conjunctive_rule``
+====================
+
+Smets unnormalized conjunctive combination rule.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`combination_rule_common <combination_rule_common/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`dempster_shafer <dempster_shafer/0>`
+|    :ref:`set <set/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`combination_rule_protocol/0::combine/3`  :ref:`combination_rule_protocol/0::combine/4`  :ref:`combination_rule_protocol/0::combine_all/2`  :ref:`combination_rule_protocol/0::combine_all/3`  :ref:`combination_rule_protocol/0::conflict/3`  :ref:`combination_rule_protocol/0::conflict/4`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -1,0 +1,211 @@
+.. index:: single: valuation_combination_protocol
+.. _valuation_combination_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``valuation_combination_protocol``
+==================================
+
+Protocol for combining, extending, and projecting multi-variable valuations.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: combine/3
+.. _valuation_combination_protocol/0::combine/3:
+
+``combine/3``
+^^^^^^^^^^^^^
+
+Combines compatible valuations using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``combine(Valuation1,Valuation2,Valuation)``
+| **Mode and number of proofs:**
+|    ``combine(+valuation,+valuation,-valuation)`` - ``one_or_error``
+
+
+------------
+
+.. index:: combine/4
+.. _valuation_combination_protocol/0::combine/4:
+
+``combine/4``
+^^^^^^^^^^^^^
+
+Combines valuations using the requested rule and numeric options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``combine(Valuation1,Valuation2,Valuation,Options)``
+| **Mode and number of proofs:**
+|    ``combine(+valuation,+valuation,-valuation,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: extend/3
+.. _valuation_combination_protocol/0::extend/3:
+
+``extend/3``
+^^^^^^^^^^^^
+
+Vacuously extends a valuation to a superset scope.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``extend(Valuation,Scope,Extended)``
+| **Mode and number of proofs:**
+|    ``extend(+valuation,+list(atom),-valuation)`` - ``one_or_error``
+
+
+------------
+
+.. index:: extend/4
+.. _valuation_combination_protocol/0::extend/4:
+
+``extend/4``
+^^^^^^^^^^^^
+
+Extends a valuation using the given domains and options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``extend(Valuation,Scope,Extended,Options)``
+| **Mode and number of proofs:**
+|    ``extend(+valuation,+list(atom),-valuation,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: marginalize/3
+.. _valuation_combination_protocol/0::marginalize/3:
+
+``marginalize/3``
+^^^^^^^^^^^^^^^^^
+
+Projects a valuation onto a scope subset and accumulates duplicate constraints.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``marginalize(Valuation,Scope,Marginalized)``
+| **Mode and number of proofs:**
+|    ``marginalize(+valuation,+list(atom),-valuation)`` - ``one_or_error``
+
+
+------------
+
+.. index:: marginalize/4
+.. _valuation_combination_protocol/0::marginalize/4:
+
+``marginalize/4``
+^^^^^^^^^^^^^^^^^
+
+Projects a valuation using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``marginalize(Valuation,Scope,Marginalized,Options)``
+| **Mode and number of proofs:**
+|    ``marginalize(+valuation,+list(atom),-valuation,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: normalize/2
+.. _valuation_combination_protocol/0::normalize/2:
+
+``normalize/2``
+^^^^^^^^^^^^^^^
+
+Normalizes an open-world valuation for the selected finalization rule.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``normalize(Valuation,Normalized)``
+| **Mode and number of proofs:**
+|    ``normalize(+valuation,-valuation)`` - ``one_or_error``
+
+
+------------
+
+.. index:: normalize/3
+.. _valuation_combination_protocol/0::normalize/3:
+
+``normalize/3``
+^^^^^^^^^^^^^^^
+
+Normalizes a valuation using the given rule and tolerance options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``normalize(Valuation,Normalized,Options)``
+| **Mode and number of proofs:**
+|    ``normalize(+valuation,-valuation,+list(compound))`` - ``one_or_error``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`valuation_protocol <valuation_protocol/0>`, :ref:`join_tree_protocol <join_tree_protocol/0>`
+

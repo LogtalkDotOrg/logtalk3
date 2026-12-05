@@ -1,0 +1,83 @@
+.. index:: single: decision_rule_common
+.. _decision_rule_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``decision_rule_common``
+========================
+
+Shared option handling and deterministic ranking for decision rules.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Implements:**
+|    ``public`` :ref:`decision_rule_protocol <decision_rule_protocol/0>`
+| **Extends:**
+|    ``public`` :ref:`options <options/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`decision_rule_protocol/0::decide/3`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`decision_rule_protocol/0::rank/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: hypothesis_scores/3
+.. _decision_rule_common/0::hypothesis_scores/3:
+
+``hypothesis_scores/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns one score for every hypothesis in canonical frame order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``hypothesis_scores(MassFunction,Scores,Options)``
+| **Mode and number of proofs:**
+|    ``hypothesis_scores(+mass_function,-list(pair),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    The mass function is invalid:
+|        ``domain_error(mass_function,MassFunction)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

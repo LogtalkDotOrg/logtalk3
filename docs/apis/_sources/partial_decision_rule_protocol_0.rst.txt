@@ -1,0 +1,135 @@
+.. index:: single: partial_decision_rule_protocol
+.. _partial_decision_rule_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``partial_decision_rule_protocol``
+==================================
+
+Protocol for partial-order evidence decisions that preserve nondominated alternatives.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: dominates/3
+.. _partial_decision_rule_protocol/0::dominates/3:
+
+``dominates/3``
+^^^^^^^^^^^^^^^
+
+True when the first hypothesis strictly dominates the second using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``dominates(MassFunction,Hypothesis1,Hypothesis2)``
+| **Mode and number of proofs:**
+|    ``dominates(+mass_function,+ground,+ground)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: dominates/4
+.. _partial_decision_rule_protocol/0::dominates/4:
+
+``dominates/4``
+^^^^^^^^^^^^^^^
+
+Tests strict dominance using the given tolerance and interval options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``dominates(MassFunction,Hypothesis1,Hypothesis2,Options)``
+| **Mode and number of proofs:**
+|    ``dominates(+mass_function,+ground,+ground,+list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: nondominated/2
+.. _partial_decision_rule_protocol/0::nondominated/2:
+
+``nondominated/2``
+^^^^^^^^^^^^^^^^^^
+
+Returns all hypotheses not strictly dominated by another frame hypothesis.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``nondominated(MassFunction,Hypotheses)``
+| **Mode and number of proofs:**
+|    ``nondominated(+mass_function,-list(ground))`` - ``one_or_error``
+
+
+------------
+
+.. index:: nondominated/3
+.. _partial_decision_rule_protocol/0::nondominated/3:
+
+``nondominated/3``
+^^^^^^^^^^^^^^^^^^
+
+Returns the nondominated hypotheses using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``nondominated(MassFunction,Hypotheses,Options)``
+| **Mode and number of proofs:**
+|    ``nondominated(+mass_function,-list(ground),+list(compound))`` - ``one_or_error``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`decision_rule_protocol <decision_rule_protocol/0>`, :ref:`interval_dominance_decision_rule <interval_dominance_decision_rule/0>`
+

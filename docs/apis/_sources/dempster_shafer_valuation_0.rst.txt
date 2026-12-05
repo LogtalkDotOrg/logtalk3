@@ -1,0 +1,68 @@
+.. index:: single: dempster_shafer_valuation
+.. _dempster_shafer_valuation/0:
+
+.. rst-class:: right
+
+**object**
+
+``dempster_shafer_valuation``
+=============================
+
+Opaque clique-local valuations using compact Cartesian product constraints.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer_valuation_networks(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`valuation_protocol <valuation_protocol/0>`
+|    ``public`` :ref:`valuation_combination_protocol <valuation_combination_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`dempster_shafer <dempster_shafer/0>`
+|    :ref:`list <list/0>`
+|    :ref:`set <set/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`valuation_protocol/0::check_valuation/1`  :ref:`valuation_protocol/0::check_valuation/2`  :ref:`valuation_combination_protocol/0::combine/3`  :ref:`valuation_combination_protocol/0::combine/4`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`valuation_protocol/0::domains/2`  :ref:`valuation_combination_protocol/0::extend/3`  :ref:`valuation_combination_protocol/0::extend/4`  :ref:`valuation_protocol/0::focal_constraints/2`  :ref:`valuation_combination_protocol/0::marginalize/3`  :ref:`valuation_combination_protocol/0::marginalize/4`  :ref:`valuation_protocol/0::mass/3`  :ref:`valuation_protocol/0::mass_function_to_valuation/4`  :ref:`valuation_protocol/0::mass_function_to_valuation/5`  :ref:`valuation_combination_protocol/0::normalize/2`  :ref:`valuation_combination_protocol/0::normalize/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`valuation_protocol/0::scope/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  :ref:`valuation_protocol/0::valid_valuation/1`  :ref:`valuation_protocol/0::valid_valuation/2`  :ref:`valuation_protocol/0::valuation_new/4`  :ref:`valuation_protocol/0::valuation_new/5`  :ref:`valuation_protocol/0::valuation_to_mass_function/2`  :ref:`valuation_protocol/0::valuation_to_mass_function/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`join_tree_protocol <join_tree_protocol/0>`, :ref:`dempster_shafer <dempster_shafer/0>`
+

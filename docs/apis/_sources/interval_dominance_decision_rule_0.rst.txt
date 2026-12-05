@@ -1,0 +1,60 @@
+.. index:: single: interval_dominance_decision_rule
+.. _interval_dominance_decision_rule/0:
+
+.. rst-class:: right
+
+**object**
+
+``interval_dominance_decision_rule``
+====================================
+
+Partial-order decision rule based on strict belief-plausibility interval dominance.
+
+| **Availability:** 
+|    ``logtalk_load(dempster_shafer(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-05
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`partial_decision_rule_protocol <partial_decision_rule_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`dempster_shafer <dempster_shafer/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`partial_decision_rule_protocol/0::dominates/3`  :ref:`partial_decision_rule_protocol/0::dominates/4`  :ref:`partial_decision_rule_protocol/0::nondominated/2`  :ref:`partial_decision_rule_protocol/0::nondominated/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

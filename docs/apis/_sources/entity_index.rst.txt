@@ -36,6 +36,7 @@ Categories
       code_metric <code_metric_0>
       code_metrics_messages <code_metrics_messages_0>
       code_metrics_utilities <code_metrics_utilities_0>
+      combination_rule_common <combination_rule_common_0>
       command_line_option <command_line_option_0>
       condorcet_victory_common <condorcet_victory_common_0>
       constrained_optimization_solver <constrained_optimization_solver_0>
@@ -44,6 +45,7 @@ Categories
       csv_guess_questions <csv_guess_questions_0>
       dead_code_scanner_messages <dead_code_scanner_messages_0>
       debugger_messages <debugger_messages_0>
+      decision_rule_common <decision_rule_common_0>
       diagram(Format) <diagram_1>
       dimension_reducer_common <dimension_reducer_common_0>
       directed_graph_common <directed_graph_common_0>
@@ -154,6 +156,7 @@ Categories
       unweighted_graph_common(Dictionary) <unweighted_graph_common_1>
       utf_16_character_set(Endian) <utf_16_character_set_1>
       utf_32_character_set(Endian) <utf_32_character_set_1>
+      weighted_evidence_common <weighted_evidence_common_0>
       weighted_graph_common(Dictionary) <weighted_graph_common_1>
       x25519 <x25519_0>
       xchacha20_poly1305 <xchacha20_poly1305_0>
@@ -180,6 +183,7 @@ Categories
    * :doc:`code_metric <code_metric_0>`
    * :doc:`code_metrics_messages <code_metrics_messages_0>`
    * :doc:`code_metrics_utilities <code_metrics_utilities_0>`
+   * :doc:`combination_rule_common <combination_rule_common_0>`
    * :doc:`command_line_option <command_line_option_0>`
    * :doc:`condorcet_victory_common <condorcet_victory_common_0>`
    * :doc:`constrained_optimization_solver <constrained_optimization_solver_0>`
@@ -188,6 +192,7 @@ Categories
    * :doc:`csv_guess_questions <csv_guess_questions_0>`
    * :doc:`dead_code_scanner_messages <dead_code_scanner_messages_0>`
    * :doc:`debugger_messages <debugger_messages_0>`
+   * :doc:`decision_rule_common <decision_rule_common_0>`
    * :doc:`diagram(Format) <diagram_1>`
    * :doc:`dimension_reducer_common <dimension_reducer_common_0>`
    * :doc:`directed_graph_common <directed_graph_common_0>`
@@ -298,6 +303,7 @@ Categories
    * :doc:`unweighted_graph_common(Dictionary) <unweighted_graph_common_1>`
    * :doc:`utf_16_character_set(Endian) <utf_16_character_set_1>`
    * :doc:`utf_32_character_set(Endian) <utf_32_character_set_1>`
+   * :doc:`weighted_evidence_common <weighted_evidence_common_0>`
    * :doc:`weighted_graph_common(Dictionary) <weighted_graph_common_1>`
    * :doc:`x25519 <x25519_0>`
    * :doc:`xchacha20_poly1305 <xchacha20_poly1305_0>`
@@ -434,6 +440,7 @@ Objects
       command_line_options <command_line_options_0>
       compound <compound_0>
       conjugate_gradient(Problem) <conjugate_gradient_1>
+      conjunctive_rule <conjunctive_rule_0>
       copeland_ranker <copeland_ranker_0>
       coroutining <coroutining_0>
       correlation_score <correlation_score_0>
@@ -488,6 +495,12 @@ Objects
       default_text_normalization <default_text_normalization_0>
       default_workflow_hook <default_workflow_hook_0>
       demodb <demodb_0>
+      dempster_rule <dempster_rule_0>
+      dempster_shafer <dempster_shafer_0>
+      dempster_shafer_adapters <dempster_shafer_adapters_0>
+      dempster_shafer_join_tree <dempster_shafer_join_tree_0>
+      dempster_shafer_valuation <dempster_shafer_valuation_0>
+      deng_rule <deng_rule_0>
       deque <deque_0>
       derangements <derangements_0>
       dfs_interpreter <dfs_interpreter_0>
@@ -503,12 +516,14 @@ Objects
       directory_dependency_diagram(Format) <directory_dependency_diagram_1>
       directory_load_diagram <directory_load_diagram_0>
       directory_load_diagram(Format) <directory_load_diagram_1>
+      disjunctive_rule <disjunctive_rule_0>
       dit_metric <dit_metric_0>
       djb2_32 <djb2_32_0>
       djb2_64 <djb2_64_0>
       doc_metric <doc_metric_0>
       doclet <doclet_0>
       dot_graph_language <dot_graph_language_0>
+      dubois_prade_rule <dubois_prade_rule_0>
       dump_trace <dump_trace_0>
       ecb <ecb_0>
       eclat_pattern_miner <eclat_pattern_miner_0>
@@ -532,6 +547,7 @@ Objects
       eu_language_profile <eu_language_profile_0>
       euler_ode_solver(System) <euler_ode_solver_1>
       event_registry <event_registry_0>
+      evidential_classifier <evidential_classifier_0>
       ewma_anomaly_detector <ewma_anomaly_detector_0>
       expand_library_alias_paths <expand_library_alias_paths_0>
       expected <expected_0>
@@ -673,6 +689,7 @@ Objects
       http_websocket_session_read_options <http_websocket_session_read_options_0>
       http_websocket_session_write_options <http_websocket_session_write_options_0>
       hu_language_profile <hu_language_profile_0>
+      hurwicz_decision_rule <hurwicz_decision_rule_0>
       hy_language_profile <hy_language_profile_0>
       hybrid_language_detector <hybrid_language_detector_0>
       ica_projection <ica_projection_0>
@@ -691,6 +708,7 @@ Objects
       interval <interval_0>
       interval_algebra <interval_algebra_0>
       interval_constraint_network <interval_constraint_network_0>
+      interval_dominance_decision_rule <interval_dominance_decision_rule_0>
       interval_relation_set <interval_relation_set_0>
       ip_grammars(Format) <ip_grammars_1>
       iqr_anomaly_detector <iqr_anomaly_detector_0>
@@ -727,6 +745,7 @@ Objects
       java(Reference) <java_1>
       java(Reference,ReturnValue) <java_2>
       java_hook <java_hook_0>
+      joussel_distance <joussel_distance_0>
       json <json_0>
       json(StringRepresentation) <json_1>
       json(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_3>
@@ -867,6 +886,7 @@ Objects
       murmurhash3_x64_128 <murmurhash3_x64_128_0>
       murmurhash3_x86_128 <murmurhash3_x86_128_0>
       murmurhash3_x86_32 <murmurhash3_x86_32_0>
+      murphy_averaging <murphy_averaging_0>
       mutation_testing <mutation_testing_0>
       mutations_store <mutations_store_0>
       mutual_information_feature_selector <mutual_information_feature_selector_0>
@@ -944,10 +964,12 @@ Objects
       piecewise_costs <piecewise_costs_0>
       piecewise_costs(Dictionary) <piecewise_costs_1>
       piecewise_linear_interpolator <piecewise_linear_interpolator_0>
+      pignistic_decision_rule <pignistic_decision_rule_0>
       pl_language_profile <pl_language_profile_0>
       plackett_luce_last_ranker <plackett_luce_last_ranker_0>
       plackett_luce_ranker <plackett_luce_ranker_0>
       plantuml_graph_language <plantuml_graph_language_0>
+      plausibility_decision_rule <plausibility_decision_rule_0>
       pls_projection <pls_projection_0>
       population <population_0>
       porter_stemmer(Representation) <porter_stemmer_1>
@@ -1284,10 +1306,12 @@ Objects
       xunit_net_v2_report <xunit_net_v2_report_0>
       xunit_output <xunit_output_0>
       xunit_report <xunit_report_0>
+      yager_rule <yager_rule_0>
       yaml <yaml_0>
       yo_language_profile <yo_language_profile_0>
       z_score_anomaly_detector <z_score_anomaly_detector_0>
       zh_language_profile <zh_language_profile_0>
+      zhang_rule <zhang_rule_0>
       zlist <zlist_0>
       zu_language_profile <zu_language_profile_0>
 
@@ -1417,6 +1441,7 @@ Objects
    * :doc:`command_line_options <command_line_options_0>`
    * :doc:`compound <compound_0>`
    * :doc:`conjugate_gradient(Problem) <conjugate_gradient_1>`
+   * :doc:`conjunctive_rule <conjunctive_rule_0>`
    * :doc:`copeland_ranker <copeland_ranker_0>`
    * :doc:`coroutining <coroutining_0>`
    * :doc:`correlation_score <correlation_score_0>`
@@ -1471,6 +1496,12 @@ Objects
    * :doc:`default_text_normalization <default_text_normalization_0>`
    * :doc:`default_workflow_hook <default_workflow_hook_0>`
    * :doc:`demodb <demodb_0>`
+   * :doc:`dempster_rule <dempster_rule_0>`
+   * :doc:`dempster_shafer <dempster_shafer_0>`
+   * :doc:`dempster_shafer_adapters <dempster_shafer_adapters_0>`
+   * :doc:`dempster_shafer_join_tree <dempster_shafer_join_tree_0>`
+   * :doc:`dempster_shafer_valuation <dempster_shafer_valuation_0>`
+   * :doc:`deng_rule <deng_rule_0>`
    * :doc:`deque <deque_0>`
    * :doc:`derangements <derangements_0>`
    * :doc:`dfs_interpreter <dfs_interpreter_0>`
@@ -1486,12 +1517,14 @@ Objects
    * :doc:`directory_dependency_diagram(Format) <directory_dependency_diagram_1>`
    * :doc:`directory_load_diagram <directory_load_diagram_0>`
    * :doc:`directory_load_diagram(Format) <directory_load_diagram_1>`
+   * :doc:`disjunctive_rule <disjunctive_rule_0>`
    * :doc:`dit_metric <dit_metric_0>`
    * :doc:`djb2_32 <djb2_32_0>`
    * :doc:`djb2_64 <djb2_64_0>`
    * :doc:`doc_metric <doc_metric_0>`
    * :doc:`doclet <doclet_0>`
    * :doc:`dot_graph_language <dot_graph_language_0>`
+   * :doc:`dubois_prade_rule <dubois_prade_rule_0>`
    * :doc:`dump_trace <dump_trace_0>`
    * :doc:`ecb <ecb_0>`
    * :doc:`eclat_pattern_miner <eclat_pattern_miner_0>`
@@ -1515,6 +1548,7 @@ Objects
    * :doc:`eu_language_profile <eu_language_profile_0>`
    * :doc:`euler_ode_solver(System) <euler_ode_solver_1>`
    * :doc:`event_registry <event_registry_0>`
+   * :doc:`evidential_classifier <evidential_classifier_0>`
    * :doc:`ewma_anomaly_detector <ewma_anomaly_detector_0>`
    * :doc:`expand_library_alias_paths <expand_library_alias_paths_0>`
    * :doc:`expected <expected_0>`
@@ -1656,6 +1690,7 @@ Objects
    * :doc:`http_websocket_session_read_options <http_websocket_session_read_options_0>`
    * :doc:`http_websocket_session_write_options <http_websocket_session_write_options_0>`
    * :doc:`hu_language_profile <hu_language_profile_0>`
+   * :doc:`hurwicz_decision_rule <hurwicz_decision_rule_0>`
    * :doc:`hy_language_profile <hy_language_profile_0>`
    * :doc:`hybrid_language_detector <hybrid_language_detector_0>`
    * :doc:`ica_projection <ica_projection_0>`
@@ -1674,6 +1709,7 @@ Objects
    * :doc:`interval <interval_0>`
    * :doc:`interval_algebra <interval_algebra_0>`
    * :doc:`interval_constraint_network <interval_constraint_network_0>`
+   * :doc:`interval_dominance_decision_rule <interval_dominance_decision_rule_0>`
    * :doc:`interval_relation_set <interval_relation_set_0>`
    * :doc:`ip_grammars(Format) <ip_grammars_1>`
    * :doc:`iqr_anomaly_detector <iqr_anomaly_detector_0>`
@@ -1710,6 +1746,7 @@ Objects
    * :doc:`java(Reference) <java_1>`
    * :doc:`java(Reference,ReturnValue) <java_2>`
    * :doc:`java_hook <java_hook_0>`
+   * :doc:`joussel_distance <joussel_distance_0>`
    * :doc:`json <json_0>`
    * :doc:`json(StringRepresentation) <json_1>`
    * :doc:`json(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_3>`
@@ -1850,6 +1887,7 @@ Objects
    * :doc:`murmurhash3_x64_128 <murmurhash3_x64_128_0>`
    * :doc:`murmurhash3_x86_128 <murmurhash3_x86_128_0>`
    * :doc:`murmurhash3_x86_32 <murmurhash3_x86_32_0>`
+   * :doc:`murphy_averaging <murphy_averaging_0>`
    * :doc:`mutation_testing <mutation_testing_0>`
    * :doc:`mutations_store <mutations_store_0>`
    * :doc:`mutual_information_feature_selector <mutual_information_feature_selector_0>`
@@ -1927,10 +1965,12 @@ Objects
    * :doc:`piecewise_costs <piecewise_costs_0>`
    * :doc:`piecewise_costs(Dictionary) <piecewise_costs_1>`
    * :doc:`piecewise_linear_interpolator <piecewise_linear_interpolator_0>`
+   * :doc:`pignistic_decision_rule <pignistic_decision_rule_0>`
    * :doc:`pl_language_profile <pl_language_profile_0>`
    * :doc:`plackett_luce_last_ranker <plackett_luce_last_ranker_0>`
    * :doc:`plackett_luce_ranker <plackett_luce_ranker_0>`
    * :doc:`plantuml_graph_language <plantuml_graph_language_0>`
+   * :doc:`plausibility_decision_rule <plausibility_decision_rule_0>`
    * :doc:`pls_projection <pls_projection_0>`
    * :doc:`population <population_0>`
    * :doc:`porter_stemmer(Representation) <porter_stemmer_1>`
@@ -2267,10 +2307,12 @@ Objects
    * :doc:`xunit_net_v2_report <xunit_net_v2_report_0>`
    * :doc:`xunit_output <xunit_output_0>`
    * :doc:`xunit_report <xunit_report_0>`
+   * :doc:`yager_rule <yager_rule_0>`
    * :doc:`yaml <yaml_0>`
    * :doc:`yo_language_profile <yo_language_profile_0>`
    * :doc:`z_score_anomaly_detector <z_score_anomaly_detector_0>`
    * :doc:`zh_language_profile <zh_language_profile_0>`
+   * :doc:`zhang_rule <zhang_rule_0>`
    * :doc:`zlist <zlist_0>`
    * :doc:`zu_language_profile <zu_language_profile_0>`
 
@@ -2308,6 +2350,7 @@ Protocols
       clusterer_protocol <clusterer_protocol_0>
       clustering_dataset_protocol <clustering_dataset_protocol_0>
       cmac_protocol <cmac_protocol_0>
+      combination_rule_protocol <combination_rule_protocol_0>
       combinations_protocol <combinations_protocol_0>
       comparingp <comparingp_0>
       conditional_target_protocol <conditional_target_protocol_0>
@@ -2321,6 +2364,7 @@ Protocols
       datep <datep_0>
       dates_tz_protocol <dates_tz_protocol_0>
       debuggerp <debuggerp_0>
+      decision_rule_protocol <decision_rule_protocol_0>
       deque_protocol <deque_protocol_0>
       derangements_protocol <derangements_protocol_0>
       dictionaryp <dictionaryp_0>
@@ -2331,6 +2375,8 @@ Protocols
       directed_graph_protocol <directed_graph_protocol_0>
       directive_mutator_protocol <directive_mutator_protocol_0>
       event_registryp <event_registryp_0>
+      evidence_distance_protocol <evidence_distance_protocol_0>
+      evidential_classifier_protocol <evidential_classifier_protocol_0>
       expanding <expanding_0>
       feature_dataset_protocol <feature_dataset_protocol_0>
       feature_scoring_protocol <feature_scoring_protocol_0>
@@ -2382,6 +2428,7 @@ Protocols
       item_content_dataset_protocol <item_content_dataset_protocol_0>
       java_access_protocol <java_access_protocol_0>
       java_utils_protocol <java_utils_protocol_0>
+      join_tree_protocol <join_tree_protocol_0>
       json_graph_data_protocol <json_graph_data_protocol_0>
       json_graph_protocol <json_graph_protocol_0>
       json_ld_protocol <json_ld_protocol_0>
@@ -2406,6 +2453,7 @@ Protocols
       loggingp <loggingp_0>
       loopp <loopp_0>
       lru_cache_protocol <lru_cache_protocol_0>
+      mass_function_protocol <mass_function_protocol_0>
       max_flow_protocol <max_flow_protocol_0>
       max_sat_problem_protocol <max_sat_problem_protocol_0>
       max_sat_protocol <max_sat_protocol_0>
@@ -2449,6 +2497,7 @@ Protocols
       pack_protocol <pack_protocol_0>
       pairwise_measurement_dataset_protocol <pairwise_measurement_dataset_protocol_0>
       pairwise_ranking_dataset_protocol <pairwise_ranking_dataset_protocol_0>
+      partial_decision_rule_protocol <partial_decision_rule_protocol_0>
       particle_swarm_optimization_protocol <particle_swarm_optimization_protocol_0>
       partitions_protocol <partitions_protocol_0>
       paseto_protocol <paseto_protocol_0>
@@ -2529,6 +2578,8 @@ Protocols
       univariate_function_protocol <univariate_function_protocol_0>
       unweighted_graph_protocol <unweighted_graph_protocol_0>
       uuid_protocol <uuid_protocol_0>
+      valuation_combination_protocol <valuation_combination_protocol_0>
+      valuation_protocol <valuation_protocol_0>
       varlistp <varlistp_0>
       weighted_graph_protocol <weighted_graph_protocol_0>
       wkt_wkb_protocol <wkt_wkb_protocol_0>
@@ -2565,6 +2616,7 @@ Protocols
    * :doc:`clusterer_protocol <clusterer_protocol_0>`
    * :doc:`clustering_dataset_protocol <clustering_dataset_protocol_0>`
    * :doc:`cmac_protocol <cmac_protocol_0>`
+   * :doc:`combination_rule_protocol <combination_rule_protocol_0>`
    * :doc:`combinations_protocol <combinations_protocol_0>`
    * :doc:`comparingp <comparingp_0>`
    * :doc:`conditional_target_protocol <conditional_target_protocol_0>`
@@ -2578,6 +2630,7 @@ Protocols
    * :doc:`datep <datep_0>`
    * :doc:`dates_tz_protocol <dates_tz_protocol_0>`
    * :doc:`debuggerp <debuggerp_0>`
+   * :doc:`decision_rule_protocol <decision_rule_protocol_0>`
    * :doc:`deque_protocol <deque_protocol_0>`
    * :doc:`derangements_protocol <derangements_protocol_0>`
    * :doc:`dictionaryp <dictionaryp_0>`
@@ -2588,6 +2641,8 @@ Protocols
    * :doc:`directed_graph_protocol <directed_graph_protocol_0>`
    * :doc:`directive_mutator_protocol <directive_mutator_protocol_0>`
    * :doc:`event_registryp <event_registryp_0>`
+   * :doc:`evidence_distance_protocol <evidence_distance_protocol_0>`
+   * :doc:`evidential_classifier_protocol <evidential_classifier_protocol_0>`
    * :doc:`expanding <expanding_0>`
    * :doc:`feature_dataset_protocol <feature_dataset_protocol_0>`
    * :doc:`feature_scoring_protocol <feature_scoring_protocol_0>`
@@ -2639,6 +2694,7 @@ Protocols
    * :doc:`item_content_dataset_protocol <item_content_dataset_protocol_0>`
    * :doc:`java_access_protocol <java_access_protocol_0>`
    * :doc:`java_utils_protocol <java_utils_protocol_0>`
+   * :doc:`join_tree_protocol <join_tree_protocol_0>`
    * :doc:`json_graph_data_protocol <json_graph_data_protocol_0>`
    * :doc:`json_graph_protocol <json_graph_protocol_0>`
    * :doc:`json_ld_protocol <json_ld_protocol_0>`
@@ -2663,6 +2719,7 @@ Protocols
    * :doc:`loggingp <loggingp_0>`
    * :doc:`loopp <loopp_0>`
    * :doc:`lru_cache_protocol <lru_cache_protocol_0>`
+   * :doc:`mass_function_protocol <mass_function_protocol_0>`
    * :doc:`max_flow_protocol <max_flow_protocol_0>`
    * :doc:`max_sat_problem_protocol <max_sat_problem_protocol_0>`
    * :doc:`max_sat_protocol <max_sat_protocol_0>`
@@ -2706,6 +2763,7 @@ Protocols
    * :doc:`pack_protocol <pack_protocol_0>`
    * :doc:`pairwise_measurement_dataset_protocol <pairwise_measurement_dataset_protocol_0>`
    * :doc:`pairwise_ranking_dataset_protocol <pairwise_ranking_dataset_protocol_0>`
+   * :doc:`partial_decision_rule_protocol <partial_decision_rule_protocol_0>`
    * :doc:`particle_swarm_optimization_protocol <particle_swarm_optimization_protocol_0>`
    * :doc:`partitions_protocol <partitions_protocol_0>`
    * :doc:`paseto_protocol <paseto_protocol_0>`
@@ -2786,6 +2844,8 @@ Protocols
    * :doc:`univariate_function_protocol <univariate_function_protocol_0>`
    * :doc:`unweighted_graph_protocol <unweighted_graph_protocol_0>`
    * :doc:`uuid_protocol <uuid_protocol_0>`
+   * :doc:`valuation_combination_protocol <valuation_combination_protocol_0>`
+   * :doc:`valuation_protocol <valuation_protocol_0>`
    * :doc:`varlistp <varlistp_0>`
    * :doc:`weighted_graph_protocol <weighted_graph_protocol_0>`
    * :doc:`wkt_wkb_protocol <wkt_wkb_protocol_0>`

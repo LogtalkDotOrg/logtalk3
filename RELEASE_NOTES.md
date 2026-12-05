@@ -47,6 +47,22 @@ Library
 `minizinc`, `problog`, `sat`, `smt`, and `souffle` libraries (moved to the
 `process` library).
 
+* ADDED: New `dempster_shafer_protocols` and `dempster_shafer` libraries
+providing sparse mass functions, core belief and plausibility measures,
+multiple combination and decision rules, uncertainty measures, approximation,
+ground-term hypothesis frames, protocol contracts for local
+valuations/join trees/evidence distances/partial decisions, fast bounded
+belief/commonality lattice transforms, and contextual and weighted
+combination policies.
+
+* ADDED: New `dempster_shafer_symbolic_adapters` and
+`dempster_shafer_classifiers` libraries separating evidential classification
+and symbolic-reasoning dependencies from the core library.
+
+* ADDED: New `dempster_shafer_valuation_networks` library providing compact
+multi-variable valuations, deterministic triangulation and join trees,
+collect/distribute evidence messages, exact local marginals, and diagnostics.
+
 * ADDED: New `max_sat` library providing weighted partial MaxSAT solving by
 interfacing with external solver command-line tools.
 
