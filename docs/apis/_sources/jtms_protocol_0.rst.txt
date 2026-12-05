@@ -1,0 +1,913 @@
+.. index:: single: jtms_protocol
+.. _jtms_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``jtms_protocol``
+=================
+
+Portable, functional Justification-based Truth Maintenance System API.
+
+| **Availability:** 
+|    ``logtalk_load(jtms(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+
+   - State: All update predicates take an input JTMS state and return a new state. This permits several independent JTMS instances without backend-specific mutable databases.
+   - Justifications: A justification is represented as ``justification(Consequent, InList, OutList, Info)``. A justification is valid when every IN-list node is IN and every OUT-list node is OUT.
+   - Grounded support: Circular positive support does not sustain belief after retraction. Selection of current support is deterministic and follows justification insertion order.
+   - Cycles: Updates that enter an oscillating nonmonotonic dependency cycle fail without changing the input state.
+   - Contradictions: Contradiction nodes use the same truth-maintenance rules as ordinary nodes. Option-aware updates can resolve contradictions by tracing selected supports and retracting enabled assumptions.
+   - Options: Supported options are ``auto_resolve(true|false)``, ``resolution_policy(newest_enabled|oldest_enabled|lowest_id|highest_id|preferred(Assumptions))``, ``resolution_limit(NonNegativeInteger)``, and ``on_unresolved(fail|ignore)``.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: new/1
+.. _jtms_protocol/0::new/1:
+
+``new/1``
+^^^^^^^^^
+
+Creates a new empty JTMS.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(State)``
+| **Mode and number of proofs:**
+|    ``new(-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: clear/2
+.. _jtms_protocol/0::clear/2:
+
+``clear/2``
+^^^^^^^^^^^
+
+Returns a new empty JTMS.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``clear(State,ClearedState)``
+| **Mode and number of proofs:**
+|    ``clear(+jtms_state,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: create_node/4
+.. _jtms_protocol/0::create_node/4:
+
+``create_node/4``
+^^^^^^^^^^^^^^^^^
+
+Creates an ordinary OUT node for the given datum.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``create_node(Datum,State,Node,NewState)``
+| **Mode and number of proofs:**
+|    ``create_node(+term,+jtms_state,-jtms_node,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: create_assumption/4
+.. _jtms_protocol/0::create_assumption/4:
+
+``create_assumption/4``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Creates a disabled (OUT) assumption node for the given datum.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``create_assumption(Datum,State,Assumption,NewState)``
+| **Mode and number of proofs:**
+|    ``create_assumption(+term,+jtms_state,-jtms_node,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: create_contradiction/4
+.. _jtms_protocol/0::create_contradiction/4:
+
+``create_contradiction/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Creates an OUT contradiction node for the given datum.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``create_contradiction(Datum,State,Contradiction,NewState)``
+| **Mode and number of proofs:**
+|    ``create_contradiction(+term,+jtms_state,-jtms_node,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: enable_assumption/3
+.. _jtms_protocol/0::enable_assumption/3:
+
+``enable_assumption/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Enables an assumption and propagates the resulting context change. Fails if the node is not an assumption or propagation does not reach a stable context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``enable_assumption(Assumption,State,NewState)``
+| **Mode and number of proofs:**
+|    ``enable_assumption(+jtms_node,+jtms_state,-jtms_state)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: enable_assumption/4
+.. _jtms_protocol/0::enable_assumption/4:
+
+``enable_assumption/4``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Option-aware form of ``enable_assumption/3``. ``Options`` controls automatic contradiction resolution.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``enable_assumption(Assumption,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``enable_assumption(+jtms_node,+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: disable_assumption/3
+.. _jtms_protocol/0::disable_assumption/3:
+
+``disable_assumption/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Disables an assumption and recomputes grounded supports. Fails if the node is not an assumption.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``disable_assumption(Assumption,State,NewState)``
+| **Mode and number of proofs:**
+|    ``disable_assumption(+jtms_node,+jtms_state,-jtms_state)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: disable_assumption/4
+.. _jtms_protocol/0::disable_assumption/4:
+
+``disable_assumption/4``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Option-aware form of ``disable_assumption/3``. ``Options`` controls automatic contradiction resolution.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``disable_assumption(Assumption,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``disable_assumption(+jtms_node,+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: justify/6
+.. _jtms_protocol/0::justify/6:
+
+``justify/6``
+^^^^^^^^^^^^^
+
+Adds a justification and incrementally revises the current context. Fails for unknown or overlapping IN-list and OUT-list nodes, or when revision oscillates.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``justify(Consequent,InNodes,OutNodes,Info,State,NewState)``
+| **Mode and number of proofs:**
+|    ``justify(+jtms_node,+list(jtms_node),+list(jtms_node),+term,+jtms_state,-jtms_state)`` - ``zero_or_one``
+
+| **Remarks:**
+
+    - Canonicalization: IN-list and OUT-list nodes are separately sorted and deduplicated.
+    - Identity: Duplicate justifications are suppressed using strict term identity (``==/2``).
+
+
+------------
+
+.. index:: justify/7
+.. _jtms_protocol/0::justify/7:
+
+``justify/7``
+^^^^^^^^^^^^^
+
+Option-aware form of ``justify/6``. ``Options`` controls automatic contradiction resolution after insertion.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``justify(Consequent,InNodes,OutNodes,Info,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``justify(+jtms_node,+list(jtms_node),+list(jtms_node),+term,+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: retract_justification/6
+.. _jtms_protocol/0::retract_justification/6:
+
+``retract_justification/6``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Removes the most recently added occurrence of an exact justification and rebuilds grounded support when needed. Returns the input state unchanged if the justification is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_justification(Consequent,InNodes,OutNodes,Info,State,NewState)``
+| **Mode and number of proofs:**
+|    ``retract_justification(+jtms_node,+list(jtms_node),+list(jtms_node),+term,+jtms_state,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: retract_justification/7
+.. _jtms_protocol/0::retract_justification/7:
+
+``retract_justification/7``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Option-aware form of ``retract_justification/6``. ``Options`` controls automatic contradiction resolution after removal.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_justification(Consequent,InNodes,OutNodes,Info,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``retract_justification(+jtms_node,+list(jtms_node),+list(jtms_node),+term,+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: retract_justifications/3
+.. _jtms_protocol/0::retract_justifications/3:
+
+``retract_justifications/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Removes every stored occurrence matching a target justification term using canonical node lists and strict term identity.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_justifications(Justifications,State,NewState)``
+| **Mode and number of proofs:**
+|    ``retract_justifications(+list(term),+jtms_state,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: retract_justifications/4
+.. _jtms_protocol/0::retract_justifications/4:
+
+``retract_justifications/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Option-aware form of ``retract_justifications/3``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_justifications(Justifications,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``retract_justifications(+list(term),+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: retract_node/3
+.. _jtms_protocol/0::retract_node/3:
+
+``retract_node/3``
+^^^^^^^^^^^^^^^^^^
+
+Removes a node and every justification mentioning it. Returns the input state unchanged if the node is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_node(Node,State,NewState)``
+| **Mode and number of proofs:**
+|    ``retract_node(+jtms_node,+jtms_state,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: retract_node/4
+.. _jtms_protocol/0::retract_node/4:
+
+``retract_node/4``
+^^^^^^^^^^^^^^^^^^
+
+Option-aware form of ``retract_node/3``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_node(Node,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``retract_node(+jtms_node,+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: retract_nodes/3
+.. _jtms_protocol/0::retract_nodes/3:
+
+``retract_nodes/3``
+^^^^^^^^^^^^^^^^^^^
+
+Removes the requested nodes and all incident justifications in a single rebuild.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_nodes(Nodes,State,NewState)``
+| **Mode and number of proofs:**
+|    ``retract_nodes(+list(jtms_node),+jtms_state,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: retract_nodes/4
+.. _jtms_protocol/0::retract_nodes/4:
+
+``retract_nodes/4``
+^^^^^^^^^^^^^^^^^^^
+
+Option-aware form of ``retract_nodes/3``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_nodes(Nodes,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``retract_nodes(+list(jtms_node),+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: retract_batch/4
+.. _jtms_protocol/0::retract_batch/4:
+
+``retract_batch/4``
+^^^^^^^^^^^^^^^^^^^
+
+Removes nodes, incident justifications, and exact justification targets in one batch and rebuilds at most once.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_batch(Nodes,Justifications,State,NewState)``
+| **Mode and number of proofs:**
+|    ``retract_batch(+list(jtms_node),+list(term),+jtms_state,-jtms_state)`` - ``one``
+
+
+------------
+
+.. index:: retract_batch/5
+.. _jtms_protocol/0::retract_batch/5:
+
+``retract_batch/5``
+^^^^^^^^^^^^^^^^^^^
+
+Option-aware form of ``retract_batch/4``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``retract_batch(Nodes,Justifications,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``retract_batch(+list(jtms_node),+list(term),+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: contradiction_assumptions/3
+.. _jtms_protocol/0::contradiction_assumptions/3:
+
+``contradiction_assumptions/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the enabled assumptions in the selected support graph of an active contradiction, in node identifier order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``contradiction_assumptions(Contradiction,State,Assumptions)``
+| **Mode and number of proofs:**
+|    ``contradiction_assumptions(+jtms_node,+jtms_state,-list(jtms_node))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: resolve_contradiction/4
+.. _jtms_protocol/0::resolve_contradiction/4:
+
+``resolve_contradiction/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Resolves one active contradiction by disabling one enabled assumption selected from its current support graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``resolve_contradiction(Contradiction,State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``resolve_contradiction(+jtms_node,+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+| **Remarks:**
+
+    - No learning: The resolution is not retained as a nogood; the assumption can be enabled again.
+    - Policies: ``resolution_policy/1`` accepts ``newest_enabled``, ``oldest_enabled``, ``lowest_id``, ``highest_id``, and ``preferred/1``.
+
+
+------------
+
+.. index:: resolve_contradictions/3
+.. _jtms_protocol/0::resolve_contradictions/3:
+
+``resolve_contradictions/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Resolves active contradictions in node identifier order until consistent or the configured resolution limit or unresolved policy is reached.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``resolve_contradictions(State,NewState,Options)``
+| **Mode and number of proofs:**
+|    ``resolve_contradictions(+jtms_state,-jtms_state,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: node/2
+.. _jtms_protocol/0::node/2:
+
+``node/2``
+^^^^^^^^^^
+
+Enumerates or tests nodes in the state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``node(Node,State)``
+| **Mode and number of proofs:**
+|    ``node(?jtms_node,+jtms_state)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: nodes/2
+.. _jtms_protocol/0::nodes/2:
+
+``nodes/2``
+^^^^^^^^^^^
+
+Returns node-datum pairs in node identifier order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``nodes(State,Nodes)``
+| **Mode and number of proofs:**
+|    ``nodes(+jtms_state,-list(pair))`` - ``one``
+
+
+------------
+
+.. index:: assumption/2
+.. _jtms_protocol/0::assumption/2:
+
+``assumption/2``
+^^^^^^^^^^^^^^^^
+
+Enumerates or tests assumption nodes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``assumption(Assumption,State)``
+| **Mode and number of proofs:**
+|    ``assumption(?jtms_node,+jtms_state)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: assumptions/2
+.. _jtms_protocol/0::assumptions/2:
+
+``assumptions/2``
+^^^^^^^^^^^^^^^^^
+
+Returns assumption nodes in node identifier order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``assumptions(State,Assumptions)``
+| **Mode and number of proofs:**
+|    ``assumptions(+jtms_state,-list(jtms_node))`` - ``one``
+
+
+------------
+
+.. index:: contradiction/2
+.. _jtms_protocol/0::contradiction/2:
+
+``contradiction/2``
+^^^^^^^^^^^^^^^^^^^
+
+Enumerates or tests contradiction nodes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``contradiction(Contradiction,State)``
+| **Mode and number of proofs:**
+|    ``contradiction(?jtms_node,+jtms_state)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: contradictions/2
+.. _jtms_protocol/0::contradictions/2:
+
+``contradictions/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Returns contradiction nodes in node identifier order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``contradictions(State,Contradictions)``
+| **Mode and number of proofs:**
+|    ``contradictions(+jtms_state,-list(jtms_node))`` - ``one``
+
+
+------------
+
+.. index:: justifications/2
+.. _jtms_protocol/0::justifications/2:
+
+``justifications/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Returns all justifications in insertion order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``justifications(State,Justifications)``
+| **Mode and number of proofs:**
+|    ``justifications(+jtms_state,-list(term))`` - ``one``
+
+
+------------
+
+.. index:: status/3
+.. _jtms_protocol/0::status/3:
+
+``status/3``
+^^^^^^^^^^^^
+
+Returns in or out for a known node.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``status(Node,State,Status)``
+| **Mode and number of proofs:**
+|    ``status(+jtms_node,+jtms_state,?atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: in/2
+.. _jtms_protocol/0::in/2:
+
+``in/2``
+^^^^^^^^
+
+True iff the node is IN.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``in(Node,State)``
+| **Mode and number of proofs:**
+|    ``in(+jtms_node,+jtms_state)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: out/2
+.. _jtms_protocol/0::out/2:
+
+``out/2``
+^^^^^^^^^
+
+True iff the node is OUT.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``out(Node,State)``
+| **Mode and number of proofs:**
+|    ``out(+jtms_node,+jtms_state)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: support/3
+.. _jtms_protocol/0::support/3:
+
+``support/3``
+^^^^^^^^^^^^^
+
+Returns the selected current support: assumption for an enabled assumption, or its selected justification. Fails for an OUT node.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``support(Node,State,Support)``
+| **Mode and number of proofs:**
+|    ``support(+jtms_node,+jtms_state,-term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: why/3
+.. _jtms_protocol/0::why/3:
+
+``why/3``
+^^^^^^^^^
+
+Returns all direct stored justifications for the node in insertion order. Returns an empty list for an unknown node.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``why(Node,State,Justifications)``
+| **Mode and number of proofs:**
+|    ``why(+jtms_node,+jtms_state,-list(term))`` - ``one``
+
+
+------------
+
+.. index:: valid/2
+.. _jtms_protocol/0::valid/2:
+
+``valid/2``
+^^^^^^^^^^^
+
+True iff the argument is a justification whose complete IN-list and OUT-list conditions hold in the state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid(Justification,State)``
+| **Mode and number of proofs:**
+|    ``valid(+term,+jtms_state)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: consistent/1
+.. _jtms_protocol/0::consistent/1:
+
+``consistent/1``
+^^^^^^^^^^^^^^^^
+
+True iff no contradiction node is IN.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``consistent(State)``
+| **Mode and number of proofs:**
+|    ``consistent(+jtms_state)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

@@ -200,6 +200,7 @@
 		ccsds_packet_services(loader),
 		ieee_754(loader),
 		atms(loader),
+		jtms(loader),
 		avro(loader),
 		protobuf(loader),
 		character_sets(loader),

@@ -1,0 +1,66 @@
+.. index:: single: jtms
+.. _jtms/0:
+
+.. rst-class:: right
+
+**object**
+
+``jtms``
+========
+
+Portable incremental Justification-based Truth Maintenance System.
+
+| **Availability:** 
+|    ``logtalk_load(jtms(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-04
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`jtms_protocol <jtms_protocol/0>`
+| **Imports:**
+|    ``private`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+
+   - Algorithm: Justifications are maintained with reverse indexes for their IN-list and OUT-list nodes. Status changes are propagated through a deterministic worklist.
+   - Grounding: OUT transitions and retractions rebuild the derived state from enabled assumptions and surviving justifications, preventing unsupported cycles from retaining stale belief.
+   - Contradictions: Contradiction nodes can be resolved explicitly or through option-aware updates by tracing selected supports and retracting enabled assumptions. Default short-form updates preserve observation-only behavior.
+   - Portability: The implementation is purely functional and uses portable AVL-tree dictionaries for its indexes.
+   - Resolution: Conflict resolution does not learn nogoods; it deterministically disables one enabled assumption from the selected support graph per pass.
+
+| **Inherited public predicates:**
+|     :ref:`jtms_protocol/0::assumption/2`  :ref:`jtms_protocol/0::assumptions/2`  :ref:`jtms_protocol/0::clear/2`  :ref:`jtms_protocol/0::consistent/1`  :ref:`jtms_protocol/0::contradiction/2`  :ref:`jtms_protocol/0::contradiction_assumptions/3`  :ref:`jtms_protocol/0::contradictions/2`  :ref:`jtms_protocol/0::create_assumption/4`  :ref:`jtms_protocol/0::create_contradiction/4`  :ref:`jtms_protocol/0::create_node/4`  :ref:`jtms_protocol/0::disable_assumption/3`  :ref:`jtms_protocol/0::disable_assumption/4`  :ref:`jtms_protocol/0::enable_assumption/3`  :ref:`jtms_protocol/0::enable_assumption/4`  :ref:`jtms_protocol/0::in/2`  :ref:`jtms_protocol/0::justifications/2`  :ref:`jtms_protocol/0::justify/6`  :ref:`jtms_protocol/0::justify/7`  :ref:`jtms_protocol/0::new/1`  :ref:`jtms_protocol/0::node/2`  :ref:`jtms_protocol/0::nodes/2`  :ref:`jtms_protocol/0::out/2`  :ref:`jtms_protocol/0::resolve_contradiction/4`  :ref:`jtms_protocol/0::resolve_contradictions/3`  :ref:`jtms_protocol/0::retract_batch/4`  :ref:`jtms_protocol/0::retract_batch/5`  :ref:`jtms_protocol/0::retract_justification/6`  :ref:`jtms_protocol/0::retract_justification/7`  :ref:`jtms_protocol/0::retract_justifications/3`  :ref:`jtms_protocol/0::retract_justifications/4`  :ref:`jtms_protocol/0::retract_node/3`  :ref:`jtms_protocol/0::retract_node/4`  :ref:`jtms_protocol/0::retract_nodes/3`  :ref:`jtms_protocol/0::retract_nodes/4`  :ref:`jtms_protocol/0::status/3`  :ref:`jtms_protocol/0::support/3`  :ref:`jtms_protocol/0::valid/2`  :ref:`jtms_protocol/0::why/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

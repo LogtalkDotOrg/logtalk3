@@ -54,6 +54,11 @@ interfacing with external solver command-line tools.
 model counting (#SAT) using either external model counter command-line tools
 or a portable reference counter written in Logtalk.
 
+* ADDED: New `jtms` library implementing a single-context Justification-based
+Truth Maintenance System with IN/OUT justifications, grounded supports,
+assumption control, retraction, and option-driven minimal dependency-directed
+contradiction resolution.
+
 * ADDED: New `tptp` library providing a parser and generator for the TPTP
 format plus Vampire and E prover integration using their command-line tools.
 

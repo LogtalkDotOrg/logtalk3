@@ -499,7 +499,9 @@
 <li><a class="reference internal" href="#constraints-3"><code class="docutils literal notranslate"><span class="pre">constraints/3</span></code></a></li>
 <li><a class="reference internal" href="#contains-2"><code class="docutils literal notranslate"><span class="pre">contains/2</span></code></a></li>
 <li><a class="reference internal" href="#contradiction-2"><code class="docutils literal notranslate"><span class="pre">contradiction/2</span></code></a></li>
+<li><a class="reference internal" href="#contradiction-assumptions-3"><code class="docutils literal notranslate"><span class="pre">contradiction_assumptions/3</span></code></a></li>
 <li><a class="reference internal" href="#contradiction-explanations-2"><code class="docutils literal notranslate"><span class="pre">contradiction_explanations/2</span></code></a></li>
+<li><a class="reference internal" href="#contradictions-2"><code class="docutils literal notranslate"><span class="pre">contradictions/2</span></code></a></li>
 <li><a class="reference internal" href="#control-0"><code class="docutils literal notranslate"><span class="pre">control//0</span></code></a></li>
 <li><a class="reference internal" href="#control-command-flag-2"><code class="docutils literal notranslate"><span class="pre">control_command_flag/2</span></code></a></li>
 <li><a class="reference internal" href="#control-construct-4"><code class="docutils literal notranslate"><span class="pre">control_construct/4</span></code></a></li>
@@ -776,6 +778,8 @@
 <li><a class="reference internal" href="#disable-0"><code class="docutils literal notranslate"><span class="pre">disable/0</span></code></a></li>
 <li><a class="reference internal" href="#disable-1"><code class="docutils literal notranslate"><span class="pre">disable/1</span></code></a></li>
 <li><a class="reference internal" href="#disable-2"><code class="docutils literal notranslate"><span class="pre">disable/2</span></code></a></li>
+<li><a class="reference internal" href="#disable-assumption-3"><code class="docutils literal notranslate"><span class="pre">disable_assumption/3</span></code></a></li>
+<li><a class="reference internal" href="#disable-assumption-4"><code class="docutils literal notranslate"><span class="pre">disable_assumption/4</span></code></a></li>
 <li><a class="reference internal" href="#disable-logging-1"><code class="docutils literal notranslate"><span class="pre">disable_logging/1</span></code></a></li>
 <li><a class="reference internal" href="#disconnect-1"><code class="docutils literal notranslate"><span class="pre">disconnect/1</span></code></a></li>
 <li><a class="reference internal" href="#disconnect-2"><code class="docutils literal notranslate"><span class="pre">disconnect/2</span></code></a></li>
@@ -876,6 +880,8 @@
 <li><a class="reference internal" href="#enable-0"><code class="docutils literal notranslate"><span class="pre">enable/0</span></code></a></li>
 <li><a class="reference internal" href="#enable-1"><code class="docutils literal notranslate"><span class="pre">enable/1</span></code></a></li>
 <li><a class="reference internal" href="#enable-2"><code class="docutils literal notranslate"><span class="pre">enable/2</span></code></a></li>
+<li><a class="reference internal" href="#enable-assumption-3"><code class="docutils literal notranslate"><span class="pre">enable_assumption/3</span></code></a></li>
+<li><a class="reference internal" href="#enable-assumption-4"><code class="docutils literal notranslate"><span class="pre">enable_assumption/4</span></code></a></li>
 <li><a class="reference internal" href="#enable-logging-1"><code class="docutils literal notranslate"><span class="pre">enable_logging/1</span></code></a></li>
 <li><a class="reference internal" href="#enabled-1"><code class="docutils literal notranslate"><span class="pre">enabled/1</span></code></a></li>
 <li><a class="reference internal" href="#enabled-2"><code class="docutils literal notranslate"><span class="pre">enabled/2</span></code></a></li>
@@ -1489,6 +1495,8 @@
 <li><a class="reference internal" href="#jump-all-block-3"><code class="docutils literal notranslate"><span class="pre">jump_all_block/3</span></code></a></li>
 <li><a class="reference internal" href="#justifications-2"><code class="docutils literal notranslate"><span class="pre">justifications/2</span></code></a></li>
 <li><a class="reference internal" href="#justify-5"><code class="docutils literal notranslate"><span class="pre">justify/5</span></code></a></li>
+<li><a class="reference internal" href="#justify-6"><code class="docutils literal notranslate"><span class="pre">justify/6</span></code></a></li>
+<li><a class="reference internal" href="#justify-7"><code class="docutils literal notranslate"><span class="pre">justify/7</span></code></a></li>
 <li><a class="reference internal" href="#jwks-3"><code class="docutils literal notranslate"><span class="pre">jwks/3</span></code></a></li>
 <li><a class="reference internal" href="#k-distinct-subsequence-3"><code class="docutils literal notranslate"><span class="pre">k_distinct_subsequence/3</span></code></a></li>
 <li><a class="reference internal" href="#k-distinct-subsequences-3"><code class="docutils literal notranslate"><span class="pre">k_distinct_subsequences/3</span></code></a></li>
@@ -2613,6 +2621,8 @@
 <li><a class="reference internal" href="#resize-2"><code class="docutils literal notranslate"><span class="pre">resize/2</span></code></a></li>
 <li><a class="reference internal" href="#resolve-3"><code class="docutils literal notranslate"><span class="pre">resolve/3</span></code></a></li>
 <li><a class="reference internal" href="#resolve-command-path-2"><code class="docutils literal notranslate"><span class="pre">resolve_command_path/2</span></code></a></li>
+<li><a class="reference internal" href="#resolve-contradiction-4"><code class="docutils literal notranslate"><span class="pre">resolve_contradiction/4</span></code></a></li>
+<li><a class="reference internal" href="#resolve-contradictions-3"><code class="docutils literal notranslate"><span class="pre">resolve_contradictions/3</span></code></a></li>
 <li><a class="reference internal" href="#resource-directory-2"><code class="docutils literal notranslate"><span class="pre">resource_directory/2</span></code></a></li>
 <li><a class="reference internal" href="#resource-read-3"><code class="docutils literal notranslate"><span class="pre">resource_read/3</span></code></a></li>
 <li><a class="reference internal" href="#resource-read-round-4"><code class="docutils literal notranslate"><span class="pre">resource_read_round/4</span></code></a></li>
@@ -2631,11 +2641,17 @@
 <li><a class="reference internal" href="#result-2"><code class="docutils literal notranslate"><span class="pre">result/2</span></code></a></li>
 <li><a class="reference internal" href="#result-property-2"><code class="docutils literal notranslate"><span class="pre">result_property/2</span></code></a></li>
 <li><a class="reference internal" href="#retract-batch-4"><code class="docutils literal notranslate"><span class="pre">retract_batch/4</span></code></a></li>
+<li><a class="reference internal" href="#retract-batch-5"><code class="docutils literal notranslate"><span class="pre">retract_batch/5</span></code></a></li>
 <li><a class="reference internal" href="#retract-fact-1"><code class="docutils literal notranslate"><span class="pre">retract_fact/1</span></code></a></li>
 <li><a class="reference internal" href="#retract-justification-5"><code class="docutils literal notranslate"><span class="pre">retract_justification/5</span></code></a></li>
+<li><a class="reference internal" href="#retract-justification-6"><code class="docutils literal notranslate"><span class="pre">retract_justification/6</span></code></a></li>
+<li><a class="reference internal" href="#retract-justification-7"><code class="docutils literal notranslate"><span class="pre">retract_justification/7</span></code></a></li>
 <li><a class="reference internal" href="#retract-justifications-3"><code class="docutils literal notranslate"><span class="pre">retract_justifications/3</span></code></a></li>
+<li><a class="reference internal" href="#retract-justifications-4"><code class="docutils literal notranslate"><span class="pre">retract_justifications/4</span></code></a></li>
 <li><a class="reference internal" href="#retract-node-3"><code class="docutils literal notranslate"><span class="pre">retract_node/3</span></code></a></li>
+<li><a class="reference internal" href="#retract-node-4"><code class="docutils literal notranslate"><span class="pre">retract_node/4</span></code></a></li>
 <li><a class="reference internal" href="#retract-nodes-3"><code class="docutils literal notranslate"><span class="pre">retract_nodes/3</span></code></a></li>
+<li><a class="reference internal" href="#retract-nodes-4"><code class="docutils literal notranslate"><span class="pre">retract_nodes/4</span></code></a></li>
 <li><a class="reference internal" href="#reverse-2"><code class="docutils literal notranslate"><span class="pre">reverse/2</span></code></a></li>
 <li><a class="reference internal" href="#revise-6"><code class="docutils literal notranslate"><span class="pre">revise/6</span></code></a></li>
 <li><a class="reference internal" href="#rewind-2"><code class="docutils literal notranslate"><span class="pre">rewind/2</span></code></a></li>
@@ -2945,6 +2961,7 @@
 <li><a class="reference internal" href="#stats-3"><code class="docutils literal notranslate"><span class="pre">stats/3</span></code></a></li>
 <li><a class="reference internal" href="#status-1"><code class="docutils literal notranslate"><span class="pre">status/1</span></code></a></li>
 <li><a class="reference internal" href="#status-2"><code class="docutils literal notranslate"><span class="pre">status/2</span></code></a></li>
+<li><a class="reference internal" href="#status-3"><code class="docutils literal notranslate"><span class="pre">status/3</span></code></a></li>
 <li><a class="reference internal" href="#stem-2"><code class="docutils literal notranslate"><span class="pre">stem/2</span></code></a></li>
 <li><a class="reference internal" href="#stems-2"><code class="docutils literal notranslate"><span class="pre">stems/2</span></code></a></li>
 <li><a class="reference internal" href="#stirling-first-3"><code class="docutils literal notranslate"><span class="pre">stirling_first/3</span></code></a></li>
@@ -3015,6 +3032,7 @@
 <li><a class="reference internal" href="#superclass-1"><code class="docutils literal notranslate"><span class="pre">superclass/1</span></code></a></li>
 <li><a class="reference internal" href="#superclasses-1"><code class="docutils literal notranslate"><span class="pre">superclasses/1</span></code></a></li>
 <li><a class="reference internal" href="#supplier-1"><code class="docutils literal notranslate"><span class="pre">supplier/1</span></code></a></li>
+<li><a class="reference internal" href="#support-3"><code class="docutils literal notranslate"><span class="pre">support/3</span></code></a></li>
 <li><a class="reference internal" href="#supported-algorithm-1"><code class="docutils literal notranslate"><span class="pre">supported_algorithm/1</span></code></a></li>
 <li><a class="reference internal" href="#supported-range-2"><code class="docutils literal notranslate"><span class="pre">supported_range/2</span></code></a></li>
 <li><a class="reference internal" href="#supported-request-scheme-1"><code class="docutils literal notranslate"><span class="pre">supported_request_scheme/1</span></code></a></li>
@@ -4265,12 +4283,14 @@
 <h2><code class="docutils literal notranslate"><span class="pre">assumption/2</span></code><a class="headerlink" href="#assumption-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-assumption-2"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-assumption-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="assumptions-2">
 <h2><code class="docutils literal notranslate"><span class="pre">assumptions/2</span></code><a class="headerlink" href="#assumptions-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-assumptions-2"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-assumptions-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="atom-string-2">
@@ -5660,6 +5680,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">clear/2</span></code><a class="headerlink" href="#clear-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-clear-2"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-clear-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="lru_cache_protocol_0.html#lru-cache-protocol-0-clear-2"><span class="std std-ref">lru_cache_protocol</span></a></p></li>
 </ul>
 </section>
@@ -6114,6 +6135,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">consistent/1</span></code><a class="headerlink" href="#consistent-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="interval_constraint_network_protocol_0.html#interval-constraint-network-protocol-0-consistent-1"><span class="std std-ref">interval_constraint_network_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-consistent-1"><span class="std std-ref">jtms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="stn_protocol_0.html#stn-protocol-0-consistent-1"><span class="std std-ref">stn_protocol</span></a></p></li>
 </ul>
 </section>
@@ -6159,12 +6181,25 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-contradiction-2"><span class="std std-ref">atms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="interval_constraint_network_protocol_0.html#interval-constraint-network-protocol-0-contradiction-2"><span class="std std-ref">interval_constraint_network_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-contradiction-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="contradiction-assumptions-3">
+<h2><code class="docutils literal notranslate"><span class="pre">contradiction_assumptions/3</span></code><a class="headerlink" href="#contradiction-assumptions-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-contradiction-assumptions-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="contradiction-explanations-2">
 <h2><code class="docutils literal notranslate"><span class="pre">contradiction_explanations/2</span></code><a class="headerlink" href="#contradiction-explanations-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="interval_constraint_network_protocol_0.html#interval-constraint-network-protocol-0-contradiction-explanations-2"><span class="std std-ref">interval_constraint_network_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="contradictions-2">
+<h2><code class="docutils literal notranslate"><span class="pre">contradictions/2</span></code><a class="headerlink" href="#contradictions-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-contradictions-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="control-0">
@@ -6542,12 +6577,14 @@
 <h2><code class="docutils literal notranslate"><span class="pre">create_assumption/4</span></code><a class="headerlink" href="#create-assumption-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-create-assumption-4"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-create-assumption-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="create-contradiction-4">
 <h2><code class="docutils literal notranslate"><span class="pre">create_contradiction/4</span></code><a class="headerlink" href="#create-contradiction-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-create-contradiction-4"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-create-contradiction-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="create-multipart-upload-response-2">
@@ -6560,6 +6597,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">create_node/4</span></code><a class="headerlink" href="#create-node-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-create-node-4"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-create-node-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="created-response-4">
@@ -7924,6 +7962,18 @@
 <li><p><a class="reference internal" href="debug_messages_0.html#debug-messages-0-disable-2"><span class="std std-ref">debug_messages</span></a></p></li>
 </ul>
 </section>
+<section id="disable-assumption-3">
+<h2><code class="docutils literal notranslate"><span class="pre">disable_assumption/3</span></code><a class="headerlink" href="#disable-assumption-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-disable-assumption-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="disable-assumption-4">
+<h2><code class="docutils literal notranslate"><span class="pre">disable_assumption/4</span></code><a class="headerlink" href="#disable-assumption-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-disable-assumption-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="disable-logging-1">
 <h2><code class="docutils literal notranslate"><span class="pre">disable_logging/1</span></code><a class="headerlink" href="#disable-logging-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -8555,6 +8605,18 @@
 <h2><code class="docutils literal notranslate"><span class="pre">enable/2</span></code><a class="headerlink" href="#enable-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="debug_messages_0.html#debug-messages-0-enable-2"><span class="std std-ref">debug_messages</span></a></p></li>
+</ul>
+</section>
+<section id="enable-assumption-3">
+<h2><code class="docutils literal notranslate"><span class="pre">enable_assumption/3</span></code><a class="headerlink" href="#enable-assumption-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-enable-assumption-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="enable-assumption-4">
+<h2><code class="docutils literal notranslate"><span class="pre">enable_assumption/4</span></code><a class="headerlink" href="#enable-assumption-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-enable-assumption-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="enable-logging-1">
@@ -11340,6 +11402,7 @@
 <section id="in-2">
 <h2><code class="docutils literal notranslate"><span class="pre">in/2</span></code><a class="headerlink" href="#in-2" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-in-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="linda_client_0.html#linda-client-0-in-2"><span class="std std-ref">linda_client</span></a></p></li>
 </ul>
 </section>
@@ -12427,12 +12490,25 @@
 <h2><code class="docutils literal notranslate"><span class="pre">justifications/2</span></code><a class="headerlink" href="#justifications-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-justifications-2"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-justifications-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="justify-5">
 <h2><code class="docutils literal notranslate"><span class="pre">justify/5</span></code><a class="headerlink" href="#justify-5" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-justify-5"><span class="std std-ref">atms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="justify-6">
+<h2><code class="docutils literal notranslate"><span class="pre">justify/6</span></code><a class="headerlink" href="#justify-6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-justify-6"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="justify-7">
+<h2><code class="docutils literal notranslate"><span class="pre">justify/7</span></code><a class="headerlink" href="#justify-7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-justify-7"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="jwks-3">
@@ -15012,6 +15088,7 @@
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-new-1"><span class="std std-ref">atms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="graph_protocol_0.html#graph-protocol-0-new-1"><span class="std std-ref">graph_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="java_access_protocol_0.html#java-access-protocol-0-new-1"><span class="std std-ref">java_access_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-new-1"><span class="std std-ref">jtms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="nested_dictionary_protocol_0.html#nested-dictionary-protocol-0-new-1"><span class="std std-ref">nested_dictionary_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="ripple_down_rules_common_protocol_0.html#ripple-down-rules-common-protocol-0-new-1"><span class="std std-ref">ripple_down_rules_common_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="streamvars_0.html#streamvars-0-new-1"><span class="std std-ref">streamvars</span></a></p></li>
@@ -15188,6 +15265,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">node/2</span></code><a class="headerlink" href="#node-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-node-2"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-node-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="node-3">
@@ -15225,6 +15303,7 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-nodes-2"><span class="std std-ref">atms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="interval_constraint_network_protocol_0.html#interval-constraint-network-protocol-0-nodes-2"><span class="std std-ref">interval_constraint_network_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-nodes-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="nodes-3">
@@ -16154,6 +16233,7 @@
 <section id="out-2">
 <h2><code class="docutils literal notranslate"><span class="pre">out/2</span></code><a class="headerlink" href="#out-2" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-out-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="linda_client_0.html#linda-client-0-out-2"><span class="std std-ref">linda_client</span></a></p></li>
 </ul>
 </section>
@@ -19566,6 +19646,18 @@
 <li><p><a class="reference internal" href="osp_0.html#osp-0-resolve-command-path-2"><span class="std std-ref">osp</span></a></p></li>
 </ul>
 </section>
+<section id="resolve-contradiction-4">
+<h2><code class="docutils literal notranslate"><span class="pre">resolve_contradiction/4</span></code><a class="headerlink" href="#resolve-contradiction-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-resolve-contradiction-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="resolve-contradictions-3">
+<h2><code class="docutils literal notranslate"><span class="pre">resolve_contradictions/3</span></code><a class="headerlink" href="#resolve-contradictions-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-resolve-contradictions-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="resource-directory-2">
 <h2><code class="docutils literal notranslate"><span class="pre">resource_directory/2</span></code><a class="headerlink" href="#resource-directory-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -19682,6 +19774,13 @@
 <h2><code class="docutils literal notranslate"><span class="pre">retract_batch/4</span></code><a class="headerlink" href="#retract-batch-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-retract-batch-4"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-batch-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="retract-batch-5">
+<h2><code class="docutils literal notranslate"><span class="pre">retract_batch/5</span></code><a class="headerlink" href="#retract-batch-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-batch-5"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="retract-fact-1">
@@ -19696,22 +19795,55 @@
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-retract-justification-5"><span class="std std-ref">atms_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="retract-justification-6">
+<h2><code class="docutils literal notranslate"><span class="pre">retract_justification/6</span></code><a class="headerlink" href="#retract-justification-6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-justification-6"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="retract-justification-7">
+<h2><code class="docutils literal notranslate"><span class="pre">retract_justification/7</span></code><a class="headerlink" href="#retract-justification-7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-justification-7"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="retract-justifications-3">
 <h2><code class="docutils literal notranslate"><span class="pre">retract_justifications/3</span></code><a class="headerlink" href="#retract-justifications-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-retract-justifications-3"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-justifications-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="retract-justifications-4">
+<h2><code class="docutils literal notranslate"><span class="pre">retract_justifications/4</span></code><a class="headerlink" href="#retract-justifications-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-justifications-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="retract-node-3">
 <h2><code class="docutils literal notranslate"><span class="pre">retract_node/3</span></code><a class="headerlink" href="#retract-node-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-retract-node-3"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-node-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="retract-node-4">
+<h2><code class="docutils literal notranslate"><span class="pre">retract_node/4</span></code><a class="headerlink" href="#retract-node-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-node-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="retract-nodes-3">
 <h2><code class="docutils literal notranslate"><span class="pre">retract_nodes/3</span></code><a class="headerlink" href="#retract-nodes-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-retract-nodes-3"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-nodes-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="retract-nodes-4">
+<h2><code class="docutils literal notranslate"><span class="pre">retract_nodes/4</span></code><a class="headerlink" href="#retract-nodes-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-retract-nodes-4"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="reverse-2">
@@ -21720,6 +21852,12 @@
 <li><p><a class="reference internal" href="smt_protocol_0.html#smt-protocol-0-status-2"><span class="std std-ref">smt_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="status-3">
+<h2><code class="docutils literal notranslate"><span class="pre">status/3</span></code><a class="headerlink" href="#status-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-status-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="stem-2">
 <h2><code class="docutils literal notranslate"><span class="pre">stem/2</span></code><a class="headerlink" href="#stem-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -22160,6 +22298,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">supplier/1</span></code><a class="headerlink" href="#supplier-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="application_protocol_0.html#application-protocol-0-supplier-1"><span class="std std-ref">application_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="support-3">
+<h2><code class="docutils literal notranslate"><span class="pre">support/3</span></code><a class="headerlink" href="#support-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-support-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="supported-algorithm-1">
@@ -23423,6 +23567,7 @@
 <section id="valid-2">
 <h2><code class="docutils literal notranslate"><span class="pre">valid/2</span></code><a class="headerlink" href="#valid-2" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-valid-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="type_0.html#type-0-valid-2"><span class="std std-ref">type</span></a></p></li>
 </ul>
 </section>
@@ -24301,6 +24446,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">why/3</span></code><a class="headerlink" href="#why-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_protocol_0.html#atms-protocol-0-why-3"><span class="std std-ref">atms_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-why-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="window-interval-3">

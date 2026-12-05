@@ -192,6 +192,7 @@ directory in the ``NOTES.md`` file.
    json_pointer
    json_rpc
    json_schema
+   jtms
    jwt
    kcenters_clusterer
    kemeny_young_ranker

@@ -746,6 +746,7 @@ Objects
       json_schema <json_schema_0>
       json_schema(StringRepresentation) <json_schema_1>
       json_schema(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_schema_3>
+      jtms <jtms_0>
       jwt <jwt_0>
       jwt_claims <jwt_claims_0>
       jwt_compact <jwt_compact_0>
@@ -1728,6 +1729,7 @@ Objects
    * :doc:`json_schema <json_schema_0>`
    * :doc:`json_schema(StringRepresentation) <json_schema_1>`
    * :doc:`json_schema(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_schema_3>`
+   * :doc:`jtms <jtms_0>`
    * :doc:`jwt <jwt_0>`
    * :doc:`jwt_claims <jwt_claims_0>`
    * :doc:`jwt_compact <jwt_compact_0>`
@@ -2389,6 +2391,7 @@ Protocols
       json_pointer_protocol <json_pointer_protocol_0>
       json_protocol <json_protocol_0>
       json_schema_protocol <json_schema_protocol_0>
+      jtms_protocol <jtms_protocol_0>
       ksuid_protocol <ksuid_protocol_0>
       language_detection_strategy_protocol <language_detection_strategy_protocol_0>
       language_detector_protocol <language_detector_protocol_0>
@@ -2645,6 +2648,7 @@ Protocols
    * :doc:`json_pointer_protocol <json_pointer_protocol_0>`
    * :doc:`json_protocol <json_protocol_0>`
    * :doc:`json_schema_protocol <json_schema_protocol_0>`
+   * :doc:`jtms_protocol <jtms_protocol_0>`
    * :doc:`ksuid_protocol <ksuid_protocol_0>`
    * :doc:`language_detection_strategy_protocol <language_detection_strategy_protocol_0>`
    * :doc:`language_detector_protocol <language_detector_protocol_0>`

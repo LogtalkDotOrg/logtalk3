@@ -272,6 +272,7 @@ logtalk_library_path(json_path, library('json_path/')).
 logtalk_library_path(json_pointer, library('json_pointer/')).
 logtalk_library_path(json_rpc, library('json_rpc/')).
 logtalk_library_path(json_schema, library('json_schema/')).
+logtalk_library_path(jtms, library('jtms/')).
 logtalk_library_path(jwt, library('jwt/')).
 logtalk_library_path(kcenters_clusterer, library('kcenters_clusterer/')).
 logtalk_library_path(kemeny_young_ranker, library('kemeny_young_ranker/')).

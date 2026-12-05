@@ -243,6 +243,7 @@ sed '1,19d' ../../../library/json_path/NOTES.md | pandoc -f gfm -t rst -o librar
 sed '1,19d' ../../../library/json_pointer/NOTES.md | pandoc -f gfm -t rst -o libraries/json_pointer.rst
 sed '1,19d' ../../../library/json_rpc/NOTES.md | pandoc -f gfm -t rst -o libraries/json_rpc.rst
 sed '1,19d' ../../../library/json_schema/NOTES.md | pandoc -f gfm -t rst -o libraries/json_schema.rst
+sed '1,19d' ../../../library/jtms/NOTES.md | pandoc -f gfm -t rst -o libraries/jtms.rst
 sed '1,19d' ../../../library/jwt/NOTES.md | pandoc -f gfm -t rst -o libraries/jwt.rst
 sed '1,19d' ../../../library/kcenters_clusterer/NOTES.md | pandoc -f gfm -t rst -o libraries/kcenters_clusterer.rst
 sed '1,19d' ../../../library/kemeny_young_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/kemeny_young_ranker.rst

@@ -243,6 +243,7 @@ Foreach-Object {
 (Get-Content ../../../library/json_pointer/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/json_pointer.rst
 (Get-Content ../../../library/json_rpc/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/json_rpc.rst
 (Get-Content ../../../library/json_schema/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/json_schema.rst
+(Get-Content ../../../library/jtms/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/jtms.rst
 (Get-Content ../../../library/jwt/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/jwt.rst
 (Get-Content ../../../library/kcenters_clusterer/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/kcenters_clusterer.rst
 (Get-Content ../../../library/kemeny_young_ranker/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/kemeny_young_ranker.rst

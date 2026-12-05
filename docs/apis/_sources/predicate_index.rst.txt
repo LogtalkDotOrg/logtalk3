@@ -1455,10 +1455,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------------
 
    * :ref:`atms_protocol <atms_protocol/0::assumption/2>`
+   * :ref:`jtms_protocol <jtms_protocol/0::assumption/2>`
 
 .. only:: latex
 
-   * ``assumption/2`` - :ref:`atms_protocol <atms_protocol/0::assumption/2>`
+   * ``assumption/2`` - :ref:`atms_protocol <atms_protocol/0::assumption/2>`, :ref:`jtms_protocol <jtms_protocol/0::assumption/2>`
 
 .. only:: not latex
 
@@ -1466,10 +1467,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------------
 
    * :ref:`atms_protocol <atms_protocol/0::assumptions/2>`
+   * :ref:`jtms_protocol <jtms_protocol/0::assumptions/2>`
 
 .. only:: latex
 
-   * ``assumptions/2`` - :ref:`atms_protocol <atms_protocol/0::assumptions/2>`
+   * ``assumptions/2`` - :ref:`atms_protocol <atms_protocol/0::assumptions/2>`, :ref:`jtms_protocol <jtms_protocol/0::assumptions/2>`
 
 .. only:: not latex
 
@@ -3980,11 +3982,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------
 
    * :ref:`atms_protocol <atms_protocol/0::clear/2>`
+   * :ref:`jtms_protocol <jtms_protocol/0::clear/2>`
    * :ref:`lru_cache_protocol <lru_cache_protocol/0::clear/2>`
 
 .. only:: latex
 
-   * ``clear/2`` - :ref:`atms_protocol <atms_protocol/0::clear/2>`, :ref:`lru_cache_protocol <lru_cache_protocol/0::clear/2>`
+   * ``clear/2`` - :ref:`atms_protocol <atms_protocol/0::clear/2>`, :ref:`jtms_protocol <jtms_protocol/0::clear/2>`, :ref:`lru_cache_protocol <lru_cache_protocol/0::clear/2>`
 
 .. only:: not latex
 
@@ -4789,11 +4792,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------------
 
    * :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::consistent/1>`
+   * :ref:`jtms_protocol <jtms_protocol/0::consistent/1>`
    * :ref:`stn_protocol <stn_protocol/0::consistent/1>`
 
 .. only:: latex
 
-   * ``consistent/1`` - :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::consistent/1>`, :ref:`stn_protocol <stn_protocol/0::consistent/1>`
+   * ``consistent/1`` - :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::consistent/1>`, :ref:`jtms_protocol <jtms_protocol/0::consistent/1>`, :ref:`stn_protocol <stn_protocol/0::consistent/1>`
 
 .. only:: not latex
 
@@ -4869,10 +4873,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`atms_protocol <atms_protocol/0::contradiction/2>`
    * :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::contradiction/2>`
+   * :ref:`jtms_protocol <jtms_protocol/0::contradiction/2>`
 
 .. only:: latex
 
-   * ``contradiction/2`` - :ref:`atms_protocol <atms_protocol/0::contradiction/2>`, :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::contradiction/2>`
+   * ``contradiction/2`` - :ref:`atms_protocol <atms_protocol/0::contradiction/2>`, :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::contradiction/2>`, :ref:`jtms_protocol <jtms_protocol/0::contradiction/2>`
+
+.. only:: not latex
+
+   ``contradiction_assumptions/3``
+   -------------------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::contradiction_assumptions/3>`
+
+.. only:: latex
+
+   * ``contradiction_assumptions/3`` - :ref:`jtms_protocol <jtms_protocol/0::contradiction_assumptions/3>`
 
 .. only:: not latex
 
@@ -4884,6 +4900,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``contradiction_explanations/2`` - :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::contradiction_explanations/2>`
+
+.. only:: not latex
+
+   ``contradictions/2``
+   --------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::contradictions/2>`
+
+.. only:: latex
+
+   * ``contradictions/2`` - :ref:`jtms_protocol <jtms_protocol/0::contradictions/2>`
 
 .. only:: not latex
 
@@ -5562,10 +5589,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------------------
 
    * :ref:`atms_protocol <atms_protocol/0::create_assumption/4>`
+   * :ref:`jtms_protocol <jtms_protocol/0::create_assumption/4>`
 
 .. only:: latex
 
-   * ``create_assumption/4`` - :ref:`atms_protocol <atms_protocol/0::create_assumption/4>`
+   * ``create_assumption/4`` - :ref:`atms_protocol <atms_protocol/0::create_assumption/4>`, :ref:`jtms_protocol <jtms_protocol/0::create_assumption/4>`
 
 .. only:: not latex
 
@@ -5573,10 +5601,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    --------------------------
 
    * :ref:`atms_protocol <atms_protocol/0::create_contradiction/4>`
+   * :ref:`jtms_protocol <jtms_protocol/0::create_contradiction/4>`
 
 .. only:: latex
 
-   * ``create_contradiction/4`` - :ref:`atms_protocol <atms_protocol/0::create_contradiction/4>`
+   * ``create_contradiction/4`` - :ref:`atms_protocol <atms_protocol/0::create_contradiction/4>`, :ref:`jtms_protocol <jtms_protocol/0::create_contradiction/4>`
 
 .. only:: not latex
 
@@ -5595,10 +5624,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------------
 
    * :ref:`atms_protocol <atms_protocol/0::create_node/4>`
+   * :ref:`jtms_protocol <jtms_protocol/0::create_node/4>`
 
 .. only:: latex
 
-   * ``create_node/4`` - :ref:`atms_protocol <atms_protocol/0::create_node/4>`
+   * ``create_node/4`` - :ref:`atms_protocol <atms_protocol/0::create_node/4>`, :ref:`jtms_protocol <jtms_protocol/0::create_node/4>`
 
 .. only:: not latex
 
@@ -8024,6 +8054,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``disable_assumption/3``
+   ------------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::disable_assumption/3>`
+
+.. only:: latex
+
+   * ``disable_assumption/3`` - :ref:`jtms_protocol <jtms_protocol/0::disable_assumption/3>`
+
+.. only:: not latex
+
+   ``disable_assumption/4``
+   ------------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::disable_assumption/4>`
+
+.. only:: latex
+
+   * ``disable_assumption/4`` - :ref:`jtms_protocol <jtms_protocol/0::disable_assumption/4>`
+
+.. only:: not latex
+
    ``disable_logging/1``
    ---------------------
 
@@ -9154,6 +9206,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``enable/2`` - :ref:`debug_messages <debug_messages/0::enable/2>`
+
+.. only:: not latex
+
+   ``enable_assumption/3``
+   -----------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::enable_assumption/3>`
+
+.. only:: latex
+
+   * ``enable_assumption/3`` - :ref:`jtms_protocol <jtms_protocol/0::enable_assumption/3>`
+
+.. only:: not latex
+
+   ``enable_assumption/4``
+   -----------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::enable_assumption/4>`
+
+.. only:: latex
+
+   * ``enable_assumption/4`` - :ref:`jtms_protocol <jtms_protocol/0::enable_assumption/4>`
 
 .. only:: not latex
 
@@ -14105,11 +14179,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``in/2``
    --------
 
+   * :ref:`jtms_protocol <jtms_protocol/0::in/2>`
    * :ref:`linda_client <linda_client/0::in/2>`
 
 .. only:: latex
 
-   * ``in/2`` - :ref:`linda_client <linda_client/0::in/2>`
+   * ``in/2`` - :ref:`jtms_protocol <jtms_protocol/0::in/2>`, :ref:`linda_client <linda_client/0::in/2>`
 
 .. only:: not latex
 
@@ -16082,10 +16157,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    --------------------
 
    * :ref:`atms_protocol <atms_protocol/0::justifications/2>`
+   * :ref:`jtms_protocol <jtms_protocol/0::justifications/2>`
 
 .. only:: latex
 
-   * ``justifications/2`` - :ref:`atms_protocol <atms_protocol/0::justifications/2>`
+   * ``justifications/2`` - :ref:`atms_protocol <atms_protocol/0::justifications/2>`, :ref:`jtms_protocol <jtms_protocol/0::justifications/2>`
 
 .. only:: not latex
 
@@ -16097,6 +16173,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``justify/5`` - :ref:`atms_protocol <atms_protocol/0::justify/5>`
+
+.. only:: not latex
+
+   ``justify/6``
+   -------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::justify/6>`
+
+.. only:: latex
+
+   * ``justify/6`` - :ref:`jtms_protocol <jtms_protocol/0::justify/6>`
+
+.. only:: not latex
+
+   ``justify/7``
+   -------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::justify/7>`
+
+.. only:: latex
+
+   * ``justify/7`` - :ref:`jtms_protocol <jtms_protocol/0::justify/7>`
 
 .. only:: not latex
 
@@ -20727,6 +20825,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`atms_protocol <atms_protocol/0::new/1>`
    * :ref:`graph_protocol <graph_protocol/0::new/1>`
    * :ref:`java_access_protocol <java_access_protocol/0::new/1>`
+   * :ref:`jtms_protocol <jtms_protocol/0::new/1>`
    * :ref:`nested_dictionary_protocol <nested_dictionary_protocol/0::new/1>`
    * :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::new/1>`
    * :ref:`streamvars <streamvars/0::new/1>`
@@ -20735,7 +20834,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``new/1`` - :ref:`atms_protocol <atms_protocol/0::new/1>`, :ref:`graph_protocol <graph_protocol/0::new/1>`, :ref:`java_access_protocol <java_access_protocol/0::new/1>`, :ref:`nested_dictionary_protocol <nested_dictionary_protocol/0::new/1>`, :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::new/1>`, :ref:`streamvars <streamvars/0::new/1>`, :ref:`termp <termp/0::new/1>`, :ref:`trie(Representation) <trie/1::new/1>`
+   * ``new/1`` - :ref:`atms_protocol <atms_protocol/0::new/1>`, :ref:`graph_protocol <graph_protocol/0::new/1>`, :ref:`java_access_protocol <java_access_protocol/0::new/1>`, :ref:`jtms_protocol <jtms_protocol/0::new/1>`, :ref:`nested_dictionary_protocol <nested_dictionary_protocol/0::new/1>`, :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::new/1>`, :ref:`streamvars <streamvars/0::new/1>`, :ref:`termp <termp/0::new/1>`, :ref:`trie(Representation) <trie/1::new/1>`
 
 .. only:: not latex
 
@@ -21033,10 +21132,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------
 
    * :ref:`atms_protocol <atms_protocol/0::node/2>`
+   * :ref:`jtms_protocol <jtms_protocol/0::node/2>`
 
 .. only:: latex
 
-   * ``node/2`` - :ref:`atms_protocol <atms_protocol/0::node/2>`
+   * ``node/2`` - :ref:`atms_protocol <atms_protocol/0::node/2>`, :ref:`jtms_protocol <jtms_protocol/0::node/2>`
 
 .. only:: not latex
 
@@ -21100,10 +21200,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`atms_protocol <atms_protocol/0::nodes/2>`
    * :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::nodes/2>`
+   * :ref:`jtms_protocol <jtms_protocol/0::nodes/2>`
 
 .. only:: latex
 
-   * ``nodes/2`` - :ref:`atms_protocol <atms_protocol/0::nodes/2>`, :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::nodes/2>`
+   * ``nodes/2`` - :ref:`atms_protocol <atms_protocol/0::nodes/2>`, :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::nodes/2>`, :ref:`jtms_protocol <jtms_protocol/0::nodes/2>`
 
 .. only:: not latex
 
@@ -22764,11 +22865,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``out/2``
    ---------
 
+   * :ref:`jtms_protocol <jtms_protocol/0::out/2>`
    * :ref:`linda_client <linda_client/0::out/2>`
 
 .. only:: latex
 
-   * ``out/2`` - :ref:`linda_client <linda_client/0::out/2>`
+   * ``out/2`` - :ref:`jtms_protocol <jtms_protocol/0::out/2>`, :ref:`linda_client <linda_client/0::out/2>`
 
 .. only:: not latex
 
@@ -28851,6 +28953,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``resolve_contradiction/4``
+   ---------------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::resolve_contradiction/4>`
+
+.. only:: latex
+
+   * ``resolve_contradiction/4`` - :ref:`jtms_protocol <jtms_protocol/0::resolve_contradiction/4>`
+
+.. only:: not latex
+
+   ``resolve_contradictions/3``
+   ----------------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::resolve_contradictions/3>`
+
+.. only:: latex
+
+   * ``resolve_contradictions/3`` - :ref:`jtms_protocol <jtms_protocol/0::resolve_contradictions/3>`
+
+.. only:: not latex
+
    ``resource_directory/2``
    ------------------------
 
@@ -29052,10 +29176,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------------
 
    * :ref:`atms_protocol <atms_protocol/0::retract_batch/4>`
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_batch/4>`
 
 .. only:: latex
 
-   * ``retract_batch/4`` - :ref:`atms_protocol <atms_protocol/0::retract_batch/4>`
+   * ``retract_batch/4`` - :ref:`atms_protocol <atms_protocol/0::retract_batch/4>`, :ref:`jtms_protocol <jtms_protocol/0::retract_batch/4>`
+
+.. only:: not latex
+
+   ``retract_batch/5``
+   -------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_batch/5>`
+
+.. only:: latex
+
+   * ``retract_batch/5`` - :ref:`jtms_protocol <jtms_protocol/0::retract_batch/5>`
 
 .. only:: not latex
 
@@ -29081,14 +29217,48 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``retract_justification/6``
+   ---------------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_justification/6>`
+
+.. only:: latex
+
+   * ``retract_justification/6`` - :ref:`jtms_protocol <jtms_protocol/0::retract_justification/6>`
+
+.. only:: not latex
+
+   ``retract_justification/7``
+   ---------------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_justification/7>`
+
+.. only:: latex
+
+   * ``retract_justification/7`` - :ref:`jtms_protocol <jtms_protocol/0::retract_justification/7>`
+
+.. only:: not latex
+
    ``retract_justifications/3``
    ----------------------------
 
    * :ref:`atms_protocol <atms_protocol/0::retract_justifications/3>`
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_justifications/3>`
 
 .. only:: latex
 
-   * ``retract_justifications/3`` - :ref:`atms_protocol <atms_protocol/0::retract_justifications/3>`
+   * ``retract_justifications/3`` - :ref:`atms_protocol <atms_protocol/0::retract_justifications/3>`, :ref:`jtms_protocol <jtms_protocol/0::retract_justifications/3>`
+
+.. only:: not latex
+
+   ``retract_justifications/4``
+   ----------------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_justifications/4>`
+
+.. only:: latex
+
+   * ``retract_justifications/4`` - :ref:`jtms_protocol <jtms_protocol/0::retract_justifications/4>`
 
 .. only:: not latex
 
@@ -29096,10 +29266,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ------------------
 
    * :ref:`atms_protocol <atms_protocol/0::retract_node/3>`
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_node/3>`
 
 .. only:: latex
 
-   * ``retract_node/3`` - :ref:`atms_protocol <atms_protocol/0::retract_node/3>`
+   * ``retract_node/3`` - :ref:`atms_protocol <atms_protocol/0::retract_node/3>`, :ref:`jtms_protocol <jtms_protocol/0::retract_node/3>`
+
+.. only:: not latex
+
+   ``retract_node/4``
+   ------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_node/4>`
+
+.. only:: latex
+
+   * ``retract_node/4`` - :ref:`jtms_protocol <jtms_protocol/0::retract_node/4>`
 
 .. only:: not latex
 
@@ -29107,10 +29289,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------------
 
    * :ref:`atms_protocol <atms_protocol/0::retract_nodes/3>`
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_nodes/3>`
 
 .. only:: latex
 
-   * ``retract_nodes/3`` - :ref:`atms_protocol <atms_protocol/0::retract_nodes/3>`
+   * ``retract_nodes/3`` - :ref:`atms_protocol <atms_protocol/0::retract_nodes/3>`, :ref:`jtms_protocol <jtms_protocol/0::retract_nodes/3>`
+
+.. only:: not latex
+
+   ``retract_nodes/4``
+   -------------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::retract_nodes/4>`
+
+.. only:: latex
+
+   * ``retract_nodes/4`` - :ref:`jtms_protocol <jtms_protocol/0::retract_nodes/4>`
 
 .. only:: not latex
 
@@ -32665,6 +32859,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``status/3``
+   ------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::status/3>`
+
+.. only:: latex
+
+   * ``status/3`` - :ref:`jtms_protocol <jtms_protocol/0::status/3>`
+
+.. only:: not latex
+
    ``stem/2``
    ----------
 
@@ -33454,6 +33659,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``supplier/1`` - :ref:`application_protocol <application_protocol/0::supplier/1>`
+
+.. only:: not latex
+
+   ``support/3``
+   -------------
+
+   * :ref:`jtms_protocol <jtms_protocol/0::support/3>`
+
+.. only:: latex
+
+   * ``support/3`` - :ref:`jtms_protocol <jtms_protocol/0::support/3>`
 
 .. only:: not latex
 
@@ -35718,11 +35934,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``valid/2``
    -----------
 
+   * :ref:`jtms_protocol <jtms_protocol/0::valid/2>`
    * :ref:`type <type/0::valid/2>`
 
 .. only:: latex
 
-   * ``valid/2`` - :ref:`type <type/0::valid/2>`
+   * ``valid/2`` - :ref:`jtms_protocol <jtms_protocol/0::valid/2>`, :ref:`type <type/0::valid/2>`
 
 .. only:: not latex
 
@@ -37286,10 +37503,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ---------
 
    * :ref:`atms_protocol <atms_protocol/0::why/3>`
+   * :ref:`jtms_protocol <jtms_protocol/0::why/3>`
 
 .. only:: latex
 
-   * ``why/3`` - :ref:`atms_protocol <atms_protocol/0::why/3>`
+   * ``why/3`` - :ref:`atms_protocol <atms_protocol/0::why/3>`, :ref:`jtms_protocol <jtms_protocol/0::why/3>`
 
 .. only:: not latex
 
