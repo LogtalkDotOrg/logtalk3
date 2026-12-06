@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-491 1120,-491 1120,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object jwt_jwk</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 11:35</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 15:02</text>
 <g id="clust1" class="cluster">
 <title>cluster_jwt_jwk_object</title>
 <g id="a_clust1"><a xlink:title="jwt_jwk">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1096,-46 1096,-46 1102,-46 1108,-52 1108,-58 1108,-58 1108,-467 1108,-467 1108,-473 1102,-479 1096,-479 1096,-479 20,-479 20,-479 14,-479 8,-473 8,-467 8,-467 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-463.46" font-family="monospace" font-size="10.00" fill="dimgray">jwt_jwk</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Converts a supported JWK public key into PEM SubjectPublicKeyInfo text.">
 <polygon fill="springgreen" stroke="black" points="180.21,-443 47.79,-443 47.79,-407 180.21,-407 180.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="55.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L20">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L20">
 <text xml:space="preserve" text-anchor="start" x="61.19" y="-426.71" font-family="monospace" font-size="11.00">public_key_pem/2</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- public_key_pem/2&#45;&gt;jwt_der::public_key_pem/2 -->
 <g id="edge12" class="edge">
 <title>public_key_pem/2&#45;&gt;jwt_der::public_key_pem/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L53" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L53" xlink:title="calls">
 <path fill="none" stroke="black" d="M114,-406.53C114,-388.28 114,-359.33 114,-337.7"/>
 <polygon fill="black" stroke="black" points="117.5,-337.77 114,-327.77 110.5,-337.77 117.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L53">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L53">
 <text xml:space="preserve" text-anchor="start" x="114" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -74,7 +74,7 @@
 <g id="a_node2"><a xlink:title="Extracts symmetric key bytes from an atom, byte wrapper, or octet JWK.">
 <polygon fill="springgreen" stroke="black" points="696.71,-443 531.29,-443 531.29,-407 696.71,-407 696.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="539.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L31">
+<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="544.69" y="-426.71" font-family="monospace" font-size="11.00">symmetric_key_bytes/2</text>
 </a>
 </g>
@@ -90,7 +90,7 @@
 <title>byte_list/1</title>
 <polygon fill="cornsilk" stroke="black" points="752.71,-326 653.29,-326 653.29,-290 752.71,-290 752.71,-326"/>
 <text xml:space="preserve" text-anchor="start" x="661.29" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L104">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="666.69" y="-309.71" font-family="monospace" font-size="11.00">byte_list/1</text>
 </a>
 </g>
@@ -102,12 +102,12 @@
 <!-- symmetric_key_bytes/2&#45;&gt;byte_list/1 -->
 <g id="edge2" class="edge">
 <title>symmetric_key_bytes/2&#45;&gt;byte_list/1</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L61" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L61" xlink:title="calls">
 <path fill="none" stroke="black" d="M610.01,-406.77C607.92,-393.62 607.21,-375.53 615,-362 622.16,-349.56 633.52,-339.7 645.72,-332.04"/>
 <polygon fill="black" stroke="black" points="647.39,-335.12 654.32,-327.1 643.9,-329.04 647.39,-335.12"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L61">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="615" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -117,7 +117,7 @@
 <title>valid_symmetric_key_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="432.52,-326 227.48,-326 227.48,-290 432.52,-290 432.52,-326"/>
 <text xml:space="preserve" text-anchor="start" x="235.48" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L111">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L111">
 <text xml:space="preserve" text-anchor="start" x="240.89" y="-309.71" font-family="monospace" font-size="11.00">valid_symmetric_key_bytes/2</text>
 </a>
 </g>
@@ -129,12 +129,12 @@
 <!-- symmetric_key_bytes/2&#45;&gt;valid_symmetric_key_bytes/2 -->
 <g id="edge1" class="edge">
 <title>symmetric_key_bytes/2&#45;&gt;valid_symmetric_key_bytes/2</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L56" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L56" xlink:title="calls">
 <path fill="none" stroke="black" d="M570.87,-406.53C520.68,-386.21 437.78,-352.64 383.52,-330.67"/>
 <polygon fill="black" stroke="black" points="385.06,-327.52 374.48,-327.01 382.43,-334.01 385.06,-327.52"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L56">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L56">
 <text xml:space="preserve" text-anchor="start" x="480.52" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -153,12 +153,12 @@
 <!-- symmetric_key_bytes/2&#45;&gt;^^atom_bytes/2 -->
 <g id="edge6" class="edge">
 <title>symmetric_key_bytes/2&#45;&gt;^^atom_bytes/2</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L56" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L56" xlink:title="calls">
 <path fill="none" stroke="black" d="M675.64,-406.57C710.03,-396.62 753.56,-383.63 792,-371 803.22,-367.31 805.84,-365.88 817,-362 847.89,-351.26 882.32,-339.67 911.12,-330.07"/>
 <polygon fill="black" stroke="black" points="912.05,-333.45 920.44,-326.98 909.84,-326.81 912.05,-333.45"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L56">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L56">
 <text xml:space="preserve" text-anchor="start" x="817" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -177,12 +177,12 @@
 <!-- symmetric_key_bytes/2&#45;&gt;^^json_member/3 -->
 <g id="edge7" class="edge">
 <title>symmetric_key_bytes/2&#45;&gt;^^json_member/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L65" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L65" xlink:title="calls">
 <path fill="none" stroke="black" d="M643.29,-406.58C665.06,-393.82 695.59,-376.31 723,-362 743.21,-351.44 765.88,-340.47 785.44,-331.26"/>
 <polygon fill="black" stroke="black" points="786.7,-334.53 794.28,-327.13 783.74,-328.19 786.7,-334.53"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L65">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L65">
 <text xml:space="preserve" text-anchor="start" x="723" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -201,12 +201,12 @@
 <!-- symmetric_key_bytes/2&#45;&gt;^^base64url_atom_bytes/2 -->
 <g id="edge8" class="edge">
 <title>symmetric_key_bytes/2&#45;&gt;^^base64url_atom_bytes/2</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L65" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L65" xlink:title="calls">
 <path fill="none" stroke="black" d="M594.76,-406.87C584.78,-397.15 573.03,-384.3 565,-371 558.73,-360.63 553.87,-348.2 550.34,-337.2"/>
 <polygon fill="black" stroke="black" points="553.77,-336.45 547.57,-327.86 547.06,-338.44 553.77,-336.45"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L65">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L65">
 <text xml:space="preserve" text-anchor="start" x="565" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node3"><a xlink:title="Succeeds when a key is compatible with the requested JWT algorithm.">
 <polygon fill="springgreen" stroke="black" points="930.21,-443 797.79,-443 797.79,-407 930.21,-407 930.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="805.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L42">
+<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L42">
 <text xml:space="preserve" text-anchor="start" x="811.19" y="-426.71" font-family="monospace" font-size="11.00">compatible_key/2</text>
 </a>
 </g>
@@ -231,12 +231,12 @@
 <!-- compatible_key/2&#45;&gt;byte_list/1 -->
 <g id="edge4" class="edge">
 <title>compatible_key/2&#45;&gt;byte_list/1</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
 <path fill="none" stroke="black" d="M825.29,-406.59C806.33,-397.25 783.63,-384.83 765,-371 750.73,-360.42 736.59,-346.6 725.43,-334.7"/>
 <polygon fill="black" stroke="black" points="728.22,-332.57 718.88,-327.56 723.06,-337.29 728.22,-332.57"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="765" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -246,7 +246,7 @@
 <title>symmetric_key_bytes_length/1</title>
 <polygon fill="cornsilk" stroke="black" points="931.82,-209 720.18,-209 720.18,-173 931.82,-173 931.82,-209"/>
 <text xml:space="preserve" text-anchor="start" x="728.18" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L117">
+<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L117">
 <text xml:space="preserve" text-anchor="start" x="733.58" y="-192.71" font-family="monospace" font-size="11.00">symmetric_key_bytes_length/1</text>
 </a>
 </g>
@@ -258,12 +258,12 @@
 <!-- compatible_key/2&#45;&gt;symmetric_key_bytes_length/1 -->
 <g id="edge3" class="edge">
 <title>compatible_key/2&#45;&gt;symmetric_key_bytes_length/1</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
 <path fill="none" stroke="black" d="M926.66,-406.58C991.71,-385.13 1079.39,-344.71 1044,-290 1018.6,-250.73 973.31,-227.05 930.58,-212.83"/>
 <polygon fill="black" stroke="black" points="931.81,-209.55 921.22,-209.88 929.7,-216.23 931.81,-209.55"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="1052.12" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -271,12 +271,12 @@
 <!-- compatible_key/2&#45;&gt;^^atom_bytes/2 -->
 <g id="edge9" class="edge">
 <title>compatible_key/2&#45;&gt;^^atom_bytes/2</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
 <path fill="none" stroke="black" d="M880.86,-406.53C899.38,-387.34 929.31,-356.33 950.44,-334.44"/>
 <polygon fill="black" stroke="black" points="952.87,-336.97 957.3,-327.34 947.83,-332.11 952.87,-336.97"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="922.83" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -284,12 +284,12 @@
 <!-- compatible_key/2&#45;&gt;^^json_member/3 -->
 <g id="edge10" class="edge">
 <title>compatible_key/2&#45;&gt;^^json_member/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
 <path fill="none" stroke="black" d="M859.44,-406.53C854.64,-388.11 846.99,-358.79 841.33,-337.1"/>
 <polygon fill="black" stroke="black" points="844.79,-336.51 838.88,-327.72 838.02,-338.28 844.79,-336.51"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="849.9" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -297,12 +297,12 @@
 <!-- compatible_key/2&#45;&gt;^^base64url_atom_bytes/2 -->
 <g id="edge11" class="edge">
 <title>compatible_key/2&#45;&gt;^^base64url_atom_bytes/2</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="calls">
 <path fill="none" stroke="black" d="M797.41,-407.85C761.33,-398.42 716.23,-385.54 677,-371 646.26,-359.61 612.79,-344.13 586.99,-331.49"/>
 <polygon fill="black" stroke="black" points="588.67,-328.41 578.15,-327.11 585.56,-334.68 588.67,-328.41"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L75">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="677" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -310,12 +310,12 @@
 <!-- valid_symmetric_key_bytes/2&#45;&gt;symmetric_key_bytes_length/1 -->
 <g id="edge5" class="edge">
 <title>valid_symmetric_key_bytes/2&#45;&gt;symmetric_key_bytes_length/1</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L111" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L111" xlink:title="calls">
 <path fill="none" stroke="black" d="M405.33,-289.53C495.27,-268.68 645.35,-233.89 739.82,-211.98"/>
 <polygon fill="black" stroke="black" points="740.35,-215.45 749.3,-209.78 738.77,-208.63 740.35,-215.45"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L111">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L111">
 <text xml:space="preserve" text-anchor="start" x="592.87" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -337,12 +337,12 @@
 <!-- symmetric_key_bytes_length/1&#45;&gt;list::length/2 -->
 <g id="edge13" class="edge">
 <title>symmetric_key_bytes_length/1&#45;&gt;list::length/2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L117" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L117" xlink:title="calls">
 <path fill="none" stroke="black" d="M826,-172.53C826,-154.28 826,-125.33 826,-103.7"/>
 <polygon fill="black" stroke="black" points="829.5,-103.77 826,-93.77 822.5,-103.77 829.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/jwt/jwt_jwk.lgt#L117">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/jwt/jwt_jwk.lgt#L117">
 <text xml:space="preserve" text-anchor="start" x="826" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-752 3142,-752 3142,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object linear_programming_process</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 11:35</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 15:02</text>
 <g id="clust1" class="cluster">
 <title>cluster_linear_programming_process_object</title>
 <g id="a_clust1"><a xlink:title="linear_programming_process">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 3118,-46 3118,-46 3124,-46 3130,-52 3130,-58 3130,-58 3130,-728 3130,-728 3130,-734 3124,-740 3118,-740 3118,-740 20,-740 20,-740 14,-740 8,-734 8,-728 8,-728 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L25" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L25">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L25" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L25">
 <text xml:space="preserve" text-anchor="start" x="20" y="-724.46" font-family="monospace" font-size="10.00" fill="dimgray">linear_programming_process</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Runs the CLI using an owned directory and separate UTF&#45;8 output files, returning only after cleanup. An element of ``Arguments`` is an atom or a list of atoms to be concatenated; the atom ``$input`` is replaced by the path of the problem file (appended as the last argument if no element refers to it) and the atom ``$solution`` by the path of a file in the owned directory that the solver can write its solution to. ``Solution`` is the contents of that file (an empty list if the solver did not write it).">
 <polygon fill="springgreen" stroke="black" points="457.9,-704 398.1,-704 398.1,-668 457.9,-668 457.9,-704"/>
 <text xml:space="preserve" text-anchor="start" x="406.1" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L34">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L34">
 <text xml:space="preserve" text-anchor="start" x="411.5" y="-687.71" font-family="monospace" font-size="11.00">run/8</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>check_arguments/1</title>
 <polygon fill="cornsilk" stroke="black" points="421.51,-587 282.49,-587 282.49,-551 421.51,-551 421.51,-587"/>
 <text xml:space="preserve" text-anchor="start" x="290.49" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L109">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L109">
 <text xml:space="preserve" text-anchor="start" x="295.89" y="-570.71" font-family="monospace" font-size="11.00">check_arguments/1</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- run/8&#45;&gt;check_arguments/1 -->
 <g id="edge1" class="edge">
 <title>run/8&#45;&gt;check_arguments/1</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M409.13,-667.64C399.25,-657.85 387.49,-645.01 379,-632 372.11,-621.46 366.26,-608.87 361.78,-597.79"/>
 <polygon fill="black" stroke="black" points="365.17,-596.85 358.31,-588.77 358.63,-599.36 365.17,-596.85"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="379" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -73,7 +73,7 @@
 <title>check_source/1</title>
 <polygon fill="cornsilk" stroke="black" points="200.61,-587 81.39,-587 81.39,-551 200.61,-551 200.61,-587"/>
 <text xml:space="preserve" text-anchor="start" x="89.39" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L119">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="94.79" y="-570.71" font-family="monospace" font-size="11.00">check_source/1</text>
 </a>
 </g>
@@ -85,12 +85,12 @@
 <!-- run/8&#45;&gt;check_source/1 -->
 <g id="edge2" class="edge">
 <title>run/8&#45;&gt;check_source/1</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M397.69,-682.9C353.01,-678.71 267.98,-666.53 205,-632 188.46,-622.94 173.17,-608.45 161.68,-595.76"/>
 <polygon fill="black" stroke="black" points="164.56,-593.74 155.36,-588.49 159.28,-598.33 164.56,-593.74"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="205" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -100,7 +100,7 @@
 <title>platform/1</title>
 <polygon fill="cornsilk" stroke="black" points="429.41,-515 336.59,-515 336.59,-479 429.41,-479 429.41,-515"/>
 <text xml:space="preserve" text-anchor="start" x="344.59" y="-499.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L131" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L131">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L131" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L131">
 <text xml:space="preserve" text-anchor="start" x="349.99" y="-498.71" font-family="monospace" font-size="11.00">platform/1</text>
 </a>
 </g>
@@ -112,12 +112,12 @@
 <!-- run/8&#45;&gt;platform/1 -->
 <g id="edge3" class="edge">
 <title>run/8&#45;&gt;platform/1</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M428.1,-667.62C428.21,-655.19 428.46,-638.06 429,-623 430.14,-591.01 442.52,-580.87 431,-551 427.1,-540.88 420.27,-531.49 412.96,-523.51"/>
 <polygon fill="black" stroke="black" points="415.55,-521.16 406.03,-516.52 410.58,-526.09 415.55,-521.16"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="429" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -127,7 +127,7 @@
 <title>create_workspace/2</title>
 <polygon fill="cornsilk" stroke="black" points="976.81,-587 831.19,-587 831.19,-551 976.81,-551 976.81,-587"/>
 <text xml:space="preserve" text-anchor="start" x="839.19" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="844.59" y="-570.71" font-family="monospace" font-size="11.00">create_workspace/2</text>
 </a>
 </g>
@@ -139,12 +139,12 @@
 <!-- run/8&#45;&gt;create_workspace/2 -->
 <g id="edge4" class="edge">
 <title>run/8&#45;&gt;create_workspace/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M458.14,-677.72C529.88,-660.39 712.87,-616.18 820.81,-590.1"/>
 <polygon fill="black" stroke="black" points="821.61,-593.51 830.51,-587.75 819.97,-586.7 821.61,-593.51"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="680.27" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -154,7 +154,7 @@
 <title>run_in_workspace/10</title>
 <polygon fill="cornsilk" stroke="black" points="1830.11,-587 1677.89,-587 1677.89,-551 1830.11,-551 1830.11,-587"/>
 <text xml:space="preserve" text-anchor="start" x="1685.89" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_node7_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1691.29" y="-570.71" font-family="monospace" font-size="11.00">run_in_workspace/10</text>
 </a>
 </g>
@@ -166,12 +166,12 @@
 <!-- run/8&#45;&gt;run_in_workspace/10 -->
 <g id="edge5" class="edge">
 <title>run/8&#45;&gt;run_in_workspace/10</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M458.19,-682.38C621.52,-668.22 1401.93,-600.53 1666.25,-577.61"/>
 <polygon fill="black" stroke="black" points="1666.52,-581.1 1676.18,-576.75 1665.92,-574.13 1666.52,-581.1"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="1130.76" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -181,7 +181,7 @@
 <title>remove_workspace/1</title>
 <polygon fill="cornsilk" stroke="black" points="2654.81,-587 2509.19,-587 2509.19,-551 2654.81,-551 2654.81,-587"/>
 <text xml:space="preserve" text-anchor="start" x="2517.19" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L370">
+<g id="a_node26_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L370">
 <text xml:space="preserve" text-anchor="start" x="2522.59" y="-570.71" font-family="monospace" font-size="11.00">remove_workspace/1</text>
 </a>
 </g>
@@ -193,12 +193,12 @@
 <!-- run/8&#45;&gt;remove_workspace/1 -->
 <g id="edge6" class="edge">
 <title>run/8&#45;&gt;remove_workspace/1</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M458.04,-683.4C684.95,-671.28 2130.68,-594.1 2497.48,-574.51"/>
 <polygon fill="black" stroke="black" points="2497.48,-578.02 2507.28,-573.99 2497.11,-571.03 2497.48,-578.02"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="1569.59" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -208,7 +208,7 @@
 <title>transport_error/3</title>
 <polygon fill="cornsilk" stroke="black" points="177.51,-326 38.49,-326 38.49,-290 177.51,-290 177.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="46.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L383" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L383">
+<g id="a_node28_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L383" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L383">
 <text xml:space="preserve" text-anchor="start" x="51.89" y="-309.71" font-family="monospace" font-size="11.00">transport_error/3</text>
 </a>
 </g>
@@ -220,12 +220,12 @@
 <!-- run/8&#45;&gt;transport_error/3 -->
 <g id="edge7" class="edge">
 <title>run/8&#45;&gt;transport_error/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M439.89,-667.72C446.01,-657.76 452.84,-644.73 456,-632 462.42,-606.1 516.72,-586.12 430,-479 403.41,-446.16 376.85,-466.9 342,-443 323.85,-430.55 325.72,-420.05 308,-407 263.89,-374.52 207.35,-347.97 165.65,-330.74"/>
 <polygon fill="black" stroke="black" points="167.1,-327.55 156.52,-327.03 164.46,-334.04 167.1,-327.55"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="455.96" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -247,12 +247,12 @@
 <!-- run/8&#45;&gt;type::check/3 -->
 <g id="edge41" class="edge">
 <title>run/8&#45;&gt;type::check/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M397.71,-682.08C314.78,-673.4 87.38,-644.65 45,-587 15.88,-547.39 39.39,-487.74 57.68,-453.26"/>
 <polygon fill="black" stroke="black" points="60.62,-455.18 62.39,-444.74 54.49,-451.8 60.62,-455.18"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="45" y="-566.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -274,12 +274,12 @@
 <!-- run/8&#45;&gt;process::quote/3 -->
 <g id="edge42" class="edge">
 <title>run/8&#45;&gt;process::quote/3</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M397.79,-677.49C356.62,-665.6 283.71,-638.34 246,-587 230.81,-566.32 221.64,-494.92 217.54,-454.5"/>
 <polygon fill="black" stroke="black" points="221.05,-454.39 216.6,-444.78 214.08,-455.07 221.05,-454.39"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L87">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="246" y="-566.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -287,12 +287,12 @@
 <!-- check_arguments/1&#45;&gt;type::check/3 -->
 <g id="edge44" class="edge">
 <title>check_arguments/1&#45;&gt;type::check/3</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M312.23,-550.64C293.13,-541.4 270.44,-529.04 252,-515 234.49,-501.67 236.37,-491.12 218,-479 194.75,-463.66 166.47,-452.01 141.15,-443.59"/>
 <polygon fill="black" stroke="black" points="142.53,-440.36 131.94,-440.64 140.4,-447.02 142.53,-440.36"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="252" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -300,12 +300,12 @@
 <!-- check_arguments/1&#45;&gt;process::quote/3 -->
 <g id="edge43" class="edge">
 <title>check_arguments/1&#45;&gt;process::quote/3</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M332.59,-550.57C322.38,-540.77 310.13,-527.93 301,-515 290.68,-500.39 294.33,-492.84 283,-479 274.18,-468.23 262.8,-458.3 251.88,-450.01"/>
 <polygon fill="black" stroke="black" points="254.25,-447.4 244.11,-444.34 250.13,-453.06 254.25,-447.4"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="301" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -327,12 +327,12 @@
 <!-- check_arguments/1&#45;&gt;list::member/2 -->
 <g id="edge45" class="edge">
 <title>check_arguments/1&#45;&gt;list::member/2</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M421.68,-551.09C506.88,-531.02 655.72,-497.9 785,-479 830.25,-472.39 1164.11,-476.72 1195,-443 1241.71,-392.01 1143.04,-350.31 1069.47,-327.62"/>
 <polygon fill="black" stroke="black" points="1070.85,-324.38 1060.26,-324.84 1068.83,-331.08 1070.85,-324.38"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L110">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="1207.07" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -340,12 +340,12 @@
 <!-- check_source/1&#45;&gt;type::check/3 -->
 <g id="edge46" class="edge">
 <title>check_source/1&#45;&gt;type::check/3</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M132.78,-550.59C121.32,-526.29 100.41,-481.97 86.87,-453.27"/>
 <polygon fill="black" stroke="black" points="90.15,-452.03 82.72,-444.48 83.82,-455.02 90.15,-452.03"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L119">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="115.47" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -353,12 +353,12 @@
 <!-- check_source/1&#45;&gt;process::quote/3 -->
 <g id="edge47" class="edge">
 <title>check_source/1&#45;&gt;process::quote/3</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M150.07,-550.59C162.74,-526.29 185.83,-481.97 200.79,-453.27"/>
 <polygon fill="black" stroke="black" points="203.87,-454.94 205.38,-444.45 197.66,-451.7 203.87,-454.94"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L119">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="186.8" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -380,12 +380,12 @@
 <!-- platform/1&#45;&gt;os::operating_system_type/1 -->
 <g id="edge48" class="edge">
 <title>platform/1&#45;&gt;os::operating_system_type/1</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L131" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L131" xlink:title="calls">
 <path fill="none" stroke="black" d="M356.93,-478.54C343.58,-468.92 327.55,-456.26 315,-443 301.61,-428.85 305.71,-418.51 290,-407 192.03,-335.21 101.04,-423.79 29,-326 -0.16,-286.42 52.85,-241.94 93.87,-215.48"/>
 <polygon fill="black" stroke="black" points="95.55,-218.55 102.17,-210.28 91.84,-212.62 95.55,-218.55"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L131" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L131">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L131" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L131">
 <text xml:space="preserve" text-anchor="start" x="89.71" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -395,7 +395,7 @@
 <title>allocation_command/4</title>
 <polygon fill="cornsilk" stroke="black" points="1833.41,-443 1674.59,-443 1674.59,-407 1833.41,-407 1833.41,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1682.59" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L156">
+<g id="a_node6_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1687.99" y="-426.71" font-family="monospace" font-size="11.00">allocation_command/4</text>
 </a>
 </g>
@@ -407,12 +407,12 @@
 <!-- create_workspace/2&#45;&gt;allocation_command/4 -->
 <g id="edge8" class="edge">
 <title>create_workspace/2&#45;&gt;allocation_command/4</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M977.11,-568.17C1168.74,-567.95 1674.8,-562.8 1732,-515 1741.26,-507.26 1747.26,-477.49 1750.62,-454.48"/>
 <polygon fill="black" stroke="black" points="1754.07,-455.1 1751.94,-444.72 1747.14,-454.16 1754.07,-455.1"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="1745.97" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -422,7 +422,7 @@
 <title>control_process/6</title>
 <polygon fill="cornsilk" stroke="black" points="1185.51,-443 1046.49,-443 1046.49,-407 1185.51,-407 1185.51,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1054.49" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254">
+<g id="a_node16_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="1059.89" y="-426.71" font-family="monospace" font-size="11.00">control_process/6</text>
 </a>
 </g>
@@ -434,12 +434,12 @@
 <!-- create_workspace/2&#45;&gt;control_process/6 -->
 <g id="edge9" class="edge">
 <title>create_workspace/2&#45;&gt;control_process/6</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M912.08,-550.65C923.08,-527.69 942.78,-488.96 955,-479 968.22,-468.22 1002.49,-456.33 1036.03,-446.55"/>
 <polygon fill="black" stroke="black" points="1036.76,-449.98 1045.42,-443.87 1034.84,-443.25 1036.76,-449.98"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="955" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -449,7 +449,7 @@
 <title>utf8_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1667.01,-326 1560.99,-326 1560.99,-290 1667.01,-290 1667.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1568.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L350" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L350">
+<g id="a_node23_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L350" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L350">
 <text xml:space="preserve" text-anchor="start" x="1574.39" y="-309.71" font-family="monospace" font-size="11.00">utf8_codes/2</text>
 </a>
 </g>
@@ -461,12 +461,12 @@
 <!-- create_workspace/2&#45;&gt;utf8_codes/2 -->
 <g id="edge10" class="edge">
 <title>create_workspace/2&#45;&gt;utf8_codes/2</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M977.04,-566.21C1139.57,-560.54 1523.06,-537.25 1603,-443 1627.68,-413.9 1625.33,-367.32 1620.4,-337.45"/>
 <polygon fill="black" stroke="black" points="1623.84,-336.82 1618.56,-327.64 1616.96,-338.11 1623.84,-336.82"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="1619.98" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -476,7 +476,7 @@
 <title>path_line/2</title>
 <polygon fill="cornsilk" stroke="black" points="711.71,-443 612.29,-443 612.29,-407 711.71,-407 711.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="620.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L356" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L356">
+<g id="a_node24_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L356" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L356">
 <text xml:space="preserve" text-anchor="start" x="625.69" y="-426.71" font-family="monospace" font-size="11.00">path_line/2</text>
 </a>
 </g>
@@ -488,12 +488,12 @@
 <!-- create_workspace/2&#45;&gt;path_line/2 -->
 <g id="edge11" class="edge">
 <title>create_workspace/2&#45;&gt;path_line/2</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M883.9,-550.62C873.31,-540.83 860.57,-527.99 851,-515 840.26,-500.44 845.91,-490.57 832,-479 827.53,-475.29 769.72,-457.67 722.73,-443.75"/>
 <polygon fill="black" stroke="black" points="724.02,-440.48 713.43,-441 722.03,-447.19 724.02,-440.48"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="851" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -501,12 +501,12 @@
 <!-- create_workspace/2&#45;&gt;transport_error/3 -->
 <g id="edge12" class="edge">
 <title>create_workspace/2&#45;&gt;transport_error/3</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M830.72,-553.66C779.65,-543.45 710.02,-529.1 649,-515 617.39,-507.7 391.31,-463.29 366,-443 334.51,-417.76 356.6,-387.08 325,-362 319.4,-357.55 248.15,-340.62 188.8,-327.08"/>
 <polygon fill="black" stroke="black" points="189.88,-323.73 179.35,-324.93 188.33,-330.56 189.88,-323.73"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="366" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -528,12 +528,12 @@
 <!-- create_workspace/2&#45;&gt;os::temporary_directory/1 -->
 <g id="edge49" class="edge">
 <title>create_workspace/2&#45;&gt;os::temporary_directory/1</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M854.22,-550.59C779.54,-524.47 638.73,-475.22 558.33,-447.1"/>
 <polygon fill="black" stroke="black" points="559.9,-443.94 549.3,-443.94 557.59,-450.55 559.9,-443.94"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="749.3" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -555,12 +555,12 @@
 <!-- create_workspace/2&#45;&gt;os::absolute_file_name/2 -->
 <g id="edge50" class="edge">
 <title>create_workspace/2&#45;&gt;os::absolute_file_name/2</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M977.08,-561.07C1105.28,-547.25 1362.21,-511.5 1416,-443 1425.88,-430.42 1423.01,-421.38 1416,-407 1404.63,-383.66 1389.95,-387.61 1370,-371 1355.71,-359.1 1340.19,-345.43 1327.4,-333.96"/>
 <polygon fill="black" stroke="black" points="1329.93,-331.53 1320.16,-327.44 1325.25,-336.73 1329.93,-331.53"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="1422.38" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -582,12 +582,12 @@
 <!-- create_workspace/2&#45;&gt;os::directory_exists/1 -->
 <g id="edge51" class="edge">
 <title>create_workspace/2&#45;&gt;os::directory_exists/1</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M902.99,-550.65C901.19,-531.71 896.13,-501.13 882,-479 874.9,-467.89 864.68,-458.05 854.38,-449.97"/>
 <polygon fill="black" stroke="black" points="856.73,-447.36 846.61,-444.22 852.57,-452.98 856.73,-447.36"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L138">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="896.42" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -597,7 +597,7 @@
 <title>powershell_command/4</title>
 <polygon fill="cornsilk" stroke="black" points="2166.41,-326 2007.59,-326 2007.59,-290 2166.41,-290 2166.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="2015.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L249">
+<g id="a_node15_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L249">
 <text xml:space="preserve" text-anchor="start" x="2020.99" y="-309.71" font-family="monospace" font-size="11.00">powershell_command/4</text>
 </a>
 </g>
@@ -609,12 +609,12 @@
 <!-- allocation_command/4&#45;&gt;powershell_command/4 -->
 <g id="edge15" class="edge">
 <title>allocation_command/4&#45;&gt;powershell_command/4</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L160" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L160" xlink:title="calls">
 <path fill="none" stroke="black" d="M1781.4,-406.63C1804.12,-392.87 1837.66,-374.03 1869,-362 1892.41,-353.01 1947.42,-339.66 1996.32,-328.6"/>
 <polygon fill="black" stroke="black" points="1996.83,-332.08 2005.82,-326.47 1995.29,-325.25 1996.83,-332.08"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L160">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="1869" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -624,7 +624,7 @@
 <title>script_path/2</title>
 <polygon fill="cornsilk" stroke="black" points="2143.31,-209 2030.69,-209 2030.69,-173 2143.31,-173 2143.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="2038.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L336">
+<g id="a_node20_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L336">
 <text xml:space="preserve" text-anchor="start" x="2044.09" y="-192.71" font-family="monospace" font-size="11.00">script_path/2</text>
 </a>
 </g>
@@ -636,12 +636,12 @@
 <!-- allocation_command/4&#45;&gt;script_path/2 -->
 <g id="edge14" class="edge">
 <title>allocation_command/4&#45;&gt;script_path/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1744.36,-406.78C1730.34,-379.18 1708.7,-324.61 1735,-290 1752.39,-267.1 1921.73,-227.48 2019.05,-206.31"/>
 <polygon fill="black" stroke="black" points="2019.75,-209.74 2028.78,-204.2 2018.27,-202.9 2019.75,-209.74"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L156">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1735" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -651,7 +651,7 @@
 <title>resolve_command/2</title>
 <polygon fill="cornsilk" stroke="black" points="1847.51,-209 1708.49,-209 1708.49,-173 1847.51,-173 1847.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1716.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L340" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L340">
+<g id="a_node21_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L340" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L340">
 <text xml:space="preserve" text-anchor="start" x="1721.89" y="-192.71" font-family="monospace" font-size="11.00">resolve_command/2</text>
 </a>
 </g>
@@ -663,12 +663,12 @@
 <!-- allocation_command/4&#45;&gt;resolve_command/2 -->
 <g id="edge13" class="edge">
 <title>allocation_command/4&#45;&gt;resolve_command/2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1756.43,-406.83C1757.86,-396.47 1759.64,-382.99 1761,-371 1767.01,-318.01 1772.57,-256.02 1775.61,-220.64"/>
 <polygon fill="black" stroke="black" points="1779.08,-221.07 1776.44,-210.81 1772.11,-220.48 1779.08,-221.07"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L156">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1769.16" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -678,7 +678,7 @@
 <title>refers_to_input/1</title>
 <polygon fill="cornsilk" stroke="black" points="1406.51,-443 1267.49,-443 1267.49,-407 1406.51,-407 1406.51,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1275.49" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L187">
+<g id="a_node8_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L187">
 <text xml:space="preserve" text-anchor="start" x="1280.89" y="-426.71" font-family="monospace" font-size="11.00">refers_to_input/1</text>
 </a>
 </g>
@@ -690,12 +690,12 @@
 <!-- run_in_workspace/10&#45;&gt;refers_to_input/1 -->
 <g id="edge18" class="edge">
 <title>run_in_workspace/10&#45;&gt;refers_to_input/1</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1736.39,-550.55C1726.67,-540.53 1714.64,-527.5 1705,-515 1693.4,-499.97 1697.99,-489.24 1682,-479 1583.4,-415.84 1536.44,-462.62 1421,-443 1419.97,-442.83 1418.94,-442.65 1417.9,-442.47"/>
 <polygon fill="black" stroke="black" points="1418.56,-439.03 1408.1,-440.7 1417.32,-445.92 1418.56,-439.03"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1705" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -705,7 +705,7 @@
 <title>resolve_arguments/4</title>
 <polygon fill="cornsilk" stroke="black" points="2395.11,-443 2242.89,-443 2242.89,-407 2395.11,-407 2395.11,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2250.89" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L195">
+<g id="a_node9_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L195">
 <text xml:space="preserve" text-anchor="start" x="2256.29" y="-426.71" font-family="monospace" font-size="11.00">resolve_arguments/4</text>
 </a>
 </g>
@@ -717,12 +717,12 @@
 <!-- run_in_workspace/10&#45;&gt;resolve_arguments/4 -->
 <g id="edge17" class="edge">
 <title>run_in_workspace/10&#45;&gt;resolve_arguments/4</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1830.38,-555.09C1884.7,-545.41 1959.21,-531.09 2024,-515 2105.01,-494.88 2196.86,-466.22 2256.25,-446.91"/>
 <polygon fill="black" stroke="black" points="2257.09,-450.32 2265.51,-443.89 2254.91,-443.66 2257.09,-450.32"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="2146.33" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -732,7 +732,7 @@
 <title>input_path/3</title>
 <polygon fill="cornsilk" stroke="black" points="1594.01,-443 1487.99,-443 1487.99,-407 1594.01,-407 1594.01,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1495.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L218">
+<g id="a_node13_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="1501.39" y="-426.71" font-family="monospace" font-size="11.00">input_path/3</text>
 </a>
 </g>
@@ -744,12 +744,12 @@
 <!-- run_in_workspace/10&#45;&gt;input_path/3 -->
 <g id="edge16" class="edge">
 <title>run_in_workspace/10&#45;&gt;input_path/3</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1767.99,-550.81C1781.96,-531.46 1799.08,-499.98 1782,-479 1732.14,-417.76 1684.96,-460.72 1608,-443 1607.17,-442.81 1606.33,-442.61 1605.48,-442.42"/>
 <polygon fill="black" stroke="black" points="1606.35,-439.03 1595.81,-440.11 1604.73,-445.84 1606.35,-439.03"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1789.14" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -759,7 +759,7 @@
 <title>execution_command/7</title>
 <polygon fill="cornsilk" stroke="black" points="2216.11,-443 2063.89,-443 2063.89,-407 2216.11,-407 2216.11,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2071.89" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L238">
+<g id="a_node14_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L238">
 <text xml:space="preserve" text-anchor="start" x="2077.29" y="-426.71" font-family="monospace" font-size="11.00">execution_command/7</text>
 </a>
 </g>
@@ -771,12 +771,12 @@
 <!-- run_in_workspace/10&#45;&gt;execution_command/7 -->
 <g id="edge19" class="edge">
 <title>run_in_workspace/10&#45;&gt;execution_command/7</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1801.33,-550.59C1872.18,-524.52 2005.65,-475.42 2082.18,-447.27"/>
 <polygon fill="black" stroke="black" points="2082.99,-450.7 2091.16,-443.97 2080.57,-444.13 2082.99,-450.7"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1992.92" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -784,12 +784,12 @@
 <!-- run_in_workspace/10&#45;&gt;control_process/6 -->
 <g id="edge20" class="edge">
 <title>run_in_workspace/10&#45;&gt;control_process/6</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1677.68,-551.01C1556.31,-524 1320.43,-471.5 1196.5,-443.92"/>
 <polygon fill="black" stroke="black" points="1197.59,-440.57 1187.07,-441.82 1196.07,-447.41 1197.59,-440.57"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1510.91" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -799,7 +799,7 @@
 <title>read_utf8/2</title>
 <polygon fill="cornsilk" stroke="black" points="1950.71,-443 1851.29,-443 1851.29,-407 1950.71,-407 1950.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1859.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L346">
+<g id="a_node22_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L346">
 <text xml:space="preserve" text-anchor="start" x="1864.69" y="-426.71" font-family="monospace" font-size="11.00">read_utf8/2</text>
 </a>
 </g>
@@ -811,12 +811,12 @@
 <!-- run_in_workspace/10&#45;&gt;read_utf8/2 -->
 <g id="edge21" class="edge">
 <title>run_in_workspace/10&#45;&gt;read_utf8/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1785.87,-550.73C1801.61,-541.35 1820.33,-528.84 1835,-515 1854.48,-496.63 1872.3,-471.92 1884.49,-453.19"/>
 <polygon fill="black" stroke="black" points="1887.44,-455.08 1889.85,-444.77 1881.53,-451.33 1887.44,-455.08"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1865.06" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -824,12 +824,12 @@
 <!-- run_in_workspace/10&#45;&gt;transport_error/3 -->
 <g id="edge22" class="edge">
 <title>run_in_workspace/10&#45;&gt;transport_error/3</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1677.57,-565.17C1528.49,-559.09 1204.02,-543.04 1096,-515 1021.3,-495.61 998.12,-491.37 938,-443 922.41,-430.46 928.46,-416.75 911,-407 834.04,-364.04 603.58,-380.96 516,-371 372.51,-354.69 333.64,-351.91 188.77,-326.43"/>
 <polygon fill="black" stroke="black" points="189.63,-323.03 179.18,-324.74 188.42,-329.92 189.63,-323.03"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="938" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -851,12 +851,12 @@
 <!-- run_in_workspace/10&#45;&gt;list::append/3 -->
 <g id="edge52" class="edge">
 <title>run_in_workspace/10&#45;&gt;list::append/3</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1677.63,-559.55C1597.13,-550.25 1466.77,-534.06 1355,-515 1200.59,-488.67 1150.13,-512.98 1010,-443 988.3,-432.17 991.28,-416.57 969,-407 806.62,-337.26 748.03,-395.44 573,-371 487.6,-359.07 390.45,-339.2 326.25,-325.17"/>
 <polygon fill="black" stroke="black" points="327.04,-321.76 316.53,-323.04 325.54,-328.6 327.04,-321.76"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1010" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -878,12 +878,12 @@
 <!-- run_in_workspace/10&#45;&gt;os::file_exists/1 -->
 <g id="edge53" class="edge">
 <title>run_in_workspace/10&#45;&gt;os::file_exists/1</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1830.36,-562.65C1915.62,-555.7 2057.35,-541.24 2177,-515 2280.39,-492.33 2308.21,-488.01 2404,-443 2430.78,-430.42 2434.01,-421.15 2460,-407 2513.79,-377.71 2577.99,-349.37 2622.34,-330.77"/>
 <polygon fill="black" stroke="black" points="2623.61,-334.03 2631.5,-326.95 2620.92,-327.57 2623.61,-334.03"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L164">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="2460" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -891,12 +891,12 @@
 <!-- refers_to_input/1&#45;&gt;list::member/2 -->
 <g id="edge54" class="edge">
 <title>refers_to_input/1&#45;&gt;list::member/2</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="calls">
 <path fill="none" stroke="black" d="M1311.39,-406.72C1289.74,-392.82 1257.48,-373.75 1227,-362 1162.56,-337.16 1140.57,-342.11 1069.65,-326.3"/>
 <polygon fill="black" stroke="black" points="1070.83,-322.98 1060.3,-324.15 1069.26,-329.8 1070.83,-322.98"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L187">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L187">
 <text xml:space="preserve" text-anchor="start" x="1245.97" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -918,12 +918,12 @@
 <!-- refers_to_input/1&#45;&gt;list::valid/1 -->
 <g id="edge55" class="edge">
 <title>refers_to_input/1&#45;&gt;list::valid/1</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="calls">
 <path fill="none" stroke="black" d="M1327.79,-406.72C1319.58,-392.83 1306.33,-373.76 1290,-362 1275.08,-351.26 1235.94,-338.04 1200.47,-327.49"/>
 <polygon fill="black" stroke="black" points="1201.65,-324.18 1191.07,-324.73 1199.68,-330.9 1201.65,-324.18"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L187">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L187">
 <text xml:space="preserve" text-anchor="start" x="1299.69" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -933,7 +933,7 @@
 <title>resolve_argument/4</title>
 <polygon fill="cornsilk" stroke="black" points="2588.81,-326 2443.19,-326 2443.19,-290 2588.81,-290 2588.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="2451.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L200">
+<g id="a_node10_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L200">
 <text xml:space="preserve" text-anchor="start" x="2456.59" y="-309.71" font-family="monospace" font-size="11.00">resolve_argument/4</text>
 </a>
 </g>
@@ -945,12 +945,12 @@
 <!-- resolve_arguments/4&#45;&gt;resolve_argument/4 -->
 <g id="edge23" class="edge">
 <title>resolve_arguments/4&#45;&gt;resolve_argument/4</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L196" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M2343.36,-406.62C2361.84,-393.72 2388.05,-376.02 2412,-362 2430.27,-351.3 2450.95,-340.51 2469.04,-331.48"/>
 <polygon fill="black" stroke="black" points="2470.58,-334.62 2477.99,-327.05 2467.47,-328.34 2470.58,-334.62"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L196">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="2412" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -960,7 +960,7 @@
 <title>resolve_parts/4</title>
 <polygon fill="cornsilk" stroke="black" points="2653.91,-209 2528.09,-209 2528.09,-173 2653.91,-173 2653.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="2536.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L206" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L206">
+<g id="a_node11_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L206" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L206">
 <text xml:space="preserve" text-anchor="start" x="2541.49" y="-192.71" font-family="monospace" font-size="11.00">resolve_parts/4</text>
 </a>
 </g>
@@ -972,12 +972,12 @@
 <!-- resolve_argument/4&#45;&gt;resolve_parts/4 -->
 <g id="edge25" class="edge">
 <title>resolve_argument/4&#45;&gt;resolve_parts/4</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="calls">
 <path fill="none" stroke="black" d="M2527.39,-289.53C2539.69,-270.68 2559.42,-240.43 2573.64,-218.61"/>
 <polygon fill="black" stroke="black" points="2576.39,-220.81 2578.92,-210.52 2570.53,-216.99 2576.39,-220.81"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L200">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L200">
 <text xml:space="preserve" text-anchor="start" x="2555.75" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -987,7 +987,7 @@
 <title>resolve_part/4</title>
 <polygon fill="cornsilk" stroke="black" points="2575.61,-92 2456.39,-92 2456.39,-56 2575.61,-56 2575.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2464.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L212">
+<g id="a_node12_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L212">
 <text xml:space="preserve" text-anchor="start" x="2469.79" y="-75.71" font-family="monospace" font-size="11.00">resolve_part/4</text>
 </a>
 </g>
@@ -999,12 +999,12 @@
 <!-- resolve_argument/4&#45;&gt;resolve_part/4 -->
 <g id="edge24" class="edge">
 <title>resolve_argument/4&#45;&gt;resolve_part/4</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="calls">
 <path fill="none" stroke="black" d="M2509.56,-289.75C2500.84,-264.32 2486.9,-215.24 2492,-173 2494.88,-149.13 2501.57,-122.67 2507.16,-103.28"/>
 <polygon fill="black" stroke="black" points="2510.45,-104.5 2509.94,-93.92 2503.74,-102.51 2510.45,-104.5"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L200">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L200">
 <text xml:space="preserve" text-anchor="start" x="2492" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1012,12 +1012,12 @@
 <!-- resolve_parts/4&#45;&gt;resolve_part/4 -->
 <g id="edge26" class="edge">
 <title>resolve_parts/4&#45;&gt;resolve_part/4</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L207" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L207" xlink:title="calls">
 <path fill="none" stroke="black" d="M2579.61,-172.53C2567.31,-153.68 2547.58,-123.43 2533.36,-101.61"/>
 <polygon fill="black" stroke="black" points="2536.47,-99.99 2528.08,-93.52 2530.61,-103.81 2536.47,-99.99"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L207" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L207">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L207" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L207">
 <text xml:space="preserve" text-anchor="start" x="2555.75" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1027,7 +1027,7 @@
 <title>write_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1543.31,-326 1430.69,-326 1430.69,-290 1543.31,-290 1543.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1438.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L364" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L364">
+<g id="a_node25_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L364" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L364">
 <text xml:space="preserve" text-anchor="start" x="1444.09" y="-309.71" font-family="monospace" font-size="11.00">write_bytes/2</text>
 </a>
 </g>
@@ -1039,12 +1039,12 @@
 <!-- input_path/3&#45;&gt;write_bytes/2 -->
 <g id="edge27" class="edge">
 <title>input_path/3&#45;&gt;write_bytes/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L220" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M1532.8,-406.53C1524.07,-387.94 1510.12,-358.24 1499.91,-336.5"/>
 <polygon fill="black" stroke="black" points="1503.16,-335.19 1495.75,-327.62 1496.83,-338.16 1503.16,-335.19"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L220">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="1515.62" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1052,12 +1052,12 @@
 <!-- input_path/3&#45;&gt;os::absolute_file_name/2 -->
 <g id="edge56" class="edge">
 <title>input_path/3&#45;&gt;os::absolute_file_name/2</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L218" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M1487.52,-409.04C1457.98,-399.85 1421.08,-386.8 1390,-371 1369.02,-360.33 1347.24,-345.45 1330.37,-332.94"/>
 <polygon fill="black" stroke="black" points="1332.83,-330.41 1322.74,-327.18 1328.62,-336 1332.83,-330.41"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L218">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="1390" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1079,12 +1079,12 @@
 <!-- input_path/3&#45;&gt;utf_8::codes_to_bytes/2 -->
 <g id="edge57" class="edge">
 <title>input_path/3&#45;&gt;utf_8::codes_to_bytes/2</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L220" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M1514.42,-406.54C1488.54,-388.58 1449.23,-358.7 1422,-326 1410.29,-311.94 1414.92,-302.96 1402,-290 1306.63,-194.32 1159.82,-128.24 1078.12,-96.52"/>
 <polygon fill="black" stroke="black" points="1079.53,-93.31 1068.94,-93 1077.02,-99.85 1079.53,-93.31"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L220">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="1361.28" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1092,12 +1092,12 @@
 <!-- execution_command/7&#45;&gt;powershell_command/4 -->
 <g id="edge29" class="edge">
 <title>execution_command/7&#45;&gt;powershell_command/4</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L244" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L244" xlink:title="calls">
 <path fill="none" stroke="black" d="M2131.95,-406.53C2123.38,-387.94 2109.7,-358.24 2099.67,-336.5"/>
 <polygon fill="black" stroke="black" points="2102.95,-335.25 2095.59,-327.63 2096.59,-338.18 2102.95,-335.25"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L244">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L244">
 <text xml:space="preserve" text-anchor="start" x="2115.09" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1105,12 +1105,12 @@
 <!-- execution_command/7&#45;&gt;script_path/2 -->
 <g id="edge28" class="edge">
 <title>execution_command/7&#45;&gt;script_path/2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L238" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L238" xlink:title="calls">
 <path fill="none" stroke="black" d="M2151.26,-406.7C2166.63,-380.8 2190.57,-330.64 2175,-290 2163.74,-260.61 2139.15,-234.5 2118.82,-216.63"/>
 <polygon fill="black" stroke="black" points="2121.18,-214.04 2111.29,-210.24 2116.65,-219.37 2121.18,-214.04"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L238">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L238">
 <text xml:space="preserve" text-anchor="start" x="2180.05" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1132,12 +1132,12 @@
 <!-- execution_command/7&#45;&gt;os::working_directory/1 -->
 <g id="edge58" class="edge">
 <title>execution_command/7&#45;&gt;os::working_directory/1</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L244" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L244" xlink:title="calls">
 <path fill="none" stroke="black" d="M2169.77,-406.53C2203.68,-386.63 2259.24,-354.04 2296.7,-332.06"/>
 <polygon fill="black" stroke="black" points="2298.11,-335.29 2304.97,-327.21 2294.57,-329.25 2298.11,-335.29"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L244">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L244">
 <text xml:space="preserve" text-anchor="start" x="2243.88" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1145,12 +1145,12 @@
 <!-- powershell_command/4&#45;&gt;script_path/2 -->
 <g id="edge31" class="edge">
 <title>powershell_command/4&#45;&gt;script_path/2</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="calls">
 <path fill="none" stroke="black" d="M2087,-289.53C2087,-271.28 2087,-242.33 2087,-220.7"/>
 <polygon fill="black" stroke="black" points="2090.5,-220.77 2087,-210.77 2083.5,-220.77 2090.5,-220.77"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L249">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L249">
 <text xml:space="preserve" text-anchor="start" x="2087" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1158,12 +1158,12 @@
 <!-- powershell_command/4&#45;&gt;resolve_command/2 -->
 <g id="edge30" class="edge">
 <title>powershell_command/4&#45;&gt;resolve_command/2</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="calls">
 <path fill="none" stroke="black" d="M2040.07,-289.53C1985.24,-269.13 1894.51,-235.36 1835.5,-213.4"/>
 <polygon fill="black" stroke="black" points="1836.88,-210.18 1826.28,-209.97 1834.43,-216.74 1836.88,-210.18"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L249">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L249">
 <text xml:space="preserve" text-anchor="start" x="1941.77" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1173,7 +1173,7 @@
 <title>terminate_owned_process/1</title>
 <polygon fill="cornsilk" stroke="black" points="587.91,-326 396.09,-326 396.09,-290 587.91,-290 587.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="404.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279">
+<g id="a_node17_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="409.49" y="-309.71" font-family="monospace" font-size="11.00">terminate_owned_process/1</text>
 </a>
 </g>
@@ -1185,12 +1185,12 @@
 <!-- control_process/6&#45;&gt;terminate_owned_process/1 -->
 <g id="edge35" class="edge">
 <title>control_process/6&#45;&gt;terminate_owned_process/1</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1046.43,-409.33C1041.56,-408.48 1036.71,-407.7 1032,-407 863.3,-382.05 815.88,-410.53 650,-371 649.82,-370.96 592.58,-348.49 547.05,-330.62"/>
 <polygon fill="black" stroke="black" points="548.36,-327.37 537.77,-326.97 545.8,-333.88 548.36,-327.37"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="650" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1200,7 +1200,7 @@
 <title>control_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="398.91,-209 273.09,-209 273.09,-173 398.91,-173 398.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="281.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306">
+<g id="a_node18_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="286.49" y="-192.71" font-family="monospace" font-size="11.00">control_bytes/2</text>
 </a>
 </g>
@@ -1212,12 +1212,12 @@
 <!-- control_process/6&#45;&gt;control_bytes/2 -->
 <g id="edge34" class="edge">
 <title>control_process/6&#45;&gt;control_bytes/2</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1046.43,-409.31C1041.56,-408.47 1036.71,-407.69 1032,-407 943.24,-394.08 712.22,-406.84 630,-371 624.52,-368.61 625.42,-364.52 620,-362 514.21,-312.82 444.1,-406.84 360,-326 331.87,-298.96 330.04,-251.07 332.29,-220.47"/>
 <polygon fill="black" stroke="black" points="335.74,-221.07 333.2,-210.79 328.78,-220.41 335.74,-221.07"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="360" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1227,7 +1227,7 @@
 <title>process_arguments/4</title>
 <polygon fill="cornsilk" stroke="black" points="870.11,-209 717.89,-209 717.89,-173 870.11,-173 870.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="725.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L333" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L333">
+<g id="a_node19_39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L333" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L333">
 <text xml:space="preserve" text-anchor="start" x="731.29" y="-192.71" font-family="monospace" font-size="11.00">process_arguments/4</text>
 </a>
 </g>
@@ -1239,12 +1239,12 @@
 <!-- control_process/6&#45;&gt;process_arguments/4 -->
 <g id="edge32" class="edge">
 <title>control_process/6&#45;&gt;process_arguments/4</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1051.17,-406.61C1019.55,-397.37 981.26,-385.01 948,-371 908.97,-354.56 893.14,-356.73 864,-326 836.64,-297.15 844.75,-280.07 826,-245 821.44,-236.47 816.13,-227.39 811.16,-219.19"/>
 <polygon fill="black" stroke="black" points="814.15,-217.37 805.93,-210.69 808.19,-221.04 814.15,-217.37"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="864" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1252,12 +1252,12 @@
 <!-- control_process/6&#45;&gt;transport_error/3 -->
 <g id="edge33" class="edge">
 <title>control_process/6&#45;&gt;transport_error/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1046.44,-409.26C1041.56,-408.43 1036.71,-407.67 1032,-407 838.17,-379.54 787.86,-389.76 593,-371 505.69,-362.6 292,-342.25 188.8,-326.33"/>
 <polygon fill="black" stroke="black" points="189.59,-322.92 179.17,-324.8 188.49,-329.83 189.59,-322.92"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="593" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1279,12 +1279,12 @@
 <!-- control_process/6&#45;&gt;process::create/3 -->
 <g id="edge59" class="edge">
 <title>control_process/6&#45;&gt;process::create/3</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1046.39,-409.59C1041.52,-408.68 1036.69,-407.81 1032,-407 942.84,-391.62 687.61,-398.13 633,-326 620.87,-309.99 623.74,-254.63 626.89,-220.27"/>
 <polygon fill="black" stroke="black" points="630.34,-220.9 627.84,-210.61 623.38,-220.21 630.34,-220.9"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="633" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1306,12 +1306,12 @@
 <!-- control_process/6&#45;&gt;process::wait/2 -->
 <g id="edge60" class="edge">
 <title>control_process/6&#45;&gt;process::wait/2</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1061.77,-406.55C1004.87,-387.01 921.17,-354.36 903,-326 881.08,-291.79 907.11,-246.25 928.55,-218.04"/>
 <polygon fill="black" stroke="black" points="931.16,-220.38 934.63,-210.37 925.67,-216.04 931.16,-220.38"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="903" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1333,12 +1333,12 @@
 <!-- control_process/6&#45;&gt;process::wait/3 -->
 <g id="edge61" class="edge">
 <title>control_process/6&#45;&gt;process::wait/3</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1046.38,-409.65C1041.52,-408.73 1036.69,-407.84 1032,-407 928.84,-388.6 893.35,-416.58 799,-371 781.49,-362.54 765.37,-347.95 753.34,-335.05"/>
 <polygon fill="black" stroke="black" points="755.97,-332.74 746.7,-327.61 750.75,-337.4 755.97,-332.74"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L254">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="799" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1346,12 +1346,12 @@
 <!-- terminate_owned_process/1&#45;&gt;control_bytes/2 -->
 <g id="edge38" class="edge">
 <title>terminate_owned_process/1&#45;&gt;control_bytes/2</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M470.16,-289.59C454.2,-277 431.96,-259.68 412,-245 398.65,-235.18 383.74,-224.69 370.69,-215.65"/>
 <polygon fill="black" stroke="black" points="373.03,-213.01 362.81,-210.21 369.05,-218.77 373.03,-213.01"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="423.05" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1359,12 +1359,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process_arguments/4 -->
 <g id="edge37" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process_arguments/4</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M525.9,-289.5C552.24,-276.3 589.9,-258.25 624,-245 654.92,-232.98 689.79,-221.73 719.87,-212.7"/>
 <polygon fill="black" stroke="black" points="720.68,-216.12 729.27,-209.92 718.69,-209.41 720.68,-216.12"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="624" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1372,12 +1372,12 @@
 <!-- terminate_owned_process/1&#45;&gt;resolve_command/2 -->
 <g id="edge36" class="edge">
 <title>terminate_owned_process/1&#45;&gt;resolve_command/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M588.22,-291.68C592.88,-291.08 597.49,-290.51 602,-290 841.31,-262.72 1439.19,-244.34 1697.04,-209.13"/>
 <polygon fill="black" stroke="black" points="1697.39,-212.61 1706.81,-207.75 1696.42,-205.68 1697.39,-212.61"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="1253.01" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1385,12 +1385,12 @@
 <!-- terminate_owned_process/1&#45;&gt;os::operating_system_type/1 -->
 <g id="edge62" class="edge">
 <title>terminate_owned_process/1&#45;&gt;os::operating_system_type/1</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M437.78,-289.53C373.9,-268.96 267.87,-234.8 199.74,-212.86"/>
 <polygon fill="black" stroke="black" points="201.18,-209.64 190.59,-209.91 199.03,-216.3 201.18,-209.64"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="324.2" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1398,12 +1398,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::create/3 -->
 <g id="edge63" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::create/3</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M502.71,-289.77C511.57,-276.45 525.08,-258.14 540,-245 553.04,-233.51 568.94,-223.19 583.72,-214.78"/>
 <polygon fill="black" stroke="black" points="585.33,-217.89 592.41,-210 581.96,-211.76 585.33,-217.89"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="540" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1411,12 +1411,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::wait/2 -->
 <g id="edge65" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::wait/2</title>
-<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
+<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M554.87,-289.6C601.46,-276.85 666.56,-259.34 724,-245 789.26,-228.7 808.31,-225.43 876.83,-209.5"/>
 <polygon fill="black" stroke="black" points="877.37,-212.96 886.31,-207.28 875.78,-206.15 877.37,-212.96"/>
 </a>
 </g>
-<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279">
+<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="724" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1438,12 +1438,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::kill/1 -->
 <g id="edge64" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::kill/1</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M490.18,-289.53C488.27,-271.28 485.25,-242.33 482.99,-220.7"/>
 <polygon fill="black" stroke="black" points="486.48,-220.34 481.96,-210.76 479.51,-221.07 486.48,-220.34"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L279">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="486.36" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1451,12 +1451,12 @@
 <!-- control_bytes/2&#45;&gt;utf_8::codes_to_bytes/2 -->
 <g id="edge68" class="edge">
 <title>control_bytes/2&#45;&gt;utf_8::codes_to_bytes/2</title>
-<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="calls">
+<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M399.16,-174.81C402.14,-174.18 405.1,-173.57 408,-173 586.3,-137.68 795.84,-106.18 917.13,-88.92"/>
 <polygon fill="black" stroke="black" points="917.32,-92.42 926.73,-87.55 916.34,-85.49 917.32,-92.42"/>
 </a>
 </g>
-<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306">
+<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="658.54" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1478,12 +1478,12 @@
 <!-- control_bytes/2&#45;&gt;reader::stream_to_bytes/2 -->
 <g id="edge66" class="edge">
 <title>control_bytes/2&#45;&gt;reader::stream_to_bytes/2</title>
-<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="calls">
+<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M351.95,-172.53C369.39,-153.43 397.53,-122.61 417.51,-100.73"/>
 <polygon fill="black" stroke="black" points="420.07,-103.12 424.23,-93.37 414.9,-98.4 420.07,-103.12"/>
 </a>
 </g>
-<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306">
+<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="391.65" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1505,12 +1505,12 @@
 <!-- control_bytes/2&#45;&gt;reader::stream_to_codes/2 -->
 <g id="edge67" class="edge">
 <title>control_bytes/2&#45;&gt;reader::stream_to_codes/2</title>
-<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="calls">
+<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M320.05,-172.53C302.61,-153.43 274.47,-122.61 254.49,-100.73"/>
 <polygon fill="black" stroke="black" points="257.1,-98.4 247.77,-93.37 251.93,-103.12 257.1,-98.4"/>
 </a>
 </g>
-<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L306">
+<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="286.65" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1532,12 +1532,12 @@
 <!-- resolve_command/2&#45;&gt;os::resolve_command_path/2 -->
 <g id="edge69" class="edge">
 <title>resolve_command/2&#45;&gt;os::resolve_command_path/2</title>
-<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L340" xlink:title="calls">
+<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L340" xlink:title="calls">
 <path fill="none" stroke="black" d="M1778,-172.53C1778,-154.28 1778,-125.33 1778,-103.7"/>
 <polygon fill="black" stroke="black" points="1781.5,-103.77 1778,-93.77 1774.5,-103.77 1781.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L340" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L340">
+<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L340" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L340">
 <text xml:space="preserve" text-anchor="start" x="1778" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1545,12 +1545,12 @@
 <!-- read_utf8/2&#45;&gt;utf8_codes/2 -->
 <g id="edge39" class="edge">
 <title>read_utf8/2&#45;&gt;utf8_codes/2</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="calls">
 <path fill="none" stroke="black" d="M1857.41,-406.53C1806.69,-386.21 1722.92,-352.64 1668.09,-330.67"/>
 <polygon fill="black" stroke="black" points="1669.52,-327.48 1658.93,-327 1666.91,-333.97 1669.52,-327.48"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L346">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L346">
 <text xml:space="preserve" text-anchor="start" x="1766.11" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1572,12 +1572,12 @@
 <!-- read_utf8/2&#45;&gt;reader::file_to_bytes/2 -->
 <g id="edge70" class="edge">
 <title>read_utf8/2&#45;&gt;reader::file_to_bytes/2</title>
-<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="calls">
+<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="calls">
 <path fill="none" stroke="black" d="M1900.85,-406.53C1900.69,-388.28 1900.44,-359.33 1900.25,-337.7"/>
 <polygon fill="black" stroke="black" points="1903.75,-337.74 1900.16,-327.77 1896.75,-337.8 1903.75,-337.74"/>
 </a>
 </g>
-<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L346">
+<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L346">
 <text xml:space="preserve" text-anchor="start" x="1900.53" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1599,12 +1599,12 @@
 <!-- utf8_codes/2&#45;&gt;utf_8::bytes_to_codes/2 -->
 <g id="edge71" class="edge">
 <title>utf8_codes/2&#45;&gt;utf_8::bytes_to_codes/2</title>
-<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L350" xlink:title="calls">
+<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L350" xlink:title="calls">
 <path fill="none" stroke="black" d="M1612.03,-289.53C1609.95,-271.19 1606.66,-242.06 1604.21,-220.4"/>
 <polygon fill="black" stroke="black" points="1607.72,-220.3 1603.12,-210.76 1600.77,-221.09 1607.72,-220.3"/>
 </a>
 </g>
-<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L350" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L350">
+<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L350" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L350">
 <text xml:space="preserve" text-anchor="start" x="1607.89" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1612,12 +1612,12 @@
 <!-- path_line/2&#45;&gt;list::append/3 -->
 <g id="edge72" class="edge">
 <title>path_line/2&#45;&gt;list::append/3</title>
-<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L356" xlink:title="calls">
+<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L356" xlink:title="calls">
 <path fill="none" stroke="black" d="M611.79,-409.51C608.82,-408.66 605.87,-407.82 603,-407 507.17,-379.7 396.36,-348.57 326.01,-328.86"/>
 <polygon fill="black" stroke="black" points="327.1,-325.53 316.53,-326.21 325.22,-332.27 327.1,-325.53"/>
 </a>
 </g>
-<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L356" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L356">
+<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L356" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L356">
 <text xml:space="preserve" text-anchor="start" x="469.14" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1627,7 +1627,7 @@
 <title>remove_capture_files/2</title>
 <polygon fill="cornsilk" stroke="black" points="2861.01,-443 2688.99,-443 2688.99,-407 2861.01,-407 2861.01,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2696.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L374" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L374">
+<g id="a_node27_49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L374" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L374">
 <text xml:space="preserve" text-anchor="start" x="2702.39" y="-426.71" font-family="monospace" font-size="11.00">remove_capture_files/2</text>
 </a>
 </g>
@@ -1639,12 +1639,12 @@
 <!-- remove_workspace/1&#45;&gt;remove_capture_files/2 -->
 <g id="edge40" class="edge">
 <title>remove_workspace/1&#45;&gt;remove_capture_files/2</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="calls">
 <path fill="none" stroke="black" d="M2605.67,-550.59C2640.05,-525.29 2703.94,-478.29 2742.65,-449.8"/>
 <polygon fill="black" stroke="black" points="2744.24,-452.97 2750.22,-444.23 2740.09,-447.34 2744.24,-452.97"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L370">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L370">
 <text xml:space="preserve" text-anchor="start" x="2701.46" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1666,12 +1666,12 @@
 <!-- remove_workspace/1&#45;&gt;os::delete_directory/1 -->
 <g id="edge73" class="edge">
 <title>remove_workspace/1&#45;&gt;os::delete_directory/1</title>
-<g id="a_edge73"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="calls">
+<g id="a_edge73"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="calls">
 <path fill="none" stroke="black" d="M2582,-550.59C2582,-526.61 2582,-483.14 2582,-454.42"/>
 <polygon fill="black" stroke="black" points="2585.5,-454.62 2582,-444.62 2578.5,-454.62 2585.5,-454.62"/>
 </a>
 </g>
-<g id="a_edge73&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L370">
+<g id="a_edge73&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L370" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L370">
 <text xml:space="preserve" text-anchor="start" x="2582" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1679,12 +1679,12 @@
 <!-- remove_capture_files/2&#45;&gt;os::file_exists/1 -->
 <g id="edge75" class="edge">
 <title>remove_capture_files/2&#45;&gt;os::file_exists/1</title>
-<g id="a_edge75"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="calls">
+<g id="a_edge75"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="calls">
 <path fill="none" stroke="black" d="M2759.96,-406.53C2743.51,-387.43 2716.99,-356.61 2698.15,-334.73"/>
 <polygon fill="black" stroke="black" points="2701.02,-332.7 2691.84,-327.4 2695.71,-337.26 2701.02,-332.7"/>
 </a>
 </g>
-<g id="a_edge75&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375">
+<g id="a_edge75&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375">
 <text xml:space="preserve" text-anchor="start" x="2728.47" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1703,12 +1703,12 @@
 <!-- remove_capture_files/2&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge74" class="edge">
 <title>remove_capture_files/2&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge74"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="calls">
+<g id="a_edge74"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="calls">
 <path fill="none" stroke="black" d="M2788.37,-406.53C2802.86,-387.6 2826.15,-357.16 2842.86,-335.32"/>
 <polygon fill="black" stroke="black" points="2845.58,-337.52 2848.88,-327.46 2840.02,-333.27 2845.58,-337.52"/>
 </a>
 </g>
-<g id="a_edge74&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375">
+<g id="a_edge74&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375">
 <text xml:space="preserve" text-anchor="start" x="2821.64" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1730,12 +1730,12 @@
 <!-- remove_capture_files/2&#45;&gt;os::delete_file/1 -->
 <g id="edge76" class="edge">
 <title>remove_capture_files/2&#45;&gt;os::delete_file/1</title>
-<g id="a_edge76"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="calls">
+<g id="a_edge76"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="calls">
 <path fill="none" stroke="black" d="M2816.77,-406.53C2865.26,-386.25 2945.3,-352.78 2997.84,-330.81"/>
 <polygon fill="black" stroke="black" points="2999.02,-334.11 3006.9,-327.03 2996.32,-327.65 2999.02,-334.11"/>
 </a>
 </g>
-<g id="a_edge76&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/27b6d201074c94419233979bcf03ef30e12ecf40/library/linear_programming/linear_programming_process.lgt#L375">
+<g id="a_edge76&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/linear_programming/linear_programming_process.lgt#L375">
 <text xml:space="preserve" text-anchor="start" x="2920.75" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
