@@ -40,7 +40,9 @@ defaults, assumption enabling and disabling, dependency propagation,
 grounded positive cycles, even negative cycles, rejection of odd
 negative cycles, contradictions, option-driven contradiction resolution,
 strict justification identity, retraction, reconstruction, state
-persistence, and generated edit histories.
+persistence, argument errors, unfounded sets sustained by blocked
+defaults, and randomized update sequences that check stability, support
+validity, and support groundedness after every update.
 
 To run the separate performance benchmark suite, load
 ``tester_performance.lgt`` in a fresh Logtalk session:
@@ -81,10 +83,12 @@ intrinsic ``assumption`` support; ``disable_assumption/3`` removes that
 support and rebuilds grounded status throughout the state. A disabled
 assumption can still become IN through an ordinary justification.
 
-Every state-changing predicate also has an option-aware form with
-``Options`` as its final argument. The short form calls this form with
-``[]``. For example, ``justify/6`` uses the defaults implemented by
-``justify/7``.
+Every assumption enabling, assumption disabling, justification, and
+retraction predicate also has an option-aware form with ``Options`` as
+its final argument. The short form calls this form with ``[]``. For
+example, ``justify/6`` uses the defaults implemented by ``justify/7``.
+The node creation predicates and ``clear/2`` cannot activate a
+contradiction and have no option-aware form.
 
 The first rule is an unconditional premise:
 
@@ -107,7 +111,7 @@ A default justification uses its OUT-list:
         jtms::enable_assumption(Penguin, S3, S4),
         jtms::out(Flies, S4).
 
-Every node has one selected current support. The support is either
+Every IN node has one selected current support. The support is either
 ``assumption`` for an enabled assumption or a stored justification.
 ``support/3`` returns the selected support only for IN nodes. ``why/3``
 returns every direct stored justification for a node in insertion order,
@@ -121,7 +125,9 @@ Justifications are represented by
 ``justification(Consequent, InNodes, OutNodes, Info)``. The IN-list and
 OUT-list are each sorted and deduplicated. The same node cannot occur in
 both lists. Every referenced node must be known when a justification is
-added.
+added. Unbound or malformed node arguments (including node lists and
+justification targets) throw an instantiation or type error; well-formed
+but unknown nodes make the update fail.
 
 The complete justification term, including ``Info``, is matched using
 strict term identity (``==/2``). Variables are therefore not used as
@@ -139,9 +145,13 @@ Truth maintenance and supports
 
 Status changes propagate through reverse dependency indexes for IN-list
 and OUT-list references. An ordinary node is IN when at least one stored
-justification is valid and the node is OUT otherwise. When several
-justifications are valid, the first one in insertion order is selected
-as the current support.
+justification is valid and does not depend on the node itself, and the
+node is OUT otherwise. A justification depends on the node itself when
+following the selected supports of its IN-list nodes reaches the node.
+When several justifications are eligible, the first one in insertion
+order is selected as the current support. Selected supports are
+therefore always acyclic and every IN node is grounded in enabled
+assumptions or in justifications with empty IN-lists.
 
 Unsupported positive cycles remain OUT:
 
@@ -157,7 +167,10 @@ Unsupported positive cycles remain OUT:
 
 Adding an independent support grounds and propagates through such a
 cycle. Removing that support rebuilds grounded status so that the cycle
-does not retain stale belief.
+does not retain stale belief. The same applies to cycles that were
+previously sustained through a default: when an OUT-list node blocks the
+default, a node that is only supported by a cycle through itself becomes
+OUT.
 
 Nonmonotonic OUT-list dependencies are propagated in both directions.
 For example, enabling a blocker changes a previously valid default to
@@ -254,13 +267,14 @@ also be resolved explicitly:
 
 ``contradiction_assumptions/3`` follows the selected support graph from
 an active contradiction through IN-list nodes and returns its enabled
-assumptions. The OUT-list conditions explain why a justification is
-valid but do not identify an enabled assumption to retract. The
-available policies are ``newest_enabled`` (the default),
-``oldest_enabled``, ``lowest_id``, ``highest_id``, and
-``preferred(Assumptions)``. Enablement order is threaded in the
-functional state; re-enabling an assumption makes it the newest choice
-again.
+assumptions. As selected supports are acyclic, positive cycles never
+hide the assumptions that ground the contradiction. The OUT-list
+conditions explain why a justification is valid but do not identify an
+enabled assumption to retract. The available policies are
+``newest_enabled`` (the default), ``oldest_enabled``, ``lowest_id``,
+``highest_id``, and ``preferred(Assumptions)``. Enablement order is
+threaded in the functional state; re-enabling an assumption makes it the
+newest choice again.
 
 ``resolve_contradiction/4`` disables one selected assumption and leaves
 any remaining contradictions for the caller.
@@ -313,6 +327,11 @@ Limitations
 - Contradiction resolution is a minimal selected-support policy. It does
   not learn nogoods, enumerate alternative support policies, or remember
   a prior retraction.
+- Even negative cycles with more than one stable assignment can make the
+  worklist oscillate when an update changes which assignment applies
+  (for example, disabling an assumption that currently decides the
+  cycle). Such an update fails and leaves the input state unchanged
+  instead of choosing one of the assignments.
 - Odd nonmonotonic dependency cycles are rejected. Applications
   requiring arbitrary cyclic stable-model selection should use or
   implement a suitable nonmonotonic reasoning system.

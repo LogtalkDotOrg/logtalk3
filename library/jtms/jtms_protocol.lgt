@@ -24,12 +24,13 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Portable, functional Justification-based Truth Maintenance System API.',
 		remarks is [
 			'State' - 'All update predicates take an input JTMS state and return a new state. This permits several independent JTMS instances without backend-specific mutable databases.',
 			'Justifications' - 'A justification is represented as ``justification(Consequent, InList, OutList, Info)``. A justification is valid when every IN-list node is IN and every OUT-list node is OUT.',
-			'Grounded support' - 'Circular positive support does not sustain belief after retraction. Selection of current support is deterministic and follows justification insertion order.',
+			'Grounded support' - 'Circular support does not sustain belief, including when a default is later blocked. The selected support of a node is the first valid justification, in insertion order, that does not depend on the node itself through the selected supports of its IN-list nodes. Selected supports are therefore acyclic.',
+			'Argument checking' - 'Update predicates throw an instantiation error for unbound node, node list, or justification arguments and a type error for arguments that are not valid nodes, lists, or justifications. Well-formed but unknown nodes make the update fail.',
 			'Cycles' - 'Updates that enter an oscillating nonmonotonic dependency cycle fail without changing the input state.',
 			'Contradictions' - 'Contradiction nodes use the same truth-maintenance rules as ordinary nodes. Option-aware updates can resolve contradictions by tracing selected supports and retracting enabled assumptions.',
 			'Options' - 'Supported options are ``auto_resolve(true|false)``, ``resolution_policy(newest_enabled|oldest_enabled|lowest_id|highest_id|preferred(Assumptions))``, ``resolution_limit(NonNegativeInteger)``, and ``on_unresolved(fail|ignore)``.'
@@ -72,10 +73,14 @@
 	]).
 
 	:- public(enable_assumption/3).
-	:- mode(enable_assumption(+jtms_node, +jtms_state, -jtms_state), zero_or_one).
+	:- mode(enable_assumption(+jtms_node, +jtms_state, -jtms_state), zero_or_one_or_error).
 	:- info(enable_assumption/3, [
 		comment is 'Enables an assumption and propagates the resulting context change. Fails if the node is not an assumption or propagation does not reach a stable context.',
-		argnames is ['Assumption', 'State', 'NewState']
+		argnames is ['Assumption', 'State', 'NewState'],
+		exceptions is [
+			'``Assumption`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Assumption`` is not a valid node term' - type_error(jtms_node, 'Assumption')
+		]
 	]).
 
 	:- public(enable_assumption/4).
@@ -84,6 +89,8 @@
 		comment is 'Option-aware form of ``enable_assumption/3``. ``Options`` controls automatic contradiction resolution.',
 		argnames is ['Assumption', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Assumption`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Assumption`` is not a valid node term' - type_error(jtms_node, 'Assumption'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
@@ -93,10 +100,14 @@
 	]).
 
 	:- public(disable_assumption/3).
-	:- mode(disable_assumption(+jtms_node, +jtms_state, -jtms_state), zero_or_one).
+	:- mode(disable_assumption(+jtms_node, +jtms_state, -jtms_state), zero_or_one_or_error).
 	:- info(disable_assumption/3, [
 		comment is 'Disables an assumption and recomputes grounded supports. Fails if the node is not an assumption.',
-		argnames is ['Assumption', 'State', 'NewState']
+		argnames is ['Assumption', 'State', 'NewState'],
+		exceptions is [
+			'``Assumption`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Assumption`` is not a valid node term' - type_error(jtms_node, 'Assumption')
+		]
 	]).
 
 	:- public(disable_assumption/4).
@@ -105,6 +116,8 @@
 		comment is 'Option-aware form of ``disable_assumption/3``. ``Options`` controls automatic contradiction resolution.',
 		argnames is ['Assumption', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Assumption`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Assumption`` is not a valid node term' - type_error(jtms_node, 'Assumption'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
@@ -114,10 +127,17 @@
 	]).
 
 	:- public(justify/6).
-	:- mode(justify(+jtms_node, +list(jtms_node), +list(jtms_node), +term, +jtms_state, -jtms_state), zero_or_one).
+	:- mode(justify(+jtms_node, +list(jtms_node), +list(jtms_node), +term, +jtms_state, -jtms_state), zero_or_one_or_error).
 	:- info(justify/6, [
 		comment is 'Adds a justification and incrementally revises the current context. Fails for unknown or overlapping IN-list and OUT-list nodes, or when revision oscillates.',
 		argnames is ['Consequent', 'InNodes', 'OutNodes', 'Info', 'State', 'NewState'],
+		exceptions is [
+			'``Consequent`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Consequent`` is not a valid node term' - type_error(jtms_node, 'Consequent'),
+			'``InNodes`` or ``OutNodes`` is a variable or a partial list, or one of their elements is a variable or a node term with a variable identifier' - instantiation_error,
+			'``InNodes`` or ``OutNodes`` is neither a variable nor a list' - type_error(list, 'InNodes'),
+			'An element of ``InNodes`` or ``OutNodes`` is not a valid node term' - type_error(jtms_node, 'Node')
+		],
 		remarks is [
 			'Canonicalization' - 'IN-list and OUT-list nodes are separately sorted and deduplicated.',
 			'Identity' - 'Duplicate justifications are suppressed using strict term identity (``==/2``).'
@@ -130,6 +150,11 @@
 		comment is 'Option-aware form of ``justify/6``. ``Options`` controls automatic contradiction resolution after insertion.',
 		argnames is ['Consequent', 'InNodes', 'OutNodes', 'Info', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Consequent`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Consequent`` is not a valid node term' - type_error(jtms_node, 'Consequent'),
+			'``InNodes`` or ``OutNodes`` is a variable or a partial list, or one of their elements is a variable or a node term with a variable identifier' - instantiation_error,
+			'``InNodes`` or ``OutNodes`` is neither a variable nor a list' - type_error(list, 'InNodes'),
+			'An element of ``InNodes`` or ``OutNodes`` is not a valid node term' - type_error(jtms_node, 'Node'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
@@ -139,10 +164,17 @@
 	]).
 
 	:- public(retract_justification/6).
-	:- mode(retract_justification(+jtms_node, +list(jtms_node), +list(jtms_node), +term, +jtms_state, -jtms_state), one).
+	:- mode(retract_justification(+jtms_node, +list(jtms_node), +list(jtms_node), +term, +jtms_state, -jtms_state), one_or_error).
 	:- info(retract_justification/6, [
 		comment is 'Removes the most recently added occurrence of an exact justification and rebuilds grounded support when needed. Returns the input state unchanged if the justification is absent.',
-		argnames is ['Consequent', 'InNodes', 'OutNodes', 'Info', 'State', 'NewState']
+		argnames is ['Consequent', 'InNodes', 'OutNodes', 'Info', 'State', 'NewState'],
+		exceptions is [
+			'``Consequent`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Consequent`` is not a valid node term' - type_error(jtms_node, 'Consequent'),
+			'``InNodes`` or ``OutNodes`` is a variable or a partial list, or one of their elements is a variable or a node term with a variable identifier' - instantiation_error,
+			'``InNodes`` or ``OutNodes`` is neither a variable nor a list' - type_error(list, 'InNodes'),
+			'An element of ``InNodes`` or ``OutNodes`` is not a valid node term' - type_error(jtms_node, 'Node')
+		]
 	]).
 
 	:- public(retract_justification/7).
@@ -151,6 +183,11 @@
 		comment is 'Option-aware form of ``retract_justification/6``. ``Options`` controls automatic contradiction resolution after removal.',
 		argnames is ['Consequent', 'InNodes', 'OutNodes', 'Info', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Consequent`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Consequent`` is not a valid node term' - type_error(jtms_node, 'Consequent'),
+			'``InNodes`` or ``OutNodes`` is a variable or a partial list, or one of their elements is a variable or a node term with a variable identifier' - instantiation_error,
+			'``InNodes`` or ``OutNodes`` is neither a variable nor a list' - type_error(list, 'InNodes'),
+			'An element of ``InNodes`` or ``OutNodes`` is not a valid node term' - type_error(jtms_node, 'Node'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
@@ -160,10 +197,16 @@
 	]).
 
 	:- public(retract_justifications/3).
-	:- mode(retract_justifications(+list(term), +jtms_state, -jtms_state), one).
+	:- mode(retract_justifications(+list(term), +jtms_state, -jtms_state), one_or_error).
 	:- info(retract_justifications/3, [
 		comment is 'Removes every stored occurrence matching a target justification term using canonical node lists and strict term identity.',
-		argnames is ['Justifications', 'State', 'NewState']
+		argnames is ['Justifications', 'State', 'NewState'],
+		exceptions is [
+			'``Targets`` is a variable or a partial list, or one of its elements is a variable' - instantiation_error,
+			'``Targets`` is neither a variable nor a list' - type_error(list, 'Targets'),
+			'An element of ``Targets`` is not a ``justification/4`` term' - type_error(jtms_justification, 'Target'),
+			'A node in an element of ``Targets`` is invalid' - type_error(jtms_node, 'Node')
+		]
 	]).
 
 	:- public(retract_justifications/4).
@@ -172,6 +215,10 @@
 		comment is 'Option-aware form of ``retract_justifications/3``.',
 		argnames is ['Justifications', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Targets`` is a variable or a partial list, or one of its elements is a variable' - instantiation_error,
+			'``Targets`` is neither a variable nor a list' - type_error(list, 'Targets'),
+			'An element of ``Targets`` is not a ``justification/4`` term' - type_error(jtms_justification, 'Target'),
+			'A node in an element of ``Targets`` is invalid' - type_error(jtms_node, 'Node'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
@@ -181,10 +228,14 @@
 	]).
 
 	:- public(retract_node/3).
-	:- mode(retract_node(+jtms_node, +jtms_state, -jtms_state), one).
+	:- mode(retract_node(+jtms_node, +jtms_state, -jtms_state), one_or_error).
 	:- info(retract_node/3, [
 		comment is 'Removes a node and every justification mentioning it. Returns the input state unchanged if the node is absent.',
-		argnames is ['Node', 'State', 'NewState']
+		argnames is ['Node', 'State', 'NewState'],
+		exceptions is [
+			'``Node`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Node`` is not a valid node term' - type_error(jtms_node, 'Node')
+		]
 	]).
 
 	:- public(retract_node/4).
@@ -193,6 +244,8 @@
 		comment is 'Option-aware form of ``retract_node/3``.',
 		argnames is ['Node', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Node`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Node`` is not a valid node term' - type_error(jtms_node, 'Node'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
@@ -202,10 +255,15 @@
 	]).
 
 	:- public(retract_nodes/3).
-	:- mode(retract_nodes(+list(jtms_node), +jtms_state, -jtms_state), one).
+	:- mode(retract_nodes(+list(jtms_node), +jtms_state, -jtms_state), one_or_error).
 	:- info(retract_nodes/3, [
 		comment is 'Removes the requested nodes and all incident justifications in a single rebuild.',
-		argnames is ['Nodes', 'State', 'NewState']
+		argnames is ['Nodes', 'State', 'NewState'],
+		exceptions is [
+			'``Nodes`` is a variable or a partial list, or one of its elements is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Nodes`` is neither a variable nor a list' - type_error(list, 'Nodes'),
+			'An element of ``Nodes`` is not a valid node term' - type_error(jtms_node, 'Node')
+		]
 	]).
 
 	:- public(retract_nodes/4).
@@ -214,6 +272,9 @@
 		comment is 'Option-aware form of ``retract_nodes/3``.',
 		argnames is ['Nodes', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Nodes`` is a variable or a partial list, or one of its elements is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Nodes`` is neither a variable nor a list' - type_error(list, 'Nodes'),
+			'An element of ``Nodes`` is not a valid node term' - type_error(jtms_node, 'Node'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
@@ -223,10 +284,19 @@
 	]).
 
 	:- public(retract_batch/4).
-	:- mode(retract_batch(+list(jtms_node), +list(term), +jtms_state, -jtms_state), one).
+	:- mode(retract_batch(+list(jtms_node), +list(term), +jtms_state, -jtms_state), one_or_error).
 	:- info(retract_batch/4, [
 		comment is 'Removes nodes, incident justifications, and exact justification targets in one batch and rebuilds at most once.',
-		argnames is ['Nodes', 'Justifications', 'State', 'NewState']
+		argnames is ['Nodes', 'Justifications', 'State', 'NewState'],
+		exceptions is [
+			'``Nodes`` is a variable or a partial list, or one of its elements is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Nodes`` is neither a variable nor a list' - type_error(list, 'Nodes'),
+			'An element of ``Nodes`` is not a valid node term' - type_error(jtms_node, 'Node'),
+			'``Targets`` is a variable or a partial list, or one of its elements is a variable' - instantiation_error,
+			'``Targets`` is neither a variable nor a list' - type_error(list, 'Targets'),
+			'An element of ``Targets`` is not a ``justification/4`` term' - type_error(jtms_justification, 'Target'),
+			'A node in an element of ``Targets`` is invalid' - type_error(jtms_node, 'Node')
+		]
 	]).
 
 	:- public(retract_batch/5).
@@ -235,6 +305,13 @@
 		comment is 'Option-aware form of ``retract_batch/4``.',
 		argnames is ['Nodes', 'Justifications', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Nodes`` is a variable or a partial list, or one of its elements is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Nodes`` is neither a variable nor a list' - type_error(list, 'Nodes'),
+			'An element of ``Nodes`` is not a valid node term' - type_error(jtms_node, 'Node'),
+			'``Targets`` is a variable or a partial list, or one of its elements is a variable' - instantiation_error,
+			'``Targets`` is neither a variable nor a list' - type_error(list, 'Targets'),
+			'An element of ``Targets`` is not a ``justification/4`` term' - type_error(jtms_justification, 'Target'),
+			'A node in an element of ``Targets`` is invalid' - type_error(jtms_node, 'Node'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
@@ -244,10 +321,14 @@
 	]).
 
 	:- public(contradiction_assumptions/3).
-	:- mode(contradiction_assumptions(+jtms_node, +jtms_state, -list(jtms_node)), zero_or_one).
+	:- mode(contradiction_assumptions(+jtms_node, +jtms_state, -list(jtms_node)), zero_or_one_or_error).
 	:- info(contradiction_assumptions/3, [
 		comment is 'Returns the enabled assumptions in the selected support graph of an active contradiction, in node identifier order.',
-		argnames is ['Contradiction', 'State', 'Assumptions']
+		argnames is ['Contradiction', 'State', 'Assumptions'],
+		exceptions is [
+			'``Contradiction`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Contradiction`` is not a valid node term' - type_error(jtms_node, 'Contradiction')
+		]
 	]).
 
 	:- public(resolve_contradiction/4).
@@ -256,6 +337,8 @@
 		comment is 'Resolves one active contradiction by disabling one enabled assumption selected from its current support graph.',
 		argnames is ['Contradiction', 'State', 'NewState', 'Options'],
 		exceptions is [
+			'``Contradiction`` is a variable or a node term with a variable identifier' - instantiation_error,
+			'``Contradiction`` is not a valid node term' - type_error(jtms_node, 'Contradiction'),
 			'``Options`` is a variable' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,

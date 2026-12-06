@@ -26,11 +26,11 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Portable incremental Justification-based Truth Maintenance System.',
 		remarks is [
 			'Algorithm' - 'Justifications are maintained with reverse indexes for their IN-list and OUT-list nodes. Status changes are propagated through a deterministic worklist.',
-			'Grounding' - 'OUT transitions and retractions rebuild the derived state from enabled assumptions and surviving justifications, preventing unsupported cycles from retaining stale belief.',
+			'Grounding' - 'OUT transitions and retractions rebuild the derived state from enabled assumptions and surviving justifications. A justification can only be selected as the support of a node if no IN-list node supports itself through that node, which keeps selected supports acyclic and prevents unsupported cycles from retaining stale belief.',
 			'Contradictions' - 'Contradiction nodes can be resolved explicitly or through option-aware updates by tracing selected supports and retracting enabled assumptions. Default short-form updates preserve observation-only behavior.',
 			'Portability' - 'The implementation is purely functional and uses portable AVL-tree dictionaries for its indexes.',
 			'Resolution' - 'Conflict resolution does not learn nogoods; it deterministically disables one enabled assumption from the selected support graph per pass.'
@@ -88,6 +88,8 @@
 		enable_assumption(Assumption, State0, State, []).
 
 	enable_assumption(Assumption, State0, State, UserOptions) :-
+		context(Context),
+		check_node(Assumption, Context),
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		enable_assumption_raw(Assumption, State0, State1),
@@ -114,6 +116,8 @@
 		disable_assumption(Assumption, State0, State, []).
 
 	disable_assumption(Assumption, State0, State, UserOptions) :-
+		context(Context),
+		check_node(Assumption, Context),
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		disable_assumption_raw(Assumption, State0, State1),
@@ -132,6 +136,10 @@
 		justify(Consequent, InNodes0, OutNodes0, Info, State0, State, []).
 
 	justify(Consequent, InNodes0, OutNodes0, Info, State0, State, UserOptions) :-
+		context(Context),
+		check_node(Consequent, Context),
+		check_nodes(InNodes0, Context),
+		check_nodes(OutNodes0, Context),
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		justify_raw(Consequent, InNodes0, OutNodes0, Info, State0, State1),
@@ -163,6 +171,10 @@
 		retract_justification(Consequent, InNodes0, OutNodes0, Info, State0, State, []).
 
 	retract_justification(Consequent, InNodes0, OutNodes0, Info, State0, State, UserOptions) :-
+		context(Context),
+		check_node(Consequent, Context),
+		check_nodes(InNodes0, Context),
+		check_nodes(OutNodes0, Context),
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		retract_justification_raw(Consequent, InNodes0, OutNodes0, Info, State0, State1),
@@ -187,12 +199,9 @@
 	retract_justifications(Targets0, State0, State) :-
 		retract_justifications(Targets0, State0, State, []).
 
-	retract_justifications([], State, State, UserOptions) :-
-		^^check_options(UserOptions),
-		^^merge_options(UserOptions, Options),
-		finish_update(State, Options, State),
-		!.
 	retract_justifications(Targets0, State0, State, UserOptions) :-
+		context(Context),
+		check_justification_targets(Targets0, Context),
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		retract_justifications_raw(Targets0, State0, State1),
@@ -213,6 +222,8 @@
 		retract_node(Node, State0, State, []).
 
 	retract_node(Node, State0, State, Options) :-
+		context(Context),
+		check_node(Node, Context),
 		retract_nodes([Node], State0, State, Options).
 
 	retract_nodes([], State, State) :-
@@ -220,12 +231,9 @@
 	retract_nodes(Targets0, State0, State) :-
 		retract_nodes(Targets0, State0, State, []).
 
-	retract_nodes([], State, State, UserOptions) :-
-		^^check_options(UserOptions),
-		^^merge_options(UserOptions, Options),
-		finish_update(State, Options, State),
-		!.
 	retract_nodes(Targets0, State0, State, UserOptions) :-
+		context(Context),
+		check_nodes(Targets0, Context),
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		retract_nodes_raw(Targets0, State0, State1),
@@ -248,12 +256,10 @@
 	retract_batch(NodeTargets0, JustificationTargets0, State0, State) :-
 		retract_batch(NodeTargets0, JustificationTargets0, State0, State, []).
 
-	retract_batch([], [], State, State, UserOptions) :-
-		^^check_options(UserOptions),
-		^^merge_options(UserOptions, Options),
-		finish_update(State, Options, State),
-		!.
 	retract_batch(NodeTargets0, JustificationTargets0, State0, State, UserOptions) :-
+		context(Context),
+		check_nodes(NodeTargets0, Context),
+		check_justification_targets(JustificationTargets0, Context),
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		retract_batch_raw(NodeTargets0, JustificationTargets0, State0, State1),
@@ -322,12 +328,16 @@
 		\+ contradiction_in(Pairs, Statuses).
 
 	contradiction_assumptions(Contradiction, State, Assumptions) :-
+		context(Context),
+		check_node(Contradiction, Context),
 		contradiction(Contradiction, State),
 		in(Contradiction, State),
 		trace_support(Contradiction, State, [], _, [], Candidates),
 		sort(Candidates, Assumptions).
 
 	resolve_contradiction(Contradiction, State0, State, UserOptions) :-
+		context(Context),
+		check_node(Contradiction, Context),
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		(	resolve_contradiction_merged(Contradiction, State0, Options, State) ->
@@ -576,13 +586,58 @@
 			Support = none
 		).
 
+	% Only valid justifications that do not depend on the node's own selected
+	% support can be selected. This keeps the selected supports acyclic and
+	% prevents unfounded sets from sustaining belief.
+
 	supporting_justification([Justification| Justifications], Node, State, Support) :-
 		Justification = justification(Consequent, InNodes, OutNodes, _),
 		(	Consequent == Node,
 			all_in(InNodes, State),
-			all_out(OutNodes, State) ->
+			all_out(OutNodes, State),
+			\+ circular_support(Node, InNodes, State) ->
 			Support = Justification
 		;	supporting_justification(Justifications, Node, State, Support)
+		).
+
+	circular_support(Node, InNodes, State) :-
+		(	member_term(Node, InNodes) ->
+			true
+		;	supports_dependent(Node, State),
+			dictionary_new(Seen),
+			support_reaches(InNodes, Node, State, Seen, _, true)
+		).
+
+	% Some selected support has Node in its IN-list; otherwise no support
+	% chain can reach Node and the (more expensive) traversal is unnecessary.
+
+	supports_dependent(Node, State) :-
+		State = jtms_state(_, _, _, _, _, _, _, Supports, _),
+		node_dependents(Node, State, Justifications),
+		member(Justification, Justifications),
+		Justification = justification(Consequent, InNodes, _, _),
+		member_term(Node, InNodes),
+		dictionary_lookup(Consequent, Support, Supports),
+		Support == Justification,
+		!.
+
+	support_reaches([], _, _, Seen, Seen, false).
+	support_reaches([Node| Nodes], Target, State, Seen0, Seen, Found) :-
+		(	Node == Target ->
+			Seen = Seen0,
+			Found = true
+		;	dictionary_lookup(Node, _, Seen0) ->
+			support_reaches(Nodes, Target, State, Seen0, Seen, Found)
+		;	dictionary_insert(Seen0, Node, true, Seen1),
+			(	support(Node, State, justification(_, InNodes, _, _)) ->
+				support_reaches(InNodes, Target, State, Seen1, Seen2, Found0),
+				(	Found0 == true ->
+					Seen = Seen2,
+					Found = true
+				;	support_reaches(Nodes, Target, State, Seen2, Seen, Found)
+				)
+			;	support_reaches(Nodes, Target, State, Seen1, Seen, Found)
+			)
 		).
 
 	node_dependents(Node, jtms_state(_, _, _, _, _, _, _, _, Dependents), Justifications) :-
@@ -762,6 +817,67 @@
 
 	delete_optional_support(Node, Supports0, Supports) :-
 		delete_optional_key(Supports0, Node, Supports).
+
+	% Argument checking for the state-changing predicates. The context is
+	% the one of the public predicate being called.
+
+	check_node(Node, Context) :-
+		(	var(Node) ->
+			throw(error(instantiation_error, Context))
+		;	Node = node(Id) ->
+			(	var(Id) ->
+				throw(error(instantiation_error, Context))
+			;	integer(Id),
+				Id >= 0 ->
+				true
+			;	throw(error(type_error(jtms_node, Node), Context))
+			)
+		;	throw(error(type_error(jtms_node, Node), Context))
+		).
+
+	check_nodes(Nodes, Context) :-
+		(	var(Nodes) ->
+			throw(error(instantiation_error, Context))
+		;	check_nodes(Nodes, Nodes, Context)
+		).
+
+	check_nodes(Tail, Nodes, Context) :-
+		(	var(Tail) ->
+			throw(error(instantiation_error, Context))
+		;	Tail == [] ->
+			true
+		;	Tail = [Node| Rest] ->
+			check_node(Node, Context),
+			check_nodes(Rest, Nodes, Context)
+		;	throw(error(type_error(list, Nodes), Context))
+		).
+
+	check_justification_targets(Targets, Context) :-
+		(	var(Targets) ->
+			throw(error(instantiation_error, Context))
+		;	check_justification_targets(Targets, Targets, Context)
+		).
+
+	check_justification_targets(Tail, Targets, Context) :-
+		(	var(Tail) ->
+			throw(error(instantiation_error, Context))
+		;	Tail == [] ->
+			true
+		;	Tail = [Target| Rest] ->
+			check_justification_target(Target, Context),
+			check_justification_targets(Rest, Targets, Context)
+		;	throw(error(type_error(list, Targets), Context))
+		).
+
+	check_justification_target(Target, Context) :-
+		(	var(Target) ->
+			throw(error(instantiation_error, Context))
+		;	Target = justification(Consequent, InNodes, OutNodes, _) ->
+			check_node(Consequent, Context),
+			check_nodes(InNodes, Context),
+			check_nodes(OutNodes, Context)
+		;	throw(error(type_error(jtms_justification, Target), Context))
+		).
 
 	% Small state and strict-identity utilities.
 

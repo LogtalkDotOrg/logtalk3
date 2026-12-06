@@ -498,7 +498,7 @@
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
 <div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-04</div>
+<div class="line"><strong>Date:</strong> 2026-12-06</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -527,7 +527,7 @@
 <blockquote>
 <div><ul class="simple">
 <li><p>Algorithm: Justifications are maintained with reverse indexes for their IN-list and OUT-list nodes. Status changes are propagated through a deterministic worklist.</p></li>
-<li><p>Grounding: OUT transitions and retractions rebuild the derived state from enabled assumptions and surviving justifications, preventing unsupported cycles from retaining stale belief.</p></li>
+<li><p>Grounding: OUT transitions and retractions rebuild the derived state from enabled assumptions and surviving justifications. A justification can only be selected as the support of a node if no IN-list node supports itself through that node, which keeps selected supports acyclic and prevents unsupported cycles from retaining stale belief.</p></li>
 <li><p>Contradictions: Contradiction nodes can be resolved explicitly or through option-aware updates by tracing selected supports and retracting enabled assumptions. Default short-form updates preserve observation-only behavior.</p></li>
 <li><p>Portability: The implementation is purely functional and uses portable AVL-tree dictionaries for its indexes.</p></li>
 <li><p>Resolution: Conflict resolution does not learn nogoods; it deterministically disables one enabled assumption from the selected support graph per pass.</p></li>

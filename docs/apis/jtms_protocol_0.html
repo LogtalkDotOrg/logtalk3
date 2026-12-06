@@ -498,7 +498,7 @@
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
 <div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-04</div>
+<div class="line"><strong>Date:</strong> 2026-12-06</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -519,7 +519,8 @@
 <div><ul class="simple">
 <li><p>State: All update predicates take an input JTMS state and return a new state. This permits several independent JTMS instances without backend-specific mutable databases.</p></li>
 <li><p>Justifications: A justification is represented as <code class="docutils literal notranslate"><span class="pre">justification(Consequent,</span> <span class="pre">InList,</span> <span class="pre">OutList,</span> <span class="pre">Info)</span></code>. A justification is valid when every IN-list node is IN and every OUT-list node is OUT.</p></li>
-<li><p>Grounded support: Circular positive support does not sustain belief after retraction. Selection of current support is deterministic and follows justification insertion order.</p></li>
+<li><p>Grounded support: Circular support does not sustain belief, including when a default is later blocked. The selected support of a node is the first valid justification, in insertion order, that does not depend on the node itself through the selected supports of its IN-list nodes. Selected supports are therefore acyclic.</p></li>
+<li><p>Argument checking: Update predicates throw an instantiation error for unbound node, node list, or justification arguments and a type error for arguments that are not valid nodes, lists, or justifications. Well-formed but unknown nodes make the update fail.</p></li>
 <li><p>Cycles: Updates that enter an oscillating nonmonotonic dependency cycle fail without changing the input state.</p></li>
 <li><p>Contradictions: Contradiction nodes use the same truth-maintenance rules as ordinary nodes. Option-aware updates can resolve contradictions by tracing selected supports and retracting enabled assumptions.</p></li>
 <li><p>Options: Supported options are <code class="docutils literal notranslate"><span class="pre">auto_resolve(true|false)</span></code>, <code class="docutils literal notranslate"><span class="pre">resolution_policy(newest_enabled|oldest_enabled|lowest_id|highest_id|preferred(Assumptions))</span></code>, <code class="docutils literal notranslate"><span class="pre">resolution_limit(NonNegativeInteger)</span></code>, and <code class="docutils literal notranslate"><span class="pre">on_unresolved(fail|ignore)</span></code>.</p></li>
@@ -703,7 +704,20 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">enable_assumption(+jtms_node,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">enable_assumption(+jtms_node,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Assumption</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Assumption</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Assumption)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -730,6 +744,14 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Assumption</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Assumption</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Assumption)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
@@ -770,7 +792,20 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">disable_assumption(+jtms_node,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">disable_assumption(+jtms_node,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Assumption</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Assumption</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Assumption)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -797,6 +832,14 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Assumption</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Assumption</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Assumption)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
@@ -837,7 +880,32 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">justify(+jtms_node,+list(jtms_node),+list(jtms_node),+term,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">justify(+jtms_node,+list(jtms_node),+list(jtms_node),+term,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Consequent</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Consequent</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Consequent)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is a variable or a partial list, or one of their elements is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,InNodes)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 </div>
 </div>
 <div class="line-block">
@@ -873,6 +941,26 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Consequent</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Consequent</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Consequent)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is a variable or a partial list, or one of their elements is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,InNodes)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
@@ -913,7 +1001,32 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_justification(+jtms_node,+list(jtms_node),+list(jtms_node),+term,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_justification(+jtms_node,+list(jtms_node),+list(jtms_node),+term,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Consequent</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Consequent</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Consequent)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is a variable or a partial list, or one of their elements is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,InNodes)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -940,6 +1053,26 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Consequent</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Consequent</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Consequent)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is a variable or a partial list, or one of their elements is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,InNodes)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">InNodes</span></code> or <code class="docutils literal notranslate"><span class="pre">OutNodes</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
@@ -980,7 +1113,28 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_justifications(+list(term),+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_justifications(+list(term),+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Targets</span></code> is a variable or a partial list, or one of its elements is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Targets</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Targets)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is not a <code class="docutils literal notranslate"><span class="pre">justification/4</span></code> term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_justification,Target)</span></code></div>
+</div>
+<div class="line">A node in an element of <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -1007,6 +1161,22 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Targets</span></code> is a variable or a partial list, or one of its elements is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Targets</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Targets)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is not a <code class="docutils literal notranslate"><span class="pre">justification/4</span></code> term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_justification,Target)</span></code></div>
+</div>
+<div class="line">A node in an element of <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
@@ -1047,7 +1217,20 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_node(+jtms_node,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_node(+jtms_node,+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Node</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Node</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -1074,6 +1257,14 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Node</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Node</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
@@ -1114,7 +1305,24 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_nodes(+list(jtms_node),+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_nodes(+list(jtms_node),+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is a variable or a partial list, or one of its elements is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Nodes)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -1141,6 +1349,18 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is a variable or a partial list, or one of its elements is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Nodes)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
@@ -1181,7 +1401,40 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_batch(+list(jtms_node),+list(term),+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">retract_batch(+list(jtms_node),+list(term),+jtms_state,-jtms_state)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is a variable or a partial list, or one of its elements is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Nodes)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Targets</span></code> is a variable or a partial list, or one of its elements is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Targets</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Targets)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is not a <code class="docutils literal notranslate"><span class="pre">justification/4</span></code> term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_justification,Target)</span></code></div>
+</div>
+<div class="line">A node in an element of <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -1208,6 +1461,34 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is a variable or a partial list, or one of its elements is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Nodes)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Nodes</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Targets</span></code> is a variable or a partial list, or one of its elements is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Targets</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Targets)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is not a <code class="docutils literal notranslate"><span class="pre">justification/4</span></code> term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_justification,Target)</span></code></div>
+</div>
+<div class="line">A node in an element of <code class="docutils literal notranslate"><span class="pre">Targets</span></code> is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Node)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
@@ -1248,7 +1529,20 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">contradiction_assumptions(+jtms_node,+jtms_state,-list(jtms_node))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">contradiction_assumptions(+jtms_node,+jtms_state,-list(jtms_node))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Contradiction</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Contradiction</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Contradiction)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -1275,6 +1569,14 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Contradiction</span></code> is a variable or a node term with a variable identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Contradiction</span></code> is not a valid node term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(jtms_node,Contradiction)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>

@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Unit tests for the "jtms" library.'
 	]).
 
@@ -46,7 +46,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, member/2, nth0/3
+		append/3, length/2, member/2, memberchk/2, nth0/3, subtract/3
 	]).
 
 	cover(jtms).
@@ -236,6 +236,156 @@
 		create_node(p, State0, P, State1),
 		justify(P, [], [], premise, State1, State2),
 		\+ jtms::justify(P, [], [P], odd, State2, _).
+
+	test(jtms_self_support_after_blocker_01, deterministic([Before, After, Rebuilt] == [in, out, out])) :-
+		new(State0),
+		create_node(p, State0, P, State1),
+		create_assumption(r, State1, R, State2),
+		justify(P, [], [R], default, State2, State3),
+		justify(P, [P], [], self, State3, State4),
+		status(P, State4, Before),
+		enable_assumption(R, State4, State5),
+		status(P, State5, After),
+		disable_assumption(R, State5, State6),
+		enable_assumption(R, State6, State7),
+		status(P, State7, Rebuilt).
+
+	test(jtms_unfounded_set_after_blocker_01, deterministic([PStatus, AStatus, PSupport] == [out, out, none])) :-
+		new(State0),
+		create_node(a, State0, A, State1),
+		create_node(p, State1, P, State2),
+		create_node(q, State2, Q, State3),
+		create_assumption(r, State3, R, State4),
+		justify(P, [], [Q], default, State4, State5),
+		justify(A, [P], [], a_from_p, State5, State6),
+		justify(P, [A], [], p_from_a, State6, State7),
+		justify(Q, [R], [], q_from_r, State7, State8),
+		enable_assumption(R, State8, State),
+		status(P, State, PStatus),
+		status(A, State, AStatus),
+		(	support(P, State, _) ->
+			PSupport = some
+		;	PSupport = none
+		).
+
+	test(jtms_unfounded_set_order_independence_01, deterministic([Early, Late] == [[out, out], [out, out]])) :-
+		new(State0),
+		create_node(a, State0, A, State1),
+		create_node(p, State1, P, State2),
+		create_node(q, State2, Q, State3),
+		create_assumption(r, State3, R, State4),
+		justify(Q, [R], [], q_from_r, State4, State5),
+		enable_assumption(R, State5, State6),
+		justify(P, [], [Q], default, State6, State7),
+		justify(A, [P], [], a_from_p, State7, State8),
+		justify(P, [A], [], p_from_a, State8, State9),
+		status(P, State9, EarlyP),
+		status(A, State9, EarlyA),
+		Early = [EarlyP, EarlyA],
+		justify(Q, [R], [], q_from_r, State5, State10),
+		justify(P, [], [Q], default, State10, State11),
+		justify(A, [P], [], a_from_p, State11, State12),
+		justify(P, [A], [], p_from_a, State12, State13),
+		enable_assumption(R, State13, State14),
+		status(P, State14, LateP),
+		status(A, State14, LateA),
+		Late = [LateP, LateA].
+
+	test(jtms_support_avoids_circular_justification_01, deterministic([Support, Assumptions] == [
+		justification(node(0), [node(2)], [], from_x), [node(2)]
+	])) :-
+		new(State0),
+		create_node(a, State0, A, State1),
+		create_node(b, State1, B, State2),
+		create_assumption(x, State2, X, State3),
+		create_contradiction(bottom, State3, Bottom, State4),
+		justify(A, [B], [], from_b, State4, State5),
+		justify(B, [A], [], from_a, State5, State6),
+		justify(A, [X], [], from_x, State6, State7),
+		justify(Bottom, [A], [], conflict, State7, State8),
+		enable_assumption(X, State8, State),
+		support(A, State, Support),
+		contradiction_assumptions(Bottom, State, Assumptions).
+
+	test(jtms_resolution_through_positive_cycle_01, deterministic([XStatus, AStatus, Consistency] == [out, out, true])) :-
+		new(State0),
+		create_node(a, State0, A, State1),
+		create_node(b, State1, B, State2),
+		create_assumption(x, State2, X, State3),
+		create_contradiction(bottom, State3, Bottom, State4),
+		justify(A, [B], [], from_b, State4, State5),
+		justify(B, [A], [], from_a, State5, State6),
+		justify(A, [X], [], from_x, State6, State7),
+		justify(Bottom, [A], [], conflict, State7, State8),
+		enable_assumption(X, State8, State9, [auto_resolve(true)]),
+		status(X, State9, XStatus),
+		status(A, State9, AStatus),
+		(	consistent(State9) ->
+			Consistency = true
+		;	Consistency = false
+		).
+
+	test(jtms_justify_instantiation_error_01, error(instantiation_error)) :-
+		new(State0),
+		justify(_, [], [], rule, State0, _).
+
+	test(jtms_justify_instantiation_error_02, error(instantiation_error)) :-
+		new(State0),
+		create_node(a, State0, A, State1),
+		justify(A, [node(_)], [], rule, State1, _).
+
+	test(jtms_justify_instantiation_error_03, error(instantiation_error)) :-
+		new(State0),
+		create_node(a, State0, A, State1),
+		justify(A, [], [A| _], rule, State1, _).
+
+	test(jtms_justify_type_error_01, error(type_error(jtms_node, a))) :-
+		new(State0),
+		create_node(a, State0, A, State1),
+		justify(A, [a], [], rule, State1, _).
+
+	test(jtms_justify_type_error_02, error(type_error(list, node(0)))) :-
+		new(State0),
+		create_node(a, State0, A, State1),
+		justify(A, node(0), [], rule, State1, _).
+
+	test(jtms_assumption_argument_errors_01, error(instantiation_error)) :-
+		new(State0),
+		enable_assumption(_, State0, _).
+
+	test(jtms_assumption_argument_errors_02, error(type_error(jtms_node, node(-1)))) :-
+		new(State0),
+		disable_assumption(node(-1), State0, _).
+
+	test(jtms_retract_argument_errors_01, error(instantiation_error)) :-
+		new(State0),
+		retract_node(_, State0, _).
+
+	test(jtms_retract_argument_errors_02, error(type_error(jtms_node, a))) :-
+		new(State0),
+		retract_nodes([a], State0, _).
+
+	test(jtms_retract_argument_errors_03, error(type_error(jtms_justification, rule))) :-
+		new(State0),
+		retract_justifications([rule], State0, _, []).
+
+	test(jtms_retract_argument_errors_04, error(instantiation_error)) :-
+		new(State0),
+		retract_batch([node(0)], _, State0, _, []).
+
+	test(jtms_unknown_well_formed_nodes_still_fail_01, deterministic) :-
+		new(State0),
+		\+ justify(node(0), [], [], rule, State0, _),
+		\+ enable_assumption(node(0), State0, _).
+
+	test(jtms_randomized_operations_invariants_01, deterministic(Failures == [])) :-
+		findall(
+			Seed-Reason,
+			(	between(1, 120, Seed),
+				random_operations_failure(Seed, 14, Reason)
+			),
+			Failures
+		).
 
 	test(jtms_contradiction_01, deterministic([ConsistentBefore, ConsistentAfter, Restored] == [true, false, true])) :-
 		new(State0),
@@ -962,6 +1112,203 @@
 	reconstruct_rules([justification(Head, InNodes, OutNodes, Info)| Rules], State0, State) :-
 		justify(Head, InNodes, OutNodes, Info, State0, State1),
 		reconstruct_rules(Rules, State1, State).
+
+	% Randomized update sequences over a small fixed set of nodes (four
+	% ordinary nodes and two assumptions). After every update, the IN nodes
+	% must be the least model of the reduct of the stored justifications
+	% (with respect to the current IN nodes and the enabled assumptions) and
+	% the selected supports must be valid, stored, and well-founded. A
+	% portable linear congruential generator keeps the sequences repeatable.
+
+	random_operations_failure(Seed, Steps, Reason) :-
+		new(State0),
+		create_random_nodes(4, State0, State1),
+		create_assumption(a, State1, _, State2),
+		create_assumption(b, State2, _, State3),
+		random_steps(Steps, 1, Seed, State3, [], Reason).
+
+	create_random_nodes(0, State, State) :-
+		!.
+	create_random_nodes(Count, State0, State) :-
+		create_node(n, State0, _, State1),
+		Count1 is Count - 1,
+		create_random_nodes(Count1, State1, State).
+
+	random_steps(Count, Step, Seed0, State0, Enabled0, Reason) :-
+		Count > 0,
+		random_step(Step, Seed0, Seed, State0, Enabled0, State, Enabled),
+		(	invariants_violation(State, Enabled, Violation) ->
+			Reason = Step-Violation
+		;	Count1 is Count - 1,
+			Step1 is Step + 1,
+			random_steps(Count1, Step1, Seed, State, Enabled, Reason)
+		).
+
+	next_random(Seed0, Range, Value, Seed) :-
+		Seed is (Seed0 * 1664525 + 1013904223) mod 4294967296,
+		Value is (Seed // 65536) mod Range.
+
+	% Updates that fail (odd cycles or oscillating revision) leave the state
+	% unchanged.
+
+	random_step(Step, Seed0, Seed, State0, Enabled0, State, Enabled) :-
+		next_random(Seed0, 10, Operation, Seed1),
+		random_operation(Operation, Step, Seed1, Seed, State0, Enabled0, State, Enabled).
+
+	random_operation(Operation, Step, Seed0, Seed, State0, Enabled, State, Enabled) :-
+		Operation < 6,
+		!,
+		next_random(Seed0, 6, Id, Seed1),
+		random_subset(0, Seed1, Seed2, In),
+		random_subset(0, Seed2, Seed, Out0),
+		subtract(Out0, In, Out),
+		(	justify(node(Id), In, Out, Step, State0, State1) ->
+			State = State1
+		;	State = State0
+		).
+	random_operation(Operation, _, Seed0, Seed, State0, Enabled0, State, Enabled) :-
+		(	Operation =:= 6
+		;	Operation =:= 9
+		),
+		!,
+		next_random(Seed0, 2, Index, Seed),
+		Id is 4 + Index,
+		subtract(Enabled0, [node(Id)], Enabled1),
+		(	enable_assumption(node(Id), State0, State) ->
+			Enabled = [node(Id)| Enabled1]
+		;	State = State0,
+			Enabled = Enabled0
+		).
+	random_operation(7, _, Seed0, Seed, State0, Enabled0, State, Enabled) :-
+		!,
+		next_random(Seed0, 2, Index, Seed),
+		Id is 4 + Index,
+		(	disable_assumption(node(Id), State0, State) ->
+			subtract(Enabled0, [node(Id)], Enabled)
+		;	State = State0,
+			Enabled = Enabled0
+		).
+	random_operation(8, _, Seed0, Seed, State0, Enabled, State, Enabled) :-
+		justifications(State0, Rules),
+		length(Rules, Count),
+		(	Count =:= 0 ->
+			Seed = Seed0,
+			State = State0
+		;	next_random(Seed0, Count, Index, Seed),
+			nth0(Index, Rules, justification(Consequent, In, Out, Info)),
+			(	retract_justification(Consequent, In, Out, Info, State0, State) ->
+				true
+			;	State = State0
+			)
+		).
+
+	random_subset(Id, Seed, Seed, []) :-
+		Id >= 6,
+		!.
+	random_subset(Id, Seed0, Seed, Nodes) :-
+		next_random(Seed0, 4, Value, Seed1),
+		(	Value =:= 0 ->
+			Nodes = [node(Id)| Nodes1]
+		;	Nodes = Nodes1
+		),
+		Next is Id + 1,
+		random_subset(Next, Seed1, Seed, Nodes1).
+
+	invariants_violation(State, Enabled, Reason) :-
+		Nodes = [node(0), node(1), node(2), node(3), node(4), node(5)],
+		justifications(State, Rules),
+		findall(Node, (member(Node, Nodes), in(Node, State)), Model),
+		sort(Enabled, Base),
+		least_model(Base, Rules, Model, Least),
+		invariants_violation(Least, Model, Nodes, State, Enabled, Rules, Reason).
+
+	invariants_violation(Least, Model, _, _, Enabled, Rules, unstable(Model, Least, Enabled, Rules)) :-
+		Least \== Model,
+		!.
+	invariants_violation(_, _, Nodes, State, Enabled, Rules, support(Node, Why)) :-
+		member(Node, Nodes),
+		support_violation(Node, State, Enabled, Rules, Why),
+		!.
+	invariants_violation(_, Model, Nodes, State, _, _, ungrounded_supports(Model, Grounded)) :-
+		grounded_closure(Nodes, State, Model, Grounded),
+		Grounded \== Model.
+
+	least_model(Least0, Rules, Model, Least) :-
+		findall(
+			Consequent,
+			(	member(justification(Consequent, In, Out, _), Rules),
+				subset_of(In, Least0),
+				disjoint(Out, Model)
+			),
+			Consequents
+		),
+		append(Least0, Consequents, Least1),
+		sort(Least1, Least2),
+		(	Least2 == Least0 ->
+			Least = Least0
+		;	least_model(Least2, Rules, Model, Least)
+		).
+
+	support_violation(Node, State, Enabled, Rules, Why) :-
+		(	in(Node, State) ->
+			(	support(Node, State, Support) ->
+				bad_support(Support, Node, State, Enabled, Rules, Why)
+			;	Why = missing_support
+			)
+		;	support(Node, State, _),
+			Why = out_node_has_support
+		).
+
+	bad_support(assumption, Node, _, Enabled, _, not_enabled) :-
+		\+ member(Node, Enabled).
+	bad_support(justification(Consequent, In, Out, Info), Node, State, _, Rules, Why) :-
+		(	Consequent \== Node ->
+			Why = wrong_consequent
+		;	\+ strict_member(justification(Consequent, In, Out, Info), Rules) ->
+			Why = not_stored
+		;	\+ valid(justification(Consequent, In, Out, Info), State),
+			Why = invalid
+		).
+
+	% Starting from enabled assumptions, repeatedly add the IN nodes whose
+	% selected support only depends on nodes already reached.
+
+	grounded_closure(Nodes, State, Model, Grounded) :-
+		findall(Node, (member(Node, Nodes), support(Node, State, assumption)), Roots),
+		extend_grounded(Roots, State, Model, Grounded0),
+		sort(Grounded0, Grounded).
+
+	extend_grounded(Grounded0, State, Model, Grounded) :-
+		findall(
+			Node,
+			(	member(Node, Model),
+				\+ member(Node, Grounded0),
+				support(Node, State, justification(_, In, _, _)),
+				subset_of(In, Grounded0)
+			),
+			New
+		),
+		(	New == [] ->
+			Grounded = Grounded0
+		;	append(Grounded0, New, Grounded1),
+			extend_grounded(Grounded1, State, Model, Grounded)
+		).
+
+	subset_of([], _).
+	subset_of([Node| Nodes], List) :-
+		memberchk(Node, List),
+		subset_of(Nodes, List).
+
+	disjoint([], _).
+	disjoint([Node| Nodes], List) :-
+		\+ member(Node, List),
+		disjoint(Nodes, List).
+
+	strict_member(Term, [Head| Tail]) :-
+		(	Term == Head ->
+			true
+		;	strict_member(Term, Tail)
+		).
 
 	state_snapshot(State, snapshot(
 		Nodes, Assumptions, Contradictions, Justifications, Statuses, Supports
