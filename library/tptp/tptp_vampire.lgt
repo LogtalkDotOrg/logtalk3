@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Vampire command-line adapter for TPTP problem solving.'
 	]).
 
@@ -60,18 +60,49 @@
 	proof_arguments(true, ['--proof', tptp]).
 	proof_arguments(false, ['--proof', off]).
 
+	% Vampire exits with code 1 when it fails to find a proof or reaches a limit
 	termination(exit(0), Status, Termination) :-
 		!,
 		(	resource_status(Status) ->
 			Termination = resource_limit
 		;	Termination = completed
 		).
-	termination(unknown(_), _, interrupted) :-
+	termination(exit(1), Status, Termination) :-
+		(	resource_status(Status) ->
+			Termination = resource_limit
+		;	unsuccessful_status(Status),
+			Termination = completed
+		),
 		!.
+	% some backends cannot report the exit code of the process but a
+	% resource limit is also reported in the prover output
+	termination(unknown(_), Status, Termination) :-
+		!,
+		(	resource_status(Status) ->
+			Termination = resource_limit
+		;	Termination = interrupted
+		).
 	termination(killed(_), _, interrupted) :-
 		!.
 	termination(Status, _, _) :-
 		domain_error(tptp_process_status, Status).
+
+	unsuccessful_status('GaveUp').
+	unsuccessful_status('Incomplete').
+	unsuccessful_status('Unknown').
+
+	% Vampire does not print an SZS status line when it reaches a limit
+	missing_status(Codes, ProcessStatus, Status) :-
+		(	ProcessStatus = exit(1)
+		;	ProcessStatus = unknown(_)
+		),
+		atom_codes(Output, Codes),
+		(	sub_atom(Output, _, _, _, 'Termination reason: Time limit') ->
+			Status = 'Timeout'
+		;	sub_atom(Output, _, _, _, 'Termination reason: Memory limit') ->
+			Status = 'MemoryOut'
+		;	fail
+		).
 
 	resource_status('Timeout').
 	resource_status('MemoryOut').

@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Writer for the TPTP language: generates TPTP source codes from items and formulas using the abstract syntax produced by the ``tptp_parser`` object.'
 	]).
 
@@ -113,14 +113,14 @@
 	name(Name) -->
 		{ atom(Name) },
 		!,
-		atomic_word(Name).
+		plain_atomic_word(Name).
 	name(Name) -->
 		{ domain_error(tptp_name, Name) }.
 
 	role(Role) -->
 		{ atom(Role) },
 		!,
-		atomic_word(Role).
+		plain_atomic_word(Role).
 	role(Role) -->
 		{ domain_error(tptp_role, Role) }.
 
@@ -170,11 +170,15 @@
 	annotated_formula(tff, type, type(Symbol, Type)) -->
 		!,
 		{ atom(Symbol), ensure_tff_type(Type) },
-		atomic_word(Symbol), text(': '), type_text(Type).
+		plain_atomic_word(Symbol), text(': '), type_text(Type).
 	annotated_formula(thf, type, type(Symbol, Type)) -->
 		!,
 		{ atom(Symbol) },
-		atomic_word(Symbol), text(': '), type_text(Type).
+		plain_atomic_word(Symbol), text(': '), type_text(Type).
+	annotated_formula(tff, _, subtype(Left, Right)) -->
+		!,
+		{ ensure_atomic_type(Left), ensure_atomic_type(Right) },
+		type_text(Left), text(' << '), type_text(Right).
 	annotated_formula(Language, _, Formula) -->
 		{ Language == cnf },
 		!,
@@ -287,12 +291,12 @@
 	thf_formula_text(description(Variables, Body)) -->
 		!,
 		thf_quantified_text('@- ', Variables, Body).
-	thf_formula_text(forall_type(Variables, Type)) -->
+	thf_formula_text(forall_type(Variables, Body)) -->
 		!,
-		thf_quantified_type_text('!> ', Variables, Type).
-	thf_formula_text(exists_type(Variables, Type)) -->
+		thf_quantified_text('!> ', Variables, Body).
+	thf_formula_text(exists_type(Variables, Body)) -->
 		!,
-		thf_quantified_type_text('?* ', Variables, Type).
+		thf_quantified_text('?* ', Variables, Body).
 	thf_formula_text(apply(Function, Argument)) -->
 		!,
 		thf_apply_left_text(Function), text(' @ '),
@@ -356,7 +360,7 @@
 		!,
 		text(Value).
 	thf_formula_text(distinct_object(Text)) -->
-		{ atom(Text) },
+		{ atom(Text), Text \== '' },
 		!,
 		quoted_text(Text, 34).
 	thf_formula_text(Formula) -->
@@ -426,14 +430,6 @@
 	thf_quantified_text(_, Variables, _) -->
 		{ domain_error(tptp_variables, Variables) }.
 
-	thf_quantified_type_text(Quantifier, Variables, Type) -->
-		{ is_list(Variables), Variables = [_| _] },
-		!,
-		text(Quantifier), text('['), thf_variables_text(Variables),
-		text('] : '), monotype_text(Type).
-	thf_quantified_type_text(_, Variables, _) -->
-		{ domain_error(tptp_variables, Variables) }.
-
 	thf_variables_text([Variable]) -->
 		!,
 		thf_variable_text(Variable).
@@ -491,18 +487,25 @@
 	tcf_formula_text(forall(Variables, Body)) -->
 		!,
 		{ is_list(Variables), Variables = [_| _] },
-		text('! ['), variables_text(Variables), text('] : ('),
-		tcf_formula_text(Body), text(')').
+		text('! ['), variables_text(Variables), text('] : '),
+		tcf_quantified_body_text(Body).
 	tcf_formula_text(typing(Symbol, Type)) -->
 		!,
 		{ atom(Symbol) },
-		atomic_word(Symbol), text(': '), type_text(Type).
+		plain_atomic_word(Symbol), text(': '), type_text(Type).
 	tcf_formula_text(Formula) -->
 		{ clause(Formula) },
 		!,
 		formula_text(Formula).
 	tcf_formula_text(Formula) -->
 		{ domain_error(tptp_clause, Formula) }.
+
+	% a nested quantifier cannot be parenthesized but a clause can
+	tcf_quantified_body_text(forall(Variables, Body)) -->
+		!,
+		tcf_formula_text(forall(Variables, Body)).
+	tcf_quantified_body_text(Body) -->
+		text('('), tcf_formula_text(Body), text(')').
 
 	standalone_text(Formula) -->
 		{ atomic_type(Formula) },
@@ -520,12 +523,12 @@
 	standalone_text(apply(Function, Argument)) -->
 		!,
 		type_text(apply(Function, Argument)).
-	standalone_text(forall_type(Variables, Type)) -->
+	standalone_text(forall_type(Variables, Body)) -->
 		!,
-		type_text(forall_type(Variables, Type)).
-	standalone_text(exists_type(Variables, Type)) -->
+		type_quantifier_text(forall_type(Variables, Body)).
+	standalone_text(exists_type(Variables, Body)) -->
 		!,
-		type_text(exists_type(Variables, Type)).
+		type_quantifier_text(exists_type(Variables, Body)).
 	standalone_text(lambda(Variables, Body)) -->
 		!,
 		thf_formula_text(lambda(Variables, Body)).
@@ -557,6 +560,18 @@
 	standalone_text(Formula) -->
 		!,
 		formula_text(Formula).
+
+	% without a context, a type quantifier with a body that is a valid type is
+	% a type; otherwise, it is a formula (e.g., the body of a THF formula)
+	type_quantifier_text(Type) -->
+		{ check_tff_type(Type) },
+		!,
+		type_text(Type).
+	type_quantifier_text(forall_type(Variables, Body)) -->
+		!,
+		thf_formula_text(forall_type(Variables, Body)).
+	type_quantifier_text(exists_type(Variables, Body)) -->
+		thf_formula_text(exists_type(Variables, Body)).
 
 	term(var(Name)) :-
 		atom(Name),
@@ -882,7 +897,7 @@
 		!,
 		text(Value).
 	term_text(distinct_object(Text)) -->
-		{ atom(Text) },
+		{ atom(Text), Text \== '' },
 		!,
 		quoted_text(Text, 34).
 	term_text(atom(Predicate, Arguments)) -->
@@ -941,11 +956,11 @@
 	type_declaration_text(type(Symbol, Type)) -->
 		{ atom(Symbol) },
 		!,
-		atomic_word(Symbol), text(': '), type_text(Type).
+		plain_atomic_word(Symbol), text(': '), type_text(Type).
 	type_declaration_text(typing(Symbol, Type)) -->
 		{ atom(Symbol) },
 		!,
-		atomic_word(Symbol), text(': '), type_text(Type).
+		plain_atomic_word(Symbol), text(': '), type_text(Type).
 	type_declaration_text(typing(Atom, Type)) -->
 		{ ground(Atom) },
 		!,
@@ -1014,6 +1029,12 @@
 	check_tff_type(Type) :-
 		atomic_type(Type).
 
+	ensure_atomic_type(Type) :-
+		(	atomic_type(Type) ->
+			true
+		;	domain_error(tptp_type, Type)
+		).
+
 	ensure_tff_type(Type) :-
 		(	check_tff_type(Type) ->
 			true
@@ -1077,14 +1098,14 @@
 		product_type_text(Types).
 	type_text(union(Left, Right)) -->
 		!,
-		text('('), type_text(Left), text(' + '), type_text(Right), text(')').
+		text('('), union_operand_text(Left), text(' + '), union_operand_text(Right), text(')').
 	type_text(apply(Type, Argument)) -->
 		!,
-		text('('), type_text(Type), text(' @ '), type_text(Argument), text(')').
+		text('('), grouped_type_text(Type), text(' @ '), grouped_type_text(Argument), text(')').
 	type_text(mapping(ArgumentTypes, Result)) -->
 		{ is_list(ArgumentTypes), ArgumentTypes = [_| _] },
 		!,
-		mapping_arguments_text(ArgumentTypes), text(' > '), type_text(Result).
+		mapping_arguments_text(ArgumentTypes), text(' > '), mapping_result_text(Result).
 	type_text(Type) -->
 		{ domain_error(tptp_type, Type) }.
 
@@ -1103,9 +1124,9 @@
 
 	product_type_text([Type]) -->
 		!,
-		type_text(Type).
+		grouped_type_text(Type).
 	product_type_text([Type| Types]) -->
-		type_text(Type), text(' * '), product_type_text(Types).
+		grouped_type_text(Type), text(' * '), product_type_text(Types).
 
 	monotype_text(mapping(ArgumentTypes, Result)) -->
 		!,
@@ -1125,25 +1146,46 @@
 
 	types_text([Type]) -->
 		!,
-		type_text(Type).
+		grouped_type_text(Type).
 	types_text([Type| Types]) -->
-		type_text(Type), text(','), types_text(Types).
+		grouped_type_text(Type), text(','), types_text(Types).
 
 	mapping_arguments_text([Type]) -->
 		!,
-		type_text(Type).
+		grouped_type_text(Type).
 	mapping_arguments_text(Types) -->
 		{ is_list(Types), Types = [_, _| _] },
 		!,
-		text('('), product_text(Types), text(')').
+		text('('), product_type_text(Types), text(')').
 	mapping_arguments_text(Types) -->
 		{ domain_error(tptp_type_arguments, Types) }.
 
-	product_text([Type]) -->
+	% mappings are right associative
+	mapping_result_text(mapping(ArgumentTypes, Result)) -->
 		!,
+		type_text(mapping(ArgumentTypes, Result)).
+	mapping_result_text(Type) -->
+		grouped_type_text(Type).
+
+	% products bind tighter than unions
+	union_operand_text(product(Types)) -->
+		!,
+		type_text(product(Types)).
+	union_operand_text(Type) -->
+		grouped_type_text(Type).
+
+	% types that must be parenthesized when they are an operand of another type
+	grouped_type_text(Type) -->
+		{ nested_type(Type) },
+		!,
+		text('('), type_text(Type), text(')').
+	grouped_type_text(Type) -->
 		type_text(Type).
-	product_text([Type| Types]) -->
-		type_text(Type), text(' * '), product_text(Types).
+
+	nested_type(mapping(_, _)).
+	nested_type(product(_)).
+	nested_type(forall_type(_, _)).
+	nested_type(exists_type(_, _)).
 
 	% general terms (sources and useful information)
 
@@ -1181,7 +1223,7 @@
 		!,
 		text(Value).
 	general_term(distinct_object(Text)) -->
-		{ atom(Text) },
+		{ atom(Text), Text \== '' },
 		!,
 		quoted_text(Text, 34).
 	general_term(Term) -->
@@ -1233,6 +1275,17 @@
 		;	quoted_codes(Codes, 39)
 		).
 	atomic_word(Atom) -->
+		{ domain_error(tptp_atomic_word, Atom) }.
+
+	% names, roles, and type symbols cannot be defined or system words
+	plain_atomic_word(Atom) -->
+		{ atom_codes(Atom, Codes), Codes \== [] },
+		!,
+		(	{ Codes = [First| Rest], lower(First), word_chars_only(Rest) } ->
+			codes(Codes)
+		;	quoted_codes(Codes, 39)
+		).
+	plain_atomic_word(Atom) -->
 		{ domain_error(tptp_atomic_word, Atom) }.
 
 	plain_word([36, 36, First| Rest]) :-

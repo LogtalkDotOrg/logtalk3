@@ -26,7 +26,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'TPTP and TSTP parser, generator, and process-backed Vampire and E prover with SZS status and proof support.',
 		see_also is [tptp_lexer, tptp_parser, tptp_writer, tptp_vampire, tptp_eprover, tptp_process, tptp_output]
 	]).
@@ -97,12 +97,7 @@
 		prover_backend(Prover, Backend),
 		Backend::default_executable(DefaultExecutable),
 		^^option(executable(Command), Options, executable(DefaultExecutable)),
-		(	file_exists(Command) ->
-			absolute_file_name(Command, Executable)
-		;	resolve_command_path(Command, Executable) ->
-			true
-		;	existence_error(command, Command)
-		),
+		executable_path(Command, Executable),
 		solve_source(Source, ProcessSource, SourceMap),
 		Backend::arguments(Options, Arguments),
 		tptp_process::run(
@@ -118,6 +113,25 @@
 			error(Formal, _),
 			throw(error(tptp_prover_error(Formal, NormalizedStatus, Diagnostics, SourceMap), Context))
 		).
+
+	% a command name without a directory part is only looked up in the system
+	% path (a file with the same name in the current directory is not used)
+	executable_path(Command, Executable) :-
+		(	directory_part(Command) ->
+			(	file_exists(Command) ->
+				absolute_file_name(Command, Executable)
+			;	existence_error(command, Command)
+			)
+		;	resolve_command_path(Command, Executable) ->
+			true
+		;	existence_error(command, Command)
+		).
+
+	directory_part(Command) :-
+		(	sub_atom(Command, _, _, _, '/')
+		;	sub_atom(Command, _, _, _, '\\')
+		),
+		!.
 
 	solve_source(items(Items), codes(Codes), SourceMap) :-
 		!,
@@ -460,6 +474,9 @@
 	parent_name(integer(Name), Name) :-
 		!.
 	parent_name(colon(Parent, _), Name) :-
+		!,
 		parent_name(Parent, Name).
+	% parents that are not formula names (e.g., theory(equality) or nested inferences)
+	parent_name(Parent, Parent).
 
 :- end_object.

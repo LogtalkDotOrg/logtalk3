@@ -8,20 +8,21 @@
 ``tptp_output``
 ===============
 
-Decodes TPTP prover stdout, stderr, SZS status, and TSTP proof data.
+Decodes TPTP prover stdout, stderr, SZS status, and TSTP proof data. Only the proof-like ``Proof``, ``Derivation``, ``Refutation``, and ``CNFRefutation`` output blocks are parsed as proofs; saturations and models are not proofs.
 
 | **Availability:** 
 |    ``logtalk_load(tptp(loader))``
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-04
+| **Date:** 2026-12-06
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
 | **Uses:**
+|    :ref:`list <list/0>`
 |    :ref:`type <type/0>`
 
 | **Remarks:**

@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Unit tests for the "tptp" library.'
 	]).
 
@@ -39,7 +39,11 @@
 	]).
 
 	:- uses(list, [
-		last/2, length/2, member/2, memberchk/2, nth1/3
+		append/3, last/2, length/2, member/2, memberchk/2, nth1/3
+	]).
+
+	:- uses(integer, [
+		between/3
 	]).
 
 	cover(tptp).
@@ -342,6 +346,140 @@
 		tptp::generate(atom(Source), Items),
 		tptp::parse(atom(Source), Items).
 
+	test(lexer_error_empty_quoted_atom, error(syntax_error(tptp(1, 15, empty_quoted_atom)))) :-
+		tptp::parse(atom('fof(a,axiom,p(\'\')).'), _).
+
+	test(lexer_error_empty_distinct_object, error(syntax_error(tptp(1, 15, empty_distinct_object)))) :-
+		tptp::parse(atom('fof(a,axiom,p("")).'), _).
+
+	test(writer_error_empty_distinct_object, error(domain_error(tptp_term, distinct_object('')))) :-
+		tptp::generate(atom(_), [annotated(fof, a, axiom, atom(p, [distinct_object('')]), none)]).
+
+	test(lexer_error_integer_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
+		tptp::parse(atom('fof(a,axiom,p(007)).'), _).
+
+	test(lexer_error_negative_integer_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
+		tptp::parse(atom('fof(a,axiom,p(-01)).'), _).
+
+	test(lexer_error_rational_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
+		tptp::parse(atom('fof(a,axiom,p(1/02)).'), _).
+
+	test(lexer_error_decimal_fraction_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
+		tptp::parse(atom('fof(a,axiom,p(01.5)).'), _).
+
+	test(lexer_error_name_leading_zeros, error(syntax_error(tptp(1, 5, leading_zeros)))) :-
+		tptp::parse(atom('fof(01,axiom,p).'), _).
+
+	test(lexer_zero_and_fraction_digits_with_zeros, deterministic(Items == [annotated(fof, a, axiom, atom(p, [integer(0), integer(0), rational(0, 5), real('0.007'), real('007e5'), real('1.5e007')]), none)])) :-
+		tptp::parse(atom('fof(a,axiom,p(0,-0,0/5,0.007,007e5,1.5e007)).'), Items).
+
+	test(lexer_error_zero_denominator, error(syntax_error(tptp(1, 15, invalid_rational_denominator)))) :-
+		tptp::parse(atom('fof(a,axiom,p(1/0)).'), _).
+
+	test(parser_tff_parenthesized_formula_equality, deterministic(Items == [
+		annotated(tff, a, axiom, equal(and([atom(p, []), atom(q, [])]), fun(c, [])), none),
+		annotated(tff, b, axiom, not_equal(not(atom(p, [])), fun(c, [])), none),
+		annotated(tff, c, axiom, equal(atom(a, []), fun(c, [])), none)
+	])) :-
+		tptp::parse(atom('tff(a,axiom,(p&q)=c). tff(b,axiom,(~p)!=c). tff(c,axiom,(a)=c).'), Items).
+
+	test(parser_thf_quantifier_body_excludes_application, deterministic(Items == [
+		annotated(thf, a, axiom, apply(forall([var('X', fun('$i', []))], fun(p, [])), var('X')), none),
+		annotated(thf, b, axiom, apply(lambda([var('X', fun('$i', []))], fun(f, [])), fun(a, [])), none),
+		annotated(thf, c, axiom, forall([var('X', fun('$i', []))], equal(var('X'), fun(a, []))), none),
+		annotated(thf, d, axiom, forall([var('X', fun('$i', []))], apply(fun(p, []), var('X'))), none)
+	])) :-
+		tptp::parse(atom('thf(a,axiom,![X:$i]:p@X). thf(b,axiom,^[X:$i]:f@a). thf(c,axiom,![X:$i]:X=a). thf(d,axiom,![X:$i]:(p@X)).'), Items).
+
+	test(parser_tff_subtype, deterministic(Items == [
+		annotated(tff, s1, axiom, subtype(fun(a, []), fun(b, [])), none),
+		annotated(tff, s2, type, subtype(fun(list, [var('A')]), fun('$i', [])), none),
+		annotated(tff, f, axiom, atom(p, [fun(a, [])]), none)
+	])) :-
+		tptp::parse(atom('tff(s1,axiom,a<<b). tff(s2,type,list(A)<<$i). tff(f,axiom,p(a)).'), Items).
+
+	test(parser_tff_subtype_missing_right_type, error(syntax_error(tptp(1, _, expected(type))))) :-
+		tptp::parse(atom('tff(s,axiom,a<<).'), _).
+
+	test(writer_tff_subtype_round_trip, deterministic(Source == 'tff(s,axiom,a << list(b)).\n')) :-
+		Items = [annotated(tff, s, axiom, subtype(fun(a, []), fun(list, [fun(b, [])])), none)],
+		tptp::generate(atom(Source), Items),
+		tptp::parse(atom(Source), Items).
+
+	test(writer_error_tff_subtype_of_mapping, error(domain_error(tptp_type, mapping(_, _)))) :-
+		tptp::generate(atom(_), [annotated(tff, s, axiom, subtype(mapping([fun(a, [])], fun(b, [])), fun(c, [])), none)]).
+
+	test(parser_thf_parenthesized_defined_terms, deterministic(Item == annotated(thf, a, axiom, apply(fun('!!', []), fun(p, [])), none))) :-
+		tptp::parse(atom('thf(a,axiom,(!!)@p).'), [Item]).
+
+	test(parser_thf_parenthesized_connective, deterministic(Item == annotated(thf, a, axiom, apply(connective('~'), fun(p, [])), none))) :-
+		tptp::parse(atom('thf(a,axiom,(~)@p).'), [Item]).
+
+	test(parser_thf_parenthesized_non_formula, error(syntax_error(tptp(1, _, expected(thf_formula))))) :-
+		tptp::parse(atom('thf(a,axiom,(:)).'), _).
+
+	test(writer_tff_formula_equality_round_trip, deterministic) :-
+		Items = [
+			annotated(tff, a, axiom, equal(and([atom(p, []), atom(q, [])]), fun(c, [])), none),
+			annotated(tff, b, axiom, not_equal(forall([var('X', fun('$i', []))], atom(p, [var('X')])), fun(c, [])), none),
+			annotated(tff, c, axiom, equal(fun(c, []), or([atom(p, []), atom(q, [])])), none)
+		],
+		tptp::generate(atom(Source), Items),
+		tptp::parse(atom(Source), Items).
+
+	test(writer_thf_type_parentheses, deterministic) :-
+		forall(
+			member(Type, [
+				mapping([mapping([fun(a, [])], fun(b, []))], fun(c, [])),
+				mapping([fun(a, [])], mapping([fun(b, [])], fun(c, []))),
+				mapping([fun(a, []), fun(b, [])], mapping([fun(c, [])], fun(d, []))),
+				mapping([fun(a, [])], product([fun(b, []), fun(c, [])])),
+				product([mapping([fun(a, [])], fun(b, [])), fun(c, [])]),
+				union(mapping([fun(a, [])], fun(b, [])), fun(c, [])),
+				apply(fun(list, []), mapping([fun(a, [])], fun(b, []))),
+				mapping([apply(fun(list, []), var('A'))], fun('$o', [])),
+				tuple_type([mapping([fun(a, [])], fun(b, [])), fun(c, [])]),
+				mapping([forall_type([var('A', fun('$tType', []))], mapping([var('A')], var('A')))], fun(c, [])),
+				mapping([fun(a, [])], exists_type([var('A', fun('$tType', []))], var('A')))
+			]),
+			assertion(type_round_trips(Type))
+		).
+
+	test(writer_thf_nested_mapping_text, deterministic(Text == 'thf(t,type,f: (a > b) > c).\n')) :-
+		tptp::generate(atom(Text), [annotated(thf, t, type, type(f, mapping([mapping([fun(a, [])], fun(b, []))], fun(c, []))), none)]).
+
+	test(writer_thf_product_of_mapping_text, deterministic(Text == 'thf(t,type,f: (a > b) * c).\n')) :-
+		tptp::generate(atom(Text), [annotated(thf, t, type, type(f, product([mapping([fun(a, [])], fun(b, [])), fun(c, [])])), none)]).
+
+	test(writer_thf_type_quantifier_formula_round_trip, deterministic) :-
+		Items = [
+			annotated(thf, a, axiom, forall_type([var('A', fun('$tType', []))], equal(apply(fun(c, []), var('A')), apply(fun(c, []), var('A')))), none),
+			annotated(thf, b, axiom, exists_type([var('A', fun('$tType', []))], apply(fun(p, []), var('A'))), none)
+		],
+		tptp::generate(atom(Source), Items),
+		tptp::parse(atom(Source), Items).
+
+	test(writer_thf_type_quantifier_standalone, deterministic) :-
+		tptp::generate_formula(atom(Type), forall_type([var('A', fun('$tType', []))], mapping([var('A')], var('A')))),
+		assertion(Type == '!> [A: $tType] : (A > A)'),
+		tptp::generate_formula(atom(Formula), forall_type([var('A', fun('$tType', []))], equal(fun(a, []), fun(a, [])))),
+		assertion(Formula == '!> [A: $tType] : (a = a)').
+
+	test(writer_tcf_nested_quantifiers_round_trip, deterministic(Source == 'tcf(a,axiom,! [X: $i] : ! [Y: $i] : (p(X) | q(Y))).\n')) :-
+		Items = [annotated(tcf, a, axiom, forall([var('X', fun('$i', []))], forall([var('Y', fun('$i', []))], or([atom(p, [var('X')]), atom(q, [var('Y')])]))), none)],
+		tptp::generate(atom(Source), Items),
+		tptp::parse(atom(Source), Items).
+
+	test(writer_dollar_words_in_names_roles_and_type_symbols, deterministic) :-
+		Items = [
+			annotated(fof, '$name', '$role', atom(p, []), none),
+			annotated(tff, t, type, type('$symbol', fun('$i', [])), none),
+			annotated(tff, a, axiom, atom('$less', [integer(1), integer(2)]), none)
+		],
+		tptp::generate(atom(Source), Items),
+		assertion(Source == 'fof(\'$name\',\'$role\',(p)).\ntff(t,type,\'$symbol\': $i).\ntff(a,axiom,($less(1,2))).\n'),
+		tptp::parse(atom(Source), Items).
+
 	test(writer_error_tff_tuple_in_fof, error(domain_error(tptp_term, tuple([fun(a, [])])))) :-
 		tptp::generate(atom(_), [annotated(fof, a, axiom, atom(p, [tuple([fun(a, [])])]), none)]).
 
@@ -542,6 +680,66 @@
 		),
 		memberchk(termination(Termination), Properties).
 
+	test(vampire_output_time_limit_without_status, deterministic) :-
+		atom_codes('% Time limit reached! \n% ------------------------------\n% Termination reason: Time limit\n% Termination phase: Saturation\n', Codes),
+		tptp_output::decode(tptp_vampire, Codes, exit(1), exit(1), [], [], true, Result),
+		Result = tptp_result('Timeout', none, none, Properties),
+		assertion(memberchk(szs_class(no_success), Properties)),
+		assertion(memberchk(termination(resource_limit), Properties)).
+
+	test(vampire_output_memory_limit_without_status, deterministic(Status == 'MemoryOut')) :-
+		atom_codes('% Termination reason: Memory limit\n', Codes),
+		tptp_output::decode(tptp_vampire, Codes, exit(1), exit(1), [], [], false, tptp_result(Status, _, _, _)).
+
+	test(vampire_output_unknown_exit_status, deterministic) :-
+		atom_codes('% Termination reason: Time limit\n', Codes),
+		tptp_output::decode(tptp_vampire, Codes, 1, unknown(1), [], [], false, tptp_result('Timeout', none, none, Properties)),
+		assertion(memberchk(termination(resource_limit), Properties)).
+
+	test(eprover_output_unknown_exit_status, deterministic) :-
+		atom_codes('% SZS status CounterSatisfiable\n', Codes),
+		tptp_output::decode(tptp_eprover, Codes, 1, unknown(1), [], [], false, tptp_result('CounterSatisfiable', none, none, Properties)),
+		assertion(memberchk(termination(completed), Properties)),
+		atom_codes('% SZS status Theorem\n', Codes2),
+		tptp_output::decode(tptp_eprover, Codes2, 1, unknown(1), [], [], false, tptp_result('Theorem', none, none, Properties2)),
+		assertion(memberchk(termination(interrupted), Properties2)).
+
+	test(vampire_output_exit_one_without_reason, error(domain_error(tptp_output, status-missing))) :-
+		atom_codes('% Termination reason: Refutation not found\n', Codes),
+		tptp_output::decode(tptp_vampire, Codes, exit(1), exit(1), [], [], false, _).
+
+	test(vampire_output_user_error_exit, error(domain_error(tptp_output, status-missing))) :-
+		atom_codes('parse error in "syn.p", line 1: formula or term expected (text: |)\n', Codes),
+		tptp_output::decode(tptp_vampire, Codes, exit(4), exit(4), [], [], true, _).
+
+	test(vampire_output_saturation_is_not_a_proof, deterministic) :-
+		atom_codes('% SZS status CounterSatisfiable for sat\n% SZS output start Saturation.\ncnf(u15,axiom,\n    (p(a))).\n\n% SZS output end Saturation.\n% SZS output start Definitions and Model Updates.\nfor all inputs,\n    define p(X0) := $true\n% SZS output end Definitions and Model Updates.\n% ------------------------------\n', Codes),
+		tptp_output::decode(tptp_vampire, Codes, exit(0), exit(0), [], [], true, Result),
+		Result = tptp_result('CounterSatisfiable', sat, Proof, Properties),
+		assertion(Proof == none),
+		assertion(memberchk(szs_class(success), Properties)),
+		assertion(memberchk(termination(completed), Properties)).
+
+	test(vampire_output_proof_block_only, deterministic(Proof == [annotated(cnf, f1, plain, atom(p, []), none)])) :-
+		atom_codes('% SZS status Unsatisfiable for sample\ncnf(noise,axiom,q).\n% SZS output start Proof for sample\r\ncnf(f1,plain,p).\r\n% SZS output end Proof for sample\n% SZS output start Saturation.\nnot tptp at all\n% SZS output end Saturation.\n', Codes),
+		tptp_output::decode(tptp_vampire, Codes, exit(0), exit(0), [], [], true, tptp_result(_, _, Proof, _)).
+
+	test(eprover_output_satisfiable_exit, deterministic) :-
+		atom_codes('% SZS status CounterSatisfiable\n% SZS output start Saturation\ncnf(c_0_1,plain,(p),inference(r,[status(thm)],[a]),[\'final\']).\n% SZS output end Saturation\n', Codes),
+		tptp_output::decode(tptp_eprover, Codes, exit(1), exit(1), [], [], true, Result),
+		Result = tptp_result('CounterSatisfiable', none, Proof, Properties),
+		assertion(Proof == none),
+		assertion(memberchk(termination(completed), Properties)).
+
+	test(eprover_output_resource_out_exit, deterministic(Termination == resource_limit)) :-
+		atom_codes('% SZS status ResourceOut\n', Codes),
+		tptp_output::decode(tptp_eprover, Codes, exit(8), exit(8), [], [], false, tptp_result(_, _, _, Properties)),
+		memberchk(termination(Termination), Properties).
+
+	test(eprover_output_unexpected_exit_one, error(domain_error(tptp_process_status, exit(1)))) :-
+		atom_codes('% SZS status Theorem\n', Codes),
+		tptp_output::decode(tptp_eprover, Codes, exit(1), exit(1), [], [], false, _).
+
 	test(tptp_output_missing_status, error(domain_error(tptp_output, status-missing))) :-
 		atom_codes('% no status\nfof(f1,plain,p).', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(0), exit(0), [], [], true, _).
@@ -561,6 +759,13 @@
 		findall(Item, tptp::proof(Result, Item), [Item1, Item2]),
 		once(tptp::result_property(Result, status('Theorem'))),
 		once(tptp::result_property(Result, prover(vampire))).
+
+	test(solve_missing_executable_path, error(existence_error(command, '/nonexistent/directory/prover'))) :-
+		tptp::solve(items([]), _, [executable('/nonexistent/directory/prover')]).
+
+	test(inference_with_non_name_parents, deterministic(Parents == [f1, 3, f2, fun(theory, [fun(equality, [])]), fun(inference, [fun(r, []), [], [fun(f3, [])]])])) :-
+		tptp::parse(atom('fof(a,plain,p,inference(rule,[],[f1,3,f2:x,theory(equality),inference(r,[],[f3])])).'), [annotated(_, _, _, _, source(Source))]),
+		tptp::inference(Source, rule, [], Parents).
 
 	test(solve_invalid_prover, error(domain_error(option, prover(invalid)))) :-
 		tptp::solve(items([]), _, [prover(invalid)]).
@@ -686,6 +891,17 @@
 
 	% random formulas: generate, parse, and compare
 
+	% every truncation, character deletion, and character substitution of valid
+	% statements must either be parsed or be reported as a syntax error
+	test(parser_mutations_never_fail_silently, deterministic) :-
+		mutation_corpus(Corpus),
+		forall(
+			(	member(Source, Corpus),
+				mutation(Source, Mutation)
+			),
+			assertion(parses_or_syntax_error(Mutation))
+		).
+
 	test(random_formulas_round_trip, deterministic) :-
 		random_round_trips(200, 20241128).
 
@@ -749,6 +965,20 @@
 		test_file('socrates.p', Path),
 		tptp::solve(file(Path), tptp_result('Theorem', socrates, Proof, _), [time_limit(2), proof(false)]).
 
+	test(prover_satisfiable_without_proof, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+		test_file('satisfiable.p', Path),
+		tptp::solve(file(Path), tptp_result(Status, satisfiable, Proof, Properties), [time_limit(2)]),
+		assertion(Status == 'CounterSatisfiable'),
+		assertion(Proof == none),
+		assertion(memberchk(termination(completed), Properties)).
+
+	test(prover_time_limit, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+		test_file('infinite_model.p', Path),
+		tptp::solve(file(Path), tptp_result(Status, _, Proof, Properties), [time_limit(1)]),
+		assertion(Status == 'Timeout'),
+		assertion(Proof == none),
+		assertion(memberchk(termination(resource_limit), Properties)).
+
 	test(prover_text_sources, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		test_file('socrates.p', Path),
 		reader::file_to_codes(Path, Codes),
@@ -788,6 +1018,13 @@
 			[prover(eprover), time_limit(2), proof(false)]
 		),
 		assertion(memberchk(prover(eprover), Properties)).
+
+	test(eprover_satisfiable_without_proof, deterministic, [condition(os::resolve_command_path(eprover, _))]) :-
+		test_file('satisfiable.p', Path),
+		tptp::solve(file(Path), tptp_result(Status, _, Proof, Properties), [prover(eprover), time_limit(2)]),
+		assertion(Status == 'CounterSatisfiable'),
+		assertion(Proof == none),
+		assertion(memberchk(termination(completed), Properties)).
 
 	test(eprover_resource_limit, deterministic(Status == 'GaveUp'), [condition(os::resolve_command_path(eprover, _))]) :-
 		test_file('group.p', Path),
@@ -844,6 +1081,74 @@
 		Items \== [],
 		tptp::generate(atom(Source), Items),
 		tptp::parse(atom(Source), Items).
+
+	type_round_trips(Type) :-
+		Item = annotated(thf, t, type, type(f, Type), none),
+		tptp::generate(atom(Source), [Item]),
+		tptp::parse(atom(Source), [Parsed]),
+		% the parser normalizes a mapping from a single product to a mapping from several types
+		tptp::generate(atom(Source), [Parsed]).
+
+	parses_or_syntax_error(Source) :-
+		catch(
+			tptp::parse(atom(Source), _),
+			Error,
+			Error = error(syntax_error(tptp(_, _, _)), _)
+		),
+		!.
+
+	mutation_corpus([
+		'fof(a,axiom,![X,Y]:(p(X,Y)=>?[Z]:(p(Y,Z)&~q(Z))),file(\'a.p\',a1),[x:y]).',
+		'cnf(c,plain,(p(X)|~q(f(X))|X=a),inference(r,[status(thm)],[a,b])).',
+		'tff(t,type,f:!>[A:$tType]:(A>$o)).',
+		'tff(t,type,g:($i*$i)>$o).',
+		'tff(a,axiom,![X:$int]:($less(X,10)=>$ite(p,X,2)=1.5e3)).',
+		'tff(a,axiom,$let(f:$i>$i,f(X):=g(X),f(a)=b)).',
+		'tff(a,axiom,(a&b)=[c,d]).',
+		'tcf(a,axiom,![X:$i]:(p(X)|q(X))).',
+		'tcf(a,type,p:$i>$o).',
+		'tpi(a,axiom,![X]:p(X)).',
+		'thf(a,axiom,![X:$i]:(p@X=q)).',
+		'thf(a,axiom,(^[X:$i]:(f@X))@a).',
+		'thf(a,axiom,(!!)@(^[X:$i]:p)).',
+		'thf(a,axiom,!>[A:$tType]:(c@A=c@A)).',
+		'thf(a,axiom,$let(f:$i>$i,f:=^[X:$i]:X,f@a)).',
+		'thf(a,axiom,[a,b]-->[c]).',
+		'thf(t,type,f:(a>b)*c>d).',
+		'thf(t,type,f:!>[A:$tType]:(list@A>$o)).',
+		'thf(a,axiom,(=)@a@b).',
+		'include(\'a.ax\',[x,1]).',
+		'fof(a,axiom,p("d",1/2,-3,1.5E+2,\'q r\')).\n% c\n/* b */ fof(b,axiom,q).'
+	]).
+
+	mutation(Source, Mutation) :-
+		atom_codes(Source, Codes),
+		length(Codes, Length),
+		(	between(0, Length, Size),
+			length(Prefix, Size),
+			append(Prefix, _, Codes),
+			atom_codes(Mutation, Prefix)
+		;	between(1, Length, Position),
+			deletion(Position, Codes, Mutated),
+			atom_codes(Mutation, Mutated)
+		;	atom_codes('()[],:@=', Substitutes),
+			member(Substitute, Substitutes),
+			between(1, Length, Position),
+			substitution(Position, Substitute, Codes, Mutated),
+			atom_codes(Mutation, Mutated)
+		).
+
+	deletion(Position, Codes, Mutated) :-
+		Before is Position - 1,
+		length(Prefix, Before),
+		append(Prefix, [_| Suffix], Codes),
+		append(Prefix, Suffix, Mutated).
+
+	substitution(Position, Code, Codes, Mutated) :-
+		Before is Position - 1,
+		length(Prefix, Before),
+		append(Prefix, [_| Suffix], Codes),
+		append(Prefix, [Code| Suffix], Mutated).
 
 	% deterministic pseudo-random problems (linear congruential generator)
 

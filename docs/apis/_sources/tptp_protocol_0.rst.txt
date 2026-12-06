@@ -15,7 +15,7 @@ TPTP and TSTP parser, generator, and process-backed Vampire and E proving protoc
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-04
+| **Date:** 2026-12-06
 
 | **Compilation flags:**
 |    ``static``
@@ -33,6 +33,7 @@ TPTP and TSTP parser, generator, and process-backed Vampire and E proving protoc
    - Higher-order formulas: THF adds ``apply(Function, Argument)``, ``lambda(Variables, Body)``, ``choice(Variables, Body)``, ``description(Variables, Body)``, ``typing(Atom, Type)``, ``subtype(Left, Right)``, ``definition(Left, Right)``, ``sequent(Left, Right)``, and ``connective(Symbol)``. Application nesting records associativity.
    - Types: Types use ``fun(Name, Arguments)``, ``var(Name)``, ``tuple_type(Types)``, ``mapping(ArgumentTypes, ResultType)``, ``product(Types)``, ``union(Left, Right)``, ``apply(Type, Argument)``, ``forall_type(Variables, Type)``, and ``exists_type(Variables, Type)``. A type annotation uses ``type(Symbol, Type)``.
    - General terms: The source and useful information use terms, lists, ``colon/2``, and ``formula_data(Language, Formula)`` for ``$thf(...)``, ``$tff(...)``, ``$fof(...)``, ``$cnf(...)``, and ``$fot(...)``.
+   - Proofs: The proof of a collected result is the list of items in the proof-like blocks of the prover output (``Proof``, ``Derivation``, ``Refutation``, and ``CNFRefutation``) or ``none`` when there is no such block (e.g., for saturations and models of satisfiable problems) or when proofs are not requested.
    - Unsupported: Non-classical NTF/NHF/NXF constructs and unrelated TPTP syntax extensions are not supported.
 
 | **Inherited public predicates:**
@@ -399,7 +400,7 @@ Classifies an SZS status as ``success`` (e.g., ``Theorem``, ``Unsatisfiable``, `
 ``inference/4``
 ^^^^^^^^^^^^^^^
 
-Decomposes the source of a derived formula in a TSTP proof, ``inference(Rule, Info, Parents)``, returning the rule, the information list (general terms), and the list of parent formula names. Fails if the source is not an inference record.
+Decomposes the source of a derived formula in a TSTP proof, ``inference(Rule, Info, Parents)``, returning the rule, the information list (general terms), and the list of parents. A parent is a formula name when it is a name (optionally followed by a colon and a general term); otherwise, it is the parent general term (e.g., ``fun(theory, [fun(equality, [])])``). Fails if the source is not an inference record.
 
 | **Compilation flags:**
 |    ``static``

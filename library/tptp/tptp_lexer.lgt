@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Lexer for the TPTP language: converts character codes into a list of ``token(Type, Value, Line, Column)`` terms ending with a ``token(end, none, Line, Column)`` term. Token types are ``word`` (lower words and single quoted atoms), ``variable`` (upper words), ``dollar`` (defined and system words, including the dollar signs), ``distinct`` (distinct objects), ``integer``, ``rational`` (value ``Numerator/Denominator``), ``real`` (value is the lexical form as an atom), ``punctuation`` (operators and punctuation), and ``comment`` (value ``Kind-Text`` where kind is ``line`` or ``block``).'
 	]).
 
@@ -35,7 +35,7 @@
 		argnames is ['Codes', 'Tokens'],
 		exceptions is [
 			'``Codes`` is not a list of character codes' - type_error(codes, 'Codes'),
-			'A character cannot start a token, or a quoted atom, distinct object, or block comment is not terminated' - syntax_error(tptp('Line', 'Column', 'Message'))
+			'A character cannot start a token, a quoted atom or distinct object is empty, a number has leading zeros, a rational has a zero denominator, or a quoted atom, distinct object, or block comment is not terminated' - syntax_error(tptp('Line', 'Column', 'Message'))
 		]
 	]).
 
@@ -84,6 +84,10 @@
 	scan(39, Codes, Line, Column, [token(word, Atom, Line, Column)| Tokens]) :-
 		!,
 		read_quoted(Codes, 39, Taken, Raw, Rest, Line, Column),
+		(	Taken == [] ->
+			syntax_error(tptp(Line, Column, empty_quoted_atom))
+		;	true
+		),
 		atom_codes(Atom, Taken),
 		advance([39| Raw], Line, Column, Line1, Column1),
 		scan(Rest, Line1, Column1, Tokens).
@@ -91,6 +95,10 @@
 	scan(34, Codes, Line, Column, [token(distinct, Atom, Line, Column)| Tokens]) :-
 		!,
 		read_quoted(Codes, 34, Taken, Raw, Rest, Line, Column),
+		(	Taken == [] ->
+			syntax_error(tptp(Line, Column, empty_distinct_object))
+		;	true
+		),
 		atom_codes(Atom, Taken),
 		advance([34| Raw], Line, Column, Line1, Column1),
 		scan(Rest, Line1, Column1, Tokens).
@@ -268,15 +276,22 @@
 		(	Codes2 = [47, Digit| Codes3],
 			digit(Digit) ->
 			digits([Digit| Codes3], DenominatorDigits, Rest),
+			no_leading_zeros(IntegerDigits, Line, Column),
+			no_leading_zeros(DenominatorDigits, Line, Column),
 			append(SignCodes, IntegerDigits, NumeratorCodes),
 			number_codes(Numerator, NumeratorCodes),
 			number_codes(Denominator, DenominatorDigits),
+			(	Denominator > 0 ->
+				true
+			;	syntax_error(tptp(Line, Column, invalid_rational_denominator))
+			),
 			Token = token(rational, Numerator/Denominator, Line, Column),
 			append(NumeratorCodes, [47| DenominatorDigits], Raw)
 		;	Codes2 = [46, Digit| Codes3],
 			digit(Digit) ->
 			digits([Digit| Codes3], FractionDigits, Codes4),
 			exponent(Codes4, ExponentCodes, Rest),
+			no_leading_zeros(IntegerDigits, Line, Column),
 			append(SignCodes, IntegerDigits, Prefix),
 			append(Prefix, [46| FractionDigits], Prefix1),
 			append(Prefix1, ExponentCodes, Raw),
@@ -289,10 +304,17 @@
 			atom_codes(Text, Raw),
 			Token = token(real, Text, Line, Column)
 		;	Rest = Codes2,
+			no_leading_zeros(IntegerDigits, Line, Column),
 			append(SignCodes, IntegerDigits, Raw),
 			integer_value(Raw, Value, Line, Column),
 			Token = token(integer, Value, Line, Column)
 		).
+
+	% integers, numerators, denominators, and integer parts of decimal
+	% fractions are zero or start with a non-zero digit
+	no_leading_zeros([48, _| _], Line, Column) :-
+		syntax_error(tptp(Line, Column, leading_zeros)).
+	no_leading_zeros(_, _, _).
 
 	sign([43| Codes], [], Codes) :-
 		!.

@@ -15,7 +15,7 @@ Protocol for TPTP prover command-line adapters.
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-04
+| **Date:** 2026-12-06
 
 | **Compilation flags:**
 |    ``static``
@@ -99,13 +99,32 @@ Translates merged public options into prover arguments, excluding the input path
 
 ------------
 
+.. index:: missing_status/3
+.. _tptp_prover_protocol/0::missing_status/3:
+
+``missing_status/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Derives an SZS status from the prover output and process status when the output contains no SZS status line (e.g., a resource limit reached by a prover that does not report it). Fails if no status can be derived.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``missing_status(Codes,ProcessStatus,Status)``
+| **Mode and number of proofs:**
+|    ``missing_status(+list(code),+compound,-atom)`` - ``zero_or_one``
+
+
+------------
+
 .. index:: termination/3
 .. _tptp_prover_protocol/0::termination/3:
 
 ``termination/3``
 ^^^^^^^^^^^^^^^^^
 
-Normalizes the process status and SZS status into a termination category.
+Normalizes the process status and SZS status into a termination category. Prover exit codes other than zero are accepted when they are consistent with the SZS status (e.g., a prover exiting with a non-zero code after a resource limit or when reporting a satisfiable problem).
 
 | **Compilation flags:**
 |    ``static``

@@ -15,7 +15,7 @@ Lexer for the TPTP language: converts character codes into a list of ``token(Typ
 
 | **Author:** Paulo Moura
 | **Version:** 1:1:0
-| **Date:** 2026-12-04
+| **Date:** 2026-12-06
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -57,7 +57,7 @@ Converts character codes into tokens.
 | **Exceptions:**
 |    ``Codes`` is not a list of character codes:
 |        ``type_error(codes,Codes)``
-|    A character cannot start a token, or a quoted atom, distinct object, or block comment is not terminated:
+|    A character cannot start a token, a quoted atom or distinct object is empty, a number has leading zeros, a rational has a zero denominator, or a quoted atom, distinct object, or block comment is not terminated:
 |        ``syntax_error(tptp(Line,Column,Message))``
 
 

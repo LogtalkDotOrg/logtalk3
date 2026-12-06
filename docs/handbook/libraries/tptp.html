@@ -518,7 +518,8 @@ file in a web browser.</p>
 corresponding executable being available in the system path. Process and
 output-decoder tests do not require external theorem provers.</p>
 <p>The prover integration tests have been run with Vampire 5.1.2 and E
-3.5.14 “Countess Grey”.</p>
+3.5.14 “Countess Grey”. The exit codes and the output of Vampire when it
+reaches a limit may differ in other versions.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
@@ -642,9 +643,15 @@ quantifiers cannot be confused with them.</p>
 <li><p>The parser follows the TPTP grammar strictly: a formula cannot mix
 binary connectives without parentheses (e.g., <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&amp;</span> <span class="pre">b</span> <span class="pre">|</span> <span class="pre">c</span></code> is a
 syntax error) and the body of a quantifier is a unitary formula
-(<code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">[X]</span> <span class="pre">:</span> <span class="pre">p(X)</span> <span class="pre">&amp;</span> <span class="pre">q</span></code> is <code class="docutils literal notranslate"><span class="pre">(!</span> <span class="pre">[X]</span> <span class="pre">:</span> <span class="pre">p(X))</span> <span class="pre">&amp;</span> <span class="pre">q</span></code>). Parentheses are not
+(<code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">[X]</span> <span class="pre">:</span> <span class="pre">p(X)</span> <span class="pre">&amp;</span> <span class="pre">q</span></code> is <code class="docutils literal notranslate"><span class="pre">(!</span> <span class="pre">[X]</span> <span class="pre">:</span> <span class="pre">p(X))</span> <span class="pre">&amp;</span> <span class="pre">q</span></code>). In THF, the body of
+a quantifier or lambda does not include an application:
+<code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">[X:$i]</span> <span class="pre">:</span> <span class="pre">p</span> <span class="pre">&#64;</span> <span class="pre">X</span></code> is <code class="docutils literal notranslate"><span class="pre">(!</span> <span class="pre">[X:$i]</span> <span class="pre">:</span> <span class="pre">p)</span> <span class="pre">&#64;</span> <span class="pre">X</span></code>. Parentheses are not
 kept in the abstract syntax except as the nesting of formulas, which
 is never flattened.</p></li>
+<li><p>TFF subtype declarations (<code class="docutils literal notranslate"><span class="pre">Type</span> <span class="pre">&lt;&lt;</span> <span class="pre">Type</span></code>) are represented as
+<code class="docutils literal notranslate"><span class="pre">subtype(Left,</span> <span class="pre">Right)</span></code> with atomic types and can have any role (as
+in THF). In TFF, a parenthesized formula can be an operand of an
+equality, e.g., <code class="docutils literal notranslate"><span class="pre">(p</span> <span class="pre">&amp;</span> <span class="pre">q)</span> <span class="pre">=</span> <span class="pre">c</span></code>.</p></li>
 <li><p>A quoted atom whose text is a valid lower word is the same atom as the
 unquoted word. The writer quotes atoms when necessary.</p></li>
 <li><p>The writer usually encloses the formula of an annotated formula in
@@ -652,8 +659,18 @@ parentheses, as in the TSTP format, and generates one annotated
 formula per line. TCF quantified/type formulas and type declarations
 are emitted without an extra wrapper when the grammar does not allow
 one.</p></li>
-<li><p>Numbers keep their lexical form except for the exponent, which is
-normalized (<code class="docutils literal notranslate"><span class="pre">1E+5</span></code> is read as <code class="docutils literal notranslate"><span class="pre">1e+5</span></code>).</p></li>
+<li><p>Real numbers keep their lexical form except for the exponent, which is
+normalized (<code class="docutils literal notranslate"><span class="pre">1E+5</span></code> is read as <code class="docutils literal notranslate"><span class="pre">1e+5</span></code>). Integers and the numerator
+and denominator of rationals are read as integers, thus a plus sign is
+not preserved (<code class="docutils literal notranslate"><span class="pre">+7</span></code> is read as <code class="docutils literal notranslate"><span class="pre">integer(7)</span></code>). Following the TPTP
+grammar, integers, rationals, and the integer part of decimal
+fractions cannot have leading zeros (<code class="docutils literal notranslate"><span class="pre">007</span></code> is a syntax error). The
+empty quoted atom (<code class="docutils literal notranslate"><span class="pre">''</span></code>), the empty distinct object (<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>), and
+rationals with a zero denominator are also syntax errors.</p></li>
+<li><p>Quoted atoms and defined or system words with the same text (e.g.,
+<code class="docutils literal notranslate"><span class="pre">'$sum'</span></code> and <code class="docutils literal notranslate"><span class="pre">$sum</span></code>) have the same representation. The writer
+generates the plain form except for names, roles, and type symbols,
+which are quoted when they start with a dollar sign.</p></li>
 </ul>
 </section>
 <section id="solving-tptp-problems">
@@ -678,6 +695,24 @@ while <code class="docutils literal notranslate"><span class="pre">proof(false)<
 <code class="docutils literal notranslate"><span class="pre">--proof-object</span></code>, using TSTP input/output and automatic strategy
 scheduling. The time limit is wall-clock time for Vampire and CPU time
 per E worker process.</p>
+<p>The proof is the derivation in the <code class="docutils literal notranslate"><span class="pre">Proof</span></code>, <code class="docutils literal notranslate"><span class="pre">Derivation</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Refutation</span></code>, and <code class="docutils literal notranslate"><span class="pre">CNFRefutation</span></code> blocks of the prover output
+(delimited by the <code class="docutils literal notranslate"><span class="pre">%</span> <span class="pre">SZS</span> <span class="pre">output</span> <span class="pre">start</span></code> and <code class="docutils literal notranslate"><span class="pre">%</span> <span class="pre">SZS</span> <span class="pre">output</span> <span class="pre">end</span></code>
+lines). Other blocks, such as the saturations and the models printed for
+satisfiable problems, are not proofs and are not parsed; in that case,
+the proof is <code class="docutils literal notranslate"><span class="pre">none</span></code>. When the output has no blocks, all the output is
+parsed as TSTP.</p>
+<p>The prover exit code is checked against the SZS status. Besides the zero
+exit code, Vampire exits with code 1 when it fails to find a proof or
+reaches a limit, and E exits with code 1 for satisfiable problems and
+with codes 8 and 9 when it reaches a resource limit or gives up. Vampire
+does not print an SZS status line when it reaches a time or memory
+limit; in that case, the status is <code class="docutils literal notranslate"><span class="pre">Timeout</span></code> or <code class="docutils literal notranslate"><span class="pre">MemoryOut</span></code> (with
+problem name <code class="docutils literal notranslate"><span class="pre">none</span></code>) and the termination reason is <code class="docutils literal notranslate"><span class="pre">resource_limit</span></code>.
+Other combinations are reported as
+<code class="docutils literal notranslate"><span class="pre">tptp_prover_error(domain_error(tptp_process_status,</span> <span class="pre">Status),</span> <span class="pre">...)</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">executable(Command)</span></code> option is looked up in the system path
+unless it contains a directory part (e.g., <code class="docutils literal notranslate"><span class="pre">./vampire</span></code>).</p>
 <p>The collected result properties include the prover, SZS class,
 raw/process status, termination reason, diagnostics, source map, and raw
 output. Use the <code class="docutils literal notranslate"><span class="pre">proof(Result,</span> <span class="pre">Item)</span></code> predicate to enumerate proof
@@ -726,8 +761,9 @@ it contains (the <code class="docutils literal notranslate"><span class="pre">%<
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">inference/4</span></code> predicate decomposes the source of a derived formula
-(<code class="docutils literal notranslate"><span class="pre">inference(Rule,</span> <span class="pre">Info,</span> <span class="pre">Parents)</span></code>) and <code class="docutils literal notranslate"><span class="pre">szs_class/2</span></code> classifies SZS
-statuses as <code class="docutils literal notranslate"><span class="pre">success</span></code> or <code class="docutils literal notranslate"><span class="pre">no_success</span></code>.</p>
+(<code class="docutils literal notranslate"><span class="pre">inference(Rule,</span> <span class="pre">Info,</span> <span class="pre">Parents)</span></code>). Parents that are not names (e.g.,
+<code class="docutils literal notranslate"><span class="pre">theory(equality)</span></code>) are returned as general terms. The <code class="docutils literal notranslate"><span class="pre">szs_class/2</span></code>
+predicate classifies SZS statuses as <code class="docutils literal notranslate"><span class="pre">success</span></code> or <code class="docutils literal notranslate"><span class="pre">no_success</span></code>.</p>
 </section>
 </section>
 <section id="limitations">

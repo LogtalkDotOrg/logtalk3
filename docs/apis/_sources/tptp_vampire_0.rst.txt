@@ -15,7 +15,7 @@ Vampire command-line adapter for TPTP problem solving.
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-04
+| **Date:** 2026-12-06
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -30,7 +30,7 @@ Vampire command-line adapter for TPTP problem solving.
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`tptp_prover_protocol/0::arguments/2`  :ref:`tptp_prover_protocol/0::default_executable/1`  :ref:`tptp_prover_protocol/0::name/1`  :ref:`tptp_prover_protocol/0::termination/3`  
+|     :ref:`tptp_prover_protocol/0::arguments/2`  :ref:`tptp_prover_protocol/0::default_executable/1`  :ref:`tptp_prover_protocol/0::missing_status/3`  :ref:`tptp_prover_protocol/0::name/1`  :ref:`tptp_prover_protocol/0::termination/3`  
 
 .. contents::
    :local:

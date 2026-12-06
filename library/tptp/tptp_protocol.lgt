@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'TPTP and TSTP parser, generator, and process-backed Vampire and E proving protocol.',
 		remarks is [
 			'Items' - 'A TPTP file is represented as a list of items: ``annotated(Language, Name, Role, Formula, Annotations)`` with ``Language`` one of ``thf``, ``tff``, ``tcf``, ``fof``, ``cnf``, or ``tpi``; ``Name`` an atom or a non-negative integer; ``Role`` an atom; and ``Annotations`` equal to ``none``, ``source(Source)``, or ``source(Source, UsefulInfo)``. Include directives and comments use ``include(File, Names)`` and ``comment(Kind, Text)``.',
@@ -33,6 +33,7 @@
 			'Higher-order formulas' - 'THF adds ``apply(Function, Argument)``, ``lambda(Variables, Body)``, ``choice(Variables, Body)``, ``description(Variables, Body)``, ``typing(Atom, Type)``, ``subtype(Left, Right)``, ``definition(Left, Right)``, ``sequent(Left, Right)``, and ``connective(Symbol)``. Application nesting records associativity.',
 			'Types' - 'Types use ``fun(Name, Arguments)``, ``var(Name)``, ``tuple_type(Types)``, ``mapping(ArgumentTypes, ResultType)``, ``product(Types)``, ``union(Left, Right)``, ``apply(Type, Argument)``, ``forall_type(Variables, Type)``, and ``exists_type(Variables, Type)``. A type annotation uses ``type(Symbol, Type)``.',
 			'General terms' - 'The source and useful information use terms, lists, ``colon/2``, and ``formula_data(Language, Formula)`` for ``$thf(...)``, ``$tff(...)``, ``$fof(...)``, ``$cnf(...)``, and ``$fot(...)``.',
+			'Proofs' - 'The proof of a collected result is the list of items in the proof-like blocks of the prover output (``Proof``, ``Derivation``, ``Refutation``, and ``CNFRefutation``) or ``none`` when there is no such block (e.g., for saturations and models of satisfiable problems) or when proofs are not requested.',
 			'Unsupported' - 'Non-classical NTF/NHF/NXF constructs and unrelated TPTP syntax extensions are not supported.'
 		]
 	]).
@@ -192,7 +193,7 @@
 	:- public(inference/4).
 	:- mode(inference(+nonvar, -atom, -list, -list), zero_or_one).
 	:- info(inference/4, [
-		comment is 'Decomposes the source of a derived formula in a TSTP proof, ``inference(Rule, Info, Parents)``, returning the rule, the information list (general terms), and the list of parent formula names. Fails if the source is not an inference record.',
+		comment is 'Decomposes the source of a derived formula in a TSTP proof, ``inference(Rule, Info, Parents)``, returning the rule, the information list (general terms), and the list of parents. A parent is a formula name when it is a name (optionally followed by a colon and a general term); otherwise, it is the parent general term (e.g., ``fun(theory, [fun(equality, [])])``). Fails if the source is not an inference record.',
 		argnames is ['Source', 'Rule', 'Info', 'Parents']
 	]).
 

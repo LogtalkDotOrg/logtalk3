@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'E prover command-line adapter for TPTP problem solving.'
 	]).
 
@@ -65,17 +65,38 @@
 			Termination = resource_limit
 		;	Termination = completed
 		).
-	termination(exit(9), Status, resource_limit) :-
+	% E exits with code 1 when it finds a saturation (satisfiable problem)
+	termination(exit(1), Status, completed) :-
+		satisfiable_status(Status),
+		!.
+	% E exits with code 8 or 9 when it reaches a resource limit or gives up
+	termination(exit(Code), Status, resource_limit) :-
+		(	Code == 8
+		;	Code == 9
+		),
 		(	resource_status(Status)
 		;	Status == 'GaveUp'
 		),
 		!.
-	termination(unknown(_), _, interrupted) :-
-		!.
+	% some backends cannot report the exit code of the process but the
+	% outcome is also reported in the prover output
+	termination(unknown(_), Status, Termination) :-
+		!,
+		(	satisfiable_status(Status) ->
+			Termination = completed
+		;	(	resource_status(Status)
+			;	Status == 'GaveUp'
+			) ->
+			Termination = resource_limit
+		;	Termination = interrupted
+		).
 	termination(killed(_), _, interrupted) :-
 		!.
 	termination(Status, _, _) :-
 		domain_error(tptp_process_status, Status).
+
+	satisfiable_status('Satisfiable').
+	satisfiable_status('CounterSatisfiable').
 
 	resource_status('Timeout').
 	resource_status('MemoryOut').

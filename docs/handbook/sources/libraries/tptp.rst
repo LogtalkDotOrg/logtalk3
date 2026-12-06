@@ -65,7 +65,8 @@ corresponding executable being available in the system path. Process and
 output-decoder tests do not require external theorem provers.
 
 The prover integration tests have been run with Vampire 5.1.2 and E
-3.5.14 "Countess Grey".
+3.5.14 "Countess Grey". The exit codes and the output of Vampire when it
+reaches a limit may differ in other versions.
 
 Usage
 -----
@@ -206,9 +207,15 @@ Syntax details
 - The parser follows the TPTP grammar strictly: a formula cannot mix
   binary connectives without parentheses (e.g., ``a & b | c`` is a
   syntax error) and the body of a quantifier is a unitary formula
-  (``! [X] : p(X) & q`` is ``(! [X] : p(X)) & q``). Parentheses are not
+  (``! [X] : p(X) & q`` is ``(! [X] : p(X)) & q``). In THF, the body of
+  a quantifier or lambda does not include an application:
+  ``! [X:$i] : p @ X`` is ``(! [X:$i] : p) @ X``. Parentheses are not
   kept in the abstract syntax except as the nesting of formulas, which
   is never flattened.
+- TFF subtype declarations (``Type << Type``) are represented as
+  ``subtype(Left, Right)`` with atomic types and can have any role (as
+  in THF). In TFF, a parenthesized formula can be an operand of an
+  equality, e.g., ``(p & q) = c``.
 - A quoted atom whose text is a valid lower word is the same atom as the
   unquoted word. The writer quotes atoms when necessary.
 - The writer usually encloses the formula of an annotated formula in
@@ -216,8 +223,18 @@ Syntax details
   formula per line. TCF quantified/type formulas and type declarations
   are emitted without an extra wrapper when the grammar does not allow
   one.
-- Numbers keep their lexical form except for the exponent, which is
-  normalized (``1E+5`` is read as ``1e+5``).
+- Real numbers keep their lexical form except for the exponent, which is
+  normalized (``1E+5`` is read as ``1e+5``). Integers and the numerator
+  and denominator of rationals are read as integers, thus a plus sign is
+  not preserved (``+7`` is read as ``integer(7)``). Following the TPTP
+  grammar, integers, rationals, and the integer part of decimal
+  fractions cannot have leading zeros (``007`` is a syntax error). The
+  empty quoted atom (``''``), the empty distinct object (``""``), and
+  rationals with a zero denominator are also syntax errors.
+- Quoted atoms and defined or system words with the same text (e.g.,
+  ``'$sum'`` and ``$sum``) have the same representation. The writer
+  generates the plain form except for names, roles, and type symbols,
+  which are quoted when they start with a dollar sign.
 
 Solving TPTP problems
 ~~~~~~~~~~~~~~~~~~~~~
@@ -245,6 +262,26 @@ Vampire maps the options to ``--time_limit``, ``--memory_limit``, and
 ``--proof-object``, using TSTP input/output and automatic strategy
 scheduling. The time limit is wall-clock time for Vampire and CPU time
 per E worker process.
+
+The proof is the derivation in the ``Proof``, ``Derivation``,
+``Refutation``, and ``CNFRefutation`` blocks of the prover output
+(delimited by the ``% SZS output start`` and ``% SZS output end``
+lines). Other blocks, such as the saturations and the models printed for
+satisfiable problems, are not proofs and are not parsed; in that case,
+the proof is ``none``. When the output has no blocks, all the output is
+parsed as TSTP.
+
+The prover exit code is checked against the SZS status. Besides the zero
+exit code, Vampire exits with code 1 when it fails to find a proof or
+reaches a limit, and E exits with code 1 for satisfiable problems and
+with codes 8 and 9 when it reaches a resource limit or gives up. Vampire
+does not print an SZS status line when it reaches a time or memory
+limit; in that case, the status is ``Timeout`` or ``MemoryOut`` (with
+problem name ``none``) and the termination reason is ``resource_limit``.
+Other combinations are reported as
+``tptp_prover_error(domain_error(tptp_process_status, Status), ...)``.
+The ``executable(Command)`` option is looked up in the system path
+unless it contains a directory part (e.g., ``./vampire``).
 
 The collected result properties include the prover, SZS class,
 raw/process status, termination reason, diagnostics, source map, and raw
@@ -303,8 +340,9 @@ it contains (the ``%`` lines are comments) can be parsed directly:
    | ?- tptp::parse(file('output.txt'), Items).
 
 The ``inference/4`` predicate decomposes the source of a derived formula
-(``inference(Rule, Info, Parents)``) and ``szs_class/2`` classifies SZS
-statuses as ``success`` or ``no_success``.
+(``inference(Rule, Info, Parents)``). Parents that are not names (e.g.,
+``theory(equality)``) are returned as general terms. The ``szs_class/2``
+predicate classifies SZS statuses as ``success`` or ``no_success``.
 
 Limitations
 -----------

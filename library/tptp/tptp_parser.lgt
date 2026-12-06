@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Parser for TPTP THF, TFF, TCF, FOF, CNF, and TPI annotated formulae, include directives, and comments using the tokens produced by the ``tptp_lexer`` object.'
 	]).
 
@@ -133,6 +133,9 @@
 		(	Language == thf,
 			Role == type ->
 			thf_type_declaration(Tokens4, Tokens5, Formula)
+		;	Language == tff,
+			subtype_declaration(Tokens4, Tokens5, Formula) ->
+			true
 		;	Language == tff,
 			Role == type ->
 			type_declaration(Tokens4, Tokens5, Formula)
@@ -356,8 +359,20 @@
 
 	unitary_formula(Language, [token(punctuation, '(', _, _)| Tokens0], Tokens, Formula) :-
 		!,
-		formula(Language, Tokens0, Tokens1, Formula),
-		expect_punctuation(Tokens1, ')', Tokens).
+		formula(Language, Tokens0, Tokens1, Formula0),
+		expect_punctuation(Tokens1, ')', Tokens2),
+		(	Language == tff,
+			Tokens2 = [token(punctuation, Operator, _, _)| Tokens3],
+			( Operator == ('=') ; Operator == '!=' ) ->
+			% in TFF, a parenthesized formula is also a term in an (in)equality
+			tff_term(Tokens3, Tokens, Right),
+			(	Operator == ('=') ->
+				Formula = equal(Formula0, Right)
+			;	Formula = not_equal(Formula0, Right)
+			)
+		;	Tokens = Tokens2,
+			Formula = Formula0
+		).
 	unitary_formula(Language, [token(punctuation, '~', _, _)| Tokens0], Tokens, not(Formula)) :-
 		!,
 		unitary_formula(Language, Tokens0, Tokens, Formula).
@@ -592,6 +607,13 @@
 
 	% types (TFF): a type declaration is Symbol: Type, possibly parenthesized
 
+	% a TFF subtype declaration, ``Type << Type``, which can have any role; the
+	% syntax errors of the first type are ignored as the formula may be a logic formula
+	subtype_declaration(Tokens0, Tokens, subtype(Left, Right)) :-
+		catch(atomic_type(Tokens0, Tokens1, Left), error(syntax_error(_), _), fail),
+		Tokens1 = [token(punctuation, '<<', _, _)| Tokens2],
+		atomic_type(Tokens2, Tokens, Right).
+
 	type_declaration([token(punctuation, '(', _, _)| Tokens0], Tokens, Declaration) :-
 		!,
 		type_declaration(Tokens0, Tokens1, Declaration),
@@ -809,8 +831,9 @@
 		).
 	thf_primary([token(punctuation, '(', _, _)| Tokens0], Tokens, Formula) :-
 		!,
-		(	Tokens0 = [token(punctuation, Connective, _, _), token(punctuation, ')', _, _)| Tokens] ->
-			thf_connective(Connective),
+		(	Tokens0 = [token(punctuation, Connective, _, _), token(punctuation, ')', _, _)| Tokens1],
+			thf_connective(Connective) ->
+			Tokens = Tokens1,
 			Formula = connective(Connective)
 		;	thf_formula(Tokens0, Tokens1, Formula),
 			expect_punctuation(Tokens1, ')', Tokens)
@@ -849,8 +872,19 @@
 	thf_primary([token(_, _, Line, Column)| _], _, _) :-
 		syntax_error(Line, Column, expected(thf_formula)).
 
+	% the body of a quantifier: an application is not part of a unit formula
+	% (thus, ``! [X:$i] : p @ X`` is ``(! [X:$i] : p) @ X``)
 	thf_unit_formula(Tokens0, Tokens, Formula) :-
-		thf_infix(Tokens0, Tokens, Formula).
+		thf_primary(Tokens0, Tokens1, Left),
+		(	Tokens1 = [token(punctuation, '=', _, _)| Tokens2] ->
+			thf_primary(Tokens2, Tokens, Right),
+			Formula = equal(Left, Right)
+		;	Tokens1 = [token(punctuation, '!=', _, _)| Tokens2] ->
+			thf_primary(Tokens2, Tokens, Right),
+			Formula = not_equal(Left, Right)
+		;	Tokens = Tokens1,
+			Formula = Left
+		).
 
 	thf_quantifier('!', forall).
 	thf_quantifier('?', exists).

@@ -24,8 +24,8 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
-		comment is 'Decodes TPTP prover stdout, stderr, SZS status, and TSTP proof data.'
+		date is 2026-12-06,
+		comment is 'Decodes TPTP prover stdout, stderr, SZS status, and TSTP proof data. Only the proof-like ``Proof``, ``Derivation``, ``Refutation``, and ``CNFRefutation`` output blocks are parsed as proofs; saturations and models are not proofs.'
 	]).
 
 	:- public(decode/8).
@@ -48,6 +48,10 @@
 		check/3
 	]).
 
+	:- uses(list, [
+		append/3, reverse/2
+	]).
+
 	decode(
 		Backend, Codes, RawStatus, NormalizedStatus,
 		Diagnostics, SourceMap, ProofRequested, Result
@@ -67,6 +71,8 @@
 		Facade = tptp,
 		(	Facade::szs_status(codes(Codes), Status, Problem) ->
 			true
+		;	Backend::missing_status(Codes, NormalizedStatus, Status) ->
+			Problem = none
 		;	domain_error(tptp_output, status-missing)
 		),
 		(	Facade::szs_class(Status, Class) ->
@@ -75,7 +81,8 @@
 		),
 		Backend::termination(NormalizedStatus, Status, Termination),
 		(	ProofRequested == true ->
-			Facade::parse(codes(Codes), Items),
+			proof_codes(Codes, ProofCodes),
+			Facade::parse(codes(ProofCodes), Items),
 			(	Items == [] ->
 				Proof = none
 			;	Proof = Items
@@ -93,5 +100,89 @@
 			source_map(SourceMap),
 			raw_output(Codes)
 		]).
+
+	% prover outputs with "% SZS output start/end" markers only contain a
+	% proof in the proof-like blocks; other blocks (e.g., saturations and
+	% models) are not proofs; outputs without markers are parsed as a whole
+	proof_codes(Codes, ProofCodes) :-
+		output_lines(Codes, Lines),
+		(	output_blocks(Lines, Blocks),
+			Blocks \== [] ->
+			proof_blocks(Blocks, ProofCodes)
+		;	ProofCodes = Codes
+		).
+
+	proof_blocks([], []).
+	proof_blocks([Name-Block| Blocks], ProofCodes) :-
+		(	proof_block(Name) ->
+			append(Block, ProofCodes0, ProofCodes)
+		;	ProofCodes = ProofCodes0
+		),
+		proof_blocks(Blocks, ProofCodes0).
+
+	proof_block('Proof').
+	proof_block('Derivation').
+	proof_block('Refutation').
+	proof_block('CNFRefutation').
+
+	output_blocks([], []).
+	output_blocks([Line| Lines], Blocks) :-
+		(	prefix_rest('% SZS output start ', Line, Rest) ->
+			block_name(Rest, Name),
+			block_lines(Lines, Block, Lines1),
+			Blocks = [Name-Block| Blocks1],
+			output_blocks(Lines1, Blocks1)
+		;	output_blocks(Lines, Blocks)
+		).
+
+	block_lines([], [], []).
+	block_lines([Line| Lines], Block, Rest) :-
+		(	prefix_rest('% SZS output end', Line, _) ->
+			Block = [],
+			Rest = Lines
+		;	block_lines(Lines, Block0, Rest),
+			append(Line, [10| Block0], Block)
+		).
+
+	% the first word, without a trailing period (as in Vampire "Saturation.")
+	block_name(Codes, Name) :-
+		word_codes(Codes, WordCodes),
+		(	append(NameCodes, [46], WordCodes) ->
+			true
+		;	NameCodes = WordCodes
+		),
+		atom_codes(Name, NameCodes).
+
+	word_codes([], []).
+	word_codes([Code| Codes], Word) :-
+		(	Code =:= 32 ->
+			Word = []
+		;	Word = [Code| Word0],
+			word_codes(Codes, Word0)
+		).
+
+	prefix_rest(Prefix, Codes, Rest) :-
+		atom_codes(Prefix, PrefixCodes),
+		append(PrefixCodes, Rest, Codes).
+
+	% lines without their line terminator (a carriage return is dropped)
+	output_lines(Codes, Lines) :-
+		output_lines(Codes, [], Lines).
+
+	output_lines([], Line, Lines) :-
+		(	Line == [] ->
+			Lines = []
+		;	reverse(Line, Reversed),
+			Lines = [Reversed]
+		).
+	output_lines([Code| Codes], Line, Lines) :-
+		(	Code =:= 10 ->
+			reverse(Line, Reversed),
+			Lines = [Reversed| Lines0],
+			output_lines(Codes, [], Lines0)
+		;	Code =:= 13 ->
+			output_lines(Codes, Line, Lines)
+		;	output_lines(Codes, [Code| Line], Lines)
+		).
 
 :- end_object.

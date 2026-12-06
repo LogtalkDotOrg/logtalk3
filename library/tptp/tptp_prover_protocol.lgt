@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-06,
 		comment is 'Protocol for TPTP prover command-line adapters.'
 	]).
 
@@ -52,10 +52,17 @@
 		]
 	]).
 
+	:- public(missing_status/3).
+	:- mode(missing_status(+list(code), +compound, -atom), zero_or_one).
+	:- info(missing_status/3, [
+		comment is 'Derives an SZS status from the prover output and process status when the output contains no SZS status line (e.g., a resource limit reached by a prover that does not report it). Fails if no status can be derived.',
+		argnames is ['Codes', 'ProcessStatus', 'Status']
+	]).
+
 	:- public(termination/3).
 	:- mode(termination(+compound, +atom, -atom), one_or_error).
 	:- info(termination/3, [
-		comment is 'Normalizes the process status and SZS status into a termination category.',
+		comment is 'Normalizes the process status and SZS status into a termination category. Prover exit codes other than zero are accepted when they are consistent with the SZS status (e.g., a prover exiting with a non-zero code after a resource limit or when reporting a satisfiable problem).',
 		argnames is ['ProcessStatus', 'Status', 'Termination'],
 		exceptions is [
 			'``ProcessStatus`` or ``Status`` is not ground' - instantiation_error,
