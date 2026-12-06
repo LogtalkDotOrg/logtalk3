@@ -282,7 +282,7 @@ See the `scripts/embedding/sicstus` directory for a sample shell script
 that can help in pre-compiling Logtalk and Logtalk applications.
 
 
-Shumway Prolog 0.9.3 and later versions
+Shumway Prolog 0.9.4 and later versions
 ---------------------------------------
 
 	shumway.pl

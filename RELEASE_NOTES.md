@@ -34,6 +34,8 @@ reported when another clause of the same predicate is tail-recursive.
 Prolog adapter and integration files
 ------------------------------------
 
+* UPDATED: The Shumway Prolog adapter to require version 0.9.4 or later.
+
 * UPDATED: The Trealla Prolog adapter to use when available the built-in
 predicate `prolog_to_os_filename/2` added in version 3.15.21.
 
