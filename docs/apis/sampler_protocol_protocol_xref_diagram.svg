@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 2236,-140 2236,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol sampler_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 15:02</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 19:08</text>
 <g id="clust1" class="cluster">
 <title>cluster_sampler_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="sampler_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2212,-46 2212,-46 2218,-46 2224,-52 2224,-58 2224,-58 2224,-116 2224,-116 2224,-122 2218,-128 2212,-128 2212,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">sampler_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Runs a Markov chain from the given initial state using the specified options and returns the chain. The initial state must be inside the support of the target.">
 <polygon fill="springgreen" stroke="black" points="97.81,-92 18.19,-92 18.19,-56 97.81,-56 97.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.6" y="-75.71" font-family="monospace" font-size="11.00">sample/3</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Runs a Markov chain from the given initial state using default options and returns the chain.">
 <polygon fill="springgreen" stroke="black" points="195.81,-92 116.19,-92 116.19,-56 195.81,-56 195.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="124.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L56">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L56">
 <text xml:space="preserve" text-anchor="start" x="129.6" y="-75.71" font-family="monospace" font-size="11.00">sample/2</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Runs one chain for each initial state in a list (e.g. over&#45;dispersed starting points) using the specified options. The random number generator is seeded at most once (before the first chain) so that chains starting from the same state still differ.">
 <polygon fill="springgreen" stroke="black" points="339.91,-92 214.09,-92 214.09,-56 339.91,-56 339.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="222.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L69" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L69">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L69" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L69">
 <text xml:space="preserve" text-anchor="start" x="227.49" y="-75.71" font-family="monospace" font-size="11.00">sample_chains/3</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Starts an incremental (streaming) chain from the given initial state, running the burn&#45;in iterations. Use ``next_sample/3`` to draw samples one at a time from long or unbounded chains without storing them. The ``samples(N)`` option is ignored.">
 <polygon fill="springgreen" stroke="black" points="430.5,-92 357.5,-92 357.5,-56 430.5,-56 430.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="365.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L87">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="370.9" y="-75.71" font-family="monospace" font-size="11.00">start/3</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Advances a streaming chain by ``thinning`` iterations and returns the updated stream and the new sample.">
 <polygon fill="springgreen" stroke="black" points="561.31,-92 448.69,-92 448.69,-56 561.31,-56 561.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="456.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L105">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L105">
 <text xml:space="preserve" text-anchor="start" x="462.09" y="-75.71" font-family="monospace" font-size="11.00">next_sample/3</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Returns the diagnostics of a streaming chain accumulated so far (e.g. the acceptance rate since the burn&#45;in ended).">
 <polygon fill="springgreen" stroke="black" points="738.41,-92 579.59,-92 579.59,-56 738.41,-56 738.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="587.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L112" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L112">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L112" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L112">
 <text xml:space="preserve" text-anchor="start" x="592.99" y="-75.71" font-family="monospace" font-size="11.00">stream_diagnostics/2</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Returns the list of samples (states) of a chain in chronological order.">
 <polygon fill="springgreen" stroke="black" points="843.11,-92 756.89,-92 756.89,-56 843.11,-56 843.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="764.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L119">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="770.3" y="-75.71" font-family="monospace" font-size="11.00">samples/2</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Returns the diagnostics and metadata of a chain in a representation&#45;independent way. Common diagnostics are ``sampler(Name)``, ``dimension(Dimension)``, ``samples(Count)``, ``burn_in(Count)``, ``thinning(Count)``, ``acceptance_rate(Rate)``, and ``final_state(State)``. Samplers add their own diagnostics.">
 <polygon fill="springgreen" stroke="black" points="973.31,-92 860.69,-92 860.69,-56 973.31,-56 973.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="868.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L126" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L126">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L126" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L126">
 <text xml:space="preserve" text-anchor="start" x="874.09" y="-75.71" font-family="monospace" font-size="11.00">diagnostics/2</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Tests or enumerates individual diagnostics terms of a chain.">
 <polygon fill="springgreen" stroke="black" points="1097.01,-92 990.99,-92 990.99,-56 1097.01,-56 1097.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="998.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L133">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="1004.39" y="-75.71" font-family="monospace" font-size="11.00">diagnostic/2</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Returns the proposal acceptance rate of a chain computed over the sampling phase (excluding burn&#45;in).">
 <polygon fill="springgreen" stroke="black" points="1254.51,-92 1115.49,-92 1115.49,-56 1254.51,-56 1254.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1123.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L140">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L140">
 <text xml:space="preserve" text-anchor="start" x="1128.89" y="-75.71" font-family="monospace" font-size="11.00">acceptance_rate/2</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Returns the effective options used to run a chain.">
 <polygon fill="springgreen" stroke="black" points="1397.91,-92 1272.09,-92 1272.09,-56 1397.91,-56 1397.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1280.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L147">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L147">
 <text xml:space="preserve" text-anchor="start" x="1285.49" y="-75.71" font-family="monospace" font-size="11.00">chain_options/2</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Checks that a chain term is structurally valid. Throws an exception when the term is not a valid chain.">
 <polygon fill="springgreen" stroke="black" points="1528.31,-92 1415.69,-92 1415.69,-56 1528.31,-56 1528.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1423.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L154">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L154">
 <text xml:space="preserve" text-anchor="start" x="1429.09" y="-75.71" font-family="monospace" font-size="11.00">check_chain/1</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="True when a chain term is structurally valid. Succeeds iff ``check_chain/1`` succeeds without throwing an exception.">
 <polygon fill="springgreen" stroke="black" points="1659.31,-92 1546.69,-92 1546.69,-56 1659.31,-56 1659.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1554.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L165">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L165">
 <text xml:space="preserve" text-anchor="start" x="1560.09" y="-75.71" font-family="monospace" font-size="11.00">valid_chain/1</text>
 </a>
 </g>
@@ -251,7 +251,7 @@
 <g id="a_node14"><a xlink:title="Computes per&#45;coordinate posterior summaries of a chain as a list of ``summary(Index, Mean, StandardDeviation, ESS, MCSE)`` terms (see the ``chain_diagnostics_protocol`` protocol).">
 <polygon fill="springgreen" stroke="black" points="1763.11,-92 1676.89,-92 1676.89,-56 1763.11,-56 1763.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1684.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L172">
+<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1690.3" y="-75.71" font-family="monospace" font-size="11.00">summary/2</text>
 </a>
 </g>
@@ -268,7 +268,7 @@
 <g id="a_node15"><a xlink:title="Converts a chain into a list with a single ``Functor(Samples, Options, Diagnostics)`` predicate clause. ``Functor`` is the functor for the generated clause.">
 <polygon fill="springgreen" stroke="black" points="1933.11,-92 1780.89,-92 1780.89,-56 1933.11,-56 1933.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1788.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L179" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L179">
+<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L179" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L179">
 <text xml:space="preserve" text-anchor="start" x="1794.29" y="-75.71" font-family="monospace" font-size="11.00">export_to_clauses/3</text>
 </a>
 </g>
@@ -285,7 +285,7 @@
 <g id="a_node16"><a xlink:title="Exports a chain to a file. ``Functor`` is the functor for the generated ``Functor(Samples, Options, Diagnostics)`` predicate clause.">
 <polygon fill="springgreen" stroke="black" points="2083.21,-92 1950.79,-92 1950.79,-56 2083.21,-56 2083.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1958.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L186" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L186">
+<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L186" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L186">
 <text xml:space="preserve" text-anchor="start" x="1964.19" y="-75.71" font-family="monospace" font-size="11.00">export_to_file/3</text>
 </a>
 </g>
@@ -302,7 +302,7 @@
 <g id="a_node17"><a xlink:title="Prints a chain summary (options, diagnostics, and per&#45;coordinate posterior summaries) to the current output stream in a human&#45;readable format.">
 <polygon fill="springgreen" stroke="black" points="2214.31,-92 2101.69,-92 2101.69,-56 2214.31,-56 2214.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2109.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/sampling_protocols/sampler_protocol.lgt#L193">
+<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/sampling_protocols/sampler_protocol.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="2115.09" y="-75.71" font-family="monospace" font-size="11.00">print_chain/1</text>
 </a>
 </g>

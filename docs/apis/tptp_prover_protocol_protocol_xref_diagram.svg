@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 682,-140 682,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol tptp_prover_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 15:02</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 19:08</text>
 <g id="clust1" class="cluster">
 <title>cluster_tptp_prover_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="tptp_prover_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 658,-46 658,-46 664,-46 670,-52 670,-58 670,-58 670,-116 670,-116 670,-122 664,-128 658,-128 658,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">tptp_prover_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Returns the public backend name.">
 <polygon fill="springgreen" stroke="black" points="84.2,-92 17.8,-92 17.8,-56 84.2,-56 84.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="25.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="31.2" y="-75.71" font-family="monospace" font-size="11.00">name/1</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Returns the default executable name.">
 <polygon fill="springgreen" stroke="black" points="261.41,-92 102.59,-92 102.59,-56 261.41,-56 261.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="110.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L38" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L38">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L38" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L38">
 <text xml:space="preserve" text-anchor="start" x="115.99" y="-75.71" font-family="monospace" font-size="11.00">default_executable/1</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Translates merged public options into prover arguments, excluding the input path.">
 <polygon fill="springgreen" stroke="black" points="378.71,-92 279.29,-92 279.29,-56 378.71,-56 378.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="287.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L45">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L45">
 <text xml:space="preserve" text-anchor="start" x="292.69" y="-75.71" font-family="monospace" font-size="11.00">arguments/2</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Derives an SZS status from the prover output and process status when the output contains no SZS status line (e.g., a resource limit reached by a prover that does not report it). Fails if no status can be derived.">
 <polygon fill="springgreen" stroke="black" points="529.21,-92 396.79,-92 396.79,-56 529.21,-56 529.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="404.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L55" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L55">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L55" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L55">
 <text xml:space="preserve" text-anchor="start" x="410.19" y="-75.71" font-family="monospace" font-size="11.00">missing_status/3</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Normalizes the process status and SZS status into a termination category. Prover exit codes other than zero are accepted when they are consistent with the SZS status (e.g., a prover exiting with a non&#45;zero code after a resource limit or when reporting a satisfiable problem).">
 <polygon fill="springgreen" stroke="black" points="660.31,-92 547.69,-92 547.69,-56 660.31,-56 660.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="555.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/33962d6c8dfec326e3d09f0f0e9cb8a17a758c3f/library/tptp/tptp_prover_protocol.lgt#L62">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/tptp/tptp_prover_protocol.lgt#L62">
 <text xml:space="preserve" text-anchor="start" x="561.09" y="-75.71" font-family="monospace" font-size="11.00">termination/3</text>
 </a>
 </g>
