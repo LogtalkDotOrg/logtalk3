@@ -101,6 +101,7 @@
 <li><a class="reference internal" href="#add32-5"><code class="docutils literal notranslate"><span class="pre">add32/5</span></code></a></li>
 <li><a class="reference internal" href="#add64-3"><code class="docutils literal notranslate"><span class="pre">add64/3</span></code></a></li>
 <li><a class="reference internal" href="#adddependent-1"><code class="docutils literal notranslate"><span class="pre">addDependent/1</span></code></a></li>
+<li><a class="reference internal" href="#add-all-3"><code class="docutils literal notranslate"><span class="pre">add_all/3</span></code></a></li>
 <li><a class="reference internal" href="#add-authentication-info-4"><code class="docutils literal notranslate"><span class="pre">add_authentication_info/4</span></code></a></li>
 <li><a class="reference internal" href="#add-constraint-5"><code class="docutils literal notranslate"><span class="pre">add_constraint/5</span></code></a></li>
 <li><a class="reference internal" href="#add-constraint-6"><code class="docutils literal notranslate"><span class="pre">add_constraint/6</span></code></a></li>
@@ -227,6 +228,9 @@
 <li><a class="reference internal" href="#average-2"><code class="docutils literal notranslate"><span class="pre">average/2</span></code></a></li>
 <li><a class="reference internal" href="#average-deviation-3"><code class="docutils literal notranslate"><span class="pre">average_deviation/3</span></code></a></li>
 <li><a class="reference internal" href="#backward-substitution-3"><code class="docutils literal notranslate"><span class="pre">backward_substitution/3</span></code></a></li>
+<li><a class="reference internal" href="#base-1"><code class="docutils literal notranslate"><span class="pre">base/1</span></code></a></li>
+<li><a class="reference internal" href="#base-direction-2"><code class="docutils literal notranslate"><span class="pre">base_direction/2</span></code></a></li>
+<li><a class="reference internal" href="#base-type-2"><code class="docutils literal notranslate"><span class="pre">base_type/2</span></code></a></li>
 <li><a class="reference internal" href="#basic-ack-3"><code class="docutils literal notranslate"><span class="pre">basic_ack/3</span></code></a></li>
 <li><a class="reference internal" href="#basic-cancel-3"><code class="docutils literal notranslate"><span class="pre">basic_cancel/3</span></code></a></li>
 <li><a class="reference internal" href="#basic-consume-3"><code class="docutils literal notranslate"><span class="pre">basic_consume/3</span></code></a></li>
@@ -283,6 +287,7 @@
 <li><a class="reference internal" href="#blanks-0"><code class="docutils literal notranslate"><span class="pre">blanks//0</span></code></a></li>
 <li><a class="reference internal" href="#block-size-1"><code class="docutils literal notranslate"><span class="pre">block_size/1</span></code></a></li>
 <li><a class="reference internal" href="#blocks-1"><code class="docutils literal notranslate"><span class="pre">blocks/1</span></code></a></li>
+<li><a class="reference internal" href="#bnodes-2"><code class="docutils literal notranslate"><span class="pre">bnodes/2</span></code></a></li>
 <li><a class="reference internal" href="#body-1"><code class="docutils literal notranslate"><span class="pre">body/1</span></code></a></li>
 <li><a class="reference internal" href="#body-2"><code class="docutils literal notranslate"><span class="pre">body/2</span></code></a></li>
 <li><a class="reference internal" href="#body-3"><code class="docutils literal notranslate"><span class="pre">body/3</span></code></a></li>
@@ -325,6 +330,7 @@
 <li><a class="reference internal" href="#call-with-timeout-3"><code class="docutils literal notranslate"><span class="pre">call_with_timeout/3</span></code></a></li>
 <li><a class="reference internal" href="#can-precede-3"><code class="docutils literal notranslate"><span class="pre">can_precede/3</span></code></a></li>
 <li><a class="reference internal" href="#can-precede-or-equal-3"><code class="docutils literal notranslate"><span class="pre">can_precede_or_equal/3</span></code></a></li>
+<li><a class="reference internal" href="#canonical-3"><code class="docutils literal notranslate"><span class="pre">canonical/3</span></code></a></li>
 <li><a class="reference internal" href="#canonical-bic-2"><code class="docutils literal notranslate"><span class="pre">canonical_bic/2</span></code></a></li>
 <li><a class="reference internal" href="#canonical-iban-2"><code class="docutils literal notranslate"><span class="pre">canonical_iban/2</span></code></a></li>
 <li><a class="reference internal" href="#canonical-query-2"><code class="docutils literal notranslate"><span class="pre">canonical_query/2</span></code></a></li>
@@ -495,6 +501,7 @@
 <li><a class="reference internal" href="#compact-4"><code class="docutils literal notranslate"><span class="pre">compact/4</span></code></a></li>
 <li><a class="reference internal" href="#company-2"><code class="docutils literal notranslate"><span class="pre">company/2</span></code></a></li>
 <li><a class="reference internal" href="#compare-date-time-3"><code class="docutils literal notranslate"><span class="pre">compare_date_time/3</span></code></a></li>
+<li><a class="reference internal" href="#compare-terms-3"><code class="docutils literal notranslate"><span class="pre">compare_terms/3</span></code></a></li>
 <li><a class="reference internal" href="#compatible-key-2"><code class="docutils literal notranslate"><span class="pre">compatible_key/2</span></code></a></li>
 <li><a class="reference internal" href="#compile-aux-clauses-1"><code class="docutils literal notranslate"><span class="pre">compile_aux_clauses/1</span></code></a></li>
 <li><a class="reference internal" href="#compile-predicate-heads-4"><code class="docutils literal notranslate"><span class="pre">compile_predicate_heads/4</span></code></a></li>
@@ -626,6 +633,9 @@
 <li><a class="reference internal" href="#data-2"><code class="docutils literal notranslate"><span class="pre">data/2</span></code></a></li>
 <li><a class="reference internal" href="#data-field-2"><code class="docutils literal notranslate"><span class="pre">data_field/2</span></code></a></li>
 <li><a class="reference internal" href="#data-length-2"><code class="docutils literal notranslate"><span class="pre">data_length/2</span></code></a></li>
+<li><a class="reference internal" href="#datatype-1"><code class="docutils literal notranslate"><span class="pre">datatype/1</span></code></a></li>
+<li><a class="reference internal" href="#datatype-2"><code class="docutils literal notranslate"><span class="pre">datatype/2</span></code></a></li>
+<li><a class="reference internal" href="#datatype-iri-2"><code class="docutils literal notranslate"><span class="pre">datatype_iri/2</span></code></a></li>
 <li><a class="reference internal" href="#date-4"><code class="docutils literal notranslate"><span class="pre">date/4</span></code></a></li>
 <li><a class="reference internal" href="#date-5"><code class="docutils literal notranslate"><span class="pre">date/5</span></code></a></li>
 <li><a class="reference internal" href="#date-6"><code class="docutils literal notranslate"><span class="pre">date/6</span></code></a></li>
@@ -781,6 +791,7 @@
 <li><a class="reference internal" href="#diagram-name-suffix-1"><code class="docutils literal notranslate"><span class="pre">diagram_name_suffix/1</span></code></a></li>
 <li><a class="reference internal" href="#dif-1"><code class="docutils literal notranslate"><span class="pre">dif/1</span></code></a></li>
 <li><a class="reference internal" href="#dif-2"><code class="docutils literal notranslate"><span class="pre">dif/2</span></code></a></li>
+<li><a class="reference internal" href="#difference-3"><code class="docutils literal notranslate"><span class="pre">difference/3</span></code></a></li>
 <li><a class="reference internal" href="#difference-bounds-5"><code class="docutils literal notranslate"><span class="pre">difference_bounds/5</span></code></a></li>
 <li><a class="reference internal" href="#difference-norm-3"><code class="docutils literal notranslate"><span class="pre">difference_norm/3</span></code></a></li>
 <li><a class="reference internal" href="#digest-2"><code class="docutils literal notranslate"><span class="pre">digest/2</span></code></a></li>
@@ -939,6 +950,7 @@
 <li><a class="reference internal" href="#encrypt-padded-4"><code class="docutils literal notranslate"><span class="pre">encrypt_padded/4</span></code></a></li>
 <li><a class="reference internal" href="#encrypt-padded-5"><code class="docutils literal notranslate"><span class="pre">encrypt_padded/5</span></code></a></li>
 <li><a class="reference internal" href="#encrypt-prepared-block-3"><code class="docutils literal notranslate"><span class="pre">encrypt_prepared_block/3</span></code></a></li>
+<li><a class="reference internal" href="#end-0"><code class="docutils literal notranslate"><span class="pre">end/0</span></code></a></li>
 <li><a class="reference internal" href="#ensure-2"><code class="docutils literal notranslate"><span class="pre">ensure/2</span></code></a></li>
 <li><a class="reference internal" href="#ensure-directory-1"><code class="docutils literal notranslate"><span class="pre">ensure_directory/1</span></code></a></li>
 <li><a class="reference internal" href="#ensure-file-1"><code class="docutils literal notranslate"><span class="pre">ensure_file/1</span></code></a></li>
@@ -1265,6 +1277,7 @@
 <li><a class="reference internal" href="#graph-coloring-3"><code class="docutils literal notranslate"><span class="pre">graph_coloring/3</span></code></a></li>
 <li><a class="reference internal" href="#graph-footer-5"><code class="docutils literal notranslate"><span class="pre">graph_footer/5</span></code></a></li>
 <li><a class="reference internal" href="#graph-header-5"><code class="docutils literal notranslate"><span class="pre">graph_header/5</span></code></a></li>
+<li><a class="reference internal" href="#graph-names-2"><code class="docutils literal notranslate"><span class="pre">graph_names/2</span></code></a></li>
 <li><a class="reference internal" href="#ground-1"><code class="docutils literal notranslate"><span class="pre">ground/1</span></code></a></li>
 <li><a class="reference internal" href="#ground-track-5"><code class="docutils literal notranslate"><span class="pre">ground_track/5</span></code></a></li>
 <li><a class="reference internal" href="#ground-track-6"><code class="docutils literal notranslate"><span class="pre">ground_track/6</span></code></a></li>
@@ -1455,6 +1468,7 @@
 <li><a class="reference internal" href="#invoke-2"><code class="docutils literal notranslate"><span class="pre">invoke/2</span></code></a></li>
 <li><a class="reference internal" href="#ipv4-1"><code class="docutils literal notranslate"><span class="pre">ipv4//1</span></code></a></li>
 <li><a class="reference internal" href="#ipv6-1"><code class="docutils literal notranslate"><span class="pre">ipv6//1</span></code></a></li>
+<li><a class="reference internal" href="#iri-2"><code class="docutils literal notranslate"><span class="pre">iri/2</span></code></a></li>
 <li><a class="reference internal" href="#is-absolute-file-name-1"><code class="docutils literal notranslate"><span class="pre">is_absolute_file_name/1</span></code></a></li>
 <li><a class="reference internal" href="#is-acyclic-1"><code class="docutils literal notranslate"><span class="pre">is_acyclic/1</span></code></a></li>
 <li><a class="reference internal" href="#is-alpha-1"><code class="docutils literal notranslate"><span class="pre">is_alpha/1</span></code></a></li>
@@ -1463,6 +1477,7 @@
 <li><a class="reference internal" href="#is-batch-1"><code class="docutils literal notranslate"><span class="pre">is_batch/1</span></code></a></li>
 <li><a class="reference internal" href="#is-bin-digit-1"><code class="docutils literal notranslate"><span class="pre">is_bin_digit/1</span></code></a></li>
 <li><a class="reference internal" href="#is-bipartite-1"><code class="docutils literal notranslate"><span class="pre">is_bipartite/1</span></code></a></li>
+<li><a class="reference internal" href="#is-bnode-1"><code class="docutils literal notranslate"><span class="pre">is_bnode/1</span></code></a></li>
 <li><a class="reference internal" href="#is-body-1"><code class="docutils literal notranslate"><span class="pre">is_body/1</span></code></a></li>
 <li><a class="reference internal" href="#is-boosted-request-1"><code class="docutils literal notranslate"><span class="pre">is_boosted_request/1</span></code></a></li>
 <li><a class="reference internal" href="#is-clockwise-polygon-1"><code class="docutils literal notranslate"><span class="pre">is_clockwise_polygon/1</span></code></a></li>
@@ -1482,8 +1497,10 @@
 <li><a class="reference internal" href="#is-history-restore-request-1"><code class="docutils literal notranslate"><span class="pre">is_history_restore_request/1</span></code></a></li>
 <li><a class="reference internal" href="#is-htmx-request-1"><code class="docutils literal notranslate"><span class="pre">is_htmx_request/1</span></code></a></li>
 <li><a class="reference internal" href="#is-invalid-0"><code class="docutils literal notranslate"><span class="pre">is_invalid/0</span></code></a></li>
+<li><a class="reference internal" href="#is-iri-1"><code class="docutils literal notranslate"><span class="pre">is_iri/1</span></code></a></li>
 <li><a class="reference internal" href="#is-layout-1"><code class="docutils literal notranslate"><span class="pre">is_layout/1</span></code></a></li>
 <li><a class="reference internal" href="#is-letter-1"><code class="docutils literal notranslate"><span class="pre">is_letter/1</span></code></a></li>
+<li><a class="reference internal" href="#is-literal-1"><code class="docutils literal notranslate"><span class="pre">is_literal/1</span></code></a></li>
 <li><a class="reference internal" href="#is-lower-case-1"><code class="docutils literal notranslate"><span class="pre">is_lower_case/1</span></code></a></li>
 <li><a class="reference internal" href="#is-message-1"><code class="docutils literal notranslate"><span class="pre">is_message/1</span></code></a></li>
 <li><a class="reference internal" href="#is-newline-1"><code class="docutils literal notranslate"><span class="pre">is_newline/1</span></code></a></li>
@@ -1505,7 +1522,9 @@
 <li><a class="reference internal" href="#is-stop-word-1"><code class="docutils literal notranslate"><span class="pre">is_stop_word/1</span></code></a></li>
 <li><a class="reference internal" href="#is-subsequence-of-2"><code class="docutils literal notranslate"><span class="pre">is_subsequence_of/2</span></code></a></li>
 <li><a class="reference internal" href="#is-suffix-of-2"><code class="docutils literal notranslate"><span class="pre">is_suffix_of/2</span></code></a></li>
+<li><a class="reference internal" href="#is-term-1"><code class="docutils literal notranslate"><span class="pre">is_term/1</span></code></a></li>
 <li><a class="reference internal" href="#is-tree-1"><code class="docutils literal notranslate"><span class="pre">is_tree/1</span></code></a></li>
+<li><a class="reference internal" href="#is-triple-term-1"><code class="docutils literal notranslate"><span class="pre">is_triple_term/1</span></code></a></li>
 <li><a class="reference internal" href="#is-true-1"><code class="docutils literal notranslate"><span class="pre">is_true/1</span></code></a></li>
 <li><a class="reference internal" href="#is-unexpected-0"><code class="docutils literal notranslate"><span class="pre">is_unexpected/0</span></code></a></li>
 <li><a class="reference internal" href="#is-upper-case-1"><code class="docutils literal notranslate"><span class="pre">is_upper_case/1</span></code></a></li>
@@ -1574,6 +1593,7 @@
 <li><a class="reference internal" href="#language-group-2"><code class="docutils literal notranslate"><span class="pre">language_group/2</span></code></a></li>
 <li><a class="reference internal" href="#language-object-2"><code class="docutils literal notranslate"><span class="pre">language_object/2</span></code></a></li>
 <li><a class="reference internal" href="#language-scripts-2"><code class="docutils literal notranslate"><span class="pre">language_scripts/2</span></code></a></li>
+<li><a class="reference internal" href="#language-tag-2"><code class="docutils literal notranslate"><span class="pre">language_tag/2</span></code></a></li>
 <li><a class="reference internal" href="#last-2"><code class="docutils literal notranslate"><span class="pre">last/2</span></code></a></li>
 <li><a class="reference internal" href="#latest-3"><code class="docutils literal notranslate"><span class="pre">latest/3</span></code></a></li>
 <li><a class="reference internal" href="#leaf-1"><code class="docutils literal notranslate"><span class="pre">leaf/1</span></code></a></li>
@@ -1607,6 +1627,8 @@
 <li><a class="reference internal" href="#lemmas-3"><code class="docutils literal notranslate"><span class="pre">lemmas/3</span></code></a></li>
 <li><a class="reference internal" href="#length-2"><code class="docutils literal notranslate"><span class="pre">length/2</span></code></a></li>
 <li><a class="reference internal" href="#levenshtein-3"><code class="docutils literal notranslate"><span class="pre">levenshtein/3</span></code></a></li>
+<li><a class="reference internal" href="#lexical-3"><code class="docutils literal notranslate"><span class="pre">lexical/3</span></code></a></li>
+<li><a class="reference internal" href="#lexical-form-2"><code class="docutils literal notranslate"><span class="pre">lexical_form/2</span></code></a></li>
 <li><a class="reference internal" href="#libraries-0"><code class="docutils literal notranslate"><span class="pre">libraries/0</span></code></a></li>
 <li><a class="reference internal" href="#libraries-1"><code class="docutils literal notranslate"><span class="pre">libraries/1</span></code></a></li>
 <li><a class="reference internal" href="#libraries-2"><code class="docutils literal notranslate"><span class="pre">libraries/2</span></code></a></li>
@@ -1789,6 +1811,7 @@
 <li><a class="reference internal" href="#mass-function-to-valuation-5"><code class="docutils literal notranslate"><span class="pre">mass_function_to_valuation/5</span></code></a></li>
 <li><a class="reference internal" href="#master-channel-frame-count-2"><code class="docutils literal notranslate"><span class="pre">master_channel_frame_count/2</span></code></a></li>
 <li><a class="reference internal" href="#match-1"><code class="docutils literal notranslate"><span class="pre">match/1</span></code></a></li>
+<li><a class="reference internal" href="#match-2"><code class="docutils literal notranslate"><span class="pre">match/2</span></code></a></li>
 <li><a class="reference internal" href="#materialize-0"><code class="docutils literal notranslate"><span class="pre">materialize/0</span></code></a></li>
 <li><a class="reference internal" href="#matrix-column-3"><code class="docutils literal notranslate"><span class="pre">matrix_column/3</span></code></a></li>
 <li><a class="reference internal" href="#matrix-column-means-2"><code class="docutils literal notranslate"><span class="pre">matrix_column_means/2</span></code></a></li>
@@ -1952,6 +1975,7 @@
 <li><a class="reference internal" href="#name-of-day-3"><code class="docutils literal notranslate"><span class="pre">name_of_day/3</span></code></a></li>
 <li><a class="reference internal" href="#name-of-month-3"><code class="docutils literal notranslate"><span class="pre">name_of_month/3</span></code></a></li>
 <li><a class="reference internal" href="#named-entity-2"><code class="docutils literal notranslate"><span class="pre">named_entity/2</span></code></a></li>
+<li><a class="reference internal" href="#namespace-1"><code class="docutils literal notranslate"><span class="pre">namespace/1</span></code></a></li>
 <li><a class="reference internal" href="#nan-kind-2"><code class="docutils literal notranslate"><span class="pre">nan_kind/2</span></code></a></li>
 <li><a class="reference internal" href="#nan-payload-2"><code class="docutils literal notranslate"><span class="pre">nan_payload/2</span></code></a></li>
 <li><a class="reference internal" href="#nan-representation-1"><code class="docutils literal notranslate"><span class="pre">nan_representation/1</span></code></a></li>
@@ -1970,11 +1994,18 @@
 <li><a class="reference internal" href="#new-2"><code class="docutils literal notranslate"><span class="pre">new/2</span></code></a></li>
 <li><a class="reference internal" href="#new-3"><code class="docutils literal notranslate"><span class="pre">new/3</span></code></a></li>
 <li><a class="reference internal" href="#new-4"><code class="docutils literal notranslate"><span class="pre">new/4</span></code></a></li>
+<li><a class="reference internal" href="#new-bnode-2"><code class="docutils literal notranslate"><span class="pre">new_bnode/2</span></code></a></li>
+<li><a class="reference internal" href="#new-dir-lang-literal-4"><code class="docutils literal notranslate"><span class="pre">new_dir_lang_literal/4</span></code></a></li>
 <li><a class="reference internal" href="#new-hash-state-1"><code class="docutils literal notranslate"><span class="pre">new_hash_state/1</span></code></a></li>
+<li><a class="reference internal" href="#new-iri-2"><code class="docutils literal notranslate"><span class="pre">new_iri/2</span></code></a></li>
+<li><a class="reference internal" href="#new-lang-literal-3"><code class="docutils literal notranslate"><span class="pre">new_lang_literal/3</span></code></a></li>
 <li><a class="reference internal" href="#new-line-0"><code class="docutils literal notranslate"><span class="pre">new_line//0</span></code></a></li>
 <li><a class="reference internal" href="#new-lines-0"><code class="docutils literal notranslate"><span class="pre">new_lines//0</span></code></a></li>
+<li><a class="reference internal" href="#new-literal-2"><code class="docutils literal notranslate"><span class="pre">new_literal/2</span></code></a></li>
+<li><a class="reference internal" href="#new-literal-3"><code class="docutils literal notranslate"><span class="pre">new_literal/3</span></code></a></li>
 <li><a class="reference internal" href="#new-matrix-4"><code class="docutils literal notranslate"><span class="pre">new_matrix/4</span></code></a></li>
 <li><a class="reference internal" href="#new-problem-1"><code class="docutils literal notranslate"><span class="pre">new_problem/1</span></code></a></li>
+<li><a class="reference internal" href="#new-triple-term-4"><code class="docutils literal notranslate"><span class="pre">new_triple_term/4</span></code></a></li>
 <li><a class="reference internal" href="#new-vector-3"><code class="docutils literal notranslate"><span class="pre">new_vector/3</span></code></a></li>
 <li><a class="reference internal" href="#new-vector-like-2"><code class="docutils literal notranslate"><span class="pre">new_vector_like/2</span></code></a></li>
 <li><a class="reference internal" href="#next-2"><code class="docutils literal notranslate"><span class="pre">next/2</span></code></a></li>
@@ -2090,6 +2121,7 @@
 <li><a class="reference internal" href="#objective-3"><code class="docutils literal notranslate"><span class="pre">objective/3</span></code></a></li>
 <li><a class="reference internal" href="#objective-4"><code class="docutils literal notranslate"><span class="pre">objective/4</span></code></a></li>
 <li><a class="reference internal" href="#objective-value-2"><code class="docutils literal notranslate"><span class="pre">objective_value/2</span></code></a></li>
+<li><a class="reference internal" href="#objects-2"><code class="docutils literal notranslate"><span class="pre">objects/2</span></code></a></li>
 <li><a class="reference internal" href="#observation-2"><code class="docutils literal notranslate"><span class="pre">observation/2</span></code></a></li>
 <li><a class="reference internal" href="#occurrences-2"><code class="docutils literal notranslate"><span class="pre">occurrences/2</span></code></a></li>
 <li><a class="reference internal" href="#occurrences-3"><code class="docutils literal notranslate"><span class="pre">occurrences/3</span></code></a></li>
@@ -2233,6 +2265,7 @@
 <li><a class="reference internal" href="#parse-response-2"><code class="docutils literal notranslate"><span class="pre">parse_response/2</span></code></a></li>
 <li><a class="reference internal" href="#parse-set-cookie-4"><code class="docutils literal notranslate"><span class="pre">parse_set_cookie/4</span></code></a></li>
 <li><a class="reference internal" href="#parse-status-line-2"><code class="docutils literal notranslate"><span class="pre">parse_status_line/2</span></code></a></li>
+<li><a class="reference internal" href="#parse-to-3"><code class="docutils literal notranslate"><span class="pre">parse_to/3</span></code></a></li>
 <li><a class="reference internal" href="#part-4"><code class="docutils literal notranslate"><span class="pre">part/4</span></code></a></li>
 <li><a class="reference internal" href="#part-body-2"><code class="docutils literal notranslate"><span class="pre">part_body/2</span></code></a></li>
 <li><a class="reference internal" href="#part-headers-2"><code class="docutils literal notranslate"><span class="pre">part_headers/2</span></code></a></li>
@@ -2468,6 +2501,7 @@
 <li><a class="reference internal" href="#put-object-6"><code class="docutils literal notranslate"><span class="pre">put_object/6</span></code></a></li>
 <li><a class="reference internal" href="#put-object-7"><code class="docutils literal notranslate"><span class="pre">put_object/7</span></code></a></li>
 <li><a class="reference internal" href="#qr-decomposition-3"><code class="docutils literal notranslate"><span class="pre">qr_decomposition/3</span></code></a></li>
+<li><a class="reference internal" href="#quads-2"><code class="docutils literal notranslate"><span class="pre">quads/2</span></code></a></li>
 <li><a class="reference internal" href="#quartiles-4"><code class="docutils literal notranslate"><span class="pre">quartiles/4</span></code></a></li>
 <li><a class="reference internal" href="#query-1"><code class="docutils literal notranslate"><span class="pre">query/1</span></code></a></li>
 <li><a class="reference internal" href="#query-2"><code class="docutils literal notranslate"><span class="pre">query/2</span></code></a></li>
@@ -2531,6 +2565,7 @@
 <li><a class="reference internal" href="#rd-list-3"><code class="docutils literal notranslate"><span class="pre">rd_list/3</span></code></a></li>
 <li><a class="reference internal" href="#rd-noblock-1"><code class="docutils literal notranslate"><span class="pre">rd_noblock/1</span></code></a></li>
 <li><a class="reference internal" href="#rd-noblock-2"><code class="docutils literal notranslate"><span class="pre">rd_noblock/2</span></code></a></li>
+<li><a class="reference internal" href="#rdf-version-2"><code class="docutils literal notranslate"><span class="pre">rdf_version/2</span></code></a></li>
 <li><a class="reference internal" href="#rdirectories-1"><code class="docutils literal notranslate"><span class="pre">rdirectories/1</span></code></a></li>
 <li><a class="reference internal" href="#rdirectories-2"><code class="docutils literal notranslate"><span class="pre">rdirectories/2</span></code></a></li>
 <li><a class="reference internal" href="#rdirectory-1"><code class="docutils literal notranslate"><span class="pre">rdirectory/1</span></code></a></li>
@@ -2634,10 +2669,12 @@
 <li><a class="reference internal" href="#remote-3"><code class="docutils literal notranslate"><span class="pre">remote/3</span></code></a></li>
 <li><a class="reference internal" href="#remove-3"><code class="docutils literal notranslate"><span class="pre">remove/3</span></code></a></li>
 <li><a class="reference internal" href="#removedependent-1"><code class="docutils literal notranslate"><span class="pre">removeDependent/1</span></code></a></li>
+<li><a class="reference internal" href="#remove-all-3"><code class="docutils literal notranslate"><span class="pre">remove_all/3</span></code></a></li>
 <li><a class="reference internal" href="#remove-catalog-3"><code class="docutils literal notranslate"><span class="pre">remove_catalog/3</span></code></a></li>
 <li><a class="reference internal" href="#remove-constraints-3"><code class="docutils literal notranslate"><span class="pre">remove_constraints/3</span></code></a></li>
 <li><a class="reference internal" href="#remove-diacritics-2"><code class="docutils literal notranslate"><span class="pre">remove_diacritics/2</span></code></a></li>
 <li><a class="reference internal" href="#remove-duplicates-2"><code class="docutils literal notranslate"><span class="pre">remove_duplicates/2</span></code></a></li>
+<li><a class="reference internal" href="#remove-graph-3"><code class="docutils literal notranslate"><span class="pre">remove_graph/3</span></code></a></li>
 <li><a class="reference internal" href="#remove-ratings-3"><code class="docutils literal notranslate"><span class="pre">remove_ratings/3</span></code></a></li>
 <li><a class="reference internal" href="#remove-rule-1"><code class="docutils literal notranslate"><span class="pre">remove_rule/1</span></code></a></li>
 <li><a class="reference internal" href="#remove-time-points-3"><code class="docutils literal notranslate"><span class="pre">remove_time_points/3</span></code></a></li>
@@ -3035,6 +3072,7 @@
 <li><a class="reference internal" href="#started-by-2"><code class="docutils literal notranslate"><span class="pre">started_by/2</span></code></a></li>
 <li><a class="reference internal" href="#starts-2"><code class="docutils literal notranslate"><span class="pre">starts/2</span></code></a></li>
 <li><a class="reference internal" href="#state-energy-2"><code class="docutils literal notranslate"><span class="pre">state_energy/2</span></code></a></li>
+<li><a class="reference internal" href="#statement-1"><code class="docutils literal notranslate"><span class="pre">statement/1</span></code></a></li>
 <li><a class="reference internal" href="#statistics-2"><code class="docutils literal notranslate"><span class="pre">statistics/2</span></code></a></li>
 <li><a class="reference internal" href="#stats-1"><code class="docutils literal notranslate"><span class="pre">stats/1</span></code></a></li>
 <li><a class="reference internal" href="#stats-2"><code class="docutils literal notranslate"><span class="pre">stats/2</span></code></a></li>
@@ -3080,6 +3118,7 @@
 <li><a class="reference internal" href="#subclasses-1"><code class="docutils literal notranslate"><span class="pre">subclasses/1</span></code></a></li>
 <li><a class="reference internal" href="#subdivision-4"><code class="docutils literal notranslate"><span class="pre">subdivision/4</span></code></a></li>
 <li><a class="reference internal" href="#subfactorial-2"><code class="docutils literal notranslate"><span class="pre">subfactorial/2</span></code></a></li>
+<li><a class="reference internal" href="#subjects-2"><code class="docutils literal notranslate"><span class="pre">subjects/2</span></code></a></li>
 <li><a class="reference internal" href="#sublist-2"><code class="docutils literal notranslate"><span class="pre">sublist/2</span></code></a></li>
 <li><a class="reference internal" href="#submilliseconds-2"><code class="docutils literal notranslate"><span class="pre">submilliseconds/2</span></code></a></li>
 <li><a class="reference internal" href="#subscribe-4"><code class="docutils literal notranslate"><span class="pre">subscribe/4</span></code></a></li>
@@ -3133,6 +3172,7 @@
 <li><a class="reference internal" href="#symmetric-eigen-partial-7"><code class="docutils literal notranslate"><span class="pre">symmetric_eigen_partial/7</span></code></a></li>
 <li><a class="reference internal" href="#symmetric-key-bytes-2"><code class="docutils literal notranslate"><span class="pre">symmetric_key_bytes/2</span></code></a></li>
 <li><a class="reference internal" href="#synchronization-flag-2"><code class="docutils literal notranslate"><span class="pre">synchronization_flag/2</span></code></a></li>
+<li><a class="reference internal" href="#syntax-1"><code class="docutils literal notranslate"><span class="pre">syntax/1</span></code></a></li>
 <li><a class="reference internal" href="#szs-class-2"><code class="docutils literal notranslate"><span class="pre">szs_class/2</span></code></a></li>
 <li><a class="reference internal" href="#szs-status-3"><code class="docutils literal notranslate"><span class="pre">szs_status/3</span></code></a></li>
 <li><a class="reference internal" href="#t-4"><code class="docutils literal notranslate"><span class="pre">t/4</span></code></a></li>
@@ -3175,6 +3215,7 @@
 <li><a class="reference internal" href="#term-2"><code class="docutils literal notranslate"><span class="pre">term/2</span></code></a></li>
 <li><a class="reference internal" href="#term-4"><code class="docutils literal notranslate"><span class="pre">term/4</span></code></a></li>
 <li><a class="reference internal" href="#term-expansion-2"><code class="docutils literal notranslate"><span class="pre">term_expansion/2</span></code></a></li>
+<li><a class="reference internal" href="#term-type-2"><code class="docutils literal notranslate"><span class="pre">term_type/2</span></code></a></li>
 <li><a class="reference internal" href="#termination-3"><code class="docutils literal notranslate"><span class="pre">termination/3</span></code></a></li>
 <li><a class="reference internal" href="#terms-to-array-2"><code class="docutils literal notranslate"><span class="pre">terms_to_array/2</span></code></a></li>
 <li><a class="reference internal" href="#test-1"><code class="docutils literal notranslate"><span class="pre">test/1</span></code></a></li>
@@ -3250,6 +3291,8 @@
 <li><a class="reference internal" href="#trim-right-2"><code class="docutils literal notranslate"><span class="pre">trim_right/2</span></code></a></li>
 <li><a class="reference internal" href="#trim-right-3"><code class="docutils literal notranslate"><span class="pre">trim_right/3</span></code></a></li>
 <li><a class="reference internal" href="#trimmed-mean-3"><code class="docutils literal notranslate"><span class="pre">trimmed_mean/3</span></code></a></li>
+<li><a class="reference internal" href="#triples-2"><code class="docutils literal notranslate"><span class="pre">triples/2</span></code></a></li>
+<li><a class="reference internal" href="#triples-3"><code class="docutils literal notranslate"><span class="pre">triples/3</span></code></a></li>
 <li><a class="reference internal" href="#true-1"><code class="docutils literal notranslate"><span class="pre">true/1</span></code></a></li>
 <li><a class="reference internal" href="#try-add-constraints-4"><code class="docutils literal notranslate"><span class="pre">try_add_constraints/4</span></code></a></li>
 <li><a class="reference internal" href="#tt-minus-tai-2"><code class="docutils literal notranslate"><span class="pre">tt_minus_tai/2</span></code></a></li>
@@ -3463,7 +3506,10 @@
 <li><a class="reference internal" href="#weighted-1"><code class="docutils literal notranslate"><span class="pre">weighted/1</span></code></a></li>
 <li><a class="reference internal" href="#weighted-mean-3"><code class="docutils literal notranslate"><span class="pre">weighted_mean/3</span></code></a></li>
 <li><a class="reference internal" href="#welcome-0"><code class="docutils literal notranslate"><span class="pre">welcome/0</span></code></a></li>
+<li><a class="reference internal" href="#well-formed-quad-1"><code class="docutils literal notranslate"><span class="pre">well_formed_quad/1</span></code></a></li>
+<li><a class="reference internal" href="#well-formed-triple-1"><code class="docutils literal notranslate"><span class="pre">well_formed_triple/1</span></code></a></li>
 <li><a class="reference internal" href="#well-known-url-2"><code class="docutils literal notranslate"><span class="pre">well_known_url/2</span></code></a></li>
+<li><a class="reference internal" href="#well-typed-literal-1"><code class="docutils literal notranslate"><span class="pre">well_typed_literal/1</span></code></a></li>
 <li><a class="reference internal" href="#when-2"><code class="docutils literal notranslate"><span class="pre">when/2</span></code></a></li>
 <li><a class="reference internal" href="#whiledo-2"><code class="docutils literal notranslate"><span class="pre">whiledo/2</span></code></a></li>
 <li><a class="reference internal" href="#white-space-0"><code class="docutils literal notranslate"><span class="pre">white_space//0</span></code></a></li>
@@ -3754,6 +3800,8 @@
 <h2><code class="docutils literal notranslate"><span class="pre">add/3</span></code><a class="headerlink" href="#add-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="difflist_0.html#difflist-0-add-3"><span class="std std-ref">difflist</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-add-3"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-add-3"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="registries_0.html#registries-0-add-3"><span class="std std-ref">registries</span></a></p></li>
 </ul>
 </section>
@@ -3791,6 +3839,13 @@
 <h2><code class="docutils literal notranslate"><span class="pre">addDependent/1</span></code><a class="headerlink" href="#adddependent-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="subject_0.html#subject-0-adddependent-1"><span class="std std-ref">subject</span></a></p></li>
+</ul>
+</section>
+<section id="add-all-3">
+<h2><code class="docutils literal notranslate"><span class="pre">add_all/3</span></code><a class="headerlink" href="#add-all-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-add-all-3"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-add-all-3"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="add-authentication-info-4">
@@ -4588,6 +4643,24 @@
 <li><p><a class="reference internal" href="linear_algebra_protocol_0.html#linear-algebra-protocol-0-backward-substitution-3"><span class="std std-ref">linear_algebra_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="base-1">
+<h2><code class="docutils literal notranslate"><span class="pre">base/1</span></code><a class="headerlink" href="#base-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-base-1"><span class="std std-ref">rdf_handler_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="base-direction-2">
+<h2><code class="docutils literal notranslate"><span class="pre">base_direction/2</span></code><a class="headerlink" href="#base-direction-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-base-direction-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="base-type-2">
+<h2><code class="docutils literal notranslate"><span class="pre">base_type/2</span></code><a class="headerlink" href="#base-type-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-base-type-2"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
 <section id="basic-ack-3">
 <h2><code class="docutils literal notranslate"><span class="pre">basic_ack/3</span></code><a class="headerlink" href="#basic-ack-3" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -4743,6 +4816,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">begin/0</span></code><a class="headerlink" href="#begin-0" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="datalog_protocol_0.html#datalog-protocol-0-begin-0"><span class="std std-ref">datalog_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-begin-0"><span class="std std-ref">rdf_handler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="begin-3">
@@ -4927,6 +5001,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">blocks/1</span></code><a class="headerlink" href="#blocks-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="conditional_target_protocol_0.html#conditional-target-protocol-0-blocks-1"><span class="std std-ref">conditional_target_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="bnodes-2">
+<h2><code class="docutils literal notranslate"><span class="pre">bnodes/2</span></code><a class="headerlink" href="#bnodes-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-bnodes-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="body-1">
@@ -5182,6 +5262,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">can_precede_or_equal/3</span></code><a class="headerlink" href="#can-precede-or-equal-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="stn_protocol_0.html#stn-protocol-0-can-precede-or-equal-3"><span class="std std-ref">stn_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="canonical-3">
+<h2><code class="docutils literal notranslate"><span class="pre">canonical/3</span></code><a class="headerlink" href="#canonical-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-canonical-3"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="canonical-bic-2">
@@ -6244,6 +6330,12 @@
 <li><p><a class="reference internal" href="datep_0.html#datep-0-compare-date-time-3"><span class="std std-ref">datep</span></a></p></li>
 </ul>
 </section>
+<section id="compare-terms-3">
+<h2><code class="docutils literal notranslate"><span class="pre">compare_terms/3</span></code><a class="headerlink" href="#compare-terms-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-compare-terms-3"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="compatible-key-2">
 <h2><code class="docutils literal notranslate"><span class="pre">compatible_key/2</span></code><a class="headerlink" href="#compatible-key-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -6450,6 +6542,8 @@
 <h2><code class="docutils literal notranslate"><span class="pre">contains/2</span></code><a class="headerlink" href="#contains-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="interval_protocol_0.html#interval-protocol-0-contains-2"><span class="std std-ref">interval_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-contains-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-contains-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="contextual-discount-3">
@@ -7067,6 +7161,24 @@
 <h2><code class="docutils literal notranslate"><span class="pre">data_length/2</span></code><a class="headerlink" href="#data-length-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="ccsds_packets_1.html#ccsds-packets-1-data-length-2"><span class="std std-ref">ccsds_packets(SecondaryHeaderLength)</span></a></p></li>
+</ul>
+</section>
+<section id="datatype-1">
+<h2><code class="docutils literal notranslate"><span class="pre">datatype/1</span></code><a class="headerlink" href="#datatype-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-datatype-1"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="datatype-2">
+<h2><code class="docutils literal notranslate"><span class="pre">datatype/2</span></code><a class="headerlink" href="#datatype-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-datatype-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="datatype-iri-2">
+<h2><code class="docutils literal notranslate"><span class="pre">datatype_iri/2</span></code><a class="headerlink" href="#datatype-iri-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-datatype-iri-2"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="date-4">
@@ -8061,6 +8173,12 @@
 <li><p><a class="reference internal" href="dif_0.html#dif-0-dif-2"><span class="std std-ref">dif</span></a></p></li>
 </ul>
 </section>
+<section id="difference-3">
+<h2><code class="docutils literal notranslate"><span class="pre">difference/3</span></code><a class="headerlink" href="#difference-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-difference-3"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="difference-bounds-5">
 <h2><code class="docutils literal notranslate"><span class="pre">difference_bounds/5</span></code><a class="headerlink" href="#difference-bounds-5" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -8928,6 +9046,8 @@
 <li><p><a class="reference internal" href="nested_dictionary_protocol_0.html#nested-dictionary-protocol-0-empty-1"><span class="std std-ref">nested_dictionary_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="optional_0.html#optional-0-empty-1"><span class="std std-ref">optional</span></a></p></li>
 <li><p><a class="reference internal" href="queuep_0.html#queuep-0-empty-1"><span class="std std-ref">queuep</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-empty-1"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-empty-1"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="setp_0.html#setp-0-empty-1"><span class="std std-ref">setp</span></a></p></li>
 <li><p><a class="reference internal" href="trie_1.html#trie-1-empty-1"><span class="std std-ref">trie(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="varlistp_0.html#varlistp-0-empty-1"><span class="std std-ref">varlistp</span></a></p></li>
@@ -9068,6 +9188,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">encrypt_prepared_block/3</span></code><a class="headerlink" href="#encrypt-prepared-block-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="block_cipher_prepared_key_protocol_0.html#block-cipher-prepared-key-protocol-0-encrypt-prepared-block-3"><span class="std std-ref">block_cipher_prepared_key_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="end-0">
+<h2><code class="docutils literal notranslate"><span class="pre">end/0</span></code><a class="headerlink" href="#end-0" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-end-0"><span class="std std-ref">rdf_handler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="ensure-2">
@@ -11190,6 +11316,12 @@
 <li><p><a class="reference internal" href="graph_language_protocol_0.html#graph-language-protocol-0-graph-header-5"><span class="std std-ref">graph_language_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="graph-names-2">
+<h2><code class="docutils literal notranslate"><span class="pre">graph_names/2</span></code><a class="headerlink" href="#graph-names-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-graph-names-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="ground-1">
 <h2><code class="docutils literal notranslate"><span class="pre">ground/1</span></code><a class="headerlink" href="#ground-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -12359,6 +12491,12 @@
 <li><p><a class="reference internal" href="ip_grammars_1.html#ip-grammars-1-ipv6-1"><span class="std std-ref">ip_grammars(Format)</span></a></p></li>
 </ul>
 </section>
+<section id="iri-2">
+<h2><code class="docutils literal notranslate"><span class="pre">iri/2</span></code><a class="headerlink" href="#iri-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_vocabulary_protocol_0.html#rdf-vocabulary-protocol-0-iri-2"><span class="std std-ref">rdf_vocabulary_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="is-absolute-file-name-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_absolute_file_name/1</span></code><a class="headerlink" href="#is-absolute-file-name-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -12405,6 +12543,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">is_bipartite/1</span></code><a class="headerlink" href="#is-bipartite-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="graph_protocol_0.html#graph-protocol-0-is-bipartite-1"><span class="std std-ref">graph_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="is-bnode-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_bnode/1</span></code><a class="headerlink" href="#is-bnode-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-is-bnode-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="is-body-1">
@@ -12521,6 +12665,12 @@
 <li><p><a class="reference internal" href="validation_1.html#validation-1-is-invalid-0"><span class="std std-ref">validation(Validation)</span></a></p></li>
 </ul>
 </section>
+<section id="is-iri-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_iri/1</span></code><a class="headerlink" href="#is-iri-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-is-iri-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="is-layout-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_layout/1</span></code><a class="headerlink" href="#is-layout-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -12531,6 +12681,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">is_letter/1</span></code><a class="headerlink" href="#is-letter-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="characterp_0.html#characterp-0-is-letter-1"><span class="std std-ref">characterp</span></a></p></li>
+</ul>
+</section>
+<section id="is-literal-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_literal/1</span></code><a class="headerlink" href="#is-literal-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-is-literal-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="is-lower-case-1">
@@ -12661,10 +12817,22 @@
 <li><p><a class="reference internal" href="subsequences_protocol_0.html#subsequences-protocol-0-is-suffix-of-2"><span class="std std-ref">subsequences_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="is-term-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_term/1</span></code><a class="headerlink" href="#is-term-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-is-term-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="is-tree-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_tree/1</span></code><a class="headerlink" href="#is-tree-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="undirected_graph_common_0.html#undirected-graph-common-0-is-tree-1"><span class="std std-ref">undirected_graph_common</span></a></p></li>
+</ul>
+</section>
+<section id="is-triple-term-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_triple_term/1</span></code><a class="headerlink" href="#is-triple-term-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-is-triple-term-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="is-true-1">
@@ -13087,6 +13255,12 @@
 <li><p><a class="reference internal" href="language_detection_scripts_0.html#language-detection-scripts-0-language-scripts-2"><span class="std std-ref">language_detection_scripts</span></a></p></li>
 </ul>
 </section>
+<section id="language-tag-2">
+<h2><code class="docutils literal notranslate"><span class="pre">language_tag/2</span></code><a class="headerlink" href="#language-tag-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-language-tag-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="last-2">
 <h2><code class="docutils literal notranslate"><span class="pre">last/2</span></code><a class="headerlink" href="#last-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -13313,6 +13487,18 @@
 <h2><code class="docutils literal notranslate"><span class="pre">levenshtein/3</span></code><a class="headerlink" href="#levenshtein-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="string_distance_1.html#string-distance-1-levenshtein-3"><span class="std std-ref">string_distance(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="lexical-3">
+<h2><code class="docutils literal notranslate"><span class="pre">lexical/3</span></code><a class="headerlink" href="#lexical-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-lexical-3"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="lexical-form-2">
+<h2><code class="docutils literal notranslate"><span class="pre">lexical_form/2</span></code><a class="headerlink" href="#lexical-form-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-lexical-form-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="libraries-0">
@@ -14455,6 +14641,13 @@
 <li><p><a class="reference internal" href="multiplayer_ranking_dataset_protocol_0.html#multiplayer-ranking-dataset-protocol-0-match-1"><span class="std std-ref">multiplayer_ranking_dataset_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="match-2">
+<h2><code class="docutils literal notranslate"><span class="pre">match/2</span></code><a class="headerlink" href="#match-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-match-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-match-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="materialize-0">
 <h2><code class="docutils literal notranslate"><span class="pre">materialize/0</span></code><a class="headerlink" href="#materialize-0" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -14707,6 +14900,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">merge/3</span></code><a class="headerlink" href="#merge-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="heap_protocol_0.html#heap-protocol-0-merge-3"><span class="std std-ref">heap_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-merge-3"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="merged-options-2">
@@ -15459,6 +15653,12 @@
 <li><p><a class="reference internal" href="text_normalization_profile_protocol_0.html#text-normalization-profile-protocol-0-named-entity-2"><span class="std std-ref">text_normalization_profile_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="namespace-1">
+<h2><code class="docutils literal notranslate"><span class="pre">namespace/1</span></code><a class="headerlink" href="#namespace-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_vocabulary_protocol_0.html#rdf-vocabulary-protocol-0-namespace-1"><span class="std std-ref">rdf_vocabulary_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="nan-kind-2">
 <h2><code class="docutils literal notranslate"><span class="pre">nan_kind/2</span></code><a class="headerlink" href="#nan-kind-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -15554,6 +15754,8 @@
 <li><p><a class="reference internal" href="java_access_protocol_0.html#java-access-protocol-0-new-1"><span class="std std-ref">java_access_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-new-1"><span class="std std-ref">jtms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="nested_dictionary_protocol_0.html#nested-dictionary-protocol-0-new-1"><span class="std std-ref">nested_dictionary_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-new-1"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-new-1"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="ripple_down_rules_common_protocol_0.html#ripple-down-rules-common-protocol-0-new-1"><span class="std std-ref">ripple_down_rules_common_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="streamvars_0.html#streamvars-0-new-1"><span class="std std-ref">streamvars</span></a></p></li>
 <li><p><a class="reference internal" href="termp_0.html#termp-0-new-1"><span class="std std-ref">termp</span></a></p></li>
@@ -15570,6 +15772,8 @@
 <li><p><a class="reference internal" href="java_access_protocol_0.html#java-access-protocol-0-new-2"><span class="std std-ref">java_access_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="join_tree_protocol_0.html#join-tree-protocol-0-new-2"><span class="std std-ref">join_tree_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="lru_cache_protocol_0.html#lru-cache-protocol-0-new-2"><span class="std std-ref">lru_cache_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-new-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-new-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="ripple_down_rules_common_protocol_0.html#ripple-down-rules-common-protocol-0-new-2"><span class="std std-ref">ripple_down_rules_common_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="stn_protocol_0.html#stn-protocol-0-new-2"><span class="std std-ref">stn_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="streamvars_0.html#streamvars-0-new-2"><span class="std std-ref">streamvars</span></a></p></li>
@@ -15592,10 +15796,34 @@
 <li><p><a class="reference internal" href="mass_function_protocol_0.html#mass-function-protocol-0-new-4"><span class="std std-ref">mass_function_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="new-bnode-2">
+<h2><code class="docutils literal notranslate"><span class="pre">new_bnode/2</span></code><a class="headerlink" href="#new-bnode-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-new-bnode-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="new-dir-lang-literal-4">
+<h2><code class="docutils literal notranslate"><span class="pre">new_dir_lang_literal/4</span></code><a class="headerlink" href="#new-dir-lang-literal-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-new-dir-lang-literal-4"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="new-hash-state-1">
 <h2><code class="docutils literal notranslate"><span class="pre">new_hash_state/1</span></code><a class="headerlink" href="#new-hash-state-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="hash_state_protocol_0.html#hash-state-protocol-0-new-hash-state-1"><span class="std std-ref">hash_state_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="new-iri-2">
+<h2><code class="docutils literal notranslate"><span class="pre">new_iri/2</span></code><a class="headerlink" href="#new-iri-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-new-iri-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="new-lang-literal-3">
+<h2><code class="docutils literal notranslate"><span class="pre">new_lang_literal/3</span></code><a class="headerlink" href="#new-lang-literal-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-new-lang-literal-3"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="new-line-0">
@@ -15610,6 +15838,18 @@
 <li><p><a class="reference internal" href="blank_grammars_1.html#blank-grammars-1-new-lines-0"><span class="std std-ref">blank_grammars(Format)</span></a></p></li>
 </ul>
 </section>
+<section id="new-literal-2">
+<h2><code class="docutils literal notranslate"><span class="pre">new_literal/2</span></code><a class="headerlink" href="#new-literal-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-new-literal-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="new-literal-3">
+<h2><code class="docutils literal notranslate"><span class="pre">new_literal/3</span></code><a class="headerlink" href="#new-literal-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-new-literal-3"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="new-matrix-4">
 <h2><code class="docutils literal notranslate"><span class="pre">new_matrix/4</span></code><a class="headerlink" href="#new-matrix-4" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -15620,6 +15860,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">new_problem/1</span></code><a class="headerlink" href="#new-problem-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="linear_programming_protocol_0.html#linear-programming-protocol-0-new-problem-1"><span class="std std-ref">linear_programming_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="new-triple-term-4">
+<h2><code class="docutils literal notranslate"><span class="pre">new_triple_term/4</span></code><a class="headerlink" href="#new-triple-term-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-new-triple-term-4"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="new-vector-3">
@@ -16333,6 +16579,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">objective_value/2</span></code><a class="headerlink" href="#objective-value-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="linear_programming_protocol_0.html#linear-programming-protocol-0-objective-value-2"><span class="std std-ref">linear_programming_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="objects-2">
+<h2><code class="docutils literal notranslate"><span class="pre">objects/2</span></code><a class="headerlink" href="#objects-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-objects-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="observation-2">
@@ -17093,6 +17345,7 @@
 <li><p><a class="reference internal" href="nmea_protocol_0.html#nmea-protocol-0-parse-2"><span class="std std-ref">nmea_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="open_api_0.html#open-api-0-parse-2"><span class="std std-ref">open_api</span></a></p></li>
 <li><p><a class="reference internal" href="protobuf_0.html#protobuf-0-parse-2"><span class="std std-ref">protobuf</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0-parse-2"><span class="std std-ref">rdf_parser_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="tle_orbits_protocol_0.html#tle-orbits-protocol-0-parse-2"><span class="std std-ref">tle_orbits_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="toml_protocol_0.html#toml-protocol-0-parse-2"><span class="std std-ref">toml_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="toon_protocol_0.html#toon-protocol-0-parse-2"><span class="std std-ref">toon_protocol</span></a></p></li>
@@ -17112,6 +17365,7 @@
 <li><p><a class="reference internal" href="iri_1.html#iri-1-parse-3"><span class="std std-ref">iri(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="nmea_protocol_0.html#nmea-protocol-0-parse-3"><span class="std std-ref">nmea_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="protobuf_0.html#protobuf-0-parse-3"><span class="std std-ref">protobuf</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0-parse-3"><span class="std std-ref">rdf_parser_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="tptp_parser_0.html#tptp-parser-0-parse-3"><span class="std std-ref">tptp_parser</span></a></p></li>
 <li><p><a class="reference internal" href="tptp_protocol_0.html#tptp-protocol-0-parse-3"><span class="std std-ref">tptp_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="url_1.html#url-1-parse-3"><span class="std std-ref">url(Representation)</span></a></p></li>
@@ -17278,6 +17532,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">parse_status_line/2</span></code><a class="headerlink" href="#parse-status-line-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_core_0.html#http-core-0-parse-status-line-2"><span class="std std-ref">http_core</span></a></p></li>
+</ul>
+</section>
+<section id="parse-to-3">
+<h2><code class="docutils literal notranslate"><span class="pre">parse_to/3</span></code><a class="headerlink" href="#parse-to-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0-parse-to-3"><span class="std std-ref">rdf_parser_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="part-4">
@@ -17925,6 +18185,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">predicates/2</span></code><a class="headerlink" href="#predicates-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="dead_code_scanner_0.html#dead-code-scanner-0-predicates-2"><span class="std std-ref">dead_code_scanner</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-predicates-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="predicates-3">
@@ -18010,12 +18271,14 @@
 <h2><code class="docutils literal notranslate"><span class="pre">prefix/1</span></code><a class="headerlink" href="#prefix-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="packs_common_0.html#packs-common-0-prefix-1"><span class="std std-ref">packs_common</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_vocabulary_protocol_0.html#rdf-vocabulary-protocol-0-prefix-1"><span class="std std-ref">rdf_vocabulary_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="prefix-2">
 <h2><code class="docutils literal notranslate"><span class="pre">prefix/2</span></code><a class="headerlink" href="#prefix-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="listp_0.html#listp-0-prefix-2"><span class="std std-ref">listp</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-prefix-2"><span class="std std-ref">rdf_handler_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="typeid_protocol_0.html#typeid-protocol-0-prefix-2"><span class="std std-ref">typeid_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="varlistp_0.html#varlistp-0-prefix-2"><span class="std std-ref">varlistp</span></a></p></li>
 </ul>
@@ -18790,6 +19053,12 @@
 <li><p><a class="reference internal" href="linear_algebra_protocol_0.html#linear-algebra-protocol-0-qr-decomposition-3"><span class="std std-ref">linear_algebra_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="quads-2">
+<h2><code class="docutils literal notranslate"><span class="pre">quads/2</span></code><a class="headerlink" href="#quads-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-quads-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="quartiles-4">
 <h2><code class="docutils literal notranslate"><span class="pre">quartiles/4</span></code><a class="headerlink" href="#quartiles-4" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -19174,6 +19443,14 @@
 <h2><code class="docutils literal notranslate"><span class="pre">rd_noblock/2</span></code><a class="headerlink" href="#rd-noblock-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="linda_client_0.html#linda-client-0-rd-noblock-2"><span class="std std-ref">linda_client</span></a></p></li>
+</ul>
+</section>
+<section id="rdf-version-2">
+<h2><code class="docutils literal notranslate"><span class="pre">rdf_version/2</span></code><a class="headerlink" href="#rdf-version-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-rdf-version-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-rdf-version-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-rdf-version-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="rdirectories-1">
@@ -19819,12 +20096,21 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="generalized_ripple_down_rules_0.html#generalized-ripple-down-rules-0-remove-3"><span class="std std-ref">generalized_ripple_down_rules</span></a></p></li>
 <li><p><a class="reference internal" href="http_server_core_session_0.html#http-server-core-session-0-remove-3"><span class="std std-ref">http_server_core_session</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-remove-3"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-remove-3"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="removedependent-1">
 <h2><code class="docutils literal notranslate"><span class="pre">removeDependent/1</span></code><a class="headerlink" href="#removedependent-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="subject_0.html#subject-0-removedependent-1"><span class="std std-ref">subject</span></a></p></li>
+</ul>
+</section>
+<section id="remove-all-3">
+<h2><code class="docutils literal notranslate"><span class="pre">remove_all/3</span></code><a class="headerlink" href="#remove-all-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-remove-all-3"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-remove-all-3"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="remove-catalog-3">
@@ -19850,6 +20136,12 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="listp_0.html#listp-0-remove-duplicates-2"><span class="std std-ref">listp</span></a></p></li>
 <li><p><a class="reference internal" href="varlistp_0.html#varlistp-0-remove-duplicates-2"><span class="std std-ref">varlistp</span></a></p></li>
+</ul>
+</section>
+<section id="remove-graph-3">
+<h2><code class="docutils literal notranslate"><span class="pre">remove_graph/3</span></code><a class="headerlink" href="#remove-graph-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-remove-graph-3"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="remove-ratings-3">
@@ -21377,6 +21669,7 @@
 <li><p><a class="reference internal" href="max_sat_program_0.html#max-sat-program-0-serialize-2"><span class="std std-ref">max_sat_program</span></a></p></li>
 <li><p><a class="reference internal" href="minizinc_program_0.html#minizinc-program-0-serialize-2"><span class="std std-ref">minizinc_program</span></a></p></li>
 <li><p><a class="reference internal" href="problog_program_0.html#problog-program-0-serialize-2"><span class="std std-ref">problog_program</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_serializer_protocol_0.html#rdf-serializer-protocol-0-serialize-2"><span class="std std-ref">rdf_serializer_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="sat_program_0.html#sat-program-0-serialize-2"><span class="std std-ref">sat_program</span></a></p></li>
 <li><p><a class="reference internal" href="smt_program_0.html#smt-program-0-serialize-2"><span class="std std-ref">smt_program</span></a></p></li>
 <li><p><a class="reference internal" href="souffle_program_0.html#souffle-program-0-serialize-2"><span class="std std-ref">souffle_program</span></a></p></li>
@@ -21387,6 +21680,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">serialize/3</span></code><a class="headerlink" href="#serialize-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="max_sat_program_0.html#max-sat-program-0-serialize-3"><span class="std std-ref">max_sat_program</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_serializer_protocol_0.html#rdf-serializer-protocol-0-serialize-3"><span class="std std-ref">rdf_serializer_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="serialize-4">
@@ -21872,6 +22166,8 @@
 <li><p><a class="reference internal" href="dictionaryp_0.html#dictionaryp-0-size-2"><span class="std std-ref">dictionaryp</span></a></p></li>
 <li><p><a class="reference internal" href="heap_protocol_0.html#heap-protocol-0-size-2"><span class="std std-ref">heap_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="lru_cache_protocol_0.html#lru-cache-protocol-0-size-2"><span class="std std-ref">lru_cache_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-size-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-size-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="ripple_down_rules_common_protocol_0.html#ripple-down-rules-common-protocol-0-size-2"><span class="std std-ref">ripple_down_rules_common_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="setp_0.html#setp-0-size-2"><span class="std std-ref">setp</span></a></p></li>
 <li><p><a class="reference internal" href="trie_1.html#trie-1-size-2"><span class="std std-ref">trie(Representation)</span></a></p></li>
@@ -22418,6 +22714,12 @@
 <li><p><a class="reference internal" href="tabu_search_problem_protocol_0.html#tabu-search-problem-protocol-0-state-energy-2"><span class="std std-ref">tabu_search_problem_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="statement-1">
+<h2><code class="docutils literal notranslate"><span class="pre">statement/1</span></code><a class="headerlink" href="#statement-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-statement-1"><span class="std std-ref">rdf_handler_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="statistics-2">
 <h2><code class="docutils literal notranslate"><span class="pre">statistics/2</span></code><a class="headerlink" href="#statistics-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -22698,6 +23000,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">subfactorial/2</span></code><a class="headerlink" href="#subfactorial-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="natural_0.html#natural-0-subfactorial-2"><span class="std std-ref">natural</span></a></p></li>
+</ul>
+</section>
+<section id="subjects-2">
+<h2><code class="docutils literal notranslate"><span class="pre">subjects/2</span></code><a class="headerlink" href="#subjects-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-subjects-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="sublist-2">
@@ -23032,6 +23340,13 @@
 <li><p><a class="reference internal" href="ccsds_tm_frames_3.html#ccsds-tm-frames-3-synchronization-flag-2"><span class="std std-ref">ccsds_tm_frames(FrameLength,SecondaryHeaderLength,HasFECF)</span></a></p></li>
 </ul>
 </section>
+<section id="syntax-1">
+<h2><code class="docutils literal notranslate"><span class="pre">syntax/1</span></code><a class="headerlink" href="#syntax-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0-syntax-1"><span class="std std-ref">rdf_parser_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_serializer_protocol_0.html#rdf-serializer-protocol-0-syntax-1"><span class="std std-ref">rdf_serializer_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="szs-class-2">
 <h2><code class="docutils literal notranslate"><span class="pre">szs_class/2</span></code><a class="headerlink" href="#szs-class-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -23272,6 +23587,7 @@
 <section id="term-2">
 <h2><code class="docutils literal notranslate"><span class="pre">term/2</span></code><a class="headerlink" href="#term-2" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="rdf_vocabulary_protocol_0.html#rdf-vocabulary-protocol-0-term-2"><span class="std std-ref">rdf_vocabulary_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="sarif_0.html#sarif-0-term-2"><span class="std std-ref">sarif</span></a></p></li>
 </ul>
 </section>
@@ -23285,6 +23601,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">term_expansion/2</span></code><a class="headerlink" href="#term-expansion-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="expanding_0.html#expanding-0-term-expansion-2"><span class="std std-ref">expanding</span></a></p></li>
+</ul>
+</section>
+<section id="term-type-2">
+<h2><code class="docutils literal notranslate"><span class="pre">term_type/2</span></code><a class="headerlink" href="#term-type-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-term-type-2"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="termination-3">
@@ -23744,6 +24066,18 @@
 <li><p><a class="reference internal" href="statisticsp_0.html#statisticsp-0-trimmed-mean-3"><span class="std std-ref">statisticsp</span></a></p></li>
 </ul>
 </section>
+<section id="triples-2">
+<h2><code class="docutils literal notranslate"><span class="pre">triples/2</span></code><a class="headerlink" href="#triples-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-triples-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="triples-3">
+<h2><code class="docutils literal notranslate"><span class="pre">triples/3</span></code><a class="headerlink" href="#triples-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-triples-3"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="true-1">
 <h2><code class="docutils literal notranslate"><span class="pre">true/1</span></code><a class="headerlink" href="#true-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -23875,6 +24209,7 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_environment_protocol_0.html#atms-environment-protocol-0-union-3"><span class="std std-ref">atms_environment_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="interval_relation_set_protocol_0.html#interval-relation-set-protocol-0-union-3"><span class="std std-ref">interval_relation_set_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-union-3"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="setp_0.html#setp-0-union-3"><span class="std std-ref">setp</span></a></p></li>
 <li><p><a class="reference internal" href="two3tree_0.html#two3tree-0-union-3"><span class="std std-ref">two3tree</span></a></p></li>
 <li><p><a class="reference internal" href="unweighted_directed_graph_1.html#unweighted-directed-graph-1-union-3"><span class="std std-ref">unweighted_directed_graph(Dictionary)</span></a></p></li>
@@ -24217,6 +24552,7 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-valid-2"><span class="std std-ref">jtms_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="type_0.html#type-0-valid-2"><span class="std std-ref">type</span></a></p></li>
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-valid-2"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="valid-3">
@@ -24766,6 +25102,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">value/3</span></code><a class="headerlink" href="#value-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="pairs_0.html#pairs-0-value-3"><span class="std std-ref">pairs</span></a></p></li>
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-value-3"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="value-reference-2">
@@ -24943,6 +25280,7 @@
 <li><p><a class="reference internal" href="application_protocol_0.html#application-protocol-0-version-1"><span class="std std-ref">application_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="http_request_protocol_0.html#http-request-protocol-0-version-1"><span class="std std-ref">http_request_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="http_response_protocol_0.html#http-response-protocol-0-version-1"><span class="std std-ref">http_response_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-version-1"><span class="std std-ref">rdf_handler_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="version-2">
@@ -25120,10 +25458,28 @@
 <li><p><a class="reference internal" href="shell_0.html#shell-0-welcome-0"><span class="std std-ref">shell</span></a></p></li>
 </ul>
 </section>
+<section id="well-formed-quad-1">
+<h2><code class="docutils literal notranslate"><span class="pre">well_formed_quad/1</span></code><a class="headerlink" href="#well-formed-quad-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-well-formed-quad-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="well-formed-triple-1">
+<h2><code class="docutils literal notranslate"><span class="pre">well_formed_triple/1</span></code><a class="headerlink" href="#well-formed-triple-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-well-formed-triple-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="well-known-url-2">
 <h2><code class="docutils literal notranslate"><span class="pre">well_known_url/2</span></code><a class="headerlink" href="#well-known-url-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_oauth_metadata_0.html#http-oauth-metadata-0-well-known-url-2"><span class="std std-ref">http_oauth_metadata</span></a></p></li>
+</ul>
+</section>
+<section id="well-typed-literal-1">
+<h2><code class="docutils literal notranslate"><span class="pre">well_typed_literal/1</span></code><a class="headerlink" href="#well-typed-literal-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-well-typed-literal-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
 </ul>
 </section>
 <section id="when-2">

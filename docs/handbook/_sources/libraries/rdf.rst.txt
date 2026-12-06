@@ -1,0 +1,223 @@
+.. _library_rdf:
+
+``rdf``
+=======
+
+This library implements the Resource Description Framework (RDF) 1.1 and
+RDF 1.2 abstract data model terms, triples, and quads, as specified by
+the ``rdf_term_protocol`` protocol of the ``rdf_protocols`` library,
+plus objects for the standard RDF, RDF Schema, XML Schema datatypes, and
+OWL 2 vocabularies and a category with RDF types for type-checking and
+generating arbitrary terms:
+
+- ``rdf`` - term constructors, type-checking predicates, accessors, and
+  comparison
+- ``rdf_vocabulary``, ``rdfs_vocabulary``, ``xsd_vocabulary``, and
+  ``owl_vocabulary`` - vocabulary objects implementing the
+  ``rdf_vocabulary_protocol`` protocol
+- ``rdf_types`` - category adding RDF types to the ``type`` library
+  object
+
+RDF 1.2 is still a work in progress at the W3C. This library supports
+the RDF 1.2 triple terms and directional language-tagged strings and may
+be adjusted when the specifications become W3C Recommendations.
+
+API documentation
+-----------------
+
+Open the
+`../../apis/library_index.html#rdf <../../apis/library_index.html#rdf>`__
+link in a web browser.
+
+Loading
+-------
+
+To load this library, load its ``loader.lgt`` file:
+
+::
+
+   | ?- logtalk_load(rdf(loader)).
+
+The library also loads the ``rdf_protocols``, ``iri``, and
+``xsd_datatypes`` libraries.
+
+Testing
+-------
+
+To test this library, load its ``tester.lgt`` file:
+
+::
+
+   | ?- logtalk_load(rdf(tester)).
+
+Term representation
+-------------------
+
+See the ``rdf_protocols`` library documentation for the representation
+of terms, triples, and quads. In summary, IRIs, blank nodes, literals,
+and triple terms are represented by the ground terms ``iri(IRI)``,
+``bnode(Label)``, ``literal(Lexical, Datatype)``,
+``lang_literal(Lexical, Tag)``,
+``dir_lang_literal(Lexical, Tag, Direction)``, and
+``triple_term(Subject, Predicate, Object)``, with all arguments (except
+the nested terms of triple terms) represented by atoms. Triples are
+``t(Subject, Predicate, Object)`` terms and quads are
+``q(Subject, Predicate, Object, Graph)`` terms.
+
+Usage
+-----
+
+Constructing terms
+~~~~~~~~~~~~~~~~~~
+
+The constructors validate their arguments and throw standard errors when
+they are invalid:
+
+::
+
+   | ?- rdf::new_iri('http://example.org/a', Term).
+   Term = iri('http://example.org/a').
+
+   | ?- rdf::new_iri('a/b', Term).
+   ERROR: domain_error(iri, 'a/b')
+
+   | ?- rdf::new_literal('12', 'http://www.w3.org/2001/XMLSchema#integer', Term).
+   Term = literal('12', 'http://www.w3.org/2001/XMLSchema#integer').
+
+   | ?- rdf::new_lang_literal(chat, 'FR-ca', Term).
+   Term = lang_literal(chat, 'fr-ca').
+
+   | ?- rdf::new_dir_lang_literal(salam, ar, rtl, Term).
+   Term = dir_lang_literal(salam, ar, rtl).
+
+The datatype of literals created using the ``new_literal/3`` predicate
+cannot be ``rdf:langString`` or ``rdf:dirLangString``. Lexical forms are
+not checked against the datatypes by the constructors. Use the
+``well_typed_literal/1`` predicate to check literals with datatypes
+supported by the ``xsd_datatypes`` library:
+
+::
+
+   | ?- rdf::well_typed_literal(literal(abc, 'http://www.w3.org/2001/XMLSchema#integer')).
+   false.
+
+Checking terms and statements
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The type-checking predicates only check the term structure (including
+the position rules), which makes them cheap enough for validating
+statements before adding them to a graph or dataset: literals cannot be
+subjects or predicates, blank nodes cannot be predicates, and triple
+terms (RDF 1.2) can only be objects:
+
+::
+
+   | ?- rdf::well_formed_triple(t(iri('http://example.org/s'), iri('http://example.org/p'), lang_literal(hello, en))).
+   true.
+
+   | ?- rdf::well_formed_triple(t(lang_literal(hello, en), iri('http://example.org/p'), iri('http://example.org/o'))).
+   false.
+
+   | ?- rdf::well_formed_quad(q(iri('http://example.org/s'), iri('http://example.org/p'), iri('http://example.org/o'), default)).
+   true.
+
+Accessors, comparison, and RDF version
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+::
+
+   | ?- rdf::datatype(lang_literal(chat, fr), Datatype).
+   Datatype = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#langString'.
+
+   | ?- rdf::compare_terms(Order, bnode(b), iri('http://example.org/a')).
+   Order = (<).
+
+   | ?- rdf::rdf_version(t(iri(s), iri(p), triple_term(iri(a), iri(p), iri(o))), Version).
+   Version = '1.2'.
+
+The ``compare_terms/3`` predicate orders terms as follows: blank nodes,
+then IRIs, then literals, then triple terms. This order is independent
+of the term representation, unlike the standard order of terms.
+
+Vocabularies
+~~~~~~~~~~~~
+
+The vocabulary objects provide the namespace and the IRIs of the terms
+of the RDF (including the RDF 1.2 ``rdf:reifies`` property and
+``rdf:dirLangString`` datatype), RDF Schema, XML Schema datatypes, and
+OWL 2 vocabularies:
+
+::
+
+   | ?- rdf_vocabulary::iri(type, IRI).
+   IRI = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type'.
+
+   | ?- rdfs_vocabulary::term(subClassOf, Term).
+   Term = iri('http://www.w3.org/2000/01/rdf-schema#subClassOf').
+
+   | ?- xsd_vocabulary::iri(LocalName, 'http://www.w3.org/2001/XMLSchema#integer').
+   LocalName = integer.
+
+   | ?- owl_vocabulary::namespace(Namespace).
+   Namespace = 'http://www.w3.org/2002/07/owl#'.
+
+Types and arbitrary terms
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``rdf_types`` category adds the ``rdf_iri``, ``rdf_bnode``,
+``rdf_literal``, ``rdf_dir_lang_literal``, ``rdf_triple_term``,
+``rdf_term``, ``rdf_triple``, and ``rdf_quad`` types to the ``type``
+object for type-checking and for generating arbitrary terms (e.g. for
+property-based testing with ``lgtunit``):
+
+::
+
+   | ?- type::check(rdf_triple, t(iri('http://example.org/s'), iri('http://example.org/p'), bnode(b1))).
+   true.
+
+   | ?- type::arbitrary(rdf_triple, Triple).
+   Triple = t(iri('http://example.org/r123'), iri('http://example.org/r456'), bnode(b789)).
+
+The ``rdf_literal``, ``rdf_term``, ``rdf_triple``, and ``rdf_quad``
+generators only create RDF 1.1 terms. Use the ``rdf_dir_lang_literal``
+and ``rdf_triple_term`` types to generate RDF 1.2 terms.
+
+Limitations
+-----------
+
+- The type-checking predicates only check the term structure. The
+  lexical validity of IRIs, blank node labels, and language tags is only
+  checked by the constructors. Terms created without using the
+  constructors may thus contain invalid IRIs or labels.
+- IRIs must be absolute IRIs valid as per RFC 3987 (using the ``iri``
+  library). Relative IRIs must be resolved before creating IRI terms.
+- Blank node labels must be valid in both the N-Triples and Turtle
+  syntaxes. Labels containing a colon, which are valid in N-Triples
+  only, are rejected.
+- Language tags are only checked to be syntactically well-formed (a
+  sequence of letters followed by zero or more hyphen-separated
+  sequences of letters and digits). There are no checks of the subtags
+  against the IANA language subtag registry and no tag normalization
+  other than conversion to lowercase (ASCII letters only).
+- Lexical forms are never checked by the constructors against the
+  character restrictions of any syntax. Serializers are responsible for
+  escaping.
+- Literals are compared by lexical form: ``rdf`` does not compare
+  literals by value (e.g. ``1`` and ``01`` are different integer
+  literals).
+- The ``compare_terms/3`` predicate uses the standard order of atoms for
+  IRIs, labels, lexical forms, datatypes, and language tags.
+- The vocabulary objects list the terms of the W3C specifications but
+  not the container membership properties (``rdf:_1``, ``rdf:_2``, ...),
+  the RDF/XML syntax terms, and the deprecated terms.
+- The generators of arbitrary terms create IRIs and labels from a small
+  range of integers and are not intended to produce large or diverse
+  graphs.
+
+Standards
+---------
+
+- RDF 1.1 Concepts and Abstract Syntax
+- RDF 1.2 Concepts and Abstract Syntax (Candidate Recommendation)
+- RDF 1.1 N-Triples and Turtle (blank node labels)
+- RFC 3987: Internationalized Resource Identifiers (IRIs)

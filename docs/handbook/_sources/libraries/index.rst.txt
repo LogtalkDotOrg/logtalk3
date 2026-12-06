@@ -292,6 +292,8 @@ directory in the ``NOTES.md`` file.
    random_projection
    ranked_pairs
    ranking_protocols
+   rdf
+   rdf_protocols
    rank_centrality
    reader
    recommender_protocols

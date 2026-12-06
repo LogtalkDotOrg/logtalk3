@@ -1,0 +1,73 @@
+.. index:: single: rdf_vocabulary_common
+.. _rdf_vocabulary_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``rdf_vocabulary_common``
+=========================
+
+Common predicates for the RDF vocabulary objects. Vocabulary objects importing this category must define the ``prefix/1`` and ``namespace/1`` predicates and the ``local_name/1`` table with the local names of the terms of the vocabulary.
+
+| **Availability:** 
+|    ``logtalk_load(rdf(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Implements:**
+|    ``public`` :ref:`rdf_vocabulary_protocol <rdf_vocabulary_protocol/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`rdf_vocabulary_protocol/0::iri/2`  :ref:`rdf_vocabulary_protocol/0::namespace/1`  :ref:`rdf_vocabulary_protocol/0::prefix/1`  :ref:`rdf_vocabulary_protocol/0::term/2`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: local_name/1
+.. _rdf_vocabulary_common/0::local_name/1:
+
+``local_name/1``
+^^^^^^^^^^^^^^^^
+
+Table of the local names of the terms of the vocabulary.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``local_name(LocalName)``
+| **Mode and number of proofs:**
+|    ``local_name(?atom)`` - ``zero_or_more``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

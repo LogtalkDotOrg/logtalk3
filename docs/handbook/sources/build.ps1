@@ -344,6 +344,8 @@ Foreach-Object {
 (Get-Content ../../../library/rank_centrality/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rank_centrality.rst
 (Get-Content ../../../library/ranked_pairs/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/ranked_pairs.rst
 (Get-Content ../../../library/ranking_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/ranking_protocols.rst
+(Get-Content ../../../library/rdf/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf.rst
+(Get-Content ../../../library/rdf_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_protocols.rst
 (Get-Content ../../../library/reader/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/reader.rst
 (Get-Content ../../../library/recommender_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/recommender_protocols.rst
 (Get-Content ../../../library/recorded_database/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/recorded_database.rst

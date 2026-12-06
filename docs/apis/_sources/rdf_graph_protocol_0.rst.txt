@@ -1,0 +1,442 @@
+.. index:: single: rdf_graph_protocol
+.. _rdf_graph_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``rdf_graph_protocol``
+======================
+
+Immutable RDF graph protocol. A graph is a set of well-formed triples (see the ``rdf_term_protocol`` protocol). Graph representations are opaque terms that must only be accessed using the protocol predicates. Predicates that update a graph return a new graph and follow the argument order of the ``graphs`` and ``dictionaries`` libraries (the graph being updated is the first argument and the updated graph is the last argument).
+
+| **Availability:** 
+|    ``logtalk_load(rdf_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: new/1
+.. _rdf_graph_protocol/0::new/1:
+
+``new/1``
+^^^^^^^^^
+
+Creates a new empty graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(Graph)``
+| **Mode and number of proofs:**
+|    ``new(--term)`` - ``one``
+
+
+------------
+
+.. index:: new/2
+.. _rdf_graph_protocol/0::new/2:
+
+``new/2``
+^^^^^^^^^
+
+Creates a new graph from a list of triples. Duplicated triples are discarded.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(Triples,Graph)``
+| **Mode and number of proofs:**
+|    ``new(+list(compound),--term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Triples`` is a partial list or a list with an element which is not ground:
+|        ``instantiation_error``
+|    ``Triples`` is neither a partial list nor a list:
+|        ``type_error(list,Triples)``
+|    An element ``Triple`` of the ``Triples`` list is a ground term but not a well-formed triple:
+|        ``domain_error(rdf_triple,Triple)``
+
+
+------------
+
+.. index:: empty/1
+.. _rdf_graph_protocol/0::empty/1:
+
+``empty/1``
+^^^^^^^^^^^
+
+True iff the graph is empty.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``empty(Graph)``
+| **Mode and number of proofs:**
+|    ``empty(+term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: add/3
+.. _rdf_graph_protocol/0::add/3:
+
+``add/3``
+^^^^^^^^^
+
+Adds a triple to a graph. Succeeds, returning the same graph, if the triple is already in the graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``add(Graph,Triple,NewGraph)``
+| **Mode and number of proofs:**
+|    ``add(+term,+compound,--term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Triple`` is not a ground term:
+|        ``instantiation_error``
+|    ``Triple`` is a ground term but not a well-formed triple:
+|        ``domain_error(rdf_triple,Triple)``
+
+
+------------
+
+.. index:: add_all/3
+.. _rdf_graph_protocol/0::add_all/3:
+
+``add_all/3``
+^^^^^^^^^^^^^
+
+Adds a list of triples to a graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``add_all(Graph,Triples,NewGraph)``
+| **Mode and number of proofs:**
+|    ``add_all(+term,+list(compound),--term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Triples`` is a partial list or a list with an element which is not ground:
+|        ``instantiation_error``
+|    ``Triples`` is neither a partial list nor a list:
+|        ``type_error(list,Triples)``
+|    An element ``Triple`` of the ``Triples`` list is a ground term but not a well-formed triple:
+|        ``domain_error(rdf_triple,Triple)``
+
+
+------------
+
+.. index:: remove/3
+.. _rdf_graph_protocol/0::remove/3:
+
+``remove/3``
+^^^^^^^^^^^^
+
+Removes a triple from a graph. Succeeds, returning the same graph, if the triple is not in the graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove(Graph,Triple,NewGraph)``
+| **Mode and number of proofs:**
+|    ``remove(+term,+compound,--term)`` - ``one``
+
+
+------------
+
+.. index:: remove_all/3
+.. _rdf_graph_protocol/0::remove_all/3:
+
+``remove_all/3``
+^^^^^^^^^^^^^^^^
+
+Removes a list of triples from a graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove_all(Graph,Triples,NewGraph)``
+| **Mode and number of proofs:**
+|    ``remove_all(+term,+list(compound),--term)`` - ``one``
+
+
+------------
+
+.. index:: contains/2
+.. _rdf_graph_protocol/0::contains/2:
+
+``contains/2``
+^^^^^^^^^^^^^^
+
+True iff the (ground) triple is in the graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``contains(Graph,Triple)``
+| **Mode and number of proofs:**
+|    ``contains(+term,+compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: match/2
+.. _rdf_graph_protocol/0::match/2:
+
+``match/2``
+^^^^^^^^^^^
+
+Enumerates, by backtracking, the triples in a graph that unify with a triple pattern ``t(Subject, Predicate, Object)`` where any position (including positions inside triple terms) can be unbound. Implementations should use the bound positions to select an index. Triples are enumerated in an unspecified order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``match(Graph,Pattern)``
+| **Mode and number of proofs:**
+|    ``match(+term,?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: triples/2
+.. _rdf_graph_protocol/0::triples/2:
+
+``triples/2``
+^^^^^^^^^^^^^
+
+Returns the list of all triples in a graph sorted by the standard order of terms.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``triples(Graph,Triples)``
+| **Mode and number of proofs:**
+|    ``triples(+term,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: size/2
+.. _rdf_graph_protocol/0::size/2:
+
+``size/2``
+^^^^^^^^^^
+
+Returns the number of triples in a graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``size(Graph,Size)``
+| **Mode and number of proofs:**
+|    ``size(+term,-integer)`` - ``one``
+
+
+------------
+
+.. index:: subjects/2
+.. _rdf_graph_protocol/0::subjects/2:
+
+``subjects/2``
+^^^^^^^^^^^^^^
+
+Returns the sorted list of distinct subjects of the triples in a graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``subjects(Graph,Subjects)``
+| **Mode and number of proofs:**
+|    ``subjects(+term,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: predicates/2
+.. _rdf_graph_protocol/0::predicates/2:
+
+``predicates/2``
+^^^^^^^^^^^^^^^^
+
+Returns the sorted list of distinct predicates of the triples in a graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``predicates(Graph,Predicates)``
+| **Mode and number of proofs:**
+|    ``predicates(+term,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: objects/2
+.. _rdf_graph_protocol/0::objects/2:
+
+``objects/2``
+^^^^^^^^^^^^^
+
+Returns the sorted list of distinct objects of the triples in a graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``objects(Graph,Objects)``
+| **Mode and number of proofs:**
+|    ``objects(+term,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: bnodes/2
+.. _rdf_graph_protocol/0::bnodes/2:
+
+``bnodes/2``
+^^^^^^^^^^^^
+
+Returns the sorted list of distinct blank nodes occurring in the triples of a graph (including in triple terms).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bnodes(Graph,BNodes)``
+| **Mode and number of proofs:**
+|    ``bnodes(+term,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: union/3
+.. _rdf_graph_protocol/0::union/3:
+
+``union/3``
+^^^^^^^^^^^
+
+Returns the set union of two graphs. Blank nodes with the same label in both graphs are assumed to be the same blank node.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``union(Graph1,Graph2,Union)``
+| **Mode and number of proofs:**
+|    ``union(+term,+term,--term)`` - ``one``
+
+
+------------
+
+.. index:: merge/3
+.. _rdf_graph_protocol/0::merge/3:
+
+``merge/3``
+^^^^^^^^^^^
+
+Returns the RDF merge of two graphs: the union of the first graph with a copy of the second graph where the blank nodes that also occur in the first graph are renamed apart using fresh labels.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``merge(Graph1,Graph2,Merge)``
+| **Mode and number of proofs:**
+|    ``merge(+term,+term,--term)`` - ``one``
+
+
+------------
+
+.. index:: difference/3
+.. _rdf_graph_protocol/0::difference/3:
+
+``difference/3``
+^^^^^^^^^^^^^^^^
+
+Returns the graph with the triples of the first graph that are not in the second graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``difference(Graph1,Graph2,Difference)``
+| **Mode and number of proofs:**
+|    ``difference(+term,+term,--term)`` - ``one``
+
+
+------------
+
+.. index:: rdf_version/2
+.. _rdf_graph_protocol/0::rdf_version/2:
+
+``rdf_version/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the minimum RDF version (``'1.1'`` or ``'1.2'``) required by a graph. The result is ``'1.2'`` iff the graph contains a triple term or a directional language-tagged string.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``rdf_version(Graph,Version)``
+| **Mode and number of proofs:**
+|    ``rdf_version(+term,-atom)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_term_protocol <rdf_term_protocol/0>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0>`
+

@@ -1,0 +1,135 @@
+.. index:: single: rdf_vocabulary_protocol
+.. _rdf_vocabulary_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``rdf_vocabulary_protocol``
+===========================
+
+RDF vocabulary protocol. A vocabulary is a set of terms sharing a namespace IRI. Terms are identified by their local names, i.e. the part of the IRI following the namespace.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: prefix/1
+.. _rdf_vocabulary_protocol/0::prefix/1:
+
+``prefix/1``
+^^^^^^^^^^^^
+
+Conventional namespace prefix of the vocabulary (e.g. ``rdf`` or ``xsd``), without the colon.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``prefix(Prefix)``
+| **Mode and number of proofs:**
+|    ``prefix(?atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: namespace/1
+.. _rdf_vocabulary_protocol/0::namespace/1:
+
+``namespace/1``
+^^^^^^^^^^^^^^^
+
+Namespace IRI of the vocabulary.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``namespace(Namespace)``
+| **Mode and number of proofs:**
+|    ``namespace(?atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: iri/2
+.. _rdf_vocabulary_protocol/0::iri/2:
+
+``iri/2``
+^^^^^^^^^
+
+Relates the local name of a term of the vocabulary with its IRI. Enumerates, by backtracking, all the terms of the vocabulary when called with unbound arguments. Fails if the local name or the IRI is not a term of the vocabulary.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``iri(LocalName,IRI)``
+| **Mode and number of proofs:**
+|    ``iri(?atom,?atom)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: term/2
+.. _rdf_vocabulary_protocol/0::term/2:
+
+``term/2``
+^^^^^^^^^^
+
+Relates the local name of a term of the vocabulary with its IRI term (``iri(IRI)``). Enumerates, by backtracking, all the terms of the vocabulary when called with unbound arguments. Fails if the local name or the IRI term is not a term of the vocabulary.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``term(LocalName,Term)``
+| **Mode and number of proofs:**
+|    ``term(?atom,?compound)`` - ``zero_or_more``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_term_protocol <rdf_term_protocol/0>`
+

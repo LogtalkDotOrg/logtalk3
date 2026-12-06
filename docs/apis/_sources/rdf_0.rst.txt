@@ -1,0 +1,67 @@
+.. index:: single: rdf
+.. _rdf/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf``
+=======
+
+RDF 1.1 and RDF 1.2 terms, triples, and quads constructors, type-checking predicates, accessors, and comparison.
+
+| **Availability:** 
+|    ``logtalk_load(rdf(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`rdf_term_protocol <rdf_term_protocol/0>`
+| **Uses:**
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`rdf_vocabulary <rdf_vocabulary/0>`
+|    :ref:`type <type/0>`
+|    :ref:`xsd_datatypes(Representation) <xsd_datatypes/1>`
+|    :ref:`xsd_vocabulary <xsd_vocabulary/0>`
+
+| **Remarks:**
+
+   - Constructors: The constructors check the lexical validity of their arguments: IRIs must be valid as per RFC 3987 (using the ``iri`` library), blank node labels must be valid as per the N-Triples and Turtle ``BLANK_NODE_LABEL`` production, and language tags must be syntactically well-formed as per the N-Triples and Turtle ``LANGTAG`` production (there are no checks of the subtags against the IANA language subtag registry).
+   - Type-checking predicates: The ``is_term/1``, ``is_iri/1``, ``is_bnode/1``, ``is_literal/1``, ``is_triple_term/1``, ``well_formed_triple/1``, and ``well_formed_quad/1`` predicates only check the term structure, including the position rules (but not the lexical validity of IRIs, labels, or language tags), which makes them cheap enough to be used when updating graphs and datasets.
+   - Literals: Lexical forms are not validated against their datatypes by the constructors. Use the ``well_typed_literal/1`` predicate to check literals with datatypes supported by the ``xsd_datatypes`` library.
+   - Lowercase language tags: Language tags are converted to lowercase (ASCII letters only) by the constructors, as language tags are case-insensitive.
+   - Total order: The ``compare_terms/3`` predicate uses the standard order of atoms for IRIs, labels, lexical forms, datatypes, and language tags.
+
+| **Inherited public predicates:**
+|     :ref:`rdf_term_protocol/0::base_direction/2`  :ref:`rdf_term_protocol/0::compare_terms/3`  :ref:`rdf_term_protocol/0::datatype/2`  :ref:`rdf_term_protocol/0::is_bnode/1`  :ref:`rdf_term_protocol/0::is_iri/1`  :ref:`rdf_term_protocol/0::is_literal/1`  :ref:`rdf_term_protocol/0::is_term/1`  :ref:`rdf_term_protocol/0::is_triple_term/1`  :ref:`rdf_term_protocol/0::language_tag/2`  :ref:`rdf_term_protocol/0::lexical_form/2`  :ref:`rdf_term_protocol/0::new_bnode/2`  :ref:`rdf_term_protocol/0::new_dir_lang_literal/4`  :ref:`rdf_term_protocol/0::new_iri/2`  :ref:`rdf_term_protocol/0::new_lang_literal/3`  :ref:`rdf_term_protocol/0::new_literal/2`  :ref:`rdf_term_protocol/0::new_literal/3`  :ref:`rdf_term_protocol/0::new_triple_term/4`  :ref:`rdf_term_protocol/0::rdf_version/2`  :ref:`rdf_term_protocol/0::term_type/2`  :ref:`rdf_term_protocol/0::well_formed_quad/1`  :ref:`rdf_term_protocol/0::well_formed_triple/1`  :ref:`rdf_term_protocol/0::well_typed_literal/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

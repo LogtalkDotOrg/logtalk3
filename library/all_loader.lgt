@@ -298,6 +298,8 @@
 		wmc(loader),
 		tptp(loader),
 		iri(loader),
+		rdf_protocols(loader),
+		rdf(loader),
 		uri_template(loader),
 		url(loader),
 		sqids(loader),

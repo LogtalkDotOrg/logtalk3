@@ -3089,6 +3089,34 @@ To load any library (including developer tools, ports, and contributions), use t
    score_ranker_model_common <score_ranker_model_common_0>
    temporal_pairwise_ranking_dataset_protocol <temporal_pairwise_ranking_dataset_protocol_0>
 
+:ref:`rdf <library_rdf>`
+------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   owl_vocabulary <owl_vocabulary_0>
+   rdf <rdf_0>
+   rdf_types <rdf_types_0>
+   rdf_vocabulary <rdf_vocabulary_0>
+   rdf_vocabulary_common <rdf_vocabulary_common_0>
+   rdfs_vocabulary <rdfs_vocabulary_0>
+   xsd_vocabulary <xsd_vocabulary_0>
+
+:ref:`rdf_protocols <library_rdf_protocols>`
+--------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   rdf_dataset_protocol <rdf_dataset_protocol_0>
+   rdf_graph_protocol <rdf_graph_protocol_0>
+   rdf_handler_protocol <rdf_handler_protocol_0>
+   rdf_parser_protocol <rdf_parser_protocol_0>
+   rdf_serializer_protocol <rdf_serializer_protocol_0>
+   rdf_term_protocol <rdf_term_protocol_0>
+   rdf_vocabulary_protocol <rdf_vocabulary_protocol_0>
+
 :ref:`reader <library_reader>`
 ------------------------------
 
@@ -3987,6 +4015,14 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    xml <xml_0>
+
+:ref:`xsd_datatypes <library_xsd_datatypes>`
+--------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   xsd_datatypes(Representation) <xsd_datatypes_1>
 
 :ref:`yaml <library_yaml>`
 --------------------------

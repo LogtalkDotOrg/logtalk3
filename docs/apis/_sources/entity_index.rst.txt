@@ -127,6 +127,8 @@ Categories
       quadrature(Function) <quadrature_1>
       ranker_common <ranker_common_0>
       ranking_dataset_common <ranking_dataset_common_0>
+      rdf_types <rdf_types_0>
+      rdf_vocabulary_common <rdf_vocabulary_common_0>
       read_file <read_file_0>
       recommender_common <recommender_common_0>
       recorded_database_core <recorded_database_core_0>
@@ -274,6 +276,8 @@ Categories
    * :doc:`quadrature(Function) <quadrature_1>`
    * :doc:`ranker_common <ranker_common_0>`
    * :doc:`ranking_dataset_common <ranking_dataset_common_0>`
+   * :doc:`rdf_types <rdf_types_0>`
+   * :doc:`rdf_vocabulary_common <rdf_vocabulary_common_0>`
    * :doc:`read_file <read_file_0>`
    * :doc:`recommender_common <recommender_common_0>`
    * :doc:`recorded_database_core <recorded_database_core_0>`
@@ -946,6 +950,7 @@ Objects
       optional(Optional) <optional_1>
       os <os_0>
       otp <otp_0>
+      owl_vocabulary <owl_vocabulary_0>
       packs <packs_0>
       packs_specs_hook <packs_specs_hook_0>
       pairing_heap(Order) <pairing_heap_1>
@@ -1004,6 +1009,9 @@ Objects
       rank_centrality <rank_centrality_0>
       ranked_pairs <ranked_pairs_0>
       rbtree <rbtree_0>
+      rdf <rdf_0>
+      rdf_vocabulary <rdf_vocabulary_0>
+      rdfs_vocabulary <rdfs_vocabulary_0>
       reader <reader_0>
       recorded_database <recorded_database_0>
       redis <redis_0>
@@ -1306,6 +1314,8 @@ Objects
       xml_whatwg_entities <xml_whatwg_entities_0>
       xref_diagram <xref_diagram_0>
       xref_diagram(Format) <xref_diagram_1>
+      xsd_datatypes(Representation) <xsd_datatypes_1>
+      xsd_vocabulary <xsd_vocabulary_0>
       xunit_net_v2_output <xunit_net_v2_output_0>
       xunit_net_v2_report <xunit_net_v2_report_0>
       xunit_output <xunit_output_0>
@@ -1951,6 +1961,7 @@ Objects
    * :doc:`optional(Optional) <optional_1>`
    * :doc:`os <os_0>`
    * :doc:`otp <otp_0>`
+   * :doc:`owl_vocabulary <owl_vocabulary_0>`
    * :doc:`packs <packs_0>`
    * :doc:`packs_specs_hook <packs_specs_hook_0>`
    * :doc:`pairing_heap(Order) <pairing_heap_1>`
@@ -2009,6 +2020,9 @@ Objects
    * :doc:`rank_centrality <rank_centrality_0>`
    * :doc:`ranked_pairs <ranked_pairs_0>`
    * :doc:`rbtree <rbtree_0>`
+   * :doc:`rdf <rdf_0>`
+   * :doc:`rdf_vocabulary <rdf_vocabulary_0>`
+   * :doc:`rdfs_vocabulary <rdfs_vocabulary_0>`
    * :doc:`reader <reader_0>`
    * :doc:`recorded_database <recorded_database_0>`
    * :doc:`redis <redis_0>`
@@ -2311,6 +2325,8 @@ Objects
    * :doc:`xml_whatwg_entities <xml_whatwg_entities_0>`
    * :doc:`xref_diagram <xref_diagram_0>`
    * :doc:`xref_diagram(Format) <xref_diagram_1>`
+   * :doc:`xsd_datatypes(Representation) <xsd_datatypes_1>`
+   * :doc:`xsd_vocabulary <xsd_vocabulary_0>`
    * :doc:`xunit_net_v2_output <xunit_net_v2_output_0>`
    * :doc:`xunit_net_v2_report <xunit_net_v2_report_0>`
    * :doc:`xunit_output <xunit_output_0>`
@@ -2524,6 +2540,13 @@ Protocols
       ranker_protocol <ranker_protocol_0>
       ranking_dataset_protocol <ranking_dataset_protocol_0>
       rating_dataset_protocol <rating_dataset_protocol_0>
+      rdf_dataset_protocol <rdf_dataset_protocol_0>
+      rdf_graph_protocol <rdf_graph_protocol_0>
+      rdf_handler_protocol <rdf_handler_protocol_0>
+      rdf_parser_protocol <rdf_parser_protocol_0>
+      rdf_serializer_protocol <rdf_serializer_protocol_0>
+      rdf_term_protocol <rdf_term_protocol_0>
+      rdf_vocabulary_protocol <rdf_vocabulary_protocol_0>
       recommender_protocol <recommender_protocol_0>
       registry_protocol <registry_protocol_0>
       regression_dataset_protocol <regression_dataset_protocol_0>
@@ -2790,6 +2813,13 @@ Protocols
    * :doc:`ranker_protocol <ranker_protocol_0>`
    * :doc:`ranking_dataset_protocol <ranking_dataset_protocol_0>`
    * :doc:`rating_dataset_protocol <rating_dataset_protocol_0>`
+   * :doc:`rdf_dataset_protocol <rdf_dataset_protocol_0>`
+   * :doc:`rdf_graph_protocol <rdf_graph_protocol_0>`
+   * :doc:`rdf_handler_protocol <rdf_handler_protocol_0>`
+   * :doc:`rdf_parser_protocol <rdf_parser_protocol_0>`
+   * :doc:`rdf_serializer_protocol <rdf_serializer_protocol_0>`
+   * :doc:`rdf_term_protocol <rdf_term_protocol_0>`
+   * :doc:`rdf_vocabulary_protocol <rdf_vocabulary_protocol_0>`
    * :doc:`recommender_protocol <recommender_protocol_0>`
    * :doc:`registry_protocol <registry_protocol_0>`
    * :doc:`regression_dataset_protocol <regression_dataset_protocol_0>`

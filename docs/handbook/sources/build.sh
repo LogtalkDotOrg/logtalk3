@@ -344,6 +344,8 @@ sed '1,19d' ../../../library/random_projection/NOTES.md | pandoc -f gfm -t rst -
 sed '1,19d' ../../../library/rank_centrality/NOTES.md | pandoc -f gfm -t rst -o libraries/rank_centrality.rst
 sed '1,19d' ../../../library/ranked_pairs/NOTES.md | pandoc -f gfm -t rst -o libraries/ranked_pairs.rst
 sed '1,19d' ../../../library/ranking_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/ranking_protocols.rst
+sed '1,19d' ../../../library/rdf/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf.rst
+sed '1,19d' ../../../library/rdf_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_protocols.rst
 sed '1,19d' ../../../library/reader/NOTES.md | pandoc -f gfm -t rst -o libraries/reader.rst
 sed '1,19d' ../../../library/recommender_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/recommender_protocols.rst
 sed '1,19d' ../../../library/recorded_database/NOTES.md | pandoc -f gfm -t rst -o libraries/recorded_database.rst

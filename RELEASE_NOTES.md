@@ -87,6 +87,16 @@ lexical-to-value mapping, and canonical mapping for the datatypes commonly
 used with RDF (strings, booleans, decimals, integers, floating-point numbers,
 durations, dates and times, binary data, and URIs).
 
+* ADDED: New `rdf_protocols` library defining the protocols for RDF 1.1 and
+RDF 1.2 terms, immutable graphs and datasets, parsing event handlers, parsers,
+and serializers.
+
+* ADDED: New `rdf` library implementing RDF 1.1 and RDF 1.2 terms, triples, and
+quads (including triple terms and directional language-tagged strings) with
+validating constructors, type-checking predicates, accessors, and comparison,
+plus objects for the RDF, RDF Schema, XML Schema datatypes, and OWL 2
+vocabularies and a category adding RDF types to the `type` library object.
+
 * ADDED: Support for the MCP Events extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_event_protocol` protocol.
 

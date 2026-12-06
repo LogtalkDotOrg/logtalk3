@@ -1,0 +1,366 @@
+.. index:: single: rdf_dataset_protocol
+.. _rdf_dataset_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``rdf_dataset_protocol``
+========================
+
+Immutable RDF dataset protocol. A dataset is a default graph plus zero or more named graphs, whose names are IRI or blank node terms. Statements are quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph (see the ``rdf_term_protocol`` protocol). Dataset representations are opaque terms that must only be accessed using the protocol predicates. Predicates that update a dataset return a new dataset and follow the argument order of the ``rdf_graph_protocol`` protocol. Named graphs with no triples are not part of a dataset.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: new/1
+.. _rdf_dataset_protocol/0::new/1:
+
+``new/1``
+^^^^^^^^^
+
+Creates a new empty dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(Dataset)``
+| **Mode and number of proofs:**
+|    ``new(--term)`` - ``one``
+
+
+------------
+
+.. index:: new/2
+.. _rdf_dataset_protocol/0::new/2:
+
+``new/2``
+^^^^^^^^^
+
+Creates a new dataset from a list of quads. Duplicated quads are discarded.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new(Quads,Dataset)``
+| **Mode and number of proofs:**
+|    ``new(+list(compound),--term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Quads`` is a partial list or a list with an element which is not ground:
+|        ``instantiation_error``
+|    ``Quads`` is neither a partial list nor a list:
+|        ``type_error(list,Quads)``
+|    An element ``Quad`` of the ``Quads`` list is a ground term but not a well-formed quad:
+|        ``domain_error(rdf_quad,Quad)``
+
+
+------------
+
+.. index:: empty/1
+.. _rdf_dataset_protocol/0::empty/1:
+
+``empty/1``
+^^^^^^^^^^^
+
+True iff the dataset has no quads.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``empty(Dataset)``
+| **Mode and number of proofs:**
+|    ``empty(+term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: add/3
+.. _rdf_dataset_protocol/0::add/3:
+
+``add/3``
+^^^^^^^^^
+
+Adds a quad to a dataset. Succeeds, returning the same dataset, if the quad is already in the dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``add(Dataset,Quad,NewDataset)``
+| **Mode and number of proofs:**
+|    ``add(+term,+compound,--term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Quad`` is not a ground term:
+|        ``instantiation_error``
+|    ``Quad`` is a ground term but not a well-formed quad:
+|        ``domain_error(rdf_quad,Quad)``
+
+
+------------
+
+.. index:: add_all/3
+.. _rdf_dataset_protocol/0::add_all/3:
+
+``add_all/3``
+^^^^^^^^^^^^^
+
+Adds a list of quads to a dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``add_all(Dataset,Quads,NewDataset)``
+| **Mode and number of proofs:**
+|    ``add_all(+term,+list(compound),--term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Quads`` is a partial list or a list with an element which is not ground:
+|        ``instantiation_error``
+|    ``Quads`` is neither a partial list nor a list:
+|        ``type_error(list,Quads)``
+|    An element ``Quad`` of the ``Quads`` list is a ground term but not a well-formed quad:
+|        ``domain_error(rdf_quad,Quad)``
+
+
+------------
+
+.. index:: remove/3
+.. _rdf_dataset_protocol/0::remove/3:
+
+``remove/3``
+^^^^^^^^^^^^
+
+Removes a quad from a dataset. Succeeds, returning the same dataset, if the quad is not in the dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove(Dataset,Quad,NewDataset)``
+| **Mode and number of proofs:**
+|    ``remove(+term,+compound,--term)`` - ``one``
+
+
+------------
+
+.. index:: remove_all/3
+.. _rdf_dataset_protocol/0::remove_all/3:
+
+``remove_all/3``
+^^^^^^^^^^^^^^^^
+
+Removes a list of quads from a dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove_all(Dataset,Quads,NewDataset)``
+| **Mode and number of proofs:**
+|    ``remove_all(+term,+list(compound),--term)`` - ``one``
+
+
+------------
+
+.. index:: remove_graph/3
+.. _rdf_dataset_protocol/0::remove_graph/3:
+
+``remove_graph/3``
+^^^^^^^^^^^^^^^^^^
+
+Removes all the quads of a graph (``default`` or a graph name) from a dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove_graph(Dataset,GraphName,NewDataset)``
+| **Mode and number of proofs:**
+|    ``remove_graph(+term,+atomic,--term)`` - ``one``
+
+
+------------
+
+.. index:: contains/2
+.. _rdf_dataset_protocol/0::contains/2:
+
+``contains/2``
+^^^^^^^^^^^^^^
+
+True iff the (ground) quad is in the dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``contains(Dataset,Quad)``
+| **Mode and number of proofs:**
+|    ``contains(+term,+compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: match/2
+.. _rdf_dataset_protocol/0::match/2:
+
+``match/2``
+^^^^^^^^^^^
+
+Enumerates, by backtracking, the quads in a dataset that unify with a quad pattern ``q(Subject, Predicate, Object, Graph)`` where any position can be unbound. An unbound graph position ranges over the default graph (``default``) and all the named graphs. Quads are enumerated in an unspecified order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``match(Dataset,Pattern)``
+| **Mode and number of proofs:**
+|    ``match(+term,?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: quads/2
+.. _rdf_dataset_protocol/0::quads/2:
+
+``quads/2``
+^^^^^^^^^^^
+
+Returns the list of all quads in a dataset sorted by the standard order of terms.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``quads(Dataset,Quads)``
+| **Mode and number of proofs:**
+|    ``quads(+term,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: triples/3
+.. _rdf_dataset_protocol/0::triples/3:
+
+``triples/3``
+^^^^^^^^^^^^^
+
+Returns the sorted list of triples of a graph of a dataset (``default`` or a graph name). The list is empty when the graph is not in the dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``triples(Dataset,GraphName,Triples)``
+| **Mode and number of proofs:**
+|    ``triples(+term,+atomic,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: graph_names/2
+.. _rdf_dataset_protocol/0::graph_names/2:
+
+``graph_names/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the sorted list of the names of the named graphs in a dataset (the default graph is not included).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``graph_names(Dataset,GraphNames)``
+| **Mode and number of proofs:**
+|    ``graph_names(+term,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: size/2
+.. _rdf_dataset_protocol/0::size/2:
+
+``size/2``
+^^^^^^^^^^
+
+Returns the total number of quads in a dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``size(Dataset,Size)``
+| **Mode and number of proofs:**
+|    ``size(+term,-integer)`` - ``one``
+
+
+------------
+
+.. index:: rdf_version/2
+.. _rdf_dataset_protocol/0::rdf_version/2:
+
+``rdf_version/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the minimum RDF version (``'1.1'`` or ``'1.2'``) required by a dataset. The result is ``'1.2'`` iff the dataset contains a triple term or a directional language-tagged string.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``rdf_version(Dataset,Version)``
+| **Mode and number of proofs:**
+|    ``rdf_version(+term,-atom)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_term_protocol <rdf_term_protocol/0>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0>`
+

@@ -1,0 +1,553 @@
+.. index:: single: rdf_term_protocol
+.. _rdf_term_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``rdf_term_protocol``
+=====================
+
+RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, lexical forms, datatype IRIs, and language tags represented by atoms: ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: new_iri/2
+.. _rdf_term_protocol/0::new_iri/2:
+
+``new_iri/2``
+^^^^^^^^^^^^^
+
+Constructs an IRI term from an atom. The atom must be a valid IRI.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new_iri(IRI,Term)``
+| **Mode and number of proofs:**
+|    ``new_iri(+atom,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``IRI`` is a variable:
+|        ``instantiation_error``
+|    ``IRI`` is neither a variable nor an atom:
+|        ``type_error(atom,IRI)``
+|    ``IRI`` is an atom but not a valid IRI:
+|        ``domain_error(iri,IRI)``
+
+
+------------
+
+.. index:: new_bnode/2
+.. _rdf_term_protocol/0::new_bnode/2:
+
+``new_bnode/2``
+^^^^^^^^^^^^^^^
+
+Constructs a blank node term from a label. The label must be valid in both the N-Triples and Turtle syntaxes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new_bnode(Label,Term)``
+| **Mode and number of proofs:**
+|    ``new_bnode(+atom,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Label`` is a variable:
+|        ``instantiation_error``
+|    ``Label`` is neither a variable nor an atom:
+|        ``type_error(atom,Label)``
+|    ``Label`` is an atom but not a valid blank node label:
+|        ``domain_error(bnode_label,Label)``
+
+
+------------
+
+.. index:: new_literal/2
+.. _rdf_term_protocol/0::new_literal/2:
+
+``new_literal/2``
+^^^^^^^^^^^^^^^^^
+
+Constructs a simple literal term, i.e. a literal with the ``xsd:string`` datatype, from a lexical form.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new_literal(Lexical,Term)``
+| **Mode and number of proofs:**
+|    ``new_literal(+atom,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Lexical`` is a variable:
+|        ``instantiation_error``
+|    ``Lexical`` is neither a variable nor an atom:
+|        ``type_error(atom,Lexical)``
+
+
+------------
+
+.. index:: new_literal/3
+.. _rdf_term_protocol/0::new_literal/3:
+
+``new_literal/3``
+^^^^^^^^^^^^^^^^^
+
+Constructs a typed literal term from a lexical form and a datatype IRI. The datatype cannot be ``rdf:langString`` or ``rdf:dirLangString``. Lexical forms are not checked against the datatype lexical space. Use the ``well_typed_literal/1`` predicate to check literals.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new_literal(Lexical,Datatype,Term)``
+| **Mode and number of proofs:**
+|    ``new_literal(+atom,+atom,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Lexical`` is a variable:
+|        ``instantiation_error``
+|    ``Datatype`` is a variable:
+|        ``instantiation_error``
+|    ``Lexical`` is neither a variable nor an atom:
+|        ``type_error(atom,Lexical)``
+|    ``Datatype`` is neither a variable nor an atom:
+|        ``type_error(atom,Datatype)``
+|    ``Datatype`` is an atom but not a valid IRI:
+|        ``domain_error(iri,Datatype)``
+|    ``Datatype`` is an atom but not a valid literal datatype:
+|        ``domain_error(literal_datatype,Datatype)``
+
+
+------------
+
+.. index:: new_lang_literal/3
+.. _rdf_term_protocol/0::new_lang_literal/3:
+
+``new_lang_literal/3``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Constructs a language-tagged string literal term from a lexical form and a language tag. The language tag must be syntactically well-formed and is converted to lowercase.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new_lang_literal(Lexical,Tag,Term)``
+| **Mode and number of proofs:**
+|    ``new_lang_literal(+atom,+atom,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Lexical`` is a variable:
+|        ``instantiation_error``
+|    ``Tag`` is a variable:
+|        ``instantiation_error``
+|    ``Lexical`` is neither a variable nor an atom:
+|        ``type_error(atom,Lexical)``
+|    ``Tag`` is neither a variable nor an atom:
+|        ``type_error(atom,Tag)``
+|    ``Tag`` is an atom but not a well-formed language tag:
+|        ``domain_error(language_tag,Tag)``
+
+
+------------
+
+.. index:: new_dir_lang_literal/4
+.. _rdf_term_protocol/0::new_dir_lang_literal/4:
+
+``new_dir_lang_literal/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Constructs a directional language-tagged string literal term (RDF 1.2) from a lexical form, a language tag, and a base direction (``ltr`` or ``rtl``). The language tag must be syntactically well-formed and is converted to lowercase.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new_dir_lang_literal(Lexical,Tag,Direction,Term)``
+| **Mode and number of proofs:**
+|    ``new_dir_lang_literal(+atom,+atom,+atom,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Lexical`` is a variable:
+|        ``instantiation_error``
+|    ``Tag`` is a variable:
+|        ``instantiation_error``
+|    ``Direction`` is a variable:
+|        ``instantiation_error``
+|    ``Lexical`` is neither a variable nor an atom:
+|        ``type_error(atom,Lexical)``
+|    ``Tag`` is neither a variable nor an atom:
+|        ``type_error(atom,Tag)``
+|    ``Direction`` is neither a variable nor an atom:
+|        ``type_error(atom,Direction)``
+|    ``Tag`` is an atom but not a well-formed language tag:
+|        ``domain_error(language_tag,Tag)``
+|    ``Direction`` is an atom but not a valid base direction:
+|        ``domain_error(base_direction,Direction)``
+
+
+------------
+
+.. index:: new_triple_term/4
+.. _rdf_term_protocol/0::new_triple_term/4:
+
+``new_triple_term/4``
+^^^^^^^^^^^^^^^^^^^^^
+
+Constructs a triple term (RDF 1.2) from a subject, a predicate, and an object. The arguments must form a well-formed triple.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new_triple_term(Subject,Predicate,Object,Term)``
+| **Mode and number of proofs:**
+|    ``new_triple_term(+compound,+compound,+compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Subject`` is not a ground term:
+|        ``instantiation_error``
+|    ``Predicate`` is not a ground term:
+|        ``instantiation_error``
+|    ``Object`` is not a ground term:
+|        ``instantiation_error``
+|    ``Subject``, ``Predicate``, and ``Object`` are ground terms but do not form a well-formed triple:
+|        ``domain_error(rdf_triple,t(Subject,Predicate,Object))``
+
+
+------------
+
+.. index:: is_term/1
+.. _rdf_term_protocol/0::is_term/1:
+
+``is_term/1``
+^^^^^^^^^^^^^
+
+True iff the argument is a well-formed RDF term (a nested triple term must be a well-formed triple). Only the term structure is checked; the lexical validity of IRIs, blank node labels, and language tags is checked by the constructors.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_term(Term)``
+| **Mode and number of proofs:**
+|    ``is_term(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_iri/1
+.. _rdf_term_protocol/0::is_iri/1:
+
+``is_iri/1``
+^^^^^^^^^^^^
+
+True iff the argument is a well-formed IRI term, i.e. ``iri(IRI)`` where ``IRI`` is an atom. The atom is not checked for lexical validity.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_iri(Term)``
+| **Mode and number of proofs:**
+|    ``is_iri(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_bnode/1
+.. _rdf_term_protocol/0::is_bnode/1:
+
+``is_bnode/1``
+^^^^^^^^^^^^^^
+
+True iff the argument is a well-formed blank node term, i.e. ``bnode(Label)`` where ``Label`` is an atom. The atom is not checked for lexical validity.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_bnode(Term)``
+| **Mode and number of proofs:**
+|    ``is_bnode(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_literal/1
+.. _rdf_term_protocol/0::is_literal/1:
+
+``is_literal/1``
+^^^^^^^^^^^^^^^^
+
+True iff the argument is a well-formed literal term (of any kind). A ``literal/2`` term cannot have ``rdf:langString`` or ``rdf:dirLangString`` as its datatype.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_literal(Term)``
+| **Mode and number of proofs:**
+|    ``is_literal(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_triple_term/1
+.. _rdf_term_protocol/0::is_triple_term/1:
+
+``is_triple_term/1``
+^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument is a well-formed triple term (RDF 1.2).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_triple_term(Term)``
+| **Mode and number of proofs:**
+|    ``is_triple_term(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: well_typed_literal/1
+.. _rdf_term_protocol/0::well_typed_literal/1:
+
+``well_typed_literal/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument is a literal term that is not ill-typed. Language-tagged strings and literals with datatypes not recognized by the implementation are well-typed. Literals with recognized datatypes are well-typed iff their lexical form is in the lexical space of the datatype.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``well_typed_literal(Literal)``
+| **Mode and number of proofs:**
+|    ``well_typed_literal(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: well_formed_triple/1
+.. _rdf_term_protocol/0::well_formed_triple/1:
+
+``well_formed_triple/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument is a well-formed triple ``t(Subject, Predicate, Object)``: the subject is an IRI or a blank node, the predicate is an IRI, and the object is an IRI, a blank node, a literal, or a triple term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``well_formed_triple(Triple)``
+| **Mode and number of proofs:**
+|    ``well_formed_triple(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: well_formed_quad/1
+.. _rdf_term_protocol/0::well_formed_quad/1:
+
+``well_formed_quad/1``
+^^^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument is a well-formed quad ``q(Subject, Predicate, Object, Graph)``: the subject, predicate, and object form a well-formed triple and the graph is ``default``, an IRI, or a blank node.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``well_formed_quad(Quad)``
+| **Mode and number of proofs:**
+|    ``well_formed_quad(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: term_type/2
+.. _rdf_term_protocol/0::term_type/2:
+
+``term_type/2``
+^^^^^^^^^^^^^^^
+
+Classifies a well-formed term as one of ``iri``, ``bnode``, ``literal``, or ``triple_term``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``term_type(Term,Type)``
+| **Mode and number of proofs:**
+|    ``term_type(+compound,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: lexical_form/2
+.. _rdf_term_protocol/0::lexical_form/2:
+
+``lexical_form/2``
+^^^^^^^^^^^^^^^^^^
+
+Returns the lexical form of a literal term. Fails if the term is not a literal.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lexical_form(Literal,Lexical)``
+| **Mode and number of proofs:**
+|    ``lexical_form(+compound,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: datatype/2
+.. _rdf_term_protocol/0::datatype/2:
+
+``datatype/2``
+^^^^^^^^^^^^^^
+
+Returns the datatype IRI of a literal term. The datatype of a language-tagged string is ``rdf:langString`` and the datatype of a directional language-tagged string is ``rdf:dirLangString``. Fails if the term is not a literal.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``datatype(Literal,Datatype)``
+| **Mode and number of proofs:**
+|    ``datatype(+compound,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: language_tag/2
+.. _rdf_term_protocol/0::language_tag/2:
+
+``language_tag/2``
+^^^^^^^^^^^^^^^^^^
+
+Returns the (lowercase) language tag of a language-tagged string literal. Fails if the term is not a language-tagged string.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``language_tag(Literal,Tag)``
+| **Mode and number of proofs:**
+|    ``language_tag(+compound,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: base_direction/2
+.. _rdf_term_protocol/0::base_direction/2:
+
+``base_direction/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Returns the base direction (``ltr`` or ``rtl``) of a directional language-tagged string literal. Fails if the term is not a directional language-tagged string.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``base_direction(Literal,Direction)``
+| **Mode and number of proofs:**
+|    ``base_direction(+compound,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: compare_terms/3
+.. _rdf_term_protocol/0::compare_terms/3:
+
+``compare_terms/3``
+^^^^^^^^^^^^^^^^^^^
+
+Compares two well-formed terms using a total order that is independent of the term representation: blank nodes, then IRIs, then literals, then triple terms; blank nodes and IRIs are ordered by their atoms, literals by their lexical form, datatype or language tag, and direction, and triple terms by their subjects, predicates, and objects. The order is ``<``, ``=``, or ``>``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``compare_terms(Order,Term1,Term2)``
+| **Mode and number of proofs:**
+|    ``compare_terms(?atom,+compound,+compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: rdf_version/2
+.. _rdf_term_protocol/0::rdf_version/2:
+
+``rdf_version/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the minimum RDF version (``'1.1'`` or ``'1.2'``) required by a term, triple, or quad. The result is ``'1.2'`` iff it contains a triple term or a directional language-tagged string.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``rdf_version(Statement,Version)``
+| **Mode and number of proofs:**
+|    ``rdf_version(+compound,-atom)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_graph_protocol <rdf_graph_protocol/0>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0>`
+

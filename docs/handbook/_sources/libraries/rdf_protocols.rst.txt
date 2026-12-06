@@ -1,0 +1,108 @@
+.. _library_rdf_protocols:
+
+``rdf_protocols``
+=================
+
+This library defines the protocols shared by the libraries implementing
+the Resource Description Framework (RDF) 1.1 and 1.2 abstract data model
+and its concrete syntaxes:
+
+- ``rdf_term_protocol`` - terms, triples, and quads
+- ``rdf_vocabulary_protocol`` - vocabularies (sets of terms with a
+  common namespace)
+- ``rdf_graph_protocol`` - immutable graphs
+- ``rdf_dataset_protocol`` - immutable datasets (a default graph plus
+  named graphs)
+- ``rdf_handler_protocol`` - parsing events handler (for streaming)
+- ``rdf_parser_protocol`` - syntax parsers
+- ``rdf_serializer_protocol`` - syntax serializers
+
+The protocols are independent of the concrete syntaxes and of the graph
+and dataset representations. They specify that the parser and serializer
+predicates take and return plain lists of statements, and that graphs
+and datasets are created from (and converted to) these lists. This
+avoids dependencies between the libraries implementing parsers and
+serializers and the libraries implementing graph and dataset stores.
+This library only defines the protocols and does not provide any
+implementation of them.
+
+RDF 1.2 is still a work in progress at the W3C. The protocols include
+the RDF 1.2 features (triple terms, directional language-tagged strings,
+and the RDF version) and may be adjusted when the specifications become
+W3C Recommendations.
+
+API documentation
+-----------------
+
+Open the
+`../../apis/library_index.html#rdf-protocols <../../apis/library_index.html#rdf-protocols>`__
+link in a web browser.
+
+Loading
+-------
+
+To load this library, load its ``loader.lgt`` file:
+
+::
+
+   | ?- logtalk_load(rdf_protocols(loader)).
+
+Term representation
+-------------------
+
+Terms are ground compound terms with IRIs, blank node labels, lexical
+forms, datatype IRIs, and language tags always represented by atoms (and
+never by backend-specific string types):
+
++----------------------------------+-----------------------------------------------+
+| Term                             | Representation                                |
++==================================+===============================================+
+| IRI                              | ``iri(IRI)``                                  |
++----------------------------------+-----------------------------------------------+
+| Blank node                       | ``bnode(Label)``                              |
++----------------------------------+-----------------------------------------------+
+| Literal with a datatype          | ``literal(Lexical, Datatype)``                |
+| (including ``xsd:string``)       |                                               |
++----------------------------------+-----------------------------------------------+
+| Language-tagged string           | ``lang_literal(Lexical, Tag)`` with a         |
+| (``rdf:langString``)             | lowercase tag                                 |
++----------------------------------+-----------------------------------------------+
+| Directional language-tagged      | ``dir_lang_literal(Lexical, Tag, Direction)`` |
+| string (``rdf:dirLangString``;   | with direction ``ltr`` or ``rtl``             |
+| RDF 1.2)                         |                                               |
++----------------------------------+-----------------------------------------------+
+| Triple term (RDF 1.2; only as an | ``triple_term(Subject, Predicate, Object)``   |
+| object)                          |                                               |
++----------------------------------+-----------------------------------------------+
+| Triple                           | ``t(Subject, Predicate, Object)``             |
++----------------------------------+-----------------------------------------------+
+| Quad                             | ``q(Subject, Predicate, Object, Graph)`` with |
+|                                  | graph ``default``, an IRI, or a blank node    |
++----------------------------------+-----------------------------------------------+
+
+Using a distinct functor for each kind of term (instead of overloading
+atoms) makes terms unambiguous, usable as dictionary keys, and
+independent of the backend Prolog compiler. The term protocol specifies
+a single place for checking the position rules: no literals as subjects
+or predicates, no blank nodes as predicates, and triple terms only as
+objects. A graph with no triple terms and no directional language-tagged
+strings is an RDF 1.1 graph; the ``rdf_version/2`` predicates specified
+by the protocols return the minimum version required by terms,
+statements, graphs, and datasets.
+
+Conventions
+-----------
+
+The conventions specified by the protocols are:
+
+- Predicates that update an immutable graph or dataset take the graph or
+  dataset as first argument and return the updated one as last argument,
+  following the ``graphs`` and ``dictionaries`` libraries.
+- Parser and serializer predicates use the same source and sink terms of
+  the ``json`` library: ``file(Path)``, ``stream(Stream)``,
+  ``codes(List)``, ``chars(List)``, and ``atom(Atom)``.
+- Syntax errors are reported by throwing
+  ``syntax_error(rdf(Line, Column, Message))``.
+- Streaming parser predicates send events to a handler object
+  implementing the handler protocol. Handlers can be, for example,
+  mutable stores that update their state when a statement is found.

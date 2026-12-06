@@ -22,9 +22,9 @@
 :- protocol(options_protocol).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2022-01-03,
+		date is 2026-12-06,
 		comment is 'Options protocol.',
 		see_also is [options]
 	]).
@@ -47,9 +47,8 @@
 		comment is 'Succeeds if all the options in a list are valid. Throws an error otherwise.',
 		argnames is ['Options'],
 		exceptions is [
-			'``Options`` is a variable' - instantiation_error,
-			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
-			'An element ``Option`` of the list ``Options`` is a variable' - instantiation_error,
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option')
 		]

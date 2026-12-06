@@ -1,0 +1,225 @@
+.. index:: single: xsd_datatypes(Representation)
+.. _xsd_datatypes/1:
+
+.. rst-class:: right
+
+**object**
+
+``xsd_datatypes(Representation)``
+=================================
+
+* ``Representation`` - Lexical forms representation. Valid values are ``atom``, ``codes``, and ``chars``. The representation does not affect the datatype names (always atoms) nor the values (except for string-based datatypes, whose values are text using the same representation).
+
+
+XML Schema Definition Language (XSD) 1.1 Part 2 datatypes lexical validation, lexical-to-value mapping, and canonical mapping for the datatypes most commonly used with RDF: strings, booleans, decimals, integers, floating-point numbers, durations, dates and times, binary data, and URIs.
+
+| **Availability:** 
+|    ``logtalk_load(xsd_datatypes(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: datatype/1
+.. _xsd_datatypes/1::datatype/1:
+
+``datatype/1``
+^^^^^^^^^^^^^^
+
+Enumerates, by backtracking, the local names (e.g. ``integer``, ``dateTime``) of the supported datatypes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``datatype(Name)``
+| **Mode and number of proofs:**
+|    ``datatype(?atom)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: datatype_iri/2
+.. _xsd_datatypes/1::datatype_iri/2:
+
+``datatype_iri/2``
+^^^^^^^^^^^^^^^^^^
+
+Relates the local name of a supported datatype with its IRI (e.g. ``integer`` and ``http://www.w3.org/2001/XMLSchema#integer``).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``datatype_iri(Name,IRI)``
+| **Mode and number of proofs:**
+|    ``datatype_iri(?atom,?atom)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: base_type/2
+.. _xsd_datatypes/1::base_type/2:
+
+``base_type/2``
+^^^^^^^^^^^^^^^
+
+Returns the name of the base type of a supported datatype as per the XSD type derivation hierarchy. Primitive datatypes have ``anyAtomicType`` as their base type. The datatype can be given using its local name or its IRI.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``base_type(Datatype,BaseType)``
+| **Mode and number of proofs:**
+|    ``base_type(+atom,-atom)`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Datatype`` is a variable:
+|        ``instantiation_error``
+|    ``Datatype`` is not a supported datatype:
+|        ``domain_error(xsd_datatype,Datatype)``
+
+
+------------
+
+.. index:: valid/2
+.. _xsd_datatypes/1::valid/2:
+
+``valid/2``
+^^^^^^^^^^^
+
+True iff the lexical form is in the lexical space of the datatype. The lexical form is not whitespace-normalized: leading and trailing whitespace is only accepted by the string datatypes (the ``normalizedString`` and ``token`` datatypes do not accept tabs, line feeds, and carriage returns). The datatype can be given using its local name or its IRI.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid(Datatype,Lexical)``
+| **Mode and number of proofs:**
+|    ``valid(+atom,++text)`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Datatype`` is a variable:
+|        ``instantiation_error``
+|    ``Datatype`` is not a supported datatype:
+|        ``domain_error(xsd_datatype,Datatype)``
+
+
+------------
+
+.. index:: value/3
+.. _xsd_datatypes/1::value/3:
+
+``value/3``
+^^^^^^^^^^^
+
+Maps a lexical form to its value in the value space of the datatype. Fails if the lexical form is not in the lexical space of the datatype. The value representation depends on the datatype: ``true`` or ``false`` for ``boolean``; text for the string-based datatypes and ``anyURI``; integers for the integer datatypes; ``decimal(Unscaled, Scale)`` for ``decimal`` (with the scale normalized to have no trailing zeros); floats or the atoms ``positive_infinity``, ``negative_infinity``, ``negative_zero`` and ``nan`` for ``float`` and ``double``; ``duration(Months, Seconds)`` for ``duration``, ``yearMonthDuration``, and ``dayTimeDuration``; ``dateTime(Year, Month, Day, Hour, Minute, Second, Timezone)``, ``date(Year, Month, Day, Timezone)``, ``time(Hour, Minute, Second, Timezone)``, ``g_year_month(Year, Month, Timezone)``, ``g_year(Year, Timezone)``, ``g_month_day(Month, Day, Timezone)``, ``g_month(Month, Timezone)``, and ``g_day(Day, Timezone)`` for the date and time datatypes (with ``dateTimeStamp`` using ``dateTime`` values); and lists of octets for ``hexBinary`` and ``base64Binary``. Seconds are integers or ``decimal(Unscaled, Scale)`` terms (when with a fractional part). Timezones are ``none`` or an offset in minutes. The 24:00:00 end-of-day time is mapped to the next day. The datatype can be given using its local name or its IRI.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``value(Datatype,Lexical,Value)``
+| **Mode and number of proofs:**
+|    ``value(+atom,++text,-term)`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Datatype`` is a variable:
+|        ``instantiation_error``
+|    ``Datatype`` is not a supported datatype:
+|        ``domain_error(xsd_datatype,Datatype)``
+
+
+------------
+
+.. index:: lexical/3
+.. _xsd_datatypes/1::lexical/3:
+
+``lexical/3``
+^^^^^^^^^^^^^
+
+Maps a value of the datatype (see the ``value/3`` predicate) to its canonical lexical form. Fails if the argument is not a normalized value of the datatype.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lexical(Datatype,Value,Lexical)``
+| **Mode and number of proofs:**
+|    ``lexical(+atom,@term,-text)`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Datatype`` is a variable:
+|        ``instantiation_error``
+|    ``Datatype`` is not a supported datatype:
+|        ``domain_error(xsd_datatype,Datatype)``
+
+
+------------
+
+.. index:: canonical/3
+.. _xsd_datatypes/1::canonical/3:
+
+``canonical/3``
+^^^^^^^^^^^^^^^
+
+Maps a lexical form to the canonical lexical form of the corresponding value. Fails if the lexical form is not in the lexical space of the datatype.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``canonical(Datatype,Lexical,Canonical)``
+| **Mode and number of proofs:**
+|    ``canonical(+atom,++text,-text)`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Datatype`` is a variable:
+|        ``instantiation_error``
+|    ``Datatype`` is not a supported datatype:
+|        ``domain_error(xsd_datatype,Datatype)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`iri(Representation) <iri/1>`
+
