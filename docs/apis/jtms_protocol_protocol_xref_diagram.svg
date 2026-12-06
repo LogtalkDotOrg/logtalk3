@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 5376,-140 5376,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol jtms_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 19:07</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 20:09</text>
 <g id="clust1" class="cluster">
 <title>cluster_jtms_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="jtms_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 5352,-46 5352,-46 5358,-46 5364,-52 5364,-58 5364,-58 5364,-116 5364,-116 5364,-122 5358,-128 5352,-128 5352,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">jtms_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Creates a new empty JTMS.">
 <polygon fill="springgreen" stroke="black" points="77.9,-92 18.1,-92 18.1,-56 77.9,-56 77.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L40">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L40">
 <text xml:space="preserve" text-anchor="start" x="31.5" y="-75.71" font-family="monospace" font-size="11.00">new/1</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Returns a new empty JTMS.">
 <polygon fill="springgreen" stroke="black" points="168.5,-92 95.5,-92 95.5,-56 168.5,-56 168.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="103.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L47">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="108.9" y="-75.71" font-family="monospace" font-size="11.00">clear/2</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Creates an ordinary OUT node for the given datum.">
 <polygon fill="springgreen" stroke="black" points="299.31,-92 186.69,-92 186.69,-56 299.31,-56 299.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="194.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L54">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L54">
 <text xml:space="preserve" text-anchor="start" x="200.09" y="-75.71" font-family="monospace" font-size="11.00">create_node/4</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Creates a disabled (OUT) assumption node for the given datum.">
 <polygon fill="springgreen" stroke="black" points="469.11,-92 316.89,-92 316.89,-56 469.11,-56 469.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="324.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L61">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="330.29" y="-75.71" font-family="monospace" font-size="11.00">create_assumption/4</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Creates an OUT contradiction node for the given datum.">
 <polygon fill="springgreen" stroke="black" points="659.01,-92 486.99,-92 486.99,-56 659.01,-56 659.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="494.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L68" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L68">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L68" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L68">
 <text xml:space="preserve" text-anchor="start" x="500.39" y="-75.71" font-family="monospace" font-size="11.00">create_contradiction/4</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Enables an assumption and propagates the resulting context change. Fails if the node is not an assumption or propagation does not reach a stable context.">
 <polygon fill="springgreen" stroke="black" points="829.11,-92 676.89,-92 676.89,-56 829.11,-56 829.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="684.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L75">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="690.29" y="-75.71" font-family="monospace" font-size="11.00">enable_assumption/3</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Option&#45;aware form of ``enable_assumption/3``. ``Options`` controls automatic contradiction resolution.">
 <polygon fill="springgreen" stroke="black" points="999.11,-92 846.89,-92 846.89,-56 999.11,-56 999.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="854.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L86">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L86" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L86">
 <text xml:space="preserve" text-anchor="start" x="860.29" y="-75.71" font-family="monospace" font-size="11.00">enable_assumption/4</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Disables an assumption and recomputes grounded supports. Fails if the node is not an assumption.">
 <polygon fill="springgreen" stroke="black" points="1176.41,-92 1017.59,-92 1017.59,-56 1176.41,-56 1176.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1025.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L102">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L102">
 <text xml:space="preserve" text-anchor="start" x="1030.99" y="-75.71" font-family="monospace" font-size="11.00">disable_assumption/3</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Option&#45;aware form of ``disable_assumption/3``. ``Options`` controls automatic contradiction resolution.">
 <polygon fill="springgreen" stroke="black" points="1353.41,-92 1194.59,-92 1194.59,-56 1353.41,-56 1353.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1202.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L113" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L113">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L113" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L113">
 <text xml:space="preserve" text-anchor="start" x="1207.99" y="-75.71" font-family="monospace" font-size="11.00">disable_assumption/4</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Adds a justification and incrementally revises the current context. Fails for unknown or overlapping IN&#45;list and OUT&#45;list nodes, or when revision oscillates.">
 <polygon fill="springgreen" stroke="black" points="1458.11,-92 1371.89,-92 1371.89,-56 1458.11,-56 1458.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1379.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L129">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L129">
 <text xml:space="preserve" text-anchor="start" x="1385.3" y="-75.71" font-family="monospace" font-size="11.00">justify/6</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Option&#45;aware form of ``justify/6``. ``Options`` controls automatic contradiction resolution after insertion.">
 <polygon fill="springgreen" stroke="black" points="1562.11,-92 1475.89,-92 1475.89,-56 1562.11,-56 1562.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1483.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L147">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L147">
 <text xml:space="preserve" text-anchor="start" x="1489.3" y="-75.71" font-family="monospace" font-size="11.00">justify/7</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Removes the most recently added occurrence of an exact justification and rebuilds grounded support when needed. Returns the input state unchanged if the justification is absent.">
 <polygon fill="springgreen" stroke="black" points="1758.31,-92 1579.69,-92 1579.69,-56 1758.31,-56 1758.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1587.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L166">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1593.09" y="-75.71" font-family="monospace" font-size="11.00">retract_justification/6</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="Option&#45;aware form of ``retract_justification/6``. ``Options`` controls automatic contradiction resolution after removal.">
 <polygon fill="springgreen" stroke="black" points="1955.31,-92 1776.69,-92 1776.69,-56 1955.31,-56 1955.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1784.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L180" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L180">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L180" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L180">
 <text xml:space="preserve" text-anchor="start" x="1790.09" y="-75.71" font-family="monospace" font-size="11.00">retract_justification/7</text>
 </a>
 </g>
@@ -251,7 +251,7 @@
 <g id="a_node14"><a xlink:title="Removes every stored occurrence matching a target justification term using canonical node lists and strict term identity.">
 <polygon fill="springgreen" stroke="black" points="2158.61,-92 1973.39,-92 1973.39,-56 2158.61,-56 2158.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1981.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L199">
+<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L199">
 <text xml:space="preserve" text-anchor="start" x="1986.79" y="-75.71" font-family="monospace" font-size="11.00">retract_justifications/3</text>
 </a>
 </g>
@@ -268,7 +268,7 @@
 <g id="a_node15"><a xlink:title="Option&#45;aware form of ``retract_justifications/3``.">
 <polygon fill="springgreen" stroke="black" points="2361.61,-92 2176.39,-92 2176.39,-56 2361.61,-56 2361.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2184.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L212">
+<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L212">
 <text xml:space="preserve" text-anchor="start" x="2189.79" y="-75.71" font-family="monospace" font-size="11.00">retract_justifications/4</text>
 </a>
 </g>
@@ -285,7 +285,7 @@
 <g id="a_node16"><a xlink:title="Removes a node and every justification mentioning it. Returns the input state unchanged if the node is absent.">
 <polygon fill="springgreen" stroke="black" points="2498.61,-92 2379.39,-92 2379.39,-56 2498.61,-56 2498.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2387.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L230" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L230">
+<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L230" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L230">
 <text xml:space="preserve" text-anchor="start" x="2392.79" y="-75.71" font-family="monospace" font-size="11.00">retract_node/3</text>
 </a>
 </g>
@@ -302,7 +302,7 @@
 <g id="a_node17"><a xlink:title="Option&#45;aware form of ``retract_node/3``.">
 <polygon fill="springgreen" stroke="black" points="2635.61,-92 2516.39,-92 2516.39,-56 2635.61,-56 2635.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2524.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L241">
+<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L241">
 <text xml:space="preserve" text-anchor="start" x="2529.79" y="-75.71" font-family="monospace" font-size="11.00">retract_node/4</text>
 </a>
 </g>
@@ -319,7 +319,7 @@
 <g id="a_node18"><a xlink:title="Removes the requested nodes and all incident justifications in a single rebuild.">
 <polygon fill="springgreen" stroke="black" points="2779.91,-92 2654.09,-92 2654.09,-56 2779.91,-56 2779.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2662.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L257" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L257">
+<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L257" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L257">
 <text xml:space="preserve" text-anchor="start" x="2667.49" y="-75.71" font-family="monospace" font-size="11.00">retract_nodes/3</text>
 </a>
 </g>
@@ -336,7 +336,7 @@
 <g id="a_node19"><a xlink:title="Option&#45;aware form of ``retract_nodes/3``.">
 <polygon fill="springgreen" stroke="black" points="2923.91,-92 2798.09,-92 2798.09,-56 2923.91,-56 2923.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2806.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L269" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L269">
+<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L269" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L269">
 <text xml:space="preserve" text-anchor="start" x="2811.49" y="-75.71" font-family="monospace" font-size="11.00">retract_nodes/4</text>
 </a>
 </g>
@@ -353,7 +353,7 @@
 <g id="a_node20"><a xlink:title="Removes nodes, incident justifications, and exact justification targets in one batch and rebuilds at most once.">
 <polygon fill="springgreen" stroke="black" points="3067.91,-92 2942.09,-92 2942.09,-56 3067.91,-56 3067.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2950.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L286" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L286">
+<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L286" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L286">
 <text xml:space="preserve" text-anchor="start" x="2955.49" y="-75.71" font-family="monospace" font-size="11.00">retract_batch/4</text>
 </a>
 </g>
@@ -370,7 +370,7 @@
 <g id="a_node21"><a xlink:title="Option&#45;aware form of ``retract_batch/4``.">
 <polygon fill="springgreen" stroke="black" points="3211.91,-92 3086.09,-92 3086.09,-56 3211.91,-56 3211.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3094.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L302">
+<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="3099.49" y="-75.71" font-family="monospace" font-size="11.00">retract_batch/5</text>
 </a>
 </g>
@@ -387,7 +387,7 @@
 <g id="a_node22"><a xlink:title="Returns the enabled assumptions in the selected support graph of an active contradiction, in node identifier order.">
 <polygon fill="springgreen" stroke="black" points="3434.52,-92 3229.48,-92 3229.48,-56 3434.52,-56 3434.52,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3237.48" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L323" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L323">
+<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L323" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L323">
 <text xml:space="preserve" text-anchor="start" x="3242.89" y="-75.71" font-family="monospace" font-size="11.00">contradiction_assumptions/3</text>
 </a>
 </g>
@@ -404,7 +404,7 @@
 <g id="a_node23"><a xlink:title="Resolves one active contradiction by disabling one enabled assumption selected from its current support graph.">
 <polygon fill="springgreen" stroke="black" points="3631.31,-92 3452.69,-92 3452.69,-56 3631.31,-56 3631.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3460.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L334">
+<g id="a_node23_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L334">
 <text xml:space="preserve" text-anchor="start" x="3466.09" y="-75.71" font-family="monospace" font-size="11.00">resolve_contradiction/4</text>
 </a>
 </g>
@@ -421,7 +421,7 @@
 <g id="a_node24"><a xlink:title="Resolves active contradictions in node identifier order until consistent or the configured resolution limit or unresolved policy is reached.">
 <polygon fill="springgreen" stroke="black" points="3834.61,-92 3649.39,-92 3649.39,-56 3834.61,-56 3834.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3657.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L354" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L354">
+<g id="a_node24_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L354" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L354">
 <text xml:space="preserve" text-anchor="start" x="3662.79" y="-75.71" font-family="monospace" font-size="11.00">resolve_contradictions/3</text>
 </a>
 </g>
@@ -438,7 +438,7 @@
 <g id="a_node25"><a xlink:title="Enumerates or tests nodes in the state.">
 <polygon fill="springgreen" stroke="black" points="3919.2,-92 3852.8,-92 3852.8,-56 3919.2,-56 3919.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3860.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L368" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L368">
+<g id="a_node25_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L368" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L368">
 <text xml:space="preserve" text-anchor="start" x="3866.2" y="-75.71" font-family="monospace" font-size="11.00">node/2</text>
 </a>
 </g>
@@ -455,7 +455,7 @@
 <g id="a_node26"><a xlink:title="Returns node&#45;datum pairs in node identifier order.">
 <polygon fill="springgreen" stroke="black" points="4010.5,-92 3937.5,-92 3937.5,-56 4010.5,-56 4010.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3945.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L375">
+<g id="a_node26_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L375">
 <text xml:space="preserve" text-anchor="start" x="3950.9" y="-75.71" font-family="monospace" font-size="11.00">nodes/2</text>
 </a>
 </g>
@@ -472,7 +472,7 @@
 <g id="a_node27"><a xlink:title="Enumerates or tests assumption nodes.">
 <polygon fill="springgreen" stroke="black" points="4135.01,-92 4028.99,-92 4028.99,-56 4135.01,-56 4135.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4036.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L382" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L382">
+<g id="a_node27_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L382" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L382">
 <text xml:space="preserve" text-anchor="start" x="4042.39" y="-75.71" font-family="monospace" font-size="11.00">assumption/2</text>
 </a>
 </g>
@@ -489,7 +489,7 @@
 <g id="a_node28"><a xlink:title="Returns assumption nodes in node identifier order.">
 <polygon fill="springgreen" stroke="black" points="4265.31,-92 4152.69,-92 4152.69,-56 4265.31,-56 4265.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4160.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L389" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L389">
+<g id="a_node28_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L389" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L389">
 <text xml:space="preserve" text-anchor="start" x="4166.09" y="-75.71" font-family="monospace" font-size="11.00">assumptions/2</text>
 </a>
 </g>
@@ -506,7 +506,7 @@
 <g id="a_node29"><a xlink:title="Enumerates or tests contradiction nodes.">
 <polygon fill="springgreen" stroke="black" points="4408.91,-92 4283.09,-92 4283.09,-56 4408.91,-56 4408.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4291.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L396" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L396">
+<g id="a_node29_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L396" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L396">
 <text xml:space="preserve" text-anchor="start" x="4296.49" y="-75.71" font-family="monospace" font-size="11.00">contradiction/2</text>
 </a>
 </g>
@@ -523,7 +523,7 @@
 <g id="a_node30"><a xlink:title="Returns contradiction nodes in node identifier order.">
 <polygon fill="springgreen" stroke="black" points="4559.21,-92 4426.79,-92 4426.79,-56 4559.21,-56 4559.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4434.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L403" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L403">
+<g id="a_node30_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L403" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L403">
 <text xml:space="preserve" text-anchor="start" x="4440.19" y="-75.71" font-family="monospace" font-size="11.00">contradictions/2</text>
 </a>
 </g>
@@ -540,7 +540,7 @@
 <g id="a_node31"><a xlink:title="Returns all justifications in insertion order.">
 <polygon fill="springgreen" stroke="black" points="4709.21,-92 4576.79,-92 4576.79,-56 4709.21,-56 4709.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4584.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L410" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L410">
+<g id="a_node31_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L410" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L410">
 <text xml:space="preserve" text-anchor="start" x="4590.19" y="-75.71" font-family="monospace" font-size="11.00">justifications/2</text>
 </a>
 </g>
@@ -557,7 +557,7 @@
 <g id="a_node32"><a xlink:title="Returns in or out for a known node.">
 <polygon fill="springgreen" stroke="black" points="4806.81,-92 4727.19,-92 4727.19,-56 4806.81,-56 4806.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4735.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node32_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L417" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L417">
+<g id="a_node32_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L417" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L417">
 <text xml:space="preserve" text-anchor="start" x="4740.6" y="-75.71" font-family="monospace" font-size="11.00">status/3</text>
 </a>
 </g>
@@ -574,7 +574,7 @@
 <g id="a_node33"><a xlink:title="True iff the node is IN.">
 <polygon fill="springgreen" stroke="black" points="4879,-92 4825,-92 4825,-56 4879,-56 4879,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4833.4" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node33_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L424" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L424">
+<g id="a_node33_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L424" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L424">
 <text xml:space="preserve" text-anchor="start" x="4838.8" y="-75.71" font-family="monospace" font-size="11.00">in/2</text>
 </a>
 </g>
@@ -591,7 +591,7 @@
 <g id="a_node34"><a xlink:title="True iff the node is OUT.">
 <polygon fill="springgreen" stroke="black" points="4956.9,-92 4897.1,-92 4897.1,-56 4956.9,-56 4956.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4905.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node34_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L431" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L431">
+<g id="a_node34_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L431" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L431">
 <text xml:space="preserve" text-anchor="start" x="4910.5" y="-75.71" font-family="monospace" font-size="11.00">out/2</text>
 </a>
 </g>
@@ -608,7 +608,7 @@
 <g id="a_node35"><a xlink:title="Returns the selected current support: assumption for an enabled assumption, or its selected justification. Fails for an OUT node.">
 <polygon fill="springgreen" stroke="black" points="5061.11,-92 4974.89,-92 4974.89,-56 5061.11,-56 5061.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4982.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node35_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L438" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L438">
+<g id="a_node35_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L438" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L438">
 <text xml:space="preserve" text-anchor="start" x="4988.3" y="-75.71" font-family="monospace" font-size="11.00">support/3</text>
 </a>
 </g>
@@ -625,7 +625,7 @@
 <g id="a_node36"><a xlink:title="Returns all direct stored justifications for the node in insertion order. Returns an empty list for an unknown node.">
 <polygon fill="springgreen" stroke="black" points="5138.9,-92 5079.1,-92 5079.1,-56 5138.9,-56 5138.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="5087.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node36_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L445" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L445">
+<g id="a_node36_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L445" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L445">
 <text xml:space="preserve" text-anchor="start" x="5092.5" y="-75.71" font-family="monospace" font-size="11.00">why/3</text>
 </a>
 </g>
@@ -642,7 +642,7 @@
 <g id="a_node37"><a xlink:title="True iff the argument is a justification whose complete IN&#45;list and OUT&#45;list conditions hold in the state.">
 <polygon fill="springgreen" stroke="black" points="5229.5,-92 5156.5,-92 5156.5,-56 5229.5,-56 5229.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="5164.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node37_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L452" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L452">
+<g id="a_node37_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L452" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L452">
 <text xml:space="preserve" text-anchor="start" x="5169.9" y="-75.71" font-family="monospace" font-size="11.00">valid/2</text>
 </a>
 </g>
@@ -659,7 +659,7 @@
 <g id="a_node38"><a xlink:title="True iff no contradiction node is IN.">
 <polygon fill="springgreen" stroke="black" points="5354.01,-92 5247.99,-92 5247.99,-56 5354.01,-56 5354.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="5255.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node38_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L459" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/b77ce46d03f36169d459b8fdda55a2fec6a97463/library/jtms/jtms_protocol.lgt#L459">
+<g id="a_node38_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L459" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/jtms/jtms_protocol.lgt#L459">
 <text xml:space="preserve" text-anchor="start" x="5261.39" y="-75.71" font-family="monospace" font-size="11.00">consistent/1</text>
 </a>
 </g>
