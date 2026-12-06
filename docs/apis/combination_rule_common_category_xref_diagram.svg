@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-374 1042,-374 1042,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category combination_rule_common</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 02:45</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 03:37</text>
 <g id="clust1" class="cluster">
 <title>cluster_combination_rule_common_category</title>
 <g id="a_clust1"><a xlink:title="combination_rule_common">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1018,-46 1018,-46 1024,-46 1030,-52 1030,-58 1030,-58 1030,-350 1030,-350 1030,-356 1024,-362 1018,-362 1018,-362 20,-362 20,-362 14,-362 8,-356 8,-350 8,-350 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-346.46" font-family="monospace" font-size="10.00" fill="dimgray">combination_rule_common</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Checks one mass function accepted by the importing combination rule.">
 <polygon fill="yellow" stroke="black" points="214.91,-326 23.09,-326 23.09,-290 214.91,-290 214.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="31.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L21" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L21">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L21" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L21">
 <text xml:space="preserve" text-anchor="start" x="36.49" y="-309.71" font-family="monospace" font-size="11.00">check_combination_input/2</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>combine/3</title>
 <polygon fill="cornsilk" stroke="black" points="104.11,-209 17.89,-209 17.89,-173 104.11,-173 104.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="25.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L37" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L37">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L37" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L37">
 <text xml:space="preserve" text-anchor="start" x="31.3" y="-192.71" font-family="monospace" font-size="11.00">combine/3</text>
 </a>
 </g>
@@ -69,12 +69,12 @@
 <!-- combine/3&#45;&gt;::combine/4 -->
 <g id="edge2" class="edge">
 <title>combine/3&#45;&gt;::combine/4</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L37" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L37" xlink:title="calls">
 <path fill="none" stroke="black" d="M92.74,-172.53C128.98,-152.59 188.4,-119.9 228.34,-97.92"/>
 <polygon fill="black" stroke="black" points="229.9,-101.06 236.98,-93.17 226.53,-94.93 229.9,-101.06"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L37" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L37">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L37" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L37">
 <text xml:space="preserve" text-anchor="start" x="171.77" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -84,7 +84,7 @@
 <title>combine_all/2</title>
 <polygon fill="cornsilk" stroke="black" points="354.31,-326 241.69,-326 241.69,-290 354.31,-290 354.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="249.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L40">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L40">
 <text xml:space="preserve" text-anchor="start" x="255.09" y="-309.71" font-family="monospace" font-size="11.00">combine_all/2</text>
 </a>
 </g>
@@ -110,12 +110,12 @@
 <!-- combine_all/2&#45;&gt;list::valid/1 -->
 <g id="edge8" class="edge">
 <title>combine_all/2&#45;&gt;list::valid/1</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="calls">
 <path fill="none" stroke="black" d="M301.65,-289.53C305.47,-271.19 311.55,-242.06 316.07,-220.4"/>
 <polygon fill="black" stroke="black" points="319.47,-221.24 318.09,-210.74 312.62,-219.81 319.47,-221.24"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L40">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L40">
 <text xml:space="preserve" text-anchor="start" x="310.72" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -134,12 +134,12 @@
 <!-- combine_all/2&#45;&gt;::combine_all/3 -->
 <g id="edge3" class="edge">
 <title>combine_all/2&#45;&gt;::combine_all/3</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="calls">
 <path fill="none" stroke="black" d="M280.84,-289.53C261.98,-270.34 231.51,-239.33 210,-217.44"/>
 <polygon fill="black" stroke="black" points="212.52,-215.01 203.01,-210.33 207.53,-219.92 212.52,-215.01"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L40">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L40">
 <text xml:space="preserve" text-anchor="start" x="244.89" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <title>combine_all/3</title>
 <polygon fill="cornsilk" stroke="black" points="588.31,-326 475.69,-326 475.69,-290 588.31,-290 588.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="483.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
+<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="489.09" y="-309.71" font-family="monospace" font-size="11.00">combine_all/3</text>
 </a>
 </g>
@@ -163,7 +163,7 @@
 <title>combine_all_/4</title>
 <polygon fill="cornsilk" stroke="black" points="895.61,-209 776.39,-209 776.39,-173 895.61,-173 895.61,-209"/>
 <text xml:space="preserve" text-anchor="start" x="784.39" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L66">
+<g id="a_node5_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="789.79" y="-192.71" font-family="monospace" font-size="11.00">combine_all_/4</text>
 </a>
 </g>
@@ -175,12 +175,12 @@
 <!-- combine_all/3&#45;&gt;combine_all_/4 -->
 <g id="edge1" class="edge">
 <title>combine_all/3&#45;&gt;combine_all_/4</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="calls">
 <path fill="none" stroke="black" d="M578.17,-289.53C632.12,-269.13 721.37,-235.36 779.43,-213.4"/>
 <polygon fill="black" stroke="black" points="780.36,-216.79 788.48,-209.98 777.89,-210.24 780.36,-216.79"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="693.12" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -188,12 +188,12 @@
 <!-- combine_all/3&#45;&gt;list::valid/1 -->
 <g id="edge9" class="edge">
 <title>combine_all/3&#45;&gt;list::valid/1</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="calls">
 <path fill="none" stroke="black" d="M500.11,-289.53C463.69,-269.59 403.99,-236.9 363.86,-214.92"/>
 <polygon fill="black" stroke="black" points="365.63,-211.9 355.18,-210.17 362.27,-218.04 365.63,-211.9"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="433.3" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -212,12 +212,12 @@
 <!-- combine_all/3&#45;&gt;::check_combination_input/2 -->
 <g id="edge4" class="edge">
 <title>combine_all/3&#45;&gt;::check_combination_input/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="calls">
 <path fill="none" stroke="black" d="M526.99,-289.53C521.7,-271.11 513.29,-241.79 507.06,-220.1"/>
 <polygon fill="black" stroke="black" points="510.49,-219.36 504.37,-210.71 503.76,-221.29 510.49,-219.36"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="516.49" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -236,12 +236,12 @@
 <!-- combine_all/3&#45;&gt;^^check_options/1 -->
 <g id="edge7" class="edge">
 <title>combine_all/3&#45;&gt;^^check_options/1</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="calls">
 <path fill="none" stroke="black" d="M555.84,-289.53C582.55,-269.97 626.01,-238.14 655.97,-216.19"/>
 <polygon fill="black" stroke="black" points="657.97,-219.07 663.97,-210.34 653.83,-213.42 657.97,-219.07"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="615.21" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -249,12 +249,12 @@
 <!-- combine_all_/4&#45;&gt;::combine/4 -->
 <g id="edge5" class="edge">
 <title>combine_all_/4&#45;&gt;::combine/4</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L67" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L67" xlink:title="calls">
 <path fill="none" stroke="black" d="M775.97,-174.82C773.28,-174.19 770.61,-173.58 768,-173 611.35,-138.03 425.5,-103.21 331.31,-86.03"/>
 <polygon fill="black" stroke="black" points="331.96,-82.59 321.5,-84.24 330.71,-89.48 331.96,-82.59"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L67">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L67">
 <text xml:space="preserve" text-anchor="start" x="590.48" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -264,7 +264,7 @@
 <title>conflict/3</title>
 <polygon fill="cornsilk" stroke="black" points="732.41,-326 639.59,-326 639.59,-290 732.41,-290 732.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="647.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L71">
+<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L71">
 <text xml:space="preserve" text-anchor="start" x="652.99" y="-309.71" font-family="monospace" font-size="11.00">conflict/3</text>
 </a>
 </g>
@@ -287,12 +287,12 @@
 <!-- conflict/3&#45;&gt;::conflict/4 -->
 <g id="edge6" class="edge">
 <title>conflict/3&#45;&gt;::conflict/4</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L71" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L71" xlink:title="calls">
 <path fill="none" stroke="black" d="M728.68,-289.53C778.34,-269.21 860.36,-235.64 914.04,-213.67"/>
 <polygon fill="black" stroke="black" points="915.05,-217.04 922.98,-210.01 912.4,-210.56 915.05,-217.04"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L71">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L71">
 <text xml:space="preserve" text-anchor="start" x="834.93" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -302,7 +302,7 @@
 <title>valid_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="869.61,-326 750.39,-326 750.39,-290 869.61,-290 869.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="758.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L74">
+<g id="a_node7_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="763.79" y="-309.71" font-family="monospace" font-size="11.00">valid_option/1</text>
 </a>
 </g>
@@ -316,7 +316,7 @@
 <title>default_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="1020.21,-326 887.79,-326 887.79,-290 1020.21,-290 1020.21,-326"/>
 <text xml:space="preserve" text-anchor="start" x="895.79" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L78" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_protocols/combination_rule_common.lgt#L78">
+<g id="a_node8_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L78" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/dempster_shafer_protocols/combination_rule_common.lgt#L78">
 <text xml:space="preserve" text-anchor="start" x="901.19" y="-309.71" font-family="monospace" font-size="11.00">default_option/1</text>
 </a>
 </g>

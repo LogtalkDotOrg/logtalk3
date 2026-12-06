@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-752 2710,-752 2710,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object minizinc_process</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 02:45</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 03:37</text>
 <g id="clust1" class="cluster">
 <title>cluster_minizinc_process_object</title>
 <g id="a_clust1"><a xlink:title="minizinc_process">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2686,-46 2686,-46 2692,-46 2698,-52 2698,-58 2698,-58 2698,-728 2698,-728 2698,-734 2692,-740 2686,-740 2686,-740 20,-740 20,-740 14,-740 8,-734 8,-728 8,-728 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-724.46" font-family="monospace" font-size="10.00" fill="dimgray">minizinc_process</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Runs the CLI using an owned directory and separate UTF&#45;8 output files, returning only after cleanup.">
 <polygon fill="springgreen" stroke="black" points="742.9,-704 683.1,-704 683.1,-668 742.9,-668 742.9,-704"/>
 <text xml:space="preserve" text-anchor="start" x="691.1" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L34">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L34">
 <text xml:space="preserve" text-anchor="start" x="696.5" y="-687.71" font-family="monospace" font-size="11.00">run/8</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>check_source/1</title>
 <polygon fill="cornsilk" stroke="black" points="419.61,-587 300.39,-587 300.39,-551 419.61,-551 419.61,-587"/>
 <text xml:space="preserve" text-anchor="start" x="308.39" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L104">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="313.79" y="-570.71" font-family="monospace" font-size="11.00">check_source/1</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- run/8&#45;&gt;check_source/1 -->
 <g id="edge1" class="edge">
 <title>run/8&#45;&gt;check_source/1</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M682.74,-680.7C637.45,-673.71 549.78,-657.96 479,-632 450.93,-621.71 421.09,-606.15 398.32,-593.2"/>
 <polygon fill="black" stroke="black" points="400.1,-590.18 389.69,-588.21 396.6,-596.25 400.1,-590.18"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="479" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -73,7 +73,7 @@
 <title>check_data_path/1</title>
 <polygon fill="cornsilk" stroke="black" points="282.51,-587 143.49,-587 143.49,-551 282.51,-551 282.51,-587"/>
 <text xml:space="preserve" text-anchor="start" x="151.49" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L116">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L116">
 <text xml:space="preserve" text-anchor="start" x="156.89" y="-570.71" font-family="monospace" font-size="11.00">check_data_path/1</text>
 </a>
 </g>
@@ -85,12 +85,12 @@
 <!-- run/8&#45;&gt;check_data_path/1 -->
 <g id="edge2" class="edge">
 <title>run/8&#45;&gt;check_data_path/1</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M682.85,-680.38C630.62,-672.16 520.07,-653.78 428,-632 377.5,-620.05 321.18,-603.7 278.84,-590.78"/>
 <polygon fill="black" stroke="black" points="279.88,-587.44 269.29,-587.85 277.83,-594.13 279.88,-587.44"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="428" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -100,7 +100,7 @@
 <title>platform/1</title>
 <polygon fill="cornsilk" stroke="black" points="624.41,-515 531.59,-515 531.59,-479 624.41,-479 624.41,-515"/>
 <text xml:space="preserve" text-anchor="start" x="539.59" y="-499.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L123">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="544.99" y="-498.71" font-family="monospace" font-size="11.00">platform/1</text>
 </a>
 </g>
@@ -112,12 +112,12 @@
 <!-- run/8&#45;&gt;platform/1 -->
 <g id="edge3" class="edge">
 <title>run/8&#45;&gt;platform/1</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M700.54,-667.74C676.89,-634.98 625.35,-563.59 597.24,-524.65"/>
 <polygon fill="black" stroke="black" points="600.2,-522.77 591.51,-516.71 594.53,-526.87 600.2,-522.77"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="673.64" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -127,7 +127,7 @@
 <title>create_workspace/2</title>
 <polygon fill="cornsilk" stroke="black" points="961.81,-587 816.19,-587 816.19,-551 961.81,-551 961.81,-587"/>
 <text xml:space="preserve" text-anchor="start" x="824.19" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="829.59" y="-570.71" font-family="monospace" font-size="11.00">create_workspace/2</text>
 </a>
 </g>
@@ -139,12 +139,12 @@
 <!-- run/8&#45;&gt;create_workspace/2 -->
 <g id="edge4" class="edge">
 <title>run/8&#45;&gt;create_workspace/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M739.73,-667.53C769.93,-647.8 819.23,-615.59 852.84,-593.62"/>
 <polygon fill="black" stroke="black" points="854.58,-596.67 861.04,-588.27 850.75,-590.81 854.58,-596.67"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="806.28" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -154,7 +154,7 @@
 <title>run_in_workspace/10</title>
 <polygon fill="cornsilk" stroke="black" points="1325.11,-587 1172.89,-587 1172.89,-551 1325.11,-551 1325.11,-587"/>
 <text xml:space="preserve" text-anchor="start" x="1180.89" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156">
+<g id="a_node7_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1186.29" y="-570.71" font-family="monospace" font-size="11.00">run_in_workspace/10</text>
 </a>
 </g>
@@ -166,12 +166,12 @@
 <!-- run/8&#45;&gt;run_in_workspace/10 -->
 <g id="edge5" class="edge">
 <title>run/8&#45;&gt;run_in_workspace/10</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M743.21,-682.15C804.12,-676.04 945.79,-659.88 1062,-632 1106.8,-621.25 1156.23,-604.65 1193.01,-591.33"/>
 <polygon fill="black" stroke="black" points="1193.91,-594.73 1202.1,-588.01 1191.5,-588.15 1193.91,-594.73"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="1093.17" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -181,7 +181,7 @@
 <title>remove_workspace/1</title>
 <polygon fill="cornsilk" stroke="black" points="1516.81,-587 1371.19,-587 1371.19,-551 1516.81,-551 1516.81,-587"/>
 <text xml:space="preserve" text-anchor="start" x="1379.19" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L324">
+<g id="a_node22_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L324">
 <text xml:space="preserve" text-anchor="start" x="1384.59" y="-570.71" font-family="monospace" font-size="11.00">remove_workspace/1</text>
 </a>
 </g>
@@ -193,12 +193,12 @@
 <!-- run/8&#45;&gt;remove_workspace/1 -->
 <g id="edge6" class="edge">
 <title>run/8&#45;&gt;remove_workspace/1</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M743.26,-681.76C811.42,-674.32 982.12,-654.87 1124,-632 1204.41,-619.04 1295.55,-601.06 1359.94,-587.79"/>
 <polygon fill="black" stroke="black" points="1360.27,-591.3 1369.35,-585.85 1358.85,-584.44 1360.27,-591.3"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="1176.59" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -208,7 +208,7 @@
 <title>transport_error/3</title>
 <polygon fill="cornsilk" stroke="black" points="920.51,-326 781.49,-326 781.49,-290 920.51,-290 920.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="789.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L334">
+<g id="a_node24_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L334">
 <text xml:space="preserve" text-anchor="start" x="794.89" y="-309.71" font-family="monospace" font-size="11.00">transport_error/3</text>
 </a>
 </g>
@@ -220,12 +220,12 @@
 <!-- run/8&#45;&gt;transport_error/3 -->
 <g id="edge7" class="edge">
 <title>run/8&#45;&gt;transport_error/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M743.33,-681.74C796.65,-674.43 907.53,-651.93 971,-587 1018.46,-538.45 1010.5,-509.91 1022,-443 1024.71,-427.23 1029.43,-421.17 1022,-407 1002.42,-369.62 962.02,-345.51 925.4,-330.56"/>
 <polygon fill="black" stroke="black" points="926.69,-327.31 916.1,-326.95 924.15,-333.83 926.69,-327.31"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="1016.84" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -247,12 +247,12 @@
 <!-- run/8&#45;&gt;type::check/3 -->
 <g id="edge36" class="edge">
 <title>run/8&#45;&gt;type::check/3</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M683.42,-667.7C620.83,-631.3 470.05,-544.77 340,-479 318.95,-468.35 295.34,-457.32 275.02,-448.1"/>
 <polygon fill="black" stroke="black" points="276.66,-445 266.1,-444.07 273.78,-451.38 276.66,-445"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="538.99" y="-566.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -274,12 +274,12 @@
 <!-- run/8&#45;&gt;process::quote/3 -->
 <g id="edge37" class="edge">
 <title>run/8&#45;&gt;process::quote/3</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M682.73,-684.59C571.76,-682.42 189.43,-669.04 107,-587 72.29,-552.46 74.05,-490.85 78.8,-454.68"/>
 <polygon fill="black" stroke="black" points="82.23,-455.37 80.25,-444.97 75.31,-454.34 82.23,-455.37"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="107" y="-566.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -301,12 +301,12 @@
 <!-- run/8&#45;&gt;list::member/2 -->
 <g id="edge38" class="edge">
 <title>run/8&#45;&gt;list::member/2</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M743.15,-682.96C849.19,-675.45 1214.85,-646.72 1523.07,-587.48"/>
 <polygon fill="black" stroke="black" points="1523.37,-590.99 1532.52,-585.65 1522.04,-584.11 1523.37,-590.99"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L81">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="1304.28" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -314,12 +314,12 @@
 <!-- check_source/1&#45;&gt;type::check/3 -->
 <g id="edge39" class="edge">
 <title>check_source/1&#45;&gt;type::check/3</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L104" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L104" xlink:title="calls">
 <path fill="none" stroke="black" d="M343.45,-550.59C319.84,-525.76 276.35,-480.01 249.15,-451.4"/>
 <polygon fill="black" stroke="black" points="251.74,-449.04 242.31,-444.21 246.66,-453.87 251.74,-449.04"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L104">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="308.56" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -327,12 +327,12 @@
 <!-- check_source/1&#45;&gt;process::quote/3 -->
 <g id="edge40" class="edge">
 <title>check_source/1&#45;&gt;process::quote/3</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L104" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L104" xlink:title="calls">
 <path fill="none" stroke="black" d="M300.06,-552.6C258.23,-541.3 206.54,-526.06 187,-515 166.18,-503.22 165.04,-494.7 147,-479 136.33,-469.71 124.49,-459.68 113.98,-450.87"/>
 <polygon fill="black" stroke="black" points="116.23,-448.19 106.31,-444.46 111.74,-453.56 116.23,-448.19"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L104">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="187" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -340,12 +340,12 @@
 <!-- check_data_path/1&#45;&gt;type::check/3 -->
 <g id="edge41" class="edge">
 <title>check_data_path/1&#45;&gt;type::check/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L118" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M214.47,-550.59C216.5,-526.61 220.17,-483.14 222.6,-454.42"/>
 <polygon fill="black" stroke="black" points="226.07,-454.88 223.43,-444.62 219.1,-454.29 226.07,-454.88"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L118">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="220.43" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -353,12 +353,12 @@
 <!-- check_data_path/1&#45;&gt;process::quote/3 -->
 <g id="edge42" class="edge">
 <title>check_data_path/1&#45;&gt;process::quote/3</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L118" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M169.41,-550.73C152.17,-542.12 133.33,-530.25 120,-515 104.82,-497.65 95.54,-473.07 90.21,-454.14"/>
 <polygon fill="black" stroke="black" points="93.65,-453.47 87.76,-444.66 86.87,-455.22 93.65,-453.47"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L118">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="120" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -380,12 +380,12 @@
 <!-- platform/1&#45;&gt;os::operating_system_type/1 -->
 <g id="edge43" class="edge">
 <title>platform/1&#45;&gt;os::operating_system_type/1</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L123" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L123" xlink:title="calls">
 <path fill="none" stroke="black" d="M531.13,-491.5C463.97,-484.26 344.65,-468.23 310,-443 295.2,-432.22 304.68,-417.94 290,-407 230.51,-362.66 190.24,-409.78 127,-371 74.12,-338.58 43,-302.19 67,-245 71.46,-234.37 79.21,-224.8 87.46,-216.81"/>
 <polygon fill="black" stroke="black" points="89.54,-219.66 94.66,-210.38 84.87,-214.44 89.54,-219.66"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L123">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="127" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -395,7 +395,7 @@
 <title>allocation_command/4</title>
 <polygon fill="cornsilk" stroke="black" points="1728.41,-443 1569.59,-443 1569.59,-407 1728.41,-407 1728.41,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1577.59" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L148">
+<g id="a_node6_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="1582.99" y="-426.71" font-family="monospace" font-size="11.00">allocation_command/4</text>
 </a>
 </g>
@@ -407,12 +407,12 @@
 <!-- create_workspace/2&#45;&gt;allocation_command/4 -->
 <g id="edge8" class="edge">
 <title>create_workspace/2&#45;&gt;allocation_command/4</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M962.2,-557.6C1016.63,-548.89 1092.35,-534.7 1157,-515 1196.63,-502.92 1202.9,-489.44 1243,-479 1377.15,-444.09 1418.32,-463.46 1558.28,-443.32"/>
 <polygon fill="black" stroke="black" points="1558.55,-446.82 1567.93,-441.88 1557.52,-439.89 1558.55,-446.82"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="1243" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -422,7 +422,7 @@
 <title>control_process/6</title>
 <polygon fill="cornsilk" stroke="black" points="667.51,-443 528.49,-443 528.49,-407 667.51,-407 667.51,-443"/>
 <text xml:space="preserve" text-anchor="start" x="536.49" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208">
+<g id="a_node12_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="541.89" y="-426.71" font-family="monospace" font-size="11.00">control_process/6</text>
 </a>
 </g>
@@ -434,12 +434,12 @@
 <!-- create_workspace/2&#45;&gt;control_process/6 -->
 <g id="edge9" class="edge">
 <title>create_workspace/2&#45;&gt;control_process/6</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M816.05,-552.76C788.57,-544.63 758.15,-532.55 734,-515 717.82,-503.24 722.42,-491.73 707,-479 691.94,-466.57 673.48,-456.19 656.06,-448"/>
 <polygon fill="black" stroke="black" points="657.89,-444.99 647.34,-444.06 655.01,-451.37 657.89,-444.99"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="734" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -449,7 +449,7 @@
 <title>utf8_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1045.01,-326 938.99,-326 938.99,-290 1045.01,-290 1045.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="946.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L304" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L304">
+<g id="a_node19_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L304" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L304">
 <text xml:space="preserve" text-anchor="start" x="952.39" y="-309.71" font-family="monospace" font-size="11.00">utf8_codes/2</text>
 </a>
 </g>
@@ -461,12 +461,12 @@
 <!-- create_workspace/2&#45;&gt;utf8_codes/2 -->
 <g id="edge10" class="edge">
 <title>create_workspace/2&#45;&gt;utf8_codes/2</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M921.68,-550.52C955.62,-530.07 1005.96,-492.6 1022,-443 1033.72,-406.75 1019.12,-363.55 1006.49,-336.2"/>
 <polygon fill="black" stroke="black" points="1009.81,-335.02 1002.3,-327.55 1003.52,-338.08 1009.81,-335.02"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="1026.3" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -476,7 +476,7 @@
 <title>path_line/2</title>
 <polygon fill="cornsilk" stroke="black" points="784.71,-443 685.29,-443 685.29,-407 784.71,-407 784.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="693.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L310">
+<g id="a_node20_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L310">
 <text xml:space="preserve" text-anchor="start" x="698.69" y="-426.71" font-family="monospace" font-size="11.00">path_line/2</text>
 </a>
 </g>
@@ -488,12 +488,12 @@
 <!-- create_workspace/2&#45;&gt;path_line/2 -->
 <g id="edge11" class="edge">
 <title>create_workspace/2&#45;&gt;path_line/2</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M844.87,-550.52C826.47,-541.75 805.76,-529.82 790,-515 779.94,-505.55 762.45,-475.97 749.89,-453.48"/>
 <polygon fill="black" stroke="black" points="752.97,-451.82 745.07,-444.76 746.85,-455.21 752.97,-451.82"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="790" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -501,12 +501,12 @@
 <!-- create_workspace/2&#45;&gt;transport_error/3 -->
 <g id="edge12" class="edge">
 <title>create_workspace/2&#45;&gt;transport_error/3</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M912.53,-550.56C948.74,-521.46 1011.22,-460.88 984,-407 966.8,-372.96 931.59,-347.84 901.71,-331.56"/>
 <polygon fill="black" stroke="black" points="903.64,-328.62 893.16,-327.08 900.39,-334.82 903.64,-328.62"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="990.68" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -528,12 +528,12 @@
 <!-- create_workspace/2&#45;&gt;os::temporary_directory/1 -->
 <g id="edge44" class="edge">
 <title>create_workspace/2&#45;&gt;os::temporary_directory/1</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M816.1,-558.26C773.56,-550.57 719.81,-537.28 676,-515 653.78,-503.7 655.25,-490.24 633,-479 612,-468.39 562.27,-455.99 515.6,-445.85"/>
 <polygon fill="black" stroke="black" points="516.44,-442.46 505.93,-443.78 514.97,-449.3 516.44,-442.46"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="676" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -555,12 +555,12 @@
 <!-- create_workspace/2&#45;&gt;os::absolute_file_name/2 -->
 <g id="edge45" class="edge">
 <title>create_workspace/2&#45;&gt;os::absolute_file_name/2</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M962.07,-552.62C1000.24,-543.57 1047.34,-530.8 1088,-515 1120.24,-502.47 1124.2,-489.97 1157,-479 1249.72,-448 1310.78,-517.57 1374,-443 1399.25,-413.21 1382.61,-365.86 1367.72,-336.16"/>
 <polygon fill="black" stroke="black" points="1370.87,-334.62 1363.1,-327.41 1364.68,-337.89 1370.87,-334.62"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="1386.96" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -582,12 +582,12 @@
 <!-- create_workspace/2&#45;&gt;os::directory_exists/1 -->
 <g id="edge46" class="edge">
 <title>create_workspace/2&#45;&gt;os::directory_exists/1</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M889,-550.59C889,-526.61 889,-483.14 889,-454.42"/>
 <polygon fill="black" stroke="black" points="892.5,-454.62 889,-444.62 885.5,-454.62 892.5,-454.62"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L130">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="889" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -597,7 +597,7 @@
 <title>powershell_command/4</title>
 <polygon fill="cornsilk" stroke="black" points="1897.41,-326 1738.59,-326 1738.59,-290 1897.41,-290 1897.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1746.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L203">
+<g id="a_node11_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L203">
 <text xml:space="preserve" text-anchor="start" x="1751.99" y="-309.71" font-family="monospace" font-size="11.00">powershell_command/4</text>
 </a>
 </g>
@@ -609,12 +609,12 @@
 <!-- allocation_command/4&#45;&gt;powershell_command/4 -->
 <g id="edge15" class="edge">
 <title>allocation_command/4&#45;&gt;powershell_command/4</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L152" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L152" xlink:title="calls">
 <path fill="none" stroke="black" d="M1674.67,-406.53C1703.54,-386.89 1750.6,-354.87 1782.87,-332.91"/>
 <polygon fill="black" stroke="black" points="1784.82,-335.81 1791.12,-327.29 1780.88,-330.03 1784.82,-335.81"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L152" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L152">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L152" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L152">
 <text xml:space="preserve" text-anchor="start" x="1738.57" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -624,7 +624,7 @@
 <title>script_path/2</title>
 <polygon fill="cornsilk" stroke="black" points="1874.31,-209 1761.69,-209 1761.69,-173 1874.31,-173 1874.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1769.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L290" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L290">
+<g id="a_node16_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L290" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L290">
 <text xml:space="preserve" text-anchor="start" x="1775.09" y="-192.71" font-family="monospace" font-size="11.00">script_path/2</text>
 </a>
 </g>
@@ -636,12 +636,12 @@
 <!-- allocation_command/4&#45;&gt;script_path/2 -->
 <g id="edge14" class="edge">
 <title>allocation_command/4&#45;&gt;script_path/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L148" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L148" xlink:title="calls">
 <path fill="none" stroke="black" d="M1653.69,-406.51C1664.69,-366.54 1692.89,-269.99 1715,-245 1726.31,-232.21 1741.45,-222.08 1756.64,-214.24"/>
 <polygon fill="black" stroke="black" points="1757.75,-217.59 1765.22,-210.08 1754.69,-211.3 1757.75,-217.59"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L148">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="1691.34" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -651,7 +651,7 @@
 <title>resolve_command/2</title>
 <polygon fill="cornsilk" stroke="black" points="1700.51,-209 1561.49,-209 1561.49,-173 1700.51,-173 1700.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1569.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L294">
+<g id="a_node17_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L294">
 <text xml:space="preserve" text-anchor="start" x="1574.89" y="-192.71" font-family="monospace" font-size="11.00">resolve_command/2</text>
 </a>
 </g>
@@ -663,12 +663,12 @@
 <!-- allocation_command/4&#45;&gt;resolve_command/2 -->
 <g id="edge13" class="edge">
 <title>allocation_command/4&#45;&gt;resolve_command/2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L148" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L148" xlink:title="calls">
 <path fill="none" stroke="black" d="M1647.65,-406.56C1644.56,-366.83 1636.99,-269.26 1633.22,-220.58"/>
 <polygon fill="black" stroke="black" points="1636.72,-220.53 1632.46,-210.83 1629.75,-221.07 1636.72,-220.53"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L148">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="1641.2" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -678,7 +678,7 @@
 <title>data_arguments/2</title>
 <polygon fill="cornsilk" stroke="black" points="1879.21,-443 1746.79,-443 1746.79,-407 1879.21,-407 1879.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1754.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L171">
+<g id="a_node8_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="1760.19" y="-426.71" font-family="monospace" font-size="11.00">data_arguments/2</text>
 </a>
 </g>
@@ -690,12 +690,12 @@
 <!-- run_in_workspace/10&#45;&gt;data_arguments/2 -->
 <g id="edge17" class="edge">
 <title>run_in_workspace/10&#45;&gt;data_arguments/2</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1318.44,-550.52C1424.19,-523.89 1624.94,-473.35 1735.37,-445.54"/>
 <polygon fill="black" stroke="black" points="1736.11,-448.97 1744.96,-443.13 1734.4,-442.18 1736.11,-448.97"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1598.1" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -705,7 +705,7 @@
 <title>input_path/3</title>
 <polygon fill="cornsilk" stroke="black" points="1552.01,-443 1445.99,-443 1445.99,-407 1552.01,-407 1552.01,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1453.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L175" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L175">
+<g id="a_node9_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L175" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L175">
 <text xml:space="preserve" text-anchor="start" x="1459.39" y="-426.71" font-family="monospace" font-size="11.00">input_path/3</text>
 </a>
 </g>
@@ -717,12 +717,12 @@
 <!-- run_in_workspace/10&#45;&gt;input_path/3 -->
 <g id="edge16" class="edge">
 <title>run_in_workspace/10&#45;&gt;input_path/3</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1279.65,-550.59C1324.67,-525.02 1408.7,-477.29 1458.67,-448.91"/>
 <polygon fill="black" stroke="black" points="1460.2,-452.06 1467.17,-444.08 1456.75,-445.98 1460.2,-452.06"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1403.74" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -732,7 +732,7 @@
 <title>execution_command/7</title>
 <polygon fill="cornsilk" stroke="black" points="2049.11,-443 1896.89,-443 1896.89,-407 2049.11,-407 2049.11,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1904.89" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L192" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L192">
+<g id="a_node10_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L192" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L192">
 <text xml:space="preserve" text-anchor="start" x="1910.29" y="-426.71" font-family="monospace" font-size="11.00">execution_command/7</text>
 </a>
 </g>
@@ -744,12 +744,12 @@
 <!-- run_in_workspace/10&#45;&gt;execution_command/7 -->
 <g id="edge18" class="edge">
 <title>run_in_workspace/10&#45;&gt;execution_command/7</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1325.57,-556.32C1337.75,-554.51 1350.22,-552.68 1362,-551 1480.54,-534.09 1511.5,-538.04 1629,-515 1725.25,-496.13 1834.63,-466.37 1903.71,-446.52"/>
 <polygon fill="black" stroke="black" points="1904.35,-449.98 1912.99,-443.85 1902.41,-443.26 1904.35,-449.98"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1780.93" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -757,12 +757,12 @@
 <!-- run_in_workspace/10&#45;&gt;control_process/6 -->
 <g id="edge19" class="edge">
 <title>run_in_workspace/10&#45;&gt;control_process/6</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1172.72,-562.91C1075.23,-555.5 912.54,-539.86 858,-515 835.93,-504.94 838.52,-490.18 817,-479 810.59,-475.67 738.58,-458.52 678.86,-444.61"/>
 <polygon fill="black" stroke="black" points="679.87,-441.26 669.34,-442.4 678.29,-448.08 679.87,-441.26"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="858" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -772,7 +772,7 @@
 <title>read_utf8/2</title>
 <polygon fill="cornsilk" stroke="black" points="1364.71,-443 1265.29,-443 1265.29,-407 1364.71,-407 1364.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1273.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L300" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L300">
+<g id="a_node18_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L300" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L300">
 <text xml:space="preserve" text-anchor="start" x="1278.69" y="-426.71" font-family="monospace" font-size="11.00">read_utf8/2</text>
 </a>
 </g>
@@ -784,12 +784,12 @@
 <!-- run_in_workspace/10&#45;&gt;read_utf8/2 -->
 <g id="edge20" class="edge">
 <title>run_in_workspace/10&#45;&gt;read_utf8/2</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1257.09,-550.59C1268.39,-526.29 1288.98,-481.97 1302.32,-453.27"/>
 <polygon fill="black" stroke="black" points="1305.37,-455.03 1306.41,-444.48 1299.02,-452.08 1305.37,-455.03"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1289.85" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -797,12 +797,12 @@
 <!-- run_in_workspace/10&#45;&gt;transport_error/3 -->
 <g id="edge21" class="edge">
 <title>run_in_workspace/10&#45;&gt;transport_error/3</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1247.18,-550.63C1242.87,-518.02 1229.07,-447.29 1188,-407 1169.43,-388.78 1025.61,-351.25 931.95,-328.28"/>
 <polygon fill="black" stroke="black" points="932.81,-324.89 922.26,-325.92 931.15,-331.69 932.81,-324.89"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1214.07" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -824,12 +824,12 @@
 <!-- run_in_workspace/10&#45;&gt;list::append/3 -->
 <g id="edge47" class="edge">
 <title>run_in_workspace/10&#45;&gt;list::append/3</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M1217.14,-550.52C1200.66,-540.9 1180.58,-528.24 1164,-515 1111.2,-472.84 1115.28,-441.18 1057,-407 1044.62,-399.74 874.24,-354.01 774.8,-327.66"/>
 <polygon fill="black" stroke="black" points="775.95,-324.34 765.39,-325.17 774.16,-331.11 775.95,-324.34"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L156">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="1099.9" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -839,7 +839,7 @@
 <title>write_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1595.31,-326 1482.69,-326 1482.69,-290 1595.31,-290 1595.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1490.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L318" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L318">
+<g id="a_node21_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L318" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L318">
 <text xml:space="preserve" text-anchor="start" x="1496.09" y="-309.71" font-family="monospace" font-size="11.00">write_bytes/2</text>
 </a>
 </g>
@@ -851,12 +851,12 @@
 <!-- input_path/3&#45;&gt;write_bytes/2 -->
 <g id="edge22" class="edge">
 <title>input_path/3&#45;&gt;write_bytes/2</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L177" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M1505.08,-406.53C1511.49,-388.11 1521.68,-358.79 1529.23,-337.1"/>
 <polygon fill="black" stroke="black" points="1532.52,-338.28 1532.5,-327.68 1525.91,-335.98 1532.52,-338.28"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L177">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="1520.2" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -864,12 +864,12 @@
 <!-- input_path/3&#45;&gt;os::absolute_file_name/2 -->
 <g id="edge48" class="edge">
 <title>input_path/3&#45;&gt;os::absolute_file_name/2</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L175" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L175" xlink:title="calls">
 <path fill="none" stroke="black" d="M1476.67,-406.53C1451.71,-387 1411.1,-355.23 1383.05,-333.29"/>
 <polygon fill="black" stroke="black" points="1385.28,-330.59 1375.25,-327.19 1380.97,-336.1 1385.28,-330.59"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L175" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L175">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L175" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L175">
 <text xml:space="preserve" text-anchor="start" x="1429.91" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -891,12 +891,12 @@
 <!-- input_path/3&#45;&gt;utf_8::codes_to_bytes/2 -->
 <g id="edge49" class="edge">
 <title>input_path/3&#45;&gt;utf_8::codes_to_bytes/2</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L177" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M1496.3,-406.57C1491.46,-379.61 1479.36,-327.06 1454,-290 1394.99,-203.75 1292.14,-132.88 1235.76,-98.13"/>
 <polygon fill="black" stroke="black" points="1237.78,-95.27 1227.42,-93.06 1234.15,-101.25 1237.78,-95.27"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L177">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="1423.99" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -904,12 +904,12 @@
 <!-- execution_command/7&#45;&gt;powershell_command/4 -->
 <g id="edge24" class="edge">
 <title>execution_command/7&#45;&gt;powershell_command/4</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L198" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L198" xlink:title="calls">
 <path fill="none" stroke="black" d="M1949.29,-406.62C1935.24,-396.29 1917.08,-382.93 1901,-371 1884.25,-358.58 1865.65,-344.69 1850.31,-333.22"/>
 <polygon fill="black" stroke="black" points="1852.54,-330.51 1842.43,-327.32 1848.34,-336.12 1852.54,-330.51"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L198">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="1901" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -917,12 +917,12 @@
 <!-- execution_command/7&#45;&gt;script_path/2 -->
 <g id="edge23" class="edge">
 <title>execution_command/7&#45;&gt;script_path/2</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L192" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L192" xlink:title="calls">
 <path fill="none" stroke="black" d="M1966.12,-406.69C1955.26,-380.35 1932.64,-329.13 1906,-290 1887.81,-263.28 1862.88,-236.19 1844.2,-217.28"/>
 <polygon fill="black" stroke="black" points="1846.72,-214.86 1837.17,-210.27 1841.78,-219.81 1846.72,-214.86"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L192" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L192">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L192" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L192">
 <text xml:space="preserve" text-anchor="start" x="1927.36" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -944,12 +944,12 @@
 <!-- execution_command/7&#45;&gt;os::working_directory/1 -->
 <g id="edge50" class="edge">
 <title>execution_command/7&#45;&gt;os::working_directory/1</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L198" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L198" xlink:title="calls">
 <path fill="none" stroke="black" d="M1987.28,-406.53C2002.83,-387.51 2027.86,-356.88 2045.73,-335.02"/>
 <polygon fill="black" stroke="black" points="2048.32,-337.38 2051.94,-327.43 2042.9,-332.95 2048.32,-337.38"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L198">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="2022.82" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -957,12 +957,12 @@
 <!-- powershell_command/4&#45;&gt;script_path/2 -->
 <g id="edge26" class="edge">
 <title>powershell_command/4&#45;&gt;script_path/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L203" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L203" xlink:title="calls">
 <path fill="none" stroke="black" d="M1818,-289.53C1818,-271.28 1818,-242.33 1818,-220.7"/>
 <polygon fill="black" stroke="black" points="1821.5,-220.77 1818,-210.77 1814.5,-220.77 1821.5,-220.77"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L203">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L203">
 <text xml:space="preserve" text-anchor="start" x="1818" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -970,12 +970,12 @@
 <!-- powershell_command/4&#45;&gt;resolve_command/2 -->
 <g id="edge25" class="edge">
 <title>powershell_command/4&#45;&gt;resolve_command/2</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L203" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L203" xlink:title="calls">
 <path fill="none" stroke="black" d="M1789.6,-289.53C1757.38,-269.72 1704.68,-237.31 1668.96,-215.34"/>
 <polygon fill="black" stroke="black" points="1671,-212.49 1660.65,-210.23 1667.34,-218.45 1671,-212.49"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L203">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L203">
 <text xml:space="preserve" text-anchor="start" x="1730.11" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -985,7 +985,7 @@
 <title>terminate_owned_process/1</title>
 <polygon fill="cornsilk" stroke="black" points="418.91,-326 227.09,-326 227.09,-290 418.91,-290 418.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="235.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233">
+<g id="a_node13_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="240.49" y="-309.71" font-family="monospace" font-size="11.00">terminate_owned_process/1</text>
 </a>
 </g>
@@ -997,12 +997,12 @@
 <!-- control_process/6&#45;&gt;terminate_owned_process/1 -->
 <g id="edge30" class="edge">
 <title>control_process/6&#45;&gt;terminate_owned_process/1</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M528.34,-407.39C495.63,-398.47 456.55,-386.17 423,-371 399.7,-360.47 375.27,-345.41 356.4,-332.77"/>
 <polygon fill="black" stroke="black" points="358.55,-330.01 348.32,-327.27 354.61,-335.79 358.55,-330.01"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="423" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1012,7 +1012,7 @@
 <title>control_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="523.91,-209 398.09,-209 398.09,-173 523.91,-173 523.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="406.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260">
+<g id="a_node14_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260">
 <text xml:space="preserve" text-anchor="start" x="411.49" y="-192.71" font-family="monospace" font-size="11.00">control_bytes/2</text>
 </a>
 </g>
@@ -1024,12 +1024,12 @@
 <!-- control_process/6&#45;&gt;control_bytes/2 -->
 <g id="edge29" class="edge">
 <title>control_process/6&#45;&gt;control_bytes/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M528.28,-408.7C525.49,-408.12 522.72,-407.55 520,-407 356.27,-373.9 255.26,-458.08 153,-326 125.07,-289.94 174.21,-263.27 216,-245 285.11,-214.79 310.62,-225.13 386.82,-209.58"/>
 <polygon fill="black" stroke="black" points="387.39,-213.04 396.44,-207.53 385.93,-206.2 387.39,-213.04"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="153" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1039,7 +1039,7 @@
 <title>process_arguments/4</title>
 <polygon fill="cornsilk" stroke="black" points="982.11,-209 829.89,-209 829.89,-173 982.11,-173 982.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="837.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L287" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L287">
+<g id="a_node15_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L287" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L287">
 <text xml:space="preserve" text-anchor="start" x="843.29" y="-192.71" font-family="monospace" font-size="11.00">process_arguments/4</text>
 </a>
 </g>
@@ -1051,12 +1051,12 @@
 <!-- control_process/6&#45;&gt;process_arguments/4 -->
 <g id="edge27" class="edge">
 <title>control_process/6&#45;&gt;process_arguments/4</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M557.18,-406.57C505.56,-382.09 427.55,-335.42 464,-290 469.6,-283.02 691.24,-236.31 818.48,-209.98"/>
 <polygon fill="black" stroke="black" points="819.17,-213.41 828.25,-207.96 817.75,-206.55 819.17,-213.41"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="464" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1064,12 +1064,12 @@
 <!-- control_process/6&#45;&gt;transport_error/3 -->
 <g id="edge28" class="edge">
 <title>control_process/6&#45;&gt;transport_error/3</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M619.45,-406.57C637.03,-392.96 662.99,-374.35 688,-362 714.38,-348.97 744.69,-338.1 771.97,-329.66"/>
 <polygon fill="black" stroke="black" points="772.65,-333.11 781.21,-326.87 770.63,-326.41 772.65,-333.11"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="688" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1091,12 +1091,12 @@
 <!-- control_process/6&#45;&gt;process::create/3 -->
 <g id="edge51" class="edge">
 <title>control_process/6&#45;&gt;process::create/3</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M528.33,-408.42C525.52,-407.92 522.74,-407.44 520,-407 371.31,-382.93 324.9,-421.54 183,-371 148.51,-358.72 134.03,-356.65 114,-326 94.08,-295.54 79.65,-273.72 102,-245 106.18,-239.62 173.23,-223.21 230.27,-210.06"/>
 <polygon fill="black" stroke="black" points="230.71,-213.55 239.68,-207.91 229.15,-206.73 230.71,-213.55"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="114" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1118,12 +1118,12 @@
 <!-- control_process/6&#45;&gt;process::wait/2 -->
 <g id="edge52" class="edge">
 <title>control_process/6&#45;&gt;process::wait/2</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M528.22,-408.35C413.3,-382.42 196.28,-332.71 191,-326 181.09,-313.43 183.11,-303.92 191,-290 245.23,-194.21 455.67,-216.08 530.65,-208.79"/>
 <polygon fill="black" stroke="black" points="530.92,-212.29 540.36,-207.48 529.98,-205.35 530.92,-212.29"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="191" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1145,12 +1145,12 @@
 <!-- control_process/6&#45;&gt;process::wait/3 -->
 <g id="edge53" class="edge">
 <title>control_process/6&#45;&gt;process::wait/3</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M592.68,-406.53C587.08,-388.11 578.15,-358.79 571.55,-337.1"/>
 <polygon fill="black" stroke="black" points="574.95,-336.25 568.69,-327.7 568.26,-338.29 574.95,-336.25"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L208">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="581.55" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1158,12 +1158,12 @@
 <!-- terminate_owned_process/1&#45;&gt;control_bytes/2 -->
 <g id="edge33" class="edge">
 <title>terminate_owned_process/1&#45;&gt;control_bytes/2</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
 <path fill="none" stroke="black" d="M256.92,-289.52C230.04,-279.12 208.53,-264.18 224,-245 269.16,-188.99 312.17,-222.3 386.69,-209.43"/>
 <polygon fill="black" stroke="black" points="387.31,-212.87 396.43,-207.48 385.94,-206.01 387.31,-212.87"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="224" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1171,12 +1171,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process_arguments/4 -->
 <g id="edge32" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process_arguments/4</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
 <path fill="none" stroke="black" d="M331.94,-289.76C340.57,-275.09 355.1,-254.87 374,-245 459.39,-200.39 705.23,-221.28 818.43,-209.09"/>
 <polygon fill="black" stroke="black" points="818.62,-212.6 828.11,-207.9 817.76,-205.65 818.62,-212.6"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="374" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1184,12 +1184,12 @@
 <!-- terminate_owned_process/1&#45;&gt;resolve_command/2 -->
 <g id="edge31" class="edge">
 <title>terminate_owned_process/1&#45;&gt;resolve_command/2</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
 <path fill="none" stroke="black" d="M419.23,-291.72C423.88,-291.11 428.49,-290.53 433,-290 851.88,-240.56 1356.11,-208.1 1549.8,-196.63"/>
 <polygon fill="black" stroke="black" points="1549.99,-200.12 1559.77,-196.04 1549.58,-193.13 1549.99,-200.12"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="860.45" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1197,12 +1197,12 @@
 <!-- terminate_owned_process/1&#45;&gt;os::operating_system_type/1 -->
 <g id="edge54" class="edge">
 <title>terminate_owned_process/1&#45;&gt;os::operating_system_type/1</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
 <path fill="none" stroke="black" d="M226.82,-292.35C161.39,-281.39 84.91,-266.26 75,-254 65.25,-241.95 73.7,-228.13 85.89,-216.6"/>
 <polygon fill="black" stroke="black" points="87.83,-219.55 93.15,-210.38 83.28,-214.23 87.83,-219.55"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="75" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1210,12 +1210,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::create/3 -->
 <g id="edge55" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::create/3</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
 <path fill="none" stroke="black" d="M229.67,-289.52C175.35,-278.39 116,-264.21 108,-254 105.53,-250.85 105.55,-248.17 108,-245 111.99,-239.83 175.18,-223.83 230.01,-210.75"/>
 <polygon fill="black" stroke="black" points="230.81,-214.16 239.73,-208.44 229.19,-207.35 230.81,-214.16"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="108" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1223,12 +1223,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::wait/2 -->
 <g id="edge57" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::wait/2</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
 <path fill="none" stroke="black" d="M294.53,-289.54C277.45,-276.92 261.29,-259.59 274,-245 310.14,-203.48 458.96,-217.91 530.64,-208.98"/>
 <polygon fill="black" stroke="black" points="531.01,-212.47 540.36,-207.49 529.94,-205.55 531.01,-212.47"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="274" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1250,12 +1250,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::kill/1 -->
 <g id="edge56" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::kill/1</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="calls">
 <path fill="none" stroke="black" d="M317.69,-289.75C314.59,-275.88 313.15,-256.82 324,-245 375.13,-189.29 581.32,-219.36 674.56,-208.96"/>
 <polygon fill="black" stroke="black" points="674.95,-212.44 684.38,-207.6 673.99,-205.51 674.95,-212.44"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L233">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="324" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1263,12 +1263,12 @@
 <!-- control_bytes/2&#45;&gt;utf_8::codes_to_bytes/2 -->
 <g id="edge60" class="edge">
 <title>control_bytes/2&#45;&gt;utf_8::codes_to_bytes/2</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260" xlink:title="calls">
 <path fill="none" stroke="black" d="M524.15,-174.77C527.14,-174.15 530.1,-173.56 533,-173 731.07,-135.05 964.85,-103.57 1095.19,-87.19"/>
 <polygon fill="black" stroke="black" points="1095.33,-90.7 1104.82,-85.98 1094.46,-83.75 1095.33,-90.7"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260">
 <text xml:space="preserve" text-anchor="start" x="787.22" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1290,12 +1290,12 @@
 <!-- control_bytes/2&#45;&gt;reader::stream_to_bytes/2 -->
 <g id="edge58" class="edge">
 <title>control_bytes/2&#45;&gt;reader::stream_to_bytes/2</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260" xlink:title="calls">
 <path fill="none" stroke="black" d="M445.05,-172.53C427.61,-153.43 399.47,-122.61 379.49,-100.73"/>
 <polygon fill="black" stroke="black" points="382.1,-98.4 372.77,-93.37 376.93,-103.12 382.1,-98.4"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260">
 <text xml:space="preserve" text-anchor="start" x="411.65" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1317,12 +1317,12 @@
 <!-- control_bytes/2&#45;&gt;reader::stream_to_codes/2 -->
 <g id="edge59" class="edge">
 <title>control_bytes/2&#45;&gt;reader::stream_to_codes/2</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260" xlink:title="calls">
 <path fill="none" stroke="black" d="M476.95,-172.53C494.39,-153.43 522.53,-122.61 542.51,-100.73"/>
 <polygon fill="black" stroke="black" points="545.07,-103.12 549.23,-93.37 539.9,-98.4 545.07,-103.12"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L260">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L260">
 <text xml:space="preserve" text-anchor="start" x="516.65" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1344,12 +1344,12 @@
 <!-- resolve_command/2&#45;&gt;os::resolve_command_path/2 -->
 <g id="edge61" class="edge">
 <title>resolve_command/2&#45;&gt;os::resolve_command_path/2</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L294" xlink:title="calls">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L294" xlink:title="calls">
 <path fill="none" stroke="black" d="M1631,-172.53C1631,-154.28 1631,-125.33 1631,-103.7"/>
 <polygon fill="black" stroke="black" points="1634.5,-103.77 1631,-93.77 1627.5,-103.77 1634.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L294">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L294">
 <text xml:space="preserve" text-anchor="start" x="1631" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1357,12 +1357,12 @@
 <!-- read_utf8/2&#45;&gt;utf8_codes/2 -->
 <g id="edge34" class="edge">
 <title>read_utf8/2&#45;&gt;utf8_codes/2</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L300" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L300" xlink:title="calls">
 <path fill="none" stroke="black" d="M1265.94,-406.53C1208.51,-386.08 1113.4,-352.22 1051.72,-330.26"/>
 <polygon fill="black" stroke="black" points="1053.01,-327.01 1042.41,-326.95 1050.66,-333.6 1053.01,-327.01"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L300" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L300">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L300" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L300">
 <text xml:space="preserve" text-anchor="start" x="1163.18" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1384,12 +1384,12 @@
 <!-- read_utf8/2&#45;&gt;reader::file_to_bytes/2 -->
 <g id="edge62" class="edge">
 <title>read_utf8/2&#45;&gt;reader::file_to_bytes/2</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L300" xlink:title="calls">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L300" xlink:title="calls">
 <path fill="none" stroke="black" d="M1290.24,-406.53C1262.4,-386.89 1217.01,-354.87 1185.89,-332.91"/>
 <polygon fill="black" stroke="black" points="1188.15,-330.22 1177.96,-327.31 1184.11,-335.94 1188.15,-330.22"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L300" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L300">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L300" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L300">
 <text xml:space="preserve" text-anchor="start" x="1238.39" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1411,12 +1411,12 @@
 <!-- utf8_codes/2&#45;&gt;utf_8::bytes_to_codes/2 -->
 <g id="edge63" class="edge">
 <title>utf8_codes/2&#45;&gt;utf_8::bytes_to_codes/2</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L304" xlink:title="calls">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L304" xlink:title="calls">
 <path fill="none" stroke="black" d="M1006.73,-289.53C1022.78,-270.51 1048.61,-239.88 1067.05,-218.02"/>
 <polygon fill="black" stroke="black" points="1069.7,-220.31 1073.47,-210.41 1064.35,-215.8 1069.7,-220.31"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L304" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L304">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L304" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L304">
 <text xml:space="preserve" text-anchor="start" x="1043.41" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1424,12 +1424,12 @@
 <!-- path_line/2&#45;&gt;list::append/3 -->
 <g id="edge64" class="edge">
 <title>path_line/2&#45;&gt;list::append/3</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L310" xlink:title="calls">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L310" xlink:title="calls">
 <path fill="none" stroke="black" d="M730.29,-406.53C725.32,-388.11 717.42,-358.79 711.57,-337.1"/>
 <polygon fill="black" stroke="black" points="715.03,-336.46 709.04,-327.71 708.27,-338.28 715.03,-336.46"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L310">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L310">
 <text xml:space="preserve" text-anchor="start" x="720.43" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1439,7 +1439,7 @@
 <title>remove_capture_files/2</title>
 <polygon fill="cornsilk" stroke="black" points="2473.01,-443 2300.99,-443 2300.99,-407 2473.01,-407 2473.01,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2308.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L328" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L328">
+<g id="a_node23_43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L328" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L328">
 <text xml:space="preserve" text-anchor="start" x="2314.39" y="-426.71" font-family="monospace" font-size="11.00">remove_capture_files/2</text>
 </a>
 </g>
@@ -1451,12 +1451,12 @@
 <!-- remove_workspace/1&#45;&gt;remove_capture_files/2 -->
 <g id="edge35" class="edge">
 <title>remove_workspace/1&#45;&gt;remove_capture_files/2</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L324" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L324" xlink:title="calls">
 <path fill="none" stroke="black" d="M1517.21,-552.17C1519.84,-551.75 1522.44,-551.36 1525,-551 1747.4,-519.86 1807.21,-550.22 2029,-515 2131.58,-498.71 2247.86,-467.34 2319.32,-446.54"/>
 <polygon fill="black" stroke="black" points="2319.9,-450.02 2328.51,-443.85 2317.93,-443.3 2319.9,-450.02"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L324">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L324">
 <text xml:space="preserve" text-anchor="start" x="2196.96" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1478,12 +1478,12 @@
 <!-- remove_workspace/1&#45;&gt;os::delete_directory/1 -->
 <g id="edge65" class="edge">
 <title>remove_workspace/1&#45;&gt;os::delete_directory/1</title>
-<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L324" xlink:title="calls">
+<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L324" xlink:title="calls">
 <path fill="none" stroke="black" d="M1517.23,-552.29C1519.85,-551.84 1522.45,-551.4 1525,-551 1673.35,-527.55 1713.84,-545.03 1861,-515 1943.69,-498.13 2036.49,-467.81 2094.82,-447.3"/>
 <polygon fill="black" stroke="black" points="2095.98,-450.61 2104.24,-443.97 2093.64,-444.01 2095.98,-450.61"/>
 </a>
 </g>
-<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L324">
+<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L324">
 <text xml:space="preserve" text-anchor="start" x="1998.38" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1502,12 +1502,12 @@
 <!-- remove_capture_files/2&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge66" class="edge">
 <title>remove_capture_files/2&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329" xlink:title="calls">
+<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329" xlink:title="calls">
 <path fill="none" stroke="black" d="M2393.68,-406.53C2400.77,-388.02 2412.06,-358.52 2420.36,-336.8"/>
 <polygon fill="black" stroke="black" points="2423.55,-338.26 2423.86,-327.67 2417.02,-335.76 2423.55,-338.26"/>
 </a>
 </g>
-<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329">
+<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329">
 <text xml:space="preserve" text-anchor="start" x="2410.32" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1529,12 +1529,12 @@
 <!-- remove_capture_files/2&#45;&gt;os::file_exists/1 -->
 <g id="edge67" class="edge">
 <title>remove_capture_files/2&#45;&gt;os::file_exists/1</title>
-<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329" xlink:title="calls">
+<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329" xlink:title="calls">
 <path fill="none" stroke="black" d="M2422.08,-406.53C2462.4,-386.47 2528.65,-353.48 2572.8,-331.5"/>
 <polygon fill="black" stroke="black" points="2574.22,-334.71 2581.61,-327.12 2571.1,-328.44 2574.22,-334.71"/>
 </a>
 </g>
-<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329">
+<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329">
 <text xml:space="preserve" text-anchor="start" x="2509.43" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1556,12 +1556,12 @@
 <!-- remove_capture_files/2&#45;&gt;os::delete_file/1 -->
 <g id="edge68" class="edge">
 <title>remove_capture_files/2&#45;&gt;os::delete_file/1</title>
-<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329" xlink:title="calls">
+<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329" xlink:title="calls">
 <path fill="none" stroke="black" d="M2365.28,-406.53C2340.99,-387 2301.49,-355.23 2274.2,-333.29"/>
 <polygon fill="black" stroke="black" points="2276.62,-330.74 2266.63,-327.2 2272.23,-336.2 2276.62,-330.74"/>
 </a>
 </g>
-<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/minizinc/minizinc_process.lgt#L329">
+<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/641412405bda471b6bb1e208241ff95f6ce9056f/library/minizinc/minizinc_process.lgt#L329">
 <text xml:space="preserve" text-anchor="start" x="2319.79" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
