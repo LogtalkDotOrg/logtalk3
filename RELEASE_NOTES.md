@@ -203,6 +203,9 @@ scripts to print the git short SHA when printing the Logtalk version iff the
 commit SHA can be retrieved. Assumes that the `$LOGTALKUSER` directory is
 up-to-date.
 
+* FIXED: The `diagrams` tool Graphviz support for generating large SVG
+diagrams.
+
 * FIXED: The `debug_messages` tool tests for Trealla Prolog running on Windows.
 
 * FIXED: The `issue_creator` tool tests when running on Windows.

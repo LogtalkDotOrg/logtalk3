@@ -24,9 +24,9 @@
 	imports(options)).
 
 	:- info([
-		version is 3:16:0,
+		version is 3:16:1,
 		author is 'Paulo Moura',
-		date is 2026-11-21,
+		date is 2026-12-06,
 		comment is 'Predicates for generating graph files in the DOT language (version 2.36.0 or later).'
 	]).
 
@@ -62,6 +62,7 @@
 		write_key_value_nl(Stream, compound, true),
 		write_key_value_nl(Stream, splines, true),
 		write_key_value_nl(Stream, clusterrank, local),
+		write_key_value_nl(Stream, newrank, true),
 		write_key_value_nl(Stream, labeljust, l),
 		write_key_value_nl(Stream, margin, '1.0'),
 		write_key_value_nl(Stream, fontname, 'Courier'),
