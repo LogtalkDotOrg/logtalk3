@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 1475,-140 1475,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol join_tree_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 01:25</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 02:45</text>
 <g id="clust1" class="cluster">
 <title>cluster_join_tree_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="join_tree_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1451,-46 1451,-46 1457,-46 1463,-52 1463,-58 1463,-58 1463,-116 1463,-116 1463,-122 1457,-128 1451,-128 1451,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">join_tree_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Builds an immutable join tree from valuations using default options.">
 <polygon fill="springgreen" stroke="black" points="77.9,-92 18.1,-92 18.1,-56 77.9,-56 77.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L20">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L20">
 <text xml:space="preserve" text-anchor="start" x="31.5" y="-75.71" font-family="monospace" font-size="11.00">new/2</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Builds an immutable join tree using the given elimination and bound options.">
 <polygon fill="springgreen" stroke="black" points="155.9,-92 96.1,-92 96.1,-56 155.9,-56 155.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="104.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L32">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="109.5" y="-75.71" font-family="monospace" font-size="11.00">new/3</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Checks clique, separator, and running&#45;intersection invariants.">
 <polygon fill="springgreen" stroke="black" points="312.51,-92 173.49,-92 173.49,-56 312.51,-56 312.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="181.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L48">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L48">
 <text xml:space="preserve" text-anchor="start" x="186.89" y="-75.71" font-family="monospace" font-size="11.00">check_join_tree/1</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="True when the tree satisfies all structural invariants.">
 <polygon fill="springgreen" stroke="black" points="469.51,-92 330.49,-92 330.49,-56 469.51,-56 469.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="338.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L59">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="343.89" y="-75.71" font-family="monospace" font-size="11.00">valid_join_tree/1</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Returns the stable root clique identifier.">
 <polygon fill="springgreen" stroke="black" points="554.2,-92 487.8,-92 487.8,-56 554.2,-56 554.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="495.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L66">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="501.2" y="-75.71" font-family="monospace" font-size="11.00">root/2</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Returns canonical clique&#45;valuation pairs.">
 <polygon fill="springgreen" stroke="black" points="658.11,-92 571.89,-92 571.89,-56 658.11,-56 658.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="579.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L77" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L77">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L77" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L77">
 <text xml:space="preserve" text-anchor="start" x="585.3" y="-75.71" font-family="monospace" font-size="11.00">cliques/2</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Returns canonical directed or undirected separator descriptors.">
 <polygon fill="springgreen" stroke="black" points="782.01,-92 675.99,-92 675.99,-56 782.01,-56 782.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="683.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L88">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="689.39" y="-75.71" font-family="monospace" font-size="11.00">separators/2</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Runs functional collect/distribute message passing using default options.">
 <polygon fill="springgreen" stroke="black" points="899.71,-92 800.29,-92 800.29,-56 899.71,-56 899.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="808.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L99">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L99">
 <text xml:space="preserve" text-anchor="start" x="813.69" y="-75.71" font-family="monospace" font-size="11.00">calibrate/2</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Calibrates a join tree using the given rule and numeric options.">
 <polygon fill="springgreen" stroke="black" points="1016.71,-92 917.29,-92 917.29,-56 1016.71,-56 1016.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="925.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L111">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L111">
 <text xml:space="preserve" text-anchor="start" x="930.69" y="-75.71" font-family="monospace" font-size="11.00">calibrate/3</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Returns the exact calibrated marginal on a covered scope.">
 <polygon fill="springgreen" stroke="black" points="1107.5,-92 1034.5,-92 1034.5,-56 1107.5,-56 1107.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1042.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L125" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L125">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L125" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L125">
 <text xml:space="preserve" text-anchor="start" x="1047.9" y="-75.71" font-family="monospace" font-size="11.00">query/3</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Returns a calibrated marginal using finalization and approximation options.">
 <polygon fill="springgreen" stroke="black" points="1198.5,-92 1125.5,-92 1125.5,-56 1198.5,-56 1198.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1133.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L137">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L137">
 <text xml:space="preserve" text-anchor="start" x="1138.9" y="-75.71" font-family="monospace" font-size="11.00">query/4</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Returns immutable structural and message&#45;growth diagnostics.">
 <polygon fill="springgreen" stroke="black" points="1329.31,-92 1216.69,-92 1216.69,-56 1329.31,-56 1329.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1224.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L152" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L152">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L152" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L152">
 <text xml:space="preserve" text-anchor="start" x="1230.09" y="-75.71" font-family="monospace" font-size="11.00">diagnostics/2</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="Enumerates individual join&#45;tree diagnostics.">
 <polygon fill="springgreen" stroke="black" points="1453.01,-92 1346.99,-92 1346.99,-56 1453.01,-56 1453.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1354.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L163" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L163">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L163" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/dempster_shafer_valuation_networks/join_tree_protocol.lgt#L163">
 <text xml:space="preserve" text-anchor="start" x="1360.39" y="-75.71" font-family="monospace" font-size="11.00">diagnostic/2</text>
 </a>
 </g>

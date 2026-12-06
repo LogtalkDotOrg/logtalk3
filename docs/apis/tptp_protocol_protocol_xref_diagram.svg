@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 1548,-140 1548,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol tptp_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 01:25</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 02:46</text>
 <g id="clust1" class="cluster">
 <title>cluster_tptp_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="tptp_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1524,-46 1524,-46 1530,-46 1536,-52 1536,-58 1536,-58 1536,-116 1536,-116 1536,-122 1530,-128 1524,-128 1524,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">tptp_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Parses the TPTP source read from the given source (``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``stream(Stream)``, or ``file(Path)``) into a list of items. Comments are discarded.">
 <polygon fill="springgreen" stroke="black" points="91.5,-92 18.5,-92 18.5,-56 91.5,-56 91.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L40">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L40">
 <text xml:space="preserve" text-anchor="start" x="31.9" y="-75.71" font-family="monospace" font-size="11.00">parse/2</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Parses the TPTP source into a list of items using the given options. The ``comments(Boolean)`` option (default ``false``) returns the comments between statements as ``comment/2`` items.">
 <polygon fill="springgreen" stroke="black" points="182.5,-92 109.5,-92 109.5,-56 182.5,-56 182.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="117.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L55" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L55">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L55" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L55">
 <text xml:space="preserve" text-anchor="start" x="122.9" y="-75.71" font-family="monospace" font-size="11.00">parse/3</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Parses a single THF, TFF, TCF, FOF, or TPI formula, or a CNF clause, read from the given source without an annotated formula wrapper.">
 <polygon fill="springgreen" stroke="black" points="325.91,-92 200.09,-92 200.09,-56 325.91,-56 325.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="208.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L74">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="213.49" y="-75.71" font-family="monospace" font-size="11.00">parse_formula/3</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Generates the TPTP source for a list of items using the representation specified in the first argument (``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``stream(Stream)``, or ``file(Path)``).">
 <polygon fill="springgreen" stroke="black" points="436.41,-92 343.59,-92 343.59,-56 436.41,-56 436.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="351.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L88">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="356.99" y="-75.71" font-family="monospace" font-size="11.00">generate/2</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Generates the TPTP source for a single formula, clause, term, or type (without any annotated formula wrapper).">
 <polygon fill="springgreen" stroke="black" points="599.81,-92 454.19,-92 454.19,-56 599.81,-56 599.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="462.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L101">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L101">
 <text xml:space="preserve" text-anchor="start" x="467.59" y="-75.71" font-family="monospace" font-size="11.00">generate_formula/2</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Solves a TPTP source using Vampire with default options and returns a collected SZS/proof result. Select E with solve/3 and ``prover(eprover)``.">
 <polygon fill="springgreen" stroke="black" points="690.5,-92 617.5,-92 617.5,-56 690.5,-56 690.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="625.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L113" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L113">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L113" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L113">
 <text xml:space="preserve" text-anchor="start" x="630.9" y="-75.71" font-family="monospace" font-size="11.00">solve/2</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Solves a TPTP source using the given prover, executable, resource&#45;limit, proof, and backend&#45;argument options.">
 <polygon fill="springgreen" stroke="black" points="781.5,-92 708.5,-92 708.5,-56 781.5,-56 781.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="716.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L131" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L131">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L131" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L131">
 <text xml:space="preserve" text-anchor="start" x="721.9" y="-75.71" font-family="monospace" font-size="11.00">solve/3</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Enumerates TSTP proof items from a collected prover result.">
 <polygon fill="springgreen" stroke="black" points="872.5,-92 799.5,-92 799.5,-56 872.5,-56 872.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="807.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L153">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L153">
 <text xml:space="preserve" text-anchor="start" x="812.9" y="-75.71" font-family="monospace" font-size="11.00">proof/2</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Enumerates the status and stored properties of a collected prover result.">
 <polygon fill="springgreen" stroke="black" points="1029.51,-92 890.49,-92 890.49,-56 1029.51,-56 1029.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="898.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L160">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="903.89" y="-75.71" font-family="monospace" font-size="11.00">result_property/2</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Prints a concise SZS status and, when available, proof summary.">
 <polygon fill="springgreen" stroke="black" points="1166.61,-92 1047.39,-92 1047.39,-56 1166.61,-56 1166.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1055.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L167" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L167">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L167" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L167">
 <text xml:space="preserve" text-anchor="start" x="1060.79" y="-75.71" font-family="monospace" font-size="11.00">print_result/1</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Extracts the first SZS status (e.g., ``Theorem``, ``Unsatisfiable``, ``CounterSatisfiable``, or ``GaveUp``) and the problem name (or ``none``) from theorem prover output read from the given source (using the format of the ``% SZS status Status for Problem`` comment lines). Fails if there is no SZS status line.">
 <polygon fill="springgreen" stroke="black" points="1291.01,-92 1184.99,-92 1184.99,-56 1291.01,-56 1291.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1192.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L178">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L178">
 <text xml:space="preserve" text-anchor="start" x="1198.39" y="-75.71" font-family="monospace" font-size="11.00">szs_status/3</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Classifies an SZS status as ``success`` (e.g., ``Theorem``, ``Unsatisfiable``, ``Satisfiable``, ``CounterSatisfiable``) or ``no_success`` (e.g., ``GaveUp``, ``Timeout``, ``Unknown``). Fails for unknown statuses.">
 <polygon fill="springgreen" stroke="black" points="1408.71,-92 1309.29,-92 1309.29,-56 1408.71,-56 1408.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1317.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L185">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="1322.69" y="-75.71" font-family="monospace" font-size="11.00">szs_class/2</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="Decomposes the source of a derived formula in a TSTP proof, ``inference(Rule, Info, Parents)``, returning the rule, the information list (general terms), and the list of parent formula names. Fails if the source is not an inference record.">
 <polygon fill="springgreen" stroke="black" points="1525.71,-92 1426.29,-92 1426.29,-56 1525.71,-56 1525.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1434.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L192" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_protocol.lgt#L192">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L192" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/57e12df8eb3e59aff9cd44eb68b676f4411bc193/library/tptp/tptp_protocol.lgt#L192">
 <text xml:space="preserve" text-anchor="start" x="1439.69" y="-75.71" font-family="monospace" font-size="11.00">inference/4</text>
 </a>
 </g>
