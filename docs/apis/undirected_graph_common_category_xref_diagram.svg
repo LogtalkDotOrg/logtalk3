@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-725 2048,-725 2048,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category undirected_graph_common</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 20:09</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 23:15</text>
 <g id="clust1" class="cluster">
 <title>cluster_undirected_graph_common_category</title>
 <g id="a_clust1"><a xlink:title="undirected_graph_common">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2024,-46 2024,-46 2030,-46 2036,-52 2036,-58 2036,-58 2036,-701 2036,-701 2036,-707 2030,-713 2024,-713 2024,-713 20,-713 20,-713 14,-713 8,-707 8,-701 8,-701 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-697.46" font-family="monospace" font-size="10.00" fill="dimgray">undirected_graph_common</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="True iff ``Graph`` is connected (all vertices are reachable from any vertex).">
 <polygon fill="springgreen" stroke="black" points="151.61,-677 32.39,-677 32.39,-641 151.61,-641 151.61,-677"/>
 <text xml:space="preserve" text-anchor="start" x="40.39" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L53">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L53">
 <text xml:space="preserve" text-anchor="start" x="45.79" y="-660.71" font-family="monospace" font-size="11.00">is_connected/1</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="True iff the graph is a tree, i.e. it is connected and has exactly ``|V| &#45; 1`` edges.">
 <polygon fill="springgreen" stroke="black" points="716.11,-560 629.89,-560 629.89,-524 716.11,-524 716.11,-560"/>
 <text xml:space="preserve" text-anchor="start" x="637.89" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L60">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="643.3" y="-543.71" font-family="monospace" font-size="11.00">is_tree/1</text>
 </a>
 </g>
@@ -75,12 +75,12 @@
 <!-- is_tree/1&#45;&gt;list::length/2 -->
 <g id="edge37" class="edge">
 <title>is_tree/1&#45;&gt;list::length/2</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M674.71,-523.71C678.23,-491.45 687.32,-423.84 703,-407 740.94,-366.25 770.03,-388.16 823,-371 863.06,-358.02 907.83,-342.42 942.44,-330.12"/>
 <polygon fill="black" stroke="black" points="943.17,-333.58 951.42,-326.92 940.82,-326.98 943.17,-333.58"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="703" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -99,12 +99,12 @@
 <!-- is_tree/1&#45;&gt;::is_connected/1 -->
 <g id="edge22" class="edge">
 <title>is_tree/1&#45;&gt;::is_connected/1</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M629.48,-530.98C600.65,-522.82 563.1,-509.12 535,-488 522.51,-478.62 511.72,-465.06 503.63,-453.02"/>
 <polygon fill="black" stroke="black" points="506.64,-451.22 498.32,-444.66 500.73,-454.97 506.64,-451.22"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="535" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -123,12 +123,12 @@
 <!-- is_tree/1&#45;&gt;::vertices/2 -->
 <g id="edge23" class="edge">
 <title>is_tree/1&#45;&gt;::vertices/2</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M691.07,-523.53C711.02,-504.26 743.3,-473.06 765.97,-451.15"/>
 <polygon fill="black" stroke="black" points="768.3,-453.77 773.06,-444.31 763.43,-448.74 768.3,-453.77"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="736.07" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -147,12 +147,12 @@
 <!-- is_tree/1&#45;&gt;::edges/2 -->
 <g id="edge24" class="edge">
 <title>is_tree/1&#45;&gt;::edges/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M664.19,-523.53C654.81,-504.94 639.84,-475.24 628.87,-453.5"/>
 <polygon fill="black" stroke="black" points="632.01,-451.96 624.38,-444.6 625.76,-455.11 632.01,-451.96"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L118">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="645.74" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -163,7 +163,7 @@
 <g id="a_node3"><a xlink:title="True iff the graph contains at least one cycle.">
 <polygon fill="springgreen" stroke="black" points="295.71,-677 196.29,-677 196.29,-641 295.71,-641 295.71,-677"/>
 <text xml:space="preserve" text-anchor="start" x="204.29" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L67">
+<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L67">
 <text xml:space="preserve" text-anchor="start" x="209.69" y="-660.71" font-family="monospace" font-size="11.00">has_cycle/1</text>
 </a>
 </g>
@@ -180,7 +180,7 @@
 <g id="a_node4"><a xlink:title="Enumerates cycles as lists of vertices where the first and last vertices are the same.">
 <polygon fill="springgreen" stroke="black" points="282.5,-560 209.5,-560 209.5,-524 282.5,-524 282.5,-560"/>
 <text xml:space="preserve" text-anchor="start" x="217.5" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L74">
+<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="222.9" y="-543.71" font-family="monospace" font-size="11.00">cycle/2</text>
 </a>
 </g>
@@ -194,12 +194,12 @@
 <!-- has_cycle/1&#45;&gt;cycle/2 -->
 <g id="edge1" class="edge">
 <title>has_cycle/1&#45;&gt;cycle/2</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L126" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L126" xlink:title="calls">
 <path fill="none" stroke="black" d="M246,-640.53C246,-622.28 246,-593.33 246,-571.7"/>
 <polygon fill="black" stroke="black" points="249.5,-571.77 246,-561.77 242.5,-571.77 249.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L126" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L126">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L126" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L126">
 <text xml:space="preserve" text-anchor="start" x="246" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -209,7 +209,7 @@
 <title>undirected_cycle_from/6</title>
 <polygon fill="cornsilk" stroke="black" points="403.31,-443 224.69,-443 224.69,-407 403.31,-407 403.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="232.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156">
+<g id="a_node10_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="238.09" y="-426.71" font-family="monospace" font-size="11.00">undirected_cycle_from/6</text>
 </a>
 </g>
@@ -221,12 +221,12 @@
 <!-- cycle/2&#45;&gt;undirected_cycle_from/6 -->
 <g id="edge2" class="edge">
 <title>cycle/2&#45;&gt;undirected_cycle_from/6</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M256.33,-523.53C267.43,-504.77 285.2,-474.7 298.09,-452.91"/>
 <polygon fill="black" stroke="black" points="300.95,-454.95 303.03,-444.56 294.92,-451.38 300.95,-454.95"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="282.04" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -248,12 +248,12 @@
 <!-- cycle/2&#45;&gt;list::member/2 -->
 <g id="edge38" class="edge">
 <title>cycle/2&#45;&gt;list::member/2</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M229.03,-523.83C205.76,-498.09 168.97,-448.14 189,-407 205.19,-373.73 238.75,-348.41 267.02,-331.85"/>
 <polygon fill="black" stroke="black" points="268.45,-335.06 275.45,-327.1 265.01,-328.97 268.45,-335.06"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="189" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -275,12 +275,12 @@
 <!-- cycle/2&#45;&gt;list::reverse/2 -->
 <g id="edge39" class="edge">
 <title>cycle/2&#45;&gt;list::reverse/2</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M209.33,-523.93C190.34,-514.42 167.19,-501.74 148,-488 132.81,-477.13 117.42,-463.14 105.22,-451.19"/>
 <polygon fill="black" stroke="black" points="107.95,-448.97 98.4,-444.39 103,-453.93 107.95,-448.97"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="148" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -288,12 +288,12 @@
 <!-- cycle/2&#45;&gt;::vertices/2 -->
 <g id="edge25" class="edge">
 <title>cycle/2&#45;&gt;::vertices/2</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M282.71,-536.02C341.85,-527.75 461.72,-509.87 562,-488 618.55,-475.67 682.02,-458.29 727.93,-445.07"/>
 <polygon fill="black" stroke="black" points="728.83,-448.45 737.46,-442.31 726.88,-441.72 728.83,-448.45"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L130">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="599.98" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -304,7 +304,7 @@
 <g id="a_node5"><a xlink:title="Computes a greedy vertex coloring of the graph. ``Coloring`` is a list of ``Vertex&#45;Color`` pairs where colors are integers starting from 1. ``NumberOfColors`` is the total number of colors used.">
 <polygon fill="springgreen" stroke="black" points="932.21,-677 799.79,-677 799.79,-641 932.21,-641 932.21,-677"/>
 <text xml:space="preserve" text-anchor="start" x="807.79" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L81">
+<g id="a_node5_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="813.19" y="-660.71" font-family="monospace" font-size="11.00">graph_coloring/3</text>
 </a>
 </g>
@@ -320,7 +320,7 @@
 <title>color_vertices/6</title>
 <polygon fill="cornsilk" stroke="black" points="1363.21,-560 1230.79,-560 1230.79,-524 1363.21,-524 1363.21,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1238.79" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L234" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L234">
+<g id="a_node16_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L234" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L234">
 <text xml:space="preserve" text-anchor="start" x="1244.19" y="-543.71" font-family="monospace" font-size="11.00">color_vertices/6</text>
 </a>
 </g>
@@ -332,12 +332,12 @@
 <!-- graph_coloring/3&#45;&gt;color_vertices/6 -->
 <g id="edge5" class="edge">
 <title>graph_coloring/3&#45;&gt;color_vertices/6</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L150" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M931.46,-640.53C1009.13,-619.81 1138.43,-585.31 1220.61,-563.38"/>
 <polygon fill="black" stroke="black" points="1221.41,-566.79 1230.17,-560.83 1219.61,-560.03 1221.41,-566.79"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L150">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="1094.42" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -345,12 +345,12 @@
 <!-- graph_coloring/3&#45;&gt;::vertices/2 -->
 <g id="edge28" class="edge">
 <title>graph_coloring/3&#45;&gt;::vertices/2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L150" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M860.29,-640.65C850.2,-609.93 828.61,-543.92 811,-488 807.52,-476.96 803.77,-464.79 800.53,-454.17"/>
 <polygon fill="black" stroke="black" points="803.95,-453.39 797.69,-444.84 797.26,-455.43 803.95,-453.39"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L150">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="833.4" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -361,7 +361,7 @@
 <g id="a_node6"><a xlink:title="Computes all articulation points (cut vertices) of the graph. The result is a sorted list of vertices.">
 <polygon fill="springgreen" stroke="black" points="1146.71,-560 981.29,-560 981.29,-524 1146.71,-524 1146.71,-560"/>
 <text xml:space="preserve" text-anchor="start" x="989.29" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L88">
+<g id="a_node6_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="994.69" y="-543.71" font-family="monospace" font-size="11.00">articulation_points/2</text>
 </a>
 </g>
@@ -377,7 +377,7 @@
 <title>ap_all/10</title>
 <polygon fill="cornsilk" stroke="black" points="1374.11,-443 1287.89,-443 1287.89,-407 1374.11,-407 1374.11,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1295.89" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L169">
+<g id="a_node11_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="1301.3" y="-426.71" font-family="monospace" font-size="11.00">ap_all/10</text>
 </a>
 </g>
@@ -389,12 +389,12 @@
 <!-- articulation_points/2&#45;&gt;ap_all/10 -->
 <g id="edge3" class="edge">
 <title>articulation_points/2&#45;&gt;ap_all/10</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136" xlink:title="calls">
 <path fill="none" stroke="black" d="M1146.75,-527.62C1183.25,-519.52 1225.76,-506.97 1261,-488 1278.47,-478.59 1295.22,-464.04 1307.95,-451.39"/>
 <polygon fill="black" stroke="black" points="1310.17,-454.12 1314.64,-444.51 1305.16,-449.24 1310.17,-454.12"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136">
 <text xml:space="preserve" text-anchor="start" x="1273.98" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -416,12 +416,12 @@
 <!-- articulation_points/2&#45;&gt;avltree::new/1 -->
 <g id="edge40" class="edge">
 <title>articulation_points/2&#45;&gt;avltree::new/1</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136" xlink:title="calls">
 <path fill="none" stroke="black" d="M1063.39,-523.53C1062.76,-505.28 1061.75,-476.33 1061,-454.7"/>
 <polygon fill="black" stroke="black" points="1064.5,-454.64 1060.65,-444.77 1057.5,-454.88 1064.5,-454.64"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136">
 <text xml:space="preserve" text-anchor="start" x="1062.12" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -429,12 +429,12 @@
 <!-- articulation_points/2&#45;&gt;::vertices/2 -->
 <g id="edge26" class="edge">
 <title>articulation_points/2&#45;&gt;::vertices/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136" xlink:title="calls">
 <path fill="none" stroke="black" d="M991.29,-523.55C959.47,-514.73 922.15,-502.74 890,-488 867.19,-477.55 843.37,-462.58 824.92,-449.97"/>
 <polygon fill="black" stroke="black" points="826.99,-447.14 816.78,-444.3 822.99,-452.89 826.99,-447.14"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L136">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L136">
 <text xml:space="preserve" text-anchor="start" x="890" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -445,7 +445,7 @@
 <g id="a_node7"><a xlink:title="Computes all bridges (cut edges) of the graph. Each bridge is returned once as ``Vertex1&#45;Vertex2`` with ``Vertex1 @&lt; Vertex2``.">
 <polygon fill="springgreen" stroke="black" points="963.11,-560 876.89,-560 876.89,-524 963.11,-524 963.11,-560"/>
 <text xml:space="preserve" text-anchor="start" x="884.89" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L95">
+<g id="a_node7_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="890.3" y="-543.71" font-family="monospace" font-size="11.00">bridges/2</text>
 </a>
 </g>
@@ -461,7 +461,7 @@
 <title>bridges_all/10</title>
 <polygon fill="cornsilk" stroke="black" points="982.61,-443 863.39,-443 863.39,-407 982.61,-407 982.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="871.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L177">
+<g id="a_node12_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="876.79" y="-426.71" font-family="monospace" font-size="11.00">bridges_all/10</text>
 </a>
 </g>
@@ -473,12 +473,12 @@
 <!-- bridges/2&#45;&gt;bridges_all/10 -->
 <g id="edge4" class="edge">
 <title>bridges/2&#45;&gt;bridges_all/10</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142" xlink:title="calls">
 <path fill="none" stroke="black" d="M920.46,-523.53C920.93,-505.28 921.69,-476.33 922.25,-454.7"/>
 <polygon fill="black" stroke="black" points="925.75,-454.85 922.51,-444.77 918.75,-454.67 925.75,-454.85"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="921.59" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -486,12 +486,12 @@
 <!-- bridges/2&#45;&gt;avltree::new/1 -->
 <g id="edge41" class="edge">
 <title>bridges/2&#45;&gt;avltree::new/1</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142" xlink:title="calls">
 <path fill="none" stroke="black" d="M941.26,-523.53C965.04,-504 1003.72,-472.23 1030.43,-450.29"/>
 <polygon fill="black" stroke="black" points="1032.32,-453.27 1037.83,-444.21 1027.88,-447.86 1032.32,-453.27"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="994.2" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -499,12 +499,12 @@
 <!-- bridges/2&#45;&gt;::vertices/2 -->
 <g id="edge27" class="edge">
 <title>bridges/2&#45;&gt;::vertices/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142" xlink:title="calls">
 <path fill="none" stroke="black" d="M876.56,-524.65C857.96,-515.98 837.1,-503.8 822,-488 812.79,-478.37 805.92,-465.38 801.09,-453.78"/>
 <polygon fill="black" stroke="black" points="804.44,-452.75 797.62,-444.65 797.9,-455.24 804.44,-452.75"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L142">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="822" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -515,7 +515,7 @@
 <g id="a_node8"><a xlink:title="Computes all maximal cliques of the graph using the Bron&#45;Kerbosch algorithm with pivoting. A maximal clique is a clique that cannot be extended by adding another adjacent vertex. Each clique is a sorted list of vertices. The list of cliques is sorted in standard order.">
 <polygon fill="springgreen" stroke="black" points="1949.51,-560 1810.49,-560 1810.49,-524 1949.51,-524 1949.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1818.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L102">
+<g id="a_node8_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L102">
 <text xml:space="preserve" text-anchor="start" x="1823.89" y="-543.71" font-family="monospace" font-size="11.00">maximal_cliques/2</text>
 </a>
 </g>
@@ -531,7 +531,7 @@
 <title>bron_kerbosch/6</title>
 <polygon fill="cornsilk" stroke="black" points="1942.91,-443 1817.09,-443 1817.09,-407 1942.91,-407 1942.91,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1825.09" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284">
+<g id="a_node20_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="1830.49" y="-426.71" font-family="monospace" font-size="11.00">bron_kerbosch/6</text>
 </a>
 </g>
@@ -543,12 +543,12 @@
 <!-- maximal_cliques/2&#45;&gt;bron_kerbosch/6 -->
 <g id="edge14" class="edge">
 <title>maximal_cliques/2&#45;&gt;bron_kerbosch/6</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268" xlink:title="calls">
 <path fill="none" stroke="black" d="M1880,-523.53C1880,-505.28 1880,-476.33 1880,-454.7"/>
 <polygon fill="black" stroke="black" points="1883.5,-454.77 1880,-444.77 1876.5,-454.77 1883.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268">
 <text xml:space="preserve" text-anchor="start" x="1880" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -570,12 +570,12 @@
 <!-- maximal_cliques/2&#45;&gt;set::empty/1 -->
 <g id="edge52" class="edge">
 <title>maximal_cliques/2&#45;&gt;set::empty/1</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268" xlink:title="calls">
 <path fill="none" stroke="black" d="M1909.98,-523.63C1935.83,-506.76 1971.37,-478.51 1987,-443 2039.71,-323.25 1964.75,-164.84 1930.03,-102.18"/>
 <polygon fill="black" stroke="black" points="1933.15,-100.59 1925.18,-93.61 1927.06,-104.04 1933.15,-100.59"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268">
 <text xml:space="preserve" text-anchor="start" x="2004.3" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -597,12 +597,12 @@
 <!-- maximal_cliques/2&#45;&gt;list::msort/2 -->
 <g id="edge53" class="edge">
 <title>maximal_cliques/2&#45;&gt;list::msort/2</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268" xlink:title="calls">
 <path fill="none" stroke="black" d="M1898.34,-523.53C1915.98,-505.35 1941.48,-475.1 1952,-443 1964.2,-405.78 1943.7,-362.88 1926.52,-335.86"/>
 <polygon fill="black" stroke="black" points="1929.47,-333.97 1921.02,-327.58 1923.64,-337.84 1929.47,-333.97"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268">
 <text xml:space="preserve" text-anchor="start" x="1955.69" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -610,12 +610,12 @@
 <!-- maximal_cliques/2&#45;&gt;::vertices/2 -->
 <g id="edge32" class="edge">
 <title>maximal_cliques/2&#45;&gt;::vertices/2</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268" xlink:title="calls">
 <path fill="none" stroke="black" d="M1810.17,-526.79C1803.71,-525.74 1797.24,-524.78 1791,-524 1529.01,-491.16 1460.84,-513.14 1198,-488 1048.1,-473.66 1007.06,-473.46 856.37,-443.34"/>
 <polygon fill="black" stroke="black" points="857.3,-439.96 846.81,-441.42 855.92,-446.82 857.3,-439.96"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L268">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L268">
 <text xml:space="preserve" text-anchor="start" x="1198" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -626,7 +626,7 @@
 <g id="a_node9"><a xlink:title="Computes all maximum cliques of the graph, i.e. the largest maximal cliques. Each clique is a sorted list of vertices. The list of cliques is sorted in standard order. For an empty graph, returns an empty list.">
 <polygon fill="springgreen" stroke="black" points="1866.51,-677 1727.49,-677 1727.49,-641 1866.51,-641 1866.51,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1735.49" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L109">
+<g id="a_node9_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L109">
 <text xml:space="preserve" text-anchor="start" x="1740.89" y="-660.71" font-family="monospace" font-size="11.00">maximum_cliques/2</text>
 </a>
 </g>
@@ -640,12 +640,12 @@
 <!-- maximum_cliques/2&#45;&gt;maximal_cliques/2 -->
 <g id="edge15" class="edge">
 <title>maximum_cliques/2&#45;&gt;maximal_cliques/2</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L278" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L278" xlink:title="calls">
 <path fill="none" stroke="black" d="M1809.61,-640.53C1823.27,-621.6 1845.24,-591.16 1861.01,-569.32"/>
 <polygon fill="black" stroke="black" points="1863.65,-571.64 1866.66,-561.48 1857.97,-567.54 1863.65,-571.64"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L278" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L278">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L278" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L278">
 <text xml:space="preserve" text-anchor="start" x="1840.99" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -655,7 +655,7 @@
 <title>filter_maximum/2</title>
 <polygon fill="cornsilk" stroke="black" points="1782.21,-560 1649.79,-560 1649.79,-524 1782.21,-524 1782.21,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1657.79" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L335" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L335">
+<g id="a_node24_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L335" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L335">
 <text xml:space="preserve" text-anchor="start" x="1663.19" y="-543.71" font-family="monospace" font-size="11.00">filter_maximum/2</text>
 </a>
 </g>
@@ -667,12 +667,12 @@
 <!-- maximum_cliques/2&#45;&gt;filter_maximum/2 -->
 <g id="edge16" class="edge">
 <title>maximum_cliques/2&#45;&gt;filter_maximum/2</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L278" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L278" xlink:title="calls">
 <path fill="none" stroke="black" d="M1784.7,-640.53C1771.42,-621.68 1750.11,-591.43 1734.74,-569.61"/>
 <polygon fill="black" stroke="black" points="1737.64,-567.65 1729.02,-561.49 1731.92,-571.68 1737.64,-567.65"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L278" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L278">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L278" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L278">
 <text xml:space="preserve" text-anchor="start" x="1758.93" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -680,12 +680,12 @@
 <!-- undirected_cycle_from/6&#45;&gt;list::length/2 -->
 <g id="edge43" class="edge">
 <title>undirected_cycle_from/6&#45;&gt;list::length/2</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M403.81,-408.36C406.91,-407.89 409.98,-407.44 413,-407 548.53,-387.41 583.92,-393.5 719,-371 812.3,-355.46 834.68,-346.59 927,-326 928.01,-325.77 929.03,-325.55 930.06,-325.32"/>
 <polygon fill="black" stroke="black" points="930.78,-328.74 939.76,-323.13 929.24,-321.91 930.78,-328.74"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="767.6" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -693,12 +693,12 @@
 <!-- undirected_cycle_from/6&#45;&gt;list::member/2 -->
 <g id="edge42" class="edge">
 <title>undirected_cycle_from/6&#45;&gt;list::member/2</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M314,-406.53C314,-388.28 314,-359.33 314,-337.7"/>
 <polygon fill="black" stroke="black" points="317.5,-337.77 314,-327.77 310.5,-337.77 317.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="314" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -717,12 +717,12 @@
 <!-- undirected_cycle_from/6&#45;&gt;::neighbors/3 -->
 <g id="edge29" class="edge">
 <title>undirected_cycle_from/6&#45;&gt;::neighbors/3</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M403.81,-408.38C406.91,-407.9 409.98,-407.44 413,-407 544.12,-387.78 588.37,-425.87 709,-371 714.44,-368.52 713.64,-364.65 719,-362 797.24,-323.37 841.19,-376.99 912,-326 926.85,-315.3 919.25,-303.14 932,-290 980.99,-239.51 1010.03,-248.86 1068,-209 1119.52,-173.58 1175.87,-127.61 1209.01,-99.75"/>
 <polygon fill="black" stroke="black" points="1211.18,-102.5 1216.57,-93.38 1206.67,-97.15 1211.18,-102.5"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L156">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="997.59" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -732,7 +732,7 @@
 <title>dfs_visit/13</title>
 <polygon fill="cornsilk" stroke="black" points="903.01,-326 796.99,-326 796.99,-290 903.01,-290 903.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="804.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185">
+<g id="a_node13_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="810.39" y="-309.71" font-family="monospace" font-size="11.00">dfs_visit/13</text>
 </a>
 </g>
@@ -744,12 +744,12 @@
 <!-- ap_all/10&#45;&gt;dfs_visit/13 -->
 <g id="edge6" class="edge">
 <title>ap_all/10&#45;&gt;dfs_visit/13</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L170" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L170" xlink:title="calls">
 <path fill="none" stroke="black" d="M1287.4,-409.42C1284.56,-408.58 1281.75,-407.76 1279,-407 1210.79,-388.1 1016.55,-345.21 914.47,-322.97"/>
 <polygon fill="black" stroke="black" points="915.39,-319.59 904.87,-320.88 913.9,-326.43 915.39,-319.59"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L170" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L170">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L170" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L170">
 <text xml:space="preserve" text-anchor="start" x="1122.07" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -771,12 +771,12 @@
 <!-- ap_all/10&#45;&gt;avltree::lookup/3 -->
 <g id="edge44" class="edge">
 <title>ap_all/10&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L170" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L170" xlink:title="calls">
 <path fill="none" stroke="black" d="M1287.52,-408.91C1284.65,-408.19 1281.8,-407.54 1279,-407 1218.54,-395.34 773.28,-410.45 726,-371 645.53,-303.85 645.24,-163.67 649.27,-103.47"/>
 <polygon fill="black" stroke="black" points="652.74,-103.96 650.02,-93.72 645.76,-103.43 652.74,-103.96"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L170" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L170">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L170" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L170">
 <text xml:space="preserve" text-anchor="start" x="660.04" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -784,12 +784,12 @@
 <!-- bridges_all/10&#45;&gt;dfs_visit/13 -->
 <g id="edge7" class="edge">
 <title>bridges_all/10&#45;&gt;dfs_visit/13</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L178" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L178" xlink:title="calls">
 <path fill="none" stroke="black" d="M911.91,-406.53C900,-387.77 880.91,-357.7 867.08,-335.91"/>
 <polygon fill="black" stroke="black" points="870.08,-334.1 861.76,-327.53 864.17,-337.85 870.08,-334.1"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L178">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L178">
 <text xml:space="preserve" text-anchor="start" x="888.69" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -797,12 +797,12 @@
 <!-- bridges_all/10&#45;&gt;avltree::lookup/3 -->
 <g id="edge45" class="edge">
 <title>bridges_all/10&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L178" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L178" xlink:title="calls">
 <path fill="none" stroke="black" d="M863.21,-409.04C860.1,-408.33 857.02,-407.65 854,-407 810.7,-397.7 686.69,-404.74 658,-371 592.58,-294.07 624.04,-160.89 642.21,-103.1"/>
 <polygon fill="black" stroke="black" points="645.5,-104.3 645.27,-93.71 638.84,-102.13 645.5,-104.3"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L178">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L178">
 <text xml:space="preserve" text-anchor="start" x="618.67" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -812,7 +812,7 @@
 <title>dfs_neighbors/17</title>
 <polygon fill="cornsilk" stroke="black" points="872.21,-209 739.79,-209 739.79,-173 872.21,-173 872.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="747.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L201">
+<g id="a_node14_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L201">
 <text xml:space="preserve" text-anchor="start" x="753.19" y="-192.71" font-family="monospace" font-size="11.00">dfs_neighbors/17</text>
 </a>
 </g>
@@ -824,12 +824,12 @@
 <!-- dfs_visit/13&#45;&gt;dfs_neighbors/17 -->
 <g id="edge8" class="edge">
 <title>dfs_visit/13&#45;&gt;dfs_neighbors/17</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="calls">
 <path fill="none" stroke="black" d="M828.73,-289.7C818.89,-280.31 808.23,-267.8 803,-254 799.05,-243.61 798.77,-231.52 799.85,-220.79"/>
 <polygon fill="black" stroke="black" points="803.31,-221.32 801.29,-210.92 796.38,-220.31 803.31,-221.32"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="803" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -851,12 +851,12 @@
 <!-- dfs_visit/13&#45;&gt;avltree::insert/4 -->
 <g id="edge46" class="edge">
 <title>dfs_visit/13&#45;&gt;avltree::insert/4</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="calls">
 <path fill="none" stroke="black" d="M855.65,-289.77C868.58,-250.78 900.43,-156.94 917,-128 922.45,-118.48 929.57,-108.92 936.45,-100.59"/>
 <polygon fill="black" stroke="black" points="938.9,-103.12 942.75,-93.25 933.58,-98.56 938.9,-103.12"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="896.17" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -878,12 +878,12 @@
 <!-- dfs_visit/13&#45;&gt;set::insert/3 -->
 <g id="edge47" class="edge">
 <title>dfs_visit/13&#45;&gt;set::insert/3</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="calls">
 <path fill="none" stroke="black" d="M865.4,-289.75C895.34,-256.64 964.14,-182.66 1029,-128 1041.14,-117.77 1055.19,-107.47 1067.82,-98.71"/>
 <polygon fill="black" stroke="black" points="1069.62,-101.73 1075.9,-93.2 1065.67,-95.95 1069.62,-101.73"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="977.35" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -891,12 +891,12 @@
 <!-- dfs_visit/13&#45;&gt;::neighbors/3 -->
 <g id="edge30" class="edge">
 <title>dfs_visit/13&#45;&gt;::neighbors/3</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="calls">
 <path fill="none" stroke="black" d="M884.84,-289.65C918.39,-272 969.57,-242.53 1008,-209 1043.2,-178.28 1036.36,-154.27 1075,-128 1091.07,-117.08 1133.17,-103.5 1170.56,-92.83"/>
 <polygon fill="black" stroke="black" points="1171.33,-96.25 1180,-90.17 1169.43,-89.51 1171.33,-96.25"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L185">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="1036.69" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -904,12 +904,12 @@
 <!-- dfs_neighbors/17&#45;&gt;dfs_visit/13 -->
 <g id="edge9" class="edge">
 <title>dfs_neighbors/17&#45;&gt;dfs_visit/13</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
 <path fill="none" stroke="black" d="M814.51,-209.45C819.34,-219.69 825.34,-232.94 830,-245 834.22,-255.92 838.3,-268.15 841.66,-278.85"/>
 <polygon fill="black" stroke="black" points="838.27,-279.73 844.55,-288.27 844.96,-277.68 838.27,-279.73"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202">
 <text xml:space="preserve" text-anchor="start" x="833.1" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -919,7 +919,7 @@
 <title>canonical_edge/3</title>
 <polygon fill="cornsilk" stroke="black" points="872.21,-92 739.79,-92 739.79,-56 872.21,-56 872.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="747.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L229" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L229">
+<g id="a_node15_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L229" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L229">
 <text xml:space="preserve" text-anchor="start" x="753.19" y="-75.71" font-family="monospace" font-size="11.00">canonical_edge/3</text>
 </a>
 </g>
@@ -931,12 +931,12 @@
 <!-- dfs_neighbors/17&#45;&gt;canonical_edge/3 -->
 <g id="edge10" class="edge">
 <title>dfs_neighbors/17&#45;&gt;canonical_edge/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
 <path fill="none" stroke="black" d="M806,-172.53C806,-154.28 806,-125.33 806,-103.7"/>
 <polygon fill="black" stroke="black" points="809.5,-103.77 806,-93.77 802.5,-103.77 809.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202">
 <text xml:space="preserve" text-anchor="start" x="806" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -944,12 +944,12 @@
 <!-- dfs_neighbors/17&#45;&gt;avltree::lookup/3 -->
 <g id="edge48" class="edge">
 <title>dfs_neighbors/17&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
 <path fill="none" stroke="black" d="M784.1,-172.67C768.12,-160.11 745.87,-142.8 726,-128 713.08,-118.37 698.7,-108 686.09,-99.01"/>
 <polygon fill="black" stroke="black" points="688.25,-96.25 678.07,-93.31 684.2,-101.96 688.25,-96.25"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202">
 <text xml:space="preserve" text-anchor="start" x="737" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -957,12 +957,12 @@
 <!-- dfs_neighbors/17&#45;&gt;avltree::insert/4 -->
 <g id="edge49" class="edge">
 <title>dfs_neighbors/17&#45;&gt;avltree::insert/4</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
 <path fill="none" stroke="black" d="M824.02,-172.57C837.76,-159.65 857.43,-141.94 876,-128 890,-117.49 906.12,-106.97 920.46,-98.11"/>
 <polygon fill="black" stroke="black" points="922.05,-101.25 928.77,-93.05 918.41,-95.27 922.05,-101.25"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202">
 <text xml:space="preserve" text-anchor="start" x="876" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -970,12 +970,12 @@
 <!-- dfs_neighbors/17&#45;&gt;set::insert/3 -->
 <g id="edge50" class="edge">
 <title>dfs_neighbors/17&#45;&gt;set::insert/3</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="calls">
 <path fill="none" stroke="black" d="M840.21,-172.61C866.77,-159.45 904.72,-141.43 939,-128 970.56,-115.63 1006.3,-103.88 1036.42,-94.61"/>
 <polygon fill="black" stroke="black" points="1037.26,-98.01 1045.8,-91.75 1035.22,-91.32 1037.26,-98.01"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L202">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L202">
 <text xml:space="preserve" text-anchor="start" x="939" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -985,7 +985,7 @@
 <title>neighbor_colors/3</title>
 <polygon fill="cornsilk" stroke="black" points="1594.51,-443 1455.49,-443 1455.49,-407 1594.51,-407 1594.51,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1463.49" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L245">
+<g id="a_node17_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L245">
 <text xml:space="preserve" text-anchor="start" x="1468.89" y="-426.71" font-family="monospace" font-size="11.00">neighbor_colors/3</text>
 </a>
 </g>
@@ -997,12 +997,12 @@
 <!-- color_vertices/6&#45;&gt;neighbor_colors/3 -->
 <g id="edge11" class="edge">
 <title>color_vertices/6&#45;&gt;neighbor_colors/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235" xlink:title="calls">
 <path fill="none" stroke="black" d="M1331.63,-523.53C1371.42,-503.47 1436.81,-470.48 1480.39,-448.5"/>
 <polygon fill="black" stroke="black" points="1481.72,-451.75 1489.07,-444.12 1478.56,-445.5 1481.72,-451.75"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235">
 <text xml:space="preserve" text-anchor="start" x="1417.84" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1012,7 +1012,7 @@
 <title>smallest_color/3</title>
 <polygon fill="cornsilk" stroke="black" points="1270.21,-443 1137.79,-443 1137.79,-407 1270.21,-407 1270.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1145.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L259">
+<g id="a_node19_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L259">
 <text xml:space="preserve" text-anchor="start" x="1151.19" y="-426.71" font-family="monospace" font-size="11.00">smallest_color/3</text>
 </a>
 </g>
@@ -1024,12 +1024,12 @@
 <!-- color_vertices/6&#45;&gt;smallest_color/3 -->
 <g id="edge12" class="edge">
 <title>color_vertices/6&#45;&gt;smallest_color/3</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235" xlink:title="calls">
 <path fill="none" stroke="black" d="M1271.77,-523.72C1259.27,-514.24 1244.61,-501.65 1234,-488 1226.07,-477.81 1219.49,-465.18 1214.53,-453.99"/>
 <polygon fill="black" stroke="black" points="1217.79,-452.7 1210.71,-444.81 1211.33,-455.39 1217.79,-452.7"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235">
 <text xml:space="preserve" text-anchor="start" x="1234" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1037,12 +1037,12 @@
 <!-- color_vertices/6&#45;&gt;::neighbors/3 -->
 <g id="edge31" class="edge">
 <title>color_vertices/6&#45;&gt;::neighbors/3</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235" xlink:title="calls">
 <path fill="none" stroke="black" d="M1363.42,-535.39C1473.79,-523.62 1676.04,-490.2 1604,-407 1567.4,-364.73 1408.15,-388.33 1355,-371 1314.36,-357.75 1294.77,-360.84 1270,-326 1221.9,-258.36 1227.37,-153.86 1233.53,-103.74"/>
 <polygon fill="black" stroke="black" points="1236.98,-104.37 1234.84,-94 1230.04,-103.44 1236.98,-104.37"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L235">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L235">
 <text xml:space="preserve" text-anchor="start" x="1270" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1052,7 +1052,7 @@
 <title>color_lookup/3</title>
 <polygon fill="cornsilk" stroke="black" points="1197.61,-326 1078.39,-326 1078.39,-290 1197.61,-290 1197.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1086.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L253">
+<g id="a_node18_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L253">
 <text xml:space="preserve" text-anchor="start" x="1091.79" y="-309.71" font-family="monospace" font-size="11.00">color_lookup/3</text>
 </a>
 </g>
@@ -1064,12 +1064,12 @@
 <!-- neighbor_colors/3&#45;&gt;color_lookup/3 -->
 <g id="edge13" class="edge">
 <title>neighbor_colors/3&#45;&gt;color_lookup/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L246" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L246" xlink:title="calls">
 <path fill="none" stroke="black" d="M1455.38,-409.64C1450.52,-408.72 1445.69,-407.83 1441,-407 1336.96,-388.51 1301.34,-416.55 1206,-371 1188.14,-362.47 1171.64,-347.68 1159.37,-334.68"/>
 <polygon fill="black" stroke="black" points="1162.27,-332.67 1152.96,-327.61 1157.08,-337.37 1162.27,-332.67"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L246" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L246">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L246" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L246">
 <text xml:space="preserve" text-anchor="start" x="1206" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1077,12 +1077,12 @@
 <!-- smallest_color/3&#45;&gt;list::member/2 -->
 <g id="edge51" class="edge">
 <title>smallest_color/3&#45;&gt;list::member/2</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L259" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L259" xlink:title="calls">
 <path fill="none" stroke="black" d="M1137.44,-408.4C1134.59,-407.9 1131.77,-407.43 1129,-407 935.06,-377.24 883.73,-395.02 689,-371 582.63,-357.88 460.29,-336.45 385.06,-322.54"/>
 <polygon fill="black" stroke="black" points="385.82,-319.12 375.34,-320.73 384.54,-326 385.82,-319.12"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L259">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L259">
 <text xml:space="preserve" text-anchor="start" x="689" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1092,7 +1092,7 @@
 <title>bk_loop/7</title>
 <polygon fill="cornsilk" stroke="black" points="1448.11,-209 1361.89,-209 1361.89,-173 1448.11,-173 1448.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1369.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298">
+<g id="a_node21_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="1375.3" y="-192.71" font-family="monospace" font-size="11.00">bk_loop/7</text>
 </a>
 </g>
@@ -1104,12 +1104,12 @@
 <!-- bron_kerbosch/6&#45;&gt;bk_loop/7 -->
 <g id="edge18" class="edge">
 <title>bron_kerbosch/6&#45;&gt;bk_loop/7</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
 <path fill="none" stroke="black" d="M1816.88,-408.6C1813.88,-408.03 1810.91,-407.49 1808,-407 1701.97,-389.18 1392.48,-414.21 1331,-326 1305.78,-289.83 1344.33,-244.26 1374.58,-216.67"/>
 <polygon fill="black" stroke="black" points="1376.52,-219.63 1381.7,-210.39 1371.89,-214.38 1376.52,-219.63"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="1331" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1119,7 +1119,7 @@
 <title>choose_pivot/4</title>
 <polygon fill="cornsilk" stroke="black" points="1544.61,-326 1425.39,-326 1425.39,-290 1544.61,-290 1544.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1433.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313">
+<g id="a_node22_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313">
 <text xml:space="preserve" text-anchor="start" x="1438.79" y="-309.71" font-family="monospace" font-size="11.00">choose_pivot/4</text>
 </a>
 </g>
@@ -1131,12 +1131,12 @@
 <!-- bron_kerbosch/6&#45;&gt;choose_pivot/4 -->
 <g id="edge17" class="edge">
 <title>bron_kerbosch/6&#45;&gt;choose_pivot/4</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
 <path fill="none" stroke="black" d="M1816.86,-408.71C1813.87,-408.1 1810.91,-407.53 1808,-407 1686.31,-384.76 1638.98,-433.11 1532,-371 1517.99,-362.87 1506.79,-348.75 1498.84,-336.03"/>
 <polygon fill="black" stroke="black" points="1501.99,-334.48 1493.94,-327.59 1495.93,-337.99 1501.99,-334.48"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="1532" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1144,12 +1144,12 @@
 <!-- bron_kerbosch/6&#45;&gt;set::empty/1 -->
 <g id="edge54" class="edge">
 <title>bron_kerbosch/6&#45;&gt;set::empty/1</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
 <path fill="none" stroke="black" d="M1816.88,-408.02C1731.66,-385.82 1588.67,-346.11 1574,-326 1564.57,-313.08 1564.69,-303.02 1574,-290 1582.09,-278.68 1799.69,-217.11 1811,-209 1850.67,-180.54 1882.28,-132.47 1899.55,-102.3"/>
 <polygon fill="black" stroke="black" points="1902.5,-104.2 1904.32,-93.76 1896.39,-100.79 1902.5,-104.2"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="1701.78" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1157,12 +1157,12 @@
 <!-- bron_kerbosch/6&#45;&gt;list::msort/2 -->
 <g id="edge55" class="edge">
 <title>bron_kerbosch/6&#45;&gt;list::msort/2</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
 <path fill="none" stroke="black" d="M1884.1,-406.53C1888.41,-388.19 1895.25,-359.06 1900.33,-337.4"/>
 <polygon fill="black" stroke="black" points="1903.72,-338.26 1902.6,-327.73 1896.91,-336.66 1903.72,-338.26"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="1894.31" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1184,12 +1184,12 @@
 <!-- bron_kerbosch/6&#45;&gt;set::union/3 -->
 <g id="edge56" class="edge">
 <title>bron_kerbosch/6&#45;&gt;set::union/3</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
 <path fill="none" stroke="black" d="M1842.94,-406.53C1800.18,-386.38 1729.78,-353.2 1683.16,-331.23"/>
 <polygon fill="black" stroke="black" points="1684.91,-328.18 1674.38,-327.09 1681.93,-334.52 1684.91,-328.18"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="1765.32" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1211,12 +1211,12 @@
 <!-- bron_kerbosch/6&#45;&gt;set::subtract/3 -->
 <g id="edge57" class="edge">
 <title>bron_kerbosch/6&#45;&gt;set::subtract/3</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
 <path fill="none" stroke="black" d="M1863.29,-406.53C1844.94,-387.34 1815.28,-356.33 1794.34,-334.44"/>
 <polygon fill="black" stroke="black" points="1796.99,-332.15 1787.55,-327.35 1791.93,-336.99 1796.99,-332.15"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="1828.3" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1224,12 +1224,12 @@
 <!-- bron_kerbosch/6&#45;&gt;::neighbors/3 -->
 <g id="edge33" class="edge">
 <title>bron_kerbosch/6&#45;&gt;::neighbors/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="calls">
 <path fill="none" stroke="black" d="M1816.89,-408.54C1813.89,-407.98 1810.92,-407.46 1808,-407 1619.92,-377.04 1559.51,-437.37 1381,-371 1349.09,-359.13 1337.48,-354.6 1319,-326 1270.24,-250.51 1315.08,-209.86 1278,-128 1273.76,-118.64 1267.62,-109.38 1261.43,-101.27"/>
 <polygon fill="black" stroke="black" points="1264.19,-99.12 1255.18,-93.53 1258.74,-103.51 1264.19,-99.12"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L284">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="1294.43" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1237,12 +1237,12 @@
 <!-- bk_loop/7&#45;&gt;bron_kerbosch/6 -->
 <g id="edge19" class="edge">
 <title>bk_loop/7&#45;&gt;bron_kerbosch/6</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
 <path fill="none" stroke="black" d="M1396.01,-209.48C1383.27,-236.97 1364.12,-290.79 1389,-326 1441.85,-400.8 1696.38,-391.07 1805.81,-406.9"/>
 <polygon fill="black" stroke="black" points="1804.94,-410.31 1815.37,-408.44 1806.06,-403.39 1804.94,-410.31"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="1389" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1250,12 +1250,12 @@
 <!-- bk_loop/7&#45;&gt;set::insert/3 -->
 <g id="edge62" class="edge">
 <title>bk_loop/7&#45;&gt;set::insert/3</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
 <path fill="none" stroke="black" d="M1361.55,-173.4C1308.37,-153.08 1218.21,-118.63 1159.9,-96.36"/>
 <polygon fill="black" stroke="black" points="1161.41,-93.19 1150.82,-92.89 1158.91,-99.73 1161.41,-93.19"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="1263.53" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1263,12 +1263,12 @@
 <!-- bk_loop/7&#45;&gt;set::empty/1 -->
 <g id="edge58" class="edge">
 <title>bk_loop/7&#45;&gt;set::empty/1</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
 <path fill="none" stroke="black" d="M1448.53,-176.86C1453.07,-175.53 1457.63,-174.23 1462,-173 1522.62,-156 1538.25,-153.52 1599,-137 1613.25,-133.12 1616.57,-131.19 1631,-128 1724.65,-107.27 1752.75,-112.74 1849.48,-92.41"/>
 <polygon fill="black" stroke="black" points="1850.13,-95.85 1859.17,-90.33 1848.66,-89.01 1850.13,-95.85"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="1631" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1290,12 +1290,12 @@
 <!-- bk_loop/7&#45;&gt;set::select/3 -->
 <g id="edge59" class="edge">
 <title>bk_loop/7&#45;&gt;set::select/3</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
 <path fill="none" stroke="black" d="M1440.14,-172.5C1474.19,-155.58 1521.98,-131.94 1531,-128 1556.5,-116.85 1585.16,-105.64 1609.73,-96.42"/>
 <polygon fill="black" stroke="black" points="1610.78,-99.76 1618.93,-92.99 1608.33,-93.2 1610.78,-99.76"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="1531" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1317,12 +1317,12 @@
 <!-- bk_loop/7&#45;&gt;set::intersection/3 -->
 <g id="edge60" class="edge">
 <title>bk_loop/7&#45;&gt;set::intersection/3</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
 <path fill="none" stroke="black" d="M1408.11,-172.6C1411.24,-159.19 1417.21,-140.83 1428,-128 1438.32,-115.73 1452.25,-105.64 1466.11,-97.69"/>
 <polygon fill="black" stroke="black" points="1467.67,-100.82 1474.8,-92.99 1464.34,-94.67 1467.67,-100.82"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="1428" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1344,12 +1344,12 @@
 <!-- bk_loop/7&#45;&gt;set::delete/3 -->
 <g id="edge61" class="edge">
 <title>bk_loop/7&#45;&gt;set::delete/3</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
 <path fill="none" stroke="black" d="M1394.5,-172.95C1388.75,-162.85 1382,-149.6 1378,-137 1374.62,-126.38 1372.51,-114.33 1371.18,-103.7"/>
 <polygon fill="black" stroke="black" points="1374.69,-103.53 1370.16,-93.95 1367.72,-104.26 1374.69,-103.53"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="1378" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1357,12 +1357,12 @@
 <!-- bk_loop/7&#45;&gt;::neighbors/3 -->
 <g id="edge34" class="edge">
 <title>bk_loop/7&#45;&gt;::neighbors/3</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="calls">
 <path fill="none" stroke="black" d="M1379.64,-172.53C1351.11,-152.89 1304.61,-120.87 1272.72,-98.91"/>
 <polygon fill="black" stroke="black" points="1274.8,-96.09 1264.57,-93.3 1270.83,-101.85 1274.8,-96.09"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L298">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="1326.51" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1372,7 +1372,7 @@
 <title>choose_pivot_loop/6</title>
 <polygon fill="cornsilk" stroke="black" points="1681.11,-209 1528.89,-209 1528.89,-173 1681.11,-173 1681.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1536.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320">
+<g id="a_node23_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320">
 <text xml:space="preserve" text-anchor="start" x="1542.29" y="-192.71" font-family="monospace" font-size="11.00">choose_pivot_loop/6</text>
 </a>
 </g>
@@ -1384,12 +1384,12 @@
 <!-- choose_pivot/4&#45;&gt;choose_pivot_loop/6 -->
 <g id="edge20" class="edge">
 <title>choose_pivot/4&#45;&gt;choose_pivot_loop/6</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
 <path fill="none" stroke="black" d="M1503.23,-289.53C1523.34,-270.26 1555.89,-239.06 1578.76,-217.15"/>
 <polygon fill="black" stroke="black" points="1581.11,-219.75 1585.9,-210.3 1576.26,-214.69 1581.11,-219.75"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313">
 <text xml:space="preserve" text-anchor="start" x="1548.6" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1397,12 +1397,12 @@
 <!-- choose_pivot/4&#45;&gt;set::select/3 -->
 <g id="edge63" class="edge">
 <title>choose_pivot/4&#45;&gt;set::select/3</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
 <path fill="none" stroke="black" d="M1535.32,-289.53C1589.75,-269.55 1671.29,-236.11 1690,-209 1710.5,-179.29 1704.43,-163.1 1696,-128 1693.89,-119.2 1690.06,-110.22 1685.94,-102.21"/>
 <polygon fill="black" stroke="black" points="1689.11,-100.71 1681.2,-93.66 1682.98,-104.1 1689.11,-100.71"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313">
 <text xml:space="preserve" text-anchor="start" x="1703.76" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1410,12 +1410,12 @@
 <!-- choose_pivot/4&#45;&gt;set::intersection/3 -->
 <g id="edge64" class="edge">
 <title>choose_pivot/4&#45;&gt;set::intersection/3</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
 <path fill="none" stroke="black" d="M1480.94,-289.78C1472.1,-250.8 1452.84,-156.98 1465,-128 1469.46,-117.37 1477.21,-107.8 1485.46,-99.81"/>
 <polygon fill="black" stroke="black" points="1487.54,-102.66 1492.66,-93.38 1482.87,-97.44 1487.54,-102.66"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313">
 <text xml:space="preserve" text-anchor="start" x="1465.35" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1437,12 +1437,12 @@
 <!-- choose_pivot/4&#45;&gt;set::size/2 -->
 <g id="edge65" class="edge">
 <title>choose_pivot/4&#45;&gt;set::size/2</title>
-<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
+<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
 <path fill="none" stroke="black" d="M1545.1,-292.84C1598.61,-278.15 1677.15,-251.32 1735,-209 1769.8,-183.55 1784.52,-177.24 1800,-137 1804.06,-126.46 1803.64,-114.22 1801.73,-103.41"/>
 <polygon fill="black" stroke="black" points="1805.19,-102.84 1799.55,-93.87 1798.37,-104.4 1805.19,-102.84"/>
 </a>
 </g>
-<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313">
+<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313">
 <text xml:space="preserve" text-anchor="start" x="1779.85" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1450,12 +1450,12 @@
 <!-- choose_pivot/4&#45;&gt;::neighbors/3 -->
 <g id="edge35" class="edge">
 <title>choose_pivot/4&#45;&gt;::neighbors/3</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="calls">
 <path fill="none" stroke="black" d="M1443.15,-289.5C1408.06,-273.07 1358.59,-245.54 1326,-209 1299.52,-179.33 1310.37,-160.88 1288,-128 1281.45,-118.37 1273.15,-108.82 1265.2,-100.53"/>
 <polygon fill="black" stroke="black" points="1267.73,-98.11 1258.2,-93.47 1262.76,-103.04 1267.73,-98.11"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L313">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L313">
 <text xml:space="preserve" text-anchor="start" x="1326" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1463,12 +1463,12 @@
 <!-- choose_pivot_loop/6&#45;&gt;set::empty/1 -->
 <g id="edge66" class="edge">
 <title>choose_pivot_loop/6&#45;&gt;set::empty/1</title>
-<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
+<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
 <path fill="none" stroke="black" d="M1651.93,-172.53C1706.76,-152.13 1797.49,-118.36 1856.5,-96.4"/>
 <polygon fill="black" stroke="black" points="1857.57,-99.74 1865.72,-92.97 1855.12,-93.18 1857.57,-99.74"/>
 </a>
 </g>
-<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320">
+<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320">
 <text xml:space="preserve" text-anchor="start" x="1768.77" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1476,12 +1476,12 @@
 <!-- choose_pivot_loop/6&#45;&gt;set::select/3 -->
 <g id="edge67" class="edge">
 <title>choose_pivot_loop/6&#45;&gt;set::select/3</title>
-<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
+<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
 <path fill="none" stroke="black" d="M1630.87,-172.58C1642.36,-163.4 1654.88,-151.12 1662,-137 1667.12,-126.84 1669.22,-114.59 1669.91,-103.66"/>
 <polygon fill="black" stroke="black" points="1673.4,-104.09 1670.15,-94 1666.41,-103.91 1673.4,-104.09"/>
 </a>
 </g>
-<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320">
+<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320">
 <text xml:space="preserve" text-anchor="start" x="1665.23" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1489,12 +1489,12 @@
 <!-- choose_pivot_loop/6&#45;&gt;set::intersection/3 -->
 <g id="edge68" class="edge">
 <title>choose_pivot_loop/6&#45;&gt;set::intersection/3</title>
-<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
+<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
 <path fill="none" stroke="black" d="M1593.48,-172.65C1585.01,-160.08 1573.09,-142.77 1562,-128 1555.31,-119.09 1547.74,-109.58 1540.83,-101.11"/>
 <polygon fill="black" stroke="black" points="1543.69,-99.07 1534.63,-93.57 1538.28,-103.52 1543.69,-99.07"/>
 </a>
 </g>
-<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320">
+<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320">
 <text xml:space="preserve" text-anchor="start" x="1568.1" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1502,12 +1502,12 @@
 <!-- choose_pivot_loop/6&#45;&gt;set::size/2 -->
 <g id="edge69" class="edge">
 <title>choose_pivot_loop/6&#45;&gt;set::size/2</title>
-<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
+<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
 <path fill="none" stroke="black" d="M1635.52,-172.64C1653.28,-162.44 1676.03,-149.19 1696,-137 1716.3,-124.61 1738.68,-110.35 1756.82,-98.63"/>
 <polygon fill="black" stroke="black" points="1758.66,-101.6 1765.15,-93.23 1754.86,-95.73 1758.66,-101.6"/>
 </a>
 </g>
-<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320">
+<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320">
 <text xml:space="preserve" text-anchor="start" x="1709.33" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1515,12 +1515,12 @@
 <!-- choose_pivot_loop/6&#45;&gt;::neighbors/3 -->
 <g id="edge36" class="edge">
 <title>choose_pivot_loop/6&#45;&gt;::neighbors/3</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="calls">
 <path fill="none" stroke="black" d="M1564.44,-172.57C1523.13,-154.85 1464.38,-129.75 1459,-128 1395.04,-107.17 1374.67,-108.61 1305.55,-92.31"/>
 <polygon fill="black" stroke="black" points="1306.52,-88.94 1295.97,-90 1304.88,-95.75 1306.52,-88.94"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L320">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L320">
 <text xml:space="preserve" text-anchor="start" x="1480.45" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1530,7 +1530,7 @@
 <title>filter_maximum_loop/4</title>
 <polygon fill="cornsilk" stroke="black" points="1798.71,-443 1633.29,-443 1633.29,-407 1798.71,-407 1798.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1641.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L340" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L340">
+<g id="a_node25_40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L340" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L340">
 <text xml:space="preserve" text-anchor="start" x="1646.69" y="-426.71" font-family="monospace" font-size="11.00">filter_maximum_loop/4</text>
 </a>
 </g>
@@ -1542,12 +1542,12 @@
 <!-- filter_maximum/2&#45;&gt;filter_maximum_loop/4 -->
 <g id="edge21" class="edge">
 <title>filter_maximum/2&#45;&gt;filter_maximum_loop/4</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L336" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L336" xlink:title="calls">
 <path fill="none" stroke="black" d="M1716,-523.53C1716,-505.28 1716,-476.33 1716,-454.7"/>
 <polygon fill="black" stroke="black" points="1719.5,-454.77 1716,-444.77 1712.5,-454.77 1719.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L336">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L336">
 <text xml:space="preserve" text-anchor="start" x="1716" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1555,12 +1555,12 @@
 <!-- filter_maximum/2&#45;&gt;list::length/2 -->
 <g id="edge70" class="edge">
 <title>filter_maximum/2&#45;&gt;list::length/2</title>
-<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L336" xlink:title="calls">
+<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L336" xlink:title="calls">
 <path fill="none" stroke="black" d="M1649.37,-528.36C1586.54,-514.35 1491.46,-487.64 1419,-443 1399.73,-431.13 1403.03,-417.52 1383,-407 1304.59,-365.82 1272.78,-393.06 1187,-371 1142.89,-359.66 1094.09,-343.24 1057.54,-330.14"/>
 <polygon fill="black" stroke="black" points="1059.11,-326.99 1048.51,-326.88 1056.73,-333.57 1059.11,-326.99"/>
 </a>
 </g>
-<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L336">
+<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L336">
 <text xml:space="preserve" text-anchor="start" x="1419" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1568,12 +1568,12 @@
 <!-- filter_maximum_loop/4&#45;&gt;list::length/2 -->
 <g id="edge72" class="edge">
 <title>filter_maximum_loop/4&#45;&gt;list::length/2</title>
-<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L342" xlink:title="calls">
+<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L342" xlink:title="calls">
 <path fill="none" stroke="black" d="M1632.88,-410.95C1623.15,-409.55 1613.36,-408.2 1604,-407 1452.85,-387.56 1412.41,-401.03 1263,-371 1249.35,-368.26 1246.47,-365.49 1233,-362 1164.15,-344.14 1143.56,-343.11 1071.99,-326.66"/>
 <polygon fill="black" stroke="black" points="1073.05,-323.31 1062.52,-324.45 1071.47,-330.13 1073.05,-323.31"/>
 </a>
 </g>
-<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L342" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L342">
+<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L342" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L342">
 <text xml:space="preserve" text-anchor="start" x="1263" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1581,12 +1581,12 @@
 <!-- filter_maximum_loop/4&#45;&gt;list::msort/2 -->
 <g id="edge71" class="edge">
 <title>filter_maximum_loop/4&#45;&gt;list::msort/2</title>
-<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L340" xlink:title="calls">
+<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L340" xlink:title="calls">
 <path fill="none" stroke="black" d="M1632.96,-409.46C1560.03,-396.29 1464.64,-377.93 1459,-371 1456.47,-367.9 1456.3,-364.96 1459,-362 1486.14,-332.18 1765.46,-333.2 1839.4,-325.81"/>
 <polygon fill="black" stroke="black" points="1839.43,-329.34 1848.9,-324.58 1838.53,-322.39 1839.43,-329.34"/>
 </a>
 </g>
-<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L340" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/35fbe1bb464578b3090922053ec8ef092641dfbc/library/graphs/undirected_graph_common.lgt#L340">
+<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L340" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/faa82e33ca961b7cf9e9360694d90d268731546a/library/graphs/undirected_graph_common.lgt#L340">
 <text xml:space="preserve" text-anchor="start" x="1459" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
