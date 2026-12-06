@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 356.05,-140 356.05,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol mcp_task_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;05, 01:23</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 01:25</text>
 <g id="clust1" class="cluster">
 <title>cluster_mcp_task_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="mcp_task_protocol">
 <path fill="snow" stroke="dimgray" d="M122.03,-46C122.03,-46 230.03,-46 230.03,-46 236.03,-46 242.03,-52 242.03,-58 242.03,-58 242.03,-116 242.03,-116 242.03,-122 236.03,-128 230.03,-128 230.03,-128 122.03,-128 122.03,-128 116.03,-128 110.03,-122 110.03,-116 110.03,-116 110.03,-58 110.03,-58 110.03,-52 116.03,-46 122.03,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/mcp_server/mcp_task_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/mcp_server/mcp_task_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/mcp_server/mcp_task_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/mcp_server/mcp_task_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="122.03" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">mcp_task_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Decides whether a ``tools/call`` request for tool ``Name`` with ``Arguments`` (a list of ``ArgumentName&#45;Value`` pairs) should be executed as an asynchronous task. Succeeding selects task execution and returns the task ``TTLms`` and ``PollIntervalMs``. Failure (including when the predicate is not defined) runs the tool call synchronously as usual.">
 <polygon fill="springgreen" stroke="black" points="232.34,-92 119.72,-92 119.72,-56 232.34,-56 232.34,-92"/>
 <text xml:space="preserve" text-anchor="start" x="127.72" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/mcp_server/mcp_task_protocol.lgt#L37" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/mcp_server/mcp_task_protocol.lgt#L37">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/mcp_server/mcp_task_protocol.lgt#L37" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/mcp_server/mcp_task_protocol.lgt#L37">
 <text xml:space="preserve" text-anchor="start" x="133.12" y="-75.71" font-family="monospace" font-size="11.00">task_policy/4</text>
 </a>
 </g>

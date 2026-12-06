@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-257 308.05,-257 308.05,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object tptp_output</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;05, 01:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 01:26</text>
 <g id="clust1" class="cluster">
 <title>cluster_tptp_output_object</title>
 <g id="a_clust1"><a xlink:title="tptp_output">
 <path fill="snow" stroke="dimgray" d="M98.02,-46C98.02,-46 206.02,-46 206.02,-46 212.02,-46 218.02,-52 218.02,-58 218.02,-58 218.02,-233 218.02,-233 218.02,-239 212.02,-245 206.02,-245 206.02,-245 98.02,-245 98.02,-245 92.02,-245 86.02,-239 86.02,-233 86.02,-233 86.02,-58 86.02,-58 86.02,-52 92.02,-46 98.02,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/tptp/tptp_output.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/tptp/tptp_output.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_output.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_output.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="98.02" y="-229.46" font-family="monospace" font-size="10.00" fill="dimgray">tptp_output</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Decodes a prover run into a collected ``tptp_result(Status, Problem, Proof, Properties)`` term.">
 <polygon fill="springgreen" stroke="black" points="191.83,-209 112.22,-209 112.22,-173 191.83,-173 191.83,-209"/>
 <text xml:space="preserve" text-anchor="start" x="120.22" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/tptp/tptp_output.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/tptp/tptp_output.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_output.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_output.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="125.62" y="-192.71" font-family="monospace" font-size="11.00">decode/8</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- decode/8&#45;&gt;type::check/3 -->
 <g id="edge1" class="edge">
 <title>decode/8&#45;&gt;type::check/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/tptp/tptp_output.lgt#L51" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_output.lgt#L51" xlink:title="calls">
 <path fill="none" stroke="black" d="M152.02,-172.53C152.02,-154.28 152.02,-125.33 152.02,-103.7"/>
 <polygon fill="black" stroke="black" points="155.52,-103.77 152.02,-93.77 148.52,-103.77 155.52,-103.77"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/tptp/tptp_output.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/tptp/tptp_output.lgt#L51">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_output.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/tptp/tptp_output.lgt#L51">
 <text xml:space="preserve" text-anchor="start" x="152.02" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

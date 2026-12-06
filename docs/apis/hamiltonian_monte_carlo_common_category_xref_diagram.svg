@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-1193 2203,-1193 2203,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category hamiltonian_monte_carlo_common</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;05, 01:23</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;06, 01:25</text>
 <g id="clust1" class="cluster">
 <title>cluster_hamiltonian_monte_carlo_common_category</title>
 <g id="a_clust1"><a xlink:title="hamiltonian_monte_carlo_common">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2179,-46 2179,-46 2185,-46 2191,-52 2191,-58 2191,-58 2191,-1169 2191,-1169 2191,-1175 2185,-1181 2179,-1181 2179,-1181 20,-1181 20,-1181 14,-1181 8,-1175 8,-1169 8,-1169 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-1165.46" font-family="monospace" font-size="10.00" fill="dimgray">hamiltonian_monte_carlo_common</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Builds a metric from the kind of mass matrix (``identity``, ``diagonal``, or ``dense``), the state dimension, and the inverse mass matrix or the atom ``none`` for the identity matrix. The inverse mass matrix is a square matrix (list of lists); for the ``diagonal`` kind it must be a diagonal matrix with positive diagonal entries and ``0.0`` off&#45;diagonal entries and for the ``identity`` kind it is ignored. A metric is a term ``diagonal(InverseDiagonal)`` or ``dense(InverseMatrix, CholeskyFactor)`` where the Cholesky factor is the lower&#45;triangular factor of the inverse mass matrix.">
 <polygon fill="yellow" stroke="black" points="610.61,-560 491.39,-560 491.39,-524 610.61,-524 610.61,-560"/>
 <text xml:space="preserve" text-anchor="start" x="499.39" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L33">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="504.79" y="-543.71" font-family="monospace" font-size="11.00">build_metric/4</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>ones/2</title>
 <polygon fill="cornsilk" stroke="black" points="563.2,-443 496.8,-443 496.8,-407 563.2,-407 563.2,-443"/>
 <text xml:space="preserve" text-anchor="start" x="504.8" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L211" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L211">
+<g id="a_node19_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L211" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L211">
 <text xml:space="preserve" text-anchor="start" x="510.2" y="-426.71" font-family="monospace" font-size="11.00">ones/2</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- build_metric/4&#45;&gt;ones/2 -->
 <g id="edge1" class="edge">
 <title>build_metric/4&#45;&gt;ones/2</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L178" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L178" xlink:title="calls">
 <path fill="none" stroke="black" d="M547.81,-523.53C544.46,-505.19 539.14,-476.06 535.19,-454.4"/>
 <polygon fill="black" stroke="black" points="538.66,-453.95 533.42,-444.74 531.78,-455.21 538.66,-453.95"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L178">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L178">
 <text xml:space="preserve" text-anchor="start" x="541.13" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -73,7 +73,7 @@
 <title>valid_matrix/1</title>
 <polygon fill="cornsilk" stroke="black" points="700.61,-443 581.39,-443 581.39,-407 700.61,-407 700.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="589.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217">
+<g id="a_node20_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217">
 <text xml:space="preserve" text-anchor="start" x="594.79" y="-426.71" font-family="monospace" font-size="11.00">valid_matrix/1</text>
 </a>
 </g>
@@ -85,12 +85,12 @@
 <!-- build_metric/4&#45;&gt;valid_matrix/1 -->
 <g id="edge2" class="edge">
 <title>build_metric/4&#45;&gt;valid_matrix/1</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M564.67,-523.53C579.49,-504.6 603.31,-474.16 620.4,-452.32"/>
 <polygon fill="black" stroke="black" points="623.16,-454.48 626.56,-444.45 617.64,-450.16 623.16,-454.48"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="598.7" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -100,7 +100,7 @@
 <title>square_matrix/2</title>
 <polygon fill="cornsilk" stroke="black" points="1106.91,-443 981.09,-443 981.09,-407 1106.91,-407 1106.91,-443"/>
 <text xml:space="preserve" text-anchor="start" x="989.09" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220">
+<g id="a_node21_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="994.49" y="-426.71" font-family="monospace" font-size="11.00">square_matrix/2</text>
 </a>
 </g>
@@ -112,12 +112,12 @@
 <!-- build_metric/4&#45;&gt;square_matrix/2 -->
 <g id="edge3" class="edge">
 <title>build_metric/4&#45;&gt;square_matrix/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M602.67,-523.53C633.06,-513.23 672.23,-499.92 707,-488 718.57,-484.03 721.12,-481.92 733,-479 833.84,-454.17 864.5,-462.73 969.74,-443.32"/>
 <polygon fill="black" stroke="black" points="970.18,-446.8 979.36,-441.5 968.88,-439.92 970.18,-446.8"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="733" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -139,12 +139,12 @@
 <!-- build_metric/4&#45;&gt;linear_algebra::matrix_diagonal/2 -->
 <g id="edge40" class="edge">
 <title>build_metric/4&#45;&gt;linear_algebra::matrix_diagonal/2</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M584.14,-523.6C609.89,-510.44 646.69,-492.42 680,-479 709.4,-467.15 742.57,-455.89 771.13,-446.82"/>
 <polygon fill="black" stroke="black" points="771.9,-450.24 780.39,-443.91 769.8,-443.57 771.9,-450.24"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="680" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -166,12 +166,12 @@
 <!-- build_metric/4&#45;&gt;linear_algebra::diagonal_matrix/2 -->
 <g id="edge41" class="edge">
 <title>build_metric/4&#45;&gt;linear_algebra::diagonal_matrix/2</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M611.1,-525.95C670.25,-511.12 752.75,-490.33 760,-488 770.45,-484.64 772.34,-481.61 783,-479 924.05,-444.43 966.13,-459.78 1113.05,-443.3"/>
 <polygon fill="black" stroke="black" points="1113.25,-446.8 1122.78,-442.18 1112.45,-439.85 1113.25,-446.8"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="783" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -193,12 +193,12 @@
 <!-- build_metric/4&#45;&gt;linear_algebra::cholesky_decomposition/2 -->
 <g id="edge42" class="edge">
 <title>build_metric/4&#45;&gt;linear_algebra::cholesky_decomposition/2</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L198" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L198" xlink:title="calls">
 <path fill="none" stroke="black" d="M492.07,-523.53C422.36,-502.87 306.46,-468.52 232.45,-446.58"/>
 <polygon fill="black" stroke="black" points="233.88,-443.36 223.3,-443.87 231.89,-450.07 233.88,-443.36"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L198">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="368.63" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -217,12 +217,12 @@
 <!-- build_metric/4&#45;&gt;^^valid_step_size/1 -->
 <g id="edge37" class="edge">
 <title>build_metric/4&#45;&gt;^^valid_step_size/1</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M528.52,-523.53C503.38,-504 462.5,-472.23 434.26,-450.29"/>
 <polygon fill="black" stroke="black" points="436.44,-447.55 426.4,-444.18 432.15,-453.08 436.44,-447.55"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="481.44" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -233,7 +233,7 @@
 <g id="a_node2"><a xlink:title="Returns the inverse mass matrix of a metric as a matrix (list of lists); for diagonal metrics it is a diagonal matrix.">
 <polygon fill="yellow" stroke="black" points="747.61,-560 628.39,-560 628.39,-524 747.61,-524 747.61,-560"/>
 <text xml:space="preserve" text-anchor="start" x="636.39" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L45">
+<g id="a_node2_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L45">
 <text xml:space="preserve" text-anchor="start" x="641.79" y="-543.71" font-family="monospace" font-size="11.00">inverse_mass/2</text>
 </a>
 </g>
@@ -247,12 +247,12 @@
 <!-- inverse_mass/2&#45;&gt;linear_algebra::diagonal_matrix/2 -->
 <g id="edge46" class="edge">
 <title>inverse_mass/2&#45;&gt;linear_algebra::diagonal_matrix/2</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L229" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L229" xlink:title="calls">
 <path fill="none" stroke="black" d="M728.06,-523.56C768.03,-506.27 825.03,-481.94 836,-479 953.62,-447.42 989.47,-458.37 1112.86,-443.36"/>
 <polygon fill="black" stroke="black" points="1113.29,-446.84 1122.77,-442.12 1112.42,-439.89 1113.29,-446.84"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L229" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L229">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L229" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L229">
 <text xml:space="preserve" text-anchor="start" x="836" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -263,7 +263,7 @@
 <g id="a_node3"><a xlink:title="Draws a momentum vector from the zero&#45;mean normal distribution whose covariance is the mass matrix (the inverse of the inverse mass matrix of the metric).">
 <polygon fill="yellow" stroke="black" points="1254.91,-911 1129.09,-911 1129.09,-875 1254.91,-875 1254.91,-911"/>
 <text xml:space="preserve" text-anchor="start" x="1137.09" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L52">
+<g id="a_node3_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="1142.49" y="-894.71" font-family="monospace" font-size="11.00">draw_momentum/3</text>
 </a>
 </g>
@@ -279,7 +279,7 @@
 <title>momentum_from_noise/3</title>
 <polygon fill="cornsilk" stroke="black" points="1274.71,-794 1109.29,-794 1109.29,-758 1274.71,-758 1274.71,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1117.29" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237">
+<g id="a_node23_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237">
 <text xml:space="preserve" text-anchor="start" x="1122.69" y="-777.71" font-family="monospace" font-size="11.00">momentum_from_noise/3</text>
 </a>
 </g>
@@ -291,12 +291,12 @@
 <!-- draw_momentum/3&#45;&gt;momentum_from_noise/3 -->
 <g id="edge5" class="edge">
 <title>draw_momentum/3&#45;&gt;momentum_from_noise/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L233" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L233" xlink:title="calls">
 <path fill="none" stroke="black" d="M1192,-874.53C1192,-856.28 1192,-827.33 1192,-805.7"/>
 <polygon fill="black" stroke="black" points="1195.5,-805.77 1192,-795.77 1188.5,-805.77 1195.5,-805.77"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L233">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="1192" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -307,7 +307,7 @@
 <g id="a_node4"><a xlink:title="Kinetic energy of a momentum vector: half of the product of the momentum by the inverse mass matrix times the momentum.">
 <polygon fill="yellow" stroke="black" points="1873.21,-443 1740.79,-443 1740.79,-407 1873.21,-407 1873.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1748.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L59">
+<g id="a_node4_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1754.19" y="-426.71" font-family="monospace" font-size="11.00">kinetic_energy/3</text>
 </a>
 </g>
@@ -323,7 +323,7 @@
 <title>velocity/3</title>
 <polygon fill="cornsilk" stroke="black" points="1905.41,-326 1812.59,-326 1812.59,-290 1905.41,-290 1905.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1820.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253">
+<g id="a_node25_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253">
 <text xml:space="preserve" text-anchor="start" x="1825.99" y="-309.71" font-family="monospace" font-size="11.00">velocity/3</text>
 </a>
 </g>
@@ -335,12 +335,12 @@
 <!-- kinetic_energy/3&#45;&gt;velocity/3 -->
 <g id="edge8" class="edge">
 <title>kinetic_energy/3&#45;&gt;velocity/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263" xlink:title="calls">
 <path fill="none" stroke="black" d="M1814.9,-406.53C1823.31,-387.94 1836.73,-358.24 1846.56,-336.5"/>
 <polygon fill="black" stroke="black" points="1849.64,-338.19 1850.57,-327.63 1843.27,-335.3 1849.64,-338.19"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263">
 <text xml:space="preserve" text-anchor="start" x="1834.56" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -362,12 +362,12 @@
 <!-- kinetic_energy/3&#45;&gt;linear_algebra::dot_product/3 -->
 <g id="edge52" class="edge">
 <title>kinetic_energy/3&#45;&gt;linear_algebra::dot_product/3</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263" xlink:title="calls">
 <path fill="none" stroke="black" d="M1764.63,-406.53C1715.42,-386.25 1634.22,-352.78 1580.92,-330.81"/>
 <polygon fill="black" stroke="black" points="1582.29,-327.59 1571.71,-327.02 1579.63,-334.07 1582.29,-327.59"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L263">
 <text xml:space="preserve" text-anchor="start" x="1675.87" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -378,7 +378,7 @@
 <g id="a_node5"><a xlink:title="Evaluates the gradient of the log&#45;density of a target at a state. Fails when the target fails or when the gradient is not a list of finite numbers with the same length as the state.">
 <polygon fill="yellow" stroke="black" points="1794.51,-326 1655.49,-326 1655.49,-290 1794.51,-290 1794.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1663.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L66">
+<g id="a_node5_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="1668.89" y="-309.71" font-family="monospace" font-size="11.00">target_gradient/3</text>
 </a>
 </g>
@@ -394,7 +394,7 @@
 <title>finite_numbers/1</title>
 <polygon fill="cornsilk" stroke="black" points="1767.21,-209 1634.79,-209 1634.79,-173 1767.21,-173 1767.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1642.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L274">
+<g id="a_node27_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L274">
 <text xml:space="preserve" text-anchor="start" x="1648.19" y="-192.71" font-family="monospace" font-size="11.00">finite_numbers/1</text>
 </a>
 </g>
@@ -406,12 +406,12 @@
 <!-- target_gradient/3&#45;&gt;finite_numbers/1 -->
 <g id="edge9" class="edge">
 <title>target_gradient/3&#45;&gt;finite_numbers/1</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268" xlink:title="calls">
 <path fill="none" stroke="black" d="M1721.35,-289.53C1717.53,-271.19 1711.45,-242.06 1706.93,-220.4"/>
 <polygon fill="black" stroke="black" points="1710.38,-219.81 1704.91,-210.74 1703.53,-221.24 1710.38,-219.81"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268">
 <text xml:space="preserve" text-anchor="start" x="1713.72" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -433,12 +433,12 @@
 <!-- target_gradient/3&#45;&gt;list::length/2 -->
 <g id="edge53" class="edge">
 <title>target_gradient/3&#45;&gt;list::length/2</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268" xlink:title="calls">
 <path fill="none" stroke="black" d="M1672.6,-289.53C1611,-269 1508.83,-234.94 1442.97,-212.99"/>
 <polygon fill="black" stroke="black" points="1444.35,-209.76 1433.76,-209.92 1442.14,-216.4 1444.35,-209.76"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L268">
 <text xml:space="preserve" text-anchor="start" x="1562.84" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -449,7 +449,7 @@
 <g id="a_node6"><a xlink:title="Integrates the Hamiltonian dynamics using the given number of leapfrog steps starting from a state, momentum, and log&#45;density gradient, returning the final state, momentum, and gradient. Fails when the gradient cannot be computed at some step.">
 <polygon fill="yellow" stroke="black" points="2180.71,-443 2081.29,-443 2081.29,-407 2180.71,-407 2180.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2089.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L73">
+<g id="a_node6_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="2094.69" y="-426.71" font-family="monospace" font-size="11.00">leapfrog/10</text>
 </a>
 </g>
@@ -463,12 +463,12 @@
 <!-- leapfrog/10&#45;&gt;target_gradient/3 -->
 <g id="edge11" class="edge">
 <title>leapfrog/10&#45;&gt;target_gradient/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M2081.11,-409.61C2078.03,-408.72 2074.97,-407.85 2072,-407 1977.43,-380.02 1868.26,-349.25 1798.01,-329.5"/>
 <polygon fill="black" stroke="black" points="1799.12,-326.17 1788.54,-326.84 1797.22,-332.91 1799.12,-326.17"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="1938.51" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -476,12 +476,12 @@
 <!-- leapfrog/10&#45;&gt;velocity/3 -->
 <g id="edge10" class="edge">
 <title>leapfrog/10&#45;&gt;velocity/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M2092.23,-406.58C2063.98,-393.98 2024.74,-376.66 1990,-362 1965.01,-351.45 1937.17,-340.13 1913.6,-330.67"/>
 <polygon fill="black" stroke="black" points="1915.09,-327.49 1904.51,-327.02 1912.49,-333.99 1915.09,-327.49"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="2009.27" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -503,12 +503,12 @@
 <!-- leapfrog/10&#45;&gt;linear_algebra::add_scaled_vector/4 -->
 <g id="edge54" class="edge">
 <title>leapfrog/10&#45;&gt;linear_algebra::add_scaled_vector/4</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M2119,-406.53C2106.05,-387.68 2085.27,-357.43 2070.28,-335.61"/>
 <polygon fill="black" stroke="black" points="2073.26,-333.76 2064.71,-327.5 2067.49,-337.73 2073.26,-333.76"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="2093.87" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -519,7 +519,7 @@
 <g id="a_node7"><a xlink:title="Computes a Hamiltonian proposal: integrates the dynamics and returns the proposed state, its log&#45;density and gradient, and the log acceptance ratio (the negated change in the total energy). Fails for divergent trajectories: when the gradient or log&#45;density cannot be computed, when an arithmetic evaluation error occurs, or when the energy increases by more than 1000.">
 <polygon fill="yellow" stroke="black" points="2181.31,-677 2002.69,-677 2002.69,-641 2181.31,-641 2181.31,-677"/>
 <text xml:space="preserve" text-anchor="start" x="2010.69" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L80">
+<g id="a_node7_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="2016.09" y="-660.71" font-family="monospace" font-size="11.00">hamiltonian_proposal/12</text>
 </a>
 </g>
@@ -533,12 +533,12 @@
 <!-- hamiltonian_proposal/12&#45;&gt;kinetic_energy/3 -->
 <g id="edge12" class="edge">
 <title>hamiltonian_proposal/12&#45;&gt;kinetic_energy/3</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294" xlink:title="calls">
 <path fill="none" stroke="black" d="M2063.2,-640.57C2033.2,-621.94 1985.3,-590.91 1947,-560 1903.81,-525.15 1858.16,-479.59 1831.15,-451.58"/>
 <polygon fill="black" stroke="black" points="1833.88,-449.37 1824.43,-444.57 1828.82,-454.21 1833.88,-449.37"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294">
 <text xml:space="preserve" text-anchor="start" x="1947" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -548,7 +548,7 @@
 <title>proposal_ratio/13</title>
 <polygon fill="cornsilk" stroke="black" points="2122.51,-560 1983.49,-560 1983.49,-524 2122.51,-524 2122.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1991.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302">
+<g id="a_node28_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="1996.89" y="-543.71" font-family="monospace" font-size="11.00">proposal_ratio/13</text>
 </a>
 </g>
@@ -560,12 +560,12 @@
 <!-- hamiltonian_proposal/12&#45;&gt;proposal_ratio/13 -->
 <g id="edge13" class="edge">
 <title>hamiltonian_proposal/12&#45;&gt;proposal_ratio/13</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294" xlink:title="calls">
 <path fill="none" stroke="black" d="M2086.08,-640.53C2079.83,-622.11 2069.88,-592.79 2062.53,-571.1"/>
 <polygon fill="black" stroke="black" points="2065.86,-570.03 2059.34,-561.69 2059.23,-572.28 2065.86,-570.03"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L294">
 <text xml:space="preserve" text-anchor="start" x="2073.67" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -576,7 +576,7 @@
 <g id="a_node8"><a xlink:title="Heuristic to find a reasonable step size (Hoffman and Gelman, 2014): starting from the given step size, doubles or halves it until the acceptance probability of a single leapfrog step crosses ``0.5``. Also returns the number of gradient evaluations used.">
 <polygon fill="yellow" stroke="black" points="1260.21,-1028 1127.79,-1028 1127.79,-992 1260.21,-992 1260.21,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="1135.79" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L87">
+<g id="a_node8_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="1141.19" y="-1011.71" font-family="monospace" font-size="11.00">find_step_size/9</text>
 </a>
 </g>
@@ -590,12 +590,12 @@
 <!-- find_step_size/9&#45;&gt;draw_momentum/3 -->
 <g id="edge16" class="edge">
 <title>find_step_size/9&#45;&gt;draw_momentum/3</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="calls">
 <path fill="none" stroke="black" d="M1193.7,-991.53C1193.38,-973.28 1192.88,-944.33 1192.5,-922.7"/>
 <polygon fill="black" stroke="black" points="1196,-922.7 1192.33,-912.77 1189,-922.83 1196,-922.7"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310">
 <text xml:space="preserve" text-anchor="start" x="1193.06" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -605,7 +605,7 @@
 <title>search_step_size/12</title>
 <polygon fill="cornsilk" stroke="black" points="1488.11,-911 1335.89,-911 1335.89,-875 1488.11,-875 1488.11,-911"/>
 <text xml:space="preserve" text-anchor="start" x="1343.89" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322">
+<g id="a_node29_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322">
 <text xml:space="preserve" text-anchor="start" x="1349.29" y="-894.71" font-family="monospace" font-size="11.00">search_step_size/12</text>
 </a>
 </g>
@@ -617,12 +617,12 @@
 <!-- find_step_size/9&#45;&gt;search_step_size/12 -->
 <g id="edge18" class="edge">
 <title>find_step_size/9&#45;&gt;search_step_size/12</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="calls">
 <path fill="none" stroke="black" d="M1227.59,-991.67C1247.5,-981.37 1273.23,-968 1296,-956 1320.42,-943.13 1347.63,-928.6 1369.56,-916.83"/>
 <polygon fill="black" stroke="black" points="1371.06,-920 1378.22,-912.19 1367.75,-913.83 1371.06,-920"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310">
 <text xml:space="preserve" text-anchor="start" x="1311.81" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -632,7 +632,7 @@
 <title>trial_log_ratio/8</title>
 <polygon fill="cornsilk" stroke="black" points="1481.51,-794 1342.49,-794 1342.49,-758 1481.51,-758 1481.51,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1350.49" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335">
+<g id="a_node30_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335">
 <text xml:space="preserve" text-anchor="start" x="1355.89" y="-777.71" font-family="monospace" font-size="11.00">trial_log_ratio/8</text>
 </a>
 </g>
@@ -644,12 +644,12 @@
 <!-- find_step_size/9&#45;&gt;trial_log_ratio/8 -->
 <g id="edge17" class="edge">
 <title>find_step_size/9&#45;&gt;trial_log_ratio/8</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="calls">
 <path fill="none" stroke="black" d="M1206.12,-991.69C1224.91,-965.34 1262.78,-914.11 1300,-875 1325.63,-848.07 1357.83,-820.45 1381.12,-801.42"/>
 <polygon fill="black" stroke="black" points="1383.14,-804.29 1388.71,-795.28 1378.74,-798.85 1383.14,-804.29"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L310">
 <text xml:space="preserve" text-anchor="start" x="1300" y="-890.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -660,7 +660,7 @@
 <g id="a_node9"><a xlink:title="Computes the initial schedule of the windowed adaptation (Stan) given the number of warm&#45;up (burn&#45;in) iterations and the sizes of the initial buffer, terminal buffer, and base window. When the buffers and window do not fit in the warm&#45;up, the initial buffer is 15% and the terminal buffer 10% of it and the first window uses the remaining iterations. Fails for fewer than 20 warm&#45;up iterations. The schedule is a term ``schedule(WindowSize, NextWindowEnd, InitialBuffer, TerminalBuffer)``.">
 <polygon fill="yellow" stroke="black" points="486.71,-1028 321.29,-1028 321.29,-992 486.71,-992 486.71,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="329.29" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L94">
+<g id="a_node9_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L94">
 <text xml:space="preserve" text-anchor="start" x="334.69" y="-1011.71" font-family="monospace" font-size="11.00">adaptation_schedule/5</text>
 </a>
 </g>
@@ -677,7 +677,7 @@
 <g id="a_node10"><a xlink:title="True when the given 0&#45;based warm&#45;up iteration counter is inside a slow adaptation window, i.e. after the initial buffer and before the terminal buffer.">
 <polygon fill="yellow" stroke="black" points="1437.41,-1028 1278.59,-1028 1278.59,-992 1437.41,-992 1437.41,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="1286.59" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L101">
+<g id="a_node10_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L101">
 <text xml:space="preserve" text-anchor="start" x="1291.99" y="-1011.71" font-family="monospace" font-size="11.00">schedule_in_window/3</text>
 </a>
 </g>
@@ -694,7 +694,7 @@
 <g id="a_node11"><a xlink:title="True when the given 0&#45;based warm&#45;up iteration counter is the last iteration of the current slow adaptation window.">
 <polygon fill="yellow" stroke="black" points="1620.71,-1028 1455.29,-1028 1455.29,-992 1620.71,-992 1620.71,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="1463.29" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L108">
+<g id="a_node11_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="1468.69" y="-1011.71" font-family="monospace" font-size="11.00">schedule_window_end/2</text>
 </a>
 </g>
@@ -711,7 +711,7 @@
 <g id="a_node12"><a xlink:title="Computes the schedule after the end of a slow adaptation window: the next window is twice as large unless it would leave no room for a following window of the same size, in which case it extends up to the terminal buffer.">
 <polygon fill="yellow" stroke="black" points="1784.81,-1028 1639.19,-1028 1639.19,-992 1784.81,-992 1784.81,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="1647.19" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L115" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L115">
+<g id="a_node12_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L115" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L115">
 <text xml:space="preserve" text-anchor="start" x="1652.59" y="-1011.71" font-family="monospace" font-size="11.00">schedule_advance/4</text>
 </a>
 </g>
@@ -728,7 +728,7 @@
 <g id="a_node13"><a xlink:title="Starts (or restarts) the dual averaging step size adaptation (Nesterov, 2009; Hoffman and Gelman, 2014) shrinking towards ``log(10*StepSize)``.">
 <polygon fill="yellow" stroke="black" points="677.01,-1028 504.99,-1028 504.99,-992 677.01,-992 677.01,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="512.99" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L122">
+<g id="a_node13_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L122">
 <text xml:space="preserve" text-anchor="start" x="518.39" y="-1011.71" font-family="monospace" font-size="11.00">dual_averaging_start/2</text>
 </a>
 </g>
@@ -745,7 +745,7 @@
 <g id="a_node14"><a xlink:title="Updates the dual averaging state with the acceptance statistic of an iteration given the target acceptance statistic, the regularization scale (gamma), the iteration offset (t0), and the decay exponent (kappa), returning the step size to use for the next iteration (the logarithm of the step size is clamped to the interval [&#45;50, 50]).">
 <polygon fill="yellow" stroke="black" points="873.31,-1028 694.69,-1028 694.69,-992 873.31,-992 873.31,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="702.69" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L129">
+<g id="a_node14_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L129">
 <text xml:space="preserve" text-anchor="start" x="708.09" y="-1011.71" font-family="monospace" font-size="11.00">dual_averaging_update/8</text>
 </a>
 </g>
@@ -762,7 +762,7 @@
 <g id="a_node15"><a xlink:title="Final step size of the dual averaging: the exponential of the averaged iterates.">
 <polygon fill="yellow" stroke="black" points="1090.21,-1028 891.79,-1028 891.79,-992 1090.21,-992 1090.21,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="899.79" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L136">
+<g id="a_node15_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L136">
 <text xml:space="preserve" text-anchor="start" x="905.19" y="-1011.71" font-family="monospace" font-size="11.00">dual_averaging_step_size/2</text>
 </a>
 </g>
@@ -779,7 +779,7 @@
 <g id="a_node16"><a xlink:title="Estimates a new metric from the draws of a slow adaptation window: the regularized sample variances (``diagonal`` kind) or covariance matrix (``dense`` kind). The regularization shrinks the estimate towards a small multiple of the identity matrix as in Stan: ``n/(n+5) * estimate + 1e&#45;3 * 5/(n+5) * identity``. The previous metric is returned when the dense estimate is not positive definite.">
 <polygon fill="yellow" stroke="black" points="847.91,-794 722.09,-794 722.09,-758 847.91,-758 847.91,-794"/>
 <text xml:space="preserve" text-anchor="start" x="730.09" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L143" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L143">
+<g id="a_node16_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L143" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L143">
 <text xml:space="preserve" text-anchor="start" x="735.49" y="-777.71" font-family="monospace" font-size="11.00">window_metric/4</text>
 </a>
 </g>
@@ -795,7 +795,7 @@
 <title>window_metric/7</title>
 <polygon fill="cornsilk" stroke="black" points="684.91,-677 559.09,-677 559.09,-641 684.91,-641 684.91,-677"/>
 <text xml:space="preserve" text-anchor="start" x="567.09" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401">
+<g id="a_node31_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401">
 <text xml:space="preserve" text-anchor="start" x="572.49" y="-660.71" font-family="monospace" font-size="11.00">window_metric/7</text>
 </a>
 </g>
@@ -807,12 +807,12 @@
 <!-- window_metric/4&#45;&gt;window_metric/7 -->
 <g id="edge22" class="edge">
 <title>window_metric/4&#45;&gt;window_metric/7</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="calls">
 <path fill="none" stroke="black" d="M760.24,-757.53C732.4,-737.89 687.01,-705.87 655.89,-683.91"/>
 <polygon fill="black" stroke="black" points="658.15,-681.22 647.96,-678.31 654.11,-686.94 658.15,-681.22"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392">
 <text xml:space="preserve" text-anchor="start" x="708.39" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -822,7 +822,7 @@
 <title>columns/4</title>
 <polygon fill="cornsilk" stroke="black" points="789.11,-677 702.89,-677 702.89,-641 789.11,-641 789.11,-677"/>
 <text xml:space="preserve" text-anchor="start" x="710.89" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node32_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412">
+<g id="a_node32_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412">
 <text xml:space="preserve" text-anchor="start" x="716.3" y="-660.71" font-family="monospace" font-size="11.00">columns/4</text>
 </a>
 </g>
@@ -834,12 +834,12 @@
 <!-- window_metric/4&#45;&gt;columns/4 -->
 <g id="edge21" class="edge">
 <title>window_metric/4&#45;&gt;columns/4</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="calls">
 <path fill="none" stroke="black" d="M779.08,-757.53C772.83,-739.11 762.88,-709.79 755.53,-688.1"/>
 <polygon fill="black" stroke="black" points="758.86,-687.03 752.34,-678.69 752.23,-689.28 758.86,-687.03"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392">
 <text xml:space="preserve" text-anchor="start" x="766.67" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -847,12 +847,12 @@
 <!-- window_metric/4&#45;&gt;list::length/2 -->
 <g id="edge55" class="edge">
 <title>window_metric/4&#45;&gt;list::length/2</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="calls">
 <path fill="none" stroke="black" d="M789.31,-757.84C791.89,-747.47 795.2,-733.99 798,-722 806.39,-686.09 788.37,-665.42 816,-641 851.38,-609.73 1626.12,-590.69 1662,-560 1675.16,-548.74 1702.79,-420.55 1692,-407 1647.39,-351.01 1604.11,-389.69 1535,-371 1470.27,-353.49 1432.93,-378.33 1391,-326 1367.27,-296.38 1369.24,-250.33 1373.85,-220.67"/>
 <polygon fill="black" stroke="black" points="1377.28,-221.38 1375.57,-210.92 1370.38,-220.15 1377.28,-221.38"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L392">
 <text xml:space="preserve" text-anchor="start" x="1686.99" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -863,7 +863,7 @@
 <g id="a_node17"><a xlink:title="Starts the burn&#45;in adaptation of the step size (dual averaging) and, except for the ``identity`` metric kind, of the metric (windowed estimation). The parameters are a term ``parameters(TargetAcceptance, Gamma, T0, Kappa, InitialBuffer, TerminalBuffer, BaseWindow)``. Fails when there are fewer than 20 burn&#45;in iterations.">
 <polygon fill="yellow" stroke="black" points="570.81,-1145 425.19,-1145 425.19,-1109 570.81,-1109 570.81,-1145"/>
 <text xml:space="preserve" text-anchor="start" x="433.19" y="-1129.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L150">
+<g id="a_node17_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="438.59" y="-1128.71" font-family="monospace" font-size="11.00">adaptation_start/5</text>
 </a>
 </g>
@@ -877,12 +877,12 @@
 <!-- adaptation_start/5&#45;&gt;adaptation_schedule/5 -->
 <g id="edge27" class="edge">
 <title>adaptation_start/5&#45;&gt;adaptation_schedule/5</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438" xlink:title="calls">
 <path fill="none" stroke="black" d="M483.72,-1108.53C468.17,-1089.51 443.14,-1058.88 425.27,-1037.02"/>
 <polygon fill="black" stroke="black" points="428.1,-1034.95 419.06,-1029.43 422.68,-1039.38 428.1,-1034.95"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438">
 <text xml:space="preserve" text-anchor="start" x="453.82" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -890,12 +890,12 @@
 <!-- adaptation_start/5&#45;&gt;dual_averaging_start/2 -->
 <g id="edge28" class="edge">
 <title>adaptation_start/5&#45;&gt;dual_averaging_start/2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438" xlink:title="calls">
 <path fill="none" stroke="black" d="M512.12,-1108.53C527.51,-1089.51 552.28,-1058.88 569.95,-1037.02"/>
 <polygon fill="black" stroke="black" points="572.53,-1039.41 576.1,-1029.43 567.09,-1035.01 572.53,-1039.41"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L438">
 <text xml:space="preserve" text-anchor="start" x="547.29" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -906,7 +906,7 @@
 <g id="a_node18"><a xlink:title="Advances the adaptation after a burn&#45;in iteration given its acceptance statistic and the resulting state, log&#45;density, and gradient: updates the step size using dual averaging and, at the end of a slow window, the metric (restarting the dual averaging from a step size found using the current state). Returns the new step size and metric, the adaptation state (a term ``finished(MetricUpdates)`` after the last burn&#45;in iteration, when the final step size is the dual averaging final step size), and the number of gradient evaluations used.">
 <polygon fill="yellow" stroke="black" points="1208.81,-1145 1063.19,-1145 1063.19,-1109 1208.81,-1109 1208.81,-1145"/>
 <text xml:space="preserve" text-anchor="start" x="1071.19" y="-1129.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L157">
+<g id="a_node18_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L157">
 <text xml:space="preserve" text-anchor="start" x="1076.59" y="-1128.71" font-family="monospace" font-size="11.00">adaptation_step/12</text>
 </a>
 </g>
@@ -920,12 +920,12 @@
 <!-- adaptation_step/12&#45;&gt;find_step_size/9 -->
 <g id="edge34" class="edge">
 <title>adaptation_step/12&#45;&gt;find_step_size/9</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
 <path fill="none" stroke="black" d="M1144.81,-1108.53C1154.19,-1089.94 1169.16,-1060.24 1180.13,-1038.5"/>
 <polygon fill="black" stroke="black" points="1183.24,-1040.11 1184.62,-1029.6 1176.99,-1036.96 1183.24,-1040.11"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
 <text xml:space="preserve" text-anchor="start" x="1166.74" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -933,12 +933,12 @@
 <!-- adaptation_step/12&#45;&gt;schedule_in_window/3 -->
 <g id="edge30" class="edge">
 <title>adaptation_step/12&#45;&gt;schedule_in_window/3</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
 <path fill="none" stroke="black" d="M1169.72,-1108.53C1208.38,-1088.51 1271.87,-1055.62 1314.29,-1033.64"/>
 <polygon fill="black" stroke="black" points="1315.72,-1036.85 1322.99,-1029.14 1312.5,-1030.63 1315.72,-1036.85"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
 <text xml:space="preserve" text-anchor="start" x="1253.66" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -946,12 +946,12 @@
 <!-- adaptation_step/12&#45;&gt;schedule_window_end/2 -->
 <g id="edge31" class="edge">
 <title>adaptation_step/12&#45;&gt;schedule_window_end/2</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
 <path fill="none" stroke="black" d="M1197.06,-1108.53C1269.28,-1087.87 1389.36,-1053.52 1466.04,-1031.58"/>
 <polygon fill="black" stroke="black" points="1466.92,-1034.97 1475.58,-1028.86 1465,-1028.24 1466.92,-1034.97"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
 <text xml:space="preserve" text-anchor="start" x="1349.05" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -959,12 +959,12 @@
 <!-- adaptation_step/12&#45;&gt;schedule_advance/4 -->
 <g id="edge32" class="edge">
 <title>adaptation_step/12&#45;&gt;schedule_advance/4</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
 <path fill="none" stroke="black" d="M1209.27,-1111.67C1303.5,-1093.19 1472.53,-1059.89 1627.96,-1028.41"/>
 <polygon fill="black" stroke="black" points="1628.54,-1031.86 1637.65,-1026.44 1627.15,-1025 1628.54,-1031.86"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
 <text xml:space="preserve" text-anchor="start" x="1439.98" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -972,12 +972,12 @@
 <!-- adaptation_step/12&#45;&gt;dual_averaging_start/2 -->
 <g id="edge35" class="edge">
 <title>adaptation_step/12&#45;&gt;dual_averaging_start/2</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
 <path fill="none" stroke="black" d="M1062.78,-1110.55C965.07,-1089.93 791.94,-1053.4 684.78,-1030.79"/>
 <polygon fill="black" stroke="black" points="685.64,-1027.39 675.13,-1028.75 684.2,-1034.24 685.64,-1027.39"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
 <text xml:space="preserve" text-anchor="start" x="879.84" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -985,12 +985,12 @@
 <!-- adaptation_step/12&#45;&gt;dual_averaging_update/8 -->
 <g id="edge29" class="edge">
 <title>adaptation_step/12&#45;&gt;dual_averaging_update/8</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
 <path fill="none" stroke="black" d="M1082.54,-1108.53C1019.69,-1088 915.44,-1053.94 848.25,-1031.99"/>
 <polygon fill="black" stroke="black" points="849.42,-1028.69 838.83,-1028.91 847.24,-1035.34 849.42,-1028.69"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
 <text xml:space="preserve" text-anchor="start" x="970.55" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -998,12 +998,12 @@
 <!-- adaptation_step/12&#45;&gt;dual_averaging_step_size/2 -->
 <g id="edge36" class="edge">
 <title>adaptation_step/12&#45;&gt;dual_averaging_step_size/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
 <path fill="none" stroke="black" d="M1113.98,-1108.53C1089.35,-1089 1049.29,-1057.23 1021.62,-1035.29"/>
 <polygon fill="black" stroke="black" points="1023.95,-1032.67 1013.94,-1029.19 1019.6,-1038.15 1023.95,-1032.67"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
 <text xml:space="preserve" text-anchor="start" x="1067.85" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1011,12 +1011,12 @@
 <!-- adaptation_step/12&#45;&gt;window_metric/4 -->
 <g id="edge33" class="edge">
 <title>adaptation_step/12&#45;&gt;window_metric/4</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="calls">
 <path fill="none" stroke="black" d="M1134.99,-1108.74C1132.63,-1081.56 1124.8,-1028.14 1099,-992 1031.46,-897.37 908.41,-831.25 838.08,-799.16"/>
 <polygon fill="black" stroke="black" points="839.61,-796.01 829.06,-795.1 836.74,-802.39 839.61,-796.01"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L443">
 <text xml:space="preserve" text-anchor="start" x="1069.05" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1038,12 +1038,12 @@
 <!-- valid_matrix/1&#45;&gt;type::valid/2 -->
 <g id="edge43" class="edge">
 <title>valid_matrix/1&#45;&gt;type::valid/2</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217" xlink:title="calls">
 <path fill="none" stroke="black" d="M641,-406.53C641,-388.28 641,-359.33 641,-337.7"/>
 <polygon fill="black" stroke="black" points="644.5,-337.77 641,-327.77 637.5,-337.77 644.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L217">
 <text xml:space="preserve" text-anchor="start" x="641" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1053,7 +1053,7 @@
 <title>row_lengths/2</title>
 <polygon fill="cornsilk" stroke="black" points="1108.31,-326 995.69,-326 995.69,-290 1108.31,-290 1108.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1003.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L224">
+<g id="a_node22_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L224">
 <text xml:space="preserve" text-anchor="start" x="1009.09" y="-309.71" font-family="monospace" font-size="11.00">row_lengths/2</text>
 </a>
 </g>
@@ -1065,12 +1065,12 @@
 <!-- square_matrix/2&#45;&gt;row_lengths/2 -->
 <g id="edge4" class="edge">
 <title>square_matrix/2&#45;&gt;row_lengths/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M1045.22,-406.53C1046.49,-388.28 1048.5,-359.33 1050,-337.7"/>
 <polygon fill="black" stroke="black" points="1053.49,-337.98 1050.69,-327.76 1046.51,-337.5 1053.49,-337.98"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="1048.24" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1078,12 +1078,12 @@
 <!-- square_matrix/2&#45;&gt;list::length/2 -->
 <g id="edge44" class="edge">
 <title>square_matrix/2&#45;&gt;list::length/2</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M1056.24,-406.73C1076.57,-379.06 1119.78,-324.4 1167,-290 1213.19,-256.34 1272.8,-230.12 1317.2,-213.31"/>
 <polygon fill="black" stroke="black" points="1318.29,-216.64 1326.44,-209.87 1315.85,-210.07 1318.29,-216.64"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="1167" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1091,12 +1091,12 @@
 <!-- row_lengths/2&#45;&gt;list::length/2 -->
 <g id="edge45" class="edge">
 <title>row_lengths/2&#45;&gt;list::length/2</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L225" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L225" xlink:title="calls">
 <path fill="none" stroke="black" d="M1064.77,-289.74C1076.28,-275.47 1094.52,-255.85 1115,-245 1175.59,-212.88 1253.39,-200.16 1308.99,-195.16"/>
 <polygon fill="black" stroke="black" points="1308.97,-198.67 1318.65,-194.36 1308.39,-191.7 1308.97,-198.67"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L225" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L225">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L225" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L225">
 <text xml:space="preserve" text-anchor="start" x="1115" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1106,7 +1106,7 @@
 <title>scale_noise/3</title>
 <polygon fill="cornsilk" stroke="black" points="959.31,-677 846.69,-677 846.69,-641 959.31,-641 959.31,-677"/>
 <text xml:space="preserve" text-anchor="start" x="854.69" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L248" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L248">
+<g id="a_node24_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L248" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L248">
 <text xml:space="preserve" text-anchor="start" x="860.09" y="-660.71" font-family="monospace" font-size="11.00">scale_noise/3</text>
 </a>
 </g>
@@ -1118,12 +1118,12 @@
 <!-- momentum_from_noise/3&#45;&gt;scale_noise/3 -->
 <g id="edge6" class="edge">
 <title>momentum_from_noise/3&#45;&gt;scale_noise/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="calls">
 <path fill="none" stroke="black" d="M1148.11,-757.53C1097.04,-737.21 1012.68,-703.64 957.47,-681.67"/>
 <polygon fill="black" stroke="black" points="958.82,-678.45 948.24,-678 956.24,-684.95 958.82,-678.45"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237">
 <text xml:space="preserve" text-anchor="start" x="1056.17" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1131,12 +1131,12 @@
 <!-- momentum_from_noise/3&#45;&gt;list::length/2 -->
 <g id="edge47" class="edge">
 <title>momentum_from_noise/3&#45;&gt;list::length/2</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="calls">
 <path fill="none" stroke="black" d="M1108.96,-770.35C979.73,-760.31 753.62,-729.77 838,-641 892.34,-583.83 1469.57,-620.05 1547,-605 1607.02,-593.33 1634.29,-603.75 1677,-560 1725.41,-510.42 1749.06,-462.07 1707,-407 1665.48,-352.63 1457.25,-375.47 1410,-326 1395.79,-311.12 1387.1,-255.36 1382.95,-220.63"/>
 <polygon fill="black" stroke="black" points="1386.44,-220.38 1381.84,-210.83 1379.49,-221.16 1386.44,-220.38"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237">
 <text xml:space="preserve" text-anchor="start" x="1727.4" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1158,12 +1158,12 @@
 <!-- momentum_from_noise/3&#45;&gt;univariate_distributions(Random)::standard_normal_samples/2 -->
 <g id="edge48" class="edge">
 <title>momentum_from_noise/3&#45;&gt;univariate_distributions(Random)::standard_normal_samples/2</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="calls">
 <path fill="none" stroke="black" d="M1192,-757.53C1192,-739.28 1192,-710.33 1192,-688.7"/>
 <polygon fill="black" stroke="black" points="1195.5,-688.77 1192,-678.77 1188.5,-688.77 1195.5,-688.77"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L237">
 <text xml:space="preserve" text-anchor="start" x="1192" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1185,12 +1185,12 @@
 <!-- momentum_from_noise/3&#45;&gt;linear_algebra::transpose_matrix/2 -->
 <g id="edge49" class="edge">
 <title>momentum_from_noise/3&#45;&gt;linear_algebra::transpose_matrix/2</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241" xlink:title="calls">
 <path fill="none" stroke="black" d="M1246.37,-757.53C1310.43,-736.96 1416.76,-702.8 1485.08,-680.86"/>
 <polygon fill="black" stroke="black" points="1485.81,-684.3 1494.26,-677.9 1483.67,-677.63 1485.81,-684.3"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241">
 <text xml:space="preserve" text-anchor="start" x="1381.73" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1212,12 +1212,12 @@
 <!-- momentum_from_noise/3&#45;&gt;linear_algebra::solve_upper_triangular/3 -->
 <g id="edge50" class="edge">
 <title>momentum_from_noise/3&#45;&gt;linear_algebra::solve_upper_triangular/3</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241" xlink:title="calls">
 <path fill="none" stroke="black" d="M1275.02,-757.89C1338.66,-744.97 1428.74,-727.12 1508,-713 1575.28,-701.02 1650.5,-688.87 1712.2,-679.24"/>
 <polygon fill="black" stroke="black" points="1712.72,-682.7 1722.07,-677.7 1711.65,-675.78 1712.72,-682.7"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L241">
 <text xml:space="preserve" text-anchor="start" x="1508" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1227,7 +1227,7 @@
 <title>multiply/3</title>
 <polygon fill="cornsilk" stroke="black" points="1878.41,-209 1785.59,-209 1785.59,-173 1878.41,-173 1878.41,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1793.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L258" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L258">
+<g id="a_node26_42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L258" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L258">
 <text xml:space="preserve" text-anchor="start" x="1798.99" y="-192.71" font-family="monospace" font-size="11.00">multiply/3</text>
 </a>
 </g>
@@ -1239,12 +1239,12 @@
 <!-- velocity/3&#45;&gt;multiply/3 -->
 <g id="edge7" class="edge">
 <title>velocity/3&#45;&gt;multiply/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253" xlink:title="calls">
 <path fill="none" stroke="black" d="M1854.9,-289.53C1850.59,-271.19 1843.75,-242.06 1838.67,-220.4"/>
 <polygon fill="black" stroke="black" points="1842.09,-219.66 1836.4,-210.73 1835.28,-221.26 1842.09,-219.66"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L253">
 <text xml:space="preserve" text-anchor="start" x="1846.31" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1266,12 +1266,12 @@
 <!-- velocity/3&#45;&gt;linear_algebra::matrix_vector_product/3 -->
 <g id="edge51" class="edge">
 <title>velocity/3&#45;&gt;linear_algebra::matrix_vector_product/3</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L255" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L255" xlink:title="calls">
 <path fill="none" stroke="black" d="M1886.34,-289.53C1917.22,-269.8 1967.64,-237.59 2002.02,-215.62"/>
 <polygon fill="black" stroke="black" points="2003.88,-218.59 2010.42,-210.26 2000.11,-212.69 2003.88,-218.59"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L255" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L255">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L255" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L255">
 <text xml:space="preserve" text-anchor="start" x="1954.4" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1290,12 +1290,12 @@
 <!-- finite_numbers/1&#45;&gt;^^finite_number/1 -->
 <g id="edge38" class="edge">
 <title>finite_numbers/1&#45;&gt;^^finite_number/1</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L275" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L275" xlink:title="calls">
 <path fill="none" stroke="black" d="M1701,-172.53C1701,-154.28 1701,-125.33 1701,-103.7"/>
 <polygon fill="black" stroke="black" points="1704.5,-103.77 1701,-93.77 1697.5,-103.77 1704.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L275">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L275">
 <text xml:space="preserve" text-anchor="start" x="1701" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1303,12 +1303,12 @@
 <!-- proposal_ratio/13&#45;&gt;kinetic_energy/3 -->
 <g id="edge15" class="edge">
 <title>proposal_ratio/13&#45;&gt;kinetic_energy/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="calls">
 <path fill="none" stroke="black" d="M2015.64,-523.53C1972.53,-503.38 1901.55,-470.2 1854.54,-448.23"/>
 <polygon fill="black" stroke="black" points="1856.22,-445.15 1845.68,-444.08 1853.26,-451.49 1856.22,-445.15"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="1937.38" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1316,12 +1316,12 @@
 <!-- proposal_ratio/13&#45;&gt;leapfrog/10 -->
 <g id="edge14" class="edge">
 <title>proposal_ratio/13&#45;&gt;leapfrog/10</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="calls">
 <path fill="none" stroke="black" d="M2064.85,-523.53C2077.63,-504.68 2098.15,-474.43 2112.95,-452.61"/>
 <polygon fill="black" stroke="black" points="2115.73,-454.75 2118.45,-444.51 2109.94,-450.82 2115.73,-454.75"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="2094.34" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1340,12 +1340,12 @@
 <!-- proposal_ratio/13&#45;&gt;^^target_log_density/3 -->
 <g id="edge39" class="edge">
 <title>proposal_ratio/13&#45;&gt;^^target_log_density/3</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="calls">
 <path fill="none" stroke="black" d="M2041.46,-523.53C2029,-504.68 2009.01,-474.43 1994.59,-452.61"/>
 <polygon fill="black" stroke="black" points="1997.67,-450.93 1989.24,-444.52 1991.83,-454.79 1997.67,-450.93"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="2017.28" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1353,12 +1353,12 @@
 <!-- search_step_size/12&#45;&gt;trial_log_ratio/8 -->
 <g id="edge19" class="edge">
 <title>search_step_size/12&#45;&gt;trial_log_ratio/8</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322" xlink:title="calls">
 <path fill="none" stroke="black" d="M1412,-874.53C1412,-856.28 1412,-827.33 1412,-805.7"/>
 <polygon fill="black" stroke="black" points="1415.5,-805.77 1412,-795.77 1408.5,-805.77 1415.5,-805.77"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L322">
 <text xml:space="preserve" text-anchor="start" x="1412" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1366,12 +1366,12 @@
 <!-- trial_log_ratio/8&#45;&gt;hamiltonian_proposal/12 -->
 <g id="edge20" class="edge">
 <title>trial_log_ratio/8&#45;&gt;hamiltonian_proposal/12</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335" xlink:title="calls">
 <path fill="none" stroke="black" d="M1481.77,-763.3C1588.78,-745.34 1800.21,-709.79 1991.32,-677.28"/>
 <polygon fill="black" stroke="black" points="1991.66,-680.78 2000.93,-675.65 1990.49,-673.88 1991.66,-680.78"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L335">
 <text xml:space="preserve" text-anchor="start" x="1769.44" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1379,12 +1379,12 @@
 <!-- window_metric/7&#45;&gt;build_metric/4 -->
 <g id="edge25" class="edge">
 <title>window_metric/7&#45;&gt;build_metric/4</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="calls">
 <path fill="none" stroke="black" d="M611.22,-640.53C599.63,-621.77 581.07,-591.7 567.61,-569.91"/>
 <polygon fill="black" stroke="black" points="570.68,-568.21 562.45,-561.54 564.72,-571.89 570.68,-568.21"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403">
 <text xml:space="preserve" text-anchor="start" x="588.63" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1394,7 +1394,7 @@
 <title>regularized_variances/4</title>
 <polygon fill="cornsilk" stroke="black" points="944.31,-560 765.69,-560 765.69,-524 944.31,-524 944.31,-560"/>
 <text xml:space="preserve" text-anchor="start" x="773.69" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node33_44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L421" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L421">
+<g id="a_node33_44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L421" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L421">
 <text xml:space="preserve" text-anchor="start" x="779.09" y="-543.71" font-family="monospace" font-size="11.00">regularized_variances/4</text>
 </a>
 </g>
@@ -1406,12 +1406,12 @@
 <!-- window_metric/7&#45;&gt;regularized_variances/4 -->
 <g id="edge23" class="edge">
 <title>window_metric/7&#45;&gt;regularized_variances/4</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401" xlink:title="calls">
 <path fill="none" stroke="black" d="M657.39,-640.53C698.05,-620.47 764.88,-587.48 809.41,-565.5"/>
 <polygon fill="black" stroke="black" points="810.89,-568.68 818.3,-561.11 807.79,-562.4 810.89,-568.68"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L401">
 <text xml:space="preserve" text-anchor="start" x="745.49" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1421,7 +1421,7 @@
 <title>covariance_rows/4</title>
 <polygon fill="cornsilk" stroke="black" points="1403.51,-560 1264.49,-560 1264.49,-524 1403.51,-524 1403.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1272.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node34_45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L427" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L427">
+<g id="a_node34_45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L427" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L427">
 <text xml:space="preserve" text-anchor="start" x="1277.89" y="-543.71" font-family="monospace" font-size="11.00">covariance_rows/4</text>
 </a>
 </g>
@@ -1433,12 +1433,12 @@
 <!-- window_metric/7&#45;&gt;covariance_rows/4 -->
 <g id="edge24" class="edge">
 <title>window_metric/7&#45;&gt;covariance_rows/4</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="calls">
 <path fill="none" stroke="black" d="M685.15,-642.76C688.14,-642.14 691.1,-641.55 694,-641 937.87,-594.7 1005.09,-604.23 1253.08,-560.27"/>
 <polygon fill="black" stroke="black" points="1253.55,-563.75 1262.77,-558.54 1252.31,-556.86 1253.55,-563.75"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403">
 <text xml:space="preserve" text-anchor="start" x="1002.61" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1460,12 +1460,12 @@
 <!-- window_metric/7&#45;&gt;linear_algebra::shift_matrix_diagonal/3 -->
 <g id="edge56" class="edge">
 <title>window_metric/7&#45;&gt;linear_algebra::shift_matrix_diagonal/3</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="calls">
 <path fill="none" stroke="black" d="M685.01,-642.97C770.68,-622.53 924.14,-585.91 1019.66,-563.12"/>
 <polygon fill="black" stroke="black" points="1020.33,-566.56 1029.25,-560.83 1018.71,-559.75 1020.33,-566.56"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L403">
 <text xml:space="preserve" text-anchor="start" x="877.45" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1487,12 +1487,12 @@
 <!-- columns/4&#45;&gt;linear_algebra::matrix_column/3 -->
 <g id="edge57" class="edge">
 <title>columns/4&#45;&gt;linear_algebra::matrix_column/3</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412" xlink:title="calls">
 <path fill="none" stroke="black" d="M789.39,-644.29C793.96,-643.08 798.56,-641.95 803,-641 933.32,-613.1 1260.31,-580.01 1409.54,-560.44"/>
 <polygon fill="black" stroke="black" points="1409.88,-563.93 1419.33,-559.14 1408.96,-556.99 1409.88,-563.93"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L412">
 <text xml:space="preserve" text-anchor="start" x="1107.32" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1514,12 +1514,12 @@
 <!-- regularized_variances/4&#45;&gt;sample::variance/2 -->
 <g id="edge58" class="edge">
 <title>regularized_variances/4&#45;&gt;sample::variance/2</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L422" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L422" xlink:title="calls">
 <path fill="none" stroke="black" d="M944.4,-524.79C1046.27,-506.19 1218.04,-474.47 1375.84,-443.41"/>
 <polygon fill="black" stroke="black" points="1376.08,-446.93 1385.21,-441.56 1374.72,-440.06 1376.08,-446.93"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L422" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L422">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L422" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L422">
 <text xml:space="preserve" text-anchor="start" x="1176.92" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1529,7 +1529,7 @@
 <title>covariance_row/4</title>
 <polygon fill="cornsilk" stroke="black" points="1683.21,-443 1550.79,-443 1550.79,-407 1683.21,-407 1683.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1558.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node35_49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L432" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L432">
+<g id="a_node35_49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L432" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L432">
 <text xml:space="preserve" text-anchor="start" x="1564.19" y="-426.71" font-family="monospace" font-size="11.00">covariance_row/4</text>
 </a>
 </g>
@@ -1541,12 +1541,12 @@
 <!-- covariance_rows/4&#45;&gt;covariance_row/4 -->
 <g id="edge26" class="edge">
 <title>covariance_rows/4&#45;&gt;covariance_row/4</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L428" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L428" xlink:title="calls">
 <path fill="none" stroke="black" d="M1376.98,-523.53C1426.99,-503.21 1509.6,-469.64 1563.66,-447.67"/>
 <polygon fill="black" stroke="black" points="1564.73,-451.02 1572.68,-444.01 1562.09,-444.53 1564.73,-451.02"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L428" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L428">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L428" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L428">
 <text xml:space="preserve" text-anchor="start" x="1483.99" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1568,12 +1568,12 @@
 <!-- covariance_row/4&#45;&gt;sample::covariance/3 -->
 <g id="edge59" class="edge">
 <title>covariance_row/4&#45;&gt;sample::covariance/3</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L433" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L433" xlink:title="calls">
 <path fill="none" stroke="black" d="M1550.35,-408.88C1547.53,-408.24 1544.74,-407.61 1542,-407 1470.03,-390.85 1448.18,-399.14 1380,-371 1356.49,-361.3 1332.33,-346.08 1313.87,-333.15"/>
 <polygon fill="black" stroke="black" points="1315.91,-330.3 1305.75,-327.32 1311.84,-335.99 1315.91,-330.3"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L433" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/46e4e1816eddaf81d93b01fc79f784afa36f1521/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L433">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L433" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/661703c234576b8cbb7d3eb8c6fc88da7e8d844d/library/hamiltonian_monte_carlo_sampler/hamiltonian_monte_carlo_common.lgt#L433">
 <text xml:space="preserve" text-anchor="start" x="1380" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
