@@ -138,6 +138,7 @@
 		json_schema(loader),
 		ksuid(loader),
 		json_ld(loader),
+		xsd_datatypes(loader),
 		yaml(loader),
 		toml(loader),
 		toon(loader),

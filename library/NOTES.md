@@ -80,7 +80,7 @@ Library groups
 	`amqp`, `avro`, `base32`, `base58`, `base64`, `base85`, `bson`, `cbor`,	`csv`,
 	`json`, `json_graph`, `json_ld`, `json_lines`, `json_patch`, `json_path`, `json_pointer`, `json_rpc`, `json_schema`,
 	`message_pack`, `mcp_server`, `mqtt`, `protobuf`, `smtp`, `stomp`, `toml`, `toon`,
-	`tsv`, and `yaml`.
+	`tsv`, `xsd_datatypes`, and `yaml`.
 - Coordination and data stores:
 	`linda`, `memcached`, and `redis`.
 - System and external integration:

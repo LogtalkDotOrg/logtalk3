@@ -419,6 +419,7 @@ sed '1,19d' ../../../library/uuid/NOTES.md | pandoc -f gfm -t rst -o libraries/u
 sed '1,19d' ../../../library/validations/NOTES.md | pandoc -f gfm -t rst -o libraries/validations.rst
 sed '1,19d' ../../../library/wkt_wkb/NOTES.md | pandoc -f gfm -t rst -o libraries/wkt_wkb.rst
 sed '1,19d' ../../../library/wmc/NOTES.md | pandoc -f gfm -t rst -o libraries/wmc.rst
+sed '1,19d' ../../../library/xsd_datatypes/NOTES.md | pandoc -f gfm -t rst -o libraries/xsd_datatypes.rst
 sed '1,19d' ../../../library/yaml/NOTES.md | pandoc -f gfm -t rst -o libraries/yaml.rst
 sed '1,19d' ../../../library/z_score_anomaly_detector/NOTES.md | pandoc -f gfm -t rst -o libraries/z_score_anomaly_detector.rst
 sed '1,19d' ../../../library/zippers/NOTES.md | pandoc -f gfm -t rst -o libraries/zippers.rst

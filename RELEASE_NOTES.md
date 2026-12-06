@@ -82,6 +82,11 @@ format plus Vampire and E prover integration using their command-line tools.
 generation, RFC 3986 reference resolution without normalization,
 relativization, opt-in syntax-based normalization, and IRI/URI conversion.
 
+* ADDED: New `xsd_datatypes` library providing XSD 1.1 lexical validation,
+lexical-to-value mapping, and canonical mapping for the datatypes commonly
+used with RDF (strings, booleans, decimals, integers, floating-point numbers,
+durations, dates and times, binary data, and URIs).
+
 * ADDED: Support for the MCP Events extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_event_protocol` protocol.
 

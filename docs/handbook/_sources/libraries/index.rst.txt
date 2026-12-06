@@ -368,6 +368,7 @@ directory in the ``NOTES.md`` file.
    validations
    wkt_wkb
    wmc
+   xsd_datatypes
    yaml
    zippers
    z_score_anomaly_detector

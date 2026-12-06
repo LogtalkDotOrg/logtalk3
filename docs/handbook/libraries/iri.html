@@ -237,6 +237,7 @@
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#character-encoding">Character encoding</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#standards">Standards</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="isolation_forest_anomaly_detector.html"><code class="docutils literal notranslate"><span class="pre">isolation_forest_anomaly_detector</span></code></a></li>
@@ -426,6 +427,7 @@
 <li class="toctree-l2"><a class="reference internal" href="validations.html"><code class="docutils literal notranslate"><span class="pre">validations</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="wkt_wkb.html"><code class="docutils literal notranslate"><span class="pre">wkt_wkb</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="wmc.html"><code class="docutils literal notranslate"><span class="pre">wmc</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="xsd_datatypes.html"><code class="docutils literal notranslate"><span class="pre">xsd_datatypes</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="yaml.html"><code class="docutils literal notranslate"><span class="pre">yaml</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="zippers.html"><code class="docutils literal notranslate"><span class="pre">zippers</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="z_score_anomaly_detector.html"><code class="docutils literal notranslate"><span class="pre">z_score_anomaly_detector</span></code></a></li>
@@ -647,6 +649,55 @@ the <code class="docutils literal notranslate"><span class="pre">unicode</span><
 <ul class="simple">
 <li><p>RFC 3987: Internationalized Resource Identifiers (IRIs)</p></li>
 <li><p>RFC 3986: Uniform Resource Identifier (URI): Generic Syntax</p></li>
+</ul>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Validation follows the RFC 3987 grammar only. There are no
+scheme-specific checks (e.g. <code class="docutils literal notranslate"><span class="pre">http</span></code> requiring a non-empty host, port
+ranges, or the syntax of <code class="docutils literal notranslate"><span class="pre">urn</span></code> namespace identifiers). Ports are
+only checked to be sequences of digits (as per <code class="docutils literal notranslate"><span class="pre">port</span> <span class="pre">=</span> <span class="pre">*DIGIT</span></code>), and
+empty hosts are accepted.</p></li>
+<li><p>Zone identifiers in IPv6 literals (RFC 6874) are not supported.</p></li>
+<li><p>Percent-encoded octets are checked for well-formedness but not
+required to form valid UTF-8 sequences. The <code class="docutils literal notranslate"><span class="pre">from_uri/2</span></code> predicate
+only decodes valid UTF-8 sequences.</p></li>
+<li><p>Host names are never converted using IDNA/Punycode, and no Unicode
+normalization (e.g. NFC) is performed. IRIs that differ only in
+Unicode normalization form or in the case of non-ASCII characters are
+different IRIs. The <code class="docutils literal notranslate"><span class="pre">to_uri/2</span></code> predicate percent-encodes non-ASCII
+host name characters instead of using Punycode.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">normalize/2</span></code> and <code class="docutils literal notranslate"><span class="pre">equivalent/2</span></code> predicates only implement RFC
+3986 syntax-based normalization. They do not implement scheme-based or
+protocol-based normalization (e.g. removing default ports or
+converting an empty path to <code class="docutils literal notranslate"><span class="pre">/</span></code>) and only lowercase ASCII letters in
+the scheme and host. Dot segments are not removed from relative path
+references, and <code class="docutils literal notranslate"><span class="pre">normalize/2</span></code> fails if removing dot segments from a
+reference without authority would change its syntax (e.g.
+<code class="docutils literal notranslate"><span class="pre">foo:/.//x</span></code>).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">resolve/3</span></code> predicate requires an IRI (a reference with a
+scheme) as base and always uses the strict RFC 3986 algorithm: a
+reference with a scheme is never treated as relative to the base, even
+if it has the same scheme.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">relativize/3</span></code> predicate requires the base and target to have
+the same scheme and authority, and fails when the target path contains
+dot segments or when no candidate reference resolves back to the
+target (e.g. when the base is not hierarchical).</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">from_uri/2</span></code> and <code class="docutils literal notranslate"><span class="pre">to_uri/2</span></code> predicates are not exact inverses:
+private use characters outside the query component are percent-encoded
+by <code class="docutils literal notranslate"><span class="pre">to_uri/2</span></code> and are not decoded by <code class="docutils literal notranslate"><span class="pre">from_uri/2</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">from_uri/2</span></code> does not decode percent-encoded ASCII characters.</p></li>
+<li><p>The parsing predicates fail instead of throwing exceptions for invalid
+input; they do not report where or why the input is invalid. Arguments
+must be bound to text in the representation selected by the object
+parameter.</p></li>
+<li><p>Text is handled as code points. On backends without Unicode support,
+non-ASCII characters are not supported.</p></li>
+<li><p>The library has no dependencies on the <code class="docutils literal notranslate"><span class="pre">url</span></code> library; use
+<code class="docutils literal notranslate"><span class="pre">to_uri/2</span></code> and <code class="docutils literal notranslate"><span class="pre">from_uri/2</span></code> to convert between IRIs and URIs when
+interoperating with it. Internally, the library depends on the
+<code class="docutils literal notranslate"><span class="pre">grammars</span></code> library.</p></li>
 </ul>
 </section>
 </section>

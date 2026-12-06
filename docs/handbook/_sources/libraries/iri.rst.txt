@@ -203,3 +203,51 @@ Standards
 
 - RFC 3987: Internationalized Resource Identifiers (IRIs)
 - RFC 3986: Uniform Resource Identifier (URI): Generic Syntax
+
+Limitations
+-----------
+
+- Validation follows the RFC 3987 grammar only. There are no
+  scheme-specific checks (e.g. ``http`` requiring a non-empty host, port
+  ranges, or the syntax of ``urn`` namespace identifiers). Ports are
+  only checked to be sequences of digits (as per ``port = *DIGIT``), and
+  empty hosts are accepted.
+- Zone identifiers in IPv6 literals (RFC 6874) are not supported.
+- Percent-encoded octets are checked for well-formedness but not
+  required to form valid UTF-8 sequences. The ``from_uri/2`` predicate
+  only decodes valid UTF-8 sequences.
+- Host names are never converted using IDNA/Punycode, and no Unicode
+  normalization (e.g. NFC) is performed. IRIs that differ only in
+  Unicode normalization form or in the case of non-ASCII characters are
+  different IRIs. The ``to_uri/2`` predicate percent-encodes non-ASCII
+  host name characters instead of using Punycode.
+- The ``normalize/2`` and ``equivalent/2`` predicates only implement RFC
+  3986 syntax-based normalization. They do not implement scheme-based or
+  protocol-based normalization (e.g. removing default ports or
+  converting an empty path to ``/``) and only lowercase ASCII letters in
+  the scheme and host. Dot segments are not removed from relative path
+  references, and ``normalize/2`` fails if removing dot segments from a
+  reference without authority would change its syntax (e.g.
+  ``foo:/.//x``).
+- The ``resolve/3`` predicate requires an IRI (a reference with a
+  scheme) as base and always uses the strict RFC 3986 algorithm: a
+  reference with a scheme is never treated as relative to the base, even
+  if it has the same scheme.
+- The ``relativize/3`` predicate requires the base and target to have
+  the same scheme and authority, and fails when the target path contains
+  dot segments or when no candidate reference resolves back to the
+  target (e.g. when the base is not hierarchical).
+- The ``from_uri/2`` and ``to_uri/2`` predicates are not exact inverses:
+  private use characters outside the query component are percent-encoded
+  by ``to_uri/2`` and are not decoded by ``from_uri/2``, and
+  ``from_uri/2`` does not decode percent-encoded ASCII characters.
+- The parsing predicates fail instead of throwing exceptions for invalid
+  input; they do not report where or why the input is invalid. Arguments
+  must be bound to text in the representation selected by the object
+  parameter.
+- Text is handled as code points. On backends without Unicode support,
+  non-ASCII characters are not supported.
+- The library has no dependencies on the ``url`` library; use
+  ``to_uri/2`` and ``from_uri/2`` to convert between IRIs and URIs when
+  interoperating with it. Internally, the library depends on the
+  ``grammars`` library.
