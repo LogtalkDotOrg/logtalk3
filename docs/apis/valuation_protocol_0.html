@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="dempster_shafer_adapters" href="dempster_shafer_adapters_0.html" />
+    <link rel="next" title="observer" href="observer_0.html" />
     <link rel="prev" title="valuation_combination_protocol" href="valuation_combination_protocol_0.html" />
    
 </head>
@@ -132,22 +132,16 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#debugger"><span class="xref std std-ref">debugger</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer"><span class="xref std std-ref">dempster_shafer</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-classifiers"><span class="xref std std-ref">dempster_shafer_classifiers</span></a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="library_index.html#dempster-shafer-protocols"><span class="xref std std-ref">dempster_shafer_protocols</span></a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="combination_rule_common_0.html">combination_rule_common</a></li>
-<li class="toctree-l3"><a class="reference internal" href="combination_rule_protocol_0.html">combination_rule_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="decision_rule_common_0.html">decision_rule_common</a></li>
-<li class="toctree-l3"><a class="reference internal" href="decision_rule_protocol_0.html">decision_rule_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="evidence_distance_protocol_0.html">evidence_distance_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="evidential_classifier_protocol_0.html">evidential_classifier_protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-protocols"><span class="xref std std-ref">dempster_shafer_protocols</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-symbolic-adapters"><span class="xref std std-ref">dempster_shafer_symbolic_adapters</span></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="library_index.html#dempster-shafer-valuation-networks"><span class="xref std std-ref">dempster_shafer_valuation_networks</span></a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="dempster_shafer_join_tree_0.html">dempster_shafer_join_tree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dempster_shafer_valuation_0.html">dempster_shafer_valuation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="join_tree_protocol_0.html">join_tree_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mass_function_protocol_0.html">mass_function_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="partial_decision_rule_protocol_0.html">partial_decision_rule_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="valuation_combination_protocol_0.html">valuation_combination_protocol</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">valuation_protocol</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-symbolic-adapters"><span class="xref std std-ref">dempster_shafer_symbolic_adapters</span></a></li>
-<li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-valuation-networks"><span class="xref std std-ref">dempster_shafer_valuation_networks</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#dependents"><span class="xref std std-ref">dependents</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#deques"><span class="xref std std-ref">deques</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#derangements"><span class="xref std std-ref">derangements</span></a></li>
@@ -501,7 +495,7 @@
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">logtalk_load(dempster_shafer_protocols(loader))</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">logtalk_load(dempster_shafer_valuation_networks(loader))</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -579,6 +573,27 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">valuation_new(+list(atom),+list(pair),+list(pair),-valuation)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or contained term is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Scope</span></code>, <code class="docutils literal notranslate"><span class="pre">Domains</span></code>, or <code class="docutils literal notranslate"><span class="pre">FocalConstraints</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,List)</span></code></div>
+</div>
+<div class="line">A scope variable, domain, constraint, or mass is outside its documented domain:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Term)</span></code></div>
+</div>
+<div class="line">Declared and observed scope/domain sizes are inconsistent:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(valuation_domains,Expected,Actual)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="valuation-new-5">
@@ -598,6 +613,39 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">valuation_new(+list(atom),+list(pair),+list(pair),-valuation,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or option is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Scope</span></code>, <code class="docutils literal notranslate"><span class="pre">Domains</span></code>, <code class="docutils literal notranslate"><span class="pre">FocalConstraints</span></code>, or <code class="docutils literal notranslate"><span class="pre">Options</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,List)</span></code></div>
+</div>
+<div class="line">A scope variable is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Variable)</span></code></div>
+</div>
+<div class="line">An option is not compound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">A scope, domain, constraint, or mass is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Term)</span></code></div>
+</div>
+<div class="line">The focal masses do not sum to one within tolerance:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(mass_sum,Total)</span></code></div>
+</div>
+<div class="line">An option is unsupported:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -621,6 +669,19 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">check_valuation(&#64;valuation)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is not a valid opaque valuation term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="check-valuation-2">
@@ -640,6 +701,31 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">check_valuation(&#64;valuation,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or option is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An option is not compound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">The valuation is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
+<div class="line">An option is unsupported:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -705,6 +791,19 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">scope(+valuation,-list(atom))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="domains-2">
@@ -724,6 +823,19 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domains(+valuation,-list(pair))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -747,6 +859,19 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">focal_constraints(+valuation,-list(pair))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="mass-3">
@@ -766,6 +891,23 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">mass(+valuation,+list(pair),-number)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> or <code class="docutils literal notranslate"><span class="pre">Constraint</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Constraint</span></code> is not valid for the valuation scope/domain:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation_constraint,Constraint)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -789,6 +931,23 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">valuation_to_mass_function(+valuation,-mass_function)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuation</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
+<div class="line">The local assignment expansion exceeds its configured bound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(maximum_local_assignments,Count)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="valuation-to-mass-function-3">
@@ -808,6 +967,27 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">valuation_to_mass_function(+valuation,-mass_function,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or option is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is malformed or unsupported:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+<div class="line">The valuation is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
+<div class="line">The local expansion exceeds its configured bound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(maximum_local_assignments,Count)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -831,6 +1011,31 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">mass_function_to_valuation(+mass_function,+list(atom),+list(pair),-valuation)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Scope</span></code> or <code class="docutils literal notranslate"><span class="pre">Domains</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,List)</span></code></div>
+</div>
+<div class="line">A scope variable is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Variable)</span></code></div>
+</div>
+<div class="line">The mass function is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(mass_function,MassFunction)</span></code></div>
+</div>
+<div class="line">The mass frame is inconsistent with the scope/domains or a focal set is not a Cartesian product:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(non_product_focal_set,FocalSet)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="mass-function-to-valuation-5">
@@ -850,6 +1055,35 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">mass_function_to_valuation(+mass_function,+list(atom),+list(pair),-valuation,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or option is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Scope</span></code>, <code class="docutils literal notranslate"><span class="pre">Domains</span></code>, or <code class="docutils literal notranslate"><span class="pre">Options</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,List)</span></code></div>
+</div>
+<div class="line">An option is not compound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">The mass function or assignment frame is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(mass_function,MassFunction)</span></code></div>
+</div>
+<div class="line">A focal set is not an exact Cartesian product:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(non_product_focal_set,FocalSet)</span></code></div>
+</div>
+<div class="line">The local expansion exceeds its configured bound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(maximum_local_assignments,Count)</span></code></div>
+</div>
 </div>
 </div>
 </section>
@@ -878,7 +1112,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="valuation_combination_protocol_0.html" class="btn btn-neutral float-left" title="valuation_combination_protocol" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="dempster_shafer_adapters_0.html" class="btn btn-neutral float-right" title="dempster_shafer_adapters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="observer_0.html" class="btn btn-neutral float-right" title="observer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

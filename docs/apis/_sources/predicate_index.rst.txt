@@ -1478,22 +1478,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``atms_probability/4``
    ----------------------
 
-   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::atms_probability/4>`
+   * :ref:`dempster_shafer_atms_adapter <dempster_shafer_atms_adapter/0::atms_probability/4>`
 
 .. only:: latex
 
-   * ``atms_probability/4`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::atms_probability/4>`
+   * ``atms_probability/4`` - :ref:`dempster_shafer_atms_adapter <dempster_shafer_atms_adapter/0::atms_probability/4>`
 
 .. only:: not latex
 
    ``atms_probability/5``
    ----------------------
 
-   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::atms_probability/5>`
+   * :ref:`dempster_shafer_atms_adapter <dempster_shafer_atms_adapter/0::atms_probability/5>`
 
 .. only:: latex
 
-   * ``atms_probability/5`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::atms_probability/5>`
+   * ``atms_probability/5`` - :ref:`dempster_shafer_atms_adapter <dempster_shafer_atms_adapter/0::atms_probability/5>`
 
 .. only:: not latex
 
@@ -4870,10 +4870,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------------
 
    * :ref:`unweighted_graph_protocol <unweighted_graph_protocol/0::complement/2>`
+   * :ref:`wmc_program <wmc_program/0::complement/2>`
 
 .. only:: latex
 
-   * ``complement/2`` - :ref:`unweighted_graph_protocol <unweighted_graph_protocol/0::complement/2>`
+   * ``complement/2`` - :ref:`unweighted_graph_protocol <unweighted_graph_protocol/0::complement/2>`, :ref:`wmc_program <wmc_program/0::complement/2>`
 
 .. only:: not latex
 
@@ -25710,13 +25711,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------
 
    * :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::predict/4>`
-   * :ref:`evidential_classifier <evidential_classifier/0::predict/4>`
    * :ref:`knn_classifier <knn_classifier/0::predict/4>`
    * :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict/4>`
 
 .. only:: latex
 
-   * ``predict/4`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::predict/4>`, :ref:`evidential_classifier <evidential_classifier/0::predict/4>`, :ref:`knn_classifier <knn_classifier/0::predict/4>`, :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict/4>`
+   * ``predict/4`` - :ref:`anomaly_detector_protocol <anomaly_detector_protocol/0::predict/4>`, :ref:`knn_classifier <knn_classifier/0::predict/4>`, :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict/4>`
 
 .. only:: not latex
 
@@ -25768,13 +25768,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``predict_probabilities/4``
    ---------------------------
 
-   * :ref:`evidential_classifier <evidential_classifier/0::predict_probabilities/4>`
    * :ref:`knn_classifier <knn_classifier/0::predict_probabilities/4>`
    * :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict_probabilities/4>`
 
 .. only:: latex
 
-   * ``predict_probabilities/4`` - :ref:`evidential_classifier <evidential_classifier/0::predict_probabilities/4>`, :ref:`knn_classifier <knn_classifier/0::predict_probabilities/4>`, :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict_probabilities/4>`
+   * ``predict_probabilities/4`` - :ref:`knn_classifier <knn_classifier/0::predict_probabilities/4>`, :ref:`nearest_centroid_classifier <nearest_centroid_classifier/0::predict_probabilities/4>`
 
 .. only:: not latex
 
@@ -26488,11 +26487,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``problog_result_mass/2``
    -------------------------
 
-   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::problog_result_mass/2>`
+   * :ref:`dempster_shafer_problog_adapter <dempster_shafer_problog_adapter/0::problog_result_mass/2>`
 
 .. only:: latex
 
-   * ``problog_result_mass/2`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::problog_result_mass/2>`
+   * ``problog_result_mass/2`` - :ref:`dempster_shafer_problog_adapter <dempster_shafer_problog_adapter/0::problog_result_mass/2>`
 
 .. only:: not latex
 
@@ -30932,11 +30931,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``sat_result_mass/2``
    ---------------------
 
-   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::sat_result_mass/2>`
+   * :ref:`dempster_shafer_sat_adapter <dempster_shafer_sat_adapter/0::sat_result_mass/2>`
 
 .. only:: latex
 
-   * ``sat_result_mass/2`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::sat_result_mass/2>`
+   * ``sat_result_mass/2`` - :ref:`dempster_shafer_sat_adapter <dempster_shafer_sat_adapter/0::sat_result_mass/2>`
 
 .. only:: not latex
 
@@ -38622,11 +38621,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``wmc_result_support/4``
    ------------------------
 
-   * :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::wmc_result_support/4>`
+   * :ref:`dempster_shafer_wmc_adapter <dempster_shafer_wmc_adapter/0::wmc_result_support/4>`
 
 .. only:: latex
 
-   * ``wmc_result_support/4`` - :ref:`dempster_shafer_adapters <dempster_shafer_adapters/0::wmc_result_support/4>`
+   * ``wmc_result_support/4`` - :ref:`dempster_shafer_wmc_adapter <dempster_shafer_wmc_adapter/0::wmc_result_support/4>`
 
 .. only:: not latex
 

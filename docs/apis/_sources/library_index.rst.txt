@@ -711,7 +711,8 @@ To load any library (including developer tools, ports, and contributions), use t
 .. toctree::
    :maxdepth: 1
 
-   evidential_classifier <evidential_classifier_0>
+   evidential_classifier_protocol <evidential_classifier_protocol_0>
+   evidential_knn_classifier <evidential_knn_classifier_0>
 
 :ref:`dempster_shafer_protocols <library_dempster_shafer_protocols>`
 --------------------------------------------------------------------
@@ -724,12 +725,8 @@ To load any library (including developer tools, ports, and contributions), use t
    decision_rule_common <decision_rule_common_0>
    decision_rule_protocol <decision_rule_protocol_0>
    evidence_distance_protocol <evidence_distance_protocol_0>
-   evidential_classifier_protocol <evidential_classifier_protocol_0>
-   join_tree_protocol <join_tree_protocol_0>
    mass_function_protocol <mass_function_protocol_0>
    partial_decision_rule_protocol <partial_decision_rule_protocol_0>
-   valuation_combination_protocol <valuation_combination_protocol_0>
-   valuation_protocol <valuation_protocol_0>
 
 :ref:`dempster_shafer_symbolic_adapters <library_dempster_shafer_symbolic_adapters>`
 ------------------------------------------------------------------------------------
@@ -737,7 +734,10 @@ To load any library (including developer tools, ports, and contributions), use t
 .. toctree::
    :maxdepth: 1
 
-   dempster_shafer_adapters <dempster_shafer_adapters_0>
+   dempster_shafer_atms_adapter <dempster_shafer_atms_adapter_0>
+   dempster_shafer_problog_adapter <dempster_shafer_problog_adapter_0>
+   dempster_shafer_sat_adapter <dempster_shafer_sat_adapter_0>
+   dempster_shafer_wmc_adapter <dempster_shafer_wmc_adapter_0>
 
 :ref:`dempster_shafer_valuation_networks <library_dempster_shafer_valuation_networks>`
 --------------------------------------------------------------------------------------
@@ -747,6 +747,9 @@ To load any library (including developer tools, ports, and contributions), use t
 
    dempster_shafer_join_tree <dempster_shafer_join_tree_0>
    dempster_shafer_valuation <dempster_shafer_valuation_0>
+   join_tree_protocol <join_tree_protocol_0>
+   valuation_combination_protocol <valuation_combination_protocol_0>
+   valuation_protocol <valuation_protocol_0>
 
 :ref:`dependents <library_dependents>`
 --------------------------------------

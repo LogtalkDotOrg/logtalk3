@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-05,
 		comment is 'Canonical weighted model counting statement validation, DIMACS CNF source generation with weights using the Model Counting Competition format, and variable table computation.'
 	]).
 
@@ -67,6 +67,13 @@
 		]
 	]).
 
+	:- public(complement/2).
+	:- mode(complement(+number, -number), one).
+	:- info(complement/2, [
+		comment is 'Computes ``1-Weight``. For a float between 0 and 1, the complement is computed exactly in decimal arithmetic from the shortest decimal representation of the float (e.g., the complement of ``0.7`` is ``0.3`` instead of ``0.30000000000000004``). Otherwise, it is computed using standard arithmetic.',
+		argnames is ['Weight', 'Complement']
+	]).
+
 	:- public(weighted/1).
 	:- mode(weighted(+list), zero_or_one).
 	:- info(weighted/1, [
@@ -79,7 +86,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, member/2, memberchk/2
+		append/3, length/2, member/2, memberchk/2, reverse/2
 	]).
 
 	serialize(Statements, Codes) :-
@@ -145,10 +152,14 @@
 	valid_statement(comment(Source)) :-
 		!,
 		raw_codes(Source, Codes),
-		\+ member(10, Codes).
+		\+ member(10, Codes),
+		% a comment that starts with "p" would be read as a "c p weight" line
+		\+ first_word_is_p(Codes).
 	valid_statement(raw(Source)) :-
 		!,
-		raw_codes(Source, _).
+		raw_codes(Source, Codes),
+		raw_lines(Codes, Lines),
+		forall(member(Line, Lines), raw_line(Line)).
 	valid_statement(weight(Literal, Weight)) :-
 		!,
 		valid_literal(Literal),
@@ -156,6 +167,7 @@
 	valid_statement(probability(Term, Probability)) :-
 		!,
 		callable(Term),
+		\+ reserved_term(Term),
 		number(Probability),
 		Probability >= 0,
 		Probability =< 1.
@@ -180,7 +192,64 @@
 		!,
 		callable(Term).
 	valid_literal(Term) :-
-		callable(Term).
+		callable(Term),
+		\+ reserved_term(Term).
+
+	% bare terms that would be confused with statements
+	reserved_term(false).
+	reserved_term(weight(_, _)).
+	reserved_term(probability(_, _)).
+	reserved_term(comment(_)).
+	reserved_term(raw(_)).
+
+	first_word_is_p(Codes) :-
+		drop_blanks(Codes, [0'p| Rest]),
+		(	Rest == [] ->
+			true
+		;	Rest = [Code| _],
+			blank_code(Code)
+		).
+
+	% raw lines cannot be clauses, "p" lines, or weight lines
+	raw_line(Line) :-
+		drop_blanks(Line, Trimmed),
+		(	Trimmed == [] ->
+			true
+		;	Trimmed = [0'c| Rest],
+			(	Rest == [] ->
+				true
+			;	Rest = [Code| _],
+				blank_code(Code)
+			),
+			drop_blanks(Rest, [0'p| Rest1]),
+			drop_blanks(Rest1, [0'w, 0'e, 0'i, 0'g, 0'h, 0't| _])
+		->	fail
+		;	Trimmed = [First| _],
+			\+ ( First =:= 0'p ; First =:= 0'- ; 0'0 =< First, First =< 0'9 )
+		).
+
+	raw_lines(Codes, Lines) :-
+		raw_lines(Codes, [], Lines).
+
+	raw_lines([], Line, [Reversed]) :-
+		!,
+		reverse(Line, Reversed).
+	raw_lines([10| Codes], Line, [Reversed| Lines]) :-
+		!,
+		reverse(Line, Reversed),
+		raw_lines(Codes, [], Lines).
+	raw_lines([Code| Codes], Line, Lines) :-
+		raw_lines(Codes, [Code| Line], Lines).
+
+	drop_blanks([Code| Codes0], Codes) :-
+		blank_code(Code),
+		!,
+		drop_blanks(Codes0, Codes).
+	drop_blanks(Codes, Codes).
+
+	blank_code(9).
+	blank_code(13).
+	blank_code(32).
 
 	valid_origins([], []).
 	valid_origins([_| Statements], [Origin| Origins]) :-
@@ -259,12 +328,126 @@
 		collect_weights(Statements, Weights1, Weights).
 	collect_weights([probability(Term, P)| Statements], Weights0, Weights) :-
 		!,
-		Q is 1 - P,
+		complement(P, Q),
 		set_weight(Weights0, Term, positive, P, +Term, Weights1),
 		set_weight(Weights1, Term, negative, Q, -Term, Weights2),
 		collect_weights(Statements, Weights2, Weights).
 	collect_weights([_| Statements], Weights0, Weights) :-
 		collect_weights(Statements, Weights0, Weights).
+
+	complement(Weight, Complement) :-
+		(	float(Weight),
+			Weight > 0.0,
+			Weight < 1.0,
+			catch(decimal_complement(Weight, Complement0), _, fail) ->
+			Complement = Complement0
+		;	Complement is 1 - Weight
+		).
+
+	% exact decimal subtraction on the digits of the shortest representation
+	decimal_complement(Weight, Complement) :-
+		number_codes(Weight, Codes),
+		(	append(Mantissa, [Exp| ExponentCodes], Codes),
+			( Exp =:= 0'e ; Exp =:= 0'E ) ->
+			number_codes(Exponent, ExponentCodes)
+		;	Mantissa = Codes,
+			Exponent = 0
+		),
+		append(IntegerPart, [0'.| FractionPart], Mantissa),
+		append(IntegerPart, FractionPart, Digits0),
+		leading_zeros(Digits0, FullDigits),
+		length(FullDigits, FullLength),
+		length(FractionPart, FractionLength),
+		FullScale is FractionLength - Exponent,
+		FullScale >= FullLength,
+		shortest_digits(Weight, FullDigits, FullScale, Digits, Scale),
+		length(Digits, Length),
+		Scale >= Length,
+		Padding is Scale - Length,
+		zeros(Padding, Zeros),
+		append(Zeros, Digits, Fraction),
+		reverse(Fraction, Reversed),
+		subtract_digits(Reversed, ReversedResult),
+		reverse(ReversedResult, Result0),
+		trailing_zeros(Result0, Result),
+		Result \== [],
+		ResultCodes = [0'0, 0'.| Result],
+		number_codes(Complement, ResultCodes).
+
+	% some backends print floats with more digits than needed to read them back
+	shortest_digits(Weight, Digits, Scale, ShortDigits, ShortScale) :-
+		length(Digits, Length),
+		(	member(Count, [15, 16]),
+			Count < Length,
+			round_digits(Digits, Count, Rounded),
+			RoundedScale is Scale - (Length - Count),
+			digits_float(Rounded, RoundedScale, Candidate),
+			Candidate =:= Weight ->
+			ShortDigits = Rounded,
+			ShortScale = RoundedScale
+		;	ShortDigits = Digits,
+			ShortScale = Scale
+		).
+
+	round_digits(Digits, Count, Rounded) :-
+		length(Prefix, Count),
+		append(Prefix, [Next| _], Digits),
+		(	Next >= 0'5 ->
+			reverse(Prefix, Reversed),
+			increment_digits(Reversed, Incremented),
+			reverse(Incremented, Rounded)
+		;	Rounded = Prefix
+		).
+
+	% least significant digit first
+	increment_digits([], [0'1]).
+	increment_digits([0'9| Digits], [0'0| Incremented]) :-
+		!,
+		increment_digits(Digits, Incremented).
+	increment_digits([Digit| Digits], [Next| Digits]) :-
+		Next is Digit + 1.
+
+	digits_float([Digit| Digits], Scale, Float) :-
+		length(Digits, Length),
+		Exponent is Length - Scale,
+		(	Digits == [] ->
+			Fraction = [0'0]
+		;	Fraction = Digits
+		),
+		number_codes(Exponent, ExponentCodes),
+		append([Digit, 0'.| Fraction], [0'e| ExponentCodes], Codes),
+		number_codes(Float, Codes).
+
+	leading_zeros([0'0| Digits0], Digits) :-
+		!,
+		leading_zeros(Digits0, Digits).
+	leading_zeros(Digits, Digits).
+
+	trailing_zeros(Digits0, Digits) :-
+		reverse(Digits0, Reversed0),
+		leading_zeros(Reversed0, Reversed),
+		reverse(Reversed, Digits).
+
+	zeros(0, []) :-
+		!.
+	zeros(N, [0'0| Zeros]) :-
+		N > 0,
+		M is N - 1,
+		zeros(M, Zeros).
+
+	% 10^Scale minus an integer with Scale digits (least significant digit first)
+	subtract_digits([], []).
+	subtract_digits([Digit| Digits], [Result| Results]) :-
+		Result is 0'0 + (10 - (Digit - 0'0)) mod 10,
+		(	Digit =:= 0'0 ->
+			subtract_digits(Digits, Results)
+		;	nines_complement(Digits, Results)
+		).
+
+	nines_complement([], []).
+	nines_complement([Digit| Digits], [Result| Results]) :-
+		Result is 0'9 - (Digit - 0'0),
+		nines_complement(Digits, Results).
 
 	literal_sign(+Term, Term, positive) :- !.
 	literal_sign(-Term, Term, negative) :- !.

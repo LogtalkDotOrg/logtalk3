@@ -497,9 +497,12 @@ Objects
       demodb <demodb_0>
       dempster_rule <dempster_rule_0>
       dempster_shafer <dempster_shafer_0>
-      dempster_shafer_adapters <dempster_shafer_adapters_0>
+      dempster_shafer_atms_adapter <dempster_shafer_atms_adapter_0>
       dempster_shafer_join_tree <dempster_shafer_join_tree_0>
+      dempster_shafer_problog_adapter <dempster_shafer_problog_adapter_0>
+      dempster_shafer_sat_adapter <dempster_shafer_sat_adapter_0>
       dempster_shafer_valuation <dempster_shafer_valuation_0>
+      dempster_shafer_wmc_adapter <dempster_shafer_wmc_adapter_0>
       deng_rule <deng_rule_0>
       deque <deque_0>
       derangements <derangements_0>
@@ -547,7 +550,7 @@ Objects
       eu_language_profile <eu_language_profile_0>
       euler_ode_solver(System) <euler_ode_solver_1>
       event_registry <event_registry_0>
-      evidential_classifier <evidential_classifier_0>
+      evidential_knn_classifier <evidential_knn_classifier_0>
       ewma_anomaly_detector <ewma_anomaly_detector_0>
       expand_library_alias_paths <expand_library_alias_paths_0>
       expected <expected_0>
@@ -1498,9 +1501,12 @@ Objects
    * :doc:`demodb <demodb_0>`
    * :doc:`dempster_rule <dempster_rule_0>`
    * :doc:`dempster_shafer <dempster_shafer_0>`
-   * :doc:`dempster_shafer_adapters <dempster_shafer_adapters_0>`
+   * :doc:`dempster_shafer_atms_adapter <dempster_shafer_atms_adapter_0>`
    * :doc:`dempster_shafer_join_tree <dempster_shafer_join_tree_0>`
+   * :doc:`dempster_shafer_problog_adapter <dempster_shafer_problog_adapter_0>`
+   * :doc:`dempster_shafer_sat_adapter <dempster_shafer_sat_adapter_0>`
    * :doc:`dempster_shafer_valuation <dempster_shafer_valuation_0>`
+   * :doc:`dempster_shafer_wmc_adapter <dempster_shafer_wmc_adapter_0>`
    * :doc:`deng_rule <deng_rule_0>`
    * :doc:`deque <deque_0>`
    * :doc:`derangements <derangements_0>`
@@ -1548,7 +1554,7 @@ Objects
    * :doc:`eu_language_profile <eu_language_profile_0>`
    * :doc:`euler_ode_solver(System) <euler_ode_solver_1>`
    * :doc:`event_registry <event_registry_0>`
-   * :doc:`evidential_classifier <evidential_classifier_0>`
+   * :doc:`evidential_knn_classifier <evidential_knn_classifier_0>`
    * :doc:`ewma_anomaly_detector <ewma_anomaly_detector_0>`
    * :doc:`expand_library_alias_paths <expand_library_alias_paths_0>`
    * :doc:`expected <expected_0>`

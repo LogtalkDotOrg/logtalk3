@@ -15,7 +15,7 @@ Reference weighted model counter written in Logtalk (no external solver required
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-04
+| **Date:** 2026-12-05
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -26,6 +26,7 @@ Reference weighted model counter written in Logtalk (no external solver required
 |    :ref:`list <list/0>`
 |    :ref:`type <type/0>`
 |    :ref:`wmc_output <wmc_output/0>`
+|    :ref:`wmc_program <wmc_program/0>`
 
 | **Remarks:**
 |    (none)
@@ -46,7 +47,7 @@ Public predicates
 ``count/2``
 ^^^^^^^^^^^
 
-Computes the weighted model count of CNF source (optional ``p cnf`` header, ``c p weight`` lines, and clauses). Integer counts are exact when they fit the backend; larger counts are approximated as floats. Weights default to 1.
+Computes the weighted model count of CNF source (optional ``p cnf`` header, ``c p weight`` lines, and clauses). Integer counts are exact when they fit the backend; larger counts are approximated as floats. Weights default to 1, except that when only the weight of one literal of a variable is given the weight of the other literal is its complement (``1-Weight``), as in the Model Counting Competition format.
 
 | **Compilation flags:**
 |    ``static``
@@ -63,6 +64,8 @@ Computes the weighted model count of CNF source (optional ``p cnf`` header, ``c 
 |        ``type_error(codes,Codes)``
 |    The source is not valid CNF source:
 |        ``domain_error(wmc_source,Line)``
+|    The weighted count is negative (possible when only one weight of a variable is given and it is greater than one):
+|        ``domain_error(wmc_count,Count)``
 
 
 ------------

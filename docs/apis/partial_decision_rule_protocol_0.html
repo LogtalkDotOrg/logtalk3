@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="valuation_combination_protocol" href="valuation_combination_protocol_0.html" />
+    <link rel="next" title="dempster_shafer_atms_adapter" href="dempster_shafer_atms_adapter_0.html" />
     <link rel="prev" title="mass_function_protocol" href="mass_function_protocol_0.html" />
    
 </head>
@@ -138,12 +138,8 @@
 <li class="toctree-l3"><a class="reference internal" href="decision_rule_common_0.html">decision_rule_common</a></li>
 <li class="toctree-l3"><a class="reference internal" href="decision_rule_protocol_0.html">decision_rule_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="evidence_distance_protocol_0.html">evidence_distance_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="evidential_classifier_protocol_0.html">evidential_classifier_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="join_tree_protocol_0.html">join_tree_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="mass_function_protocol_0.html">mass_function_protocol</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">partial_decision_rule_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="valuation_combination_protocol_0.html">valuation_combination_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="valuation_protocol_0.html">valuation_protocol</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-symbolic-adapters"><span class="xref std std-ref">dempster_shafer_symbolic_adapters</span></a></li>
@@ -611,6 +607,19 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">nondominated(+mass_function,-list(ground))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MassFunction</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MassFunction</span></code> or a frame hypothesis is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(mass_function,MassFunction)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="nondominated-3">
@@ -630,6 +639,23 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">nondominated(+mass_function,-list(ground),+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or option is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is malformed or unsupported:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MassFunction</span></code> is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(mass_function,MassFunction)</span></code></div>
+</div>
 </div>
 </div>
 </section>
@@ -658,7 +684,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="mass_function_protocol_0.html" class="btn btn-neutral float-left" title="mass_function_protocol" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="valuation_combination_protocol_0.html" class="btn btn-neutral float-right" title="valuation_combination_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="dempster_shafer_atms_adapter_0.html" class="btn btn-neutral float-right" title="dempster_shafer_atms_adapter" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

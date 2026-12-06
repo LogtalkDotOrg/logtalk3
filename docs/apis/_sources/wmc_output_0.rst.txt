@@ -15,7 +15,7 @@ Whole-document Ganak and SharpSAT-TD plain-text model counting output decoding u
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-04
+| **Date:** 2026-12-05
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -44,7 +44,7 @@ Public predicates
 ``decode/8``
 ^^^^^^^^^^^^
 
-Decodes captured stdout and process metadata into a collected ``wmc_result(Status, Value, Properties)`` term. ``Status`` is one of ``counted``, ``unsatisfiable`` (the count is zero), and ``unknown`` (no count, e.g., after a time limit or an interrupted process). ``Value`` is a number (an integer for integer counts that fit the backend, otherwise a float) or ``none``.
+Decodes captured stdout and process metadata into a collected ``wmc_result(Status, Value, Properties)`` term. ``Status`` is one of ``counted``, ``unsatisfiable`` (the count is zero; a non-zero count that underflows to a zero float is ``counted``), and ``unknown`` (no count, e.g., after a time limit or an interrupted process). ``Value`` is a number (an integer for integer counts that fit the backend, otherwise a float) or ``none``.
 
 | **Compilation flags:**
 |    ``static``

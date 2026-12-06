@@ -15,7 +15,7 @@ Canonical weighted model counting statement validation, DIMACS CNF source genera
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-01
+| **Date:** 2026-12-05
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -121,6 +121,25 @@ Returns the ordered ``Term-Number`` variable table that the serialization predic
 |        ``type_error(list,Statements)``
 |    An element ``Statement`` of the list ``Statements`` is not a valid statement:
 |        ``domain_error(wmc_statement,Statement)``
+
+
+------------
+
+.. index:: complement/2
+.. _wmc_program/0::complement/2:
+
+``complement/2``
+^^^^^^^^^^^^^^^^
+
+Computes ``1-Weight``. For a float between 0 and 1, the complement is computed exactly in decimal arithmetic from the shortest decimal representation of the float (e.g., the complement of ``0.7`` is ``0.3`` instead of ``0.30000000000000004``). Otherwise, it is computed using standard arithmetic.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``complement(Weight,Complement)``
+| **Mode and number of proofs:**
+|    ``complement(+number,-number)`` - ``one``
 
 
 ------------

@@ -24,14 +24,14 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-05,
 		comment is 'Whole-document Ganak and SharpSAT-TD plain-text model counting output decoding using the Model Counting Competition output format.'
 	]).
 
 	:- public(decode/8).
 	:- mode(decode(+atom, +list(code), ++ground, ++ground, +list(code), +list(compound), +term, -compound), one_or_error).
 	:- info(decode/8, [
-		comment is 'Decodes captured stdout and process metadata into a collected ``wmc_result(Status, Value, Properties)`` term. ``Status`` is one of ``counted``, ``unsatisfiable`` (the count is zero), and ``unknown`` (no count, e.g., after a time limit or an interrupted process). ``Value`` is a number (an integer for integer counts that fit the backend, otherwise a float) or ``none``.',
+		comment is 'Decodes captured stdout and process metadata into a collected ``wmc_result(Status, Value, Properties)`` term. ``Status`` is one of ``counted``, ``unsatisfiable`` (the count is zero; a non-zero count that underflows to a zero float is ``counted``), and ``unknown`` (no count, e.g., after a time limit or an interrupted process). ``Value`` is a number (an integer for integer counts that fit the backend, otherwise a float) or ``none``.',
 		argnames is ['Solver', 'Codes', 'RawStatus', 'NormalizedStatus', 'Diagnostics', 'SourceMap', 'Variables', 'Result'],
 		exceptions is [
 			'``Solver`` is a variable' - instantiation_error,
@@ -154,9 +154,10 @@
 				domain_error(wmc_output, value-Text)
 			;	Status0 == unsatisfiable, nonzero_text(Kind, Text) ->
 				domain_error(wmc_output, 'Result'-inconsistent_count)
-			;	Value =:= 0 ->
+			;	\+ nonzero_text(Kind, Text) ->
 				Status = unsatisfiable
-			;	Status = counted
+			;	% a non-zero count that underflows to a zero float is still counted
+				Status = counted
 			),
 			log10_estimate(Lines, LogExtra),
 			append([representation(Precision-Kind), value_text(Text)| ValueExtra], LogExtra, Extra)
@@ -233,8 +234,8 @@
 			;	domain_error(wmc_output, value-Text)
 			)
 		;	parse_integer(Codes, Numerator) ->
-			Value is Numerator * 1.0,
-			Extra = []
+			Value = Numerator,
+			Extra = [exact_fraction(Numerator/1)]
 		;	digits_float(Codes, Value) ->
 			Extra = []
 		;	domain_error(wmc_output, value-Text)

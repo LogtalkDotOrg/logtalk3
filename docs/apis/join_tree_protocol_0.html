@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="mass_function_protocol" href="mass_function_protocol_0.html" />
-    <link rel="prev" title="evidential_classifier_protocol" href="evidential_classifier_protocol_0.html" />
+    <link rel="next" title="valuation_combination_protocol" href="valuation_combination_protocol_0.html" />
+    <link rel="prev" title="dempster_shafer_valuation" href="dempster_shafer_valuation_0.html" />
    
 </head>
 
@@ -132,22 +132,16 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#debugger"><span class="xref std std-ref">debugger</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer"><span class="xref std std-ref">dempster_shafer</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-classifiers"><span class="xref std std-ref">dempster_shafer_classifiers</span></a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="library_index.html#dempster-shafer-protocols"><span class="xref std std-ref">dempster_shafer_protocols</span></a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="combination_rule_common_0.html">combination_rule_common</a></li>
-<li class="toctree-l3"><a class="reference internal" href="combination_rule_protocol_0.html">combination_rule_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="decision_rule_common_0.html">decision_rule_common</a></li>
-<li class="toctree-l3"><a class="reference internal" href="decision_rule_protocol_0.html">decision_rule_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="evidence_distance_protocol_0.html">evidence_distance_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="evidential_classifier_protocol_0.html">evidential_classifier_protocol</a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-protocols"><span class="xref std std-ref">dempster_shafer_protocols</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-symbolic-adapters"><span class="xref std std-ref">dempster_shafer_symbolic_adapters</span></a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="library_index.html#dempster-shafer-valuation-networks"><span class="xref std std-ref">dempster_shafer_valuation_networks</span></a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="dempster_shafer_join_tree_0.html">dempster_shafer_join_tree</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dempster_shafer_valuation_0.html">dempster_shafer_valuation</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">join_tree_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="mass_function_protocol_0.html">mass_function_protocol</a></li>
-<li class="toctree-l3"><a class="reference internal" href="partial_decision_rule_protocol_0.html">partial_decision_rule_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="valuation_combination_protocol_0.html">valuation_combination_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="valuation_protocol_0.html">valuation_protocol</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-symbolic-adapters"><span class="xref std std-ref">dempster_shafer_symbolic_adapters</span></a></li>
-<li class="toctree-l2"><a class="reference internal" href="library_index.html#dempster-shafer-valuation-networks"><span class="xref std std-ref">dempster_shafer_valuation_networks</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#dependents"><span class="xref std std-ref">dependents</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#deques"><span class="xref std std-ref">deques</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#derangements"><span class="xref std std-ref">derangements</span></a></li>
@@ -501,7 +495,7 @@
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">logtalk_load(dempster_shafer_protocols(loader))</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">logtalk_load(dempster_shafer_valuation_networks(loader))</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -578,6 +572,23 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">new(+list(valuation),-join_tree)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuations</span></code> or an element is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuations</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Valuations)</span></code></div>
+</div>
+<div class="line">A valuation scope/domain is invalid, the graph is disconnected, or a clique exceeds the bound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(join_tree,Term)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="new-3">
@@ -599,6 +610,39 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">new(+list(valuation),-join_tree,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or option is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Valuations</span></code> or <code class="docutils literal notranslate"><span class="pre">Options</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,List)</span></code></div>
+</div>
+<div class="line">An option is not compound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">An option is unsupported:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+<div class="line">The factor graph is disconnected:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(disconnected_join_tree,Components)</span></code></div>
+</div>
+<div class="line">A clique exceeds its configured bound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(maximum_clique_size,Clique-Size)</span></code></div>
+</div>
+<div class="line">A running-intersection invariant is violated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(running_intersection,Variable)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="check-join-tree-1">
@@ -618,6 +662,19 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">check_join_tree(&#64;join_tree)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is malformed or violates the running-intersection property:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(join_tree,JoinTree)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -662,6 +719,19 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">root(+join_tree,-ground)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(join_tree,JoinTree)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="cliques-2">
@@ -681,6 +751,19 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">cliques(+join_tree,-list(pair))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(join_tree,JoinTree)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -704,6 +787,19 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">separators(+join_tree,-list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(join_tree,JoinTree)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="calibrate-2">
@@ -723,6 +819,23 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">calibrate(+join_tree,-join_tree)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> or a valuation is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(join_tree,JoinTree)</span></code></div>
+</div>
+<div class="line">A local valuation operation fails:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(valuation,Valuation)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -746,6 +859,31 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">calibrate(+join_tree,-join_tree,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or option is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An option is not compound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">The tree is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(join_tree,JoinTree)</span></code></div>
+</div>
+<div class="line">An option or local valuation/message is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="query-3">
@@ -765,6 +903,23 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">query(+join_tree,+list(atom),-valuation)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Scope</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Scope)</span></code></div>
+</div>
+<div class="line">The scope is uncovered, empty, or duplicated, or finalization detects total conflict:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(query_scope,Scope)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -788,6 +943,35 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">query(+join_tree,+list(atom),-valuation,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An input or option is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Scope</span></code> or <code class="docutils literal notranslate"><span class="pre">Options</span></code> is not a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,List)</span></code></div>
+</div>
+<div class="line">An option is not compound:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">The scope is uncovered or malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(query_scope,Scope)</span></code></div>
+</div>
+<div class="line">The final rule is unsupported:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(final_rule,Rule)</span></code></div>
+</div>
+<div class="line">The non-conflicting marginal mass is zero within tolerance:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(total_valuation_conflict,Mass)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="diagnostics-2">
@@ -807,6 +991,19 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">diagnostics(+join_tree,-list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is insufficiently instantiated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JoinTree</span></code> is malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(join_tree,JoinTree)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -855,8 +1052,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="evidential_classifier_protocol_0.html" class="btn btn-neutral float-left" title="evidential_classifier_protocol" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="mass_function_protocol_0.html" class="btn btn-neutral float-right" title="mass_function_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="dempster_shafer_valuation_0.html" class="btn btn-neutral float-left" title="dempster_shafer_valuation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="valuation_combination_protocol_0.html" class="btn btn-neutral float-right" title="valuation_combination_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

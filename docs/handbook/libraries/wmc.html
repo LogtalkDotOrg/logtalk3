@@ -539,8 +539,14 @@ empty clause</p></li>
 integer or float; the weight of a literal is 1 unless specified, and
 it can be given at most once</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">probability(Term,</span> <span class="pre">P)</span></code>: shorthand for <code class="docutils literal notranslate"><span class="pre">weight(+Term,</span> <span class="pre">P)</span></code> and
-<code class="docutils literal notranslate"><span class="pre">weight(-Term,</span> <span class="pre">1-P)</span></code>, with <code class="docutils literal notranslate"><span class="pre">P</span></code> between 0 and 1</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">comment(Text)</span></code> and <code class="docutils literal notranslate"><span class="pre">raw(Text)</span></code></p></li>
+<code class="docutils literal notranslate"><span class="pre">weight(-Term,</span> <span class="pre">1-P)</span></code>, with <code class="docutils literal notranslate"><span class="pre">P</span></code> between 0 and 1; for a float <code class="docutils literal notranslate"><span class="pre">P</span></code>,
+<code class="docutils literal notranslate"><span class="pre">1-P</span></code> is computed exactly in decimal arithmetic from the decimal
+representation of <code class="docutils literal notranslate"><span class="pre">P</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">0.7</span></code> gives <code class="docutils literal notranslate"><span class="pre">0.3</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">comment(Text)</span></code> and <code class="docutils literal notranslate"><span class="pre">raw(Text)</span></code>: <code class="docutils literal notranslate"><span class="pre">Text</span></code> cannot contain clauses,
+<code class="docutils literal notranslate"><span class="pre">p</span></code> lines, or <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">p</span> <span class="pre">weight</span></code> lines (a <code class="docutils literal notranslate"><span class="pre">raw/1</span></code> statement can only
+contribute comment lines and blank lines) and a <code class="docutils literal notranslate"><span class="pre">comment/1</span></code> text
+cannot start with <code class="docutils literal notranslate"><span class="pre">p</span></code>; text that would change the counting problem
+is rejected with a <code class="docutils literal notranslate"><span class="pre">domain_error(wmc_statement,</span> <span class="pre">Statement)</span></code> error</p></li>
 </ul>
 <p>Variables that occur only in <code class="docutils literal notranslate"><span class="pre">weight/2</span></code> and <code class="docutils literal notranslate"><span class="pre">probability/2</span></code>
 statements are free variables: they are not constrained by any clause
@@ -548,7 +554,9 @@ but still contribute the sum of their two weights to the count.</p>
 <p>Disjunctions used as arguments must be parenthesized to be portable
 across backends. The functors <code class="docutils literal notranslate"><span class="pre">weight/2</span></code>, <code class="docutils literal notranslate"><span class="pre">probability/2</span></code>,
 <code class="docutils literal notranslate"><span class="pre">comment/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">raw/1</span></code> and the constant <code class="docutils literal notranslate"><span class="pre">false</span></code> cannot be used
-as bare propositional terms.</p>
+as bare propositional terms (e.g., <code class="docutils literal notranslate"><span class="pre">(a</span> <span class="pre">;</span> <span class="pre">false)</span></code> is rejected with a
+<code class="docutils literal notranslate"><span class="pre">domain_error(wmc_statement,</span> <span class="pre">Statement)</span></code> error); wrap them in
+<code class="docutils literal notranslate"><span class="pre">+</span></code>/<code class="docutils literal notranslate"><span class="pre">-</span></code> if necessary (e.g., <code class="docutils literal notranslate"><span class="pre">+weight(a,</span> <span class="pre">b)</span></code>).</p>
 <p>As an example, consider an object definition of the following problem:
 probability of an alarm in the classical burglary and earthquake
 network, where the alarm sounds if there is a burglary or an earthquake.
@@ -603,10 +611,12 @@ solver as a file named <code class="docutils literal notranslate"><span class="p
 <p>For <code class="docutils literal notranslate"><span class="pre">codes/1</span></code> and <code class="docutils literal notranslate"><span class="pre">file/1</span></code> sources, variable terms are recovered
 from <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">v</span> <span class="pre">Number</span> <span class="pre">Term</span></code> marker comments, which are embedded by default
 in the output of <code class="docutils literal notranslate"><span class="pre">program/1-3</span></code> (use <code class="docutils literal notranslate"><span class="pre">embed_variables(false)</span></code> to omit
-them). The reference counter accepts headerless CNF and clauses spanning
-or sharing lines. When a header is present, it checks the variable
-bounds and clause count. Malformed, negative, or duplicate literal
-weights are rejected.</p>
+them). Variable markers must have a positive integer number and a ground
+term; other markers are ignored and a repeated number or term raises a
+<code class="docutils literal notranslate"><span class="pre">domain_error(wmc_variable_marker,</span> <span class="pre">Term-Number)</span></code> error. The reference
+counter accepts headerless CNF and clauses spanning or sharing lines.
+When a header is present, it checks the variable bounds and clause
+count. Malformed, negative, or duplicate literal weights are rejected.</p>
 </section>
 <section id="options">
 <h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
@@ -614,7 +624,10 @@ weights are rejected.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">solver(Solver)</span></code>: <code class="docutils literal notranslate"><span class="pre">reference</span></code> (default), <code class="docutils literal notranslate"><span class="pre">ganak</span></code>, or
 <code class="docutils literal notranslate"><span class="pre">sharpsat_td</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">executable(Path)</span></code>: solver executable (default: the solver default
-executable, resolved using the system path); ignored by <code class="docutils literal notranslate"><span class="pre">reference</span></code></p></li>
+executable, resolved using the system path); a path (containing a
+directory separator) is used directly if the file exists; a bare name
+is only resolved using the system path (and is never matched against a
+file in the current directory); ignored by <code class="docutils literal notranslate"><span class="pre">reference</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">time_limit(Seconds)</span></code>: time limit for external counters, enforced
 using the <code class="docutils literal notranslate"><span class="pre">timeout</span></code> command (GNU coreutils; not available on
 Windows), as neither Ganak nor SharpSAT-TD has a time limit option;
@@ -629,6 +642,16 @@ this time, so larger problems benefit from larger values</p></li>
 <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">p</span> <span class="pre">weight</span></code> lines in <code class="docutils literal notranslate"><span class="pre">codes/1</span></code> and <code class="docutils literal notranslate"><span class="pre">file/1</span></code> sources) are solved
 using the weighted counting mode of the external counters; other
 problems use the unweighted mode, which produces exact integer counts.</p>
+<p>In <code class="docutils literal notranslate"><span class="pre">codes/1</span></code> and <code class="docutils literal notranslate"><span class="pre">file/1</span></code> sources, as in the Model Counting
+Competition format (and in Ganak), when only the weight <code class="docutils literal notranslate"><span class="pre">W</span></code> of one
+literal of a variable is given, the weight of the other literal is
+<code class="docutils literal notranslate"><span class="pre">1-W</span></code> (and not 1). This follows from the format and can result in
+negative weights (when <code class="docutils literal notranslate"><span class="pre">W</span></code> is greater than 1); explicitly given
+weights cannot be negative. The <code class="docutils literal notranslate"><span class="pre">reference</span></code> counter follows the same
+rule and raises a <code class="docutils literal notranslate"><span class="pre">domain_error(wmc_count,</span> <span class="pre">Count)</span></code> error if the final
+weighted count is negative, as the result of an external counter with a
+negative count is rejected. Sources generated from statements always
+give both weights of a variable.</p>
 </section>
 <section id="results">
 <h2>Results<a class="headerlink" href="#results" title="Link to this heading"></a></h2>
@@ -665,6 +688,15 @@ counts that exceed their integer range using floats.</p></li>
 returned by a backend raises an <code class="docutils literal notranslate"><span class="pre">evaluation_error(float_overflow)</span></code>.</p></li>
 <li><p>A zero count is reported as <code class="docutils literal notranslate"><span class="pre">unsatisfiable</span></code>, including problems that
 are satisfiable but have zero weight.</p></li>
+<li><p>A non-zero count reported by an external counter that is too small for
+a float (underflow) is reported as <code class="docutils literal notranslate"><span class="pre">counted</span></code> with a zero <code class="docutils literal notranslate"><span class="pre">Value</span></code>;
+use the <code class="docutils literal notranslate"><span class="pre">exact_fraction/1</span></code> or <code class="docutils literal notranslate"><span class="pre">value_text/1</span></code> properties. The
+<code class="docutils literal notranslate"><span class="pre">reference</span></code> counter works with floats and cannot distinguish a
+non-zero count that underflows from a zero count.</p></li>
+<li><p>Some backends print floats using more digits than needed to read them
+back; the exact decimal complement of a <code class="docutils literal notranslate"><span class="pre">probability/2</span></code> weight is
+only exact for backends that print the shortest representation of a
+float (e.g., SWI-Prolog).</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">reference</span></code> counter ignores the <code class="docutils literal notranslate"><span class="pre">time_limit/1</span></code> option.</p></li>
 <li><p>When a timeout wrapper is itself forcibly killed, the resulting
 process status may be reported as a solver error instead of a time

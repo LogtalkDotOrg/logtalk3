@@ -11,7 +11,7 @@
 Protocol for functional Dempster-Shafer join-tree construction, calibration, and queries.
 
 | **Availability:** 
-|    ``logtalk_load(dempster_shafer_protocols(loader))``
+|    ``logtalk_load(dempster_shafer_valuation_networks(loader))``
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
@@ -54,6 +54,14 @@ Builds an immutable join tree from valuations using default options.
 | **Mode and number of proofs:**
 |    ``new(+list(valuation),-join_tree)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Valuations`` or an element is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Valuations`` is not a list:
+|        ``type_error(list,Valuations)``
+|    A valuation scope/domain is invalid, the graph is disconnected, or a clique exceeds the bound:
+|        ``domain_error(join_tree,Term)``
+
 
 ------------
 
@@ -73,6 +81,22 @@ Builds an immutable join tree using the given elimination and bound options.
 | **Mode and number of proofs:**
 |    ``new(+list(valuation),-join_tree,+list(compound))`` - ``one_or_error``
 
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Valuations`` or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    The factor graph is disconnected:
+|        ``domain_error(disconnected_join_tree,Components)``
+|    A clique exceeds its configured bound:
+|        ``domain_error(maximum_clique_size,Clique-Size)``
+|    A running-intersection invariant is violated:
+|        ``domain_error(running_intersection,Variable)``
+
 
 ------------
 
@@ -91,6 +115,12 @@ Checks clique, separator, and running-intersection invariants.
 |    ``check_join_tree(JoinTree)``
 | **Mode and number of proofs:**
 |    ``check_join_tree(@join_tree)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``JoinTree`` is a variable:
+|        ``instantiation_error``
+|    ``JoinTree`` is malformed or violates the running-intersection property:
+|        ``domain_error(join_tree,JoinTree)``
 
 
 ------------
@@ -130,6 +160,12 @@ Returns the stable root clique identifier.
 | **Mode and number of proofs:**
 |    ``root(+join_tree,-ground)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``JoinTree`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``JoinTree`` is malformed:
+|        ``domain_error(join_tree,JoinTree)``
+
 
 ------------
 
@@ -148,6 +184,12 @@ Returns canonical clique-valuation pairs.
 |    ``cliques(JoinTree,Cliques)``
 | **Mode and number of proofs:**
 |    ``cliques(+join_tree,-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``JoinTree`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``JoinTree`` is malformed:
+|        ``domain_error(join_tree,JoinTree)``
 
 
 ------------
@@ -168,6 +210,12 @@ Returns canonical directed or undirected separator descriptors.
 | **Mode and number of proofs:**
 |    ``separators(+join_tree,-list(compound))`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``JoinTree`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``JoinTree`` is malformed:
+|        ``domain_error(join_tree,JoinTree)``
+
 
 ------------
 
@@ -186,6 +234,14 @@ Runs functional collect/distribute message passing using default options.
 |    ``calibrate(JoinTree,Calibrated)``
 | **Mode and number of proofs:**
 |    ``calibrate(+join_tree,-join_tree)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``JoinTree`` or a valuation is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``JoinTree`` is malformed:
+|        ``domain_error(join_tree,JoinTree)``
+|    A local valuation operation fails:
+|        ``domain_error(valuation,Valuation)``
 
 
 ------------
@@ -206,6 +262,18 @@ Calibrates a join tree using the given rule and numeric options.
 | **Mode and number of proofs:**
 |    ``calibrate(+join_tree,-join_tree,+list(compound))`` - ``one_or_error``
 
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is not a list:
+|        ``type_error(list,Options)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    The tree is malformed:
+|        ``domain_error(join_tree,JoinTree)``
+|    An option or local valuation/message is invalid:
+|        ``domain_error(option,Option)``
+
 
 ------------
 
@@ -224,6 +292,14 @@ Returns the exact calibrated marginal on a covered scope.
 |    ``query(JoinTree,Scope,Marginal)``
 | **Mode and number of proofs:**
 |    ``query(+join_tree,+list(atom),-valuation)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Scope`` is not a list:
+|        ``type_error(list,Scope)``
+|    The scope is uncovered, empty, or duplicated, or finalization detects total conflict:
+|        ``domain_error(query_scope,Scope)``
 
 
 ------------
@@ -244,6 +320,20 @@ Returns a calibrated marginal using finalization and approximation options.
 | **Mode and number of proofs:**
 |    ``query(+join_tree,+list(atom),-valuation,+list(compound))`` - ``one_or_error``
 
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Scope`` or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    The scope is uncovered or malformed:
+|        ``domain_error(query_scope,Scope)``
+|    The final rule is unsupported:
+|        ``domain_error(final_rule,Rule)``
+|    The non-conflicting marginal mass is zero within tolerance:
+|        ``domain_error(total_valuation_conflict,Mass)``
+
 
 ------------
 
@@ -262,6 +352,12 @@ Returns immutable structural and message-growth diagnostics.
 |    ``diagnostics(JoinTree,Diagnostics)``
 | **Mode and number of proofs:**
 |    ``diagnostics(+join_tree,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``JoinTree`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``JoinTree`` is malformed:
+|        ``domain_error(join_tree,JoinTree)``
 
 
 ------------

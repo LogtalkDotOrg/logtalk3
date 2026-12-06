@@ -26,7 +26,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-25,
+		date is 2026-12-05,
 		comment is 'Weighted model counting using external Ganak and SharpSAT-TD CLI counters or a reference counter written in Logtalk, CNF source generation, and collected result inspection.'
 	]).
 
@@ -92,7 +92,8 @@
 	external_result(Solver, Options, Codes, SourceMap, Variables, Context, Result) :-
 		default_executable(Solver, DefaultExecutable),
 		^^option(executable(Command), Options, executable(DefaultExecutable)),
-		(	file_exists(Command) ->
+		(	has_directory(Command),
+			file_exists(Command) ->
 			absolute_file_name(Command, Executable)
 		;	resolve_command_path(Command, Executable) ->
 			true
@@ -111,6 +112,14 @@
 			error(Formal, _),
 			throw(error(wmc_solver_error(Formal, NormalizedStatus, Diagnostics, SourceMap), Context))
 		).
+
+	% bare command names are only resolved using the system path
+	has_directory(Command) :-
+		atom_codes(Command, Codes),
+		(	member(0'/, Codes)
+		;	member(0'\\, Codes)
+		),
+		!.
 
 	% Ganak: --mode 0 counts, --mode 1 computes exact rational weighted counts
 	solver_command(ganak, Executable, Weighted, _, Executable, ['--mode', Mode]) :-
@@ -305,7 +314,18 @@
 		findall(Pair, (member(Line, Lines), marker_pair(Line, Pair)), Pairs),
 		(	Pairs == [] ->
 			Variables = none
-		;	Variables = Pairs
+		;	check_markers(Pairs, [], []),
+			Variables = Pairs
+		).
+
+	% a variable term or a variable number can only be declared once
+	check_markers([], _, _).
+	check_markers([Term-Number| Pairs], Terms, Numbers) :-
+		(	(	member(Seen, Terms), Seen == Term
+			;	member(Number, Numbers)
+			) ->
+			domain_error(wmc_variable_marker, Term-Number)
+		;	check_markers(Pairs, [Term| Terms], [Number| Numbers])
 		).
 
 	split_lines(Codes, Lines) :-
@@ -326,7 +346,10 @@
 		!,
 		catch(
 			(	number_codes(Number, NumberCodes),
-				read_term_from_codes(TermCodes, Term, [])
+				integer(Number),
+				Number > 0,
+				read_term_from_codes(TermCodes, Term, []),
+				ground(Term)
 			),
 			_,
 			fail

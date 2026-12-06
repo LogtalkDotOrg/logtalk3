@@ -24,19 +24,20 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-05,
 		comment is 'Reference weighted model counter written in Logtalk (no external solver required): DPLL with unit propagation, connected component decomposition, and free variable handling over DIMACS CNF source with Model Counting Competition weights. Intended for small problems and as an oracle for testing; use an external counter for larger problems.'
 	]).
 
 	:- public(count/2).
 	:- mode(count(+list(code), -number), one_or_error).
 	:- info(count/2, [
-		comment is 'Computes the weighted model count of CNF source (optional ``p cnf`` header, ``c p weight`` lines, and clauses). Integer counts are exact when they fit the backend; larger counts are approximated as floats. Weights default to 1.',
+		comment is 'Computes the weighted model count of CNF source (optional ``p cnf`` header, ``c p weight`` lines, and clauses). Integer counts are exact when they fit the backend; larger counts are approximated as floats. Weights default to 1, except that when only the weight of one literal of a variable is given the weight of the other literal is its complement (``1-Weight``), as in the Model Counting Competition format.',
 		argnames is ['Codes', 'Count'],
 		exceptions is [
 			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Codes`` is neither a partial list nor a list of character codes' - type_error(codes, 'Codes'),
-			'The source is not valid CNF source' - domain_error(wmc_source, 'Line')
+			'The source is not valid CNF source' - domain_error(wmc_source, 'Line'),
+			'The weighted count is negative (possible when only one weight of a variable is given and it is greater than one)' - domain_error(wmc_count, 'Count')
 		]
 	]).
 
@@ -62,7 +63,11 @@
 		validate_header(Header, Clauses, MaxVariable, Variables),
 		weights_dictionary(Variables, Weights0, Weights),
 		variable_list(Variables, VariableList),
-		count(Clauses, VariableList, Weights, Count).
+		count(Clauses, VariableList, Weights, Count0),
+		(	Count0 < 0 ->
+			domain_error(wmc_count, Count0)
+		;	Count is abs(Count0)
+		).
 
 	% parsing
 
@@ -108,9 +113,11 @@
 	weight_words([[0'c], [0'p], [0'w, 0'e, 0'i, 0'g, 0'h, 0't], LiteralWord, WeightText, [0'0]], Literal, Weight) :-
 		integer_codes(LiteralWord, Literal),
 		Literal =\= 0,
-		wmc_output::parse_number(WeightText, Weight),
-		Weight >= 0,
-		nonnegative_weight_text(WeightText).
+		wmc_output::parse_number(WeightText, Weight0),
+		Weight0 >= 0,
+		nonnegative_weight_text(WeightText),
+		% avoid negative zero
+		Weight is abs(Weight0).
 
 	nonnegative_weight_text([0'-| Codes]) :-
 		!,
@@ -240,18 +247,25 @@
 		(	Variable > VariableCount ->
 			Pairs = []
 		;	Negated is -Variable,
-			(	member(Variable-Positive, Weights) ->
-				true
-			;	Positive = 1
-			),
-			(	member(Negated-Negative, Weights) ->
-				true
-			;	Negative = 1
-			),
+			(	member(Variable-Positive0, Weights) -> true ; Positive0 = none ),
+			(	member(Negated-Negative0, Weights) -> true ; Negative0 = none ),
+			complete_weights(Positive0, Negative0, Positive, Negative),
 			Pairs = [Variable-weights(Positive, Negative)| Pairs1],
 			Next is Variable + 1,
 			weight_pairs(Next, VariableCount, Weights, Pairs1)
 		).
+
+	% as in the Model Counting Competition format, when only the weight of one of the
+	% literals of a variable is given, the weight of the other literal is its complement
+	complete_weights(none, none, 1, 1) :-
+		!.
+	complete_weights(Positive, none, Positive, Negative) :-
+		!,
+		wmc_program::complement(Positive, Negative).
+	complete_weights(none, Negative, Positive, Negative) :-
+		!,
+		wmc_program::complement(Negative, Positive).
+	complete_weights(Positive, Negative, Positive, Negative).
 
 	variable_list(VariableCount, Variables) :-
 		variable_list(1, VariableCount, Variables).
@@ -419,17 +433,20 @@
 		(	integer(A), integer(B),
 			current_prolog_flag(bounded, true),
 			current_prolog_flag(max_integer, Maximum),
-			A > Maximum - B ->
+			current_prolog_flag(min_integer, Minimum),
+			(	B > 0, A > Maximum - B
+			;	B < 0, A < Minimum - B
+			) ->
 			Sum is A * 1.0 + B
 		;	Sum is A + B
 		),
 		wmc_output::check_finite(Sum).
 
 	count_product(A, B, Product) :-
-		(	integer(A), integer(B), A > 0,
+		(	integer(A), integer(B), A =\= 0,
 			current_prolog_flag(bounded, true),
 			current_prolog_flag(max_integer, Maximum),
-			B > Maximum // A ->
+			abs(B) > Maximum // abs(A) ->
 			Product is A * 1.0 * B
 		;	Product is A * B
 		),

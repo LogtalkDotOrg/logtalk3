@@ -11,7 +11,7 @@
 Protocol for opaque multi-variable Dempster-Shafer valuations.
 
 | **Availability:** 
-|    ``logtalk_load(dempster_shafer_protocols(loader))``
+|    ``logtalk_load(dempster_shafer_valuation_networks(loader))``
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
@@ -54,6 +54,16 @@ Constructs a valuation from a scope, variable domains, and ``Constraint-Mass`` f
 | **Mode and number of proofs:**
 |    ``valuation_new(+list(atom),+list(pair),+list(pair),-valuation)`` - ``one_or_error``
 
+| **Exceptions:**
+|    An input or contained term is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Scope``, ``Domains``, or ``FocalConstraints`` is not a list:
+|        ``type_error(list,List)``
+|    A scope variable, domain, constraint, or mass is outside its documented domain:
+|        ``domain_error(valuation,Term)``
+|    Declared and observed scope/domain sizes are inconsistent:
+|        ``consistency_error(valuation_domains,Expected,Actual)``
+
 
 ------------
 
@@ -72,6 +82,22 @@ Constructs a valuation using the given options.
 |    ``valuation_new(Scope,Domains,FocalConstraints,Valuation,Options)``
 | **Mode and number of proofs:**
 |    ``valuation_new(+list(atom),+list(pair),+list(pair),-valuation,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Scope``, ``Domains``, ``FocalConstraints``, or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    A scope variable is not an atom:
+|        ``type_error(atom,Variable)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    A scope, domain, constraint, or mass is invalid:
+|        ``domain_error(valuation,Term)``
+|    The focal masses do not sum to one within tolerance:
+|        ``domain_error(mass_sum,Total)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -92,6 +118,12 @@ Checks a valuation and throws an exception when it is malformed.
 | **Mode and number of proofs:**
 |    ``check_valuation(@valuation)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Valuation`` is a variable:
+|        ``instantiation_error``
+|    ``Valuation`` is not a valid opaque valuation term:
+|        ``domain_error(valuation,Valuation)``
+
 
 ------------
 
@@ -110,6 +142,18 @@ Checks a valuation using the given options.
 |    ``check_valuation(Valuation,Options)``
 | **Mode and number of proofs:**
 |    ``check_valuation(@valuation,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is not a list:
+|        ``type_error(list,Options)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    The valuation is malformed:
+|        ``domain_error(valuation,Valuation)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -168,6 +212,12 @@ Returns the canonical valuation scope.
 | **Mode and number of proofs:**
 |    ``scope(+valuation,-list(atom))`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Valuation`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Valuation`` is malformed:
+|        ``domain_error(valuation,Valuation)``
+
 
 ------------
 
@@ -186,6 +236,12 @@ Returns the canonical variable-domain pairs.
 |    ``domains(Valuation,Domains)``
 | **Mode and number of proofs:**
 |    ``domains(+valuation,-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Valuation`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Valuation`` is malformed:
+|        ``domain_error(valuation,Valuation)``
 
 
 ------------
@@ -206,6 +262,12 @@ Returns the canonical ``Constraint-Mass`` pairs without expanding their Cartesia
 | **Mode and number of proofs:**
 |    ``focal_constraints(+valuation,-list(pair))`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Valuation`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Valuation`` is malformed:
+|        ``domain_error(valuation,Valuation)``
+
 
 ------------
 
@@ -224,6 +286,14 @@ Returns the mass of a canonical product constraint, or zero when it is not focal
 |    ``mass(Valuation,Constraint,Mass)``
 | **Mode and number of proofs:**
 |    ``mass(+valuation,+list(pair),-number)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Valuation`` or ``Constraint`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Constraint`` is not valid for the valuation scope/domain:
+|        ``domain_error(valuation_constraint,Constraint)``
+|    ``Valuation`` is malformed:
+|        ``domain_error(valuation,Valuation)``
 
 
 ------------
@@ -244,6 +314,14 @@ Expands a bounded local valuation into an ordinary mass function using ground as
 | **Mode and number of proofs:**
 |    ``valuation_to_mass_function(+valuation,-mass_function)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Valuation`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Valuation`` is malformed:
+|        ``domain_error(valuation,Valuation)``
+|    The local assignment expansion exceeds its configured bound:
+|        ``domain_error(maximum_local_assignments,Count)``
+
 
 ------------
 
@@ -262,6 +340,16 @@ Expands a bounded valuation using the given options.
 |    ``valuation_to_mass_function(Valuation,MassFunction,Options)``
 | **Mode and number of proofs:**
 |    ``valuation_to_mass_function(+valuation,-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is malformed or unsupported:
+|        ``domain_error(option,Option)``
+|    The valuation is invalid:
+|        ``domain_error(valuation,Valuation)``
+|    The local expansion exceeds its configured bound:
+|        ``domain_error(maximum_local_assignments,Count)``
 
 
 ------------
@@ -282,6 +370,18 @@ Imports an ordinary assignment-frame mass function into a valuation with the sup
 | **Mode and number of proofs:**
 |    ``mass_function_to_valuation(+mass_function,+list(atom),+list(pair),-valuation)`` - ``one_or_error``
 
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Scope`` or ``Domains`` is not a list:
+|        ``type_error(list,List)``
+|    A scope variable is not an atom:
+|        ``type_error(atom,Variable)``
+|    The mass function is malformed:
+|        ``domain_error(mass_function,MassFunction)``
+|    The mass frame is inconsistent with the scope/domains or a focal set is not a Cartesian product:
+|        ``domain_error(non_product_focal_set,FocalSet)``
+
 
 ------------
 
@@ -300,6 +400,20 @@ Imports an ordinary mass function using the given options.
 |    ``mass_function_to_valuation(MassFunction,Scope,Domains,Valuation,Options)``
 | **Mode and number of proofs:**
 |    ``mass_function_to_valuation(+mass_function,+list(atom),+list(pair),-valuation,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Scope``, ``Domains``, or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    The mass function or assignment frame is invalid:
+|        ``domain_error(mass_function,MassFunction)``
+|    A focal set is not an exact Cartesian product:
+|        ``domain_error(non_product_focal_set,FocalSet)``
+|    The local expansion exceeds its configured bound:
+|        ``domain_error(maximum_local_assignments,Count)``
 
 
 ------------

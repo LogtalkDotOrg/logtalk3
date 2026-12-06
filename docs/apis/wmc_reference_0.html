@@ -504,7 +504,7 @@
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
 <div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-04</div>
+<div class="line"><strong>Date:</strong> 2026-12-05</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -519,6 +519,7 @@
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
 <div class="line"><a class="reference internal" href="wmc_output_0.html#wmc-output-0"><span class="std std-ref">wmc_output</span></a></div>
+<div class="line"><a class="reference internal" href="wmc_program_0.html#wmc-program-0"><span class="std std-ref">wmc_program</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -549,7 +550,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="count-2">
 <span id="wmc-reference-0-count-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">count/2</span></code></a><a class="headerlink" href="#count-2" title="Link to this heading"></a></h3>
-<p>Computes the weighted model count of CNF source (optional <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">cnf</span></code> header, <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">p</span> <span class="pre">weight</span></code> lines, and clauses). Integer counts are exact when they fit the backend; larger counts are approximated as floats. Weights default to 1.</p>
+<p>Computes the weighted model count of CNF source (optional <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">cnf</span></code> header, <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">p</span> <span class="pre">weight</span></code> lines, and clauses). Integer counts are exact when they fit the backend; larger counts are approximated as floats. Weights default to 1, except that when only the weight of one literal of a variable is given the weight of the other literal is its complement (<code class="docutils literal notranslate"><span class="pre">1-Weight</span></code>), as in the Model Counting Competition format.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -580,6 +581,10 @@
 <div class="line">The source is not valid CNF source:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(wmc_source,Line)</span></code></div>
+</div>
+<div class="line">The weighted count is negative (possible when only one weight of a variable is given and it is greater than one):</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(wmc_count,Count)</span></code></div>
 </div>
 </div>
 </div>

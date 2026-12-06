@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-24,
+		date is 2026-12-05,
 		comment is 'Unit tests for the "wmc" library.'
 	]).
 
@@ -34,7 +34,7 @@
 	]).
 
 	:- uses(list, [
-		memberchk/2, length/2, subtract/3, append/3
+		append/3, length/2, member/2, memberchk/2, subtract/3
 	]).
 
 	:- uses(numberlist, [
@@ -253,6 +253,9 @@
 		assertion(close(Count, 2.6)).
 
 	test(wmc_reference_weights_default_to_one, deterministic(Count == 4)) :-
+		count_atom('p cnf 2 0\nc p weight 1 1 0\nc p weight -1 1 0\n', Count).
+
+	test(wmc_reference_weights_default_to_complement, deterministic(Count == 2)) :-
 		count_atom('p cnf 2 0\nc p weight 1 1 0\n', Count).
 
 	test(wmc_reference_malformed_line, error(domain_error(wmc_source, foo))) :-
@@ -573,6 +576,192 @@
 		subtract(Chars, ['\r'], Normalized),
 		atom_chars(Output, Normalized),
 		assertion(Output == 'p cnf 1 1\n1 0\n').
+
+	% statement validation tests
+
+	test(wmc_program_false_in_disjunction, error(domain_error(wmc_statement, (p ; false)))) :-
+		wmc_program::serialize([(p ; false)], _).
+
+	test(wmc_program_weight_in_disjunction, error(domain_error(wmc_statement, (p ; weight(q, 1))))) :-
+		wmc_program::serialize([(p ; weight(q, 1))], _).
+
+	test(wmc_program_comment_in_disjunction, error(domain_error(wmc_statement, (comment(q) ; p)))) :-
+		wmc_program::serialize([(comment(q) ; p)], _).
+
+	test(wmc_program_reserved_weight_literal, error(domain_error(wmc_statement, weight(false, 1)))) :-
+		wmc_program::serialize([weight(false, 1)], _).
+
+	test(wmc_program_reserved_probability_term, error(domain_error(wmc_statement, probability(raw(x), 0.5)))) :-
+		wmc_program::serialize([probability(raw(x), 0.5)], _).
+
+	test(wmc_program_reserved_wrapped_literal, deterministic(Atom == 'p cnf 2 1\n1 -2 0\n')) :-
+		wmc_program::serialize([(+weight(p, 1) ; -false)], Codes),
+		atom_codes(Atom, Codes).
+
+	test(wmc_program_raw_clause, error(domain_error(wmc_statement, raw('1 2 0')))) :-
+		wmc_program::serialize([raw('1 2 0')], _).
+
+	test(wmc_program_raw_negative_clause, error(domain_error(wmc_statement, raw('c ok\n-1 0')))) :-
+		wmc_program::serialize([raw('c ok\n-1 0')], _).
+
+	test(wmc_program_raw_header, error(domain_error(wmc_statement, raw('p cnf 1 1')))) :-
+		wmc_program::serialize([raw('p cnf 1 1')], _).
+
+	test(wmc_program_raw_weight, error(domain_error(wmc_statement, raw('  c  p weight 1 2 0')))) :-
+		wmc_program::serialize([raw('  c  p weight 1 2 0')], _).
+
+	test(wmc_program_raw_comment_lines, deterministic(Atom == 'p cnf 1 1\nc a\n\nc t wmc\n1 0\n')) :-
+		wmc_program::serialize([raw('c a\n\nc t wmc'), p], Codes),
+		atom_codes(Atom, Codes).
+
+	test(wmc_program_comment_weight_line, error(domain_error(wmc_statement, comment('p weight 1 5 0')))) :-
+		wmc_program::serialize([comment('p weight 1 5 0')], _).
+
+	test(wmc_program_comment_blank_weight_line, error(domain_error(wmc_statement, comment('  p')))) :-
+		wmc_program::serialize([comment('  p')], _).
+
+	test(wmc_program_comment_p_prefix, deterministic(Atom == 'p cnf 0 0\nc pending\n')) :-
+		wmc_program::serialize([comment(pending)], Codes),
+		atom_codes(Atom, Codes).
+
+	test(wmc_program_variables_reserved_in_disjunction, error(domain_error(wmc_statement, (p ; false)))) :-
+		wmc_program::variables([(p ; false)], _).
+
+	% probability complement tests
+
+	% the weights are the same numbers as when read back by the counter, independently of how the backend prints floats
+	test(wmc_program_probability_exact_complement, deterministic) :-
+		wmc_program::serialize([probability(p, 0.7)], Codes),
+		wmc_reference::count(Codes, Count),
+		assertion(close(Count, 1.0)),
+		wmc::solve(terms([probability(p, 0.7), +p]), Result),
+		wmc::value(Result, Value),
+		assertion(close(Value, 0.7)),
+		wmc::solve(terms([probability(p, 0.7), -p]), NegativeResult),
+		wmc::value(NegativeResult, NegativeValue),
+		assertion(close(NegativeValue, 0.3)).
+
+	test(wmc_program_complement_decimal, deterministic) :-
+		wmc_program::complement(0.001, Complement),
+		assertion(close(Complement, 0.999)).
+
+	test(wmc_program_complement_small, deterministic) :-
+		wmc_program::complement(0.1, Complement),
+		assertion(close(Complement, 0.9)).
+
+	test(wmc_program_complement_other, deterministic) :-
+		wmc_program::complement(5, Integer),
+		wmc_program::complement(1.0, Float),
+		assertion(Integer == -4),
+		assertion(close(Float, 0.0)).
+
+	% reference counter one-sided weight tests (Model Counting Competition semantics)
+
+	test(wmc_reference_one_sided_positive_weight, deterministic) :-
+		atom_codes('p cnf 2 1\nc p weight 1 0.25 0\n1 2 0\n', Codes),
+		wmc_reference::count(Codes, Count),
+		assertion(close(Count, 1.25)).
+
+	test(wmc_reference_one_sided_negative_weight, deterministic) :-
+		atom_codes('p cnf 2 1\nc p weight -1 0.25 0\n1 2 0\n', Codes),
+		wmc_reference::count(Codes, Count),
+		assertion(close(Count, 1.75)).
+
+	test(wmc_reference_one_sided_weight_above_one, deterministic(Count =:= 6)) :-
+		atom_codes('p cnf 2 1\nc p weight 1 5 0\n1 2 0\n', Codes),
+		wmc_reference::count(Codes, Count).
+
+	test(wmc_reference_negative_count, error(domain_error(wmc_count, -2))) :-
+		atom_codes('p cnf 1 1\nc p weight -1 3 0\n1 0\n', Codes),
+		wmc_reference::count(Codes, _).
+
+	test(wmc_reference_negative_zero_weight_sign, deterministic) :-
+		atom_codes('p cnf 1 1\nc p weight 1 -0.0 0\n1 0\n', Codes),
+		wmc_reference::count(Codes, Count),
+		number_codes(Count, CountCodes),
+		assertion(Count =:= 0),
+		assertion(CountCodes \== [0'-| _]).
+
+	test(wmc_solve_negative_zero_weight, deterministic) :-
+		atom_codes('p cnf 1 1\nc p weight 1 -0.0 0\n1 0\n', Codes),
+		wmc::solve(codes(Codes), Result),
+		Result = wmc_result(Status, Value, _),
+		assertion(Status == unsatisfiable),
+		number_codes(Value, ValueCodes),
+		assertion(ValueCodes \== [0'-| _]).
+
+	% output decoding tests
+
+	test(wmc_output_integer_fraction, deterministic) :-
+		atom_codes('s SATISFIABLE\nc s exact arb frac 11\n', Codes),
+		wmc_output::decode(ganak, Codes, exit(0), exit(0), [], [], none, Result),
+		Result = wmc_result(Status, Value, Properties),
+		assertion(Status == counted),
+		assertion(Value == 11),
+		assertion(memberchk(number_type(integer), Properties)),
+		assertion(memberchk(exact_fraction(11/1), Properties)).
+
+	test(wmc_output_underflow_is_counted, deterministic) :-
+		atom_codes('s SATISFIABLE\nc s exact arb frac 1/1', Prefix),
+		zeros(400, Zeros),
+		atom_codes('\n', NewLine),
+		append(Prefix, Zeros, Codes0),
+		append(Codes0, NewLine, Codes),
+		wmc_output::decode(ganak, Codes, exit(0), exit(0), [], [], none, Result),
+		Result = wmc_result(Status, Value, Properties),
+		assertion(Status == counted),
+		assertion(Value =:= 0),
+		assertion(memberchk(value_text(_), Properties)).
+
+	test(wmc_output_zero_fraction_is_unsatisfiable, deterministic) :-
+		atom_codes('s SATISFIABLE\nc s exact arb frac 0/5\n', Codes),
+		wmc_output::decode(ganak, Codes, exit(0), exit(0), [], [], none, Result),
+		Result = wmc_result(Status, _, _),
+		assertion(Status == unsatisfiable).
+
+	% executable resolution and variable marker tests
+
+	test(wmc_solve_bare_executable_not_shadowed_by_file, error(existence_error(command, logtalk_wmc_decoy)), [condition(\+ os::operating_system_type(windows)), setup(create_decoy), cleanup(delete_decoy)]) :-
+		wmc::solve(terms([p]), _, [solver(ganak), executable(logtalk_wmc_decoy)]).
+
+	test(wmc_solve_duplicate_variable_marker, error(domain_error(wmc_variable_marker, _))) :-
+		atom_codes('c v 1 a\nc v 1 b\np cnf 2 1\n1 2 0\n', Codes),
+		wmc::solve(codes(Codes), _).
+
+	test(wmc_solve_duplicate_variable_term_marker, error(domain_error(wmc_variable_marker, _))) :-
+		atom_codes('c v 1 a\nc v 2 a\np cnf 2 1\n1 2 0\n', Codes),
+		wmc::solve(codes(Codes), _).
+
+	test(wmc_solve_invalid_variable_markers_ignored, deterministic) :-
+		atom_codes('c v 1 f(X)\nc v 0 a\nc v -1 a\nc v 2 b\nc v x c\np cnf 2 1\n1 2 0\n', Codes),
+		wmc::solve(codes(Codes), Result),
+		once(wmc::result_property(Result, variables(Variables))),
+		assertion(Variables == [b-2]).
+
+	% solver tests comparing results with the reference counter
+
+	test(wmc_solve_one_sided_weights_ganak_matches_reference, deterministic, [condition(os::resolve_command_path(ganak, _))]) :-
+		forall(
+			member(Source, ['p cnf 2 1\nc p weight 1 5 0\n1 2 0\n', 'p cnf 2 1\nc p weight -2 0.25 0\n1 2 0\n']),
+			(	atom_codes(Source, Codes),
+				wmc::solve(codes(Codes), Reference, [solver(reference)]),
+				wmc::solve(codes(Codes), Ganak, [solver(ganak)]),
+				wmc::value(Reference, ReferenceValue),
+				wmc::value(Ganak, GanakValue),
+				assertion(close(ReferenceValue, GanakValue))
+			)
+		).
+
+	test(wmc_solve_underflow_ganak_counted, deterministic, [condition(os::resolve_command_path(ganak, _))]) :-
+		wmc::solve(terms([a, b, c, probability(a, 1.0e-200), probability(b, 1.0e-200), probability(c, 1.0e-200)]), Result, [solver(ganak)]),
+		Result = wmc_result(Status, _, Properties),
+		assertion(Status == counted),
+		assertion(memberchk(value_text(_), Properties)).
+
+	test(wmc_solve_probability_complement_ganak, deterministic, [condition(os::resolve_command_path(ganak, _))]) :-
+		wmc::solve(terms([probability(a, 0.7), -a]), Result, [solver(ganak)]),
+		wmc::value(Result, Value),
+		assertion(close(Value, 0.3)).
 
 	% solve/2-3 error handling tests (no solver required)
 
@@ -1223,5 +1412,21 @@
 		),
 		Count1 is Count - 1,
 		random_instances(Count1, Seed, Weighted, Options).
+
+	zeros(0, []) :-
+		!.
+	zeros(N, [0'0| Zeros]) :-
+		M is N - 1,
+		zeros(M, Zeros).
+
+	create_decoy :-
+		open('logtalk_wmc_decoy', write, Stream),
+		close(Stream).
+
+	delete_decoy :-
+		(	os::file_exists('logtalk_wmc_decoy') ->
+			os::delete_file('logtalk_wmc_decoy')
+		;	true
+		).
 
 :- end_object.

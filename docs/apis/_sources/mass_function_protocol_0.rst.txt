@@ -54,6 +54,18 @@ Constructs a closed-world mass function from a frame and a list of ``FocalSet-Ma
 | **Mode and number of proofs:**
 |    ``new(+list(ground),+list(pair),-mass_function)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Frame``, ``FocalElements``, or a contained term is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` or ``FocalElements`` is not a list:
+|        ``type_error(list,List)``
+|    The frame is empty or contains duplicate or non-ground hypotheses:
+|        ``domain_error(frame,Frame)``
+|    A focal element is malformed, outside the frame, or duplicated:
+|        ``domain_error(focal_element,FocalElement)``
+|    A mass is outside ``]0,1]`` or the focal masses do not sum to one within tolerance:
+|        ``domain_error(mass,Mass)``
+
 
 ------------
 
@@ -72,6 +84,18 @@ Constructs a mass function from a frame and a list of ``FocalSet-Mass`` pairs us
 |    ``new(Frame,FocalElements,MassFunction,Options)``
 | **Mode and number of proofs:**
 |    ``new(+list(ground),+list(pair),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame``, ``FocalElements``, or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    An option is malformed or unsupported:
+|        ``domain_error(option,Option)``
+|    The frame or focal-element representation is invalid:
+|        ``domain_error(mass_function,Term)``
+|    A mass is outside ``]0,1]`` or the sum check fails:
+|        ``domain_error(mass,Mass)``
 
 
 ------------
@@ -92,6 +116,14 @@ Constructs a vacuous mass function that assigns all mass to the frame.
 | **Mode and number of proofs:**
 |    ``vacuous(+list(ground),-mass_function)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Frame`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` is not a list:
+|        ``type_error(list,Frame)``
+|    ``Frame`` is empty or contains duplicate or non-ground hypotheses:
+|        ``domain_error(frame,Frame)``
+
 
 ------------
 
@@ -110,6 +142,16 @@ Constructs a vacuous mass function using the given options.
 |    ``vacuous(Frame,MassFunction,Options)``
 | **Mode and number of proofs:**
 |    ``vacuous(+list(ground),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    ``Frame`` is empty or invalid:
+|        ``domain_error(frame,Frame)``
+|    An option is malformed or unsupported:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -130,6 +172,18 @@ Constructs a simple-support mass function assigning ``Support`` to the given foc
 | **Mode and number of proofs:**
 |    ``simple_support(+list(ground),+number,+list(ground),-mass_function)`` - ``one_or_error``
 
+| **Exceptions:**
+|    An input is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``FocalSet`` or ``Frame`` is not a list:
+|        ``type_error(list,List)``
+|    ``Support`` is not numeric:
+|        ``type_error(number,Support)``
+|    ``FocalSet`` is invalid or outside ``Frame``:
+|        ``domain_error(invalid_focal_set,Element)``
+|    ``Support`` is outside ``[0,1]``:
+|        ``domain_error(mass,Support)``
+
 
 ------------
 
@@ -148,6 +202,24 @@ Constructs a simple-support mass function using the given options.
 |    ``simple_support(FocalSet,Support,Frame,MassFunction,Options)``
 | **Mode and number of proofs:**
 |    ``simple_support(+list(ground),+number,+list(ground),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``FocalSet`` or ``Frame`` is not a list:
+|        ``type_error(list,List)``
+|    ``Support`` is not numeric:
+|        ``type_error(number,Support)``
+|    ``Options`` is not a list:
+|        ``type_error(list,Options)``
+|    An element of ``Options`` is not compound:
+|        ``type_error(compound,Option)``
+|    ``FocalSet`` is invalid or outside ``Frame``:
+|        ``domain_error(invalid_focal_set,Element)``
+|    ``Support`` is outside ``[0,1]``:
+|        ``domain_error(mass,Support)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -168,6 +240,18 @@ Constructs a Bayesian mass function from ``Hypothesis-Mass`` pairs using default
 | **Mode and number of proofs:**
 |    ``bayesian(+list(pair),-mass_function)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Probabilities`` or a contained value is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Probabilities`` is not a list:
+|        ``type_error(list,Probabilities)``
+|    An entry is not a ``Hypothesis-Mass`` pair:
+|        ``type_error(pair,Pair)``
+|    A mass is not numeric:
+|        ``type_error(number,Mass)``
+|    A probability is invalid, a hypothesis is duplicated, or the masses do not sum to one:
+|        ``domain_error(probability,Term)``
+
 
 ------------
 
@@ -186,6 +270,20 @@ Constructs a Bayesian mass function from ``Hypothesis-Mass`` pairs using the giv
 |    ``bayesian(Probabilities,MassFunction,Options)``
 | **Mode and number of proofs:**
 |    ``bayesian(+list(pair),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Probabilities`` or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    An entry is not a pair or option is not compound:
+|        ``type_error(compound,Term)``
+|    A probability is outside ``]0,1]`` or a mass sum is invalid:
+|        ``domain_error(mass,Mass)``
+|    A hypothesis is duplicated:
+|        ``domain_error(duplicate_frame_element,Hypothesis)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -206,6 +304,14 @@ Constructs a mass function assigning all mass to a singleton hypothesis.
 | **Mode and number of proofs:**
 |    ``categorical(+ground,+list(ground),-mass_function)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Hypothesis`` or ``Frame`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` is not a list:
+|        ``type_error(list,Frame)``
+|    The frame is invalid or ``Hypothesis`` is not in it:
+|        ``domain_error(frame_element,Hypothesis)``
+
 
 ------------
 
@@ -224,6 +330,18 @@ Constructs a categorical mass function using the given options.
 |    ``categorical(Hypothesis,Frame,MassFunction,Options)``
 | **Mode and number of proofs:**
 |    ``categorical(+ground,+list(ground),-mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Frame`` or ``Options`` is not a list:
+|        ``type_error(list,List)``
+|    The frame is empty or malformed:
+|        ``domain_error(frame,Frame)``
+|    ``Hypothesis`` is not in the frame:
+|        ``domain_error(frame_element,Hypothesis)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -244,6 +362,12 @@ Checks that a term is a valid mass function and throws an exception otherwise.
 | **Mode and number of proofs:**
 |    ``check_mass_function(@mass_function)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``MassFunction`` is a variable:
+|        ``instantiation_error``
+|    ``MassFunction`` is not a valid opaque mass-function term:
+|        ``domain_error(mass_function,MassFunction)``
+
 
 ------------
 
@@ -262,6 +386,18 @@ Checks that a term is a valid mass function using the given options.
 |    ``check_mass_function(MassFunction,Options)``
 | **Mode and number of proofs:**
 |    ``check_mass_function(@mass_function,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Options`` is not a list:
+|        ``type_error(list,Options)``
+|    An option is not compound:
+|        ``type_error(compound,Option)``
+|    ``MassFunction`` is malformed:
+|        ``domain_error(mass_function,MassFunction)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -320,6 +456,12 @@ Returns the canonical frame of discernment.
 | **Mode and number of proofs:**
 |    ``frame(+mass_function,-list(ground))`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed:
+|        ``domain_error(mass_function,MassFunction)``
+
 
 ------------
 
@@ -338,6 +480,12 @@ Returns the canonical sorted list of ``FocalSet-Mass`` pairs.
 |    ``focal_elements(MassFunction,FocalElements)``
 | **Mode and number of proofs:**
 |    ``focal_elements(+mass_function,-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed:
+|        ``domain_error(mass_function,MassFunction)``
 
 
 ------------
@@ -358,6 +506,14 @@ Returns the mass of a subset, or zero when the subset is not a focal element.
 | **Mode and number of proofs:**
 |    ``mass(+mass_function,+list(ground),-number)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``MassFunction`` or ``Subset`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``Subset`` is not a list or ``MassFunction`` is malformed:
+|        ``type_error(list,Subset)``
+|    ``Subset`` contains an element outside the frame:
+|        ``domain_error(invalid_subset,Element)``
+
 
 ------------
 
@@ -377,6 +533,12 @@ Returns ``closed`` or ``open``, identifying whether the mass is closed-world or 
 | **Mode and number of proofs:**
 |    ``world(+mass_function,-atomic)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed:
+|        ``domain_error(mass_function,MassFunction)``
+
 
 ------------
 
@@ -395,6 +557,12 @@ Returns the effective options recorded when the mass function was constructed.
 |    ``options(MassFunction,Options)``
 | **Mode and number of proofs:**
 |    ``options(+mass_function,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``MassFunction`` is insufficiently instantiated:
+|        ``instantiation_error``
+|    ``MassFunction`` is malformed:
+|        ``domain_error(mass_function,MassFunction)``
 
 
 ------------

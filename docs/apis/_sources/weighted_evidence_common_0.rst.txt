@@ -59,9 +59,19 @@ Computes one normalized source weight for every evidence term.
 |    ``static``
 
 | **Template:**
-|    ``source_weights(MassFunctions,Options,Weights)``
+|    ``source_weights(MassFunctions,Weights,Options)``
 | **Mode and number of proofs:**
-|    ``source_weights(+list(mass_function),+list(compound),-list(number))`` - ``one_or_error``
+|    ``source_weights(+list(mass_function),-list(number),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    An input or option is insufficiently instantiated:
+|        ``instantiation_error``
+|    The source list is empty:
+|        ``domain_error(non_empty_list,MassFunctions)``
+|    An option is unsupported:
+|        ``domain_error(option,Option)``
+|    An evidence-distance computation fails for incompatible mass functions:
+|        ``consistency_error(mass_function_frame,Frame1,Frame2)``
 
 
 ------------

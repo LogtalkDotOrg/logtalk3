@@ -496,7 +496,8 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#library-dempster-shafer-classifiers"><code class="docutils literal notranslate"><span class="pre">library/dempster_shafer_classifiers/</span></code></a><ul>
-<li><a class="reference internal" href="evidential_classifier_0.html">evidential_classifier</a></li>
+<li><a class="reference internal" href="evidential_classifier_protocol_0.html">evidential_classifier_protocol</a></li>
+<li><a class="reference internal" href="evidential_knn_classifier_0.html">evidential_knn_classifier</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#library-dempster-shafer-protocols"><code class="docutils literal notranslate"><span class="pre">library/dempster_shafer_protocols/</span></code></a><ul>
@@ -505,21 +506,23 @@
 <li><a class="reference internal" href="decision_rule_common_0.html">decision_rule_common</a></li>
 <li><a class="reference internal" href="decision_rule_protocol_0.html">decision_rule_protocol</a></li>
 <li><a class="reference internal" href="evidence_distance_protocol_0.html">evidence_distance_protocol</a></li>
-<li><a class="reference internal" href="evidential_classifier_protocol_0.html">evidential_classifier_protocol</a></li>
-<li><a class="reference internal" href="join_tree_protocol_0.html">join_tree_protocol</a></li>
 <li><a class="reference internal" href="mass_function_protocol_0.html">mass_function_protocol</a></li>
 <li><a class="reference internal" href="partial_decision_rule_protocol_0.html">partial_decision_rule_protocol</a></li>
-<li><a class="reference internal" href="valuation_combination_protocol_0.html">valuation_combination_protocol</a></li>
-<li><a class="reference internal" href="valuation_protocol_0.html">valuation_protocol</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#library-dempster-shafer-symbolic-adapters"><code class="docutils literal notranslate"><span class="pre">library/dempster_shafer_symbolic_adapters/</span></code></a><ul>
-<li><a class="reference internal" href="dempster_shafer_adapters_0.html">dempster_shafer_adapters</a></li>
+<li><a class="reference internal" href="dempster_shafer_atms_adapter_0.html">dempster_shafer_atms_adapter</a></li>
+<li><a class="reference internal" href="dempster_shafer_problog_adapter_0.html">dempster_shafer_problog_adapter</a></li>
+<li><a class="reference internal" href="dempster_shafer_sat_adapter_0.html">dempster_shafer_sat_adapter</a></li>
+<li><a class="reference internal" href="dempster_shafer_wmc_adapter_0.html">dempster_shafer_wmc_adapter</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#library-dempster-shafer-valuation-networks"><code class="docutils literal notranslate"><span class="pre">library/dempster_shafer_valuation_networks/</span></code></a><ul>
 <li><a class="reference internal" href="dempster_shafer_join_tree_0.html">dempster_shafer_join_tree</a></li>
 <li><a class="reference internal" href="dempster_shafer_valuation_0.html">dempster_shafer_valuation</a></li>
+<li><a class="reference internal" href="join_tree_protocol_0.html">join_tree_protocol</a></li>
+<li><a class="reference internal" href="valuation_combination_protocol_0.html">valuation_combination_protocol</a></li>
+<li><a class="reference internal" href="valuation_protocol_0.html">valuation_protocol</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#library-dependents"><code class="docutils literal notranslate"><span class="pre">library/dependents/</span></code></a><ul>
@@ -3358,7 +3361,8 @@
 <h2><code class="docutils literal notranslate"><span class="pre">library/dempster_shafer_classifiers/</span></code><a class="headerlink" href="#library-dempster-shafer-classifiers" title="Link to this heading"></a></h2>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="evidential_classifier_0.html">evidential_classifier</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evidential_classifier_protocol_0.html">evidential_classifier_protocol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evidential_knn_classifier_0.html">evidential_knn_classifier</a></li>
 </ul>
 </div>
 </section>
@@ -3371,12 +3375,8 @@
 <li class="toctree-l1"><a class="reference internal" href="decision_rule_common_0.html">decision_rule_common</a></li>
 <li class="toctree-l1"><a class="reference internal" href="decision_rule_protocol_0.html">decision_rule_protocol</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evidence_distance_protocol_0.html">evidence_distance_protocol</a></li>
-<li class="toctree-l1"><a class="reference internal" href="evidential_classifier_protocol_0.html">evidential_classifier_protocol</a></li>
-<li class="toctree-l1"><a class="reference internal" href="join_tree_protocol_0.html">join_tree_protocol</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mass_function_protocol_0.html">mass_function_protocol</a></li>
 <li class="toctree-l1"><a class="reference internal" href="partial_decision_rule_protocol_0.html">partial_decision_rule_protocol</a></li>
-<li class="toctree-l1"><a class="reference internal" href="valuation_combination_protocol_0.html">valuation_combination_protocol</a></li>
-<li class="toctree-l1"><a class="reference internal" href="valuation_protocol_0.html">valuation_protocol</a></li>
 </ul>
 </div>
 </section>
@@ -3384,7 +3384,10 @@
 <h2><code class="docutils literal notranslate"><span class="pre">library/dempster_shafer_symbolic_adapters/</span></code><a class="headerlink" href="#library-dempster-shafer-symbolic-adapters" title="Link to this heading"></a></h2>
 <div class="toctree-wrapper compound">
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="dempster_shafer_adapters_0.html">dempster_shafer_adapters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dempster_shafer_atms_adapter_0.html">dempster_shafer_atms_adapter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dempster_shafer_problog_adapter_0.html">dempster_shafer_problog_adapter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dempster_shafer_sat_adapter_0.html">dempster_shafer_sat_adapter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dempster_shafer_wmc_adapter_0.html">dempster_shafer_wmc_adapter</a></li>
 </ul>
 </div>
 </section>
@@ -3394,6 +3397,9 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="dempster_shafer_join_tree_0.html">dempster_shafer_join_tree</a></li>
 <li class="toctree-l1"><a class="reference internal" href="dempster_shafer_valuation_0.html">dempster_shafer_valuation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="join_tree_protocol_0.html">join_tree_protocol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="valuation_combination_protocol_0.html">valuation_combination_protocol</a></li>
+<li class="toctree-l1"><a class="reference internal" href="valuation_protocol_0.html">valuation_protocol</a></li>
 </ul>
 </div>
 </section>
