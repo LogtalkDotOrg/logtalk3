@@ -3056,6 +3056,20 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`iqr_anomaly_detector <iqr_anomaly_detector_0>`
 
+``library/iri/``
+----------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      iri(Representation) <iri_1>
+
+.. only:: latex
+
+   * :doc:`iri(Representation) <iri_1>`
+
 ``library/iso_13616/``
 ----------------------
 

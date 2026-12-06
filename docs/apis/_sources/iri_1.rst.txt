@@ -1,0 +1,290 @@
+.. index:: single: iri(Representation)
+.. _iri/1:
+
+.. rst-class:: right
+
+**object**
+
+``iri(Representation)``
+=======================
+
+* ``Representation`` - IRI and its components representation. Valid values are ``atom``, ``codes``, and ``chars``.
+
+
+Internationalized Resource Identifier (IRI) validating, parsing, generating, resolving, relativizing, and converting predicates following the RFC 3987 grammar and RFC 3986 nomenclature. Unlike the ``url`` library, no predicate (except ``normalize/2`` and ``equivalent/2``) ever normalizes its arguments: IRIs are compared and resolved by code points, as required by RDF.
+
+| **Availability:** 
+|    ``logtalk_load(iri(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`sequence_grammars <sequence_grammars/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: valid/1
+.. _iri/1::valid/1:
+
+``valid/1``
+^^^^^^^^^^^
+
+True iff the argument is a valid IRI as per RFC 3987 (i.e. a scheme followed by an hierarchical part and optional query and fragment components).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid(IRI)``
+| **Mode and number of proofs:**
+|    ``valid(++text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: valid_reference/1
+.. _iri/1::valid_reference/1:
+
+``valid_reference/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument is a valid IRI reference as per RFC 3987 (i.e. either an IRI or a relative reference, including the empty reference).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_reference(Reference)``
+| **Mode and number of proofs:**
+|    ``valid_reference(++text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: parse/2
+.. _iri/1::parse/2:
+
+``parse/2``
+^^^^^^^^^^^
+
+Parses an IRI into a list of its components: ``[scheme(Scheme), authority(Authority), path(Path), query(Query), fragment(Fragment)]``. The ``path/1`` component is always present (possibly empty). The ``authority/1``, ``query/1``, and ``fragment/1`` components are only present when defined in the IRI (e.g. ``query("")`` for an IRI ending in a question mark). Fails if the argument is not a valid IRI.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(IRI,Components)``
+| **Mode and number of proofs:**
+|    ``parse(++text,-list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: parse/3
+.. _iri/1::parse/3:
+
+``parse/3``
+^^^^^^^^^^^
+
+Parses an IRI reference into a list of its components (as in ``parse/2``) and classifies it as one of ``iri``, ``network_path``, ``absolute_path``, ``relative_path``, ``query``, ``fragment``, or ``empty``. Fails if the argument is not a valid IRI reference.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Reference,Components,Kind)``
+| **Mode and number of proofs:**
+|    ``parse(++text,-list(compound),-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: reference_kind/2
+.. _iri/1::reference_kind/2:
+
+``reference_kind/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Classifies a valid IRI reference as one of ``iri``, ``network_path``, ``absolute_path``, ``relative_path``, ``query``, ``fragment``, or ``empty``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``reference_kind(Reference,Kind)``
+| **Mode and number of proofs:**
+|    ``reference_kind(++text,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: generate/2
+.. _iri/1::generate/2:
+
+``generate/2``
+^^^^^^^^^^^^^^
+
+Generates an IRI reference from a list of components (using the same terms as ``parse/2``) following the RFC 3986 section 5.3 recomposition algorithm. No normalization is performed. Fails if the components do not generate a valid IRI reference that parses back into the same components.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate(Components,Reference)``
+| **Mode and number of proofs:**
+|    ``generate(++list(compound),-text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: resolve/3
+.. _iri/1::resolve/3:
+
+``resolve/3``
+^^^^^^^^^^^^^
+
+Resolves an IRI reference against a base IRI following the RFC 3986 section 5.2 algorithm (strict mode). The only normalization performed is the removal of dot segments from the resolved path; percent-encoded octets and non-ASCII characters are preserved. Any fragment in the base IRI is ignored. Fails if the base is not a valid IRI or the reference is not a valid IRI reference.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``resolve(Base,Reference,Resolved)``
+| **Mode and number of proofs:**
+|    ``resolve(++text,++text,-text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: relativize/3
+.. _iri/1::relativize/3:
+
+``relativize/3``
+^^^^^^^^^^^^^^^^
+
+Computes a (possibly empty) relative reference that resolves to the target IRI when resolved against the base IRI. The base and target must have the same scheme and authority. Tries, in order, a fragment-only reference, a query-only reference, a relative path reference, an absolute path reference, and a network path reference. Fails when no reference resolves to the target (e.g. when the target path contains dot segments).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``relativize(Base,Target,Relative)``
+| **Mode and number of proofs:**
+|    ``relativize(++text,++text,-text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: normalize/2
+.. _iri/1::normalize/2:
+
+``normalize/2``
+^^^^^^^^^^^^^^^
+
+Applies the RFC 3986 syntax-based normalization (case normalization of scheme and host using only ASCII letters, percent-encoding normalization, and dot segment removal) to an IRI reference. Percent-encoded octets are only decoded when they represent unreserved ASCII characters. No Unicode normalization, scheme-based normalization, or IDNA processing is performed. Dot segments are only removed from references with a scheme, an authority, or an absolute path. Fails if the argument is not a valid IRI reference.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``normalize(Reference,Normalized)``
+| **Mode and number of proofs:**
+|    ``normalize(++text,-text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: equivalent/2
+.. _iri/1::equivalent/2:
+
+``equivalent/2``
+^^^^^^^^^^^^^^^^
+
+True iff both arguments are valid IRI references that are identical after applying the ``normalize/2`` predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``equivalent(Reference1,Reference2)``
+| **Mode and number of proofs:**
+|    ``equivalent(++text,++text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: to_uri/2
+.. _iri/1::to_uri/2:
+
+``to_uri/2``
+^^^^^^^^^^^^
+
+Converts an IRI reference to a URI reference (RFC 3987 section 3.1) by percent-encoding, as UTF-8, all non-ASCII characters. Host names are percent-encoded instead of being converted using IDNA. The result is suitable for use with the ``url`` library. Fails if the argument is not a valid IRI reference.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``to_uri(IRI,URI)``
+| **Mode and number of proofs:**
+|    ``to_uri(++text,-text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: from_uri/2
+.. _iri/1::from_uri/2:
+
+``from_uri/2``
+^^^^^^^^^^^^^^
+
+Converts a URI reference to an IRI reference (RFC 3987 section 3.2) by decoding percent-encoded UTF-8 sequences that represent characters allowed in IRIs (``ucschar`` anywhere and ``iprivate`` only in the query component). All other percent-encoded octets are preserved. Fails if the argument is not a valid IRI reference.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``from_uri(URI,IRI)``
+| **Mode and number of proofs:**
+|    ``from_uri(++text,-text)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`url(Representation) <url/1>`
+

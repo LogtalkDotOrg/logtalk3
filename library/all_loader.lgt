@@ -296,6 +296,7 @@
 		souffle(loader),
 		wmc(loader),
 		tptp(loader),
+		iri(loader),
 		uri_template(loader),
 		url(loader),
 		sqids(loader),

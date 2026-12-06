@@ -180,6 +180,7 @@ directory in the ``NOTES.md`` file.
    intermittent_demand_forecasting
    intervals
    iqr_anomaly_detector
+   iri
    isolation_forest_anomaly_detector
    iso_13616
    iso_3166

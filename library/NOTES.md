@@ -61,7 +61,7 @@ Library groups
 	`lemmatization`, `n_grams`, `stemming`, `stop_words`, `text_normalization`, `text_vectorization`, and `tokenization`.
 - Web and HTTP APIs:
 	- High-level libraries:
-		`html`, `mime_types`, `uri_template`, `url`,
+		`html`, `iri`, `mime_types`, `uri_template`, `url`,
 		`http_client`, `http_server`, `http_sse`, `http_websocket`,
 		`gravatar`, `open_api`, `open_ai`, `open_id`, `rest`, and `s3`.
 	- Supporting libraries:

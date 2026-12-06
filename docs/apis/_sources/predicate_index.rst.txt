@@ -10179,11 +10179,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------------
 
    * :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::equivalent/2>`
+   * :ref:`iri(Representation) <iri/1::equivalent/2>`
    * :ref:`url(Representation) <url/1::equivalent/2>`
 
 .. only:: latex
 
-   * ``equivalent/2`` - :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::equivalent/2>`, :ref:`url(Representation) <url/1::equivalent/2>`
+   * ``equivalent/2`` - :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::equivalent/2>`, :ref:`iri(Representation) <iri/1::equivalent/2>`, :ref:`url(Representation) <url/1::equivalent/2>`
 
 .. only:: not latex
 
@@ -12800,6 +12801,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``from_uri/2``
+   --------------
+
+   * :ref:`iri(Representation) <iri/1::from_uri/2>`
+
+.. only:: latex
+
+   * ``from_uri/2`` - :ref:`iri(Representation) <iri/1::from_uri/2>`
+
+.. only:: not latex
+
    ``from_uuid/3``
    ---------------
 
@@ -13015,6 +13027,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`html <html/0::generate/2>`
    * :ref:`http_websocket_frames <http_websocket_frames/0::generate/2>`
    * :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/2>`
+   * :ref:`iri(Representation) <iri/1::generate/2>`
    * :ref:`json_graph_protocol <json_graph_protocol/0::generate/2>`
    * :ref:`json_ld_protocol <json_ld_protocol/0::generate/2>`
    * :ref:`json_lines_protocol <json_lines_protocol/0::generate/2>`
@@ -13037,7 +13050,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``generate/2`` - :ref:`base32 <base32/0::generate/2>`, :ref:`base58 <base58/0::generate/2>`, :ref:`base64 <base64/0::generate/2>`, :ref:`base64url <base64url/0::generate/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::generate/2>`, :ref:`base85 <base85/0::generate/2>`, :ref:`bson(StringRepresentation) <bson/1::generate/2>`, :ref:`cbor(StringRepresentation) <cbor/1::generate/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::generate/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::generate/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::generate/2>`, :ref:`crontab(Representation) <crontab/1::generate/2>`, :ref:`geojson_protocol <geojson_protocol/0::generate/2>`, :ref:`gpx_protocol <gpx_protocol/0::generate/2>`, :ref:`html <html/0::generate/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::generate/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::generate/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::generate/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::generate/2>`, :ref:`json_path_protocol <json_path_protocol/0::generate/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::generate/2>`, :ref:`json_protocol <json_protocol/0::generate/2>`, :ref:`lp_format <lp_format/0::generate/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::generate/2>`, :ref:`open_api <open_api/0::generate/2>`, :ref:`sarif <sarif/0::generate/2>`, :ref:`toml_protocol <toml_protocol/0::generate/2>`, :ref:`toon_protocol <toon_protocol/0::generate/2>`, :ref:`tptp_protocol <tptp_protocol/0::generate/2>`, :ref:`tptp_writer <tptp_writer/0::generate/2>`, :ref:`typeid_protocol <typeid_protocol/0::generate/2>`, :ref:`ulid_protocol <ulid_protocol/0::generate/2>`, :ref:`url(Representation) <url/1::generate/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::generate/2>`, :ref:`yaml_protocol <yaml_protocol/0::generate/2>`
+   * ``generate/2`` - :ref:`base32 <base32/0::generate/2>`, :ref:`base58 <base58/0::generate/2>`, :ref:`base64 <base64/0::generate/2>`, :ref:`base64url <base64url/0::generate/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::generate/2>`, :ref:`base85 <base85/0::generate/2>`, :ref:`bson(StringRepresentation) <bson/1::generate/2>`, :ref:`cbor(StringRepresentation) <cbor/1::generate/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::generate/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::generate/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::generate/2>`, :ref:`crontab(Representation) <crontab/1::generate/2>`, :ref:`geojson_protocol <geojson_protocol/0::generate/2>`, :ref:`gpx_protocol <gpx_protocol/0::generate/2>`, :ref:`html <html/0::generate/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::generate/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/2>`, :ref:`iri(Representation) <iri/1::generate/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::generate/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::generate/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::generate/2>`, :ref:`json_path_protocol <json_path_protocol/0::generate/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::generate/2>`, :ref:`json_protocol <json_protocol/0::generate/2>`, :ref:`lp_format <lp_format/0::generate/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::generate/2>`, :ref:`open_api <open_api/0::generate/2>`, :ref:`sarif <sarif/0::generate/2>`, :ref:`toml_protocol <toml_protocol/0::generate/2>`, :ref:`toon_protocol <toon_protocol/0::generate/2>`, :ref:`tptp_protocol <tptp_protocol/0::generate/2>`, :ref:`tptp_writer <tptp_writer/0::generate/2>`, :ref:`typeid_protocol <typeid_protocol/0::generate/2>`, :ref:`ulid_protocol <ulid_protocol/0::generate/2>`, :ref:`url(Representation) <url/1::generate/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::generate/2>`, :ref:`yaml_protocol <yaml_protocol/0::generate/2>`
 
 .. only:: not latex
 
@@ -22072,12 +22085,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ---------------
 
    * :ref:`interval_relation_set_protocol <interval_relation_set_protocol/0::normalize/2>`
+   * :ref:`iri(Representation) <iri/1::normalize/2>`
    * :ref:`url(Representation) <url/1::normalize/2>`
    * :ref:`valuation_combination_protocol <valuation_combination_protocol/0::normalize/2>`
 
 .. only:: latex
 
-   * ``normalize/2`` - :ref:`interval_relation_set_protocol <interval_relation_set_protocol/0::normalize/2>`, :ref:`url(Representation) <url/1::normalize/2>`, :ref:`valuation_combination_protocol <valuation_combination_protocol/0::normalize/2>`
+   * ``normalize/2`` - :ref:`interval_relation_set_protocol <interval_relation_set_protocol/0::normalize/2>`, :ref:`iri(Representation) <iri/1::normalize/2>`, :ref:`url(Representation) <url/1::normalize/2>`, :ref:`valuation_combination_protocol <valuation_combination_protocol/0::normalize/2>`
 
 .. only:: not latex
 
@@ -24195,6 +24209,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`gpx_protocol <gpx_protocol/0::parse/2>`
    * :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`
    * :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`
+   * :ref:`iri(Representation) <iri/1::parse/2>`
    * :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`
    * :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`
    * :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`
@@ -24217,7 +24232,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``parse/2`` - :ref:`asp_symbols <asp_symbols/0::parse/2>`, :ref:`avro <avro/0::parse/2>`, :ref:`base32 <base32/0::parse/2>`, :ref:`base58 <base58/0::parse/2>`, :ref:`base64 <base64/0::parse/2>`, :ref:`base64url <base64url/0::parse/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::parse/2>`, :ref:`base85 <base85/0::parse/2>`, :ref:`bson(StringRepresentation) <bson/1::parse/2>`, :ref:`cbor(StringRepresentation) <cbor/1::parse/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::parse/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::parse/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::parse/2>`, :ref:`crontab(Representation) <crontab/1::parse/2>`, :ref:`geojson_protocol <geojson_protocol/0::parse/2>`, :ref:`gpx_protocol <gpx_protocol/0::parse/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`, :ref:`json_path_protocol <json_path_protocol/0::parse/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::parse/2>`, :ref:`json_protocol <json_protocol/0::parse/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::parse/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::parse/2>`, :ref:`nmea_protocol <nmea_protocol/0::parse/2>`, :ref:`open_api <open_api/0::parse/2>`, :ref:`protobuf <protobuf/0::parse/2>`, :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`, :ref:`toml_protocol <toml_protocol/0::parse/2>`, :ref:`toon_protocol <toon_protocol/0::parse/2>`, :ref:`tptp_protocol <tptp_protocol/0::parse/2>`, :ref:`url(Representation) <url/1::parse/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`, :ref:`xml <xml/0::parse/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
+   * ``parse/2`` - :ref:`asp_symbols <asp_symbols/0::parse/2>`, :ref:`avro <avro/0::parse/2>`, :ref:`base32 <base32/0::parse/2>`, :ref:`base58 <base58/0::parse/2>`, :ref:`base64 <base64/0::parse/2>`, :ref:`base64url <base64url/0::parse/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::parse/2>`, :ref:`base85 <base85/0::parse/2>`, :ref:`bson(StringRepresentation) <bson/1::parse/2>`, :ref:`cbor(StringRepresentation) <cbor/1::parse/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::parse/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::parse/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::parse/2>`, :ref:`crontab(Representation) <crontab/1::parse/2>`, :ref:`geojson_protocol <geojson_protocol/0::parse/2>`, :ref:`gpx_protocol <gpx_protocol/0::parse/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`, :ref:`iri(Representation) <iri/1::parse/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`, :ref:`json_path_protocol <json_path_protocol/0::parse/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::parse/2>`, :ref:`json_protocol <json_protocol/0::parse/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::parse/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::parse/2>`, :ref:`nmea_protocol <nmea_protocol/0::parse/2>`, :ref:`open_api <open_api/0::parse/2>`, :ref:`protobuf <protobuf/0::parse/2>`, :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`, :ref:`toml_protocol <toml_protocol/0::parse/2>`, :ref:`toon_protocol <toon_protocol/0::parse/2>`, :ref:`tptp_protocol <tptp_protocol/0::parse/2>`, :ref:`url(Representation) <url/1::parse/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`, :ref:`xml <xml/0::parse/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
 
 .. only:: not latex
 
@@ -24227,6 +24242,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`avro <avro/0::parse/3>`
    * :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`
    * :ref:`crontab(Representation) <crontab/1::parse/3>`
+   * :ref:`iri(Representation) <iri/1::parse/3>`
    * :ref:`nmea_protocol <nmea_protocol/0::parse/3>`
    * :ref:`protobuf <protobuf/0::parse/3>`
    * :ref:`tptp_parser <tptp_parser/0::parse/3>`
@@ -24236,7 +24252,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``parse/3`` - :ref:`avro <avro/0::parse/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`, :ref:`crontab(Representation) <crontab/1::parse/3>`, :ref:`nmea_protocol <nmea_protocol/0::parse/3>`, :ref:`protobuf <protobuf/0::parse/3>`, :ref:`tptp_parser <tptp_parser/0::parse/3>`, :ref:`tptp_protocol <tptp_protocol/0::parse/3>`, :ref:`url(Representation) <url/1::parse/3>`, :ref:`xml <xml/0::parse/3>`
+   * ``parse/3`` - :ref:`avro <avro/0::parse/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`, :ref:`crontab(Representation) <crontab/1::parse/3>`, :ref:`iri(Representation) <iri/1::parse/3>`, :ref:`nmea_protocol <nmea_protocol/0::parse/3>`, :ref:`protobuf <protobuf/0::parse/3>`, :ref:`tptp_parser <tptp_parser/0::parse/3>`, :ref:`tptp_protocol <tptp_protocol/0::parse/3>`, :ref:`url(Representation) <url/1::parse/3>`, :ref:`xml <xml/0::parse/3>`
 
 .. only:: not latex
 
@@ -28851,11 +28867,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``reference_kind/2``
    --------------------
 
+   * :ref:`iri(Representation) <iri/1::reference_kind/2>`
    * :ref:`url(Representation) <url/1::reference_kind/2>`
 
 .. only:: latex
 
-   * ``reference_kind/2`` - :ref:`url(Representation) <url/1::reference_kind/2>`
+   * ``reference_kind/2`` - :ref:`iri(Representation) <iri/1::reference_kind/2>`, :ref:`url(Representation) <url/1::reference_kind/2>`
 
 .. only:: not latex
 
@@ -29007,11 +29024,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``relativize/3``
    ----------------
 
+   * :ref:`iri(Representation) <iri/1::relativize/3>`
    * :ref:`url(Representation) <url/1::relativize/3>`
 
 .. only:: latex
 
-   * ``relativize/3`` - :ref:`url(Representation) <url/1::relativize/3>`
+   * ``relativize/3`` - :ref:`iri(Representation) <iri/1::relativize/3>`, :ref:`url(Representation) <url/1::relativize/3>`
 
 .. only:: not latex
 
@@ -29753,11 +29771,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``resolve/3``
    -------------
 
+   * :ref:`iri(Representation) <iri/1::resolve/3>`
    * :ref:`url(Representation) <url/1::resolve/3>`
 
 .. only:: latex
 
-   * ``resolve/3`` - :ref:`url(Representation) <url/1::resolve/3>`
+   * ``resolve/3`` - :ref:`iri(Representation) <iri/1::resolve/3>`, :ref:`url(Representation) <url/1::resolve/3>`
 
 .. only:: not latex
 
@@ -35456,6 +35475,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``to_uri/2``
+   ------------
+
+   * :ref:`iri(Representation) <iri/1::to_uri/2>`
+
+.. only:: latex
+
+   * ``to_uri/2`` - :ref:`iri(Representation) <iri/1::to_uri/2>`
+
+.. only:: not latex
+
    ``to_uuid/2``
    -------------
 
@@ -36870,6 +36900,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`ccsds_time_codes <ccsds_time_codes/0::valid/1>`
    * :ref:`ieee_754_protocol <ieee_754_protocol/0::valid/1>`
    * :ref:`interval_protocol <interval_protocol/0::valid/1>`
+   * :ref:`iri(Representation) <iri/1::valid/1>`
    * :ref:`statisticsp <statisticsp/0::valid/1>`
    * :ref:`termp <termp/0::valid/1>`
    * :ref:`typeid_protocol <typeid_protocol/0::valid/1>`
@@ -36880,7 +36911,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``valid/1`` - :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::valid/1>`, :ref:`ccsds_frames <ccsds_frames/0::valid/1>`, :ref:`ccsds_packet_services <ccsds_packet_services/0::valid/1>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::valid/1>`, :ref:`ccsds_time_codes <ccsds_time_codes/0::valid/1>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::valid/1>`, :ref:`interval_protocol <interval_protocol/0::valid/1>`, :ref:`statisticsp <statisticsp/0::valid/1>`, :ref:`termp <termp/0::valid/1>`, :ref:`typeid_protocol <typeid_protocol/0::valid/1>`, :ref:`uri_template(Representation) <uri_template/1::valid/1>`, :ref:`url(Representation) <url/1::valid/1>`, :ref:`validation(Validation) <validation/1::valid/1>`, :ref:`varlistp <varlistp/0::valid/1>`
+   * ``valid/1`` - :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::valid/1>`, :ref:`ccsds_frames <ccsds_frames/0::valid/1>`, :ref:`ccsds_packet_services <ccsds_packet_services/0::valid/1>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::valid/1>`, :ref:`ccsds_time_codes <ccsds_time_codes/0::valid/1>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::valid/1>`, :ref:`interval_protocol <interval_protocol/0::valid/1>`, :ref:`iri(Representation) <iri/1::valid/1>`, :ref:`statisticsp <statisticsp/0::valid/1>`, :ref:`termp <termp/0::valid/1>`, :ref:`typeid_protocol <typeid_protocol/0::valid/1>`, :ref:`uri_template(Representation) <uri_template/1::valid/1>`, :ref:`url(Representation) <url/1::valid/1>`, :ref:`validation(Validation) <validation/1::valid/1>`, :ref:`varlistp <varlistp/0::valid/1>`
 
 .. only:: not latex
 
@@ -37340,6 +37371,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``valid_recommender/1`` - :ref:`recommender_protocol <recommender_protocol/0::valid_recommender/1>`
+
+.. only:: not latex
+
+   ``valid_reference/1``
+   ---------------------
+
+   * :ref:`iri(Representation) <iri/1::valid_reference/1>`
+
+.. only:: latex
+
+   * ``valid_reference/1`` - :ref:`iri(Representation) <iri/1::valid_reference/1>`
 
 .. only:: not latex
 
