@@ -1,0 +1,123 @@
+.. index:: single: rdf_isomorphism
+.. _rdf_isomorphism/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_isomorphism``
+===================
+
+RDF graph and dataset isomorphism checking: two sets of statements are isomorphic when there is a bijection between their blank nodes that maps one set into the other.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_isomorphism(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`list <list/0>`
+|    :ref:`pairs <pairs/0>`
+|    :ref:`rdf <rdf/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+
+   - Statements: Graphs are represented by lists of triples (``t(Subject, Predicate, Object)``) and datasets by lists of quads (``q(Subject, Predicate, Object, Graph)``), as returned by the ``triples/2`` and ``quads/2`` predicates of the graph and dataset stores. Statements are handled as sets: the order of the statements and duplicated statements are irrelevant.
+   - Blank nodes: Blank nodes occurring in subject, object, and graph name positions, including blank nodes inside triple terms, are renamed by the bijection. Statements without blank nodes must be equal in both sets.
+   - Algorithm: The blank nodes of both sets are jointly colored by iterated refinement of signatures made of the color of the blank node and of the sorted statements where it occurs (with the blank node itself and the other blank nodes abstracted by their colors). Sets with different color distributions are not isomorphic. When the refinement stabilizes with blank nodes that cannot be distinguished, the search individualizes one blank node of the first set, tries each blank node with the same color of the second set, and refines again. Each candidate bijection is verified before being returned.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: isomorphic/2
+.. _rdf_isomorphism/0::isomorphic/2:
+
+``isomorphic/2``
+^^^^^^^^^^^^^^^^
+
+True iff the two lists of statements (triples or quads) are isomorphic.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``isomorphic(Statements1,Statements2)``
+| **Mode and number of proofs:**
+|    ``isomorphic(+list(compound),+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Statements1`` or ``Statements2`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Statements1`` or ``Statements2`` is neither a partial list nor a list:
+|        ``type_error(list,Statements)``
+|    An element ``Statement`` of ``Statements1`` or ``Statements2`` is not ground:
+|        ``instantiation_error``
+|    An element ``Statement`` of ``Statements1`` or ``Statements2`` is ground but not a well-formed triple or quad:
+|        ``domain_error(rdf_statement,Statement)``
+
+
+------------
+
+.. index:: isomorphism/3
+.. _rdf_isomorphism/0::isomorphism/3:
+
+``isomorphism/3``
+^^^^^^^^^^^^^^^^^
+
+True iff the two lists of statements (triples or quads) are isomorphic. The bijection is returned as a list of ``bnode(Label1)-bnode(Label2)`` pairs, sorted by the first blank node, mapping the blank nodes of the first list of statements into the blank nodes of the second list of statements. Blank nodes that do not occur in the statements are not represented. Only the first bijection found is returned.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``isomorphism(Statements1,Statements2,Bijection)``
+| **Mode and number of proofs:**
+|    ``isomorphism(+list(compound),+list(compound),-list(pair))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Statements1`` or ``Statements2`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Statements1`` or ``Statements2`` is neither a partial list nor a list:
+|        ``type_error(list,Statements)``
+|    An element ``Statement`` of ``Statements1`` or ``Statements2`` is not ground:
+|        ``instantiation_error``
+|    An element ``Statement`` of ``Statements1`` or ``Statements2`` is ground but not a well-formed triple or quad:
+|        ``domain_error(rdf_statement,Statement)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_graph(Dictionary) <rdf_graph/1>`, :ref:`rdf <rdf/0>`
+

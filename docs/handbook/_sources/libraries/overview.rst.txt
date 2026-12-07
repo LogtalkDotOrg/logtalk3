@@ -65,9 +65,9 @@ Library groups
   ``csv``, ``json``, ``json_graph``, ``json_ld``, ``json_lines``,
   ``json_patch``, ``json_path``, ``json_pointer``, ``json_rpc``,
   ``json_schema``, ``message_pack``, ``mcp_server``, ``mqtt``,
-  ``protobuf``, ``rdf``, ``rdf_graph``, ``rdf_protocols``, ``smtp``,
-  ``stomp``, ``toml``, ``toon``, ``tsv``, ``xsd_datatypes``, and
-  ``yaml``.
+  ``protobuf``, ``rdf``, ``rdf_graph``, ``rdf_isomorphism``,
+  ``rdf_protocols``, ``smtp``, ``stomp``, ``toml``, ``toon``, ``tsv``,
+  ``xsd_datatypes``, and ``yaml``.
 - Coordination and data stores: ``linda``, ``memcached``, and ``redis``.
 - System and external integration: ``crontab``, ``git``, ``java``,
   ``os``, and ``sockets``.

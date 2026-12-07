@@ -301,6 +301,7 @@
 		rdf_protocols(loader),
 		rdf(loader),
 		rdf_graph(loader),
+		rdf_isomorphism(loader),
 		uri_template(loader),
 		url(loader),
 		sqids(loader),

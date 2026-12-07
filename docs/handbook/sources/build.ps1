@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 6, 2026
+##   Last updated on December 7, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -346,6 +346,7 @@ Foreach-Object {
 (Get-Content ../../../library/ranking_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/ranking_protocols.rst
 (Get-Content ../../../library/rdf/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf.rst
 (Get-Content ../../../library/rdf_graph/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_graph.rst
+(Get-Content ../../../library/rdf_isomorphism/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_isomorphism.rst
 (Get-Content ../../../library/rdf_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_protocols.rst
 (Get-Content ../../../library/reader/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/reader.rst
 (Get-Content ../../../library/recommender_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/recommender_protocols.rst

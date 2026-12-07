@@ -105,6 +105,10 @@ implementation, with pattern matching that selects the index from the ground
 positions of the pattern, union, RDF merge (renaming blank nodes apart), and
 difference.
 
+* ADDED: New `rdf_isomorphism` library for checking RDF graph and dataset
+isomorphism (equality modulo blank node renaming) using iterated color
+refinement and backtracking search, returning the blank node bijection.
+
 * ADDED: Support for the MCP Events extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_event_protocol` protocol.
 

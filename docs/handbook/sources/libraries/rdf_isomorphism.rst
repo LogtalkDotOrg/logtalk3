@@ -1,0 +1,156 @@
+.. _library_rdf_isomorphism:
+
+``rdf_isomorphism``
+===================
+
+This library implements isomorphism checking for RDF graphs and
+datasets. Two graphs (or datasets) are isomorphic when there is a
+bijection between their blank nodes that maps one into the other. This
+is the equality used for comparing the results of parsing RDF documents
+with the expected results (e.g., in the W3C RDF test suites) and for
+checking that serializing and parsing a graph preserves it.
+
+The library provides a single ``rdf_isomorphism`` object. Graphs are
+represented by lists of triples (``t(Subject, Predicate, Object)``) and
+datasets by lists of quads (``q(Subject, Predicate, Object, Graph)``),
+as returned by the ``triples/2`` and ``quads/2`` predicates of the RDF
+graph and dataset stores. Statements are handled as sets: the order of
+the statements and duplicated statements are irrelevant.
+
+API documentation
+-----------------
+
+Open the
+`../../apis/library_index.html#rdf-isomorphism <../../apis/library_index.html#rdf-isomorphism>`__
+link in a web browser.
+
+Loading
+-------
+
+To load this library, load its ``loader.lgt`` file:
+
+::
+
+   | ?- logtalk_load(rdf_isomorphism(loader)).
+
+The library also loads the ``dictionaries`` and ``rdf`` libraries.
+
+Testing
+-------
+
+To test this library, load its ``tester.lgt`` file:
+
+::
+
+   | ?- logtalk_load(rdf_isomorphism(tester)).
+
+Algorithm
+---------
+
+The blank nodes of both sets of statements are colored jointly. The
+initial color is the same for all blank nodes. The colors are then
+refined until the number of colors stabilizes: the new color of a blank
+node is determined by its current color and by the sorted list of
+statements where it occurs, with the blank node itself and all other
+blank nodes abstracted by their current colors. If the two sets of
+statements end up with different distributions of colors, they are not
+isomorphic. If every color is used by a single blank node of each set,
+the bijection is determined by the colors. Otherwise, the search
+individualizes one blank node of the first set (from the smallest class
+of indistinguishable blank nodes), tries in turn each blank node of the
+second set with the same color, and refines the colors again. Every
+candidate bijection is verified by renaming the blank nodes of the first
+set and comparing the result with the second set, which means that the
+result is always correct.
+
+Statements without blank nodes are compared directly. Blank nodes in the
+subject and object positions, in the graph name position of quads, and
+inside triple terms (RDF 1.2) are all handled.
+
+Usage
+-----
+
+Checking isomorphism
+~~~~~~~~~~~~~~~~~~~~
+
+The ``isomorphic/2`` predicate succeeds when the two lists of statements
+are isomorphic:
+
+::
+
+   | ?- rdf_isomorphism::isomorphic(
+            [t(bnode(a), iri(p), iri(o1)), t(bnode(a), iri(p), iri(o2))],
+            [t(bnode(b), iri(p), iri(o2)), t(bnode(b), iri(p), iri(o1))]
+        ).
+   yes
+
+A blank node cannot be mapped to two different blank nodes:
+
+::
+
+   | ?- rdf_isomorphism::isomorphic(
+            [t(bnode(a), iri(p), iri(o1)), t(bnode(a), iri(p), iri(o2))],
+            [t(bnode(b), iri(p), iri(o1)), t(bnode(c), iri(p), iri(o2))]
+        ).
+   no
+
+Getting the blank node bijection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``isomorphism/3`` predicate also returns the bijection as a list of
+``bnode(Label1)-bnode(Label2)`` pairs, sorted by the first blank node:
+
+::
+
+   | ?- rdf_isomorphism::isomorphism(
+            [t(iri('http://example.org/s'), iri('http://example.org/p'), bnode(a)), t(bnode(a), iri('http://example.org/q'), bnode(b))],
+            [t(bnode(y), iri('http://example.org/q'), bnode(x)), t(iri('http://example.org/s'), iri('http://example.org/p'), bnode(y))],
+            Bijection
+        ).
+   Bijection = [bnode(a)-bnode(y), bnode(b)-bnode(x)].
+
+When the graphs have automorphisms (e.g., indistinguishable blank
+nodes), only the first bijection found is returned.
+
+Using graph stores
+~~~~~~~~~~~~~~~~~~
+
+Use the ``triples/2`` predicate of the graph store to get the
+statements:
+
+::
+
+   | ?- rdf_graph::triples(Graph1, Triples1),
+        rdf_graph::triples(Graph2, Triples2),
+        rdf_isomorphism::isomorphic(Triples1, Triples2).
+
+Invalid statements
+~~~~~~~~~~~~~~~~~~
+
+The statements must be ground and well-formed triples or quads.
+Otherwise an exception is thrown:
+
+::
+
+   | ?- rdf_isomorphism::isomorphic([foo], []).
+   ERROR: domain_error(rdf_statement, foo)
+
+Limitations
+-----------
+
+- The statements are compared as terms: this library does not check the
+  lexical validity of the terms (see the ``rdf`` library) and does not
+  normalize literals. Two literals with the same value but different
+  lexical forms are different terms.
+- The color refinement plus individualization search is exponential in
+  the worst case. This case only happens for graphs with large classes
+  of blank nodes that cannot be distinguished by their neighborhoods
+  (e.g., highly regular graphs with many blank nodes), which is not
+  typical of real-world RDF data. The common cases (blank nodes
+  distinguished by their neighbors, or with few and small symmetric
+  classes) are handled without backtracking.
+- No canonical labeling is computed. The RDFC-1.0 canonicalization
+  algorithm is not implemented.
+- The two sets of statements are fully loaded in memory and the sets of
+  statements are sorted as lists, which makes the library unsuitable for
+  streaming comparison of very large graphs.

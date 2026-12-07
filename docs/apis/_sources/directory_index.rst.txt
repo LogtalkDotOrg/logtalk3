@@ -5286,6 +5286,20 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`rdf_graph <rdf_graph_0>`
    * :doc:`rdf_graph(Dictionary) <rdf_graph_1>`
 
+``library/rdf_isomorphism/``
+----------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      rdf_isomorphism <rdf_isomorphism_0>
+
+.. only:: latex
+
+   * :doc:`rdf_isomorphism <rdf_isomorphism_0>`
+
 ``library/rdf_protocols/``
 --------------------------
 

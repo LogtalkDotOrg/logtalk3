@@ -294,6 +294,7 @@ directory in the ``NOTES.md`` file.
    ranking_protocols
    rdf
    rdf_graph
+   rdf_isomorphism
    rdf_protocols
    rank_centrality
    reader

@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default library paths
-%  Last updated on December 6, 2026
+%  Last updated on December 7, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -375,6 +375,7 @@ logtalk_library_path(ranked_pairs, library('ranked_pairs/')).
 logtalk_library_path(ranking_protocols, library('ranking_protocols/')).
 logtalk_library_path(rdf, library('rdf/')).
 logtalk_library_path(rdf_graph, library('rdf_graph/')).
+logtalk_library_path(rdf_isomorphism, library('rdf_isomorphism/')).
 logtalk_library_path(rdf_protocols, library('rdf_protocols/')).
 logtalk_library_path(reader, library('reader/')).
 logtalk_library_path(recommender_protocols, library('recommender_protocols/')).
