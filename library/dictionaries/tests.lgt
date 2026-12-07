@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:12:0,
+		version is 1:13:0,
 		author is 'Paulo Moura',
-		date is 2026-04-04,
+		date is 2026-12-07,
 		comment is 'Unit tests for the "dictionaries" library.',
 		parnames is ['DictionaryObject']
 	]).
@@ -39,7 +39,7 @@
 	]).
 
 	:- uses(list, [
-		msort/2
+		msort/2, reverse/2
 	]).
 
 	cover(_DictionaryObject_).
@@ -154,6 +154,41 @@
 		lookup(j, Value, NewDictionary),
 		^^assertion(Value == 0).
 
+	% insert an existing key in a single-element dictionary
+	deterministic(dictionary_insert_4_07) :-
+		as_dictionary([a-1], Dictionary),
+		insert(Dictionary, a, 2, NewDictionary),
+		valid(NewDictionary),
+		as_list(NewDictionary, Pairs),
+		^^assertion(pairs, Pairs == [a-2]).
+
+	% insert an existing key in a dictionary with a few keys
+	deterministic(dictionary_insert_4_08) :-
+		as_dictionary([b-2,a-1], Dictionary),
+		insert(Dictionary, a, 10, NewDictionary1),
+		insert(NewDictionary1, b, 20, NewDictionary2),
+		valid(NewDictionary2),
+		as_list(NewDictionary2, Pairs),
+		^^assertion(pairs, Pairs == [a-10,b-20]).
+
+	% insert an existing key in a larger dictionary
+	deterministic(dictionary_insert_4_09) :-
+		as_dictionary([j-0,b-2,e-5,c-3,g-7,i-9,h-8,f-6,a-1,d-4], Dictionary),
+		insert(Dictionary, e, 50, NewDictionary),
+		valid(NewDictionary),
+		as_list(NewDictionary, Pairs),
+		^^assertion(pairs, Pairs == [a-1,b-2,c-3,d-4,e-50,f-6,g-7,h-8,i-9,j-0]).
+
+	% re-insert all keys of a larger dictionary
+	deterministic(dictionary_insert_4_10) :-
+		findall(K-K, integer::between(1, 30, K), Pairs0),
+		findall(K-V, (integer::between(1, 30, K), V is K * 10), Pairs),
+		as_dictionary(Pairs0, Dictionary0),
+		reinsert(Pairs, Dictionary0, Dictionary),
+		valid(Dictionary),
+		as_list(Dictionary, DictionaryPairs),
+		^^assertion(pairs, DictionaryPairs == Pairs).
+
 	% delete/4 tests
 
 	% delete from empty dictionary
@@ -210,6 +245,36 @@
 		^^assertion(value, Value == 0),
 		as_list(NewDictionary, Pairs),
 		^^assertion(pairs, Pairs == [a-1,b-2,c-3,d-4,e-5,f-6,g-7,h-8,i-9]).
+
+	% delete all keys in ascending order, checking the dictionary after each deletion
+	deterministic(dictionary_delete_4_09) :-
+		findall(K, integer::between(1, 30, K), Keys),
+		findall(K-K, integer::between(1, 30, K), Pairs),
+		as_dictionary(Pairs, Dictionary),
+		delete_keys(Keys, Pairs, Dictionary).
+
+	% delete all keys in descending order, checking the dictionary after each deletion
+	deterministic(dictionary_delete_4_10) :-
+		findall(K, integer::between(1, 30, K), Keys0),
+		reverse(Keys0, Keys),
+		findall(K-K, integer::between(1, 30, K), Pairs),
+		as_dictionary(Pairs, Dictionary),
+		delete_keys(Keys, Pairs, Dictionary).
+
+	% delete all keys in a scattered order, checking the dictionary after each deletion
+	deterministic(dictionary_delete_4_11) :-
+		findall(K, (integer::between(1, 30, N), K is (N * 7) mod 31), Keys),
+		findall(K-K, integer::between(1, 30, K), Pairs),
+		as_dictionary(Pairs, Dictionary),
+		delete_keys(Keys, Pairs, Dictionary).
+
+	% delete all keys inserted in descending order, checking the dictionary after each deletion
+	deterministic(dictionary_delete_4_12) :-
+		findall(K, integer::between(1, 11, K), Keys),
+		findall(K-K, integer::between(1, 11, K), Pairs),
+		reverse(Pairs, ReversedPairs),
+		as_dictionary(ReversedPairs, Dictionary),
+		delete_keys(Keys, Pairs, Dictionary).
 
 	% update/4 tests
 
@@ -547,5 +612,30 @@
 	deterministic(dictionary_new_1_01) :-
 		new(Dictionary),
 		valid(Dictionary).
+
+	% auxiliary predicates
+
+	reinsert([], Dictionary, Dictionary).
+	reinsert([Key-Value|Pairs], Dictionary0, Dictionary) :-
+		insert(Dictionary0, Key, Value, Dictionary1),
+		reinsert(Pairs, Dictionary1, Dictionary).
+
+	delete_keys([], _, Dictionary) :-
+		empty(Dictionary).
+	delete_keys([Key|Keys], Pairs0, Dictionary0) :-
+		delete(Dictionary0, Key, Value, Dictionary),
+		Value == Key,
+		valid(Dictionary),
+		exclude_pair(Pairs0, Key, Pairs),
+		as_list(Dictionary, Pairs),
+		delete_keys(Keys, Pairs, Dictionary).
+
+	exclude_pair([], _, []).
+	exclude_pair([Key0-Value|Pairs0], Key, Pairs) :-
+		(	Key0 == Key ->
+			Pairs = Pairs1
+		;	Pairs = [Key0-Value|Pairs1]
+		),
+		exclude_pair(Pairs0, Key, Pairs1).
 
 :- end_object.

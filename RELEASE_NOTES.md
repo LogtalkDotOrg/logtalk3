@@ -175,6 +175,10 @@ advertised by `tools/list` responses.
 * IMPROVED: The error-checking of the `asp`, `minizinc`, `omt`,  `otp`,
 `problog`, `sat`, `smt`, and `souffle` libraries.
 
+* FIXED: The `dictionaries` library `two3tree` object `insert/4` predicate
+failing when the key already exists (instead of updating its value) and
+`delete/4` predicate returning invalid trees after deleting keys.
+
 * FIXED: The `csv`, `format`, `hook_objects`, `http_directory_listing`,
 `listing`, and `reader` library tests for Trealla Prolog running on Windows.
 

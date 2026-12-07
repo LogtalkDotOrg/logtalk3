@@ -24,9 +24,9 @@
 	extends(term)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Michael T. Richter',
-		date is 2026-06-16,
+		date is 2026-12-07,
 		comment is '2-3 tree implementation.',
 		see_also is [avltree, bintree, rbtree, splaytree, dictionaryp]
 	]).
@@ -129,10 +129,13 @@
 
 	insert(T0, K, V, T2) :-
 		nonvar(T0), nonvar(K),
-		insert_impl(T0, K, V, T1),
-		(	is_node4(T1)
-		->	node2_from_node4(T1, T2)
-		;	T2 = T1
+		(	lookup_nonvar(T0, K, _) ->
+			update(T0, K, V, T2)
+		;	insert_impl(T0, K, V, T1),
+			(	is_node4(T1)
+			->	node2_from_node4(T1, T2)
+			;	T2 = T1
+			)
 		).
 
 	intersection(T1, T2) :-
@@ -609,10 +612,10 @@
 			;	% Merge L and M
 				(	M = node2(KM, VM, ML, MR)
 				->	T2 = node2(KR, VR, node3(KL, VL, KM, VM, L, ML, MR), R),
-					Underflow = true
+					Underflow = false
 				;	(	M = node2(KM, VM)
 					->	T2 = node2(KR, VR, node3(KL, VL, KM, VM), R),
-						Underflow = true
+						Underflow = false
 					;	false
 					)
 				)
@@ -658,10 +661,10 @@
 					;	% Merge with left
 						(	L = node2(KL2, VL2, LL, LR)
 						->	T2 = node2(KR, VR, node3(KL2, VL2, KL, VL, LL, LR, M), R),
-							Underflow = true
+							Underflow = false
 						;	(	L = node2(KL2, VL2)
 							->	T2 = node2(KR, VR, node3(KL2, VL2, KL, VL), R),
-								Underflow = true
+								Underflow = false
 							;	false
 							)
 						)
@@ -695,10 +698,10 @@
 			;	% Merge M and R
 				(	M = node2(KM, VM, ML, MR)
 				->	T2 = node2(KL, VL, L, node3(KM, VM, KR, VR, ML, MR, R)),
-					Underflow = true
+					Underflow = false
 				;	(	M = node2(KM, VM)
 					->	T2 = node2(KL, VL, L, node3(KM, VM, KR, VR)),
-						Underflow = true
+						Underflow = false
 					;	false
 					)
 				)
