@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-842 3092,-842 3092,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category sampler_common</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 02:15</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 17:33</text>
 <g id="clust1" class="cluster">
 <title>cluster_sampler_common_category</title>
 <g id="a_clust1"><a xlink:title="sampler_common">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 3068,-46 3068,-46 3074,-46 3080,-52 3080,-58 3080,-58 3080,-818 3080,-818 3080,-824 3074,-830 3068,-830 3068,-830 20,-830 20,-830 14,-830 8,-824 8,-818 8,-818 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-814.46" font-family="monospace" font-size="10.00" fill="dimgray">sampler_common</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Creates the initial kernel for an initial state. Throws an error if the initial state is not valid for the target.">
 <polygon fill="yellow" stroke="black" points="137.61,-794 18.39,-794 18.39,-758 137.61,-758 137.61,-794"/>
 <text xml:space="preserve" text-anchor="start" x="26.39" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L34">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L34">
 <text xml:space="preserve" text-anchor="start" x="31.79" y="-777.71" font-family="monospace" font-size="11.00">kernel_start/3</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Advances a kernel by one iteration. The iteration is a 1&#45;based counter and the phase is either ``burn_in`` or ``sampling``.">
 <polygon fill="yellow" stroke="black" points="268.31,-794 155.69,-794 155.69,-758 268.31,-758 268.31,-794"/>
 <text xml:space="preserve" text-anchor="start" x="163.69" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L45">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L45">
 <text xml:space="preserve" text-anchor="start" x="169.09" y="-777.71" font-family="monospace" font-size="11.00">kernel_step/5</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Returns the current state of a kernel.">
 <polygon fill="yellow" stroke="black" points="405.61,-794 286.39,-794 286.39,-758 405.61,-758 405.61,-794"/>
 <text xml:space="preserve" text-anchor="start" x="294.39" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L52">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="299.79" y="-777.71" font-family="monospace" font-size="11.00">kernel_state/2</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Returns the number of accepted and attempted proposals so far.">
 <polygon fill="yellow" stroke="black" points="549.91,-794 424.09,-794 424.09,-758 549.91,-758 549.91,-794"/>
 <text xml:space="preserve" text-anchor="start" x="432.09" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L59">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="437.49" y="-777.71" font-family="monospace" font-size="11.00">kernel_counts/3</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Returns the sampler&#45;specific diagnostics of a kernel. Must include a ``sampler(Name)`` term.">
 <polygon fill="yellow" stroke="black" points="726.41,-794 567.59,-794 567.59,-758 726.41,-758 726.41,-794"/>
 <text xml:space="preserve" text-anchor="start" x="575.59" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L66">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="580.99" y="-777.71" font-family="monospace" font-size="11.00">kernel_diagnostics/2</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Returns the random number generator object used by the sampler.">
 <polygon fill="yellow" stroke="black" points="889.81,-794 744.19,-794 744.19,-758 889.81,-758 889.81,-794"/>
 <text xml:space="preserve" text-anchor="start" x="752.19" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L73">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="757.59" y="-777.71" font-family="monospace" font-size="11.00">random_generator/1</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Enumerates the default values of the sampler&#45;specific options.">
 <polygon fill="yellow" stroke="black" points="1092.61,-794 907.39,-794 907.39,-758 1092.61,-758 1092.61,-794"/>
 <text xml:space="preserve" text-anchor="start" x="915.39" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L80">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="920.79" y="-777.71" font-family="monospace" font-size="11.00">sampler_default_option/1</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="True when the argument is a valid sampler&#45;specific option.">
 <polygon fill="yellow" stroke="black" points="1283.01,-794 1110.99,-794 1110.99,-758 1283.01,-758 1283.01,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1118.99" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L87">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="1124.39" y="-777.71" font-family="monospace" font-size="11.00">sampler_valid_option/1</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Evaluates the log&#45;density of a target at a state. Fails when the target fails or returns the atom ``negative_infinity`` (state outside the support) or when the log&#45;density is not finite.">
 <polygon fill="yellow" stroke="black" points="801.41,-677 642.59,-677 642.59,-641 801.41,-641 801.41,-677"/>
 <text xml:space="preserve" text-anchor="start" x="650.59" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L94">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L94">
 <text xml:space="preserve" text-anchor="start" x="655.99" y="-660.71" font-family="monospace" font-size="11.00">target_log_density/3</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="True when the argument is a finite number, i.e. a number that is neither infinite nor not&#45;a&#45;number.">
 <polygon fill="yellow" stroke="black" points="608.91,-560 483.09,-560 483.09,-524 608.91,-524 608.91,-560"/>
 <text xml:space="preserve" text-anchor="start" x="491.09" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L101">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L101">
 <text xml:space="preserve" text-anchor="start" x="496.49" y="-543.71" font-family="monospace" font-size="11.00">finite_number/1</text>
 </a>
 </g>
@@ -197,12 +197,12 @@
 <!-- target_log_density/3&#45;&gt;finite_number/1 -->
 <g id="edge26" class="edge">
 <title>target_log_density/3&#45;&gt;finite_number/1</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L357" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L357" xlink:title="calls">
 <path fill="none" stroke="black" d="M664.25,-640.56C641.63,-632.03 616.28,-620.27 596,-605 583.09,-595.29 571.56,-581.54 562.83,-569.45"/>
 <polygon fill="black" stroke="black" points="565.88,-567.71 557.32,-561.47 560.12,-571.69 565.88,-567.71"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L357" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L357">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L357" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L357">
 <text xml:space="preserve" text-anchor="start" x="596" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -213,7 +213,7 @@
 <g id="a_node11"><a xlink:title="Evaluates the log&#45;density of a target at an initial state. Throws a ``domain_error(target_support, State)`` error when the state is outside the support of the target.">
 <polygon fill="yellow" stroke="black" points="1466.71,-794 1301.29,-794 1301.29,-758 1466.71,-758 1466.71,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1309.29" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L108">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="1314.69" y="-777.71" font-family="monospace" font-size="11.00">check_initial_state/3</text>
 </a>
 </g>
@@ -227,12 +227,12 @@
 <!-- check_initial_state/3&#45;&gt;target_log_density/3 -->
 <g id="edge27" class="edge">
 <title>check_initial_state/3&#45;&gt;target_log_density/3</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L369" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L369" xlink:title="calls">
 <path fill="none" stroke="black" d="M1301.26,-759.66C1298.13,-759.1 1295.04,-758.54 1292,-758 1123.08,-727.87 925.7,-694.3 813.12,-675.31"/>
 <polygon fill="black" stroke="black" points="813.76,-671.86 803.32,-673.65 812.59,-678.77 813.76,-671.86"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L369" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L369">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L369" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L369">
 <text xml:space="preserve" text-anchor="start" x="1072.77" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -243,7 +243,7 @@
 <g id="a_node12"><a xlink:title="Expands a step size, either a positive number or a list of positive numbers (one per state coordinate), into a list of scales with the given dimension.">
 <polygon fill="yellow" stroke="black" points="609.31,-443 496.69,-443 496.69,-407 609.31,-407 609.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="504.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L118">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="510.09" y="-426.71" font-family="monospace" font-size="11.00">step_scales/3</text>
 </a>
 </g>
@@ -259,7 +259,7 @@
 <title>scales/3</title>
 <polygon fill="cornsilk" stroke="black" points="593.81,-326 514.19,-326 514.19,-290 593.81,-290 593.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="522.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node44_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L384" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L384">
+<g id="a_node44_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L384" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L384">
 <text xml:space="preserve" text-anchor="start" x="527.6" y="-309.71" font-family="monospace" font-size="11.00">scales/3</text>
 </a>
 </g>
@@ -271,12 +271,12 @@
 <!-- step_scales/3&#45;&gt;scales/3 -->
 <g id="edge28" class="edge">
 <title>step_scales/3&#45;&gt;scales/3</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="calls">
 <path fill="none" stroke="black" d="M553.15,-406.53C553.31,-388.28 553.56,-359.33 553.75,-337.7"/>
 <polygon fill="black" stroke="black" points="557.25,-337.8 553.84,-327.77 550.25,-337.74 557.25,-337.8"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375">
 <text xml:space="preserve" text-anchor="start" x="553.53" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -286,7 +286,7 @@
 <title>float_scales/2</title>
 <polygon fill="cornsilk" stroke="black" points="496.61,-326 377.39,-326 377.39,-290 496.61,-290 496.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="385.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node45_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L390" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L390">
+<g id="a_node45_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L390" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L390">
 <text xml:space="preserve" text-anchor="start" x="390.79" y="-309.71" font-family="monospace" font-size="11.00">float_scales/2</text>
 </a>
 </g>
@@ -298,12 +298,12 @@
 <!-- step_scales/3&#45;&gt;float_scales/2 -->
 <g id="edge29" class="edge">
 <title>step_scales/3&#45;&gt;float_scales/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="calls">
 <path fill="none" stroke="black" d="M535.38,-406.53C515.94,-387.26 484.47,-356.06 462.37,-334.15"/>
 <polygon fill="black" stroke="black" points="465.04,-331.87 455.48,-327.32 460.12,-336.85 465.04,-331.87"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375">
 <text xml:space="preserve" text-anchor="start" x="498.48" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -325,12 +325,12 @@
 <!-- step_scales/3&#45;&gt;list::length/2 -->
 <g id="edge72" class="edge">
 <title>step_scales/3&#45;&gt;list::length/2</title>
-<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="calls">
+<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="calls">
 <path fill="none" stroke="black" d="M609.49,-411.37C618.97,-409.64 628.73,-408.08 638,-407 863.27,-380.67 1437.63,-424.66 1658,-371 1667.08,-368.79 1667.96,-364.36 1677,-362 1897.51,-304.33 1965.98,-360.37 2193.73,-326.34"/>
 <polygon fill="black" stroke="black" points="2194.2,-329.81 2203.55,-324.83 2193.14,-322.89 2194.2,-329.81"/>
 </a>
 </g>
-<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L375">
+<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L375">
 <text xml:space="preserve" text-anchor="start" x="1677" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -341,7 +341,7 @@
 <g id="a_node13"><a xlink:title="True when the argument is a positive number or a non&#45;empty list of positive numbers.">
 <polygon fill="yellow" stroke="black" points="1623.51,-794 1484.49,-794 1484.49,-758 1623.51,-758 1623.51,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1492.49" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L128">
+<g id="a_node13_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L128">
 <text xml:space="preserve" text-anchor="start" x="1497.89" y="-777.71" font-family="monospace" font-size="11.00">valid_step_size/1</text>
 </a>
 </g>
@@ -357,7 +357,7 @@
 <title>valid_step_sizes/1</title>
 <polygon fill="cornsilk" stroke="black" points="1140.81,-677 995.19,-677 995.19,-641 1140.81,-641 1140.81,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1003.19" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node46_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L402" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L402">
+<g id="a_node46_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L402" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L402">
 <text xml:space="preserve" text-anchor="start" x="1008.59" y="-660.71" font-family="monospace" font-size="11.00">valid_step_sizes/1</text>
 </a>
 </g>
@@ -369,12 +369,12 @@
 <!-- valid_step_size/1&#45;&gt;valid_step_sizes/1 -->
 <g id="edge30" class="edge">
 <title>valid_step_size/1&#45;&gt;valid_step_sizes/1</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L395" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L395" xlink:title="calls">
 <path fill="none" stroke="black" d="M1484.11,-758.46C1396.4,-737.71 1246.1,-702.14 1152.16,-679.91"/>
 <polygon fill="black" stroke="black" points="1153,-676.52 1142.47,-677.62 1151.39,-683.33 1153,-676.52"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L395" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L395">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L395" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L395">
 <text xml:space="preserve" text-anchor="start" x="1325.57" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -385,7 +385,7 @@
 <g id="a_node14"><a xlink:title="Accept step of Metropolis&#45;type samplers. Succeeds when a proposal with the given log acceptance ratio is accepted, i.e. with probability ``min(1, exp(LogAlpha))``. Always succeeds for non&#45;negative ratios and always fails for ratios below &#45;700.">
 <polygon fill="yellow" stroke="black" points="1794.11,-794 1641.89,-794 1641.89,-758 1794.11,-758 1794.11,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1649.89" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L135" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L135">
+<g id="a_node14_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L135" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L135">
 <text xml:space="preserve" text-anchor="start" x="1655.29" y="-777.71" font-family="monospace" font-size="11.00">metropolis_accept/2</text>
 </a>
 </g>
@@ -402,7 +402,7 @@
 <g id="a_node15"><a xlink:title="Converts a log acceptance ratio into the acceptance probability ``min(1, exp(LogAlpha))``. Ratios below &#45;700 are clamped, i.e. the probability is never smaller than ``exp(&#45;700)``.">
 <polygon fill="yellow" stroke="black" points="1997.61,-794 1812.39,-794 1812.39,-758 1997.61,-758 1997.61,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1820.39" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L142">
+<g id="a_node15_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="1825.79" y="-777.71" font-family="monospace" font-size="11.00">acceptance_probability/2</text>
 </a>
 </g>
@@ -418,7 +418,7 @@
 <title>sample/2</title>
 <polygon fill="cornsilk" stroke="black" points="1385.81,-677 1306.19,-677 1306.19,-641 1385.81,-641 1385.81,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1314.19" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L161">
+<g id="a_node16_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L161">
 <text xml:space="preserve" text-anchor="start" x="1319.6" y="-660.71" font-family="monospace" font-size="11.00">sample/2</text>
 </a>
 </g>
@@ -432,7 +432,7 @@
 <title>sample/3</title>
 <polygon fill="cornsilk" stroke="black" points="1385.81,-560 1306.19,-560 1306.19,-524 1385.81,-524 1385.81,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1314.19" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164">
+<g id="a_node17_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1319.6" y="-543.71" font-family="monospace" font-size="11.00">sample/3</text>
 </a>
 </g>
@@ -444,12 +444,12 @@
 <!-- sample/2&#45;&gt;sample/3 -->
 <g id="edge1" class="edge">
 <title>sample/2&#45;&gt;sample/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L161" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L161" xlink:title="calls">
 <path fill="none" stroke="black" d="M1346,-640.53C1346,-622.28 1346,-593.33 1346,-571.7"/>
 <polygon fill="black" stroke="black" points="1349.5,-571.77 1346,-561.77 1342.5,-571.77 1349.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L161">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L161">
 <text xml:space="preserve" text-anchor="start" x="1346" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -459,7 +459,7 @@
 <title>check_state/1</title>
 <polygon fill="cornsilk" stroke="black" points="759.31,-443 646.69,-443 646.69,-407 759.31,-407 759.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="654.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L190">
+<g id="a_node21_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L190">
 <text xml:space="preserve" text-anchor="start" x="660.09" y="-426.71" font-family="monospace" font-size="11.00">check_state/1</text>
 </a>
 </g>
@@ -471,12 +471,12 @@
 <!-- sample/3&#45;&gt;check_state/1 -->
 <g id="edge2" class="edge">
 <title>sample/3&#45;&gt;check_state/1</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1305.71,-530.65C1252.33,-517.23 1155.11,-493.8 1071,-479 946.13,-457.03 913.13,-463.45 788,-443 782.39,-442.08 776.58,-441.07 770.76,-440"/>
 <polygon fill="black" stroke="black" points="771.56,-436.59 761.08,-438.18 770.26,-443.47 771.56,-436.59"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1116.33" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -486,7 +486,7 @@
 <title>seed_generator/1</title>
 <polygon fill="cornsilk" stroke="black" points="929.21,-443 796.79,-443 796.79,-407 929.21,-407 929.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="804.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L198">
+<g id="a_node22_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="810.19" y="-426.71" font-family="monospace" font-size="11.00">seed_generator/1</text>
 </a>
 </g>
@@ -498,12 +498,12 @@
 <!-- sample/3&#45;&gt;seed_generator/1 -->
 <g id="edge3" class="edge">
 <title>sample/3&#45;&gt;seed_generator/1</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1331.39,-523.56C1318.07,-508.97 1297,-488.99 1274,-479 1138.26,-420.07 1089.12,-466.41 943,-443 942.32,-442.89 941.64,-442.78 940.95,-442.67"/>
 <polygon fill="black" stroke="black" points="941.64,-439.23 931.18,-440.96 940.43,-446.13 941.64,-439.23"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1289.87" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -513,7 +513,7 @@
 <title>run_chain/3</title>
 <polygon fill="cornsilk" stroke="black" points="1680.71,-443 1581.29,-443 1581.29,-407 1680.71,-407 1680.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1589.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_node23_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1594.69" y="-426.71" font-family="monospace" font-size="11.00">run_chain/3</text>
 </a>
 </g>
@@ -525,12 +525,12 @@
 <!-- sample/3&#45;&gt;run_chain/3 -->
 <g id="edge4" class="edge">
 <title>sample/3&#45;&gt;run_chain/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1386.23,-524.77C1436.25,-504.58 1521.8,-470.06 1577.36,-447.64"/>
 <polygon fill="black" stroke="black" points="1578.34,-451.02 1586.31,-444.03 1575.72,-444.53 1578.34,-451.02"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1497.05" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -549,12 +549,12 @@
 <!-- sample/3&#45;&gt;^^check_options/1 -->
 <g id="edge47" class="edge">
 <title>sample/3&#45;&gt;^^check_options/1</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1378.66,-523.66C1395.54,-514.07 1416.09,-501.4 1433,-488 1446.71,-477.13 1460.51,-463.4 1471.5,-451.62"/>
 <polygon fill="black" stroke="black" points="1473.78,-454.32 1477.95,-444.58 1468.62,-449.59 1473.78,-454.32"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1442.07" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -573,12 +573,12 @@
 <!-- sample/3&#45;&gt;^^merge_options/2 -->
 <g id="edge48" class="edge">
 <title>sample/3&#45;&gt;^^merge_options/2</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1344.42,-523.74C1342.2,-509.66 1336.86,-490.32 1324,-479 1323.6,-478.65 1231.81,-458.77 1160.94,-443.46"/>
 <polygon fill="black" stroke="black" points="1161.76,-440.06 1151.24,-441.37 1160.28,-446.9 1161.76,-440.06"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L164">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1330.99" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -588,7 +588,7 @@
 <title>sample_chains/3</title>
 <polygon fill="cornsilk" stroke="black" points="1284.91,-677 1159.09,-677 1159.09,-641 1284.91,-641 1284.91,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1167.09" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171">
+<g id="a_node18_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="1172.49" y="-660.71" font-family="monospace" font-size="11.00">sample_chains/3</text>
 </a>
 </g>
@@ -602,7 +602,7 @@
 <title>run_chains/3</title>
 <polygon fill="cornsilk" stroke="black" points="1654.01,-560 1547.99,-560 1547.99,-524 1654.01,-524 1654.01,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1555.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L180" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L180">
+<g id="a_node19_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L180" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L180">
 <text xml:space="preserve" text-anchor="start" x="1561.39" y="-543.71" font-family="monospace" font-size="11.00">run_chains/3</text>
 </a>
 </g>
@@ -614,12 +614,12 @@
 <!-- sample_chains/3&#45;&gt;run_chains/3 -->
 <g id="edge7" class="edge">
 <title>sample_chains/3&#45;&gt;run_chains/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
 <path fill="none" stroke="black" d="M1285.38,-643.42C1289.31,-642.59 1293.21,-641.77 1297,-641 1385.51,-623.01 1412.4,-636.63 1497,-605 1522.27,-595.55 1548.33,-580 1568.05,-566.83"/>
 <polygon fill="black" stroke="black" points="1569.93,-569.79 1576.21,-561.26 1565.98,-564.01 1569.93,-569.79"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="1515.19" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -629,7 +629,7 @@
 <title>check_states/1</title>
 <polygon fill="cornsilk" stroke="black" points="766.61,-560 647.39,-560 647.39,-524 766.61,-524 766.61,-560"/>
 <text xml:space="preserve" text-anchor="start" x="655.39" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L185">
+<g id="a_node20_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="660.79" y="-543.71" font-family="monospace" font-size="11.00">check_states/1</text>
 </a>
 </g>
@@ -641,12 +641,12 @@
 <!-- sample_chains/3&#45;&gt;check_states/1 -->
 <g id="edge5" class="edge">
 <title>sample_chains/3&#45;&gt;check_states/1</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
 <path fill="none" stroke="black" d="M1158.88,-642.58C1155.89,-642.01 1152.91,-641.48 1150,-641 983.05,-613.49 924.65,-675.86 771,-605 753.53,-596.95 737.94,-582.09 726.52,-568.95"/>
 <polygon fill="black" stroke="black" points="729.34,-566.86 720.27,-561.39 723.94,-571.32 729.34,-566.86"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="771" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -654,12 +654,12 @@
 <!-- sample_chains/3&#45;&gt;seed_generator/1 -->
 <g id="edge6" class="edge">
 <title>sample_chains/3&#45;&gt;seed_generator/1</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
 <path fill="none" stroke="black" d="M1158.6,-642.28C1051.59,-614.19 843.27,-552.29 808,-488 800.39,-474.13 809.46,-460.74 822.28,-449.98"/>
 <polygon fill="black" stroke="black" points="824.04,-453.04 829.91,-444.22 819.82,-447.45 824.04,-453.04"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="906.88" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -681,12 +681,12 @@
 <!-- sample_chains/3&#45;&gt;type::check/3 -->
 <g id="edge58" class="edge">
 <title>sample_chains/3&#45;&gt;type::check/3</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
 <path fill="none" stroke="black" d="M1158.89,-642.56C1155.89,-642 1152.92,-641.47 1150,-641 1036.3,-622.53 702.8,-655.24 638,-560 591.04,-490.98 630.93,-386.04 654.57,-336.6"/>
 <polygon fill="black" stroke="black" points="657.66,-338.25 658.94,-327.73 651.38,-335.15 657.66,-338.25"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="616.29" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -694,12 +694,12 @@
 <!-- sample_chains/3&#45;&gt;^^check_options/1 -->
 <g id="edge49" class="edge">
 <title>sample_chains/3&#45;&gt;^^check_options/1</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
 <path fill="none" stroke="black" d="M1284.2,-640.52C1320.23,-629.67 1361.46,-615.78 1377,-605 1432.26,-566.66 1440.35,-546.81 1473,-488 1478.86,-477.45 1483.46,-465 1486.86,-454.02"/>
 <polygon fill="black" stroke="black" points="1490.13,-455.3 1489.53,-444.73 1483.4,-453.37 1490.13,-455.3"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="1452.41" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -707,12 +707,12 @@
 <!-- sample_chains/3&#45;&gt;^^merge_options/2 -->
 <g id="edge50" class="edge">
 <title>sample_chains/3&#45;&gt;^^merge_options/2</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="calls">
 <path fill="none" stroke="black" d="M1211.33,-640.56C1186.75,-600.41 1126.02,-501.18 1096.56,-453.05"/>
 <polygon fill="black" stroke="black" points="1099.6,-451.32 1091.39,-444.61 1093.63,-454.97 1099.6,-451.32"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L171">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="1160.44" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -720,12 +720,12 @@
 <!-- run_chains/3&#45;&gt;run_chain/3 -->
 <g id="edge8" class="edge">
 <title>run_chains/3&#45;&gt;run_chain/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L181" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M1605.56,-523.53C1610.36,-505.11 1618.01,-475.79 1623.67,-454.1"/>
 <polygon fill="black" stroke="black" points="1626.98,-455.28 1626.12,-444.72 1620.21,-453.51 1626.98,-455.28"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L181">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="1616.9" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -733,12 +733,12 @@
 <!-- check_states/1&#45;&gt;check_state/1 -->
 <g id="edge9" class="edge">
 <title>check_states/1&#45;&gt;check_state/1</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L186" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L186" xlink:title="calls">
 <path fill="none" stroke="black" d="M706.39,-523.53C705.76,-505.28 704.75,-476.33 704,-454.7"/>
 <polygon fill="black" stroke="black" points="707.5,-454.64 703.65,-444.77 700.5,-454.88 707.5,-454.64"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L186" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L186">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L186" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L186">
 <text xml:space="preserve" text-anchor="start" x="705.12" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -746,12 +746,12 @@
 <!-- check_state/1&#45;&gt;type::check/3 -->
 <g id="edge59" class="edge">
 <title>check_state/1&#45;&gt;type::check/3</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L190" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L190" xlink:title="calls">
 <path fill="none" stroke="black" d="M697.84,-406.53C692.39,-388.11 683.72,-358.79 677.31,-337.1"/>
 <polygon fill="black" stroke="black" points="680.72,-336.3 674.53,-327.71 674.01,-338.29 680.72,-336.3"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L190">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L190">
 <text xml:space="preserve" text-anchor="start" x="687.02" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -770,12 +770,12 @@
 <!-- seed_generator/1&#45;&gt;::random_generator/1 -->
 <g id="edge31" class="edge">
 <title>seed_generator/1&#45;&gt;::random_generator/1</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="calls">
 <path fill="none" stroke="black" d="M859.96,-406.53C856.77,-388.19 851.71,-359.06 847.94,-337.4"/>
 <polygon fill="black" stroke="black" points="851.42,-337 846.26,-327.74 844.53,-338.2 851.42,-337"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L198">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="853.6" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -794,12 +794,12 @@
 <!-- seed_generator/1&#45;&gt;^^option/2 -->
 <g id="edge51" class="edge">
 <title>seed_generator/1&#45;&gt;^^option/2</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="calls">
 <path fill="none" stroke="black" d="M923.6,-406.53C999.86,-384.55 1129.87,-347.08 1204.59,-325.55"/>
 <polygon fill="black" stroke="black" points="1205.11,-329.04 1213.75,-322.91 1203.17,-322.31 1205.11,-329.04"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L198">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="1074.46" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -809,7 +809,7 @@
 <title>acceptance_rate/5</title>
 <polygon fill="cornsilk" stroke="black" points="2187.51,-326 2048.49,-326 2048.49,-290 2187.51,-290 2187.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="2056.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L229" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L229">
+<g id="a_node24_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L229" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L229">
 <text xml:space="preserve" text-anchor="start" x="2061.89" y="-309.71" font-family="monospace" font-size="11.00">acceptance_rate/5</text>
 </a>
 </g>
@@ -821,12 +821,12 @@
 <!-- run_chain/3&#45;&gt;acceptance_rate/5 -->
 <g id="edge12" class="edge">
 <title>run_chain/3&#45;&gt;acceptance_rate/5</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1681.02,-418.53C1744,-410.98 1855.2,-395.46 1948,-371 1988.57,-360.31 2033.07,-343.9 2066.37,-330.65"/>
 <polygon fill="black" stroke="black" points="2067.39,-334.01 2075.36,-327.03 2064.78,-327.51 2067.39,-334.01"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1976.44" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -836,7 +836,7 @@
 <title>iterate/7</title>
 <polygon fill="cornsilk" stroke="black" points="1151.11,-209 1064.89,-209 1064.89,-173 1151.11,-173 1151.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1072.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L236">
+<g id="a_node25_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L236">
 <text xml:space="preserve" text-anchor="start" x="1078.3" y="-192.71" font-family="monospace" font-size="11.00">iterate/7</text>
 </a>
 </g>
@@ -848,12 +848,12 @@
 <!-- run_chain/3&#45;&gt;iterate/7 -->
 <g id="edge10" class="edge">
 <title>run_chain/3&#45;&gt;iterate/7</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1581.11,-408.99C1541.35,-394.36 1487.6,-368.06 1458,-326 1436.97,-296.12 1470.02,-270.64 1444,-245 1405.18,-206.75 1247.68,-196.1 1162.81,-193.14"/>
 <polygon fill="black" stroke="black" points="1162.96,-189.64 1152.85,-192.82 1162.74,-196.64 1162.96,-189.64"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1458" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -863,7 +863,7 @@
 <title>collect/8</title>
 <polygon fill="cornsilk" stroke="black" points="1413.11,-326 1326.89,-326 1326.89,-290 1413.11,-290 1413.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1334.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L244">
+<g id="a_node26_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L244">
 <text xml:space="preserve" text-anchor="start" x="1340.3" y="-309.71" font-family="monospace" font-size="11.00">collect/8</text>
 </a>
 </g>
@@ -875,12 +875,12 @@
 <!-- run_chain/3&#45;&gt;collect/8 -->
 <g id="edge11" class="edge">
 <title>run_chain/3&#45;&gt;collect/8</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1581.06,-409.16C1578.34,-408.42 1575.64,-407.69 1573,-407 1504.16,-388.99 1476.73,-409.67 1417,-371 1403.58,-362.31 1392.52,-348.41 1384.51,-335.96"/>
 <polygon fill="black" stroke="black" points="1387.7,-334.47 1379.53,-327.72 1381.71,-338.09 1387.7,-334.47"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1417" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -902,12 +902,12 @@
 <!-- run_chain/3&#45;&gt;list::reverse/2 -->
 <g id="edge60" class="edge">
 <title>run_chain/3&#45;&gt;list::reverse/2</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1611.5,-406.84C1601.36,-397.12 1589.37,-384.27 1581,-371 1574.46,-360.64 1569.22,-348.21 1565.32,-337.21"/>
 <polygon fill="black" stroke="black" points="1568.69,-336.25 1562.23,-327.85 1562.04,-338.45 1568.69,-336.25"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1581" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -915,12 +915,12 @@
 <!-- run_chain/3&#45;&gt;list::length/2 -->
 <g id="edge61" class="edge">
 <title>run_chain/3&#45;&gt;list::length/2</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1681.19,-418.98C1793.28,-407.67 2057.24,-380.45 2097,-371 2138.08,-361.24 2182.85,-344.38 2215.84,-330.71"/>
 <polygon fill="black" stroke="black" points="2216.85,-334.08 2224.72,-326.98 2214.14,-327.63 2216.85,-334.08"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="2125.26" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -939,12 +939,12 @@
 <!-- run_chain/3&#45;&gt;::kernel_start/3 -->
 <g id="edge32" class="edge">
 <title>run_chain/3&#45;&gt;::kernel_start/3</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1580.84,-408.68C1578.2,-408.07 1575.58,-407.5 1573,-407 1414.29,-376.13 1367.44,-411.85 1211,-371 1176.03,-361.87 1138.66,-345.25 1111.04,-331.51"/>
 <polygon fill="black" stroke="black" points="1112.81,-328.49 1102.3,-327.1 1109.65,-334.73 1112.81,-328.49"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1211" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -963,12 +963,12 @@
 <!-- run_chain/3&#45;&gt;::kernel_counts/3 -->
 <g id="edge33" class="edge">
 <title>run_chain/3&#45;&gt;::kernel_counts/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1626.88,-406.67C1624.72,-393.64 1623.83,-375.74 1631,-362 1637.22,-350.08 1647.48,-340.29 1658.48,-332.52"/>
 <polygon fill="black" stroke="black" points="1660.07,-335.66 1666.55,-327.28 1656.26,-329.78 1660.07,-335.66"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1631" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -987,12 +987,12 @@
 <!-- run_chain/3&#45;&gt;::kernel_state/2 -->
 <g id="edge34" class="edge">
 <title>run_chain/3&#45;&gt;::kernel_state/2</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1680.98,-415.83C1727.77,-407.04 1792.72,-391.52 1808,-371 1810.39,-367.79 1808.59,-365.96 1808,-362 1803.06,-328.91 1807.55,-315.6 1786,-290 1754.88,-253.04 1706.35,-228.53 1665.62,-213.27"/>
 <polygon fill="black" stroke="black" points="1666.92,-210.02 1656.32,-209.91 1664.54,-216.6 1666.92,-210.02"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1803.64" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1011,12 +1011,12 @@
 <!-- run_chain/3&#45;&gt;::kernel_diagnostics/2 -->
 <g id="edge35" class="edge">
 <title>run_chain/3&#45;&gt;::kernel_diagnostics/2</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1681.01,-412.45C1719.14,-403.01 1772.64,-388.42 1818,-371 1847.07,-359.83 1878.51,-344.37 1902.71,-331.68"/>
 <polygon fill="black" stroke="black" points="1904.07,-334.92 1911.27,-327.14 1900.79,-328.73 1904.07,-334.92"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1839.25" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1024,12 +1024,12 @@
 <!-- run_chain/3&#45;&gt;^^option/2 -->
 <g id="edge52" class="edge">
 <title>run_chain/3&#45;&gt;^^option/2</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="calls">
 <path fill="none" stroke="black" d="M1581.1,-409.02C1578.37,-408.31 1575.65,-407.63 1573,-407 1486.4,-386.45 1459.92,-400.64 1376,-371 1348.49,-361.29 1319.64,-345.54 1297.85,-332.34"/>
 <polygon fill="black" stroke="black" points="1299.69,-329.37 1289.35,-327.09 1296.02,-335.32 1299.69,-329.37"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L205">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1376" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1048,12 +1048,12 @@
 <!-- iterate/7&#45;&gt;::kernel_step/5 -->
 <g id="edge36" class="edge">
 <title>iterate/7&#45;&gt;::kernel_step/5</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L238" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L238" xlink:title="calls">
 <path fill="none" stroke="black" d="M1108,-172.53C1108,-154.28 1108,-125.33 1108,-103.7"/>
 <polygon fill="black" stroke="black" points="1111.5,-103.77 1108,-93.77 1104.5,-103.77 1111.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L238">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L238">
 <text xml:space="preserve" text-anchor="start" x="1108" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1061,12 +1061,12 @@
 <!-- collect/8&#45;&gt;iterate/7 -->
 <g id="edge13" class="edge">
 <title>collect/8&#45;&gt;iterate/7</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L246" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L246" xlink:title="calls">
 <path fill="none" stroke="black" d="M1330.21,-289.53C1284.1,-269.3 1208.07,-235.92 1158,-213.95"/>
 <polygon fill="black" stroke="black" points="1159.69,-210.86 1149.12,-210.05 1156.87,-217.27 1159.69,-210.86"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L246" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L246">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L246" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L246">
 <text xml:space="preserve" text-anchor="start" x="1246.86" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1074,12 +1074,12 @@
 <!-- collect/8&#45;&gt;::kernel_state/2 -->
 <g id="edge37" class="edge">
 <title>collect/8&#45;&gt;::kernel_state/2</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L246" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L246" xlink:title="calls">
 <path fill="none" stroke="black" d="M1403.72,-289.53C1442.38,-269.51 1505.87,-236.62 1548.29,-214.64"/>
 <polygon fill="black" stroke="black" points="1549.72,-217.85 1556.99,-210.14 1546.5,-211.63 1549.72,-217.85"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L246" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L246">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L246" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L246">
 <text xml:space="preserve" text-anchor="start" x="1487.66" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1089,7 +1089,7 @@
 <title>start/3</title>
 <polygon fill="cornsilk" stroke="black" points="1030.5,-560 957.5,-560 957.5,-524 1030.5,-524 1030.5,-560"/>
 <text xml:space="preserve" text-anchor="start" x="965.5" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_node27_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="970.9" y="-543.71" font-family="monospace" font-size="11.00">start/3</text>
 </a>
 </g>
@@ -1101,12 +1101,12 @@
 <!-- start/3&#45;&gt;check_state/1 -->
 <g id="edge14" class="edge">
 <title>start/3&#45;&gt;check_state/1</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
 <path fill="none" stroke="black" d="M957.17,-530.98C923.15,-521.32 871.46,-505.6 828,-488 799.64,-476.52 768.83,-461.27 744.9,-448.77"/>
 <polygon fill="black" stroke="black" points="746.58,-445.7 736.1,-444.13 743.31,-451.89 746.58,-445.7"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="828" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1114,12 +1114,12 @@
 <!-- start/3&#45;&gt;seed_generator/1 -->
 <g id="edge15" class="edge">
 <title>start/3&#45;&gt;seed_generator/1</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
 <path fill="none" stroke="black" d="M973.9,-523.62C961.98,-513.3 946.6,-499.94 933,-488 919.11,-475.82 903.75,-462.23 890.96,-450.88"/>
 <polygon fill="black" stroke="black" points="893.5,-448.45 883.7,-444.43 888.85,-453.68 893.5,-448.45"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="933" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1127,12 +1127,12 @@
 <!-- start/3&#45;&gt;iterate/7 -->
 <g id="edge16" class="edge">
 <title>start/3&#45;&gt;iterate/7</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
 <path fill="none" stroke="black" d="M957.08,-524.39C899.42,-498.32 793.92,-450.02 788,-443 765.57,-416.42 733.95,-317.69 755,-290 791.05,-242.58 963.29,-212.09 1053.15,-199.14"/>
 <polygon fill="black" stroke="black" points="1053.57,-202.62 1062.98,-197.75 1052.59,-195.69 1053.57,-202.62"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="755.96" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1140,12 +1140,12 @@
 <!-- start/3&#45;&gt;::kernel_start/3 -->
 <g id="edge38" class="edge">
 <title>start/3&#45;&gt;::kernel_start/3</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
 <path fill="none" stroke="black" d="M985.92,-523.83C974.81,-497.67 957.92,-446.68 974,-407 986.14,-377.02 1012.35,-351.15 1034.16,-333.53"/>
 <polygon fill="black" stroke="black" points="1036.26,-336.33 1042,-327.43 1031.96,-330.81 1036.26,-336.33"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="974" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1153,12 +1153,12 @@
 <!-- start/3&#45;&gt;::kernel_counts/3 -->
 <g id="edge39" class="edge">
 <title>start/3&#45;&gt;::kernel_counts/3</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
 <path fill="none" stroke="black" d="M1030.82,-536.76C1121.54,-526.17 1349.38,-498.66 1362,-488 1390.88,-463.6 1361.09,-433.57 1388,-407 1405.39,-389.82 1538.51,-352.7 1627.2,-329.39"/>
 <polygon fill="black" stroke="black" points="1628.07,-332.78 1636.86,-326.86 1626.3,-326.01 1628.07,-332.78"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="1388" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1166,12 +1166,12 @@
 <!-- start/3&#45;&gt;^^check_options/1 -->
 <g id="edge53" class="edge">
 <title>start/3&#45;&gt;^^check_options/1</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
 <path fill="none" stroke="black" d="M1030.74,-537.72C1114.44,-529.98 1317.08,-509.56 1382,-488 1389.69,-485.45 1424.95,-465.69 1453.88,-449.15"/>
 <polygon fill="black" stroke="black" points="1455.55,-452.23 1462.49,-444.22 1452.07,-446.16 1455.55,-452.23"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="1398.83" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1179,12 +1179,12 @@
 <!-- start/3&#45;&gt;^^merge_options/2 -->
 <g id="edge54" class="edge">
 <title>start/3&#45;&gt;^^merge_options/2</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
 <path fill="none" stroke="black" d="M1007.06,-523.53C1021.22,-504.6 1043.99,-474.16 1060.32,-452.32"/>
 <polygon fill="black" stroke="black" points="1063,-454.57 1066.19,-444.47 1057.4,-450.38 1063,-454.57"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="1039.58" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1192,12 +1192,12 @@
 <!-- start/3&#45;&gt;^^option/2 -->
 <g id="edge55" class="edge">
 <title>start/3&#45;&gt;^^option/2</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="calls">
 <path fill="none" stroke="black" d="M1030.73,-531.37C1106.29,-511.2 1273.41,-464.61 1289,-443 1311.76,-411.46 1294.31,-365.39 1278.81,-336.32"/>
 <polygon fill="black" stroke="black" points="1281.95,-334.76 1274.01,-327.75 1275.85,-338.19 1281.95,-334.76"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L252">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="1299.91" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1207,7 +1207,7 @@
 <title>next_sample/3</title>
 <polygon fill="cornsilk" stroke="black" points="1280.31,-443 1167.69,-443 1167.69,-407 1280.31,-407 1280.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1175.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262">
+<g id="a_node28_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262">
 <text xml:space="preserve" text-anchor="start" x="1181.09" y="-426.71" font-family="monospace" font-size="11.00">next_sample/3</text>
 </a>
 </g>
@@ -1219,12 +1219,12 @@
 <!-- next_sample/3&#45;&gt;iterate/7 -->
 <g id="edge17" class="edge">
 <title>next_sample/3&#45;&gt;iterate/7</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="calls">
 <path fill="none" stroke="black" d="M1168.5,-406.54C1096.59,-383.36 978.95,-343.35 967,-326 935.56,-280.37 1002.33,-238.19 1054.34,-213.78"/>
 <polygon fill="black" stroke="black" points="1055.49,-217.1 1063.14,-209.77 1052.59,-210.73 1055.49,-217.1"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262">
 <text xml:space="preserve" text-anchor="start" x="967" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1232,12 +1232,12 @@
 <!-- next_sample/3&#45;&gt;::kernel_state/2 -->
 <g id="edge40" class="edge">
 <title>next_sample/3&#45;&gt;::kernel_state/2</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="calls">
 <path fill="none" stroke="black" d="M1203.62,-406.53C1194.19,-397.09 1183.99,-384.6 1179,-371 1158.34,-314.75 1173.14,-271.28 1227,-245 1276.19,-221 1422.43,-205.42 1514.18,-197.72"/>
 <polygon fill="black" stroke="black" points="1514.45,-201.21 1524.13,-196.9 1513.88,-194.23 1514.45,-201.21"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262">
 <text xml:space="preserve" text-anchor="start" x="1177.37" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1245,12 +1245,12 @@
 <!-- next_sample/3&#45;&gt;^^option/2 -->
 <g id="edge56" class="edge">
 <title>next_sample/3&#45;&gt;^^option/2</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="calls">
 <path fill="none" stroke="black" d="M1229.77,-406.53C1235.86,-388.11 1245.55,-358.79 1252.72,-337.1"/>
 <polygon fill="black" stroke="black" points="1256.01,-338.28 1255.82,-327.69 1249.36,-336.09 1256.01,-338.28"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L262">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L262">
 <text xml:space="preserve" text-anchor="start" x="1244.14" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1260,7 +1260,7 @@
 <title>stream_diagnostics/2</title>
 <polygon fill="cornsilk" stroke="black" points="1965.41,-443 1806.59,-443 1806.59,-407 1965.41,-407 1965.41,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1814.59" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267">
+<g id="a_node29_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="1819.99" y="-426.71" font-family="monospace" font-size="11.00">stream_diagnostics/2</text>
 </a>
 </g>
@@ -1272,12 +1272,12 @@
 <!-- stream_diagnostics/2&#45;&gt;acceptance_rate/5 -->
 <g id="edge18" class="edge">
 <title>stream_diagnostics/2&#45;&gt;acceptance_rate/5</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M1965.73,-407C1994.78,-398.75 2027.07,-387.05 2054,-371 2070.09,-361.41 2085.27,-347.03 2096.81,-334.52"/>
 <polygon fill="black" stroke="black" points="2099.13,-337.18 2103.17,-327.38 2093.91,-332.52 2099.13,-337.18"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="2066.03" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1285,12 +1285,12 @@
 <!-- stream_diagnostics/2&#45;&gt;::kernel_counts/3 -->
 <g id="edge41" class="edge">
 <title>stream_diagnostics/2&#45;&gt;::kernel_counts/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M1858.81,-406.53C1828.1,-386.8 1777.96,-354.59 1743.77,-332.62"/>
 <polygon fill="black" stroke="black" points="1745.73,-329.72 1735.42,-327.26 1741.94,-335.61 1745.73,-329.72"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="1801.87" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1298,12 +1298,12 @@
 <!-- stream_diagnostics/2&#45;&gt;::kernel_state/2 -->
 <g id="edge42" class="edge">
 <title>stream_diagnostics/2&#45;&gt;::kernel_state/2</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M1965.58,-408.35C1968.42,-407.88 1971.23,-407.43 1974,-407 2110.2,-385.91 2155.87,-426.55 2282,-371 2321.15,-353.76 2362.2,-322.17 2334,-290 2290.63,-240.53 1851.47,-208 1669.91,-196.56"/>
 <polygon fill="black" stroke="black" points="1670.3,-193.08 1660.1,-195.95 1669.86,-200.07 1670.3,-193.08"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="2343.33" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1311,12 +1311,12 @@
 <!-- stream_diagnostics/2&#45;&gt;::kernel_diagnostics/2 -->
 <g id="edge43" class="edge">
 <title>stream_diagnostics/2&#45;&gt;::kernel_diagnostics/2</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M1894.81,-406.53C1904.19,-387.94 1919.16,-358.24 1930.13,-336.5"/>
 <polygon fill="black" stroke="black" points="1933.24,-338.11 1934.62,-327.6 1926.99,-334.96 1933.24,-338.11"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="1916.74" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1324,12 +1324,12 @@
 <!-- stream_diagnostics/2&#45;&gt;^^option/2 -->
 <g id="edge57" class="edge">
 <title>stream_diagnostics/2&#45;&gt;^^option/2</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M1845.1,-406.55C1809.54,-392.16 1756.29,-372.47 1708,-362 1541.46,-325.87 1490.94,-358.04 1320.04,-326.13"/>
 <polygon fill="black" stroke="black" points="1320.85,-322.72 1310.37,-324.27 1319.53,-329.59 1320.85,-322.72"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L267">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="1742.92" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1339,7 +1339,7 @@
 <title>samples/2</title>
 <polygon fill="cornsilk" stroke="black" points="2102.11,-794 2015.89,-794 2015.89,-758 2102.11,-758 2102.11,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2023.89" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L282">
+<g id="a_node30_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="2029.3" y="-777.71" font-family="monospace" font-size="11.00">samples/2</text>
 </a>
 </g>
@@ -1353,7 +1353,7 @@
 <title>diagnostics/2</title>
 <polygon fill="cornsilk" stroke="black" points="2232.31,-794 2119.69,-794 2119.69,-758 2232.31,-758 2232.31,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2127.69" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L284">
+<g id="a_node31_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="2133.09" y="-777.71" font-family="monospace" font-size="11.00">diagnostics/2</text>
 </a>
 </g>
@@ -1367,7 +1367,7 @@
 <title>diagnostic/2</title>
 <polygon fill="cornsilk" stroke="black" points="2356.01,-794 2249.99,-794 2249.99,-758 2356.01,-758 2356.01,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2257.99" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node32_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L286" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L286">
+<g id="a_node32_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L286" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L286">
 <text xml:space="preserve" text-anchor="start" x="2263.39" y="-777.71" font-family="monospace" font-size="11.00">diagnostic/2</text>
 </a>
 </g>
@@ -1393,12 +1393,12 @@
 <!-- diagnostic/2&#45;&gt;list::member/2 -->
 <g id="edge62" class="edge">
 <title>diagnostic/2&#45;&gt;list::member/2</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L286" xlink:title="calls">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L286" xlink:title="calls">
 <path fill="none" stroke="black" d="M2249.65,-760.01C2246.73,-759.31 2243.83,-758.63 2241,-758 2035.92,-712.48 1978.19,-720.3 1768.84,-677.3"/>
 <polygon fill="black" stroke="black" points="1769.76,-673.92 1759.26,-675.32 1768.34,-680.77 1769.76,-673.92"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L286" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L286">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L286" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L286">
 <text xml:space="preserve" text-anchor="start" x="2036.18" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1408,7 +1408,7 @@
 <title>acceptance_rate/2</title>
 <polygon fill="cornsilk" stroke="black" points="2122.51,-560 1983.49,-560 1983.49,-524 2122.51,-524 2122.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1991.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node33_40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L289" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L289">
+<g id="a_node33_40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L289" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L289">
 <text xml:space="preserve" text-anchor="start" x="1996.89" y="-543.71" font-family="monospace" font-size="11.00">acceptance_rate/2</text>
 </a>
 </g>
@@ -1434,12 +1434,12 @@
 <!-- acceptance_rate/2&#45;&gt;list::memberchk/2 -->
 <g id="edge63" class="edge">
 <title>acceptance_rate/2&#45;&gt;list::memberchk/2</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L289" xlink:title="calls">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L289" xlink:title="calls">
 <path fill="none" stroke="black" d="M2053,-523.53C2053,-505.28 2053,-476.33 2053,-454.7"/>
 <polygon fill="black" stroke="black" points="2056.5,-454.77 2053,-444.77 2049.5,-454.77 2056.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L289" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L289">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L289" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L289">
 <text xml:space="preserve" text-anchor="start" x="2053" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1449,7 +1449,7 @@
 <title>chain_options/2</title>
 <polygon fill="cornsilk" stroke="black" points="2499.91,-794 2374.09,-794 2374.09,-758 2499.91,-758 2499.91,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2382.09" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node34_42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L292" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L292">
+<g id="a_node34_42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L292" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L292">
 <text xml:space="preserve" text-anchor="start" x="2387.49" y="-777.71" font-family="monospace" font-size="11.00">chain_options/2</text>
 </a>
 </g>
@@ -1463,7 +1463,7 @@
 <title>check_chain/1</title>
 <polygon fill="cornsilk" stroke="black" points="2339.31,-677 2226.69,-677 2226.69,-641 2339.31,-641 2339.31,-677"/>
 <text xml:space="preserve" text-anchor="start" x="2234.69" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node35_43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L294">
+<g id="a_node35_43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L294">
 <text xml:space="preserve" text-anchor="start" x="2240.09" y="-660.71" font-family="monospace" font-size="11.00">check_chain/1</text>
 </a>
 </g>
@@ -1477,7 +1477,7 @@
 <title>valid_chain_term/1</title>
 <polygon fill="cornsilk" stroke="black" points="2308.81,-560 2163.19,-560 2163.19,-524 2308.81,-524 2308.81,-560"/>
 <text xml:space="preserve" text-anchor="start" x="2171.19" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node37_44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306">
+<g id="a_node37_44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="2176.59" y="-543.71" font-family="monospace" font-size="11.00">valid_chain_term/1</text>
 </a>
 </g>
@@ -1489,12 +1489,12 @@
 <!-- check_chain/1&#45;&gt;valid_chain_term/1 -->
 <g id="edge19" class="edge">
 <title>check_chain/1&#45;&gt;valid_chain_term/1</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L294" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L294" xlink:title="calls">
 <path fill="none" stroke="black" d="M2275.86,-640.53C2268.3,-622.02 2256.24,-592.52 2247.36,-570.8"/>
 <polygon fill="black" stroke="black" points="2250.65,-569.59 2243.62,-561.65 2244.17,-572.24 2250.65,-569.59"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L294">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L294" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L294">
 <text xml:space="preserve" text-anchor="start" x="2260.91" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1504,7 +1504,7 @@
 <title>valid_chain/1</title>
 <polygon fill="cornsilk" stroke="black" points="1888.31,-677 1775.69,-677 1775.69,-641 1888.31,-641 1888.31,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1783.69" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node36_45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L302">
+<g id="a_node36_45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="1789.09" y="-660.71" font-family="monospace" font-size="11.00">valid_chain/1</text>
 </a>
 </g>
@@ -1516,12 +1516,12 @@
 <!-- valid_chain/1&#45;&gt;valid_chain_term/1 -->
 <g id="edge20" class="edge">
 <title>valid_chain/1&#45;&gt;valid_chain_term/1</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L302" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L302" xlink:title="calls">
 <path fill="none" stroke="black" d="M1888.6,-641.89C1960.67,-621.37 2085.28,-585.9 2164.03,-563.49"/>
 <polygon fill="black" stroke="black" points="2164.71,-566.93 2173.37,-560.83 2162.8,-560.2 2164.71,-566.93"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L302">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="2046.11" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1531,7 +1531,7 @@
 <title>valid_samples_dimension/2</title>
 <polygon fill="cornsilk" stroke="black" points="2331.91,-443 2140.09,-443 2140.09,-407 2331.91,-407 2331.91,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2148.09" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node38_46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L320">
+<g id="a_node38_46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L320">
 <text xml:space="preserve" text-anchor="start" x="2153.49" y="-426.71" font-family="monospace" font-size="11.00">valid_samples_dimension/2</text>
 </a>
 </g>
@@ -1543,12 +1543,12 @@
 <!-- valid_chain_term/1&#45;&gt;valid_samples_dimension/2 -->
 <g id="edge21" class="edge">
 <title>valid_chain_term/1&#45;&gt;valid_samples_dimension/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M2236,-523.53C2236,-505.28 2236,-476.33 2236,-454.7"/>
 <polygon fill="black" stroke="black" points="2239.5,-454.77 2236,-444.77 2232.5,-454.77 2239.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="2236" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1556,12 +1556,12 @@
 <!-- valid_chain_term/1&#45;&gt;list::length/2 -->
 <g id="edge65" class="edge">
 <title>valid_chain_term/1&#45;&gt;list::length/2</title>
-<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
+<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M2264.94,-523.83C2290.35,-506.9 2325.6,-478.45 2341,-443 2358.29,-403.21 2323.15,-360.04 2295.09,-333.75"/>
 <polygon fill="black" stroke="black" points="2297.56,-331.27 2287.79,-327.17 2292.87,-336.47 2297.56,-331.27"/>
 </a>
 </g>
-<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306">
+<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="2345.58" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1569,12 +1569,12 @@
 <!-- valid_chain_term/1&#45;&gt;list::memberchk/2 -->
 <g id="edge66" class="edge">
 <title>valid_chain_term/1&#45;&gt;list::memberchk/2</title>
-<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
+<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M2208.21,-523.53C2176.67,-503.72 2125.11,-471.31 2090.14,-449.34"/>
 <polygon fill="black" stroke="black" points="2092.37,-446.6 2082.04,-444.25 2088.64,-452.53 2092.37,-446.6"/>
 </a>
 </g>
-<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306">
+<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="2149.99" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1596,12 +1596,12 @@
 <!-- valid_chain_term/1&#45;&gt;type::valid/2 -->
 <g id="edge64" class="edge">
 <title>valid_chain_term/1&#45;&gt;type::valid/2</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M2288.48,-523.55C2314.46,-514.2 2345.96,-501.78 2373,-488 2394.63,-476.98 2417.51,-462.33 2435.51,-450.04"/>
 <polygon fill="black" stroke="black" points="2437.49,-452.93 2443.72,-444.36 2433.5,-447.17 2437.49,-452.93"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="2389.43" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1620,12 +1620,12 @@
 <!-- valid_chain_term/1&#45;&gt;::check_options/1 -->
 <g id="edge44" class="edge">
 <title>valid_chain_term/1&#45;&gt;::check_options/1</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M2298.31,-523.56C2334.01,-513.44 2379.61,-500.3 2420,-488 2463.36,-474.79 2511.94,-459.18 2549.51,-446.93"/>
 <polygon fill="black" stroke="black" points="2550.44,-450.31 2558.86,-443.88 2548.27,-443.66 2550.44,-450.31"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L306">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="2446.35" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1633,12 +1633,12 @@
 <!-- valid_samples_dimension/2&#45;&gt;list::length/2 -->
 <g id="edge67" class="edge">
 <title>valid_samples_dimension/2&#45;&gt;list::length/2</title>
-<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L321" xlink:title="calls">
+<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L321" xlink:title="calls">
 <path fill="none" stroke="black" d="M2240.4,-406.53C2245.03,-388.19 2252.38,-359.06 2257.84,-337.4"/>
 <polygon fill="black" stroke="black" points="2261.23,-338.27 2260.28,-327.72 2254.44,-336.56 2261.23,-338.27"/>
 </a>
 </g>
-<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L321" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L321">
+<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L321" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L321">
 <text xml:space="preserve" text-anchor="start" x="2251.37" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1648,7 +1648,7 @@
 <title>summary/2</title>
 <polygon fill="cornsilk" stroke="black" points="2443.11,-677 2356.89,-677 2356.89,-641 2443.11,-641 2443.11,-677"/>
 <text xml:space="preserve" text-anchor="start" x="2364.89" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node39_48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L325" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L325">
+<g id="a_node39_48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L325" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L325">
 <text xml:space="preserve" text-anchor="start" x="2370.3" y="-660.71" font-family="monospace" font-size="11.00">summary/2</text>
 </a>
 </g>
@@ -1674,12 +1674,12 @@
 <!-- summary/2&#45;&gt;chain_diagnostics::summary/2 -->
 <g id="edge68" class="edge">
 <title>summary/2&#45;&gt;chain_diagnostics::summary/2</title>
-<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L325" xlink:title="calls">
+<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L325" xlink:title="calls">
 <path fill="none" stroke="black" d="M2405.01,-640.53C2410.3,-622.11 2418.71,-592.79 2424.94,-571.1"/>
 <polygon fill="black" stroke="black" points="2428.24,-572.29 2427.63,-561.71 2421.51,-570.36 2428.24,-572.29"/>
 </a>
 </g>
-<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L325" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L325">
+<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L325" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L325">
 <text xml:space="preserve" text-anchor="start" x="2417.49" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1689,7 +1689,7 @@
 <title>export_to_clauses/3</title>
 <polygon fill="cornsilk" stroke="black" points="2058.11,-677 1905.89,-677 1905.89,-641 2058.11,-641 2058.11,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1913.89" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node40_50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L328" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L328">
+<g id="a_node40_50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L328" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L328">
 <text xml:space="preserve" text-anchor="start" x="1919.29" y="-660.71" font-family="monospace" font-size="11.00">export_to_clauses/3</text>
 </a>
 </g>
@@ -1703,7 +1703,7 @@
 <title>export_to_file/3</title>
 <polygon fill="cornsilk" stroke="black" points="2650.21,-794 2517.79,-794 2517.79,-758 2650.21,-758 2650.21,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2525.79" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node41_51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L332">
+<g id="a_node41_51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L332">
 <text xml:space="preserve" text-anchor="start" x="2531.19" y="-777.71" font-family="monospace" font-size="11.00">export_to_file/3</text>
 </a>
 </g>
@@ -1715,12 +1715,12 @@
 <!-- export_to_file/3&#45;&gt;export_to_clauses/3 -->
 <g id="edge22" class="edge">
 <title>export_to_file/3&#45;&gt;export_to_clauses/3</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="calls">
 <path fill="none" stroke="black" d="M2517.37,-759.75C2514.55,-759.15 2511.75,-758.56 2509,-758 2414.42,-738.62 2181.25,-698.57 2069.52,-677.46"/>
 <polygon fill="black" stroke="black" points="2070.41,-674.06 2059.93,-675.63 2069.1,-680.94 2070.41,-674.06"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L332">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L332">
 <text xml:space="preserve" text-anchor="start" x="2308.72" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1742,12 +1742,12 @@
 <!-- export_to_file/3&#45;&gt;format::format/3 -->
 <g id="edge69" class="edge">
 <title>export_to_file/3&#45;&gt;format::format/3</title>
-<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="calls">
+<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="calls">
 <path fill="none" stroke="black" d="M2517.35,-757.66C2437.49,-736.88 2303.93,-702.13 2219.53,-680.17"/>
 <polygon fill="black" stroke="black" points="2220.49,-676.81 2209.93,-677.68 2218.73,-683.58 2220.49,-676.81"/>
 </a>
 </g>
-<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L332">
+<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L332" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L332">
 <text xml:space="preserve" text-anchor="start" x="2376.25" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1757,7 +1757,7 @@
 <title>print_chain/1</title>
 <polygon fill="cornsilk" stroke="black" points="2781.31,-794 2668.69,-794 2668.69,-758 2781.31,-758 2781.31,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2676.69" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node42_53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341">
+<g id="a_node42_53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341">
 <text xml:space="preserve" text-anchor="start" x="2682.09" y="-777.71" font-family="monospace" font-size="11.00">print_chain/1</text>
 </a>
 </g>
@@ -1769,12 +1769,12 @@
 <!-- print_chain/1&#45;&gt;check_chain/1 -->
 <g id="edge23" class="edge">
 <title>print_chain/1&#45;&gt;check_chain/1</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="calls">
 <path fill="none" stroke="black" d="M2668.51,-760.32C2665.29,-759.52 2662.11,-758.75 2659,-758 2587.28,-740.8 2568.45,-740.27 2497,-722 2447.63,-709.38 2392.41,-693.33 2350.43,-680.72"/>
 <polygon fill="black" stroke="black" points="2351.54,-677.4 2340.95,-677.87 2349.52,-684.1 2351.54,-677.4"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341">
 <text xml:space="preserve" text-anchor="start" x="2497" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1782,12 +1782,12 @@
 <!-- print_chain/1&#45;&gt;summary/2 -->
 <g id="edge24" class="edge">
 <title>print_chain/1&#45;&gt;summary/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="calls">
 <path fill="none" stroke="black" d="M2668.31,-759.68C2633.33,-749.82 2587.71,-736.22 2548,-722 2514.51,-710.01 2477.61,-694.56 2449.03,-682.08"/>
 <polygon fill="black" stroke="black" points="2450.46,-678.88 2439.89,-678.06 2447.64,-685.29 2450.46,-678.88"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341">
 <text xml:space="preserve" text-anchor="start" x="2548" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1797,7 +1797,7 @@
 <title>print_summary/1</title>
 <polygon fill="cornsilk" stroke="black" points="2586.91,-677 2461.09,-677 2461.09,-641 2586.91,-641 2586.91,-677"/>
 <text xml:space="preserve" text-anchor="start" x="2469.09" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node43_54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L352" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L352">
+<g id="a_node43_54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L352" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L352">
 <text xml:space="preserve" text-anchor="start" x="2474.49" y="-660.71" font-family="monospace" font-size="11.00">print_summary/1</text>
 </a>
 </g>
@@ -1809,12 +1809,12 @@
 <!-- print_chain/1&#45;&gt;print_summary/1 -->
 <g id="edge25" class="edge">
 <title>print_chain/1&#45;&gt;print_summary/1</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="calls">
 <path fill="none" stroke="black" d="M2668.34,-757.84C2643.58,-749.04 2614.82,-736.99 2591,-722 2574.98,-711.92 2559.32,-697.75 2547.18,-685.5"/>
 <polygon fill="black" stroke="black" points="2549.88,-683.26 2540.42,-678.49 2544.84,-688.12 2549.88,-683.26"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341">
 <text xml:space="preserve" text-anchor="start" x="2591" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1836,12 +1836,12 @@
 <!-- print_chain/1&#45;&gt;format::format/2 -->
 <g id="edge70" class="edge">
 <title>print_chain/1&#45;&gt;format::format/2</title>
-<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="calls">
+<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="calls">
 <path fill="none" stroke="black" d="M2701.09,-757.83C2678.81,-740.32 2646.87,-710.94 2632,-677 2617.15,-643.14 2617.25,-599.83 2619.47,-571.76"/>
 <polygon fill="black" stroke="black" points="2622.94,-572.17 2620.41,-561.88 2615.97,-571.5 2622.94,-572.17"/>
 </a>
 </g>
-<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L341">
+<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L341">
 <text xml:space="preserve" text-anchor="start" x="2632" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1849,12 +1849,12 @@
 <!-- print_summary/1&#45;&gt;format::format/2 -->
 <g id="edge71" class="edge">
 <title>print_summary/1&#45;&gt;format::format/2</title>
-<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L353" xlink:title="calls">
+<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L353" xlink:title="calls">
 <path fill="none" stroke="black" d="M2539.04,-640.53C2555.49,-621.43 2582.01,-590.61 2600.85,-568.73"/>
 <polygon fill="black" stroke="black" points="2603.29,-571.26 2607.16,-561.4 2597.98,-566.7 2603.29,-571.26"/>
 </a>
 </g>
-<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L353" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L353">
+<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L353" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L353">
 <text xml:space="preserve" text-anchor="start" x="2576.47" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1864,7 +1864,7 @@
 <title>default_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="2932.21,-794 2799.79,-794 2799.79,-758 2932.21,-758 2932.21,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2807.79" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node47_56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L419" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L419">
+<g id="a_node47_56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L419" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L419">
 <text xml:space="preserve" text-anchor="start" x="2813.19" y="-777.71" font-family="monospace" font-size="11.00">default_option/1</text>
 </a>
 </g>
@@ -1887,12 +1887,12 @@
 <!-- default_option/1&#45;&gt;::sampler_default_option/1 -->
 <g id="edge45" class="edge">
 <title>default_option/1&#45;&gt;::sampler_default_option/1</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L422" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L422" xlink:title="calls">
 <path fill="none" stroke="black" d="M2850.96,-757.53C2834.51,-738.43 2807.99,-707.61 2789.15,-685.73"/>
 <polygon fill="black" stroke="black" points="2792.02,-683.7 2782.84,-678.4 2786.71,-688.26 2792.02,-683.7"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L422" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L422">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L422" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L422">
 <text xml:space="preserve" text-anchor="start" x="2819.47" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1902,7 +1902,7 @@
 <title>valid_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="3069.61,-794 2950.39,-794 2950.39,-758 3069.61,-758 3069.61,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2958.39" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node48_57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L425">
+<g id="a_node48_57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L425">
 <text xml:space="preserve" text-anchor="start" x="2963.79" y="-777.71" font-family="monospace" font-size="11.00">valid_option/1</text>
 </a>
 </g>
@@ -1925,12 +1925,12 @@
 <!-- valid_option/1&#45;&gt;::sampler_valid_option/1 -->
 <g id="edge46" class="edge">
 <title>valid_option/1&#45;&gt;::sampler_valid_option/1</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L437" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L437" xlink:title="calls">
 <path fill="none" stroke="black" d="M3004.99,-757.53C2999.7,-739.11 2991.29,-709.79 2985.06,-688.1"/>
 <polygon fill="black" stroke="black" points="2988.49,-687.36 2982.37,-678.71 2981.76,-689.29 2988.49,-687.36"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L437" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/sampler_common.lgt#L437">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L437" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/sampling_protocols/sampler_common.lgt#L437">
 <text xml:space="preserve" text-anchor="start" x="2994.49" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

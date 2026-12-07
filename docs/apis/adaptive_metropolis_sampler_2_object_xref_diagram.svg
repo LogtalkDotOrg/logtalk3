@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-491 4617,-491 4617,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object adaptive_metropolis_sampler/2</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 02:14</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 17:32</text>
 <g id="clust1" class="cluster">
 <title>cluster_adaptive_metropolis_sampler_2_object</title>
 <g id="a_clust1"><a xlink:title="adaptive_metropolis_sampler(Target,Random)">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 4593,-46 4593,-46 4599,-46 4605,-52 4605,-58 4605,-58 4605,-467 4605,-467 4605,-473 4599,-479 4593,-479 4593,-479 20,-479 20,-479 14,-479 8,-473 8,-467 8,-467 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-463.46" font-family="monospace" font-size="10.00" fill="dimgray">adaptive_metropolis_sampler(Target,Random)</text>
 </a>
 </g>
@@ -29,7 +29,7 @@
 <title>kernel_start/3</title>
 <polygon fill="cornsilk" stroke="black" points="711.61,-443 592.39,-443 592.39,-407 711.61,-407 711.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="600.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="605.79" y="-426.71" font-family="monospace" font-size="11.00">kernel_start/3</text>
 </a>
 </g>
@@ -43,7 +43,7 @@
 <title>initial_adaptation/5</title>
 <polygon fill="cornsilk" stroke="black" points="731.41,-326 572.59,-326 572.59,-290 731.41,-290 731.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="580.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
 <text xml:space="preserve" text-anchor="start" x="585.99" y="-309.71" font-family="monospace" font-size="11.00">initial_adaptation/5</text>
 </a>
 </g>
@@ -55,12 +55,12 @@
 <!-- kernel_start/3&#45;&gt;initial_adaptation/5 -->
 <g id="edge1" class="edge">
 <title>kernel_start/3&#45;&gt;initial_adaptation/5</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M652,-406.53C652,-388.28 652,-359.33 652,-337.7"/>
 <polygon fill="black" stroke="black" points="655.5,-337.77 652,-327.77 648.5,-337.77 655.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="652" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -82,12 +82,12 @@
 <!-- kernel_start/3&#45;&gt;list::length/2 -->
 <g id="edge15" class="edge">
 <title>kernel_start/3&#45;&gt;list::length/2</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M667.62,-406.51C699.38,-371.03 769.09,-293.64 776,-290 992.55,-175.93 1082.58,-254.39 1327.22,-209.2"/>
 <polygon fill="black" stroke="black" points="1327.58,-212.69 1336.75,-207.38 1326.27,-205.81 1327.58,-212.69"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="776" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -106,12 +106,12 @@
 <!-- kernel_start/3&#45;&gt;^^check_initial_state/3 -->
 <g id="edge7" class="edge">
 <title>kernel_start/3&#45;&gt;^^check_initial_state/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M692.42,-406.53C715.76,-396.35 745.63,-383.16 772,-371 799.84,-358.17 830.81,-343.3 855.42,-331.35"/>
 <polygon fill="black" stroke="black" points="856.73,-334.6 864.19,-327.08 853.67,-328.31 856.73,-334.6"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="789.65" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -130,12 +130,12 @@
 <!-- kernel_start/3&#45;&gt;^^option/2 -->
 <g id="edge8" class="edge">
 <title>kernel_start/3&#45;&gt;^^option/2</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M608.41,-406.53C557.69,-386.21 473.92,-352.64 419.09,-330.67"/>
 <polygon fill="black" stroke="black" points="420.52,-327.48 409.93,-327 417.91,-333.97 420.52,-327.48"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="517.11" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -154,12 +154,12 @@
 <!-- kernel_start/3&#45;&gt;^^step_scales/3 -->
 <g id="edge9" class="edge">
 <title>kernel_start/3&#45;&gt;^^step_scales/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M627.7,-406.53C600.37,-386.89 555.81,-354.87 525.26,-332.91"/>
 <polygon fill="black" stroke="black" points="527.66,-330.32 517.5,-327.32 523.57,-336 527.66,-330.32"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="576.8" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -181,12 +181,12 @@
 <!-- initial_adaptation/5&#45;&gt;linear_algebra::new_matrix/4 -->
 <g id="edge16" class="edge">
 <title>initial_adaptation/5&#45;&gt;linear_algebra::new_matrix/4</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="calls">
 <path fill="none" stroke="black" d="M572.09,-289.6C476.23,-268.72 315.87,-233.79 215.23,-211.87"/>
 <polygon fill="black" stroke="black" points="216.17,-208.49 205.65,-209.78 214.68,-215.33 216.17,-208.49"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
 <text xml:space="preserve" text-anchor="start" x="403.83" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -208,12 +208,12 @@
 <!-- initial_adaptation/5&#45;&gt;linear_algebra::diagonal_matrix/2 -->
 <g id="edge17" class="edge">
 <title>initial_adaptation/5&#45;&gt;linear_algebra::diagonal_matrix/2</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="calls">
 <path fill="none" stroke="black" d="M609.17,-289.53C559.34,-269.21 477.02,-235.64 423.15,-213.67"/>
 <polygon fill="black" stroke="black" points="424.75,-210.55 414.17,-210.01 422.11,-217.03 424.75,-210.55"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
 <text xml:space="preserve" text-anchor="start" x="519.46" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -235,12 +235,12 @@
 <!-- initial_adaptation/5&#45;&gt;linear_algebra::matrix_matrix_product/3 -->
 <g id="edge18" class="edge">
 <title>initial_adaptation/5&#45;&gt;linear_algebra::matrix_matrix_product/3</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="calls">
 <path fill="none" stroke="black" d="M652,-289.53C652,-271.28 652,-242.33 652,-220.7"/>
 <polygon fill="black" stroke="black" points="655.5,-220.77 652,-210.77 648.5,-220.77 655.5,-220.77"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
 <text xml:space="preserve" text-anchor="start" x="652" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -262,12 +262,12 @@
 <!-- initial_adaptation/5&#45;&gt;multivariate_distributions(Random)::multivariate_normal_factorization/2 -->
 <g id="edge19" class="edge">
 <title>initial_adaptation/5&#45;&gt;multivariate_distributions(Random)::multivariate_normal_factorization/2</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="calls">
 <path fill="none" stroke="black" d="M669.81,-289.61C685.6,-275.25 709.98,-255.58 735,-245 770.27,-230.08 809.29,-219.33 847.78,-211.59"/>
 <polygon fill="black" stroke="black" points="847.99,-215.11 857.14,-209.77 846.66,-208.24 847.99,-215.11"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L62">
 <text xml:space="preserve" text-anchor="start" x="735" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -277,7 +277,7 @@
 <title>kernel_step/5</title>
 <polygon fill="cornsilk" stroke="black" points="2966.31,-443 2853.69,-443 2853.69,-407 2966.31,-407 2966.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2861.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72">
+<g id="a_node3_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72">
 <text xml:space="preserve" text-anchor="start" x="2867.09" y="-426.71" font-family="monospace" font-size="11.00">kernel_step/5</text>
 </a>
 </g>
@@ -291,7 +291,7 @@
 <title>adaptive_step/11</title>
 <polygon fill="cornsilk" stroke="black" points="2976.21,-326 2843.79,-326 2843.79,-290 2976.21,-290 2976.21,-326"/>
 <text xml:space="preserve" text-anchor="start" x="2851.79" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_node4_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="2857.19" y="-309.71" font-family="monospace" font-size="11.00">adaptive_step/11</text>
 </a>
 </g>
@@ -303,12 +303,12 @@
 <!-- kernel_step/5&#45;&gt;adaptive_step/11 -->
 <g id="edge2" class="edge">
 <title>kernel_step/5&#45;&gt;adaptive_step/11</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72" xlink:title="calls">
 <path fill="none" stroke="black" d="M2910,-406.53C2910,-388.28 2910,-359.33 2910,-337.7"/>
 <polygon fill="black" stroke="black" points="2913.5,-337.77 2910,-327.77 2906.5,-337.77 2913.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L72">
 <text xml:space="preserve" text-anchor="start" x="2910" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -318,7 +318,7 @@
 <title>metropolis_move/7</title>
 <polygon fill="cornsilk" stroke="black" points="4594.51,-209 4455.49,-209 4455.49,-173 4594.51,-173 4594.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="4463.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137">
+<g id="a_node5_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137">
 <text xml:space="preserve" text-anchor="start" x="4468.89" y="-192.71" font-family="monospace" font-size="11.00">metropolis_move/7</text>
 </a>
 </g>
@@ -330,12 +330,12 @@
 <!-- adaptive_step/11&#45;&gt;metropolis_move/7 -->
 <g id="edge3" class="edge">
 <title>adaptive_step/11&#45;&gt;metropolis_move/7</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M2976.68,-306.54C3189.77,-304.26 3873.24,-290.75 4444,-209.32"/>
 <polygon fill="black" stroke="black" points="4444.45,-212.8 4453.85,-207.91 4443.45,-205.87 4444.45,-212.8"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="4112.1" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -345,7 +345,7 @@
 <title>proposal_covariance/5</title>
 <polygon fill="cornsilk" stroke="black" points="3401.71,-209 3236.29,-209 3236.29,-173 3401.71,-173 3401.71,-209"/>
 <text xml:space="preserve" text-anchor="start" x="3244.29" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
+<g id="a_node6_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="3249.69" y="-192.71" font-family="monospace" font-size="11.00">proposal_covariance/5</text>
 </a>
 </g>
@@ -357,12 +357,12 @@
 <!-- adaptive_step/11&#45;&gt;proposal_covariance/5 -->
 <g id="edge4" class="edge">
 <title>adaptive_step/11&#45;&gt;proposal_covariance/5</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M2972.12,-289.53C3045.75,-268.83 3168.28,-234.38 3246.27,-212.45"/>
 <polygon fill="black" stroke="black" points="3246.83,-215.93 3255.51,-209.85 3244.94,-209.19 3246.83,-215.93"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="3126.76" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -372,7 +372,7 @@
 <title>robust_update/5</title>
 <polygon fill="cornsilk" stroke="black" points="3545.91,-209 3420.09,-209 3420.09,-173 3545.91,-173 3545.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="3428.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169">
+<g id="a_node7_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="3433.49" y="-192.71" font-family="monospace" font-size="11.00">robust_update/5</text>
 </a>
 </g>
@@ -384,12 +384,12 @@
 <!-- adaptive_step/11&#45;&gt;robust_update/5 -->
 <g id="edge5" class="edge">
 <title>adaptive_step/11&#45;&gt;robust_update/5</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
 <path fill="none" stroke="black" d="M2976.62,-294.82C3070.61,-277.44 3247.74,-244.01 3408.74,-209.45"/>
 <polygon fill="black" stroke="black" points="3409.3,-212.91 3418.34,-207.38 3407.82,-206.07 3409.3,-212.91"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="3232.28" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -397,12 +397,12 @@
 <!-- adaptive_step/11&#45;&gt;list::length/2 -->
 <g id="edge26" class="edge">
 <title>adaptive_step/11&#45;&gt;list::length/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
 <path fill="none" stroke="black" d="M2843.34,-306.84C2638.7,-305.42 2001.62,-294.1 1469.46,-209.24"/>
 <polygon fill="black" stroke="black" points="1470.02,-205.79 1459.59,-207.66 1468.9,-212.7 1470.02,-205.79"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="1780.92" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -410,12 +410,12 @@
 <!-- adaptive_step/11&#45;&gt;multivariate_distributions(Random)::multivariate_normal_factorization/2 -->
 <g id="edge25" class="edge">
 <title>adaptive_step/11&#45;&gt;multivariate_distributions(Random)::multivariate_normal_factorization/2</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M2843.59,-305.28C2661.94,-300.3 2141.65,-284.29 1710,-254 1548.46,-242.66 1364.61,-224.43 1234.82,-210.67"/>
 <polygon fill="black" stroke="black" points="1235.43,-207.21 1225.12,-209.63 1234.69,-214.17 1235.43,-207.21"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="1710" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -437,12 +437,12 @@
 <!-- adaptive_step/11&#45;&gt;multivariate_distributions(Random)::multivariate_normal_from_factorization/3 -->
 <g id="edge20" class="edge">
 <title>adaptive_step/11&#45;&gt;multivariate_distributions(Random)::multivariate_normal_from_factorization/3</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M2976.59,-304.41C3098.27,-299.1 3364.53,-284.77 3587,-254 3663.79,-243.38 3750.18,-225.69 3812.39,-211.91"/>
 <polygon fill="black" stroke="black" points="3812.85,-215.4 3821.85,-209.81 3811.33,-208.56 3812.85,-215.4"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="3638.28" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -464,12 +464,12 @@
 <!-- adaptive_step/11&#45;&gt;linear_algebra::subtract_vectors/3 -->
 <g id="edge21" class="edge">
 <title>adaptive_step/11&#45;&gt;linear_algebra::subtract_vectors/3</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M2976.47,-303.28C3163.53,-292.49 3710.55,-258.89 4174.83,-209.32"/>
 <polygon fill="black" stroke="black" points="4175.05,-212.82 4184.62,-208.27 4174.3,-205.86 4175.05,-212.82"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="3795.23" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -491,12 +491,12 @@
 <!-- adaptive_step/11&#45;&gt;linear_algebra::scale_vector/3 -->
 <g id="edge22" class="edge">
 <title>adaptive_step/11&#45;&gt;linear_algebra::scale_vector/3</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M2976.7,-297.06C3047.69,-286.47 3163.29,-269.17 3263,-254 3392.82,-234.25 3437.88,-268.37 3555,-209 3575.18,-198.77 3571.71,-184.83 3591,-173 3652.76,-135.12 3730.74,-110.27 3791.85,-95.07"/>
 <polygon fill="black" stroke="black" points="3792.31,-98.56 3801.2,-92.79 3790.65,-91.76 3792.31,-98.56"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="3591" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -518,12 +518,12 @@
 <!-- adaptive_step/11&#45;&gt;linear_algebra::add_vectors/3 -->
 <g id="edge23" class="edge">
 <title>adaptive_step/11&#45;&gt;linear_algebra::add_vectors/3</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M2843.46,-303.05C2662.43,-292 2145.7,-258.39 1705.93,-209.29"/>
 <polygon fill="black" stroke="black" points="1706.41,-205.83 1696.08,-208.19 1705.63,-212.78 1706.41,-205.83"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="2166.79" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -545,12 +545,12 @@
 <!-- adaptive_step/11&#45;&gt;linear_algebra::add_scaled_outer_product/4 -->
 <g id="edge24" class="edge">
 <title>adaptive_step/11&#45;&gt;linear_algebra::add_scaled_outer_product/4</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M2843.38,-299.68C2681.11,-281.84 2261.62,-235.72 2027.71,-210"/>
 <polygon fill="black" stroke="black" points="2028.19,-206.53 2017.87,-208.92 2027.43,-213.49 2028.19,-206.53"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="2418.36" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -572,12 +572,12 @@
 <!-- adaptive_step/11&#45;&gt;univariate_distributions(Random)::standard_normal_samples/2 -->
 <g id="edge27" class="edge">
 <title>adaptive_step/11&#45;&gt;univariate_distributions(Random)::standard_normal_samples/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
 <path fill="none" stroke="black" d="M2843.59,-295.45C2730.36,-275.75 2498.76,-235.45 2360.4,-211.38"/>
 <polygon fill="black" stroke="black" points="2361.31,-207.99 2350.86,-209.72 2360.11,-214.88 2361.31,-207.99"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="2599.32" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -599,12 +599,12 @@
 <!-- adaptive_step/11&#45;&gt;linear_algebra::matrix_vector_product/3 -->
 <g id="edge28" class="edge">
 <title>adaptive_step/11&#45;&gt;linear_algebra::matrix_vector_product/3</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
 <path fill="none" stroke="black" d="M2866.56,-289.53C2816.02,-269.21 2732.54,-235.64 2677.9,-213.67"/>
 <polygon fill="black" stroke="black" points="2679.36,-210.49 2668.78,-210.01 2676.75,-216.98 2679.36,-210.49"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="2775.58" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -626,12 +626,12 @@
 <!-- adaptive_step/11&#45;&gt;linear_algebra::euclidean_norm/2 -->
 <g id="edge29" class="edge">
 <title>adaptive_step/11&#45;&gt;linear_algebra::euclidean_norm/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="calls">
 <path fill="none" stroke="black" d="M2908.94,-289.53C2907.83,-271.28 2906.06,-242.33 2904.75,-220.7"/>
 <polygon fill="black" stroke="black" points="2908.24,-220.53 2904.14,-210.76 2901.26,-220.96 2908.24,-220.53"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="2906.71" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -650,12 +650,12 @@
 <!-- adaptive_step/11&#45;&gt;^^random_walk_propose/5 -->
 <g id="edge10" class="edge">
 <title>adaptive_step/11&#45;&gt;^^random_walk_propose/5</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L124" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M2943.26,-289.53C2981.32,-269.55 3043.77,-236.76 3085.62,-214.78"/>
 <polygon fill="black" stroke="black" points="3087.22,-217.89 3094.45,-210.15 3083.96,-211.7 3087.22,-217.89"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L124">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="3026.07" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -674,12 +674,12 @@
 <!-- metropolis_move/7&#45;&gt;^^target_log_density/3 -->
 <g id="edge11" class="edge">
 <title>metropolis_move/7&#45;&gt;^^target_log_density/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="calls">
 <path fill="none" stroke="black" d="M4522.57,-172.53C4520.02,-154.19 4515.96,-125.06 4512.95,-103.4"/>
 <polygon fill="black" stroke="black" points="4516.45,-103.17 4511.61,-93.75 4509.52,-104.14 4516.45,-103.17"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137">
 <text xml:space="preserve" text-anchor="start" x="4517.48" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -698,12 +698,12 @@
 <!-- metropolis_move/7&#45;&gt;^^acceptance_probability/2 -->
 <g id="edge12" class="edge">
 <title>metropolis_move/7&#45;&gt;^^acceptance_probability/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="calls">
 <path fill="none" stroke="black" d="M4463.79,-172.53C4391.39,-151.87 4271,-117.52 4194.14,-95.58"/>
 <polygon fill="black" stroke="black" points="4195.15,-92.24 4184.58,-92.86 4193.23,-98.97 4195.15,-92.24"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137">
 <text xml:space="preserve" text-anchor="start" x="4335.58" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -722,12 +722,12 @@
 <!-- metropolis_move/7&#45;&gt;^^metropolis_accept/2 -->
 <g id="edge13" class="edge">
 <title>metropolis_move/7&#45;&gt;^^metropolis_accept/2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="calls">
 <path fill="none" stroke="black" d="M4494.17,-172.53C4459.04,-152.63 4401.5,-120.04 4362.71,-98.06"/>
 <polygon fill="black" stroke="black" points="4364.53,-95.07 4354.11,-93.19 4361.08,-101.16 4364.53,-95.07"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L137">
 <text xml:space="preserve" text-anchor="start" x="4429.59" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -749,12 +749,12 @@
 <!-- proposal_covariance/5&#45;&gt;linear_algebra::scale_matrix/3 -->
 <g id="edge30" class="edge">
 <title>proposal_covariance/5&#45;&gt;linear_algebra::scale_matrix/3</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M3235.81,-174.31C3232.84,-173.85 3229.89,-173.41 3227,-173 2872.91,-122.65 2778.72,-134.69 2419.89,-92.2"/>
 <polygon fill="black" stroke="black" points="2420.5,-88.74 2410.15,-91.04 2419.67,-95.7 2420.5,-88.74"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="2904.92" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -776,12 +776,12 @@
 <!-- proposal_covariance/5&#45;&gt;linear_algebra::shift_matrix_diagonal/3 -->
 <g id="edge31" class="edge">
 <title>proposal_covariance/5&#45;&gt;linear_algebra::shift_matrix_diagonal/3</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M3236.27,-174.57C3233.14,-174.03 3230.04,-173.51 3227,-173 3047.49,-143.06 2839.68,-112.85 2706.41,-94.04"/>
 <polygon fill="black" stroke="black" points="2707.24,-90.62 2696.85,-92.7 2706.26,-97.56 2707.24,-90.62"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="2992.12" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -803,12 +803,12 @@
 <!-- proposal_covariance/5&#45;&gt;linear_algebra::transpose_matrix/2 -->
 <g id="edge32" class="edge">
 <title>proposal_covariance/5&#45;&gt;linear_algebra::transpose_matrix/2</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M3248.53,-172.53C3164.65,-151.75 3024.85,-117.1 2936.43,-95.18"/>
 <polygon fill="black" stroke="black" points="2937.39,-91.81 2926.84,-92.81 2935.71,-98.61 2937.39,-91.81"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="3100.91" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -830,12 +830,12 @@
 <!-- proposal_covariance/5&#45;&gt;linear_algebra::add_matrices/3 -->
 <g id="edge33" class="edge">
 <title>proposal_covariance/5&#45;&gt;linear_algebra::add_matrices/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="calls">
 <path fill="none" stroke="black" d="M3287.41,-172.53C3251.34,-152.59 3192.2,-119.9 3152.46,-97.92"/>
 <polygon fill="black" stroke="black" points="3154.32,-94.95 3143.87,-93.17 3150.93,-101.08 3154.32,-94.95"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L156">
 <text xml:space="preserve" text-anchor="start" x="3221.24" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -843,12 +843,12 @@
 <!-- robust_update/5&#45;&gt;linear_algebra::scale_vector/3 -->
 <g id="edge34" class="edge">
 <title>robust_update/5&#45;&gt;linear_algebra::scale_vector/3</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="calls">
 <path fill="none" stroke="black" d="M3496.69,-172.52C3509.01,-158.11 3528.45,-138.41 3550,-128 3560.07,-123.13 3674.19,-105.99 3767.88,-92.5"/>
 <polygon fill="black" stroke="black" points="3768.3,-95.98 3777.7,-91.09 3767.3,-89.05 3768.3,-95.98"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="3550" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -870,12 +870,12 @@
 <!-- robust_update/5&#45;&gt;linear_algebra::cholesky_update/3 -->
 <g id="edge35" class="edge">
 <title>robust_update/5&#45;&gt;linear_algebra::cholesky_update/3</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="calls">
 <path fill="none" stroke="black" d="M3481.01,-172.59C3480.42,-158.99 3481.89,-140.39 3492,-128 3502.97,-114.55 3517.64,-104.51 3533.48,-97.02"/>
 <polygon fill="black" stroke="black" points="3534.85,-100.24 3542.64,-93.06 3532.07,-93.82 3534.85,-100.24"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="3492" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -897,12 +897,12 @@
 <!-- robust_update/5&#45;&gt;linear_algebra::cholesky_downdate/3 -->
 <g id="edge36" class="edge">
 <title>robust_update/5&#45;&gt;linear_algebra::cholesky_downdate/3</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="calls">
 <path fill="none" stroke="black" d="M3465.84,-172.53C3446.98,-153.34 3416.51,-122.33 3395,-100.44"/>
 <polygon fill="black" stroke="black" points="3397.52,-98.01 3388.01,-93.33 3392.53,-102.92 3397.52,-98.01"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="3429.89" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -912,7 +912,7 @@
 <title>kernel_state/2</title>
 <polygon fill="cornsilk" stroke="black" points="3413.61,-443 3294.39,-443 3294.39,-407 3413.61,-407 3413.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="3302.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L183">
+<g id="a_node8_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L183">
 <text xml:space="preserve" text-anchor="start" x="3307.79" y="-426.71" font-family="monospace" font-size="11.00">kernel_state/2</text>
 </a>
 </g>
@@ -926,7 +926,7 @@
 <title>kernel_counts/3</title>
 <polygon fill="cornsilk" stroke="black" points="3712.91,-443 3587.09,-443 3587.09,-407 3712.91,-407 3712.91,-443"/>
 <text xml:space="preserve" text-anchor="start" x="3595.09" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L185">
+<g id="a_node9_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="3600.49" y="-426.71" font-family="monospace" font-size="11.00">kernel_counts/3</text>
 </a>
 </g>
@@ -940,7 +940,7 @@
 <title>kernel_diagnostics/2</title>
 <polygon fill="cornsilk" stroke="black" points="3967.41,-443 3808.59,-443 3808.59,-407 3967.41,-407 3967.41,-443"/>
 <text xml:space="preserve" text-anchor="start" x="3816.59" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187">
+<g id="a_node10_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187">
 <text xml:space="preserve" text-anchor="start" x="3821.99" y="-426.71" font-family="monospace" font-size="11.00">kernel_diagnostics/2</text>
 </a>
 </g>
@@ -954,7 +954,7 @@
 <title>adaptation_diagnostics/7</title>
 <polygon fill="cornsilk" stroke="black" points="3980.61,-326 3795.39,-326 3795.39,-290 3980.61,-290 3980.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="3803.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L190">
+<g id="a_node11_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L190">
 <text xml:space="preserve" text-anchor="start" x="3808.79" y="-309.71" font-family="monospace" font-size="11.00">adaptation_diagnostics/7</text>
 </a>
 </g>
@@ -966,12 +966,12 @@
 <!-- kernel_diagnostics/2&#45;&gt;adaptation_diagnostics/7 -->
 <g id="edge6" class="edge">
 <title>kernel_diagnostics/2&#45;&gt;adaptation_diagnostics/7</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187" xlink:title="calls">
 <path fill="none" stroke="black" d="M3888,-406.53C3888,-388.28 3888,-359.33 3888,-337.7"/>
 <polygon fill="black" stroke="black" points="3891.5,-337.77 3888,-327.77 3884.5,-337.77 3891.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L187">
 <text xml:space="preserve" text-anchor="start" x="3888" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -981,7 +981,7 @@
 <title>random_generator/1</title>
 <polygon fill="cornsilk" stroke="black" points="4169.81,-443 4024.19,-443 4024.19,-407 4169.81,-407 4169.81,-443"/>
 <text xml:space="preserve" text-anchor="start" x="4032.19" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L195">
+<g id="a_node12_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L195">
 <text xml:space="preserve" text-anchor="start" x="4037.59" y="-426.71" font-family="monospace" font-size="11.00">random_generator/1</text>
 </a>
 </g>
@@ -995,7 +995,7 @@
 <title>sampler_default_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="4391.61,-443 4206.39,-443 4206.39,-407 4391.61,-407 4391.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="4214.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L197">
+<g id="a_node13_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L197">
 <text xml:space="preserve" text-anchor="start" x="4219.79" y="-426.71" font-family="monospace" font-size="11.00">sampler_default_option/1</text>
 </a>
 </g>
@@ -1009,7 +1009,7 @@
 <title>sampler_valid_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="4592.01,-443 4419.99,-443 4419.99,-407 4592.01,-407 4592.01,-443"/>
 <text xml:space="preserve" text-anchor="start" x="4427.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L206" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L206">
+<g id="a_node14_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L206" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L206">
 <text xml:space="preserve" text-anchor="start" x="4433.39" y="-426.71" font-family="monospace" font-size="11.00">sampler_valid_option/1</text>
 </a>
 </g>
@@ -1032,12 +1032,12 @@
 <!-- sampler_valid_option/1&#45;&gt;^^valid_step_size/1 -->
 <g id="edge14" class="edge">
 <title>sampler_valid_option/1&#45;&gt;^^valid_step_size/1</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L212" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L212" xlink:title="calls">
 <path fill="none" stroke="black" d="M4506,-406.53C4506,-388.28 4506,-359.33 4506,-337.7"/>
 <polygon fill="black" stroke="black" points="4509.5,-337.77 4506,-327.77 4502.5,-337.77 4509.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L212">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/78ade38ea492000472eb22064802a8a7ff593fd1/library/adaptive_metropolis_sampler/adaptive_metropolis_sampler.lgt#L212">
 <text xml:space="preserve" text-anchor="start" x="4506" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
