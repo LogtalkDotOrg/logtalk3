@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-2030 2595,-2030 2595,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category linda_server</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 19:49</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 22:21</text>
 <g id="clust1" class="cluster">
 <title>cluster_linda_server_category</title>
 <g id="a_clust1"><a xlink:title="linda_server">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2571,-46 2571,-46 2577,-46 2583,-52 2583,-58 2583,-58 2583,-2006 2583,-2006 2583,-2012 2577,-2018 2571,-2018 2571,-2018 20,-2018 20,-2018 14,-2018 8,-2012 8,-2006 8,-2006 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-2002.46" font-family="monospace" font-size="10.00" fill="dimgray">linda_server</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Starts a Linda server with the given options. The predicate succeeds when all clients have disconnected after a shutdown request.">
 <polygon fill="springgreen" stroke="black" points="1365.5,-1865 1292.5,-1865 1292.5,-1829 1365.5,-1829 1365.5,-1865"/>
 <text xml:space="preserve" text-anchor="start" x="1300.5" y="-1849.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L35">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="1305.9" y="-1848.71" font-family="monospace" font-size="11.00">linda/1</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>linda_/1</title>
 <polygon fill="cornsilk" stroke="black" points="1006.81,-1748 927.19,-1748 927.19,-1712 1006.81,-1712 1006.81,-1748"/>
 <text xml:space="preserve" text-anchor="start" x="935.19" y="-1732.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_node22_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="940.6" y="-1731.71" font-family="monospace" font-size="11.00">linda_/1</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- linda/1&#45;&gt;linda_/1 -->
 <g id="edge2" class="edge">
 <title>linda/1&#45;&gt;linda_/1</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L238" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L238" xlink:title="calls">
 <path fill="none" stroke="black" d="M1292.3,-1834.34C1227.33,-1813.7 1091.97,-1770.7 1017.99,-1747.2"/>
 <polygon fill="black" stroke="black" points="1019.13,-1743.89 1008.54,-1744.2 1017.01,-1750.56 1019.13,-1743.89"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L238">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L238">
 <text xml:space="preserve" text-anchor="start" x="1158.85" y="-1786.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -74,7 +74,7 @@
 <g id="a_node2"><a xlink:title="Starts a Linda server on an automatically assigned port using default options. The server address (``Host:Port``) is written to the current output stream. The predicate succeeds when all clients have disconnected after a shutdown request.">
 <polygon fill="springgreen" stroke="black" points="2316.5,-1982 2243.5,-1982 2243.5,-1946 2316.5,-1946 2316.5,-1982"/>
 <text xml:space="preserve" text-anchor="start" x="2251.5" y="-1966.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L48">
+<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L48">
 <text xml:space="preserve" text-anchor="start" x="2256.9" y="-1965.71" font-family="monospace" font-size="11.00">linda/0</text>
 </a>
 </g>
@@ -88,12 +88,12 @@
 <!-- linda/0&#45;&gt;linda/1 -->
 <g id="edge1" class="edge">
 <title>linda/0&#45;&gt;linda/1</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232" xlink:title="calls">
 <path fill="none" stroke="black" d="M2243.01,-1958.53C2094.81,-1940.61 1543.9,-1873.99 1377.14,-1853.82"/>
 <polygon fill="black" stroke="black" points="1377.66,-1850.36 1367.31,-1852.63 1376.82,-1857.31 1377.66,-1850.36"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232">
 <text xml:space="preserve" text-anchor="start" x="1833.01" y="-1903.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -115,12 +115,12 @@
 <!-- linda/0&#45;&gt;os::sleep/1 -->
 <g id="edge41" class="edge">
 <title>linda/0&#45;&gt;os::sleep/1</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232" xlink:title="calls">
 <path fill="none" stroke="black" d="M2287.85,-1945.62C2312.61,-1890.23 2390.16,-1712.45 2436,-1559 2492.21,-1370.82 2500.5,-1321.32 2529,-1127 2541.23,-1043.63 2537.75,-1022.03 2544,-938 2551.42,-838.25 2561.19,-810.53 2539,-713 2537.12,-704.72 2534.63,-695.84 2532.17,-687.76"/>
 <polygon fill="black" stroke="black" points="2535.59,-686.96 2529.25,-678.47 2528.91,-689.06 2535.59,-686.96"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232">
 <text xml:space="preserve" text-anchor="start" x="2500.31" y="-1322.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -142,12 +142,12 @@
 <!-- linda/0&#45;&gt;logtalk::print_message/3 -->
 <g id="edge42" class="edge">
 <title>linda/0&#45;&gt;logtalk::print_message/3</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232" xlink:title="calls">
 <path fill="none" stroke="black" d="M2310.61,-1945.63C2328.76,-1935.31 2352.21,-1921.94 2373,-1910 2395.29,-1897.19 2420.15,-1882.79 2440.29,-1871.1"/>
 <polygon fill="black" stroke="black" points="2441.86,-1874.24 2448.75,-1866.19 2438.34,-1868.19 2441.86,-1874.24"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L232">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L232">
 <text xml:space="preserve" text-anchor="start" x="2387.58" y="-1903.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -158,7 +158,7 @@
 <g id="a_node3"><a xlink:title="Stores the server socket descriptor.">
 <polygon fill="#ff6a6a" stroke="black" points="1968.21,-938 1835.79,-938 1835.79,-902 1968.21,-902 1968.21,-938"/>
 <text xml:space="preserve" text-anchor="start" x="1843.79" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L58">
+<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L58">
 <text xml:space="preserve" text-anchor="start" x="1849.19" y="-921.71" font-family="monospace" font-size="11.00">server_socket_/1</text>
 </a>
 </g>
@@ -175,7 +175,7 @@
 <g id="a_node4"><a xlink:title="Stores active client connections. Each client has an ID, input stream, and output stream.">
 <polygon fill="#ff6a6a" stroke="black" points="414.41,-92 255.59,-92 255.59,-56 414.41,-56 414.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="263.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L66">
+<g id="a_node4_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="268.99" y="-75.71" font-family="monospace" font-size="11.00">client_connection_/3</text>
 </a>
 </g>
@@ -192,7 +192,7 @@
 <g id="a_node5"><a xlink:title="Stores the optional accept hook goal to call when a client connects.">
 <polygon fill="#ff6a6a" stroke="black" points="315.61,-938 196.39,-938 196.39,-902 315.61,-902 315.61,-938"/>
 <text xml:space="preserve" text-anchor="start" x="204.39" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L74">
+<g id="a_node5_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="209.79" y="-921.71" font-family="monospace" font-size="11.00">accept_hook_/1</text>
 </a>
 </g>
@@ -209,7 +209,7 @@
 <g id="a_node6"><a xlink:title="Flag indicating the server is running.">
 <polygon fill="#ff6a6a" stroke="black" points="157.51,-938 18.49,-938 18.49,-902 157.51,-902 157.51,-938"/>
 <text xml:space="preserve" text-anchor="start" x="26.49" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L82" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L82">
+<g id="a_node6_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L82" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L82">
 <text xml:space="preserve" text-anchor="start" x="31.89" y="-921.71" font-family="monospace" font-size="11.00">server_running_/1</text>
 </a>
 </g>
@@ -226,7 +226,7 @@
 <g id="a_node7"><a xlink:title="Flag indicating the server has received a shutdown request.">
 <polygon fill="#ff6a6a" stroke="black" points="499.81,-938 354.19,-938 354.19,-902 499.81,-902 499.81,-938"/>
 <text xml:space="preserve" text-anchor="start" x="362.19" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L90">
+<g id="a_node7_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="367.59" y="-921.71" font-family="monospace" font-size="11.00">server_shutdown_/0</text>
 </a>
 </g>
@@ -243,7 +243,7 @@
 <g id="a_node8"><a xlink:title="Flag indicating the server accept loop has stopped.">
 <polygon fill="#ff6a6a" stroke="black" points="730.01,-938 557.99,-938 557.99,-902 730.01,-902 730.01,-938"/>
 <text xml:space="preserve" text-anchor="start" x="565.99" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L97">
+<g id="a_node8_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="571.39" y="-921.71" font-family="monospace" font-size="11.00">accept_loop_stopped_/0</text>
 </a>
 </g>
@@ -260,7 +260,7 @@
 <g id="a_node9"><a xlink:title="Stores tuples in the Linda tuple space.">
 <polygon fill="#ff6a6a" stroke="black" points="1730.01,-677 1635.99,-677 1635.99,-641 1730.01,-641 1730.01,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1643.99" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L104">
+<g id="a_node9_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="1656.6" y="-660.71" font-family="monospace" font-size="11.00">tuple_/1</text>
 </a>
 </g>
@@ -277,7 +277,7 @@
 <g id="a_node10"><a xlink:title="Stores blocked clients waiting for tuples. Records the client ID, request pattern, and output stream.">
 <polygon fill="#ff6a6a" stroke="black" points="1327.01,-92 1232.99,-92 1232.99,-56 1327.01,-56 1327.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1240.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L112" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L112">
+<g id="a_node10_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L112" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L112">
 <text xml:space="preserve" text-anchor="start" x="1246.99" y="-75.71" font-family="monospace" font-size="11.00">waiting_/3</text>
 </a>
 </g>
@@ -294,7 +294,7 @@
 <g id="a_node11"><a xlink:title="Maps client IDs to their corresponding threaded engine names.">
 <polygon fill="#ff6a6a" stroke="black" points="868.21,-92 735.79,-92 735.79,-56 868.21,-56 868.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="743.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L120">
+<g id="a_node11_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L120">
 <text xml:space="preserve" text-anchor="start" x="749.19" y="-75.71" font-family="monospace" font-size="11.00">client_engine_/2</text>
 </a>
 </g>
@@ -311,7 +311,7 @@
 <g id="a_node12"><a xlink:title="Synchronized predicate to add a tuple to the tuple space and wake waiting clients.">
 <polygon fill="#ff6a6a" stroke="black" points="1627.51,-938 1512.49,-938 1512.49,-902 1627.51,-902 1627.51,-938"/>
 <text xml:space="preserve" text-anchor="start" x="1520.49" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L130">
+<g id="a_node12_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="1543.6" y="-921.71" font-family="monospace" font-size="11.00">ts_out/1</text>
 </a>
 </g>
@@ -325,12 +325,12 @@
 <!-- ts_out/1&#45;&gt;tuple_/1 -->
 <g id="edge79" class="edge">
 <title>ts_out/1&#45;&gt;tuple_/1</title>
-<g id="a_edge79"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L558" xlink:title="updates">
+<g id="a_edge79"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L558" xlink:title="updates">
 <path fill="none" stroke="black" d="M1583.87,-901.57C1591.39,-891.57 1600.45,-878.53 1607,-866 1638.16,-806.35 1662.49,-731 1674.59,-689.98"/>
 <polygon fill="black" stroke="black" points="1674.63,-689.84 1672.45,-682.97 1677.96,-678.32 1680.14,-685.19 1674.63,-689.84"/>
 </a>
 </g>
-<g id="a_edge79&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L558" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L558">
+<g id="a_edge79&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L558" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L558">
 <text xml:space="preserve" text-anchor="start" x="1652.23" y="-773.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -340,7 +340,7 @@
 <title>wake_waiting_clients/1</title>
 <polygon fill="cornsilk" stroke="black" points="1531.01,-794 1358.99,-794 1358.99,-758 1531.01,-758 1531.01,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1366.99" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node39_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633">
+<g id="a_node39_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633">
 <text xml:space="preserve" text-anchor="start" x="1372.39" y="-777.71" font-family="monospace" font-size="11.00">wake_waiting_clients/1</text>
 </a>
 </g>
@@ -352,12 +352,12 @@
 <!-- ts_out/1&#45;&gt;wake_waiting_clients/1 -->
 <g id="edge28" class="edge">
 <title>ts_out/1&#45;&gt;wake_waiting_clients/1</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L558" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L558" xlink:title="calls">
 <path fill="none" stroke="black" d="M1574,-901.57C1577.38,-882.27 1579.62,-851.12 1565,-830 1555.84,-816.76 1542.58,-806.8 1528.2,-799.3"/>
 <polygon fill="black" stroke="black" points="1530,-796.28 1519.46,-795.15 1526.99,-802.6 1530,-796.28"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L558" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L558">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L558" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L558">
 <text xml:space="preserve" text-anchor="start" x="1576.22" y="-845.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -368,7 +368,7 @@
 <g id="a_node13"><a xlink:title="Synchronized predicate to remove a matching tuple or register a waiting client.">
 <polygon fill="#ff6a6a" stroke="black" points="2067.51,-794 1952.49,-794 1952.49,-758 2067.51,-758 2067.51,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1960.49" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L137">
+<g id="a_node13_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L137">
 <text xml:space="preserve" text-anchor="start" x="1986.9" y="-777.71" font-family="monospace" font-size="11.00">ts_in/4</text>
 </a>
 </g>
@@ -382,12 +382,12 @@
 <!-- ts_in/4&#45;&gt;tuple_/1 -->
 <g id="edge80" class="edge">
 <title>ts_in/4&#45;&gt;tuple_/1</title>
-<g id="a_edge80"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L563" xlink:title="updates">
+<g id="a_edge80"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L563" xlink:title="updates">
 <path fill="none" stroke="black" d="M1959.03,-757.61C1929.05,-747.33 1890.44,-734.03 1856.19,-722 1818.22,-708.66 1775.66,-693.43 1742.24,-681.4"/>
 <polygon fill="black" stroke="black" points="1742.5,-681.5 1735.5,-683.23 1731.21,-677.43 1738.21,-675.7 1742.5,-681.5"/>
 </a>
 </g>
-<g id="a_edge80&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L563" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L563">
+<g id="a_edge80&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L563" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L563">
 <text xml:space="preserve" text-anchor="start" x="1856.19" y="-715.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -395,12 +395,12 @@
 <!-- ts_in/4&#45;&gt;waiting_/3 -->
 <g id="edge81" class="edge">
 <title>ts_in/4&#45;&gt;waiting_/3</title>
-<g id="a_edge81"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L563" xlink:title="updates">
+<g id="a_edge81"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L563" xlink:title="updates">
 <path fill="none" stroke="black" d="M2019.59,-757.66C2030.85,-735.65 2048,-696.17 2048,-660 2048,-660 2048,-660 2048,-190 2048,-118.56 1521.58,-86.59 1340.4,-77.7"/>
 <polygon fill="black" stroke="black" points="1340.35,-77.7 1334.16,-81.4 1328.36,-77.12 1334.55,-73.41 1340.35,-77.7"/>
 </a>
 </g>
-<g id="a_edge81&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L563" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L563">
+<g id="a_edge81&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L563" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L563">
 <text xml:space="preserve" text-anchor="start" x="2048" y="-422.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -411,7 +411,7 @@
 <g id="a_node14"><a xlink:title="Synchronized predicate to try removing a matching tuple without blocking.">
 <polygon fill="#ff6a6a" stroke="black" points="1828.91,-866 1703.09,-866 1703.09,-830 1828.91,-830 1828.91,-866"/>
 <text xml:space="preserve" text-anchor="start" x="1711.09" y="-850.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L144" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L144">
+<g id="a_node14_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L144" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L144">
 <text xml:space="preserve" text-anchor="start" x="1716.49" y="-849.71" font-family="monospace" font-size="11.00">ts_in_noblock/2</text>
 </a>
 </g>
@@ -425,12 +425,12 @@
 <!-- ts_in_noblock/2&#45;&gt;tuple_/1 -->
 <g id="edge82" class="edge">
 <title>ts_in_noblock/2&#45;&gt;tuple_/1</title>
-<g id="a_edge82"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L571" xlink:title="updates">
+<g id="a_edge82"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L571" xlink:title="updates">
 <path fill="none" stroke="black" d="M1758.34,-829.74C1744.11,-797.68 1713.45,-728.6 1695.95,-689.17"/>
 <polygon fill="black" stroke="black" points="1696,-689.28 1689.91,-685.42 1691.13,-678.31 1697.22,-682.17 1696,-689.28"/>
 </a>
 </g>
-<g id="a_edge82&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L571" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L571">
+<g id="a_edge82&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L571" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L571">
 <text xml:space="preserve" text-anchor="start" x="1741.8" y="-773.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -441,7 +441,7 @@
 <g id="a_node15"><a xlink:title="Synchronized predicate to remove a tuple matching one of multiple patterns or register a waiting client.">
 <polygon fill="#ff6a6a" stroke="black" points="1913.51,-794 1798.49,-794 1798.49,-758 1913.51,-758 1913.51,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1806.49" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L151" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L151">
+<g id="a_node15_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L151" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L151">
 <text xml:space="preserve" text-anchor="start" x="1816.39" y="-777.71" font-family="monospace" font-size="11.00">ts_in_list/4</text>
 </a>
 </g>
@@ -455,12 +455,12 @@
 <!-- ts_in_list/4&#45;&gt;tuple_/1 -->
 <g id="edge83" class="edge">
 <title>ts_in_list/4&#45;&gt;tuple_/1</title>
-<g id="a_edge83"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577" xlink:title="updates">
+<g id="a_edge83"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577" xlink:title="updates">
 <path fill="none" stroke="black" d="M1806.9,-757.59C1785.35,-748.71 1760.42,-736.67 1740.19,-722 1726.72,-712.23 1713.93,-698.9 1703.88,-687.11"/>
 <polygon fill="black" stroke="black" points="1703.98,-687.25 1697.09,-685.15 1696.37,-677.97 1703.27,-680.07 1703.98,-687.25"/>
 </a>
 </g>
-<g id="a_edge83&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577">
+<g id="a_edge83&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577">
 <text xml:space="preserve" text-anchor="start" x="1740.19" y="-715.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -468,12 +468,12 @@
 <!-- ts_in_list/4&#45;&gt;waiting_/3 -->
 <g id="edge84" class="edge">
 <title>ts_in_list/4&#45;&gt;waiting_/3</title>
-<g id="a_edge84"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577" xlink:title="updates">
+<g id="a_edge84"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577" xlink:title="updates">
 <path fill="none" stroke="black" d="M1853.03,-757.52C1849.48,-735.04 1844,-694.73 1844,-660 1844,-660 1844,-660 1844,-190 1844,-88.01 1485.41,-75.55 1340.09,-74.69"/>
 <polygon fill="black" stroke="black" points="1340.02,-74.69 1334,-78.67 1328.02,-74.64 1334.03,-70.67 1340.02,-74.69"/>
 </a>
 </g>
-<g id="a_edge84&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577">
+<g id="a_edge84&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577">
 <text xml:space="preserve" text-anchor="start" x="1844" y="-422.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -483,7 +483,7 @@
 <title>find_matching_tuple/2</title>
 <polygon fill="cornsilk" stroke="black" points="2028.71,-677 1863.29,-677 1863.29,-641 2028.71,-641 2028.71,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1871.29" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node37_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L617" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L617">
+<g id="a_node37_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L617" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L617">
 <text xml:space="preserve" text-anchor="start" x="1876.69" y="-660.71" font-family="monospace" font-size="11.00">find_matching_tuple/2</text>
 </a>
 </g>
@@ -495,12 +495,12 @@
 <!-- ts_in_list/4&#45;&gt;find_matching_tuple/2 -->
 <g id="edge29" class="edge">
 <title>ts_in_list/4&#45;&gt;find_matching_tuple/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577" xlink:title="calls">
 <path fill="none" stroke="black" d="M1869.67,-757.53C1884.49,-738.6 1908.31,-708.16 1925.4,-686.32"/>
 <polygon fill="black" stroke="black" points="1928.16,-688.48 1931.56,-678.45 1922.64,-684.16 1928.16,-688.48"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L577">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L577">
 <text xml:space="preserve" text-anchor="start" x="1903.7" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -511,7 +511,7 @@
 <g id="a_node16"><a xlink:title="Synchronized predicate to read a matching tuple or register a waiting client.">
 <polygon fill="#ff6a6a" stroke="black" points="1277.51,-866 1162.49,-866 1162.49,-830 1277.51,-830 1277.51,-866"/>
 <text xml:space="preserve" text-anchor="start" x="1170.49" y="-850.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L158">
+<g id="a_node16_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L158">
 <text xml:space="preserve" text-anchor="start" x="1196.9" y="-849.71" font-family="monospace" font-size="11.00">ts_rd/4</text>
 </a>
 </g>
@@ -525,12 +525,12 @@
 <!-- ts_rd/4&#45;&gt;waiting_/3 -->
 <g id="edge85" class="edge">
 <title>ts_rd/4&#45;&gt;waiting_/3</title>
-<g id="a_edge85"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L584" xlink:title="updates">
+<g id="a_edge85"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L584" xlink:title="updates">
 <path fill="none" stroke="black" d="M1216.16,-829.6C1201.53,-760.85 1151.45,-501.53 1179,-290 1185.95,-236.66 1187.11,-221.68 1210,-173 1222.18,-147.1 1241.35,-120.88 1256.55,-102.08"/>
 <polygon fill="black" stroke="black" points="1256.51,-102.13 1257.26,-94.96 1264.17,-92.89 1263.42,-100.06 1256.51,-102.13"/>
 </a>
 </g>
-<g id="a_edge85&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L584" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L584">
+<g id="a_edge85&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L584" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L584">
 <text xml:space="preserve" text-anchor="start" x="1172.16" y="-481.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -541,7 +541,7 @@
 <g id="a_node17"><a xlink:title="Synchronized predicate to try reading a matching tuple without blocking.">
 <polygon fill="#ff6a6a" stroke="black" points="1277.91,-938 1152.09,-938 1152.09,-902 1277.91,-902 1277.91,-938"/>
 <text xml:space="preserve" text-anchor="start" x="1160.09" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L165">
+<g id="a_node17_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L165">
 <text xml:space="preserve" text-anchor="start" x="1165.49" y="-921.71" font-family="monospace" font-size="11.00">ts_rd_noblock/2</text>
 </a>
 </g>
@@ -558,7 +558,7 @@
 <g id="a_node18"><a xlink:title="Synchronized predicate to read a tuple matching one of multiple patterns or register a waiting client.">
 <polygon fill="#ff6a6a" stroke="black" points="1093.51,-938 978.49,-938 978.49,-902 1093.51,-902 1093.51,-938"/>
 <text xml:space="preserve" text-anchor="start" x="986.49" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L172">
+<g id="a_node18_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="996.39" y="-921.71" font-family="monospace" font-size="11.00">ts_rd_list/4</text>
 </a>
 </g>
@@ -572,12 +572,12 @@
 <!-- ts_rd_list/4&#45;&gt;waiting_/3 -->
 <g id="edge86" class="edge">
 <title>ts_rd_list/4&#45;&gt;waiting_/3</title>
-<g id="a_edge86"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L597" xlink:title="updates">
+<g id="a_edge86"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L597" xlink:title="updates">
 <path fill="none" stroke="black" d="M1027.24,-901.77C1015.78,-878.17 996.3,-834.15 989,-794 986.14,-778.26 988.19,-773.98 989,-758 992.56,-688.17 1005,-671.42 1005,-601.5 1005,-601.5 1005,-601.5 1005,-190 1005,-162.35 991.59,-148.62 1010,-128 1037.25,-97.47 1148.97,-84.07 1219.88,-78.54"/>
 <polygon fill="black" stroke="black" points="1219.75,-78.55 1225.44,-74.12 1231.72,-77.66 1226.03,-82.09 1219.75,-78.55"/>
 </a>
 </g>
-<g id="a_edge86&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L597" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L597">
+<g id="a_edge86&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L597" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L597">
 <text xml:space="preserve" text-anchor="start" x="1005" y="-481.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -587,7 +587,7 @@
 <title>find_matching_tuple_rd/2</title>
 <polygon fill="cornsilk" stroke="black" points="1183.61,-794 998.39,-794 998.39,-758 1183.61,-758 1183.61,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1006.39" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node38_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L623" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L623">
+<g id="a_node38_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L623" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L623">
 <text xml:space="preserve" text-anchor="start" x="1011.79" y="-777.71" font-family="monospace" font-size="11.00">find_matching_tuple_rd/2</text>
 </a>
 </g>
@@ -599,12 +599,12 @@
 <!-- ts_rd_list/4&#45;&gt;find_matching_tuple_rd/2 -->
 <g id="edge30" class="edge">
 <title>ts_rd_list/4&#45;&gt;find_matching_tuple_rd/2</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L597" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L597" xlink:title="calls">
 <path fill="none" stroke="black" d="M1041.17,-901.72C1046.74,-883.63 1056.13,-854.5 1066,-830 1069.34,-821.7 1073.34,-812.84 1077.15,-804.79"/>
 <polygon fill="black" stroke="black" points="1080.29,-806.33 1081.49,-795.8 1073.99,-803.29 1080.29,-806.33"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L597" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L597">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L597" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L597">
 <text xml:space="preserve" text-anchor="start" x="1066" y="-845.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -615,7 +615,7 @@
 <g id="a_node19"><a xlink:title="Synchronized predicate to collect all tuples matching a pattern.">
 <polygon fill="#ff6a6a" stroke="black" points="1474.31,-938 1295.69,-938 1295.69,-902 1474.31,-902 1474.31,-938"/>
 <text xml:space="preserve" text-anchor="start" x="1303.69" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L179" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L179">
+<g id="a_node19_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L179" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L179">
 <text xml:space="preserve" text-anchor="start" x="1309.09" y="-921.71" font-family="monospace" font-size="11.00">ts_findall_rd_noblock/3</text>
 </a>
 </g>
@@ -632,7 +632,7 @@
 <g id="a_node20"><a xlink:title="Synchronized predicate to collect and remove all tuples matching a pattern.">
 <polygon fill="#ff6a6a" stroke="black" points="1564.31,-866 1385.69,-866 1385.69,-830 1564.31,-830 1564.31,-866"/>
 <text xml:space="preserve" text-anchor="start" x="1393.69" y="-850.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L186" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L186">
+<g id="a_node20_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L186" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L186">
 <text xml:space="preserve" text-anchor="start" x="1399.09" y="-849.71" font-family="monospace" font-size="11.00">ts_findall_in_noblock/3</text>
 </a>
 </g>
@@ -646,12 +646,12 @@
 <!-- ts_findall_in_noblock/3&#45;&gt;tuple_/1 -->
 <g id="edge87" class="edge">
 <title>ts_findall_in_noblock/3&#45;&gt;tuple_/1</title>
-<g id="a_edge87"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L610" xlink:title="updates">
+<g id="a_edge87"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L610" xlink:title="updates">
 <path fill="none" stroke="black" d="M1496.98,-829.7C1509.72,-819.52 1525.97,-806.27 1540,-794 1581.47,-757.74 1627.68,-713.74 1656.05,-686.3"/>
 <polygon fill="black" stroke="black" points="1656.05,-686.31 1657.57,-679.26 1664.66,-677.95 1663.14,-685 1656.05,-686.31"/>
 </a>
 </g>
-<g id="a_edge87&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L610" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L610">
+<g id="a_edge87&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L610" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L610">
 <text xml:space="preserve" text-anchor="start" x="1580.05" y="-773.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -661,7 +661,7 @@
 <title>wait_for_accept_loop_to_stop/1</title>
 <polygon fill="cornsilk" stroke="black" points="2513.42,-938 2288.58,-938 2288.58,-902 2513.42,-902 2513.42,-938"/>
 <text xml:space="preserve" text-anchor="start" x="2296.58" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L354" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L354">
+<g id="a_node21_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L354" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L354">
 <text xml:space="preserve" text-anchor="start" x="2301.98" y="-921.71" font-family="monospace" font-size="11.00">wait_for_accept_loop_to_stop/1</text>
 </a>
 </g>
@@ -675,7 +675,7 @@
 <title>wait_for_accept_loop_to_stop/2</title>
 <polygon fill="cornsilk" stroke="black" points="2513.42,-794 2288.58,-794 2288.58,-758 2513.42,-758 2513.42,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2296.58" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L357" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L357">
+<g id="a_node30_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L357" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L357">
 <text xml:space="preserve" text-anchor="start" x="2301.98" y="-777.71" font-family="monospace" font-size="11.00">wait_for_accept_loop_to_stop/2</text>
 </a>
 </g>
@@ -687,12 +687,12 @@
 <!-- wait_for_accept_loop_to_stop/1&#45;&gt;wait_for_accept_loop_to_stop/2 -->
 <g id="edge11" class="edge">
 <title>wait_for_accept_loop_to_stop/1&#45;&gt;wait_for_accept_loop_to_stop/2</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L354" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L354" xlink:title="calls">
 <path fill="none" stroke="black" d="M2401,-901.59C2401,-877.61 2401,-834.14 2401,-805.42"/>
 <polygon fill="black" stroke="black" points="2404.5,-805.62 2401,-795.62 2397.5,-805.62 2404.5,-805.62"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L354" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L354">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L354" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L354">
 <text xml:space="preserve" text-anchor="start" x="2401" y="-845.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -700,12 +700,12 @@
 <!-- linda_/1&#45;&gt;server_socket_/1 -->
 <g id="edge59" class="edge">
 <title>linda_/1&#45;&gt;server_socket_/1</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="updates">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="updates">
 <path fill="none" stroke="black" d="M1007.16,-1729.31C1211.28,-1730.38 2124,-1728.74 2124,-1614 2124,-1614 2124,-1614 2124,-1036 2124,-1008.35 2136.93,-995.04 2119,-974 2118.41,-973.3 2042.92,-954.97 1981.16,-940.06"/>
 <polygon fill="black" stroke="black" points="1981.16,-940.06 1974.39,-942.54 1969.49,-937.24 1976.27,-934.76 1981.16,-940.06"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="2124" y="-1322.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -713,12 +713,12 @@
 <!-- linda_/1&#45;&gt;server_running_/1 -->
 <g id="edge60" class="edge">
 <title>linda_/1&#45;&gt;server_running_/1</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="updates">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="updates">
 <path fill="none" stroke="black" d="M926.82,-1727.78C759.65,-1722.19 128,-1695.64 128,-1614 128,-1614 128,-1614 128,-1036 128,-1005.32 115.15,-972.47 104.01,-949.77"/>
 <polygon fill="black" stroke="black" points="104,-949.75 97.7,-946.24 98.51,-939.08 104.81,-942.58 104,-949.75"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="128" y="-1322.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -726,12 +726,12 @@
 <!-- linda_/1&#45;&gt;server_shutdown_/0 -->
 <g id="edge57" class="edge">
 <title>linda_/1&#45;&gt;server_shutdown_/0</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="updates">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="updates">
 <path fill="none" stroke="black" d="M926.91,-1729.72C794.12,-1731.06 377,-1726.32 377,-1614 377,-1614 377,-1614 377,-1036 377,-1004.3 393.18,-971.45 407.13,-949.02"/>
 <polygon fill="black" stroke="black" points="407.07,-949.11 407,-941.9 413.63,-939.06 413.7,-946.27 407.07,-949.11"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="377" y="-1322.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -739,12 +739,12 @@
 <!-- linda_/1&#45;&gt;accept_loop_stopped_/0 -->
 <g id="edge58" class="edge">
 <title>linda_/1&#45;&gt;accept_loop_stopped_/0</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="updates">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="updates">
 <path fill="none" stroke="black" d="M959.83,-1711.81C951.24,-1689.62 938,-1649.62 938,-1614 938,-1614 938,-1614 938,-1036 938,-993.14 828.28,-959.73 742.9,-940.22"/>
 <polygon fill="black" stroke="black" points="742.81,-940.2 736.08,-942.79 731.1,-937.58 737.83,-934.99 742.81,-940.2"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="938" y="-1322.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -754,7 +754,7 @@
 <title>wait_for_clients_to_disconnect/0</title>
 <polygon fill="cornsilk" stroke="black" points="2427.02,-1559 2188.98,-1559 2188.98,-1523 2427.02,-1523 2427.02,-1559"/>
 <text xml:space="preserve" text-anchor="start" x="2196.98" y="-1543.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L273" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L273">
+<g id="a_node23_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L273" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L273">
 <text xml:space="preserve" text-anchor="start" x="2202.38" y="-1542.71" font-family="monospace" font-size="11.00">wait_for_clients_to_disconnect/0</text>
 </a>
 </g>
@@ -766,12 +766,12 @@
 <!-- linda_/1&#45;&gt;wait_for_clients_to_disconnect/0 -->
 <g id="edge6" class="edge">
 <title>linda_/1&#45;&gt;wait_for_clients_to_disconnect/0</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="calls">
 <path fill="none" stroke="black" d="M1007.03,-1728.57C1199.12,-1726.31 2021.65,-1714.47 2129,-1676 2192.74,-1653.16 2252.71,-1599.24 2284.47,-1567.2"/>
 <polygon fill="black" stroke="black" points="2286.76,-1569.86 2291.23,-1560.25 2281.75,-1564.97 2286.76,-1569.86"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="2148.89" y="-1669.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -781,7 +781,7 @@
 <title>cleanup_server/1</title>
 <polygon fill="cornsilk" stroke="black" points="528.21,-1055 395.79,-1055 395.79,-1019 528.21,-1019 528.21,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="403.79" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_node24_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="409.19" y="-1038.71" font-family="monospace" font-size="11.00">cleanup_server/1</text>
 </a>
 </g>
@@ -793,12 +793,12 @@
 <!-- linda_/1&#45;&gt;cleanup_server/1 -->
 <g id="edge5" class="edge">
 <title>linda_/1&#45;&gt;cleanup_server/1</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="calls">
 <path fill="none" stroke="black" d="M927.11,-1728.76C804.59,-1726.96 442,-1713.26 442,-1614 442,-1614 442,-1614 442,-1180 442,-1140.35 449.74,-1095.08 455.59,-1066.53"/>
 <polygon fill="black" stroke="black" points="458.99,-1067.37 457.64,-1056.86 452.14,-1065.92 458.99,-1067.37"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="442" y="-1394.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -808,7 +808,7 @@
 <title>process_server_options/2</title>
 <polygon fill="cornsilk" stroke="black" points="359.61,-1415 174.39,-1415 174.39,-1379 359.61,-1379 359.61,-1415"/>
 <text xml:space="preserve" text-anchor="start" x="182.39" y="-1399.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L299" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L299">
+<g id="a_node25_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L299" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L299">
 <text xml:space="preserve" text-anchor="start" x="187.79" y="-1398.71" font-family="monospace" font-size="11.00">process_server_options/2</text>
 </a>
 </g>
@@ -820,12 +820,12 @@
 <!-- linda_/1&#45;&gt;process_server_options/2 -->
 <g id="edge3" class="edge">
 <title>linda_/1&#45;&gt;process_server_options/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="calls">
 <path fill="none" stroke="black" d="M927.13,-1727.53C801.42,-1722.62 418.91,-1705.38 372,-1676 285.69,-1621.94 270.05,-1485.96 267.42,-1426.53"/>
 <polygon fill="black" stroke="black" points="270.93,-1426.78 267.09,-1416.91 263.93,-1427.02 270.93,-1426.78"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="323.99" y="-1610.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -835,7 +835,7 @@
 <title>accept_loop/1</title>
 <polygon fill="cornsilk" stroke="black" points="780.31,-1631 667.69,-1631 667.69,-1595 780.31,-1595 780.31,-1631"/>
 <text xml:space="preserve" text-anchor="start" x="675.69" y="-1615.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319">
+<g id="a_node27_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319">
 <text xml:space="preserve" text-anchor="start" x="681.09" y="-1614.71" font-family="monospace" font-size="11.00">accept_loop/1</text>
 </a>
 </g>
@@ -847,12 +847,12 @@
 <!-- linda_/1&#45;&gt;accept_loop/1 -->
 <g id="edge4" class="edge">
 <title>linda_/1&#45;&gt;accept_loop/1</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="calls">
 <path fill="none" stroke="black" d="M930.09,-1711.53C887.6,-1691.42 817.69,-1658.34 771.26,-1636.36"/>
 <polygon fill="black" stroke="black" points="772.76,-1633.2 762.22,-1632.09 769.76,-1639.53 772.76,-1633.2"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="852.79" y="-1669.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -874,12 +874,12 @@
 <!-- linda_/1&#45;&gt;list::memberchk/2 -->
 <g id="edge43" class="edge">
 <title>linda_/1&#45;&gt;list::memberchk/2</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="calls">
 <path fill="none" stroke="black" d="M976.11,-1711.53C985.86,-1692.85 1001.45,-1662.97 1012.81,-1641.2"/>
 <polygon fill="black" stroke="black" points="1015.78,-1643.08 1017.3,-1632.6 1009.57,-1639.84 1015.78,-1643.08"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="998.8" y="-1669.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -901,12 +901,12 @@
 <!-- linda_/1&#45;&gt;socket::server_open/3 -->
 <g id="edge44" class="edge">
 <title>linda_/1&#45;&gt;socket::server_open/3</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="calls">
 <path fill="none" stroke="black" d="M1001.93,-1711.53C1042.07,-1691.47 1108.04,-1658.48 1151.99,-1636.5"/>
 <polygon fill="black" stroke="black" points="1153.38,-1639.72 1160.76,-1632.12 1150.25,-1633.46 1153.38,-1639.72"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="1088.9" y="-1669.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -928,12 +928,12 @@
 <!-- linda_/1&#45;&gt;socket::current_host/1 -->
 <g id="edge45" class="edge">
 <title>linda_/1&#45;&gt;socket::current_host/1</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="calls">
 <path fill="none" stroke="black" d="M1006.98,-1717.97C1076.68,-1698.75 1221.39,-1658.84 1309.87,-1634.44"/>
 <polygon fill="black" stroke="black" points="1310.74,-1637.84 1319.45,-1631.8 1308.88,-1631.09 1310.74,-1637.84"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L243">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="1188" y="-1669.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -941,12 +941,12 @@
 <!-- wait_for_clients_to_disconnect/0&#45;&gt;os::sleep/1 -->
 <g id="edge46" class="edge">
 <title>wait_for_clients_to_disconnect/0&#45;&gt;os::sleep/1</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L273" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L273" xlink:title="calls">
 <path fill="none" stroke="black" d="M2317.17,-1522.95C2354.12,-1453.1 2492.33,-1181.05 2537,-938 2553.54,-848.02 2537.96,-739.08 2528.72,-688.44"/>
 <polygon fill="black" stroke="black" points="2532.22,-688.09 2526.92,-678.91 2525.34,-689.39 2532.22,-688.09"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L273" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L273">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L273" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L273">
 <text xml:space="preserve" text-anchor="start" x="2498.24" y="-1106.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -954,12 +954,12 @@
 <!-- cleanup_server/1&#45;&gt;server_socket_/1 -->
 <g id="edge62" class="edge">
 <title>cleanup_server/1&#45;&gt;server_socket_/1</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M528.54,-1030.65C575.35,-1027.02 639.48,-1022.29 696,-1019 879.2,-1008.35 1342.8,-1026.8 1521,-983 1530.15,-980.75 1531.16,-976.66 1540.19,-974 1654.98,-940.21 1688.79,-956.54 1807,-938 1812.17,-937.19 1817.49,-936.32 1822.85,-935.43"/>
 <polygon fill="black" stroke="black" points="1822.65,-935.46 1827.89,-930.51 1834.48,-933.45 1829.23,-938.4 1822.65,-935.46"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="1540.19" y="-976.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -967,12 +967,12 @@
 <!-- cleanup_server/1&#45;&gt;client_connection_/3 -->
 <g id="edge68" class="edge">
 <title>cleanup_server/1&#45;&gt;client_connection_/3</title>
-<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M419.71,-1018.66C382.77,-1000.37 335,-967.7 335,-921 335,-921 335,-921 335,-190 335,-161.1 335,-128.1 335,-104.89"/>
 <polygon fill="black" stroke="black" points="335,-105.05 331,-99.05 335,-93.05 339,-99.05 335,-105.05"/>
 </a>
 </g>
-<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="335" y="-539.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -980,12 +980,12 @@
 <!-- cleanup_server/1&#45;&gt;accept_hook_/1 -->
 <g id="edge69" class="edge">
 <title>cleanup_server/1&#45;&gt;accept_hook_/1</title>
-<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M395.36,-1026.93C361.61,-1019.61 321.67,-1006.47 292.19,-983 281.41,-974.41 273.19,-961.68 267.33,-949.98"/>
 <polygon fill="black" stroke="black" points="267.4,-950.13 261.28,-946.31 262.44,-939.2 268.56,-943.01 267.4,-950.13"/>
 </a>
 </g>
-<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="292.19" y="-976.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -993,12 +993,12 @@
 <!-- cleanup_server/1&#45;&gt;server_running_/1 -->
 <g id="edge63" class="edge">
 <title>cleanup_server/1&#45;&gt;server_running_/1</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M395.42,-1022.59C351.47,-1013.1 292.86,-999.2 242.19,-983 206.93,-971.72 168.28,-956.18 138.49,-943.47"/>
 <polygon fill="black" stroke="black" points="138.57,-943.5 131.47,-944.8 127.54,-938.75 134.64,-937.45 138.57,-943.5"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="242.19" y="-976.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1006,12 +1006,12 @@
 <!-- cleanup_server/1&#45;&gt;server_shutdown_/0 -->
 <g id="edge64" class="edge">
 <title>cleanup_server/1&#45;&gt;server_shutdown_/0</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M456.68,-1018.53C451.2,-1000.53 442.56,-972.13 436.01,-950.61"/>
 <polygon fill="black" stroke="black" points="436.01,-950.6 430.43,-946.02 432.51,-939.12 438.09,-943.69 436.01,-950.6"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="445.55" y="-976.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1019,12 +1019,12 @@
 <!-- cleanup_server/1&#45;&gt;accept_loop_stopped_/0 -->
 <g id="edge65" class="edge">
 <title>cleanup_server/1&#45;&gt;accept_loop_stopped_/0</title>
-<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M489.64,-1018.53C520.6,-998.97 570.98,-967.14 605.71,-945.19"/>
 <polygon fill="black" stroke="black" points="605.49,-945.33 608.43,-938.75 615.63,-938.92 612.7,-945.51 605.49,-945.33"/>
 </a>
 </g>
-<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="558.46" y="-976.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1032,12 +1032,12 @@
 <!-- cleanup_server/1&#45;&gt;tuple_/1 -->
 <g id="edge66" class="edge">
 <title>cleanup_server/1&#45;&gt;tuple_/1</title>
-<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M528.63,-1031.45C680.18,-1020.92 1039.42,-994.86 1063,-983 1086.91,-970.98 1092.1,-962.44 1103,-938 1122.68,-893.88 1086.26,-868.68 1115.19,-830 1120.21,-823.3 1384.94,-715.28 1393,-713 1490.3,-685.48 1521.93,-699.16 1623.08,-677.66"/>
 <polygon fill="black" stroke="black" points="1623.17,-677.64 1628.17,-672.44 1634.89,-675.05 1629.89,-680.25 1623.17,-677.64"/>
 </a>
 </g>
-<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="1115.19" y="-845.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1045,12 +1045,12 @@
 <!-- cleanup_server/1&#45;&gt;waiting_/3 -->
 <g id="edge67" class="edge">
 <title>cleanup_server/1&#45;&gt;waiting_/3</title>
-<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M528.56,-1030.64C653.63,-1020.27 912.45,-997.21 926,-983 939.84,-968.5 928.33,-958.03 929,-938 935.17,-754.1 912.89,-707.28 929.19,-524 945.03,-345.91 874.22,-255.06 1000,-128 1030.08,-97.61 1147.22,-84.09 1220.12,-78.52"/>
 <polygon fill="black" stroke="black" points="1219.87,-78.54 1225.57,-74.11 1231.84,-77.67 1226.15,-82.09 1219.87,-78.54"/>
 </a>
 </g>
-<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="929.19" y="-539.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1058,12 +1058,12 @@
 <!-- cleanup_server/1&#45;&gt;client_engine_/2 -->
 <g id="edge61" class="edge">
 <title>cleanup_server/1&#45;&gt;client_engine_/2</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="updates">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="updates">
 <path fill="none" stroke="black" d="M476.98,-1018.61C493.86,-997.16 519,-958.88 519,-921 519,-921 519,-921 519,-190 519,-154.04 540.32,-146.77 571,-128 616.71,-100.02 675.71,-86.79 722.64,-80.55"/>
 <polygon fill="black" stroke="black" points="722.73,-80.54 728.2,-75.84 734.64,-79.08 729.17,-83.78 722.73,-80.54"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="519" y="-539.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1085,12 +1085,12 @@
 <!-- cleanup_server/1&#45;&gt;socket::server_close/1 -->
 <g id="edge47" class="edge">
 <title>cleanup_server/1&#45;&gt;socket::server_close/1</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="calls">
 <path fill="none" stroke="black" d="M507.06,-1018.55C551.14,-1001.54 613.3,-977.69 625,-974 664.14,-961.64 708.11,-950.14 745.58,-941.03"/>
 <polygon fill="black" stroke="black" points="746.1,-944.51 755,-938.76 744.46,-937.7 746.1,-944.51"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L280">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L280">
 <text xml:space="preserve" text-anchor="start" x="625" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1100,7 +1100,7 @@
 <title>process_server_option/2</title>
 <polygon fill="cornsilk" stroke="black" points="353.31,-1271 174.69,-1271 174.69,-1235 353.31,-1235 353.31,-1271"/>
 <text xml:space="preserve" text-anchor="start" x="182.69" y="-1255.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L307">
+<g id="a_node26_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="188.09" y="-1254.71" font-family="monospace" font-size="11.00">process_server_option/2</text>
 </a>
 </g>
@@ -1112,12 +1112,12 @@
 <!-- process_server_options/2&#45;&gt;process_server_option/2 -->
 <g id="edge7" class="edge">
 <title>process_server_options/2&#45;&gt;process_server_option/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L301" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L301" xlink:title="calls">
 <path fill="none" stroke="black" d="M266.63,-1378.59C266.13,-1354.61 265.21,-1311.14 264.6,-1282.42"/>
 <polygon fill="black" stroke="black" points="268.1,-1282.55 264.39,-1272.62 261.11,-1282.7 268.1,-1282.55"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L301" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L301">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L301" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L301">
 <text xml:space="preserve" text-anchor="start" x="265.86" y="-1322.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1125,12 +1125,12 @@
 <!-- process_server_option/2&#45;&gt;accept_hook_/1 -->
 <g id="edge70" class="edge">
 <title>process_server_option/2&#45;&gt;accept_hook_/1</title>
-<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L313" xlink:title="updates">
+<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L313" xlink:title="updates">
 <path fill="none" stroke="black" d="M263.58,-1234.67C262.29,-1181.27 258.36,-1018.77 256.73,-951.09"/>
 <polygon fill="black" stroke="black" points="256.73,-951.06 252.58,-945.15 256.44,-939.06 260.58,-944.96 256.73,-951.06"/>
 </a>
 </g>
-<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L313">
+<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L313">
 <text xml:space="preserve" text-anchor="start" x="260.97" y="-1106.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1140,7 +1140,7 @@
 <title>handle_accepted_connection/3</title>
 <polygon fill="cornsilk" stroke="black" points="722.82,-1487 511.18,-1487 511.18,-1451 722.82,-1451 722.82,-1487"/>
 <text xml:space="preserve" text-anchor="start" x="519.18" y="-1471.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L336">
+<g id="a_node28_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L336">
 <text xml:space="preserve" text-anchor="start" x="524.58" y="-1470.71" font-family="monospace" font-size="11.00">handle_accepted_connection/3</text>
 </a>
 </g>
@@ -1152,12 +1152,12 @@
 <!-- accept_loop/1&#45;&gt;handle_accepted_connection/3 -->
 <g id="edge9" class="edge">
 <title>accept_loop/1&#45;&gt;handle_accepted_connection/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319" xlink:title="calls">
 <path fill="none" stroke="black" d="M710.88,-1594.59C692.33,-1569.97 658.29,-1524.8 636.7,-1496.14"/>
 <polygon fill="black" stroke="black" points="639.62,-1494.2 630.8,-1488.32 634.03,-1498.41 639.62,-1494.2"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319">
 <text xml:space="preserve" text-anchor="start" x="683.23" y="-1538.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1167,7 +1167,7 @@
 <title>note_accept_loop_stopped/0</title>
 <polygon fill="cornsilk" stroke="black" points="784.21,-1127 585.79,-1127 585.79,-1091 784.21,-1091 784.21,-1127"/>
 <text xml:space="preserve" text-anchor="start" x="593.79" y="-1111.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L348" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L348">
+<g id="a_node29_39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L348" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L348">
 <text xml:space="preserve" text-anchor="start" x="599.19" y="-1110.71" font-family="monospace" font-size="11.00">note_accept_loop_stopped/0</text>
 </a>
 </g>
@@ -1179,12 +1179,12 @@
 <!-- accept_loop/1&#45;&gt;note_accept_loop_stopped/0 -->
 <g id="edge8" class="edge">
 <title>accept_loop/1&#45;&gt;note_accept_loop_stopped/0</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319" xlink:title="calls">
 <path fill="none" stroke="black" d="M667.25,-1602.79C598.56,-1588.03 492,-1551.93 492,-1470 492,-1470 492,-1470 492,-1252 492,-1190.19 557.02,-1152.29 611.59,-1131.37"/>
 <polygon fill="black" stroke="black" points="612.74,-1134.67 620.92,-1127.93 610.32,-1128.11 612.74,-1134.67"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319">
 <text xml:space="preserve" text-anchor="start" x="492" y="-1394.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1206,12 +1206,12 @@
 <!-- accept_loop/1&#45;&gt;socket::server_accept/5 -->
 <g id="edge48" class="edge">
 <title>accept_loop/1&#45;&gt;socket::server_accept/5</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319" xlink:title="calls">
 <path fill="none" stroke="black" d="M737,-1594.59C755.38,-1569.97 789.09,-1524.8 810.49,-1496.14"/>
 <polygon fill="black" stroke="black" points="813.14,-1498.43 816.32,-1488.32 807.54,-1494.24 813.14,-1498.43"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L319">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L319">
 <text xml:space="preserve" text-anchor="start" x="789.61" y="-1538.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1221,7 +1221,7 @@
 <title>create_client_engine/3</title>
 <polygon fill="cornsilk" stroke="black" points="693.01,-1343 520.99,-1343 520.99,-1307 693.01,-1307 693.01,-1343"/>
 <text xml:space="preserve" text-anchor="start" x="528.99" y="-1327.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367">
+<g id="a_node31_41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367">
 <text xml:space="preserve" text-anchor="start" x="534.39" y="-1326.71" font-family="monospace" font-size="11.00">create_client_engine/3</text>
 </a>
 </g>
@@ -1233,12 +1233,12 @@
 <!-- handle_accepted_connection/3&#45;&gt;create_client_engine/3 -->
 <g id="edge10" class="edge">
 <title>handle_accepted_connection/3&#45;&gt;create_client_engine/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L336" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L336" xlink:title="calls">
 <path fill="none" stroke="black" d="M615.77,-1450.59C614.09,-1426.61 611.02,-1383.14 609,-1354.42"/>
 <polygon fill="black" stroke="black" points="612.51,-1354.35 608.31,-1344.62 605.52,-1354.84 612.51,-1354.35"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L336">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L336">
 <text xml:space="preserve" text-anchor="start" x="613.19" y="-1394.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1260,12 +1260,12 @@
 <!-- handle_accepted_connection/3&#45;&gt;socket::close/2 -->
 <g id="edge49" class="edge">
 <title>handle_accepted_connection/3&#45;&gt;socket::close/2</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L336" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L336" xlink:title="calls">
 <path fill="none" stroke="black" d="M702.48,-1450.53C1058.04,-1377.03 2406.71,-1089.75 2522,-938 2546.2,-906.15 2542.19,-792.53 2522,-758 2505.52,-729.83 2474.94,-749.9 2458,-722 2430.18,-676.2 2454,-655.08 2454,-601.5 2454,-601.5 2454,-601.5 2454,-190 2454,-135.49 2395.21,-105.86 2344.09,-90.4"/>
 <polygon fill="black" stroke="black" points="2345.35,-87.12 2334.78,-87.73 2343.43,-93.85 2345.35,-87.12"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L336">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L336" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L336">
 <text xml:space="preserve" text-anchor="start" x="2458" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1273,12 +1273,12 @@
 <!-- note_accept_loop_stopped/0&#45;&gt;accept_loop_stopped_/0 -->
 <g id="edge71" class="edge">
 <title>note_accept_loop_stopped/0&#45;&gt;accept_loop_stopped_/0</title>
-<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L348" xlink:title="updates">
+<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L348" xlink:title="updates">
 <path fill="none" stroke="black" d="M695.46,-1090.61C709.9,-1064.16 732.12,-1012.8 713,-974 707.5,-962.84 698.39,-953.37 688.57,-945.66"/>
 <polygon fill="black" stroke="black" points="688.71,-945.76 681.5,-945.54 678.93,-938.8 686.14,-939.02 688.71,-945.76"/>
 </a>
 </g>
-<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L348" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L348">
+<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L348" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L348">
 <text xml:space="preserve" text-anchor="start" x="719.85" y="-1034.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1286,12 +1286,12 @@
 <!-- wait_for_accept_loop_to_stop/2&#45;&gt;os::sleep/1 -->
 <g id="edge50" class="edge">
 <title>wait_for_accept_loop_to_stop/2&#45;&gt;os::sleep/1</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L362" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L362" xlink:title="calls">
 <path fill="none" stroke="black" d="M2439.19,-757.71C2455.93,-748.78 2474.92,-736.66 2489,-722 2498.41,-712.2 2506.03,-699.29 2511.66,-687.79"/>
 <polygon fill="black" stroke="black" points="2514.84,-689.27 2515.81,-678.72 2508.47,-686.36 2514.84,-689.27"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L362" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L362">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L362" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L362">
 <text xml:space="preserve" text-anchor="start" x="2496.42" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1299,12 +1299,12 @@
 <!-- create_client_engine/3&#45;&gt;client_connection_/3 -->
 <g id="edge72" class="edge">
 <title>create_client_engine/3&#45;&gt;client_connection_/3</title>
-<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367" xlink:title="updates">
+<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367" xlink:title="updates">
 <path fill="none" stroke="black" d="M593.36,-1306.74C549.6,-1252.22 406.91,-1080.93 259,-974 230.01,-953.04 207.48,-967.33 187,-938 164.21,-905.36 177,-888.8 177,-849 177,-849 177,-849 177,-190 177,-144.36 220.64,-114.93 262.05,-97.27"/>
 <polygon fill="black" stroke="black" points="261.95,-97.31 266.02,-91.36 273.08,-92.83 269.01,-98.78 261.95,-97.31"/>
 </a>
 </g>
-<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367">
+<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367">
 <text xml:space="preserve" text-anchor="start" x="177" y="-656.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1312,12 +1312,12 @@
 <!-- create_client_engine/3&#45;&gt;client_engine_/2 -->
 <g id="edge73" class="edge">
 <title>create_client_engine/3&#45;&gt;client_engine_/2</title>
-<g id="a_edge73"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367" xlink:title="updates">
+<g id="a_edge73"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367" xlink:title="updates">
 <path fill="none" stroke="black" d="M602.66,-1306.77C590.37,-1257 555.5,-1108.6 544,-983 523.75,-761.91 576,-706.51 576,-484.5 576,-484.5 576,-484.5 576,-190 576,-122.31 657.52,-94.45 722.64,-82.99"/>
 <polygon fill="black" stroke="black" points="722.68,-82.98 727.96,-78.07 734.53,-81.05 729.25,-85.97 722.68,-82.98"/>
 </a>
 </g>
-<g id="a_edge73&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367">
+<g id="a_edge73&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367">
 <text xml:space="preserve" text-anchor="start" x="566.14" y="-656.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1327,7 +1327,7 @@
 <title>client_engine_loop/4</title>
 <polygon fill="cornsilk" stroke="black" points="1120.41,-1199 961.59,-1199 961.59,-1163 1120.41,-1163 1120.41,-1199"/>
 <text xml:space="preserve" text-anchor="start" x="969.59" y="-1183.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node32_43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378">
+<g id="a_node32_43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378">
 <text xml:space="preserve" text-anchor="start" x="974.99" y="-1182.71" font-family="monospace" font-size="11.00">client_engine_loop/4</text>
 </a>
 </g>
@@ -1339,12 +1339,12 @@
 <!-- create_client_engine/3&#45;&gt;client_engine_loop/4 -->
 <g id="edge12" class="edge">
 <title>create_client_engine/3&#45;&gt;client_engine_loop/4</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367" xlink:title="calls">
 <path fill="none" stroke="black" d="M660.22,-1306.59C740.12,-1280.44 890.87,-1231.12 976.78,-1203.01"/>
 <polygon fill="black" stroke="black" points="977.83,-1206.35 986.25,-1199.91 975.66,-1199.7 977.83,-1206.35"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L367">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L367">
 <text xml:space="preserve" text-anchor="start" x="875.64" y="-1250.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1354,7 +1354,7 @@
 <title>remove_client/3</title>
 <polygon fill="cornsilk" stroke="black" points="1149.91,-209 1024.09,-209 1024.09,-173 1149.91,-173 1149.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1032.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node33_44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409">
+<g id="a_node33_44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409">
 <text xml:space="preserve" text-anchor="start" x="1037.49" y="-192.71" font-family="monospace" font-size="11.00">remove_client/3</text>
 </a>
 </g>
@@ -1366,12 +1366,12 @@
 <!-- client_engine_loop/4&#45;&gt;remove_client/3 -->
 <g id="edge14" class="edge">
 <title>client_engine_loop/4&#45;&gt;remove_client/3</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378" xlink:title="calls">
 <path fill="none" stroke="black" d="M1051.06,-1162.87C1066.96,-1133.74 1095.23,-1072.48 1086,-1019 1082.39,-998.08 1085,-989.02 1070,-974 1036.32,-940.29 996.54,-976.89 969,-938 910.03,-854.72 970.95,-580.33 983,-479 989.2,-426.82 984.04,-412.06 1000,-362 1017.09,-308.41 1049.73,-251.2 1069.81,-218.69"/>
 <polygon fill="black" stroke="black" points="1072.71,-220.66 1075.05,-210.32 1066.78,-216.94 1072.71,-220.66"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378">
 <text xml:space="preserve" text-anchor="start" x="958.35" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1381,7 +1381,7 @@
 <title>handle_request/3</title>
 <polygon fill="cornsilk" stroke="black" points="1615.21,-1055 1482.79,-1055 1482.79,-1019 1615.21,-1019 1615.21,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="1490.79" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node34_45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L425">
+<g id="a_node34_45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L425">
 <text xml:space="preserve" text-anchor="start" x="1496.19" y="-1038.71" font-family="monospace" font-size="11.00">handle_request/3</text>
 </a>
 </g>
@@ -1393,12 +1393,12 @@
 <!-- client_engine_loop/4&#45;&gt;handle_request/3 -->
 <g id="edge15" class="edge">
 <title>client_engine_loop/4&#45;&gt;handle_request/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378" xlink:title="calls">
 <path fill="none" stroke="black" d="M1103.55,-1162.52C1197.74,-1136.19 1375.62,-1086.46 1475.75,-1058.48"/>
 <polygon fill="black" stroke="black" points="1476.52,-1061.89 1485.21,-1055.83 1474.64,-1055.15 1476.52,-1061.89"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378">
 <text xml:space="preserve" text-anchor="start" x="1355.44" y="-1106.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1408,7 +1408,7 @@
 <title>adopt_stream/1</title>
 <polygon fill="cornsilk" stroke="black" points="1076.61,-1055 957.39,-1055 957.39,-1019 1076.61,-1019 1076.61,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="965.39" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node48_46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L728" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L728">
+<g id="a_node48_46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L728" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L728">
 <text xml:space="preserve" text-anchor="start" x="970.79" y="-1038.71" font-family="monospace" font-size="11.00">adopt_stream/1</text>
 </a>
 </g>
@@ -1420,12 +1420,12 @@
 <!-- client_engine_loop/4&#45;&gt;adopt_stream/1 -->
 <g id="edge13" class="edge">
 <title>client_engine_loop/4&#45;&gt;adopt_stream/1</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378" xlink:title="calls">
 <path fill="none" stroke="black" d="M1038.06,-1162.59C1034,-1138.61 1026.66,-1095.14 1021.8,-1066.42"/>
 <polygon fill="black" stroke="black" points="1025.26,-1065.88 1020.14,-1056.6 1018.36,-1067.05 1025.26,-1065.88"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L378">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L378">
 <text xml:space="preserve" text-anchor="start" x="1031.86" y="-1106.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1433,12 +1433,12 @@
 <!-- remove_client/3&#45;&gt;client_connection_/3 -->
 <g id="edge74" class="edge">
 <title>remove_client/3&#45;&gt;client_connection_/3</title>
-<g id="a_edge74"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="updates">
+<g id="a_edge74"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="updates">
 <path fill="none" stroke="black" d="M1023.86,-180.34C891.12,-160.04 582.64,-112.87 427.54,-89.15"/>
 <polygon fill="black" stroke="black" points="427.58,-89.16 421.05,-92.21 415.72,-87.34 422.25,-84.3 427.58,-89.16"/>
 </a>
 </g>
-<g id="a_edge74&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409">
+<g id="a_edge74&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409">
 <text xml:space="preserve" text-anchor="start" x="733.55" y="-130.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1446,12 +1446,12 @@
 <!-- remove_client/3&#45;&gt;waiting_/3 -->
 <g id="edge76" class="edge">
 <title>remove_client/3&#45;&gt;waiting_/3</title>
-<g id="a_edge76"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="updates">
+<g id="a_edge76"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="updates">
 <path fill="none" stroke="black" d="M1100.77,-172.55C1112.26,-158.93 1129.68,-140.32 1148.19,-128 1170.23,-113.34 1196.94,-101.66 1220.55,-93.03"/>
 <polygon fill="black" stroke="black" points="1220.4,-93.09 1224.73,-87.32 1231.72,-89.1 1227.39,-94.87 1220.4,-93.09"/>
 </a>
 </g>
-<g id="a_edge76&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409">
+<g id="a_edge76&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409">
 <text xml:space="preserve" text-anchor="start" x="1148.19" y="-130.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1459,12 +1459,12 @@
 <!-- remove_client/3&#45;&gt;client_engine_/2 -->
 <g id="edge75" class="edge">
 <title>remove_client/3&#45;&gt;client_engine_/2</title>
-<g id="a_edge75"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="updates">
+<g id="a_edge75"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="updates">
 <path fill="none" stroke="black" d="M1043.71,-172.53C993.77,-152.38 911.54,-119.2 857.08,-97.23"/>
 <polygon fill="black" stroke="black" points="857.19,-97.27 850.13,-98.73 846.06,-92.78 853.12,-91.31 857.19,-97.27"/>
 </a>
 </g>
-<g id="a_edge75&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409">
+<g id="a_edge75&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409">
 <text xml:space="preserve" text-anchor="start" x="953.05" y="-130.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1472,12 +1472,12 @@
 <!-- remove_client/3&#45;&gt;socket::close/2 -->
 <g id="edge51" class="edge">
 <title>remove_client/3&#45;&gt;socket::close/2</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="calls">
 <path fill="none" stroke="black" d="M1150.28,-178.13C1161.49,-176.25 1173.07,-174.45 1184,-173 1562.56,-122.84 2018.82,-90.88 2195.29,-79.58"/>
 <polygon fill="black" stroke="black" points="2195.48,-83.08 2205.24,-78.95 2195.04,-76.09 2195.48,-83.08"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L409">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L409">
 <text xml:space="preserve" text-anchor="start" x="1571.27" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1485,12 +1485,12 @@
 <!-- handle_request/3&#45;&gt;server_socket_/1 -->
 <g id="edge78" class="edge">
 <title>handle_request/3&#45;&gt;server_socket_/1</title>
-<g id="a_edge78"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="updates">
+<g id="a_edge78"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="updates">
 <path fill="none" stroke="black" d="M1615.69,-1029.4C1691.34,-1021.01 1809.23,-1004.94 1848,-983 1862.51,-974.79 1875.02,-961.17 1884.33,-948.78"/>
 <polygon fill="black" stroke="black" points="1884.23,-948.92 1884.42,-941.71 1891.15,-939.11 1890.96,-946.32 1884.23,-948.92"/>
 </a>
 </g>
-<g id="a_edge78&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505">
+<g id="a_edge78&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505">
 <text xml:space="preserve" text-anchor="start" x="1860.76" y="-976.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1498,12 +1498,12 @@
 <!-- handle_request/3&#45;&gt;server_shutdown_/0 -->
 <g id="edge77" class="edge">
 <title>handle_request/3&#45;&gt;server_shutdown_/0</title>
-<g id="a_edge77"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="updates">
+<g id="a_edge77"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="updates">
 <path fill="none" stroke="black" d="M1482.47,-1030.6C1321.78,-1017.31 899.85,-980.95 549,-938 537.26,-936.56 524.9,-934.95 512.74,-933.31"/>
 <polygon fill="black" stroke="black" points="512.95,-933.34 506.47,-936.5 501.06,-931.72 507.55,-928.57 512.95,-933.34"/>
 </a>
 </g>
-<g id="a_edge77&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505">
+<g id="a_edge77&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505">
 <text xml:space="preserve" text-anchor="start" x="933.32" y="-976.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1511,12 +1511,12 @@
 <!-- handle_request/3&#45;&gt;ts_out/1 -->
 <g id="edge16" class="edge">
 <title>handle_request/3&#45;&gt;ts_out/1</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L425" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L425" xlink:title="calls">
 <path fill="none" stroke="black" d="M1563.33,-1018.57C1570.45,-1008.76 1578.31,-995.92 1582,-983 1585.12,-972.08 1583.75,-959.86 1581.02,-949.16"/>
 <polygon fill="black" stroke="black" points="1584.4,-948.26 1578.11,-939.74 1577.72,-950.33 1584.4,-948.26"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L425">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L425">
 <text xml:space="preserve" text-anchor="start" x="1583.54" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1524,12 +1524,12 @@
 <!-- handle_request/3&#45;&gt;ts_in/4 -->
 <g id="edge17" class="edge">
 <title>handle_request/3&#45;&gt;ts_in/4</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L431" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L431" xlink:title="calls">
 <path fill="none" stroke="black" d="M1615.35,-1033.25C1733.82,-1026.67 1973.29,-1005.16 2015,-938 2040.32,-897.23 2029.45,-838.78 2019.53,-804.67"/>
 <polygon fill="black" stroke="black" points="2023,-804.06 2016.7,-795.54 2016.32,-806.13 2023,-804.06"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L431" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L431">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L431" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L431">
 <text xml:space="preserve" text-anchor="start" x="2028.2" y="-917.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1537,12 +1537,12 @@
 <!-- handle_request/3&#45;&gt;ts_in_noblock/2 -->
 <g id="edge18" class="edge">
 <title>handle_request/3&#45;&gt;ts_in_noblock/2</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L441" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L441" xlink:title="calls">
 <path fill="none" stroke="black" d="M1615.45,-1031.19C1676.65,-1022.82 1764.22,-1000.02 1807,-938 1820.62,-918.26 1806.81,-893.28 1791.65,-874.82"/>
 <polygon fill="black" stroke="black" points="1794.44,-872.68 1785.22,-867.46 1789.17,-877.29 1794.44,-872.68"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L441" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L441">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L441" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L441">
 <text xml:space="preserve" text-anchor="start" x="1770.78" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1550,12 +1550,12 @@
 <!-- handle_request/3&#45;&gt;ts_in_list/4 -->
 <g id="edge19" class="edge">
 <title>handle_request/3&#45;&gt;ts_in_list/4</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L451" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L451" xlink:title="calls">
 <path fill="none" stroke="black" d="M1615.67,-1032.18C1726.95,-1024.1 1941.83,-1000.54 1977,-938 2006.6,-885.36 1941.18,-830.47 1895.49,-800.32"/>
 <polygon fill="black" stroke="black" points="1897.65,-797.55 1887.35,-795.09 1893.87,-803.44 1897.65,-797.55"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L451" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L451">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L451" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L451">
 <text xml:space="preserve" text-anchor="start" x="1984.41" y="-917.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1563,12 +1563,12 @@
 <!-- handle_request/3&#45;&gt;ts_rd/4 -->
 <g id="edge20" class="edge">
 <title>handle_request/3&#45;&gt;ts_rd/4</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L461" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L461" xlink:title="calls">
 <path fill="none" stroke="black" d="M1482.63,-1029.77C1378.56,-1018.48 1184.55,-990.77 1143,-938 1133.1,-925.43 1135.56,-916.16 1143,-902 1149.31,-889.99 1159.71,-880.17 1170.86,-872.4"/>
 <polygon fill="black" stroke="black" points="1172.51,-875.5 1179.05,-867.16 1168.74,-869.6 1172.51,-875.5"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L461" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L461">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L461" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L461">
 <text xml:space="preserve" text-anchor="start" x="1227.19" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1576,12 +1576,12 @@
 <!-- handle_request/3&#45;&gt;ts_rd_noblock/2 -->
 <g id="edge21" class="edge">
 <title>handle_request/3&#45;&gt;ts_rd_noblock/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L471" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L471" xlink:title="calls">
 <path fill="none" stroke="black" d="M1498.27,-1018.53C1438.76,-998.04 1340.13,-964.08 1276.36,-942.13"/>
 <polygon fill="black" stroke="black" points="1277.68,-938.88 1267.09,-938.93 1275.4,-945.5 1277.68,-938.88"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L471" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L471">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L471" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L471">
 <text xml:space="preserve" text-anchor="start" x="1392.01" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1589,12 +1589,12 @@
 <!-- handle_request/3&#45;&gt;ts_rd_list/4 -->
 <g id="edge22" class="edge">
 <title>handle_request/3&#45;&gt;ts_rd_list/4</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L481" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L481" xlink:title="calls">
 <path fill="none" stroke="black" d="M1482.31,-1033.35C1374.2,-1028.18 1166.11,-1014.41 1100,-983 1082.74,-974.8 1067.24,-960.08 1055.82,-947.05"/>
 <polygon fill="black" stroke="black" points="1058.65,-944.98 1049.56,-939.55 1053.28,-949.47 1058.65,-944.98"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L481" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L481">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L481" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L481">
 <text xml:space="preserve" text-anchor="start" x="1100" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1602,12 +1602,12 @@
 <!-- handle_request/3&#45;&gt;ts_findall_rd_noblock/3 -->
 <g id="edge23" class="edge">
 <title>handle_request/3&#45;&gt;ts_findall_rd_noblock/3</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L491" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L491" xlink:title="calls">
 <path fill="none" stroke="black" d="M1506.45,-1018.57C1486.56,-1009.44 1463.09,-997.18 1444,-983 1430.12,-972.69 1416.67,-958.95 1406.13,-947.02"/>
 <polygon fill="black" stroke="black" points="1408.83,-944.79 1399.66,-939.49 1403.52,-949.35 1408.83,-944.79"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L491" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L491">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L491" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L491">
 <text xml:space="preserve" text-anchor="start" x="1444" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1615,12 +1615,12 @@
 <!-- handle_request/3&#45;&gt;ts_findall_in_noblock/3 -->
 <g id="edge24" class="edge">
 <title>handle_request/3&#45;&gt;ts_findall_in_noblock/3</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L498" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L498" xlink:title="calls">
 <path fill="none" stroke="black" d="M1521.76,-1018.61C1509.91,-1009.52 1497.12,-997.29 1490,-983 1481.93,-966.83 1485.13,-919.94 1483,-902 1482.05,-894.02 1480.84,-885.4 1479.64,-877.47"/>
 <polygon fill="black" stroke="black" points="1483.1,-876.98 1478.1,-867.64 1476.19,-878.06 1483.1,-876.98"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L498" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L498">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L498" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L498">
 <text xml:space="preserve" text-anchor="start" x="1490" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1628,12 +1628,12 @@
 <!-- handle_request/3&#45;&gt;wait_for_accept_loop_to_stop/1 -->
 <g id="edge26" class="edge">
 <title>handle_request/3&#45;&gt;wait_for_accept_loop_to_stop/1</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="calls">
 <path fill="none" stroke="black" d="M1615.43,-1032.68C1722.99,-1026.69 1941.73,-1011.89 2125,-983 2192.62,-972.34 2268.44,-954.91 2323.47,-941.24"/>
 <polygon fill="black" stroke="black" points="2324.22,-944.66 2333.07,-938.83 2322.52,-937.87 2324.22,-944.66"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505">
 <text xml:space="preserve" text-anchor="start" x="2170.59" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1643,7 +1643,7 @@
 <title>shutdown_response/2</title>
 <polygon fill="cornsilk" stroke="black" points="1798.11,-938 1645.89,-938 1645.89,-902 1798.11,-902 1798.11,-938"/>
 <text xml:space="preserve" text-anchor="start" x="1653.89" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node35_47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L533" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L533">
+<g id="a_node35_47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L533" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L533">
 <text xml:space="preserve" text-anchor="start" x="1659.29" y="-921.71" font-family="monospace" font-size="11.00">shutdown_response/2</text>
 </a>
 </g>
@@ -1655,12 +1655,12 @@
 <!-- handle_request/3&#45;&gt;shutdown_response/2 -->
 <g id="edge27" class="edge">
 <title>handle_request/3&#45;&gt;shutdown_response/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="calls">
 <path fill="none" stroke="black" d="M1575.27,-1018.53C1604.96,-998.8 1653.42,-966.59 1686.46,-944.62"/>
 <polygon fill="black" stroke="black" points="1688.11,-947.73 1694.5,-939.28 1684.24,-941.9 1688.11,-947.73"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505">
 <text xml:space="preserve" text-anchor="start" x="1640.69" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1670,7 +1670,7 @@
 <title>signal_accept_loop/0</title>
 <polygon fill="cornsilk" stroke="black" points="2270.41,-938 2111.59,-938 2111.59,-902 2270.41,-902 2270.41,-938"/>
 <text xml:space="preserve" text-anchor="start" x="2119.59" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node36_48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L541" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L541">
+<g id="a_node36_48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L541" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L541">
 <text xml:space="preserve" text-anchor="start" x="2124.99" y="-921.71" font-family="monospace" font-size="11.00">signal_accept_loop/0</text>
 </a>
 </g>
@@ -1682,12 +1682,12 @@
 <!-- handle_request/3&#45;&gt;signal_accept_loop/0 -->
 <g id="edge25" class="edge">
 <title>handle_request/3&#45;&gt;signal_accept_loop/0</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="calls">
 <path fill="none" stroke="black" d="M1615.34,-1036.95C1715.65,-1036.67 1910.98,-1029.45 2069,-983 2099.18,-974.13 2130.78,-957.85 2154.25,-944.2"/>
 <polygon fill="black" stroke="black" points="2156,-947.23 2162.81,-939.11 2152.42,-941.21 2156,-947.23"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505">
 <text xml:space="preserve" text-anchor="start" x="2093.63" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1695,12 +1695,12 @@
 <!-- handle_request/3&#45;&gt;socket::server_close/1 -->
 <g id="edge52" class="edge">
 <title>handle_request/3&#45;&gt;socket::server_close/1</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="calls">
 <path fill="none" stroke="black" d="M1482.42,-1032.43C1386.88,-1026.51 1205.69,-1012.28 1054,-983 1000.3,-972.63 940.66,-955.46 897.03,-941.81"/>
 <polygon fill="black" stroke="black" points="898.33,-938.55 887.74,-938.88 896.23,-945.23 898.33,-938.55"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L505">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L505">
 <text xml:space="preserve" text-anchor="start" x="1054" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1708,12 +1708,12 @@
 <!-- signal_accept_loop/0&#45;&gt;socket::close/2 -->
 <g id="edge54" class="edge">
 <title>signal_accept_loop/0&#45;&gt;socket::close/2</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L541" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L541" xlink:title="calls">
 <path fill="none" stroke="black" d="M2208.14,-901.89C2231.38,-876.8 2270,-827.5 2270,-777 2270,-777 2270,-777 2270,-190 2270,-160.55 2270,-126.86 2270,-103.6"/>
 <polygon fill="black" stroke="black" points="2273.5,-103.66 2270,-93.66 2266.5,-103.66 2273.5,-103.66"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L541" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L541">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L541" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L541">
 <text xml:space="preserve" text-anchor="start" x="2270" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1735,12 +1735,12 @@
 <!-- signal_accept_loop/0&#45;&gt;socket::client_open/5 -->
 <g id="edge53" class="edge">
 <title>signal_accept_loop/0&#45;&gt;socket::client_open/5</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L541" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L541" xlink:title="calls">
 <path fill="none" stroke="black" d="M2188.18,-901.59C2184.3,-877.61 2177.26,-834.14 2172.6,-805.42"/>
 <polygon fill="black" stroke="black" points="2176.07,-804.92 2171.01,-795.6 2169.16,-806.04 2176.07,-804.92"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L541" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L541">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L541" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L541">
 <text xml:space="preserve" text-anchor="start" x="2182.24" y="-845.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1748,12 +1748,12 @@
 <!-- wake_waiting_clients/1&#45;&gt;tuple_/1 -->
 <g id="edge88" class="edge">
 <title>wake_waiting_clients/1&#45;&gt;tuple_/1</title>
-<g id="a_edge88"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633" xlink:title="updates">
+<g id="a_edge88"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633" xlink:title="updates">
 <path fill="none" stroke="black" d="M1463.24,-757.74C1478.52,-744.04 1501.43,-725.23 1524.19,-713 1533.41,-708.05 1582.47,-691.91 1623.66,-678.73"/>
 <polygon fill="black" stroke="black" points="1623.56,-678.76 1628.06,-673.12 1635,-675.11 1630.5,-680.74 1623.56,-678.76"/>
 </a>
 </g>
-<g id="a_edge88&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633">
+<g id="a_edge88&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633">
 <text xml:space="preserve" text-anchor="start" x="1524.19" y="-715.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1763,7 +1763,7 @@
 <title>wake_one_in_waiter/1</title>
 <polygon fill="cornsilk" stroke="black" points="1618.41,-677 1459.59,-677 1459.59,-641 1618.41,-641 1618.41,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1467.59" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node40_50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L643" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L643">
+<g id="a_node40_50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L643" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L643">
 <text xml:space="preserve" text-anchor="start" x="1472.99" y="-660.71" font-family="monospace" font-size="11.00">wake_one_in_waiter/1</text>
 </a>
 </g>
@@ -1775,12 +1775,12 @@
 <!-- wake_waiting_clients/1&#45;&gt;wake_one_in_waiter/1 -->
 <g id="edge31" class="edge">
 <title>wake_waiting_clients/1&#45;&gt;wake_one_in_waiter/1</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633" xlink:title="calls">
 <path fill="none" stroke="black" d="M1448.25,-757.64C1451.38,-744.42 1457.12,-726.3 1467,-713 1475.31,-701.8 1486.65,-691.94 1497.88,-683.85"/>
 <polygon fill="black" stroke="black" points="1499.68,-686.86 1505.96,-678.33 1495.73,-681.08 1499.68,-686.86"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633">
 <text xml:space="preserve" text-anchor="start" x="1467" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1790,7 +1790,7 @@
 <title>wake_all_rd_waiters/1</title>
 <polygon fill="cornsilk" stroke="black" points="1441.71,-677 1276.29,-677 1276.29,-641 1441.71,-641 1441.71,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1284.29" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node42_51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L670" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L670">
+<g id="a_node42_51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L670" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L670">
 <text xml:space="preserve" text-anchor="start" x="1289.69" y="-660.71" font-family="monospace" font-size="11.00">wake_all_rd_waiters/1</text>
 </a>
 </g>
@@ -1802,12 +1802,12 @@
 <!-- wake_waiting_clients/1&#45;&gt;wake_all_rd_waiters/1 -->
 <g id="edge32" class="edge">
 <title>wake_waiting_clients/1&#45;&gt;wake_all_rd_waiters/1</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633" xlink:title="calls">
 <path fill="none" stroke="black" d="M1430.76,-757.52C1422.52,-747.27 1412.01,-734.02 1403,-722 1394.36,-710.49 1385.1,-697.53 1377.31,-686.45"/>
 <polygon fill="black" stroke="black" points="1380.36,-684.71 1371.76,-678.52 1374.63,-688.72 1380.36,-684.71"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L633">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L633">
 <text xml:space="preserve" text-anchor="start" x="1403" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1817,7 +1817,7 @@
 <title>wake_one_in_waiter/2</title>
 <polygon fill="cornsilk" stroke="black" points="1618.41,-560 1459.59,-560 1459.59,-524 1618.41,-524 1618.41,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1467.59" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node41_52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L658" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L658">
+<g id="a_node41_52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L658" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L658">
 <text xml:space="preserve" text-anchor="start" x="1472.99" y="-543.71" font-family="monospace" font-size="11.00">wake_one_in_waiter/2</text>
 </a>
 </g>
@@ -1829,12 +1829,12 @@
 <!-- wake_one_in_waiter/1&#45;&gt;wake_one_in_waiter/2 -->
 <g id="edge33" class="edge">
 <title>wake_one_in_waiter/1&#45;&gt;wake_one_in_waiter/2</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L643" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L643" xlink:title="calls">
 <path fill="none" stroke="black" d="M1539,-640.53C1539,-622.28 1539,-593.33 1539,-571.7"/>
 <polygon fill="black" stroke="black" points="1542.5,-571.77 1539,-561.77 1535.5,-571.77 1542.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L643" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L643">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L643" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L643">
 <text xml:space="preserve" text-anchor="start" x="1539" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1856,12 +1856,12 @@
 <!-- wake_one_in_waiter/1&#45;&gt;list::member/2 -->
 <g id="edge55" class="edge">
 <title>wake_one_in_waiter/1&#45;&gt;list::member/2</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L643" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L643" xlink:title="calls">
 <path fill="none" stroke="black" d="M1600.24,-640.53C1662.09,-621.5 1751.25,-589.79 1771,-560 1792.91,-526.96 1771.77,-481.01 1753.87,-452.41"/>
 <polygon fill="black" stroke="black" points="1756.99,-450.79 1748.58,-444.34 1751.13,-454.62 1756.99,-450.79"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L643" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L643">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L643" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L643">
 <text xml:space="preserve" text-anchor="start" x="1780.34" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1869,12 +1869,12 @@
 <!-- wake_one_in_waiter/2&#45;&gt;waiting_/3 -->
 <g id="edge89" class="edge">
 <title>wake_one_in_waiter/2&#45;&gt;waiting_/3</title>
-<g id="a_edge89"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L658" xlink:title="updates">
+<g id="a_edge89"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L658" xlink:title="updates">
 <path fill="none" stroke="black" d="M1558.67,-523.6C1579.99,-502.73 1611,-465.57 1611,-426 1611,-426 1611,-426 1611,-190 1611,-162.16 1621.5,-147.87 1602,-128 1566.49,-91.81 1423.24,-80.32 1340.26,-76.68"/>
 <polygon fill="black" stroke="black" points="1340.13,-76.67 1333.97,-80.43 1328.14,-76.19 1334.29,-72.43 1340.13,-76.67"/>
 </a>
 </g>
-<g id="a_edge89&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L658" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L658">
+<g id="a_edge89&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L658" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L658">
 <text xml:space="preserve" text-anchor="start" x="1611" y="-305.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1884,7 +1884,7 @@
 <title>notify_waiting_client/3</title>
 <polygon fill="cornsilk" stroke="black" points="1592.31,-443 1413.69,-443 1413.69,-407 1592.31,-407 1592.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1421.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node44_54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L688" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L688">
+<g id="a_node44_54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L688" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L688">
 <text xml:space="preserve" text-anchor="start" x="1427.09" y="-426.71" font-family="monospace" font-size="11.00">notify_waiting_client/3</text>
 </a>
 </g>
@@ -1896,12 +1896,12 @@
 <!-- wake_one_in_waiter/2&#45;&gt;notify_waiting_client/3 -->
 <g id="edge34" class="edge">
 <title>wake_one_in_waiter/2&#45;&gt;notify_waiting_client/3</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L658" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L658" xlink:title="calls">
 <path fill="none" stroke="black" d="M1533.53,-523.53C1527.76,-505.11 1518.59,-475.79 1511.8,-454.1"/>
 <polygon fill="black" stroke="black" points="1515.18,-453.2 1508.85,-444.7 1508.5,-455.29 1515.18,-453.2"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L658" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L658">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L658" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L658">
 <text xml:space="preserve" text-anchor="start" x="1522.08" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1911,7 +1911,7 @@
 <title>wake_all_rd_waiters/2</title>
 <polygon fill="cornsilk" stroke="black" points="1441.71,-560 1276.29,-560 1276.29,-524 1441.71,-524 1441.71,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1284.29" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node43_55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L680" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L680">
+<g id="a_node43_55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L680" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L680">
 <text xml:space="preserve" text-anchor="start" x="1289.69" y="-543.71" font-family="monospace" font-size="11.00">wake_all_rd_waiters/2</text>
 </a>
 </g>
@@ -1923,12 +1923,12 @@
 <!-- wake_all_rd_waiters/1&#45;&gt;wake_all_rd_waiters/2 -->
 <g id="edge36" class="edge">
 <title>wake_all_rd_waiters/1&#45;&gt;wake_all_rd_waiters/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L670" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L670" xlink:title="calls">
 <path fill="none" stroke="black" d="M1359,-640.53C1359,-622.28 1359,-593.33 1359,-571.7"/>
 <polygon fill="black" stroke="black" points="1362.5,-571.77 1359,-561.77 1355.5,-571.77 1362.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L670" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L670">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L670" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L670">
 <text xml:space="preserve" text-anchor="start" x="1359" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1938,7 +1938,7 @@
 <title>is_rd_request/2</title>
 <polygon fill="cornsilk" stroke="black" points="1761.91,-560 1636.09,-560 1636.09,-524 1761.91,-524 1761.91,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1644.09" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node46_56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L702" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L702">
+<g id="a_node46_56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L702" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L702">
 <text xml:space="preserve" text-anchor="start" x="1649.49" y="-543.71" font-family="monospace" font-size="11.00">is_rd_request/2</text>
 </a>
 </g>
@@ -1950,12 +1950,12 @@
 <!-- wake_all_rd_waiters/1&#45;&gt;is_rd_request/2 -->
 <g id="edge35" class="edge">
 <title>wake_all_rd_waiters/1&#45;&gt;is_rd_request/2</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L670" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L670" xlink:title="calls">
 <path fill="none" stroke="black" d="M1397.09,-640.62C1426.9,-627.39 1469.6,-609.26 1508,-596 1546.02,-582.87 1589.15,-570.68 1624.79,-561.31"/>
 <polygon fill="black" stroke="black" points="1625.34,-564.78 1634.13,-558.87 1623.57,-558.01 1625.34,-564.78"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L670" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L670">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L670" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L670">
 <text xml:space="preserve" text-anchor="start" x="1508" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1963,12 +1963,12 @@
 <!-- wake_all_rd_waiters/2&#45;&gt;waiting_/3 -->
 <g id="edge90" class="edge">
 <title>wake_all_rd_waiters/2&#45;&gt;waiting_/3</title>
-<g id="a_edge90"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L680" xlink:title="updates">
+<g id="a_edge90"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L680" xlink:title="updates">
 <path fill="none" stroke="black" d="M1362.44,-523.74C1370.02,-482.73 1386.18,-376.4 1369,-290 1355.04,-219.8 1317.78,-143.79 1296.15,-103.63"/>
 <polygon fill="black" stroke="black" points="1296.18,-103.69 1289.79,-100.34 1290.42,-93.16 1296.81,-96.5 1296.18,-103.69"/>
 </a>
 </g>
-<g id="a_edge90&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L680" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L680">
+<g id="a_edge90&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L680" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L680">
 <text xml:space="preserve" text-anchor="start" x="1374.22" y="-305.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -1976,12 +1976,12 @@
 <!-- wake_all_rd_waiters/2&#45;&gt;notify_waiting_client/3 -->
 <g id="edge37" class="edge">
 <title>wake_all_rd_waiters/2&#45;&gt;notify_waiting_client/3</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L680" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L680" xlink:title="calls">
 <path fill="none" stroke="black" d="M1380.87,-523.53C1405.33,-504 1445.11,-472.23 1472.59,-450.29"/>
 <polygon fill="black" stroke="black" points="1474.58,-453.17 1480.21,-444.2 1470.21,-447.7 1474.58,-453.17"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L680" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L680">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L680" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L680">
 <text xml:space="preserve" text-anchor="start" x="1435.32" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1991,7 +1991,7 @@
 <title>prune_waiting_client/1</title>
 <polygon fill="cornsilk" stroke="black" points="1360.01,-326 1187.99,-326 1187.99,-290 1360.01,-290 1360.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1195.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node45_57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691">
+<g id="a_node45_57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691">
 <text xml:space="preserve" text-anchor="start" x="1201.39" y="-309.71" font-family="monospace" font-size="11.00">prune_waiting_client/1</text>
 </a>
 </g>
@@ -2003,12 +2003,12 @@
 <!-- notify_waiting_client/3&#45;&gt;prune_waiting_client/1 -->
 <g id="edge39" class="edge">
 <title>notify_waiting_client/3&#45;&gt;prune_waiting_client/1</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L688" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L688" xlink:title="calls">
 <path fill="none" stroke="black" d="M1468.22,-406.53C1428.26,-386.47 1362.57,-353.48 1318.81,-331.5"/>
 <polygon fill="black" stroke="black" points="1320.59,-328.48 1310.08,-327.12 1317.45,-334.74 1320.59,-328.48"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L688" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L688">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L688" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L688">
 <text xml:space="preserve" text-anchor="start" x="1395.37" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -2018,7 +2018,7 @@
 <title>write_out/2</title>
 <polygon fill="cornsilk" stroke="black" points="1552.71,-326 1453.29,-326 1453.29,-290 1552.71,-290 1552.71,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1461.29" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node47_58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L723" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L723">
+<g id="a_node47_58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L723" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L723">
 <text xml:space="preserve" text-anchor="start" x="1466.69" y="-309.71" font-family="monospace" font-size="11.00">write_out/2</text>
 </a>
 </g>
@@ -2030,12 +2030,12 @@
 <!-- notify_waiting_client/3&#45;&gt;write_out/2 -->
 <g id="edge38" class="edge">
 <title>notify_waiting_client/3&#45;&gt;write_out/2</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L688" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L688" xlink:title="calls">
 <path fill="none" stroke="black" d="M1503,-406.53C1503,-388.28 1503,-359.33 1503,-337.7"/>
 <polygon fill="black" stroke="black" points="1506.5,-337.77 1503,-327.77 1499.5,-337.77 1506.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L688" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L688">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L688" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L688">
 <text xml:space="preserve" text-anchor="start" x="1503" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -2043,12 +2043,12 @@
 <!-- prune_waiting_client/1&#45;&gt;waiting_/3 -->
 <g id="edge91" class="edge">
 <title>prune_waiting_client/1&#45;&gt;waiting_/3</title>
-<g id="a_edge91"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691" xlink:title="updates">
+<g id="a_edge91"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691" xlink:title="updates">
 <path fill="none" stroke="black" d="M1274.45,-289.56C1275.47,-250.25 1277.95,-154.32 1279.22,-105.14"/>
 <polygon fill="black" stroke="black" points="1279.22,-105.22 1275.37,-99.12 1279.53,-93.22 1283.37,-99.33 1279.22,-105.22"/>
 </a>
 </g>
-<g id="a_edge91&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691">
+<g id="a_edge91&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691">
 <text xml:space="preserve" text-anchor="start" x="1277.4" y="-188.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -2056,12 +2056,12 @@
 <!-- prune_waiting_client/1&#45;&gt;client_engine_/2 -->
 <g id="edge92" class="edge">
 <title>prune_waiting_client/1&#45;&gt;client_engine_/2</title>
-<g id="a_edge92"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691" xlink:title="updates">
+<g id="a_edge92"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691" xlink:title="updates">
 <path fill="none" stroke="black" d="M1267.23,-289.8C1250.84,-249.04 1208.24,-148.49 1179,-128 1132.36,-95.32 977.68,-82.62 881.55,-77.81"/>
 <polygon fill="black" stroke="black" points="881.56,-77.81 875.38,-81.52 869.58,-77.24 875.76,-73.53 881.56,-77.81"/>
 </a>
 </g>
-<g id="a_edge92&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691">
+<g id="a_edge92&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691">
 <text xml:space="preserve" text-anchor="start" x="1231.1" y="-188.71" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
@@ -2069,12 +2069,12 @@
 <!-- prune_waiting_client/1&#45;&gt;remove_client/3 -->
 <g id="edge40" class="edge">
 <title>prune_waiting_client/1&#45;&gt;remove_client/3</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691" xlink:title="calls">
 <path fill="none" stroke="black" d="M1238.66,-289.71C1219.23,-279.85 1194.89,-266.91 1174,-254 1155.13,-242.35 1134.92,-228.06 1118.73,-216.14"/>
 <polygon fill="black" stroke="black" points="1121.03,-213.49 1110.91,-210.33 1116.85,-219.11 1121.03,-213.49"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L691">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L691">
 <text xml:space="preserve" text-anchor="start" x="1174" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -2082,12 +2082,12 @@
 <!-- is_rd_request/2&#45;&gt;list::member/2 -->
 <g id="edge56" class="edge">
 <title>is_rd_request/2&#45;&gt;list::member/2</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L704" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L704" xlink:title="calls">
 <path fill="none" stroke="black" d="M1704.47,-523.53C1710.24,-505.11 1719.41,-475.79 1726.2,-454.1"/>
 <polygon fill="black" stroke="black" points="1729.5,-455.29 1729.15,-444.7 1722.82,-453.2 1729.5,-455.29"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L704" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L704">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L704" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L704">
 <text xml:space="preserve" text-anchor="start" x="1718.08" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -2095,10 +2095,10 @@
 <!-- logtalk::message_prefix_stream/4 -->
 <g id="node49" class="node">
 <title>logtalk::message_prefix_stream/4</title>
-<g id="a_node49"><a xlink:title="_135654">
+<g id="a_node49"><a xlink:title="_138508">
 <polygon fill="skyblue" stroke="black" points="2573.02,-1982 2334.98,-1982 2334.98,-1946 2573.02,-1946 2573.02,-1982"/>
 <text xml:space="preserve" text-anchor="start" x="2342.98" y="-1966.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node49_59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L225" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/linda/linda_server.lgt#L225">
+<g id="a_node49_59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L225" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/linda/linda_server.lgt#L225">
 <text xml:space="preserve" text-anchor="start" x="2348.38" y="-1965.71" font-family="monospace" font-size="11.00">logtalk::message_prefix_stream/4</text>
 </a>
 </g>

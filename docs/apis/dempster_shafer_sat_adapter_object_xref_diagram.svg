@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-257 560,-257 560,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object dempster_shafer_sat_adapter</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 19:48</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 22:21</text>
 <g id="clust1" class="cluster">
 <title>cluster_dempster_shafer_sat_adapter_object</title>
 <g id="a_clust1"><a xlink:title="dempster_shafer_sat_adapter">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 536,-46 536,-46 542,-46 548,-52 548,-58 548,-58 548,-233 548,-233 548,-239 542,-245 536,-245 536,-245 20,-245 20,-245 14,-245 8,-239 8,-233 8,-233 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-229.46" font-family="monospace" font-size="10.00" fill="dimgray">dempster_shafer_sat_adapter</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Converts a collected SAT witness into a categorical mass function whose focal set contains the true literals.">
 <polygon fill="springgreen" stroke="black" points="357.51,-209 218.49,-209 218.49,-173 357.51,-173 357.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="226.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L19" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L19">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L19" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L19">
 <text xml:space="preserve" text-anchor="start" x="231.89" y="-192.71" font-family="monospace" font-size="11.00">sat_result_mass/2</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>literal_frame_and_focal/3</title>
 <polygon fill="cornsilk" stroke="black" points="209.91,-92 18.09,-92 18.09,-56 209.91,-56 209.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L47">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="31.49" y="-75.71" font-family="monospace" font-size="11.00">literal_frame_and_focal/3</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- sat_result_mass/2&#45;&gt;literal_frame_and_focal/3 -->
 <g id="edge1" class="edge">
 <title>sat_result_mass/2&#45;&gt;literal_frame_and_focal/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="calls">
 <path fill="none" stroke="black" d="M261.57,-172.53C231.72,-152.8 182.98,-120.59 149.75,-98.62"/>
 <polygon fill="black" stroke="black" points="151.93,-95.87 141.65,-93.28 148.07,-101.71 151.93,-95.87"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="206.22" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -85,12 +85,12 @@
 <!-- sat_result_mass/2&#45;&gt;sat::literal/2 -->
 <g id="edge2" class="edge">
 <title>sat_result_mass/2&#45;&gt;sat::literal/2</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="calls">
 <path fill="none" stroke="black" d="M288,-172.53C288,-154.28 288,-125.33 288,-103.7"/>
 <polygon fill="black" stroke="black" points="291.5,-103.77 288,-93.77 284.5,-103.77 291.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="288" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -112,12 +112,12 @@
 <!-- sat_result_mass/2&#45;&gt;dempster_shafer::new/3 -->
 <g id="edge3" class="edge">
 <title>sat_result_mass/2&#45;&gt;dempster_shafer::new/3</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="calls">
 <path fill="none" stroke="black" d="M312.91,-172.53C340.92,-152.89 386.59,-120.87 417.9,-98.91"/>
 <polygon fill="black" stroke="black" points="419.71,-101.92 425.89,-93.31 415.69,-96.19 419.71,-101.92"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_sat_adapter.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="374.92" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

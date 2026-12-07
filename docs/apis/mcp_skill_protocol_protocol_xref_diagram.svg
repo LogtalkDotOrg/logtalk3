@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 387,-140 387,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol mcp_skill_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 19:49</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 22:21</text>
 <g id="clust1" class="cluster">
 <title>cluster_mcp_skill_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="mcp_skill_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 363,-46 363,-46 369,-46 375,-52 375,-58 375,-58 375,-116 375,-116 375,-122 369,-128 363,-128 363,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/mcp_server/mcp_skill_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/mcp_server/mcp_skill_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/mcp_server/mcp_skill_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/mcp_server/mcp_skill_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">mcp_skill_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Returns the skill entries to publish through ``skills/list``. Each descriptor is ``skill(URI, Frontmatter, Resources)`` or ``skill(URI, Frontmatter, Resources, Meta)``. An empty or partial list is allowed.">
 <polygon fill="springgreen" stroke="black" points="97.81,-92 18.19,-92 18.19,-56 97.81,-56 97.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/mcp_server/mcp_skill_protocol.lgt#L37" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/mcp_server/mcp_skill_protocol.lgt#L37">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/mcp_server/mcp_skill_protocol.lgt#L37" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/mcp_server/mcp_skill_protocol.lgt#L37">
 <text xml:space="preserve" text-anchor="start" x="31.6" y="-75.71" font-family="monospace" font-size="11.00">skills/1</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Retrieves a skill descriptor by the URI of its ``SKILL.md``. This lookup must work independently of ``skills/1`` and may return an unlisted skill.">
 <polygon fill="springgreen" stroke="black" points="188.5,-92 115.5,-92 115.5,-56 188.5,-56 188.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="123.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/mcp_server/mcp_skill_protocol.lgt#L44" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/mcp_server/mcp_skill_protocol.lgt#L44">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/mcp_server/mcp_skill_protocol.lgt#L44" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/mcp_server/mcp_skill_protocol.lgt#L44">
 <text xml:space="preserve" text-anchor="start" x="128.9" y="-75.71" font-family="monospace" font-size="11.00">skill/2</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Optional. Returns the direct children of a directory URI using ``resource(URI, Name, Description, MimeType)`` or ``resource(URI, Name, Title, Description, MimeType)`` descriptors. Directories use MIME type ``inode/directory``. Required for every served skill directory when ``skills_directory_read`` is advertised.">
 <polygon fill="springgreen" stroke="black" points="365.41,-92 206.59,-92 206.59,-56 365.41,-56 365.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="214.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/mcp_server/mcp_skill_protocol.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/342383710c7ace0a1886901d02a421f9a3ab3f2e/library/mcp_server/mcp_skill_protocol.lgt#L51">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/mcp_server/mcp_skill_protocol.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/mcp_server/mcp_skill_protocol.lgt#L51">
 <text xml:space="preserve" text-anchor="start" x="219.99" y="-75.71" font-family="monospace" font-size="11.00">resource_directory/2</text>
 </a>
 </g>
