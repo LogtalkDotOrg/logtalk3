@@ -1,0 +1,69 @@
+.. index:: single: rdf_facts
+.. _rdf_facts/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_facts``
+=============
+
+Conversion of RDF statements to and from plain Prolog facts. Used by the ``rdf_graph``, ``rdf_dataset``, and ``rdf_store`` libraries to define their ``as_facts`` and ``from_facts`` predicates.
+
+| **Availability:** 
+|    ``logtalk_load(rdf(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`rdf_facts_protocol <rdf_facts_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`rdf <rdf/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+
+   - Flat encoding: The flat encoding represents terms by atoms using the N-Triples syntax. The encoder and the decoder are implemented here (and not by the N-Triples serializer and parser, which are defined by libraries that depend on the ``rdf`` library) but use the same escape sequences.
+   - Blank node labels: The flat encoding rejects (by throwing a ``domain_error(rdf_flat_term, Term)`` error) the terms that its decoder cannot read back: blank nodes with an empty label or a label containing a space (which separates the terms) and language tags that are not valid or that would be decoded as a tag with a base direction.
+   - Language tags: The decoder of the flat encoding converts language tags to lowercase.
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`rdf_facts_protocol/0::facts_to_statements/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_facts_protocol/0::statements_to_facts/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_facts_protocol <rdf_facts_protocol/0>`, :ref:`rdf <rdf/0>`
+

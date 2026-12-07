@@ -490,6 +490,8 @@ named graphs)</p></li>
 of an object)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_store_backend_protocol</span></code> - storage primitives of the mutable
 stores</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rdf_facts_protocol</span></code> - conversion of statements to and from plain
+Prolog facts</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_handler_protocol</span></code> - parsing events handler (for streaming)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_parser_protocol</span></code> - syntax parsers</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_serializer_protocol</span></code> - syntax serializers</p></li>
@@ -592,6 +594,12 @@ implementing the handler protocol. Handlers can be, for example,
 mutable stores (see the <code class="docutils literal notranslate"><span class="pre">rdf_store</span></code> library) that update their state
 when a statement is found. Parsers of syntaxes with graph blocks
 (e.g., TriG) also send the names of the graphs (including empty ones).</p></li>
+<li><p>Graphs and datasets are converted to and from lists of plain Prolog
+facts using the <code class="docutils literal notranslate"><span class="pre">as_facts/2-3</span></code> and <code class="docutils literal notranslate"><span class="pre">from_facts/2-3</span></code> predicates
+(and stores using the <code class="docutils literal notranslate"><span class="pre">as_facts/1-2</span></code> and <code class="docutils literal notranslate"><span class="pre">add_facts/1-2</span></code>
+predicates), which use the options specified by the facts protocol
+(<code class="docutils literal notranslate"><span class="pre">shape/1</span></code>, <code class="docutils literal notranslate"><span class="pre">functor/1</span></code>, <code class="docutils literal notranslate"><span class="pre">terms/1</span></code>, <code class="docutils literal notranslate"><span class="pre">triple_terms/1</span></code>,
+<code class="docutils literal notranslate"><span class="pre">graph/1</span></code>, <code class="docutils literal notranslate"><span class="pre">graph_facts/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">other_facts/1</span></code>).</p></li>
 </ul>
 </section>
 </section>

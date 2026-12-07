@@ -36,20 +36,25 @@
 	]).
 
 	:- uses(list, [
-		length/2, member/2
+		append/3, length/2, member/2
 	]).
 
 	:- uses(rdf, [
 		is_bnode/1, is_iri/1, rdf_version/2 as term_rdf_version/2, well_formed_quad/1, well_formed_triple/1
 	]).
 
+	:- uses(rdf_facts, [
+		facts_to_statements/3, statements_to_facts/3
+	]).
+
 	:- uses(user, [
 		atomic_list_concat/2
 	]).
 
+	% add_facts/2 must only call unsynchronized predicates
 	:- synchronized([
 		add/1, add_all/1, remove/1, remove_all/1, remove_matching/1, add_graph/1, remove_graph/1, clear/0,
-		begin/0, statement/1, graph/1, end/0
+		add_facts/2, begin/0, statement/1, graph/1, end/0
 	]).
 
 	% blank node labels found in the document being loaded and the labels
@@ -70,6 +75,10 @@
 		argnames is ['StoreLabel']
 	]).
 
+	:- uses(type, [
+		check/3
+	]).
+
 	% updates
 
 	add(Statement) :-
@@ -78,7 +87,7 @@
 
 	add_all(Statements) :-
 		context(Context),
-		type::check(list, Statements, Context),
+		check(list, Statements, Context),
 		statements_quads(Statements, Quads),
 		insert_quads(Quads).
 
@@ -91,7 +100,7 @@
 
 	remove_all(Statements) :-
 		context(Context),
-		type::check(list, Statements, Context),
+		check(list, Statements, Context),
 		remove_all_(Statements).
 
 	remove_all_([]).
@@ -202,6 +211,46 @@
 			Version = '1.2'
 		;	Version = '1.1'
 		).
+
+	as_facts(Facts) :-
+		as_facts(Facts, []).
+
+	as_facts(Facts, UserOptions) :-
+		facts_options(UserOptions, Options),
+		quads(Quads),
+		graph_names(Names),
+		graph_markers(Names, Markers),
+		append(Markers, Quads, Statements),
+		statements_to_facts(Statements, Facts, Options).
+
+	add_facts(Facts) :-
+		add_facts(Facts, []).
+
+	% the facts are converted and checked before any statement is added
+	add_facts(Facts, UserOptions) :-
+		facts_options(UserOptions, Options),
+		facts_to_statements(Facts, Statements, Options),
+		insert_statements(Statements).
+
+	% facts are quads by default (the first occurrence of an option is used)
+	facts_options(UserOptions, Options) :-
+		context(Context),
+		check(list, UserOptions, Context),
+		append(UserOptions, [shape(quad)], Options).
+
+	graph_markers([], []).
+	graph_markers([Name| Names], [graph(Name)| Markers]) :-
+		graph_markers(Names, Markers).
+
+	insert_statements([]).
+	insert_statements([Statement| Statements]) :-
+		(	Statement = graph(Name) ->
+			ensure_graph(Name)
+		;	Statement = t(Subject, Predicate, Object) ->
+			insert_quad(q(Subject, Predicate, Object, default))
+		;	insert_quad(Statement)
+		),
+		insert_statements(Statements).
 
 	% handler events
 

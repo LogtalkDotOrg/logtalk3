@@ -526,6 +526,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``add_facts/1``
+   ---------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::add_facts/1>`
+
+.. only:: latex
+
+   * ``add_facts/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::add_facts/1>`
+
+.. only:: not latex
+
+   ``add_facts/2``
+   ---------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::add_facts/2>`
+
+.. only:: latex
+
+   * ``add_facts/2`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::add_facts/2>`
+
+.. only:: not latex
+
    ``add_graph/1``
    ---------------
 
@@ -1354,6 +1376,42 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``as_directed_graph/3`` - :ref:`rdf_graph(Dictionary) <rdf_graph/1::as_directed_graph/3>`
+
+.. only:: not latex
+
+   ``as_facts/1``
+   --------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::as_facts/1>`
+
+.. only:: latex
+
+   * ``as_facts/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::as_facts/1>`
+
+.. only:: not latex
+
+   ``as_facts/2``
+   --------------
+
+   * :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::as_facts/2>`
+   * :ref:`rdf_graph_protocol <rdf_graph_protocol/0::as_facts/2>`
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::as_facts/2>`
+
+.. only:: latex
+
+   * ``as_facts/2`` - :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::as_facts/2>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0::as_facts/2>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::as_facts/2>`
+
+.. only:: not latex
+
+   ``as_facts/3``
+   --------------
+
+   * :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::as_facts/3>`
+   * :ref:`rdf_graph_protocol <rdf_graph_protocol/0::as_facts/3>`
+
+.. only:: latex
+
+   * ``as_facts/3`` - :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::as_facts/3>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0::as_facts/3>`
 
 .. only:: not latex
 
@@ -11470,6 +11528,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``facts_to_statements/3``
+   -------------------------
+
+   * :ref:`rdf_facts_protocol <rdf_facts_protocol/0::facts_to_statements/3>`
+
+.. only:: latex
+
+   * ``facts_to_statements/3`` - :ref:`rdf_facts_protocol <rdf_facts_protocol/0::facts_to_statements/3>`
+
+.. only:: not latex
+
    ``failed_test_reason//1``
    -------------------------
 
@@ -13042,6 +13111,30 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``from_expected/2`` - :ref:`validation <validation/0::from_expected/2>`
+
+.. only:: not latex
+
+   ``from_facts/2``
+   ----------------
+
+   * :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::from_facts/2>`
+   * :ref:`rdf_graph_protocol <rdf_graph_protocol/0::from_facts/2>`
+
+.. only:: latex
+
+   * ``from_facts/2`` - :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::from_facts/2>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0::from_facts/2>`
+
+.. only:: not latex
+
+   ``from_facts/3``
+   ----------------
+
+   * :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::from_facts/3>`
+   * :ref:`rdf_graph_protocol <rdf_graph_protocol/0::from_facts/3>`
+
+.. only:: latex
+
+   * ``from_facts/3`` - :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::from_facts/3>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0::from_facts/3>`
 
 .. only:: not latex
 
@@ -34802,6 +34895,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``statement/1`` - :ref:`rdf_handler_protocol <rdf_handler_protocol/0::statement/1>`
+
+.. only:: not latex
+
+   ``statements_to_facts/3``
+   -------------------------
+
+   * :ref:`rdf_facts_protocol <rdf_facts_protocol/0::statements_to_facts/3>`
+
+.. only:: latex
+
+   * ``statements_to_facts/3`` - :ref:`rdf_facts_protocol <rdf_facts_protocol/0::statements_to_facts/3>`
 
 .. only:: not latex
 

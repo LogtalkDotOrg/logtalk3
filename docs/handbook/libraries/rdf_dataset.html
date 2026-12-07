@@ -345,6 +345,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#usage">Usage</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#empty-named-graphs">Empty named graphs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#isomorphism">Isomorphism</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#facts">Facts</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
@@ -586,6 +587,36 @@ of the <code class="docutils literal notranslate"><span class="pre">rdf_isomorph
      rdf_dataset<span class="o">::</span>new([q(bnode(x), iri(p), iri(o), bnode(h))], <span class="nv">D2</span>),
      rdf_dataset<span class="o">::</span>isomorphism(<span class="nv">D1</span>, <span class="nv">D2</span>, <span class="nv">Bijection</span>).
 <span class="nv">Bijection</span> <span class="o">=</span> [bnode(a)<span class="o">-</span>bnode(x), bnode(g)<span class="o">-</span>bnode(h)].
+</pre></div>
+</div>
+</section>
+<section id="facts">
+<h3>Facts<a class="headerlink" href="#facts" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">as_facts/2-3</span></code> predicates convert a dataset to a sorted list of
+facts and the <code class="docutils literal notranslate"><span class="pre">from_facts/2-3</span></code> predicates create a dataset from a list
+of facts (the facts are not asserted; see the <code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf</span></code>
+libraries documentation). By default, the facts are
+<code class="docutils literal notranslate"><span class="pre">quad(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> facts for all the graphs
+(<code class="docutils literal notranslate"><span class="pre">default</span></code> is the graph of the default graph):</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_dataset<span class="o">::</span>new([q(iri(s), iri(p), iri(o), default), q(iri(s), iri(p), iri(o), iri(g))], <span class="nv">Dataset</span>),
+     rdf_dataset<span class="o">::</span>as_facts(<span class="nv">Dataset</span>, <span class="nv">Facts</span>).
+<span class="nv">Facts</span> <span class="o">=</span> [quad(iri(s), iri(p), iri(o), default), quad(iri(s), iri(p), iri(o), iri(g))].
+</pre></div>
+</div>
+<p>With the <code class="docutils literal notranslate"><span class="pre">shape(triple)</span></code> option, the facts are the triples of a single
+graph (the default graph unless selected using the <code class="docutils literal notranslate"><span class="pre">graph/1</span></code> option),
+which is also the graph that receives the triples when importing facts:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_dataset<span class="o">::</span>new([q(iri(s), iri(p), iri(o), default), q(iri(s), iri(p), iri(o), iri(g))], <span class="nv">Dataset</span>),
+     rdf_dataset<span class="o">::</span>as_facts(<span class="nv">Dataset</span>, <span class="nv">Facts</span>, [shape(triple), graph(iri(g))]).
+<span class="nv">Facts</span> <span class="o">=</span> [triple(iri(s), iri(p), iri(o))].
+</pre></div>
+</div>
+<p>Empty named graphs have no quads and are lost unless the
+<code class="docutils literal notranslate"><span class="pre">graph_facts(true)</span></code> option is used, which adds a <code class="docutils literal notranslate"><span class="pre">graph(Name)</span></code> fact
+for every named graph and creates the named graphs when importing:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_dataset<span class="o">::</span>new(<span class="nv">Dataset0</span>), rdf_dataset<span class="o">::</span>add_graph(<span class="nv">Dataset0</span>, iri(g), <span class="nv">Dataset</span>),
+     rdf_dataset<span class="o">::</span>as_facts(<span class="nv">Dataset</span>, <span class="nv">Facts</span>, [graph_facts(<span class="k">true</span>)]).
+<span class="nv">Facts</span> <span class="o">=</span> [graph(iri(g))].
 </pre></div>
 </div>
 </section>

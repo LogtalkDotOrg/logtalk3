@@ -22,6 +22,7 @@
 :- initialization((
 	logtalk_load(basic_types(loader)),
 	logtalk_load(arbitrary(loader)),
+	logtalk_load(options(loader)),
 	logtalk_load(rdf_protocols(loader)),
 	logtalk_load(iri(loader)),
 	logtalk_load(xsd_datatypes(loader)),
@@ -32,7 +33,8 @@
 		xsd_vocabulary,
 		owl_vocabulary,
 		rdf,
-		rdf_types
+		rdf_types,
+		rdf_facts
 	], [
 		optimize(on)
 	])

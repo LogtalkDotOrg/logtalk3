@@ -178,6 +178,55 @@ The ``rdf_version/2`` predicate returns the minimum RDF version required
 by the graph: ``'1.2'`` if the graph contains a triple term or a
 directional language-tagged string and ``'1.1'`` otherwise.
 
+Facts
+~~~~~
+
+The ``as_facts/2-3`` predicates convert a graph to a sorted list of
+facts and the ``from_facts/2-3`` predicates create a graph from a list
+of facts. The facts are not asserted: they are meant to be used with
+code that expects facts (e.g., a Datalog, Souffle, or ASP program, a
+tabled predicate, or user predicates) and to import the facts computed
+by that code. By default, the facts are
+``triple(Subject, Predicate, Object)`` facts with the terms as they are.
+The options (see the ``rdf`` library documentation for the full list)
+select quad facts, the name of the facts, flat terms (every term an atom
+in the N-Triples syntax, as needed by engines whose constants are atoms
+or symbols), and how RDF 1.2 triple terms are represented:
+
+::
+
+   | ?- rdf_graph::new([t(iri(s), iri(p), lang_literal(hello, en))], Graph),
+        rdf_graph::as_facts(Graph, Facts).
+   Facts = [triple(iri(s), iri(p), lang_literal(hello, en))].
+
+   | ?- rdf_graph::new([t(iri(s), iri(p), lang_literal(hello, en))], Graph),
+        rdf_graph::as_facts(Graph, Facts, [terms(flat), functor(rdf)]).
+   Facts = [rdf('<s>', '<p>', '"hello"@en')].
+
+   | ?- rdf_graph::from_facts([rdf('<s>', '<p>', '"hello"@en')], Graph, [terms(flat), functor(rdf)]),
+        rdf_graph::triples(Graph, Triples).
+   Triples = [t(iri(s), iri(p), lang_literal(hello, en))].
+
+For example, RDFS entailment can be computed using the ``datalog``
+library and the flat facts (the rules are ``triple/3`` rules over the
+flat atoms of the ``rdfs:subClassOf`` and ``rdf:type`` IRIs):
+
+::
+
+   | ?- rdf_graph::as_facts(Graph, Facts, [terms(flat)]),
+        forall(member(Fact, Facts), datalog::assert_fact(Fact)),
+        SubClassOf = '<http://www.w3.org/2000/01/rdf-schema#subClassOf>',
+        Type = '<http://www.w3.org/1999/02/22-rdf-syntax-ns#type>',
+        datalog::add_rule(subclass, triple(A, SubClassOf, C), [triple(A, SubClassOf, B), triple(B, SubClassOf, C)]),
+        datalog::add_rule(type, triple(X, Type, C), [triple(X, Type, B), triple(B, SubClassOf, C)]),
+        datalog::materialize,
+        datalog::facts(Entailed),
+        rdf_graph::from_facts(Entailed, Entailment, [terms(flat)]).
+
+A graph has no named graphs: quad facts can only be imported when their
+graph is ``default``. Use the ``rdf_dataset`` library for data with
+named graphs.
+
 Limitations
 -----------
 

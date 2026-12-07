@@ -1031,6 +1031,7 @@ Objects
       rdf_canonicalization <rdf_canonicalization_0>
       rdf_dataset <rdf_dataset_0>
       rdf_dataset(Dictionary) <rdf_dataset_1>
+      rdf_facts <rdf_facts_0>
       rdf_files <rdf_files_0>
       rdf_graph <rdf_graph_0>
       rdf_graph(Dictionary) <rdf_graph_1>
@@ -2055,6 +2056,7 @@ Objects
    * :doc:`rdf_canonicalization <rdf_canonicalization_0>`
    * :doc:`rdf_dataset <rdf_dataset_0>`
    * :doc:`rdf_dataset(Dictionary) <rdf_dataset_1>`
+   * :doc:`rdf_facts <rdf_facts_0>`
    * :doc:`rdf_files <rdf_files_0>`
    * :doc:`rdf_graph <rdf_graph_0>`
    * :doc:`rdf_graph(Dictionary) <rdf_graph_1>`
@@ -2583,6 +2585,7 @@ Protocols
       ranking_dataset_protocol <ranking_dataset_protocol_0>
       rating_dataset_protocol <rating_dataset_protocol_0>
       rdf_dataset_protocol <rdf_dataset_protocol_0>
+      rdf_facts_protocol <rdf_facts_protocol_0>
       rdf_graph_protocol <rdf_graph_protocol_0>
       rdf_handler_protocol <rdf_handler_protocol_0>
       rdf_parser_protocol <rdf_parser_protocol_0>
@@ -2858,6 +2861,7 @@ Protocols
    * :doc:`ranking_dataset_protocol <ranking_dataset_protocol_0>`
    * :doc:`rating_dataset_protocol <rating_dataset_protocol_0>`
    * :doc:`rdf_dataset_protocol <rdf_dataset_protocol_0>`
+   * :doc:`rdf_facts_protocol <rdf_facts_protocol_0>`
    * :doc:`rdf_graph_protocol <rdf_graph_protocol_0>`
    * :doc:`rdf_handler_protocol <rdf_handler_protocol_0>`
    * :doc:`rdf_parser_protocol <rdf_parser_protocol_0>`

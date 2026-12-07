@@ -130,6 +130,34 @@ compare the empty named graphs (the options are the ones of the
 	     rdf_dataset::isomorphism(D1, D2, Bijection).
 	Bijection = [bnode(a)-bnode(x), bnode(g)-bnode(h)].
 
+### Facts
+
+The `as_facts/2-3` predicates convert a dataset to a sorted list of facts and the
+`from_facts/2-3` predicates create a dataset from a list of facts (the facts are
+not asserted; see the `rdf_graph` and `rdf` libraries documentation). By default,
+the facts are `quad(Subject, Predicate, Object, Graph)` facts for all the graphs
+(`default` is the graph of the default graph):
+
+	| ?- rdf_dataset::new([q(iri(s), iri(p), iri(o), default), q(iri(s), iri(p), iri(o), iri(g))], Dataset),
+	     rdf_dataset::as_facts(Dataset, Facts).
+	Facts = [quad(iri(s), iri(p), iri(o), default), quad(iri(s), iri(p), iri(o), iri(g))].
+
+With the `shape(triple)` option, the facts are the triples of a single graph (the
+default graph unless selected using the `graph/1` option), which is also the
+graph that receives the triples when importing facts:
+
+	| ?- rdf_dataset::new([q(iri(s), iri(p), iri(o), default), q(iri(s), iri(p), iri(o), iri(g))], Dataset),
+	     rdf_dataset::as_facts(Dataset, Facts, [shape(triple), graph(iri(g))]).
+	Facts = [triple(iri(s), iri(p), iri(o))].
+
+Empty named graphs have no quads and are lost unless the `graph_facts(true)`
+option is used, which adds a `graph(Name)` fact for every named graph and
+creates the named graphs when importing:
+
+	| ?- rdf_dataset::new(Dataset0), rdf_dataset::add_graph(Dataset0, iri(g), Dataset),
+	     rdf_dataset::as_facts(Dataset, Facts, [graph_facts(true)]).
+	Facts = [graph(iri(g))].
+
 
 Limitations
 -----------

@@ -3114,6 +3114,7 @@ To load any library (including developer tools, ports, and contributions), use t
 
    owl_vocabulary <owl_vocabulary_0>
    rdf <rdf_0>
+   rdf_facts <rdf_facts_0>
    rdf_types <rdf_types_0>
    rdf_vocabulary <rdf_vocabulary_0>
    rdf_vocabulary_common <rdf_vocabulary_common_0>
@@ -3161,6 +3162,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    rdf_dataset_protocol <rdf_dataset_protocol_0>
+   rdf_facts_protocol <rdf_facts_protocol_0>
    rdf_graph_protocol <rdf_graph_protocol_0>
    rdf_handler_protocol <rdf_handler_protocol_0>
    rdf_parser_protocol <rdf_parser_protocol_0>

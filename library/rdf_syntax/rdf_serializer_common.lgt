@@ -92,7 +92,11 @@
 	]).
 
 	:- uses(list, [
-		memberchk/2
+		member/2
+	]).
+
+	:- uses(type, [
+		check/3
 	]).
 
 	serialize(Sink, Statements) :-
@@ -101,7 +105,7 @@
 	serialize(Sink, Statements, Options) :-
 		check_sink(Sink),
 		context(Context),
-		type::check(list, Statements, Context),
+		check(list, Statements, Context),
 		^^check_options(Options),
 		normalize_statements(Statements, Normalized),
 		^^merge_options(Options, Merged),
@@ -147,7 +151,7 @@
 
 	write_chunks(file(File), Statements, Config) :-
 		context(Context),
-		type::check(atom, File, Context),
+		check(atom, File, Context),
 		rdf_files::open_file(File, write, Stream),
 		catch(
 			write_chunks_(Statements, Config, Stream),
@@ -217,14 +221,14 @@
 		;	\+ compound(Sink) ->
 			type_error(compound, Sink)
 		;	functor(Sink, Functor, 1),
-			memberchk(Functor, [file, stream, codes, chars, atom]) ->
+			member(Functor, [file, stream, codes, chars, atom]) ->
 			true
 		;	domain_error(rdf_sink, Sink)
 		).
 
 	write_sink(file(File), Codes) :-
 		context(Context),
-		type::check(atom, File, Context),
+		check(atom, File, Context),
 		rdf_files::open_file(File, write, Stream),
 		catch(
 			write_codes(Codes, Stream),

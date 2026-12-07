@@ -29,6 +29,7 @@ Immutable RDF dataset (a default graph plus named graphs) using immutable ``rdf_
 | **Uses:**
 |    :ref:`list <list/0>`
 |    :ref:`rdf <rdf/0>`
+|    :ref:`rdf_facts <rdf_facts/0>`
 |    :ref:`rdf_graph(Dictionary) <rdf_graph/1>`
 |    :ref:`rdf_isomorphism <rdf_isomorphism/0>`
 |    :ref:`set <set/0>`
@@ -42,7 +43,7 @@ Immutable RDF dataset (a default graph plus named graphs) using immutable ``rdf_
    - Blank nodes: Blank nodes are scoped to the dataset: the same blank node label in different graphs denotes the same blank node.
 
 | **Inherited public predicates:**
-|     :ref:`rdf_dataset_protocol/0::add/3`  :ref:`rdf_dataset_protocol/0::add_all/3`  :ref:`rdf_dataset_protocol/0::add_graph/3`  :ref:`rdf_dataset_protocol/0::contains/2`  :ref:`rdf_dataset_protocol/0::empty/1`  :ref:`rdf_dataset_protocol/0::graph_names/2`  :ref:`rdf_dataset_protocol/0::has_graph/2`  :ref:`rdf_dataset_protocol/0::match/2`  :ref:`rdf_dataset_protocol/0::new/1`  :ref:`rdf_dataset_protocol/0::new/2`  :ref:`rdf_dataset_protocol/0::quads/2`  :ref:`rdf_dataset_protocol/0::rdf_version/2`  :ref:`rdf_dataset_protocol/0::remove/3`  :ref:`rdf_dataset_protocol/0::remove_all/3`  :ref:`rdf_dataset_protocol/0::remove_graph/3`  :ref:`rdf_dataset_protocol/0::size/2`  :ref:`rdf_dataset_protocol/0::triples/3`  
+|     :ref:`rdf_dataset_protocol/0::add/3`  :ref:`rdf_dataset_protocol/0::add_all/3`  :ref:`rdf_dataset_protocol/0::add_graph/3`  :ref:`rdf_dataset_protocol/0::as_facts/2`  :ref:`rdf_dataset_protocol/0::as_facts/3`  :ref:`rdf_dataset_protocol/0::contains/2`  :ref:`rdf_dataset_protocol/0::empty/1`  :ref:`rdf_dataset_protocol/0::from_facts/2`  :ref:`rdf_dataset_protocol/0::from_facts/3`  :ref:`rdf_dataset_protocol/0::graph_names/2`  :ref:`rdf_dataset_protocol/0::has_graph/2`  :ref:`rdf_dataset_protocol/0::match/2`  :ref:`rdf_dataset_protocol/0::new/1`  :ref:`rdf_dataset_protocol/0::new/2`  :ref:`rdf_dataset_protocol/0::quads/2`  :ref:`rdf_dataset_protocol/0::rdf_version/2`  :ref:`rdf_dataset_protocol/0::remove/3`  :ref:`rdf_dataset_protocol/0::remove_all/3`  :ref:`rdf_dataset_protocol/0::remove_graph/3`  :ref:`rdf_dataset_protocol/0::size/2`  :ref:`rdf_dataset_protocol/0::triples/3`  
 
 .. contents::
    :local:

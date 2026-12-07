@@ -23,6 +23,10 @@
 		length/2, member/2, msort/2
 	]).
 
+	:- uses(integer, [
+		between/3
+	]).
+
 	:- uses(user, [
 		atomic_list_concat/2
 	]).
@@ -646,7 +650,207 @@
 		),
 		msort(Expected0, Expected).
 
+	% as_facts/1-2 and add_facts/1-2 tests
+
+	test(rdf_store_as_facts_1_01, deterministic(Facts == Expected)) :-
+		load_fixture,
+		fixture(Fixture),
+		store::as_facts(Facts),
+		findall(quad(Subject, Predicate, Object, Graph), member(q(Subject, Predicate, Object, Graph), Fixture), Facts0),
+		msort(Facts0, Expected).
+
+	test(rdf_store_as_facts_1_02, deterministic(Facts == [])) :-
+		store::clear,
+		store::as_facts(Facts).
+
+	test(rdf_store_as_facts_2_01, deterministic(GraphFacts == Expected)) :-
+		load_fixture,
+		store::add_graph(iri('http://e/empty')),
+		store::as_facts(Facts, [graph_facts(true)]),
+		findall(graph(Name), member(graph(Name), Facts), GraphFacts),
+		msort([graph(iri('http://e/empty')), graph(iri('http://e/g1')), graph(bnode(g2))], Expected).
+
+	test(rdf_store_as_facts_2_02, deterministic(Facts == Expected)) :-
+		load_fixture,
+		store::as_facts(Facts, [shape(triple)]),
+		Expected = [
+			triple(iri('http://e/s1'), iri('http://e/p1'), iri('http://e/o1')),
+			triple(iri('http://e/s1'), iri('http://e/p2'), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))
+		].
+
+	test(rdf_store_as_facts_2_03, deterministic(Facts == Expected)) :-
+		load_fixture,
+		store::as_facts(Facts, [shape(triple), graph(bnode(g2)), terms(flat)]),
+		Expected = [triple('<http://e/s2>', '<http://e/p2>', '<http://e/o1>')].
+
+	test(rdf_store_as_facts_2_04, deterministic(Facts == Expected)) :-
+		store::clear,
+		store::add(t(iri(s), iri(p), triple_term(iri(a), iri(b), iri(c)))),
+		store::as_facts(Facts, [terms(flat), triple_terms(reified), functor(f)]),
+		Expected = [
+			f('<s>', '<p>', '<<( <a> <b> <c> )>>', default),
+			triple_term('<<( <a> <b> <c> )>>', '<a>', '<b>', '<c>')
+		].
+
+	test(rdf_store_as_facts_2_05, error(domain_error(option, shape(foo)))) :-
+		store::as_facts(_, [shape(foo)]).
+
+	test(rdf_store_as_facts_2_06, error(instantiation_error)) :-
+		store::as_facts(_, _).
+
+	test(rdf_store_as_facts_2_07, error(type_error(list, foo))) :-
+		store::as_facts(_, foo).
+
+	test(rdf_store_as_facts_2_08, error(domain_error(rdf_flat_term, bnode('a b')))) :-
+		store::clear,
+		store::add(t(bnode('a b'), iri(p), iri(o))),
+		store::as_facts(_, [terms(flat)]).
+
+	test(rdf_store_as_facts_2_09, deterministic(Facts == [triple(bnode('a b'), iri(p), iri(o))])) :-
+		store::clear,
+		store::add(t(bnode('a b'), iri(p), iri(o))),
+		store::as_facts(Facts, [shape(triple)]).
+
+	test(rdf_store_add_facts_1_01, deterministic(Quads == Expected)) :-
+		store::clear,
+		fixture(Fixture),
+		findall(quad(Subject, Predicate, Object, Graph), member(q(Subject, Predicate, Object, Graph), Fixture), Facts),
+		store::add_facts(Facts),
+		store::quads(Quads),
+		msort(Fixture, Expected).
+
+	test(rdf_store_add_facts_1_02, deterministic(Size == 6)) :-
+		load_fixture,
+		store::as_facts(Facts),
+		store::add_facts(Facts),
+		store::size(Size).
+
+	test(rdf_store_add_facts_1_03, deterministic) :-
+		store::clear,
+		store::add_facts([]),
+		store::size(0).
+
+	% blank nodes are not renamed
+	test(rdf_store_add_facts_1_04, deterministic(BNodes == [bnode(b1), bnode(g2)])) :-
+		load_fixture,
+		store::add_facts([quad(bnode(b1), iri('http://e/p3'), iri('http://e/o1'), default)]),
+		store::size(7),
+		store::bnodes(BNodes).
+
+	test(rdf_store_add_facts_1_05, error(domain_error(rdf_fact, foo))) :-
+		store::add_facts([foo]).
+
+	test(rdf_store_add_facts_1_06, error(domain_error(rdf_fact, triple(iri(s), iri(p), iri(o))))) :-
+		store::add_facts([triple(iri(s), iri(p), iri(o))]).
+
+	test(rdf_store_add_facts_1_07, error(domain_error(rdf_fact, quad(iri(s), iri(p), iri(o), foo)))) :-
+		store::add_facts([quad(iri(s), iri(p), iri(o), foo)]).
+
+	test(rdf_store_add_facts_1_08, error(instantiation_error)) :-
+		store::add_facts(_).
+
+	test(rdf_store_add_facts_1_09, error(type_error(list, foo))) :-
+		store::add_facts(foo).
+
+	% the store is unchanged when an exception is thrown
+	test(rdf_store_add_facts_2_01, deterministic) :-
+		store::clear,
+		store::add(t(iri(s), iri(p), iri(o))),
+		catch(
+			store::add_facts([quad(iri(a), iri(p), iri(o), iri(g)), graph(iri(g2)), quad(iri(b), iri(p), foo, default)], [graph_facts(true)]),
+			error(domain_error(rdf_fact, _), _),
+			true
+		),
+		store::size(1),
+		store::graph_names([]).
+
+	test(rdf_store_add_facts_2_02, deterministic) :-
+		store::clear,
+		store::add_facts([graph(iri('http://e/g')), graph(bnode(empty))], [graph_facts(true)]),
+		store::size(0),
+		store::has_graph(iri('http://e/g')),
+		store::has_graph(bnode(empty)).
+
+	test(rdf_store_add_facts_2_03, deterministic(Quads == Expected)) :-
+		store::clear,
+		store::add_facts([triple(iri(s), iri(p), iri(o))], [shape(triple), graph(iri(g))]),
+		store::quads(Quads),
+		Expected = [q(iri(s), iri(p), iri(o), iri(g))].
+
+	test(rdf_store_add_facts_2_04, deterministic(Quads == Expected)) :-
+		store::clear,
+		store::add_facts([triple(iri(s), iri(p), iri(o))], [shape(triple)]),
+		store::quads(Quads),
+		Expected = [q(iri(s), iri(p), iri(o), default)].
+
+	test(rdf_store_add_facts_2_05, deterministic(Quads == Expected)) :-
+		store::clear,
+		store::add_facts([f('<s>', '<p>', '<o>', '_:g'), other(a)], [functor(f), terms(flat), other_facts(ignore)]),
+		store::quads(Quads),
+		Expected = [q(iri(s), iri(p), iri(o), bnode(g))].
+
+	test(rdf_store_add_facts_2_06, error(domain_error(option, other_facts(foo)))) :-
+		store::add_facts([], [other_facts(foo)]).
+
+	test(rdf_store_add_facts_2_07, error(existence_error(rdf_triple_term, t1))) :-
+		store::add_facts([quad(iri(s), iri(p), t1, default)], [triple_terms(reified)]).
+
+	% round trips between facts and stores, datasets, and graphs
+	test(rdf_store_facts_01, deterministic) :-
+		load_fixture,
+		store::add_graph(iri('http://e/empty')),
+		store::add(t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/s'), iri('http://e/p'), triple_term(bnode(x), iri('http://e/p'), iri('http://e/o'))))),
+		store::quads(Expected),
+		store::graph_names(GraphNames),
+		forall(
+			facts_options(Options),
+			(	store::as_facts(Facts, [graph_facts(true)| Options]),
+				store::clear,
+				store::add_facts(Facts, [graph_facts(true)| Options]),
+				store::quads(Quads),
+				store::graph_names(Names),
+				Quads == Expected,
+				Names == GraphNames
+			)
+		).
+
+	test(rdf_store_facts_02, deterministic) :-
+		load_fixture,
+		store::add_graph(iri('http://e/empty')),
+		store::as_facts(Facts, [graph_facts(true)]),
+		dataset::from_facts(Facts, Dataset, [graph_facts(true)]),
+		dataset::quads(Dataset, Quads),
+		store::quads(Quads),
+		dataset::graph_names(Dataset, Names),
+		store::graph_names(Names),
+		dataset::as_facts(Dataset, Facts, [graph_facts(true)]).
+
+	% the facts of a store are the facts of the dataset with the same quads
+	test(rdf_store_facts_03, deterministic) :-
+		forall(
+			between(1, 25, N),
+			(	arbitrary_quads(N, Quads),
+				store::clear,
+				store::add_all(Quads),
+				store::as_facts(Facts),
+				dataset::new(Quads, Dataset),
+				dataset::as_facts(Dataset, Facts),
+				store::clear,
+				store::add_facts(Facts),
+				store::quads(StoredQuads),
+				dataset::quads(Dataset, StoredQuads)
+			)
+		).
+
 	% auxiliary predicates
+
+	arbitrary_quads(_, Quads) :-
+		type::arbitrary(list(rdf_quad), Quads).
+
+	% all the combinations of term encoding and triple terms mode
+	facts_options([terms(Terms), triple_terms(TripleTerms)]) :-
+		member(Terms, [structured, flat]),
+		member(TripleTerms, [nested, reified]).
 
 	fixture([
 		q(iri('http://e/s1'), iri('http://e/p1'), iri('http://e/o1'), default),

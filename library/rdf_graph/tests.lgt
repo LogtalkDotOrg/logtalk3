@@ -22,7 +22,7 @@
 	cover(rdf_graph(_)).
 
 	:- uses(list, [
-		length/2, member/2
+		length/2, member/2, memberchk/2
 	]).
 
 	:- uses(integer, [
@@ -282,22 +282,18 @@
 		graph::new(Graph),
 		graph::match(Graph, _).
 
-	test(rdf_graph_match_2_14, true) :-
+	test(rdf_graph_match_2_14, all(Matches == Expected)) :-
 		sample_graph(Graph),
 		sample(Sample),
-		forall(
-			member(Pattern, [
-				t(_, _, _), t(iri(s1), _, _), t(_, iri(p1), _), t(_, _, iri(o1)), t(iri(s1), iri(p1), _),
-				t(iri(s1), _, iri(o1)), t(_, iri(p1), iri(o1)), t(iri(s1), iri(p1), iri(o1)), t(bnode(b1), _, _),
-				t(_, _, bnode(b1)), t(_, _, triple_term(_, _, _)), t(_, iri(p2), _), t(_, iri(p9), _), t(iri(s9), _, _), t(_, _, iri(o9))
-			]),
-			(	findall(Pattern, graph::match(Graph, Pattern), Matches0),
-				findall(Pattern, member(Pattern, Sample), Expected0),
-				sort(Matches0, Matches),
-				sort(Expected0, Expected),
-				Matches == Expected
-			)
-		).
+		member(Pattern, [
+			t(_, _, _), t(iri(s1), _, _), t(_, iri(p1), _), t(_, _, iri(o1)), t(iri(s1), iri(p1), _),
+			t(iri(s1), _, iri(o1)), t(_, iri(p1), iri(o1)), t(iri(s1), iri(p1), iri(o1)), t(bnode(b1), _, _),
+			t(_, _, bnode(b1)), t(_, _, triple_term(_, _, _)), t(_, iri(p2), _), t(_, iri(p9), _), t(iri(s9), _, _), t(_, _, iri(o9))
+		]),
+		findall(Pattern, graph::match(Graph, Pattern), Matches0),
+		findall(Pattern, member(Pattern, Sample), Expected0),
+		sort(Matches0, Matches),
+		sort(Expected0, Expected).
 
 	% triples/2, size/2, subjects/2, predicates/2, objects/2, and bnodes/2 tests
 
@@ -609,30 +605,20 @@
 		length(Sorted, Size),
 		graph::size(Graph, Size).
 
-	test(rdf_graph_arbitrary_graphs_1_02, deterministic) :-
+	test(rdf_graph_arbitrary_graphs_1_02, all(graph::contains(Graph, Triple))) :-
 		arbitrary_triples(100, Triples),
 		graph::new(Triples, Graph),
-		forall(
-			member(Triple, Triples),
-			graph::contains(Graph, Triple)
-		).
+		member(Triple, Triples).
 
-	test(rdf_graph_arbitrary_graphs_1_03, deterministic) :-
+	test(rdf_graph_arbitrary_graphs_1_03, all(Matches == Expected)) :-
 		arbitrary_triples(100, Triples),
 		graph::new(Triples, Graph),
-		forall(
-			member(t(S, P, O), Triples),
-			(	forall(
-					member(Pattern, [t(S, _, _), t(_, P, _), t(_, _, O), t(S, P, _), t(S, _, O), t(_, P, O), t(S, P, O)]),
-					(	findall(Pattern, graph::match(Graph, Pattern), Matches0),
-						findall(Pattern, member(Pattern, Triples), Expected0),
-						sort(Matches0, Matches),
-						sort(Expected0, Expected),
-						Matches == Expected
-					)
-				)
-			)
-		).
+		member(t(S, P, O), Triples),
+		member(Pattern, [t(S, _, _), t(_, P, _), t(_, _, O), t(S, P, _), t(S, _, O), t(_, P, O), t(S, P, O)]),
+		findall(Pattern, graph::match(Graph, Pattern), Matches0),
+		findall(Pattern, member(Pattern, Triples), Expected0),
+		sort(Matches0, Matches),
+		sort(Expected0, Expected).
 
 	test(rdf_graph_arbitrary_graphs_1_04, deterministic) :-
 		arbitrary_triples(100, Triples),
@@ -675,7 +661,132 @@
 		length(SharedTriples, Shared),
 		Size =:= Size1 + Size2 - Shared.
 
+	% as_facts/2-3 and from_facts/2-3 tests
+
+	test(rdf_graph_as_facts_2_01, deterministic(Facts == Expected)) :-
+		sample(Sample),
+		sample_graph(Graph),
+		graph::as_facts(Graph, Facts),
+		findall(triple(Subject, Predicate, Object), member(t(Subject, Predicate, Object), Sample), Facts0),
+		sort(Facts0, Expected).
+
+	test(rdf_graph_as_facts_2_02, deterministic(Facts == [])) :-
+		graph::new(Graph),
+		graph::as_facts(Graph, Facts).
+
+	test(rdf_graph_as_facts_3_01, deterministic) :-
+		sample_graph(Graph),
+		graph::as_facts(Graph, Facts, [terms(flat)]),
+		Facts \== [],
+		forall(
+			member(triple(Subject, Predicate, Object), Facts),
+			(	atom(Subject), atom(Predicate), atom(Object)
+			)
+		),
+		memberchk(triple('<s3>', '<p1>', '<<( <s1> <p1> _:b2 )>>'), Facts).
+
+	test(rdf_graph_as_facts_3_02, deterministic(Facts == Expected)) :-
+		graph::new([t(iri(s1), iri(p1), iri(o1)), t(iri(s2), iri(p1), iri(o1))], Graph),
+		graph::as_facts(Graph, Facts, [shape(quad), functor(fact)]),
+		Expected = [fact(iri(s1), iri(p1), iri(o1), default), fact(iri(s2), iri(p1), iri(o1), default)].
+
+	test(rdf_graph_as_facts_3_03, deterministic(Facts == Expected)) :-
+		graph::new([t(iri(s3), iri(p1), triple_term(iri(s1), iri(p1), bnode(b2)))], Graph),
+		graph::as_facts(Graph, Facts, [terms(flat), triple_terms(reified)]),
+		Expected = [
+			triple('<s3>', '<p1>', '<<( <s1> <p1> _:b2 )>>'),
+			triple_term('<<( <s1> <p1> _:b2 )>>', '<s1>', '<p1>', '_:b2')
+		].
+
+	test(rdf_graph_as_facts_3_04, deterministic(Facts == [])) :-
+		sample_graph(Graph),
+		graph::as_facts(Graph, Facts, [graph(iri(g))]).
+
+	test(rdf_graph_as_facts_3_05, error(domain_error(option, shape(foo)))) :-
+		sample_graph(Graph),
+		graph::as_facts(Graph, _, [shape(foo)]).
+
+	test(rdf_graph_as_facts_3_06, error(instantiation_error)) :-
+		sample_graph(Graph),
+		graph::as_facts(Graph, _, _).
+
+	test(rdf_graph_as_facts_3_07, error(domain_error(rdf_flat_term, bnode('a b')))) :-
+		graph::new([t(bnode('a b'), iri(p), iri(o))], Graph),
+		graph::as_facts(Graph, _, [terms(flat)]).
+
+	test(rdf_graph_from_facts_2_01, deterministic(Triples == Expected)) :-
+		sample(Sample),
+		sample_graph(Graph0),
+		graph::as_facts(Graph0, Facts),
+		graph::from_facts(Facts, Graph),
+		graph::triples(Graph, Triples),
+		sort(Sample, Expected).
+
+	test(rdf_graph_from_facts_2_02, deterministic) :-
+		graph::from_facts([], Graph),
+		graph::empty(Graph).
+
+	test(rdf_graph_from_facts_3_01, all(Triples == Expected)) :-
+		sample_graph(Graph0),
+		graph::triples(Graph0, Expected),
+		facts_options(Options),
+		graph::as_facts(Graph0, Facts, Options),
+		graph::from_facts(Facts, Graph, Options),
+		graph::triples(Graph, Triples).
+
+	% quad facts in the default graph are accepted
+	test(rdf_graph_from_facts_3_02, deterministic(Triples == Expected)) :-
+		sample_graph(Graph0),
+		graph::as_facts(Graph0, Facts, [shape(quad)]),
+		graph::from_facts(Facts, Graph, [shape(quad)]),
+		graph::triples(Graph, Triples),
+		graph::triples(Graph0, Expected).
+
+	test(rdf_graph_from_facts_3_03, deterministic(Triples == [t(iri(s), iri(p), iri(o))])) :-
+		graph::from_facts([f(iri(s), iri(p), iri(o)), other(a)], Graph, [functor(f), other_facts(ignore)]),
+		graph::triples(Graph, Triples).
+
+	% a graph has no named graphs
+	test(rdf_graph_from_facts_3_04, error(domain_error(rdf_triple, q(iri(s), iri(p), iri(o), iri(g))))) :-
+		graph::from_facts([quad(iri(s), iri(p), iri(o), iri(g))], _, [shape(quad)]).
+
+	test(rdf_graph_from_facts_3_05, error(domain_error(rdf_triple, q(iri(s), iri(p), iri(o), iri(g))))) :-
+		graph::from_facts([triple(iri(s), iri(p), iri(o))], _, [graph(iri(g))]).
+
+	test(rdf_graph_from_facts_3_06, error(domain_error(rdf_triple, graph(iri(g))))) :-
+		graph::from_facts([graph(iri(g))], _, [shape(quad), graph_facts(true)]).
+
+	test(rdf_graph_from_facts_3_07, error(domain_error(rdf_fact, triple(literal(a, 'http://www.w3.org/2001/XMLSchema#string'), iri(p), iri(o))))) :-
+		graph::from_facts([triple(literal(a, 'http://www.w3.org/2001/XMLSchema#string'), iri(p), iri(o))], _).
+
+	test(rdf_graph_from_facts_3_08, error(domain_error(rdf_flat_term, foo))) :-
+		graph::from_facts([triple(foo, '<p>', '<o>')], _, [terms(flat)]).
+
+	test(rdf_graph_from_facts_3_09, error(instantiation_error)) :-
+		graph::from_facts(_, _).
+
+	test(rdf_graph_from_facts_3_10, error(type_error(list, foo))) :-
+		graph::from_facts(foo, _).
+
+	test(rdf_graph_from_facts_3_11, error(domain_error(option, terms(foo)))) :-
+		graph::from_facts([], _, [terms(foo)]).
+
+	% facts of random graphs
+	test(rdf_graph_from_facts_3_12, all(graph::triples(Graph, Triples))) :-
+		between(1, 25, N),
+		arbitrary_triples(N, Triples0),
+		sort(Triples0, Triples),
+		graph::new(Triples, Graph0),
+		facts_options(Options),
+		graph::as_facts(Graph0, Facts, Options),
+		graph::from_facts(Facts, Graph, Options).
+
 	% auxiliary predicates
+
+	% all the combinations of term encoding and triple terms mode
+	facts_options([terms(Terms), triple_terms(TripleTerms)]) :-
+		member(Terms, [structured, flat]),
+		member(TripleTerms, [nested, reified]).
 
 	has_bnode(t(Subject, _, Object)) :-
 		(	Subject = bnode(_) -> true

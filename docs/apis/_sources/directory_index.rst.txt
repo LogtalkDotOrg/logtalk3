@@ -5284,6 +5284,7 @@ To load an entity, always load the library that includes it using the goal ``log
 
       owl_vocabulary <owl_vocabulary_0>
       rdf <rdf_0>
+      rdf_facts <rdf_facts_0>
       rdf_types <rdf_types_0>
       rdf_vocabulary <rdf_vocabulary_0>
       rdf_vocabulary_common <rdf_vocabulary_common_0>
@@ -5294,6 +5295,7 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`owl_vocabulary <owl_vocabulary_0>`
    * :doc:`rdf <rdf_0>`
+   * :doc:`rdf_facts <rdf_facts_0>`
    * :doc:`rdf_types <rdf_types_0>`
    * :doc:`rdf_vocabulary <rdf_vocabulary_0>`
    * :doc:`rdf_vocabulary_common <rdf_vocabulary_common_0>`
@@ -5369,6 +5371,7 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       rdf_dataset_protocol <rdf_dataset_protocol_0>
+      rdf_facts_protocol <rdf_facts_protocol_0>
       rdf_graph_protocol <rdf_graph_protocol_0>
       rdf_handler_protocol <rdf_handler_protocol_0>
       rdf_parser_protocol <rdf_parser_protocol_0>
@@ -5381,6 +5384,7 @@ To load an entity, always load the library that includes it using the goal ``log
 .. only:: latex
 
    * :doc:`rdf_dataset_protocol <rdf_dataset_protocol_0>`
+   * :doc:`rdf_facts_protocol <rdf_facts_protocol_0>`
    * :doc:`rdf_graph_protocol <rdf_graph_protocol_0>`
    * :doc:`rdf_handler_protocol <rdf_handler_protocol_0>`
    * :doc:`rdf_parser_protocol <rdf_parser_protocol_0>`

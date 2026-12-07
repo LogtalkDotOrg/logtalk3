@@ -349,6 +349,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#usage">Usage</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#named-graphs">Named graphs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#loading-documents">Loading documents</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#facts">Facts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#graphs-datasets-and-serialization">Graphs, datasets, and serialization</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#concurrency">Concurrency</a></li>
 </ul>
@@ -618,6 +619,30 @@ a list of statements and use the <code class="docutils literal notranslate"><spa
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> turtle<span class="o">::</span>parse(file(<span class="s">&#39;data.ttl&#39;</span>), <span class="nv">Statements</span>), kb<span class="o">::</span>add_all(<span class="nv">Statements</span>).
 </pre></div>
 </div>
+</section>
+<section id="facts">
+<h3>Facts<a class="headerlink" href="#facts" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">as_facts/1-2</span></code> predicates convert the store to a sorted list of
+facts and the <code class="docutils literal notranslate"><span class="pre">add_facts/1-2</span></code> predicates add the statements
+represented by a list of facts to the store (the facts are not asserted
+by <code class="docutils literal notranslate"><span class="pre">as_facts/1-2</span></code>; see the <code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf</span></code>
+libraries documentation for the options). By default, the facts are
+<code class="docutils literal notranslate"><span class="pre">quad(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> facts:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> kb<span class="o">::</span>clear, kb<span class="o">::</span>add(t(iri(alice), iri(knows), iri(bob))), kb<span class="o">::</span>as_facts(<span class="nv">Facts</span>).
+<span class="nv">Facts</span> <span class="o">=</span> [quad(iri(alice), iri(knows), iri(bob), default)].
+
+| <span class="o">?-</span> kb<span class="o">::</span>as_facts(<span class="nv">Facts</span>, [shape(triple), terms(flat)]).
+<span class="nv">Facts</span> <span class="o">=</span> [triple(<span class="s">&#39;&lt;alice&gt;&#39;</span>, <span class="s">&#39;&lt;knows&gt;&#39;</span>, <span class="s">&#39;&lt;bob&gt;&#39;</span>)].
+
+| <span class="o">?-</span> kb<span class="o">::</span>add_facts([triple(<span class="s">&#39;&lt;alice&gt;&#39;</span>, <span class="s">&#39;&lt;name&gt;&#39;</span>, <span class="s">&#39;&quot;Alice&quot;&#39;</span>)], [shape(triple), terms(flat)]).
+<span class="k">true</span>.
+</pre></div>
+</div>
+<p>The facts are converted and checked before any statement is added, which
+means that the store is unchanged when an error is found. As with the
+<code class="docutils literal notranslate"><span class="pre">add_all/1</span></code> predicate, blank nodes are not renamed (the same label
+denotes the same blank node). There is no <code class="docutils literal notranslate"><span class="pre">from_facts</span></code> predicate
+because a store is not a term that can be returned.</p>
 </section>
 <section id="graphs-datasets-and-serialization">
 <h3>Graphs, datasets, and serialization<a class="headerlink" href="#graphs-datasets-and-serialization" title="Link to this heading"></a></h3>

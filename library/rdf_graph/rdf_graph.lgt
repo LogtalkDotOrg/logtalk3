@@ -64,6 +64,14 @@
 		new/3 as directed_graph_new/3, edges/2 as directed_graph_edges/2
 	]).
 
+	:- uses(rdf_facts, [
+		facts_to_statements/3, statements_to_facts/3
+	]).
+
+	:- uses(type, [
+		check/3
+	]).
+
 	:- uses(user, [
 		atomic_list_concat/2
 	]).
@@ -93,7 +101,7 @@
 
 	add_all(Graph0, Triples, Graph) :-
 		context(Context),
-		type::check(list, Triples, Context),
+		check(list, Triples, Context),
 		add_all_(Triples, Graph0, Graph).
 
 	add_all_([], Graph, Graph).
@@ -360,6 +368,32 @@
 		;	Version = '1.1'
 		).
 
+	as_facts(Graph, Facts) :-
+		as_facts(Graph, Facts, []).
+
+	as_facts(Graph, Facts, Options) :-
+		triples(Graph, Triples),
+		statements_to_facts(Triples, Facts, Options).
+
+	from_facts(Facts, Graph) :-
+		from_facts(Facts, Graph, []).
+
+	from_facts(Facts, Graph, Options) :-
+		facts_to_statements(Facts, Statements, Options),
+		statements_triples(Statements, Triples),
+		new(Triples, Graph).
+
+	% a graph has no named graphs
+	statements_triples([], []).
+	statements_triples([Statement| Statements], [Triple| Triples]) :-
+		(	Statement = t(_, _, _) ->
+			Triple = Statement
+		;	Statement = q(Subject, Predicate, Object, default) ->
+			Triple = t(Subject, Predicate, Object)
+		;	domain_error(rdf_triple, Statement)
+		),
+		statements_triples(Statements, Triples).
+
 	:- public(as_directed_graph/2).
 	:- mode(as_directed_graph(+graph, -directed_graph), one).
 	:- info(as_directed_graph/2, [
@@ -435,7 +469,7 @@
 
 	from_directed_graph(DirectedGraph, Predicate, Graph) :-
 		context(Context),
-		type::check(rdf_iri, Predicate, Context),
+		check(rdf_iri, Predicate, Context),
 		directed_graph_edges(DirectedGraph, Edges),
 		empty_graph(Graph0),
 		edges_to_triples(Edges, Predicate, Triples),

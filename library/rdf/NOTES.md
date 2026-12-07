@@ -34,6 +34,7 @@ arbitrary terms:
   `owl_vocabulary` - vocabulary objects implementing the
   `rdf_vocabulary_protocol` protocol
 - `rdf_types` - category adding RDF types to the `type` library object
+- `rdf_facts` - conversion of statements to and from plain Prolog facts
 
 RDF 1.2 is still a work in progress at the W3C. This library supports the
 RDF 1.2 triple terms and directional language-tagged strings and may be
@@ -54,7 +55,7 @@ To load this library, load its `loader.lgt` file:
 
 	| ?- logtalk_load(rdf(loader)).
 
-The library also loads the `rdf_protocols`, `iri`, and `xsd_datatypes`
+The library also loads the `options`, `rdf_protocols`, `iri`, and `xsd_datatypes`
 libraries.
 
 
@@ -211,6 +212,58 @@ The `rdf_literal`, `rdf_term`, `rdf_triple`, and `rdf_quad` generators only
 create RDF 1.1 terms. Use the `rdf_dir_lang_literal` and `rdf_triple_term`
 types to generate RDF 1.2 terms.
 
+### Statements as facts
+
+The `rdf_facts` object converts lists of statements (triples and quads) to and
+from lists of plain Prolog facts, making RDF data available to code that
+expects facts (e.g., Datalog, Souffle, or ASP programs, tabled predicates, or
+user predicates) and importing the facts computed by that code. The facts are
+never asserted by these predicates. The `rdf_graph`, `rdf_dataset`, and
+`rdf_store` libraries use this object to define their `as_facts` and
+`from_facts` (`add_facts` for stores) predicates, which are usually more
+convenient:
+
+	| ?- rdf_facts::statements_to_facts([t(iri('http://example.org/s'), iri('http://example.org/p'), lang_literal(hello, en))], Facts, []).
+	Facts = [triple(iri('http://example.org/s'), iri('http://example.org/p'), lang_literal(hello, en))].
+
+	| ?- rdf_facts::facts_to_statements([triple(iri('http://example.org/s'), iri('http://example.org/p'), lang_literal(hello, en))], Statements, []).
+	Statements = [t(iri('http://example.org/s'), iri('http://example.org/p'), lang_literal(hello, en))].
+
+The facts are returned sorted and without duplicates. The behavior is
+selected using options (see the `rdf_facts_protocol` protocol):
+
+| Option | Values | Default | Description |
+|---|---|---|---|
+| `shape(Shape)` | `triple`, `quad` | `triple` | `triple(S, P, O)` facts for the statements in a single graph or `quad(S, P, O, G)` facts (with `default` for the default graph) |
+| `functor(Name)` | atom | `default` | name of the facts (`default` means `triple` or `quad`, depending on the shape) |
+| `terms(Encoding)` | `structured`, `flat` | `structured` | terms as they are or every term as an atom |
+| `triple_terms(Mode)` | `nested`, `reified` | `nested` | RDF 1.2 triple terms kept inline or replaced by identifiers |
+| `graph(Graph)` | `default`, IRI or blank node | `default` | graph exported or imported using triple facts |
+| `graph_facts(Boolean)` | `true`, `false` | `false` | `graph(Name)` facts for named graphs, including empty ones (quad facts) |
+| `other_facts(Mode)` | `error`, `ignore` | `error` | what to do with unexpected facts when importing |
+
+The `flat` encoding represents terms by atoms in the N-Triples syntax, which
+is what engines whose constants are atoms or symbols need. The atoms can be
+read by the `n_triples` parser:
+
+	| ?- rdf_facts::statements_to_facts([q(bnode(b1), iri('http://example.org/p'), lang_literal(hello, en), iri('http://example.org/g'))], Facts, [shape(quad), terms(flat)]).
+	Facts = [quad('_:b1', '<http://example.org/p>', '"hello"@en', '<http://example.org/g>')].
+
+RDF 1.2 triple terms can be kept inline (`nested`, the default) or, for engines
+that cannot represent or join on nested terms, replaced by identifiers
+(`reified`) with their components written in `triple_term/4` facts. The
+identifier is the atom representing the triple term in the flat encoding, which
+means that equal triple terms have the same identifier in different
+conversions:
+
+	| ?- rdf_facts::statements_to_facts([t(iri(s), iri(p), triple_term(iri(a), iri(b), iri(c)))], Facts, [terms(flat), triple_terms(reified)]).
+	Facts = [triple('<s>', '<p>', '<<( <a> <b> <c> )>>'), triple_term('<<( <a> <b> <c> )>>', '<a>', '<b>', '<c>')].
+
+When importing facts, any atom can be used as a triple term identifier provided
+that there is a `triple_term/4` fact for it. The `other_facts(ignore)` option
+allows importing lists of facts that include facts of other predicates (e.g.,
+the result of running a program).
+
 
 Limitations
 -----------
@@ -245,6 +298,17 @@ Limitations
 - The generators of arbitrary terms create IRIs and labels from a small
   range of integers and are not intended to produce large or diverse
   graphs.
+- The flat encoding of terms in facts does not map literals to Prolog numbers
+  or booleans (which would lose the datatype and the lexical form). Terms that
+  cannot be read back from their flat representation are rejected when
+  exporting (`domain_error(rdf_flat_term, Term)`): blank nodes with an empty
+  label or a label containing a space (which separates the terms in the
+  N-Triples syntax; the constructors never create such labels) and language
+  tags that are not a sequence of letters, digits, and hyphens starting with a
+  letter (or that end with a base direction). When importing, language tags are
+  converted to lowercase.
+- The identifiers of reified triple terms are looked up in lists: importing
+  facts with a very large number of `triple_term/4` facts is quadratic.
 
 
 Standards

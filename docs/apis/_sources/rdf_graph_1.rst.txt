@@ -31,6 +31,7 @@ Immutable RDF graph using three nested dictionary indexes. The parametric object
 | **Uses:**
 |    :ref:`list <list/0>`
 |    :ref:`rdf <rdf/0>`
+|    :ref:`rdf_facts <rdf_facts/0>`
 |    :ref:`set <set/0>`
 |    :ref:`type <type/0>`
 |    :ref:`unweighted_directed_graph(Dictionary) <unweighted_directed_graph/1>`
@@ -45,7 +46,7 @@ Immutable RDF graph using three nested dictionary indexes. The parametric object
    - Directed graph projection: The ``as_directed_graph/2-3`` and ``from_directed_graph/3`` predicates convert between RDF graphs and the unweighted directed graphs of the ``graphs`` library using the same dictionary object. Directed graphs cannot represent parallel edges with different labels. The projection is therefore meant for analysis (e.g., finding cycles in ``rdfs:subClassOf`` statements, computing transitive closures, or finding connected components) and not for storage.
 
 | **Inherited public predicates:**
-|     :ref:`rdf_graph_protocol/0::add/3`  :ref:`rdf_graph_protocol/0::add_all/3`  :ref:`rdf_graph_protocol/0::bnodes/2`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`rdf_graph_protocol/0::contains/2`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`rdf_graph_protocol/0::difference/3`  :ref:`rdf_graph_protocol/0::empty/1`  :ref:`rdf_graph_protocol/0::match/2`  :ref:`rdf_graph_protocol/0::merge/3`  :ref:`rdf_graph_protocol/0::new/1`  :ref:`rdf_graph_protocol/0::new/2`  :ref:`rdf_graph_protocol/0::objects/2`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_graph_protocol/0::predicates/2`  :ref:`rdf_graph_protocol/0::rdf_version/2`  :ref:`rdf_graph_protocol/0::remove/3`  :ref:`rdf_graph_protocol/0::remove_all/3`  :ref:`rdf_graph_protocol/0::size/2`  :ref:`rdf_graph_protocol/0::subjects/2`  :ref:`rdf_graph_protocol/0::triples/2`  :ref:`rdf_graph_protocol/0::union/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+|     :ref:`rdf_graph_protocol/0::add/3`  :ref:`rdf_graph_protocol/0::add_all/3`  :ref:`rdf_graph_protocol/0::as_facts/2`  :ref:`rdf_graph_protocol/0::as_facts/3`  :ref:`rdf_graph_protocol/0::bnodes/2`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`rdf_graph_protocol/0::contains/2`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`rdf_graph_protocol/0::difference/3`  :ref:`rdf_graph_protocol/0::empty/1`  :ref:`rdf_graph_protocol/0::from_facts/2`  :ref:`rdf_graph_protocol/0::from_facts/3`  :ref:`rdf_graph_protocol/0::match/2`  :ref:`rdf_graph_protocol/0::merge/3`  :ref:`rdf_graph_protocol/0::new/1`  :ref:`rdf_graph_protocol/0::new/2`  :ref:`rdf_graph_protocol/0::objects/2`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_graph_protocol/0::predicates/2`  :ref:`rdf_graph_protocol/0::rdf_version/2`  :ref:`rdf_graph_protocol/0::remove/3`  :ref:`rdf_graph_protocol/0::remove_all/3`  :ref:`rdf_graph_protocol/0::size/2`  :ref:`rdf_graph_protocol/0::subjects/2`  :ref:`rdf_graph_protocol/0::triples/2`  :ref:`rdf_graph_protocol/0::union/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:

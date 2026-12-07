@@ -17,6 +17,8 @@ and its concrete syntaxes:
   of an object)
 - ``rdf_store_backend_protocol`` - storage primitives of the mutable
   stores
+- ``rdf_facts_protocol`` - conversion of statements to and from plain
+  Prolog facts
 - ``rdf_handler_protocol`` - parsing events handler (for streaming)
 - ``rdf_parser_protocol`` - syntax parsers
 - ``rdf_serializer_protocol`` - syntax serializers
@@ -112,3 +114,9 @@ The conventions specified by the protocols are:
   mutable stores (see the ``rdf_store`` library) that update their state
   when a statement is found. Parsers of syntaxes with graph blocks
   (e.g., TriG) also send the names of the graphs (including empty ones).
+- Graphs and datasets are converted to and from lists of plain Prolog
+  facts using the ``as_facts/2-3`` and ``from_facts/2-3`` predicates
+  (and stores using the ``as_facts/1-2`` and ``add_facts/1-2``
+  predicates), which use the options specified by the facts protocol
+  (``shape/1``, ``functor/1``, ``terms/1``, ``triple_terms/1``,
+  ``graph/1``, ``graph_facts/1``, and ``other_facts/1``).

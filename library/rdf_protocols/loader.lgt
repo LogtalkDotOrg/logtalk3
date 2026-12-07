@@ -22,6 +22,7 @@
 :- initialization((
 	logtalk_load([
 		rdf_term_protocol,
+		rdf_facts_protocol,
 		rdf_vocabulary_protocol,
 		rdf_graph_protocol,
 		rdf_dataset_protocol,

@@ -712,17 +712,49 @@
 		parse(atom(Atom), Statements),
 		isomorphic(Statements0, Statements).
 
-	test(n_triples_round_trip_1_03, deterministic) :-
-		forall(
-			between(1, 30, N),
-			(	arbitrary_triples(N, Triples),
-				serialize(atom(Atom), Triples),
-				parse(atom(Atom), Triples1),
-				isomorphic(Triples, Triples1)
-			)
-		).
+	test(n_triples_round_trip_1_03, all(isomorphic(Triples, Triples1))) :-
+		between(1, 30, N),
+		arbitrary_triples(N, Triples),
+		serialize(atom(Atom), Triples),
+		parse(atom(Atom), Triples1).
+
+	% the flat encoding of terms in facts (see the rdf_facts object) uses the N-Triples syntax
+
+	test(n_triples_rdf_facts_01, all(Serialized == Document)) :-
+		(	facts_object(Object)
+		;	facts_invalid_object(Object)
+		),
+		rdf_facts::statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), Object)], [triple(_, _, Atom)], [terms(flat)]),
+		atom_concat('<http://e/s> <http://e/p> ', Atom, Line0),
+		atom_concat(Line0, ' .\n', Document),
+		serialize(atom(Serialized), [t(iri('http://e/s'), iri('http://e/p'), Object)]).
+
+	test(n_triples_rdf_facts_02, all(Parsed == Object)) :-
+		facts_object(Object),
+		rdf_facts::statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), Object)], [triple(_, _, Atom)], [terms(flat)]),
+		atom_concat('<http://e/s> <http://e/p> ', Atom, Line0),
+		atom_concat(Line0, ' .\n', Document),
+		parse(atom(Document), [t(_, _, Parsed)], [bnode_labels(keep)]).
 
 	% auxiliary predicates
+
+	facts_object(iri('http://e/o')).
+	facts_object(bnode(b1)).
+	facts_object(literal(abc, 'http://www.w3.org/2001/XMLSchema#string')).
+	facts_object(literal('', 'http://www.w3.org/2001/XMLSchema#string')).
+	facts_object(literal('1', 'http://www.w3.org/2001/XMLSchema#integer')).
+	facts_object(lang_literal(hello, en)).
+	facts_object(lang_literal(hello, 'en-gb')).
+	facts_object(dir_lang_literal(hello, ar, rtl)).
+	facts_object(literal('a "b"\n\t\r\b\f\\ c', 'http://www.w3.org/2001/XMLSchema#string')).
+	facts_object(literal('x y < > ( ) { }', 'http://e/datatype')).
+	facts_object(triple_term(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))).
+	facts_object(triple_term(bnode(x), iri('http://e/p'), triple_term(iri('http://e/s'), iri('http://e/p'), lang_literal('a b', en)))).
+
+	% IRIs with characters that are not allowed in IRIs are written using escape sequences by the
+	% serializer but are rejected by the parser (the escaped characters are checked after decoding)
+	facts_invalid_object(iri('http://e/a b')).
+	facts_invalid_object(iri('http://e/<>"{}|^`\\')).
 
 	arbitrary_triples(_, Triples) :-
 		type::arbitrary(list(rdf_triple), Triples).

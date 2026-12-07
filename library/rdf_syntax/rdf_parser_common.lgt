@@ -173,6 +173,10 @@
 		line_to_codes/3, stream_to_codes/2
 	]).
 
+	:- uses(type, [
+		check/3
+	]).
+
 	:- uses(user, [
 		atomic_list_concat/2
 	]).
@@ -243,7 +247,7 @@
 	% line-oriented syntaxes are parsed one line at a time when reading from files and streams
 	line_source(file(File), Stream, true) :-
 		context(Context),
-		type::check(atom, File, Context),
+		check(atom, File, Context),
 		rdf_files::open_file(File, read, Stream).
 	line_source(stream(Stream), Stream, false) :-
 		(	var(Stream) ->
@@ -317,7 +321,7 @@
 
 	source_codes(file(File), Codes) :-
 		context(Context),
-		type::check(atom, File, Context),
+		check(atom, File, Context),
 		rdf_files::file_to_codes(File, Codes).
 	source_codes(stream(Stream), Codes) :-
 		(	var(Stream) ->
@@ -327,14 +331,14 @@
 		stream_to_codes(Stream, Codes).
 	source_codes(codes(Codes), Codes) :-
 		context(Context),
-		type::check(list(character_code), Codes, Context).
+		check(list(character_code), Codes, Context).
 	source_codes(chars(Chars), Codes) :-
 		context(Context),
-		type::check(list(character), Chars, Context),
+		check(list(character), Chars, Context),
 		chars_to_codes(Chars, Codes).
 	source_codes(atom(Atom), Codes) :-
 		context(Context),
-		type::check(atom, Atom, Context),
+		check(atom, Atom, Context),
 		atom_codes(Atom, Codes).
 
 	chars_to_codes([], []).

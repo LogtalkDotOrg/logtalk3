@@ -350,6 +350,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#set-operations">Set operations</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#analyzing-graphs-as-directed-graphs">Analyzing graphs as directed graphs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rdf-version">RDF version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#facts">Facts</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
@@ -643,6 +644,50 @@ a graph using the given predicate IRI for all edges:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">rdf_version/2</span></code> predicate returns the minimum RDF version required
 by the graph: <code class="docutils literal notranslate"><span class="pre">'1.2'</span></code> if the graph contains a triple term or a
 directional language-tagged string and <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> otherwise.</p>
+</section>
+<section id="facts">
+<h3>Facts<a class="headerlink" href="#facts" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">as_facts/2-3</span></code> predicates convert a graph to a sorted list of
+facts and the <code class="docutils literal notranslate"><span class="pre">from_facts/2-3</span></code> predicates create a graph from a list
+of facts. The facts are not asserted: they are meant to be used with
+code that expects facts (e.g., a Datalog, Souffle, or ASP program, a
+tabled predicate, or user predicates) and to import the facts computed
+by that code. By default, the facts are
+<code class="docutils literal notranslate"><span class="pre">triple(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> facts with the terms as they are.
+The options (see the <code class="docutils literal notranslate"><span class="pre">rdf</span></code> library documentation for the full list)
+select quad facts, the name of the facts, flat terms (every term an atom
+in the N-Triples syntax, as needed by engines whose constants are atoms
+or symbols), and how RDF 1.2 triple terms are represented:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_graph<span class="o">::</span>new([t(iri(s), iri(p), lang_literal(hello, en))], <span class="nv">Graph</span>),
+     rdf_graph<span class="o">::</span>as_facts(<span class="nv">Graph</span>, <span class="nv">Facts</span>).
+<span class="nv">Facts</span> <span class="o">=</span> [triple(iri(s), iri(p), lang_literal(hello, en))].
+
+| <span class="o">?-</span> rdf_graph<span class="o">::</span>new([t(iri(s), iri(p), lang_literal(hello, en))], <span class="nv">Graph</span>),
+     rdf_graph<span class="o">::</span>as_facts(<span class="nv">Graph</span>, <span class="nv">Facts</span>, [terms(flat), <span class="k">functor</span>(rdf)]).
+<span class="nv">Facts</span> <span class="o">=</span> [rdf(<span class="s">&#39;&lt;s&gt;&#39;</span>, <span class="s">&#39;&lt;p&gt;&#39;</span>, <span class="s">&#39;&quot;hello&quot;@en&#39;</span>)].
+
+| <span class="o">?-</span> rdf_graph<span class="o">::</span>from_facts([rdf(<span class="s">&#39;&lt;s&gt;&#39;</span>, <span class="s">&#39;&lt;p&gt;&#39;</span>, <span class="s">&#39;&quot;hello&quot;@en&#39;</span>)], <span class="nv">Graph</span>, [terms(flat), <span class="k">functor</span>(rdf)]),
+     rdf_graph<span class="o">::</span>triples(<span class="nv">Graph</span>, <span class="nv">Triples</span>).
+<span class="nv">Triples</span> <span class="o">=</span> [t(iri(s), iri(p), lang_literal(hello, en))].
+</pre></div>
+</div>
+<p>For example, RDFS entailment can be computed using the <code class="docutils literal notranslate"><span class="pre">datalog</span></code>
+library and the flat facts (the rules are <code class="docutils literal notranslate"><span class="pre">triple/3</span></code> rules over the
+flat atoms of the <code class="docutils literal notranslate"><span class="pre">rdfs:subClassOf</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf:type</span></code> IRIs):</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_graph<span class="o">::</span>as_facts(<span class="nv">Graph</span>, <span class="nv">Facts</span>, [terms(flat)]),
+     <span class="k">forall</span>(member(<span class="nv">Fact</span>, <span class="nv">Facts</span>), datalog<span class="o">::</span>assert_fact(<span class="nv">Fact</span>)),
+     <span class="nv">SubClassOf</span> <span class="o">=</span> <span class="s">&#39;&lt;http://www.w3.org/2000/01/rdf-schema#subClassOf&gt;&#39;</span>,
+     <span class="nv">Type</span> <span class="o">=</span> <span class="s">&#39;&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#type&gt;&#39;</span>,
+     datalog<span class="o">::</span>add_rule(subclass, triple(<span class="nv">A</span>, <span class="nv">SubClassOf</span>, <span class="nv">C</span>), [triple(<span class="nv">A</span>, <span class="nv">SubClassOf</span>, <span class="nv">B</span>), triple(<span class="nv">B</span>, <span class="nv">SubClassOf</span>, <span class="nv">C</span>)]),
+     datalog<span class="o">::</span>add_rule(type, triple(<span class="nv">X</span>, <span class="nv">Type</span>, <span class="nv">C</span>), [triple(<span class="nv">X</span>, <span class="nv">Type</span>, <span class="nv">B</span>), triple(<span class="nv">B</span>, <span class="nv">SubClassOf</span>, <span class="nv">C</span>)]),
+     datalog<span class="o">::</span>materialize,
+     datalog<span class="o">::</span>facts(<span class="nv">Entailed</span>),
+     rdf_graph<span class="o">::</span>from_facts(<span class="nv">Entailed</span>, <span class="nv">Entailment</span>, [terms(flat)]).
+</pre></div>
+</div>
+<p>A graph has no named graphs: quad facts can only be imported when their
+graph is <code class="docutils literal notranslate"><span class="pre">default</span></code>. Use the <code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code> library for data with
+named graphs.</p>
 </section>
 </section>
 <section id="limitations">

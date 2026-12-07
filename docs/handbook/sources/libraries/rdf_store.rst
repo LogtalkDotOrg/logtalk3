@@ -165,6 +165,33 @@ a list of statements and use the ``add_all/1`` predicate:
 
    | ?- turtle::parse(file('data.ttl'), Statements), kb::add_all(Statements).
 
+Facts
+~~~~~
+
+The ``as_facts/1-2`` predicates convert the store to a sorted list of
+facts and the ``add_facts/1-2`` predicates add the statements
+represented by a list of facts to the store (the facts are not asserted
+by ``as_facts/1-2``; see the ``rdf_graph``, ``rdf_dataset``, and ``rdf``
+libraries documentation for the options). By default, the facts are
+``quad(Subject, Predicate, Object, Graph)`` facts:
+
+::
+
+   | ?- kb::clear, kb::add(t(iri(alice), iri(knows), iri(bob))), kb::as_facts(Facts).
+   Facts = [quad(iri(alice), iri(knows), iri(bob), default)].
+
+   | ?- kb::as_facts(Facts, [shape(triple), terms(flat)]).
+   Facts = [triple('<alice>', '<knows>', '<bob>')].
+
+   | ?- kb::add_facts([triple('<alice>', '<name>', '"Alice"')], [shape(triple), terms(flat)]).
+   true.
+
+The facts are converted and checked before any statement is added, which
+means that the store is unchanged when an error is found. As with the
+``add_all/1`` predicate, blank nodes are not renamed (the same label
+denotes the same blank node). There is no ``from_facts`` predicate
+because a store is not a term that can be returned.
+
 Graphs, datasets, and serialization
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -35,13 +35,22 @@
 	cover(xsd_vocabulary).
 	cover(owl_vocabulary).
 	cover(rdf_types).
-
-	:- uses(list, [
-		length/2, member/2
-	]).
+	cover(rdf_facts).
 
 	:- uses(integer, [
 		between/3
+	]).
+
+	:- uses(list, [
+		append/3, length/2, member/2
+	]).
+
+	:- uses(rdf_facts, [
+		facts_to_statements/3, statements_to_facts/3
+	]).
+
+	:- uses(type, [
+		arbitrary/1, arbitrary/2, check/2, type/1, valid/2
 	]).
 
 	% new_iri/2 tests
@@ -888,21 +897,21 @@
 	% rdf_types tests
 
 	test(rdf_types_1_01, deterministic) :-
-		type::check(rdf_iri, iri('http://example.org/a')).
+		check(rdf_iri, iri('http://example.org/a')).
 
 	test(rdf_types_1_01b, deterministic) :-
 		forall(
 			member(Type, [rdf_iri, rdf_bnode, rdf_literal, rdf_dir_lang_literal, rdf_triple_term, rdf_term, rdf_triple, rdf_quad]),
-			(	type::type(Type),
-				type::arbitrary(Type)
+			(	type(Type),
+				arbitrary(Type)
 			)
 		).
 
 	test(rdf_types_1_02, ball(type_error(rdf_iri, foo))) :-
-		type::check(rdf_iri, foo).
+		check(rdf_iri, foo).
 
 	test(rdf_types_1_03, ball(instantiation_error)) :-
-		type::check(rdf_term, _).
+		check(rdf_term, _).
 
 	test(rdf_types_1_04, deterministic) :-
 		forall(
@@ -911,20 +920,20 @@
 				rdf_triple_term-triple_term(iri(s), iri(p), iri(o)), rdf_term-literal(a, b), rdf_triple-t(iri(s), iri(p), iri(o)),
 				rdf_quad-q(iri(s), iri(p), iri(o), default)
 			]),
-			type::check(Type, Term)
+			check(Type, Term)
 		).
 
 	test(rdf_types_1_05, ball(type_error(rdf_dir_lang_literal, lang_literal(a, en)))) :-
-		type::check(rdf_dir_lang_literal, lang_literal(a, en)).
+		check(rdf_dir_lang_literal, lang_literal(a, en)).
 
 	test(rdf_types_1_06, ball(type_error(rdf_triple, t(literal(a, b), iri(p), iri(o))))) :-
-		type::check(rdf_triple, t(literal(a, b), iri(p), iri(o))).
+		check(rdf_triple, t(literal(a, b), iri(p), iri(o))).
 
 	test(rdf_types_1_07, deterministic) :-
-		type::valid(rdf_quad, q(iri(s), iri(p), iri(o), bnode(g))).
+		valid(rdf_quad, q(iri(s), iri(p), iri(o), bnode(g))).
 
 	test(rdf_types_1_08, false) :-
-		type::valid(rdf_quad, q(iri(s), iri(p), iri(o), foo)).
+		valid(rdf_quad, q(iri(s), iri(p), iri(o), foo)).
 
 	test(rdf_types_1_09, deterministic) :-
 		forall(
@@ -957,18 +966,788 @@
 			arbitrary_well_typed(N)
 		).
 
+	% statements_to_facts/3 tests
+
+	test(rdf_facts_statements_to_facts_3_01, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o2'), default),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o3'), iri('http://e/g'))
+		], Facts, []),
+		Expected = [
+			triple(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			triple(iri('http://e/s'), iri('http://e/p'), iri('http://e/o2'))
+		].
+
+	test(rdf_facts_statements_to_facts_3_02, deterministic(Facts == [])) :-
+		statements_to_facts([], Facts, []).
+
+	test(rdf_facts_statements_to_facts_3_03, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o3'), iri('http://e/g'))
+		], Facts, [shape(quad)]),
+		Expected = [
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default),
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o3'), iri('http://e/g'))
+		].
+
+	test(rdf_facts_statements_to_facts_3_04, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o3'), iri('http://e/g')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o4'), bnode(g2))
+		], Facts, [shape(triple), graph(iri('http://e/g'))]),
+		Expected = [triple(iri('http://e/s'), iri('http://e/p'), iri('http://e/o3'))].
+
+	test(rdf_facts_statements_to_facts_3_05, deterministic(Facts == Expected)) :-
+		statements_to_facts([q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o4'), bnode(g2))], Facts, [graph(bnode(g2))]),
+		Expected = [triple(iri('http://e/s'), iri('http://e/p'), iri('http://e/o4'))].
+
+	test(rdf_facts_statements_to_facts_3_06, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))], Facts, [functor(fact)]),
+		Expected = [fact(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))].
+
+	test(rdf_facts_statements_to_facts_3_07, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))], Facts, [shape(quad), functor(fact)]),
+		Expected = [fact(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default)].
+
+	test(rdf_facts_statements_to_facts_3_08, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s2'), iri('http://e/p'), iri('http://e/o')),
+			t(iri('http://e/s1'), iri('http://e/p'), iri('http://e/o')),
+			t(iri('http://e/s2'), iri('http://e/p'), iri('http://e/o')),
+			q(iri('http://e/s1'), iri('http://e/p'), iri('http://e/o'), default)
+		], Facts, []),
+		Expected = [
+			triple(iri('http://e/s1'), iri('http://e/p'), iri('http://e/o')),
+			triple(iri('http://e/s2'), iri('http://e/p'), iri('http://e/o'))
+		].
+
+	% flat encoding
+
+	test(rdf_facts_statements_to_facts_3_09, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))], Facts, [terms(flat)]),
+		Expected = [triple('<http://e/s>', '<http://e/p>', '<http://e/o>')].
+
+	test(rdf_facts_statements_to_facts_3_10, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(bnode(b1), iri('http://e/p'), bnode(b2))], Facts, [terms(flat)]),
+		Expected = [triple('_:b1', '<http://e/p>', '_:b2')].
+
+	test(rdf_facts_statements_to_facts_3_11, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), literal(abc, 'http://www.w3.org/2001/XMLSchema#string'))], Facts, [terms(flat)]),
+		Expected = [triple('<http://e/s>', '<http://e/p>', '"abc"')].
+
+	test(rdf_facts_statements_to_facts_3_12, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))], Facts, [terms(flat)]),
+		Expected = [triple('<http://e/s>', '<http://e/p>', '"1"^^<http://www.w3.org/2001/XMLSchema#integer>')].
+
+	test(rdf_facts_statements_to_facts_3_13, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), lang_literal(hello, 'en-gb'))], Facts, [terms(flat)]),
+		Expected = [triple('<http://e/s>', '<http://e/p>', '"hello"@en-gb')].
+
+	test(rdf_facts_statements_to_facts_3_14, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), dir_lang_literal(hello, ar, rtl))], Facts, [terms(flat)]),
+		Expected = [triple('<http://e/s>', '<http://e/p>', '"hello"@ar--rtl')].
+
+	test(rdf_facts_statements_to_facts_3_15, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), triple_term(bnode(x), iri('http://e/p'), literal('1', 'http://www.w3.org/2001/XMLSchema#integer')))], Facts, [terms(flat)]),
+		Expected = [triple('<http://e/s>', '<http://e/p>', '<<( _:x <http://e/p> "1"^^<http://www.w3.org/2001/XMLSchema#integer> )>>')].
+
+	test(rdf_facts_statements_to_facts_3_16, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), iri('http://e/g')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), bnode(g2))
+		], Facts, [shape(quad), terms(flat)]),
+		Expected = [
+			quad('<http://e/s>', '<http://e/p>', '<http://e/o>', '<http://e/g>'),
+			quad('<http://e/s>', '<http://e/p>', '<http://e/o>', '_:g2'),
+			quad('<http://e/s>', '<http://e/p>', '<http://e/o>', default)
+		].
+
+	% escape sequences in the flat encoding
+
+	test(rdf_facts_statements_to_facts_3_17, deterministic(Codes == [0'", 0'a, 0'\\, 0'", 0'b, 0'"])) :-
+		flat_object_codes(literal('a"b', 'http://www.w3.org/2001/XMLSchema#string'), Codes).
+
+	test(rdf_facts_statements_to_facts_3_18, deterministic(Codes == [0'", 0'a, 0'\\, 0'\\, 0'b, 0'"])) :-
+		flat_object_codes(literal('a\\b', 'http://www.w3.org/2001/XMLSchema#string'), Codes).
+
+	test(rdf_facts_statements_to_facts_3_19, deterministic(Codes == [0'", 0'\\, 0'n, 0'\\, 0't, 0'\\, 0'r, 0'\\, 0'b, 0'\\, 0'f, 0'"])) :-
+		atom_codes(Lexical, [0'\n, 0'\t, 0'\r, 0'\b, 0'\f]),
+		flat_object_codes(literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string'), Codes).
+
+	test(rdf_facts_statements_to_facts_3_20, deterministic(Codes == [0'", 0'\\, 0'u, 0'0, 0'0, 0'0, 0'1, 0'\\, 0'u, 0'0, 0'0, 0'7, 0'F, 0'"])) :-
+		atom_codes(Lexical, [1, 0x7F]),
+		flat_object_codes(literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string'), Codes).
+
+	test(rdf_facts_statements_to_facts_3_21, deterministic(Codes == [0'<, 0'h, 0'\\, 0'u, 0'0, 0'0, 0'2, 0'0, 0'i, 0'>])) :-
+		flat_object_codes(iri('h i'), Codes).
+
+	test(rdf_facts_statements_to_facts_3_22, deterministic(Codes == [0'<, 0'\\, 0'u, 0'0, 0'0, 0'3, 0'C, 0'\\, 0'u, 0'0, 0'0, 0'5, 0'C, 0'>])) :-
+		flat_object_codes(iri('<\\'), Codes).
+
+	% reified triple terms
+
+	test(rdf_facts_statements_to_facts_3_23, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), iri('http://e/c')))
+		], Facts, [triple_terms(reified)]),
+		Expected = [
+			triple(iri('http://e/s'), iri('http://e/p'), '<<( <http://e/a> <http://e/b> <http://e/c> )>>'),
+			triple_term('<<( <http://e/a> <http://e/b> <http://e/c> )>>', iri('http://e/a'), iri('http://e/b'), iri('http://e/c'))
+		].
+
+	test(rdf_facts_statements_to_facts_3_24, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), triple_term(bnode(x), iri('http://e/b'), iri('http://e/c'))))
+		], Facts, [triple_terms(reified), terms(flat)]),
+		Expected = [
+			triple('<http://e/s>', '<http://e/p>', '<<( <http://e/a> <http://e/b> <<( _:x <http://e/b> <http://e/c> )>> )>>'),
+			triple_term('<<( <http://e/a> <http://e/b> <<( _:x <http://e/b> <http://e/c> )>> )>>', '<http://e/a>', '<http://e/b>', '<<( _:x <http://e/b> <http://e/c> )>>'),
+			triple_term('<<( _:x <http://e/b> <http://e/c> )>>', '_:x', '<http://e/b>', '<http://e/c>')
+		].
+
+	% equal triple terms share the identifier and the triple_term/4 fact
+	test(rdf_facts_statements_to_facts_3_25, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s1'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), iri('http://e/c'))),
+			t(iri('http://e/s2'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), iri('http://e/c')))
+		], Facts, [triple_terms(reified)]),
+		Expected = [
+			triple(iri('http://e/s1'), iri('http://e/p'), '<<( <http://e/a> <http://e/b> <http://e/c> )>>'),
+			triple(iri('http://e/s2'), iri('http://e/p'), '<<( <http://e/a> <http://e/b> <http://e/c> )>>'),
+			triple_term('<<( <http://e/a> <http://e/b> <http://e/c> )>>', iri('http://e/a'), iri('http://e/b'), iri('http://e/c'))
+		].
+
+	test(rdf_facts_statements_to_facts_3_26, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), iri('http://e/c')))
+		], Facts, [triple_terms(nested)]),
+		Expected = [triple(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), iri('http://e/c')))].
+
+	% graph facts
+
+	test(rdf_facts_statements_to_facts_3_27, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), iri('http://e/g')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o2'), iri('http://e/g')),
+			graph(bnode(empty)),
+			graph(iri('http://e/g'))
+		], Facts, [shape(quad), graph_facts(true)]),
+		Expected = [
+			graph(bnode(empty)),
+			graph(iri('http://e/g')),
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default),
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), iri('http://e/g')),
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o2'), iri('http://e/g'))
+		].
+
+	test(rdf_facts_statements_to_facts_3_28, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), iri('http://e/g')),
+			graph(bnode(empty))
+		], Facts, [shape(quad), graph_facts(true), terms(flat)]),
+		Expected = [
+			graph('<http://e/g>'),
+			graph('_:empty'),
+			quad('<http://e/s>', '<http://e/p>', '<http://e/o>', '<http://e/g>')
+		].
+
+	% graph markers are ignored unless graph facts are requested and triple facts have no graph facts
+	test(rdf_facts_statements_to_facts_3_29, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			graph(bnode(empty))
+		], Facts, [shape(quad)]),
+		Expected = [quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default)].
+
+	test(rdf_facts_statements_to_facts_3_30, deterministic(Facts == Expected)) :-
+		statements_to_facts([
+			t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			graph(bnode(empty))
+		], Facts, [shape(triple), graph_facts(true)]),
+		Expected = [triple(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))].
+
+	% options
+
+	test(rdf_facts_statements_to_facts_3_31, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))], Facts, [shape(quad), shape(triple)]),
+		Expected = [quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default)].
+
+	test(rdf_facts_statements_to_facts_3_32, error(domain_error(option, shape(foo)))) :-
+		statements_to_facts([], _, [shape(foo)]).
+
+	test(rdf_facts_statements_to_facts_3_33, error(domain_error(option, functor(triple_term)))) :-
+		statements_to_facts([], _, [functor(triple_term)]).
+
+	test(rdf_facts_statements_to_facts_3_34, error(domain_error(option, functor(1)))) :-
+		statements_to_facts([], _, [functor(1)]).
+
+	test(rdf_facts_statements_to_facts_3_35, error(domain_error(option, terms(foo)))) :-
+		statements_to_facts([], _, [terms(foo)]).
+
+	test(rdf_facts_statements_to_facts_3_36, error(domain_error(option, triple_terms(foo)))) :-
+		statements_to_facts([], _, [triple_terms(foo)]).
+
+	test(rdf_facts_statements_to_facts_3_37, error(domain_error(option, graph(foo)))) :-
+		statements_to_facts([], _, [graph(foo)]).
+
+	test(rdf_facts_statements_to_facts_3_38, error(domain_error(option, graph_facts(foo)))) :-
+		statements_to_facts([], _, [graph_facts(foo)]).
+
+	test(rdf_facts_statements_to_facts_3_39, error(domain_error(option, other_facts(foo)))) :-
+		statements_to_facts([], _, [other_facts(foo)]).
+
+	test(rdf_facts_statements_to_facts_3_40, error(domain_error(option, unknown(foo)))) :-
+		statements_to_facts([], _, [unknown(foo)]).
+
+	test(rdf_facts_statements_to_facts_3_41, error(instantiation_error)) :-
+		statements_to_facts([], _, _).
+
+	test(rdf_facts_statements_to_facts_3_42, error(instantiation_error)) :-
+		statements_to_facts([], _, [_]).
+
+	test(rdf_facts_statements_to_facts_3_43, error(type_error(list, foo))) :-
+		statements_to_facts([], _, foo).
+
+	test(rdf_facts_statements_to_facts_3_44, error(type_error(compound, foo))) :-
+		statements_to_facts([], _, [foo]).
+
+	% statements
+
+	test(rdf_facts_statements_to_facts_3_45, error(instantiation_error)) :-
+		statements_to_facts(_, _, []).
+
+	test(rdf_facts_statements_to_facts_3_46, error(instantiation_error)) :-
+		statements_to_facts([_], _, []).
+
+	test(rdf_facts_statements_to_facts_3_47, error(instantiation_error)) :-
+		statements_to_facts([t(iri('http://e/s'), _, iri('http://e/o'))], _, []).
+
+	test(rdf_facts_statements_to_facts_3_48, error(type_error(list, foo))) :-
+		statements_to_facts(foo, _, []).
+
+	test(rdf_facts_statements_to_facts_3_49, error(domain_error(rdf_triple, t(literal(a, 'http://www.w3.org/2001/XMLSchema#string'), iri('http://e/p'), iri('http://e/o'))))) :-
+		statements_to_facts([t(literal(a, 'http://www.w3.org/2001/XMLSchema#string'), iri('http://e/p'), iri('http://e/o'))], _, []).
+
+	test(rdf_facts_statements_to_facts_3_50, error(domain_error(rdf_quad, q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), literal(a, 'http://www.w3.org/2001/XMLSchema#string'))))) :-
+		statements_to_facts([q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), literal(a, 'http://www.w3.org/2001/XMLSchema#string'))], _, []).
+
+	test(rdf_facts_statements_to_facts_3_51, error(domain_error(rdf_statement, foo))) :-
+		statements_to_facts([foo], _, []).
+
+	test(rdf_facts_statements_to_facts_3_52, error(domain_error(rdf_statement, graph(foo)))) :-
+		statements_to_facts([graph(foo)], _, []).
+
+	% terms that cannot be represented in the flat encoding
+
+	test(rdf_facts_statements_to_facts_3_53, error(domain_error(rdf_flat_term, bnode('a b')))) :-
+		statements_to_facts([t(bnode('a b'), iri('http://e/p'), iri('http://e/o'))], _, [terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_54, error(domain_error(rdf_flat_term, bnode(' ')))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), bnode(' '))], _, [terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_55, error(domain_error(rdf_flat_term, bnode('')))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), bnode(''))], _, [terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_56, error(domain_error(rdf_flat_term, bnode('x y')))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), triple_term(bnode('x y'), iri('http://e/p'), iri('http://e/o')))], _, [terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_57, error(domain_error(rdf_flat_term, bnode('g 1')))) :-
+		statements_to_facts([q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), bnode('g 1'))], _, [shape(quad), terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_58, error(domain_error(rdf_flat_term, bnode('g 1')))) :-
+		statements_to_facts([graph(bnode('g 1'))], _, [shape(quad), terms(flat), graph_facts(true)]).
+
+	test(rdf_facts_statements_to_facts_3_59, error(domain_error(rdf_flat_term, lang_literal(hello, 'en gb')))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), lang_literal(hello, 'en gb'))], _, [terms(flat)]).
+
+	% the tag would be decoded as a tag with a base direction
+	test(rdf_facts_statements_to_facts_3_60, error(domain_error(rdf_flat_term, lang_literal(hello, 'ar--ltr')))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), lang_literal(hello, 'ar--ltr'))], _, [terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_61, error(domain_error(rdf_flat_term, lang_literal(hello, en_gb)))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), lang_literal(hello, en_gb))], _, [terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_62, error(domain_error(rdf_flat_term, lang_literal(hello, '1a')))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), lang_literal(hello, '1a'))], _, [terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_63, error(domain_error(rdf_flat_term, lang_literal(hello, '')))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), lang_literal(hello, ''))], _, [terms(flat)]).
+
+	test(rdf_facts_statements_to_facts_3_64, error(domain_error(rdf_flat_term, dir_lang_literal(hello, 'a b', rtl)))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), dir_lang_literal(hello, 'a b', rtl))], _, [terms(flat)]).
+
+	% the identifiers of the reified triple terms are flat atoms
+	test(rdf_facts_statements_to_facts_3_65, error(domain_error(rdf_flat_term, bnode('x y')))) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), triple_term(bnode('x y'), iri('http://e/p'), iri('http://e/o')))], _, [triple_terms(reified)]).
+
+	% the structured encoding has no such restrictions
+	test(rdf_facts_statements_to_facts_3_66, deterministic(Facts == Expected)) :-
+		statements_to_facts([t(bnode('a b'), iri('http://e/p'), lang_literal(hello, 'en gb'))], Facts, []),
+		Expected = [triple(bnode('a b'), iri('http://e/p'), lang_literal(hello, 'en gb'))].
+
+	% facts_to_statements/3 tests
+
+	test(rdf_facts_facts_to_statements_3_01, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple(iri('http://e/s2'), iri('http://e/p'), iri('http://e/o')),
+			triple(iri('http://e/s1'), iri('http://e/p'), iri('http://e/o')),
+			triple(iri('http://e/s2'), iri('http://e/p'), iri('http://e/o'))
+		], Statements, []),
+		Expected = [
+			t(iri('http://e/s1'), iri('http://e/p'), iri('http://e/o')),
+			t(iri('http://e/s2'), iri('http://e/p'), iri('http://e/o'))
+		].
+
+	test(rdf_facts_facts_to_statements_3_02, deterministic(Statements == [])) :-
+		facts_to_statements([], Statements, []).
+
+	test(rdf_facts_facts_to_statements_3_03, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default),
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), iri('http://e/g'))
+		], Statements, [shape(quad)]),
+		Expected = [
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), iri('http://e/g'))
+		].
+
+	test(rdf_facts_facts_to_statements_3_04, deterministic(Statements == Expected)) :-
+		facts_to_statements([triple(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))], Statements, [graph(iri('http://e/g'))]),
+		Expected = [q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), iri('http://e/g'))].
+
+	test(rdf_facts_facts_to_statements_3_05, deterministic(Statements == Expected)) :-
+		facts_to_statements([fact(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))], Statements, [functor(fact)]),
+		Expected = [t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))].
+
+	% flat encoding
+
+	test(rdf_facts_facts_to_statements_3_06, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple('<http://e/s>', '<http://e/p>', '"abc"'),
+			triple('_:b1', '<http://e/p>', '"abc"^^<http://www.w3.org/2001/XMLSchema#string>'),
+			triple('_:b1', '<http://e/p>', '"1"^^<http://www.w3.org/2001/XMLSchema#integer>')
+		], Statements, [terms(flat)]),
+		Expected = [
+			t(bnode(b1), iri('http://e/p'), literal('1', 'http://www.w3.org/2001/XMLSchema#integer')),
+			t(bnode(b1), iri('http://e/p'), literal(abc, 'http://www.w3.org/2001/XMLSchema#string')),
+			t(iri('http://e/s'), iri('http://e/p'), literal(abc, 'http://www.w3.org/2001/XMLSchema#string'))
+		].
+
+	test(rdf_facts_facts_to_statements_3_07, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple('<http://e/s>', '<http://e/p>', '"hello"@AR--LTR')
+		], Statements, [terms(flat)]),
+		Expected = [t(iri('http://e/s'), iri('http://e/p'), dir_lang_literal(hello, ar, ltr))].
+
+	test(rdf_facts_facts_to_statements_3_08, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple('<http://e/s>', '<http://e/p>', '"hello"@EN-gb'),
+			triple('<http://e/s>', '<http://e/p>', '"hello"@ar--rtl')
+		], Statements, [terms(flat)]),
+		Expected = [
+			t(iri('http://e/s'), iri('http://e/p'), lang_literal(hello, 'en-gb')),
+			t(iri('http://e/s'), iri('http://e/p'), dir_lang_literal(hello, ar, rtl))
+		].
+
+	test(rdf_facts_facts_to_statements_3_09, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple('<http://e/s>', '<http://e/p>', '<<( _:x <http://e/p> <<( <http://e/a> <http://e/p> "1"@en )>> )>>')
+		], Statements, [terms(flat)]),
+		Expected = [t(iri('http://e/s'), iri('http://e/p'), triple_term(bnode(x), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/p'), lang_literal('1', en))))].
+
+	test(rdf_facts_facts_to_statements_3_10, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			quad('<http://e/s>', '<http://e/p>', '<http://e/o>', default),
+			quad('<http://e/s>', '<http://e/p>', '<http://e/o>', '_:g2')
+		], Statements, [shape(quad), terms(flat)]),
+		Expected = [
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), bnode(g2))
+		].
+
+	% escape sequences in the flat encoding
+
+	test(rdf_facts_facts_to_statements_3_11, deterministic(Lexical == Expected)) :-
+		atom_codes(Atom, [0'", 0'\\, 0't, 0'\\, 0'b, 0'\\, 0'n, 0'\\, 0'r, 0'\\, 0'f, 0'\\, 0'", 0'\\, 0'\', 0'\\, 0'\\, 0'"]),
+		flat_literal(Atom, literal(Lexical, _)),
+		atom_codes(Expected, [0'\t, 0'\b, 0'\n, 0'\r, 0'\f, 0'", 0'\', 0'\\]).
+
+	test(rdf_facts_facts_to_statements_3_12, deterministic(Lexical == 'AB')) :-
+		atom_codes(Atom, [0'", 0'\\, 0'u, 0'0, 0'0, 0'4, 0'1, 0'\\, 0'U, 0'0, 0'0, 0'0, 0'0, 0'0, 0'0, 0'4, 0'2, 0'"]),
+		flat_literal(Atom, literal(Lexical, _)).
+
+	test(rdf_facts_facts_to_statements_3_13, deterministic(Lexical == 'a b')) :-
+		atom_codes(Atom, [0'", 0'a, 0'\\, 0'u, 0'0, 0'0, 0'2, 0'0, 0'b, 0'"]),
+		flat_literal(Atom, literal(Lexical, _)).
+
+	test(rdf_facts_facts_to_statements_3_14, deterministic(IRI == 'h i<')) :-
+		atom_codes(Atom, [0'<, 0'h, 0'\\, 0'u, 0'0, 0'0, 0'2, 0'0, 0'i, 0'\\, 0'u, 0'0, 0'0, 0'3, 0'c, 0'>]),
+		facts_to_statements([triple(Atom, '<http://e/p>', '<http://e/o>')], [t(iri(IRI), _, _)], [terms(flat)]).
+
+	% other facts
+
+	test(rdf_facts_facts_to_statements_3_15, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			other(a, b),
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default),
+			foo,
+			triple_term(a, iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+			graph(iri('http://e/g'))
+		], Statements, [other_facts(ignore)]),
+		Expected = [t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))].
+
+	test(rdf_facts_facts_to_statements_3_16, error(domain_error(rdf_fact, other(a, b)))) :-
+		facts_to_statements([other(a, b)], _, []).
+
+	test(rdf_facts_facts_to_statements_3_17, error(domain_error(rdf_fact, quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default)))) :-
+		facts_to_statements([quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default)], _, []).
+
+	test(rdf_facts_facts_to_statements_3_18, error(domain_error(rdf_fact, foo))) :-
+		facts_to_statements([foo], _, []).
+
+	test(rdf_facts_facts_to_statements_3_19, error(domain_error(rdf_fact, graph(iri('http://e/g'))))) :-
+		facts_to_statements([graph(iri('http://e/g'))], _, [shape(quad)]).
+
+	test(rdf_facts_facts_to_statements_3_20, error(domain_error(rdf_fact, triple_term(a, iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))))) :-
+		facts_to_statements([triple_term(a, iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))], _, []).
+
+	% graph facts
+
+	test(rdf_facts_facts_to_statements_3_21, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default),
+			graph(bnode(empty)),
+			graph(iri('http://e/g'))
+		], Statements, [shape(quad), graph_facts(true)]),
+		Expected = [
+			graph(bnode(empty)),
+			graph(iri('http://e/g')),
+			q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), default)
+		].
+
+	test(rdf_facts_facts_to_statements_3_22, deterministic(Statements == Expected)) :-
+		facts_to_statements([graph('_:empty'), graph('<http://e/g>')], Statements, [shape(quad), graph_facts(true), terms(flat)]),
+		Expected = [graph(bnode(empty)), graph(iri('http://e/g'))].
+
+	test(rdf_facts_facts_to_statements_3_23, error(domain_error(rdf_fact, graph(literal(a, 'http://www.w3.org/2001/XMLSchema#string'))))) :-
+		facts_to_statements([graph(literal(a, 'http://www.w3.org/2001/XMLSchema#string'))], _, [shape(quad), graph_facts(true)]).
+
+	% reified triple terms
+
+	test(rdf_facts_facts_to_statements_3_24, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple(iri('http://e/s'), iri('http://e/p'), t1),
+			triple_term(t1, iri('http://e/a'), iri('http://e/b'), iri('http://e/c')),
+			triple_term(unused, iri('http://e/a'), iri('http://e/b'), iri('http://e/d'))
+		], Statements, [triple_terms(reified)]),
+		Expected = [t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), iri('http://e/c')))].
+
+	test(rdf_facts_facts_to_statements_3_25, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple('<http://e/s>', '<http://e/p>', t1),
+			triple_term(t1, '<http://e/a>', '<http://e/b>', t2),
+			triple_term(t2, '_:x', '<http://e/b>', '<http://e/c>')
+		], Statements, [triple_terms(reified), terms(flat)]),
+		Expected = [t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), triple_term(bnode(x), iri('http://e/b'), iri('http://e/c'))))].
+
+	test(rdf_facts_facts_to_statements_3_26, error(existence_error(rdf_triple_term, t9))) :-
+		facts_to_statements([triple(iri('http://e/s'), iri('http://e/p'), t9)], _, [triple_terms(reified)]).
+
+	test(rdf_facts_facts_to_statements_3_27, error(existence_error(rdf_triple_term, foo))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', foo)], _, [triple_terms(reified), terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_28, error(existence_error(rdf_triple_term, t2))) :-
+		facts_to_statements([
+			triple(iri('http://e/s'), iri('http://e/p'), t1),
+			triple_term(t1, iri('http://e/a'), iri('http://e/b'), t2)
+		], _, [triple_terms(reified)]).
+
+	test(rdf_facts_facts_to_statements_3_29, error(domain_error(rdf_fact, _))) :-
+		facts_to_statements([
+			triple(iri('http://e/s'), iri('http://e/p'), t1),
+			triple_term(t1, iri('http://e/a'), iri('http://e/b'), t1)
+		], _, [triple_terms(reified)]).
+
+	test(rdf_facts_facts_to_statements_3_30, error(domain_error(rdf_fact, _))) :-
+		facts_to_statements([
+			triple(iri('http://e/s'), iri('http://e/p'), t1),
+			triple_term(t1, iri('http://e/a'), iri('http://e/b'), t2),
+			triple_term(t2, iri('http://e/a'), iri('http://e/b'), t1)
+		], _, [triple_terms(reified)]).
+
+	test(rdf_facts_facts_to_statements_3_31, error(domain_error(rdf_fact, triple_term(t1, iri('http://e/a'), iri('http://e/b'), iri('http://e/d'))))) :-
+		facts_to_statements([
+			triple(iri('http://e/s'), iri('http://e/p'), t1),
+			triple_term(t1, iri('http://e/a'), iri('http://e/b'), iri('http://e/c')),
+			triple_term(t1, iri('http://e/a'), iri('http://e/b'), iri('http://e/d'))
+		], _, [triple_terms(reified)]).
+
+	test(rdf_facts_facts_to_statements_3_32, deterministic(Statements == Expected)) :-
+		facts_to_statements([
+			triple(iri('http://e/s'), iri('http://e/p'), t1),
+			triple_term(t1, iri('http://e/a'), iri('http://e/b'), iri('http://e/c')),
+			triple_term(t1, iri('http://e/a'), iri('http://e/b'), iri('http://e/c'))
+		], Statements, [triple_terms(reified)]),
+		Expected = [t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/a'), iri('http://e/b'), iri('http://e/c')))].
+
+	test(rdf_facts_facts_to_statements_3_33, error(domain_error(rdf_fact, triple_term(1, iri('http://e/a'), iri('http://e/b'), iri('http://e/c'))))) :-
+		facts_to_statements([triple_term(1, iri('http://e/a'), iri('http://e/b'), iri('http://e/c'))], _, [triple_terms(reified)]).
+
+	test(rdf_facts_facts_to_statements_3_34, error(domain_error(rdf_fact, triple_term(t1, literal(a, 'http://www.w3.org/2001/XMLSchema#string'), iri('http://e/b'), iri('http://e/c'))))) :-
+		facts_to_statements([
+			triple(iri('http://e/s'), iri('http://e/p'), t1),
+			triple_term(t1, literal(a, 'http://www.w3.org/2001/XMLSchema#string'), iri('http://e/b'), iri('http://e/c'))
+		], _, [triple_terms(reified)]).
+
+	% invalid flat terms
+
+	test(rdf_facts_facts_to_statements_3_35, error(domain_error(rdf_flat_term, foo))) :-
+		facts_to_statements([triple(foo, '<http://e/p>', '<http://e/o>')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_36, error(domain_error(rdf_flat_term, iri('http://e/s')))) :-
+		facts_to_statements([triple(iri('http://e/s'), '<http://e/p>', '<http://e/o>')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_37, error(domain_error(rdf_flat_term, '<http://e/s> x'))) :-
+		facts_to_statements([triple('<http://e/s> x', '<http://e/p>', '<http://e/o>')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_38, error(domain_error(rdf_flat_term, '<http://e/s'))) :-
+		facts_to_statements([triple('<http://e/s', '<http://e/p>', '<http://e/o>')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_39, error(domain_error(rdf_flat_term, '<http://e/a b>'))) :-
+		facts_to_statements([triple('<http://e/a b>', '<http://e/p>', '<http://e/o>')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_40, error(domain_error(rdf_flat_term, '_:'))) :-
+		facts_to_statements([triple('_:', '<http://e/p>', '<http://e/o>')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_41, error(domain_error(rdf_flat_term, '"abc'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"abc')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_42, error(domain_error(rdf_flat_term, '"abc"@'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"abc"@')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_43, error(domain_error(rdf_flat_term, '"abc"@1a'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"abc"@1a')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_44, error(domain_error(rdf_flat_term, '"abc"^^<http://e/d'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"abc"^^<http://e/d')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_45, error(domain_error(rdf_flat_term, '"\\q"'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"\\q"')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_46, error(domain_error(rdf_flat_term, '"\\u00"'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"\\u00"')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_47, error(domain_error(rdf_flat_term, '"\\uD800"'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"\\uD800"')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_48, error(domain_error(rdf_flat_term, '"\\U00110000"'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"\\U00110000"')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_49, error(domain_error(rdf_flat_term, '<<( <http://e/s> <http://e/p> )>>'))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '<<( <http://e/s> <http://e/p> )>>')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_50, error(domain_error(rdf_flat_term, '"x" '))) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', '"x" ')], _, [terms(flat)]).
+
+	% well-formedness of the statements
+
+	test(rdf_facts_facts_to_statements_3_51, error(domain_error(rdf_fact, triple(literal(a, 'http://www.w3.org/2001/XMLSchema#string'), iri('http://e/p'), iri('http://e/o'))))) :-
+		facts_to_statements([triple(literal(a, 'http://www.w3.org/2001/XMLSchema#string'), iri('http://e/p'), iri('http://e/o'))], _, []).
+
+	test(rdf_facts_facts_to_statements_3_52, error(domain_error(rdf_fact, triple('"a"', '<http://e/p>', '<http://e/o>')))) :-
+		facts_to_statements([triple('"a"', '<http://e/p>', '<http://e/o>')], _, [terms(flat)]).
+
+	test(rdf_facts_facts_to_statements_3_53, error(domain_error(rdf_fact, triple(iri('http://e/s'), bnode(p), iri('http://e/o'))))) :-
+		facts_to_statements([triple(iri('http://e/s'), bnode(p), iri('http://e/o'))], _, []).
+
+	test(rdf_facts_facts_to_statements_3_54, error(domain_error(rdf_fact, triple(iri('http://e/s'), iri('http://e/p'), foo)))) :-
+		facts_to_statements([triple(iri('http://e/s'), iri('http://e/p'), foo)], _, []).
+
+	test(rdf_facts_facts_to_statements_3_55, error(domain_error(rdf_fact, quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), foo)))) :-
+		facts_to_statements([quad(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), foo)], _, [shape(quad)]).
+
+	test(rdf_facts_facts_to_statements_3_56, error(domain_error(rdf_fact, quad('<http://e/s>', '<http://e/p>', '<http://e/o>', '"g"')))) :-
+		facts_to_statements([quad('<http://e/s>', '<http://e/p>', '<http://e/o>', '"g"')], _, [shape(quad), terms(flat)]).
+
+	% arguments
+
+	test(rdf_facts_facts_to_statements_3_57, error(instantiation_error)) :-
+		facts_to_statements(_, _, []).
+
+	test(rdf_facts_facts_to_statements_3_58, error(instantiation_error)) :-
+		facts_to_statements([triple(iri('http://e/s'), _, iri('http://e/o'))], _, []).
+
+	test(rdf_facts_facts_to_statements_3_59, error(instantiation_error)) :-
+		facts_to_statements([_], _, []).
+
+	test(rdf_facts_facts_to_statements_3_60, error(type_error(list, foo))) :-
+		facts_to_statements(foo, _, []).
+
+	test(rdf_facts_facts_to_statements_3_61, error(domain_error(option, shape(foo)))) :-
+		facts_to_statements([], _, [shape(foo)]).
+
+	test(rdf_facts_facts_to_statements_3_62, error(instantiation_error)) :-
+		facts_to_statements([], _, _).
+
+	test(rdf_facts_facts_to_statements_3_63, error(type_error(list, foo))) :-
+		facts_to_statements([], _, foo).
+
+	% round trips
+
+	test(rdf_facts_round_trip_01, deterministic) :-
+		facts_fixture(Fixture),
+		forall(
+			facts_options(_, _, Options),
+			(	statements_to_facts(Fixture, Facts, [shape(quad), graph_facts(true)| Options]),
+				facts_to_statements(Facts, Statements, [shape(quad), graph_facts(true)| Options]),
+				fixture_quads(Fixture, Quads),
+				fixture_graphs(Fixture, Graphs),
+				append(Graphs, Quads, Expected0),
+				sort(Expected0, Expected),
+				Statements == Expected
+			)
+		).
+
+	test(rdf_facts_round_trip_02, deterministic) :-
+		facts_fixture(Fixture),
+		forall(
+			facts_options(_, _, Options),
+			(	statements_to_facts(Fixture, Facts, Options),
+				facts_to_statements(Facts, Statements, Options),
+				findall(Triple, (member(Triple, Fixture), Triple = t(_, _, _)), Triples0),
+				sort(Triples0, Expected),
+				Statements == Expected
+			)
+		).
+
+	test(rdf_facts_round_trip_03, deterministic) :-
+		facts_fixture(Fixture),
+		forall(
+			(	facts_options(_, _, Options),
+				member(Graph, [iri('http://e/g'), bnode(g2)])
+			),
+			(	statements_to_facts(Fixture, Facts, [graph(Graph)| Options]),
+				facts_to_statements(Facts, Statements, [graph(Graph)| Options]),
+				findall(q(Subject, Predicate, Object, Graph), member(q(Subject, Predicate, Object, Graph), Fixture), Quads0),
+				sort(Quads0, Expected),
+				Statements == Expected
+			)
+		).
+
+	test(rdf_facts_round_trip_04, deterministic) :-
+		facts_fixture(Fixture),
+		forall(
+			facts_options(_, _, Options),
+			(	statements_to_facts(Fixture, Facts, [functor(f), shape(quad)| Options]),
+				facts_to_statements(Facts, Statements, [functor(f), shape(quad)| Options]),
+				fixture_quads(Fixture, Expected),
+				Statements == Expected
+			)
+		).
+
+	% the facts are ground, sorted, and without duplicates
+	test(rdf_facts_round_trip_05, deterministic) :-
+		facts_fixture(Fixture),
+		forall(
+			facts_options(_, _, Options),
+			(	statements_to_facts(Fixture, Facts, [shape(quad), graph_facts(true)| Options]),
+				ground(Facts),
+				sort(Facts, Facts)
+			)
+		).
+
+	% the flat atoms are the N-Triples syntax of the terms: the terms of the fixture are recovered from their atoms
+	test(rdf_facts_round_trip_06, deterministic) :-
+		forall(
+			member(Term, [
+				iri('http://e/a'), bnode(b1), literal(abc, 'http://www.w3.org/2001/XMLSchema#string'),
+				literal('', 'http://www.w3.org/2001/XMLSchema#string'),
+				literal('a b', 'http://e/datatype'), lang_literal(hello, en), dir_lang_literal(hello, ar, rtl),
+				literal('\n\t\r\b\f"\\\'', 'http://www.w3.org/2001/XMLSchema#string'),
+				literal('(<>)', 'http://www.w3.org/2001/XMLSchema#string'),
+				literal('<<( a )>>', 'http://www.w3.org/2001/XMLSchema#string'),
+				triple_term(bnode(b), iri('http://e/p'), literal('x y', 'http://www.w3.org/2001/XMLSchema#string'))
+			]),
+			flat_round_trip(Term)
+		).
+
+	test(rdf_facts_round_trip_07, deterministic) :-
+		atom_codes(IRI, [0'h, 0'\', 0'<, 0'>, 0'", 0'{, 0'}, 0'|, 0'^, 0'`, 0'\\, 32, 1, 0x7F, 0'x]),
+		flat_round_trip(iri(IRI)).
+
+	test(rdf_facts_round_trip_08, deterministic) :-
+		atom_codes(Lexical, [0'a, 1, 2, 0x1F, 0x7F, 0'\\, 0'", 0'\n, 0'x]),
+		flat_round_trip(literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string')).
+
+	% blank node labels with other white space characters and language tags with digits and hyphens can be read back
+	test(rdf_facts_round_trip_09, deterministic) :-
+		atom_codes(Label, [0'a, 0'\t, 0'b, 0'\n, 0'c]),
+		flat_round_trip(bnode(Label)),
+		flat_round_trip(lang_literal(hello, 'sl-rozaj-1994')),
+		flat_round_trip(dir_lang_literal(hello, 'x-a1', ltr)).
+
 	% auxiliary predicates
 
 	arbitrary_valid(_, Type) :-
-		type::arbitrary(Type, Term),
-		type::check(Type, Term).
+		arbitrary(Type, Term),
+		check(Type, Term).
 
 	arbitrary_version(_, Type, Version) :-
-		type::arbitrary(Type, Term),
+		arbitrary(Type, Term),
 		rdf::rdf_version(Term, Version).
 
 	arbitrary_well_typed(_) :-
-		type::arbitrary(rdf_literal, Literal),
+		arbitrary(rdf_literal, Literal),
 		rdf::well_typed_literal(Literal).
+
+	facts_options(Terms, TripleTerms, [terms(Terms), triple_terms(TripleTerms)]) :-
+		member(Terms, [structured, flat]),
+		member(TripleTerms, [nested, reified]).
+
+	facts_fixture([
+		t(iri('http://e/s'), iri('http://e/p'), iri('http://e/o')),
+		t(iri('http://e/s'), iri('http://e/p'), literal('1', 'http://www.w3.org/2001/XMLSchema#integer')),
+		t(bnode(b1), iri('http://e/p'), lang_literal(hello, en)),
+		t(bnode(b1), iri('http://e/p'), dir_lang_literal(hello, ar, rtl)),
+		t(iri('http://e/s'), iri('http://e/p'), literal('a "b"\n\\ c', 'http://www.w3.org/2001/XMLSchema#string')),
+		t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/s'), iri('http://e/p'), triple_term(bnode(x), iri('http://e/p'), iri('http://e/o')))),
+		t(iri('http://e/s2'), iri('http://e/p'), triple_term(iri('http://e/s'), iri('http://e/p'), triple_term(bnode(x), iri('http://e/p'), iri('http://e/o')))),
+		t(iri('http://e/s'), iri('http://e/p'), triple_term(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))),
+		q(bnode(b1), iri('http://e/p'), iri('http://e/o'), iri('http://e/g')),
+		q(iri('http://e/s'), iri('http://e/p'), triple_term(bnode(x), iri('http://e/p'), iri('http://e/o')), iri('http://e/g')),
+		q(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'), bnode(g2)),
+		graph(iri('http://e/empty'))
+	]).
+
+	% the fixture statements as quads
+	fixture_quads(Fixture, Quads) :-
+		findall(Quad, (member(Statement, Fixture), fixture_quad(Statement, Quad)), Quads0),
+		sort(Quads0, Quads).
+
+	fixture_quad(t(Subject, Predicate, Object), q(Subject, Predicate, Object, default)).
+	fixture_quad(q(Subject, Predicate, Object, Graph), q(Subject, Predicate, Object, Graph)).
+
+	% the named graphs of the fixture as graph/1 terms
+	fixture_graphs(Fixture, Graphs) :-
+		findall(graph(Name), (member(graph(Name), Fixture); member(q(_, _, _, Name), Fixture), Name \== default), Graphs0),
+		sort(Graphs0, Graphs).
+
+	% the atom representing the object of a triple in the flat encoding as a list of codes
+	flat_object_codes(Object, Codes) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), Object)], [triple(_, _, Atom)], [terms(flat)]),
+		atom_codes(Atom, Codes).
+
+	flat_literal(Atom, Literal) :-
+		facts_to_statements([triple('<http://e/s>', '<http://e/p>', Atom)], [t(_, _, Literal)], [terms(flat)]).
+
+	flat_round_trip(Object) :-
+		statements_to_facts([t(iri('http://e/s'), iri('http://e/p'), Object)], Facts, [terms(flat)]),
+		facts_to_statements(Facts, [t(iri('http://e/s'), iri('http://e/p'), Object)], [terms(flat)]).
 
 :- end_object.

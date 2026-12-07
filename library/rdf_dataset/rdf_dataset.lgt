@@ -67,6 +67,10 @@
 		is_bnode/1, is_iri/1, well_formed_quad/1
 	]).
 
+	:- uses(rdf_facts, [
+		facts_to_statements/3, statements_to_facts/3
+	]).
+
 	:- public(isomorphic/2).
 	:- mode(isomorphic(+term, +term), zero_or_one).
 	:- info(isomorphic/2, [
@@ -128,6 +132,10 @@
 		argnames is ['Dataset1', 'Dataset2', 'Difference']
 	]).
 
+	:- uses(type, [
+		check/3
+	]).
+
 	new(dataset(0, Graph, Named)) :-
 		graph_new(Graph),
 		as_dictionary([], Named).
@@ -151,7 +159,7 @@
 
 	add_all(Dataset0, Quads, Dataset) :-
 		context(Context),
-		type::check(list, Quads, Context),
+		check(list, Quads, Context),
 		add_all_(Quads, Dataset0, Dataset).
 
 	add_all_([], Dataset, Dataset).
@@ -313,6 +321,46 @@
 			Version = '1.2'
 		;	Version = '1.1'
 		).
+
+	as_facts(Dataset, Facts) :-
+		as_facts(Dataset, Facts, []).
+
+	as_facts(Dataset, Facts, UserOptions) :-
+		facts_options(UserOptions, Options),
+		quads(Dataset, Quads),
+		graph_names(Dataset, Names),
+		graph_markers(Names, Markers),
+		append(Markers, Quads, Statements),
+		statements_to_facts(Statements, Facts, Options).
+
+	from_facts(Facts, Dataset) :-
+		from_facts(Facts, Dataset, []).
+
+	from_facts(Facts, Dataset, UserOptions) :-
+		facts_options(UserOptions, Options),
+		facts_to_statements(Facts, Statements, Options),
+		new(Dataset0),
+		statements_dataset(Statements, Dataset0, Dataset).
+
+	% facts are quads by default (the first occurrence of an option is used)
+	facts_options(UserOptions, Options) :-
+		context(Context),
+		check(list, UserOptions, Context),
+		append(UserOptions, [shape(quad)], Options).
+
+	graph_markers([], []).
+	graph_markers([Name| Names], [graph(Name)| Markers]) :-
+		graph_markers(Names, Markers).
+
+	statements_dataset([], Dataset, Dataset).
+	statements_dataset([Statement| Statements], Dataset0, Dataset) :-
+		(	Statement = graph(Name) ->
+			add_graph(Dataset0, Name, Dataset1)
+		;	Statement = t(Subject, Predicate, Object) ->
+			add(Dataset0, q(Subject, Predicate, Object, default), Dataset1)
+		;	add(Dataset0, Statement, Dataset1)
+		),
+		statements_dataset(Statements, Dataset1, Dataset).
 
 	union(Dataset1, Dataset2, Union) :-
 		Dataset1 = dataset(_, Default1, Named1),

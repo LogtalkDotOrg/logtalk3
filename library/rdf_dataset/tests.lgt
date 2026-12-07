@@ -545,7 +545,156 @@
 			)
 		).
 
+	% as_facts/2-3 and from_facts/2-3 tests
+
+	test(rdf_dataset_as_facts_2_01, deterministic(Facts == Expected)) :-
+		sample(Sample),
+		sample_dataset(Dataset),
+		dataset::as_facts(Dataset, Facts),
+		findall(quad(Subject, Predicate, Object, Graph), member(q(Subject, Predicate, Object, Graph), Sample), Facts0),
+		sort(Facts0, Expected).
+
+	test(rdf_dataset_as_facts_2_02, deterministic(Facts == [])) :-
+		dataset::new(Dataset),
+		dataset::as_facts(Dataset, Facts).
+
+	test(rdf_dataset_as_facts_3_01, deterministic(GraphFacts == [graph(iri(empty)), graph(iri(g1)), graph(iri(g2))])) :-
+		sample_dataset(Dataset0),
+		dataset::add_graph(Dataset0, iri(empty), Dataset),
+		dataset::as_facts(Dataset, Facts, [graph_facts(true)]),
+		findall(graph(Name), member(graph(Name), Facts), GraphFacts).
+
+	test(rdf_dataset_as_facts_3_02, deterministic(Facts == Expected)) :-
+		sample_dataset(Dataset),
+		dataset::as_facts(Dataset, Facts, [shape(triple)]),
+		Expected = [triple(iri(s1), iri(p1), iri(o1)), triple(iri(s1), iri(p1), iri(o2))].
+
+	test(rdf_dataset_as_facts_3_03, deterministic(Facts == Expected)) :-
+		sample_dataset(Dataset),
+		dataset::as_facts(Dataset, Facts, [shape(triple), graph(iri(g1))]),
+		Expected = [triple(iri(s1), iri(p1), iri(o1)), triple(iri(s2), iri(p2), iri(o1))].
+
+	test(rdf_dataset_as_facts_3_04, deterministic(Facts == Expected)) :-
+		dataset::new([q(iri(s), iri(p), iri(o), default), q(iri(s), iri(p), iri(o), bnode(g))], Dataset),
+		dataset::as_facts(Dataset, Facts, [terms(flat), functor(fact)]),
+		Expected = [fact('<s>', '<p>', '<o>', '_:g'), fact('<s>', '<p>', '<o>', default)].
+
+	test(rdf_dataset_as_facts_3_05, deterministic(Facts == Expected)) :-
+		dataset::new([q(iri(s), iri(p), iri(o), iri(g))], Dataset),
+		dataset::as_facts(Dataset, Facts, [shape(quad), shape(triple), terms(flat)]),
+		Expected = [quad('<s>', '<p>', '<o>', '<g>')].
+
+	test(rdf_dataset_as_facts_3_06, error(domain_error(option, shape(foo)))) :-
+		sample_dataset(Dataset),
+		dataset::as_facts(Dataset, _, [shape(foo)]).
+
+	test(rdf_dataset_as_facts_3_07, error(instantiation_error)) :-
+		sample_dataset(Dataset),
+		dataset::as_facts(Dataset, _, _).
+
+	test(rdf_dataset_as_facts_3_08, error(type_error(list, foo))) :-
+		sample_dataset(Dataset),
+		dataset::as_facts(Dataset, _, foo).
+
+	test(rdf_dataset_as_facts_3_09, error(domain_error(rdf_flat_term, bnode('g 1')))) :-
+		dataset::new([q(iri(s), iri(p), iri(o), bnode('g 1'))], Dataset),
+		dataset::as_facts(Dataset, _, [terms(flat)]).
+
+	test(rdf_dataset_as_facts_3_10, error(domain_error(rdf_flat_term, bnode('g 1')))) :-
+		dataset::new(Dataset0),
+		dataset::add_graph(Dataset0, bnode('g 1'), Dataset),
+		dataset::as_facts(Dataset, _, [terms(flat), graph_facts(true)]).
+
+	test(rdf_dataset_from_facts_2_01, deterministic(Quads == Expected)) :-
+		sample(Sample),
+		sample_dataset(Dataset0),
+		dataset::as_facts(Dataset0, Facts),
+		dataset::from_facts(Facts, Dataset),
+		dataset::quads(Dataset, Quads),
+		sort(Sample, Expected).
+
+	test(rdf_dataset_from_facts_2_02, deterministic) :-
+		dataset::from_facts([], Dataset),
+		dataset::size(Dataset, 0),
+		dataset::graph_names(Dataset, []).
+
+	test(rdf_dataset_from_facts_3_01, all((Quads == Expected, Names == GraphNames))) :-
+		sample_dataset(Dataset0),
+		dataset::add_graph(Dataset0, iri(empty), Dataset1),
+		dataset::add_graph(Dataset1, bnode(empty2), Dataset2),
+		dataset::quads(Dataset2, Expected),
+		dataset::graph_names(Dataset2, GraphNames),
+		facts_options(Options),
+		dataset::as_facts(Dataset2, Facts, [graph_facts(true)| Options]),
+		dataset::from_facts(Facts, Dataset, [graph_facts(true)| Options]),
+		dataset::quads(Dataset, Quads),
+		dataset::graph_names(Dataset, Names).
+
+	% empty named graphs are lost unless graph facts are used
+	test(rdf_dataset_from_facts_3_02, deterministic(Names == [iri(g1), iri(g2)])) :-
+		sample_dataset(Dataset0),
+		dataset::add_graph(Dataset0, iri(empty), Dataset1),
+		dataset::as_facts(Dataset1, Facts),
+		dataset::from_facts(Facts, Dataset),
+		dataset::graph_names(Dataset, Names).
+
+	test(rdf_dataset_from_facts_3_03, deterministic(Quads == Expected)) :-
+		dataset::from_facts([triple(iri(s), iri(p), iri(o))], Dataset, [shape(triple)]),
+		dataset::quads(Dataset, Quads),
+		Expected = [q(iri(s), iri(p), iri(o), default)].
+
+	test(rdf_dataset_from_facts_3_04, deterministic(Quads == Expected)) :-
+		dataset::from_facts([triple(iri(s), iri(p), iri(o))], Dataset, [shape(triple), graph(iri(g))]),
+		dataset::quads(Dataset, Quads),
+		Expected = [q(iri(s), iri(p), iri(o), iri(g))].
+
+	test(rdf_dataset_from_facts_3_05, deterministic(Quads == Expected)) :-
+		dataset::from_facts([f('<s>', '<p>', '<o>', '_:g'), f('<s>', '<p>', '<o>', default), other(a)], Dataset, [functor(f), terms(flat), other_facts(ignore)]),
+		dataset::quads(Dataset, Quads),
+		Expected = [q(iri(s), iri(p), iri(o), default), q(iri(s), iri(p), iri(o), bnode(g))].
+
+	test(rdf_dataset_from_facts_3_06, deterministic) :-
+		dataset::from_facts([graph(iri(g))], Dataset, [graph_facts(true)]),
+		dataset::has_graph(Dataset, iri(g)),
+		dataset::size(Dataset, 0).
+
+	test(rdf_dataset_from_facts_3_07, error(domain_error(rdf_fact, graph(iri(g))))) :-
+		dataset::from_facts([graph(iri(g))], _).
+
+	test(rdf_dataset_from_facts_3_08, error(domain_error(rdf_fact, quad(iri(s), iri(p), iri(o), foo)))) :-
+		dataset::from_facts([quad(iri(s), iri(p), iri(o), foo)], _).
+
+	test(rdf_dataset_from_facts_3_09, error(domain_error(rdf_fact, triple(iri(s), iri(p), iri(o))))) :-
+		dataset::from_facts([triple(iri(s), iri(p), iri(o))], _).
+
+	test(rdf_dataset_from_facts_3_10, error(instantiation_error)) :-
+		dataset::from_facts(_, _).
+
+	test(rdf_dataset_from_facts_3_11, error(type_error(list, foo))) :-
+		dataset::from_facts(foo, _).
+
+	test(rdf_dataset_from_facts_3_12, error(domain_error(option, shape(foo)))) :-
+		dataset::from_facts([], _, [shape(foo)]).
+
+	test(rdf_dataset_from_facts_3_13, error(existence_error(rdf_triple_term, t1))) :-
+		dataset::from_facts([quad(iri(s), iri(p), t1, default)], _, [triple_terms(reified)]).
+
+	% facts of random datasets
+	test(rdf_dataset_from_facts_3_14, all(dataset::quads(Dataset, Quads))) :-
+			between(1, 25, N),
+			arbitrary_quads(N, Quads0),
+			dataset::new(Quads0, Dataset0),
+			dataset::quads(Dataset0, Quads),
+			facts_options(Options),
+			dataset::as_facts(Dataset0, Facts, Options),
+			dataset::from_facts(Facts, Dataset, Options).
+
 	% auxiliary predicates
+
+	% all the combinations of term encoding and triple terms mode
+	facts_options([terms(Terms), triple_terms(TripleTerms)]) :-
+		member(Terms, [structured, flat]),
+		member(TripleTerms, [nested, reified]).
 
 	arbitrary_quads(_, Quads) :-
 		type::arbitrary(list(rdf_quad), Quads).
