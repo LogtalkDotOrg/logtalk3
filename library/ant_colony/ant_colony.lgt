@@ -90,10 +90,6 @@
 		between/3, random/1, randomize/1
 	]).
 
-	:- uses(type, [
-		valid/2
-	]).
-
 	:- uses(list, [
 		length/2, member/2, select/3, selectchk/3, nth1/3
 	]).

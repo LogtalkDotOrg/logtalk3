@@ -31,7 +31,7 @@
 	]).
 
 	:- uses(list, [
-		append/2, append/3, member/2
+		append/2, member/2
 	]).
 
 	:- uses(os, [

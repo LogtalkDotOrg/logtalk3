@@ -104,10 +104,6 @@
 		random/1, randomize/1
 	]).
 
-	:- uses(type, [
-		valid/2
-	]).
-
 	estimate_temperature(Temperature) :-
 		estimate_temperature(Temperature, []).
 

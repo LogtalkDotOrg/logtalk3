@@ -95,10 +95,6 @@
 		rescale/3
 	]).
 
-	:- uses(type, [
-		valid/2
-	]).
-
 	run(BestPosition, BestFitness) :-
 		run(BestPosition, BestFitness, _Statistics, []).
 

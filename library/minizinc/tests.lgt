@@ -38,7 +38,7 @@
 	]).
 
 	:- uses(os, [
-		delete_file/1, directory_files/2, resolve_command_path/2, temporary_directory/1
+		delete_file/1, directory_files/2, temporary_directory/1
 	]).
 
 	:- uses(reader, [
@@ -282,13 +282,13 @@
 	% minizinc facade: solving (conditional on the MiniZinc CLI being available)
 	% -----------------------------------------------------------------------
 
-	test(minizinc_solve_optimize_gecode, deterministic(Status == satisfiable), [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_optimize_gecode, deterministic(Status == satisfiable), [condition(os::resolve_command_path(minizinc, _))]) :-
 		check_solve_optimize(gecode, Status).
 
-	test(minizinc_solve_optimize_cbc, deterministic(Status == satisfiable), [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_optimize_cbc, deterministic(Status == satisfiable), [condition(os::resolve_command_path(minizinc, _))]) :-
 		check_solve_optimize(cbc, Status).
 
-	test(minizinc_solve_queens, true, [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_queens, true, [condition(os::resolve_command_path(minizinc, _))]) :-
 		minizinc::solve(object(minizinc_queens), Result, [solver(gecode)]),
 		Result = minizinc_result(satisfiable, [solution(Values, _, _)], _),
 		member('q'-Positions, Values),
@@ -296,34 +296,34 @@
 		msort(Positions, Sorted),
 		assertion(Sorted == [1, 2, 3, 4, 5, 6, 7, 8]).
 
-	test(minizinc_solve_knapsack_json_data, deterministic(Objective == 15), [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_knapsack_json_data, deterministic(Objective == 15), [condition(os::resolve_command_path(minizinc, _))]) :-
 		minizinc::solve(object(minizinc_knapsack), Result, [solver(gecode), json_data([capacity-int(10)])]),
 		Result = minizinc_result(satisfiable, [solution(_, Objective, _)], _).
 
-	test(minizinc_solve_knapsack_data_file, deterministic(Objective == 15), [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_knapsack_data_file, deterministic(Objective == 15), [condition(os::resolve_command_path(minizinc, _))]) :-
 		^^file_path('test_files/knapsack_data.json', Path),
 		minizinc::solve(object(minizinc_knapsack), Result, [solver(gecode), data(Path)]),
 		Result = minizinc_result(satisfiable, [solution(_, Objective, _)], _).
 
-	test(minizinc_solve_shift_schedule, true, [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_shift_schedule, true, [condition(os::resolve_command_path(minizinc, _))]) :-
 		minizinc::solve(object(minizinc_shift_schedule), Result, [solver(gecode)]),
 		Result = minizinc_result(satisfiable, [solution(Values, _, _)], _),
 		member(assigned-Shifts, Values),
 		msort(Shifts, Sorted),
 		assertion(Sorted == [enum(day), enum(evening), enum(night)]).
 
-	test(minizinc_solve_all_solutions, deterministic(Count == 3), [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_all_solutions, deterministic(Count == 3), [condition(os::resolve_command_path(minizinc, _))]) :-
 		atom_codes('var 1..3: x; constraint x > 0; solve satisfy;', Program),
 		minizinc::solve(codes(Program), Result, [solver(gecode), all_solutions(true)]),
 		findall(Solution, minizinc::model(Result, Solution), Solutions),
 		length(Solutions, Count),
 		once(minizinc::result_property(Result, enumeration_complete(true))).
 
-	test(minizinc_solve_unsatisfiable, deterministic(Status == unsatisfiable), [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_unsatisfiable, deterministic(Status == unsatisfiable), [condition(os::resolve_command_path(minizinc, _))]) :-
 		atom_codes('var 1..2: x; constraint x > 10; solve satisfy;', Program),
 		minizinc::solve(codes(Program), minizinc_result(Status, [], _), [solver(gecode)]).
 
-	test(minizinc_solve_syntax_diagnostics, deterministic, [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_solve_syntax_diagnostics, deterministic, [condition(os::resolve_command_path(minizinc, _))]) :-
 		workspace_names(Before),
 		atom_codes('var 1..10 x solve satisfy;', Program),
 		minizinc::solve(codes(Program), Result, [solver(gecode)]),
@@ -332,7 +332,7 @@
 		workspace_names(After),
 		assertion(Before == After).
 
-	test(minizinc_transport_cleanup_success, deterministic, [condition(resolve_command_path(minizinc, _))]) :-
+	test(minizinc_transport_cleanup_success, deterministic, [condition(os::resolve_command_path(minizinc, _))]) :-
 		workspace_names(Before),
 		check_solve_optimize(gecode, satisfiable),
 		workspace_names(After),

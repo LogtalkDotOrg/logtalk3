@@ -652,7 +652,7 @@
 	]).
 
 	:- uses(hash_common_64, [
-		and64/3, mask64/1, not64/2, rol64/3, shl64/3, shr64/3, xor64/3
+		and64/3, mask64/1, not64/2, rol64/3, xor64/3
 	]).
 
 	:- uses(list, [
@@ -1168,7 +1168,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, nth0/3, take/4
+		append/3, length/2, take/4
 	]).
 
 	digest(Bytes, DigestBytes) :-
@@ -1305,7 +1305,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, nth0/3, take/4
+		append/3, length/2, take/4
 	]).
 
 	digest(Bytes, DigestBytes) :-
@@ -1560,7 +1560,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, nth0/3, take/4
+		append/3, length/2, take/4
 	]).
 
 	digest(Bytes, DigestBytes) :-
@@ -1811,7 +1811,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, nth0/3, take/4
+		append/3, length/2, take/4
 	]).
 
 	digest(Bytes, DigestBytes) :-
@@ -2061,7 +2061,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, nth0/3, take/4
+		append/3, length/2, take/4
 	]).
 
 	digest(Bytes, DigestBytes) :-
@@ -2272,7 +2272,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, nth0/3, take/4
+		append/3, length/2, take/4
 	]).
 
 	digest(Bytes, DigestBytes) :-

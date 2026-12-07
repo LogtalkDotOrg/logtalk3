@@ -573,7 +573,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, nth0/3
+		append/3, length/2
 	]).
 
 	:- protected(blake2_max_digest_size/1).

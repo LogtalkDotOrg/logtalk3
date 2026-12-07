@@ -65,7 +65,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, member/2
+		append/3, length/2
 	]).
 
 	:- uses(type, [
