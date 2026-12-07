@@ -1,0 +1,158 @@
+________________________________________________________________________
+
+This file is part of Logtalk <https://logtalk.org/>  
+SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>  
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+________________________________________________________________________
+
+
+`rdf_graph`
+===========
+
+This library implements immutable RDF graphs, as specified by the
+`rdf_graph_protocol` protocol of the `rdf_protocols` library. A graph is
+a set of well-formed triples (see the `rdf` library). Graph representations
+are opaque terms that must only be accessed using the library predicates.
+
+The graphs are implemented by the `rdf_graph(Dictionary)` parametric object
+where the parameter is the dictionary object (see the `dictionaries` library)
+used to represent the graph indexes. A non-parametric `rdf_graph` object using
+the `avltree` dictionary is also provided. Using the `uses/2` directive with a
+parameter variable allows switching between dictionary implementations without
+code changes:
+
+	:- uses(rdf_graph(avltree), [
+        add/3, match/2, size/2
+    ]).
+
+
+API documentation
+-----------------
+
+Open the [../../apis/library_index.html#rdf-graph](../../apis/library_index.html#rdf-graph)
+link in a web browser.
+
+
+Loading
+-------
+
+To load this library, load its `loader.lgt` file:
+
+	| ?- logtalk_load(rdf_graph(loader)).
+
+The library also loads the `dictionaries`, `sets`, and `rdf` libraries.
+
+
+Testing
+-------
+
+To test this library, load its `tester.lgt` file:
+
+	| ?- logtalk_load(rdf_graph(tester)).
+
+
+Representation
+--------------
+
+A graph is represented by a term that holds the number of triples and three
+indexes implemented using nested dictionaries whose leaves are ordered sets:
+
+| Index | Maps |
+|---|---|
+| `SPO` | subject to predicate to objects |
+| `POS` | predicate to object to subjects |
+| `OSP` | object to subject to predicates |
+
+The `match/2` predicate selects the index from the ground positions of the
+triple pattern, which makes the lookup of the ground positions logarithmic
+(for balanced tree dictionaries) with no need for the Prolog backend to
+support multi-argument indexing. Indexes never contain empty entries. As the
+dictionaries order keys by the standard order of terms, the `triples/2`,
+`subjects/2`, `predicates/2`, and `objects/2` predicates return sorted lists
+without any extra sorting.
+
+Triples must be ground, as dictionary keys must be ground terms, and
+well-formed as per the `rdf` library `well_formed_triple/1` predicate.
+
+
+Usage
+-----
+
+### Creating and updating graphs
+
+	| ?- rdf_graph::new(Graph0),
+	     rdf_graph::add(Graph0, t(iri('http://example.org/s'), iri('http://example.org/p'), lang_literal(hello, en)), Graph1),
+	     rdf_graph::add(Graph1, t(iri('http://example.org/s'), iri('http://example.org/p'), bnode(b1)), Graph),
+	     rdf_graph::size(Graph, Size).
+	Size = 2.
+
+The `new/2` predicate creates a graph from a list of triples. Adding a triple
+that is already in the graph returns the same graph. Adding a triple that is
+not ground or not well-formed throws an exception:
+
+	| ?- rdf_graph::new([t(literal(a, b), iri(p), iri(o))], Graph).
+	ERROR: domain_error(rdf_triple, t(literal(a, b), iri(p), iri(o)))
+
+### Querying graphs
+
+The `match/2` predicate enumerates, by backtracking, the triples that unify
+with a pattern with any unbound positions:
+
+	| ?- rdf_graph::new([t(iri(s1), iri(p), iri(o1)), t(iri(s1), iri(p), iri(o2)), t(iri(s2), iri(p), iri(o1))], Graph),
+	     findall(Object, rdf_graph::match(Graph, t(iri(s1), iri(p), Object)), Objects).
+	Objects = [iri(o1), iri(o2)].
+
+	| ?- rdf_graph::new([t(iri(s1), iri(p), iri(o1)), t(iri(s1), iri(p), iri(o2)), t(iri(s2), iri(p), iri(o1))], Graph),
+	     findall(Subject, rdf_graph::match(Graph, t(Subject, iri(p), iri(o1))), Subjects).
+	Subjects = [iri(s1), iri(s2)].
+
+Patterns can contain partially bound triple terms (RDF 1.2).
+
+### Set operations
+
+The `union/3` predicate assumes that blank nodes with the same label in both
+graphs are the same blank node. The `merge/3` predicate implements the RDF
+merge: the blank nodes of the second graph that also occur in the first graph
+are renamed using fresh labels (the original label followed by an underscore
+and a number):
+
+	| ?- rdf_graph::new([t(bnode(b), iri(p), iri(o))], Graph1),
+	     rdf_graph::new([t(bnode(b), iri(p), iri(o2))], Graph2),
+	     rdf_graph::merge(Graph1, Graph2, Merge),
+	     rdf_graph::triples(Merge, Triples).
+	Triples = [t(bnode(b), iri(p), iri(o)), t(bnode(b_1), iri(p), iri(o2))].
+
+### RDF version
+
+The `rdf_version/2` predicate returns the minimum RDF version required by the
+graph: `'1.2'` if the graph contains a triple term or a directional
+language-tagged string and `'1.1'` otherwise.
+
+
+Limitations
+-----------
+
+- The `two3tree`, `avltree`, `rbtree`, `bintree`, and `splaytree` dictionaries
+  are supported and tested.
+- Graph representations depend on the dictionary object. Graphs created using
+  different dictionaries cannot be mixed in the same operation.
+- The `union/3`, `merge/3`, and `difference/3` predicates traverse and update
+  one of the graphs triple by triple. They are not optimized for very large
+  graphs.
+- Named graphs are not supported. See the `rdf_dataset` library for quads
+  support.
+- The `merge/3` fresh blank node labels are deterministic, which is useful for
+  testing but means that the merge is not a source of globally unique blank
+  node labels.

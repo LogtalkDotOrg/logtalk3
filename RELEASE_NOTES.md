@@ -99,6 +99,12 @@ validating constructors, type-checking predicates, accessors, and comparison,
 plus objects for the RDF, RDF Schema, XML Schema datatypes, and OWL 2
 vocabularies and a category adding RDF types to the `type` library object.
 
+* ADDED: New `rdf_graph` library implementing immutable RDF graphs using three
+nested dictionary indexes (SPO, POS, and OSP) parameterized by the dictionary
+implementation, with pattern matching that selects the index from the ground
+positions of the pattern, union, RDF merge (renaming blank nodes apart), and
+difference.
+
 * ADDED: Support for the MCP Events extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_event_protocol` protocol.
 

@@ -293,6 +293,7 @@ directory in the ``NOTES.md`` file.
    ranked_pairs
    ranking_protocols
    rdf
+   rdf_graph
    rdf_protocols
    rank_centrality
    reader

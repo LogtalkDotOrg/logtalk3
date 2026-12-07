@@ -299,6 +299,7 @@ logtalk_library_path(rank_centrality, library('rank_centrality/')).
 logtalk_library_path(ranked_pairs, library('ranked_pairs/')).
 logtalk_library_path(ranking_protocols, library('ranking_protocols/')).
 logtalk_library_path(rdf, library('rdf/')).
+logtalk_library_path(rdf_graph, library('rdf_graph/')).
 logtalk_library_path(rdf_protocols, library('rdf_protocols/')).
 logtalk_library_path(reader, library('reader/')).
 logtalk_library_path(recommender_protocols, library('recommender_protocols/')).

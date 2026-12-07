@@ -5270,6 +5270,22 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`rdfs_vocabulary <rdfs_vocabulary_0>`
    * :doc:`xsd_vocabulary <xsd_vocabulary_0>`
 
+``library/rdf_graph/``
+----------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      rdf_graph <rdf_graph_0>
+      rdf_graph(Dictionary) <rdf_graph_1>
+
+.. only:: latex
+
+   * :doc:`rdf_graph <rdf_graph_0>`
+   * :doc:`rdf_graph(Dictionary) <rdf_graph_1>`
+
 ``library/rdf_protocols/``
 --------------------------
 

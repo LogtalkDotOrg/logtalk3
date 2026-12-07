@@ -1,0 +1,60 @@
+.. index:: single: rdf_graph
+.. _rdf_graph/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_graph``
+=============
+
+Immutable RDF graph using AVL trees as the dictionary representation for the indexes.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_graph(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-06
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Extends:**
+|    ``public`` :ref:`rdf_graph(avltree) <rdf_graph/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`rdf_graph_protocol/0::add/3`  :ref:`rdf_graph_protocol/0::add_all/3`  :ref:`rdf_graph_protocol/0::bnodes/2`  :ref:`rdf_graph_protocol/0::contains/2`  :ref:`rdf_graph_protocol/0::difference/3`  :ref:`rdf_graph_protocol/0::empty/1`  :ref:`rdf_graph_protocol/0::match/2`  :ref:`rdf_graph_protocol/0::merge/3`  :ref:`rdf_graph_protocol/0::new/1`  :ref:`rdf_graph_protocol/0::new/2`  :ref:`rdf_graph_protocol/0::objects/2`  :ref:`rdf_graph_protocol/0::predicates/2`  :ref:`rdf_graph_protocol/0::rdf_version/2`  :ref:`rdf_graph_protocol/0::remove/3`  :ref:`rdf_graph_protocol/0::remove_all/3`  :ref:`rdf_graph_protocol/0::size/2`  :ref:`rdf_graph_protocol/0::subjects/2`  :ref:`rdf_graph_protocol/0::triples/2`  :ref:`rdf_graph_protocol/0::union/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_graph(Dictionary) <rdf_graph/1>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0>`
+

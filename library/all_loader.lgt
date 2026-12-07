@@ -300,6 +300,7 @@
 		iri(loader),
 		rdf_protocols(loader),
 		rdf(loader),
+		rdf_graph(loader),
 		uri_template(loader),
 		url(loader),
 		sqids(loader),
