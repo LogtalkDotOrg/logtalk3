@@ -352,6 +352,7 @@ sed '1,19d' ../../../library/rdf_dataset/NOTES.md | pandoc -f gfm -t rst -o libr
 sed '1,19d' ../../../library/rdf_graph/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_graph.rst
 sed '1,19d' ../../../library/rdf_isomorphism/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_isomorphism.rst
 sed '1,19d' ../../../library/rdf_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_protocols.rst
+sed '1,19d' ../../../library/rdf_store/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_store.rst
 sed '1,19d' ../../../library/rdf_syntax/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_syntax.rst
 sed '1,19d' ../../../library/rdf_tests/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_tests.rst
 sed '1,19d' ../../../library/reader/NOTES.md | pandoc -f gfm -t rst -o libraries/reader.rst

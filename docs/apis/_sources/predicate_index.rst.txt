@@ -304,11 +304,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``add/1``
    ---------
 
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::add/1>`
    * :ref:`registries <registries/0::add/1>`
 
 .. only:: latex
 
-   * ``add/1`` - :ref:`registries <registries/0::add/1>`
+   * ``add/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::add/1>`, :ref:`registries <registries/0::add/1>`
 
 .. only:: not latex
 
@@ -400,6 +401,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``addDependent/1`` - :ref:`subject <subject/0::addDependent/1>`
+
+.. only:: not latex
+
+   ``add_all/1``
+   -------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::add_all/1>`
+
+.. only:: latex
+
+   * ``add_all/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::add_all/1>`
 
 .. only:: not latex
 
@@ -511,6 +523,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``add_edges/3`` - :ref:`graph_protocol <graph_protocol/0::add_edges/3>`
+
+.. only:: not latex
+
+   ``add_graph/1``
+   ---------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::add_graph/1>`
+
+.. only:: latex
+
+   * ``add_graph/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::add_graph/1>`
 
 .. only:: not latex
 
@@ -2561,6 +2584,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``bnodes/1``
+   ------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::bnodes/1>`
+
+.. only:: latex
+
+   * ``bnodes/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::bnodes/1>`
+
+.. only:: not latex
+
    ``bnodes/2``
    ------------
 
@@ -4337,10 +4371,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`datalog_protocol <datalog_protocol/0::clear/0>`
    * :ref:`open_id_jwks_cache <open_id_jwks_cache/0::clear/0>`
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::clear/0>`
 
 .. only:: latex
 
-   * ``clear/0`` - :ref:`datalog_protocol <datalog_protocol/0::clear/0>`, :ref:`open_id_jwks_cache <open_id_jwks_cache/0::clear/0>`
+   * ``clear/0`` - :ref:`datalog_protocol <datalog_protocol/0::clear/0>`, :ref:`open_id_jwks_cache <open_id_jwks_cache/0::clear/0>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::clear/0>`
 
 .. only:: not latex
 
@@ -5400,6 +5435,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``container_membership_property/2`` - :ref:`rdf_vocabulary <rdf_vocabulary/0::container_membership_property/2>`
+
+.. only:: not latex
+
+   ``contains/1``
+   --------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::contains/1>`
+
+.. only:: latex
+
+   * ``contains/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::contains/1>`
 
 .. only:: not latex
 
@@ -13970,6 +14016,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``graph_names/1``
+   -----------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::graph_names/1>`
+
+.. only:: latex
+
+   * ``graph_names/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::graph_names/1>`
+
+.. only:: not latex
+
    ``graph_names/2``
    -----------------
 
@@ -14367,6 +14424,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``has_cycle/1`` - :ref:`directed_graph_protocol <directed_graph_protocol/0::has_cycle/1>`, :ref:`undirected_graph_common <undirected_graph_common/0::has_cycle/1>`
+
+.. only:: not latex
+
+   ``has_graph/1``
+   ---------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::has_graph/1>`
+
+.. only:: latex
+
+   * ``has_graph/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::has_graph/1>`
 
 .. only:: not latex
 
@@ -20105,10 +20173,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------
 
    * :ref:`multiplayer_ranking_dataset_protocol <multiplayer_ranking_dataset_protocol/0::match/1>`
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::match/1>`
 
 .. only:: latex
 
-   * ``match/1`` - :ref:`multiplayer_ranking_dataset_protocol <multiplayer_ranking_dataset_protocol/0::match/1>`
+   * ``match/1`` - :ref:`multiplayer_ranking_dataset_protocol <multiplayer_ranking_dataset_protocol/0::match/1>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::match/1>`
 
 .. only:: not latex
 
@@ -23615,6 +23684,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``objects/1``
+   -------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::objects/1>`
+
+.. only:: latex
+
+   * ``objects/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::objects/1>`
+
+.. only:: not latex
+
    ``objects/2``
    -------------
 
@@ -26505,6 +26585,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``predicates/1``
+   ----------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::predicates/1>`
+
+.. only:: latex
+
+   * ``predicates/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::predicates/1>`
+
+.. only:: not latex
+
    ``predicates/2``
    ----------------
 
@@ -28053,6 +28144,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``quads/1``
+   -----------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::quads/1>`
+
+.. only:: latex
+
+   * ``quads/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::quads/1>`
+
+.. only:: not latex
+
    ``quads/2``
    -----------
 
@@ -28762,6 +28864,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``rd_noblock/2`` - :ref:`linda_client <linda_client/0::rd_noblock/2>`
+
+.. only:: not latex
+
+   ``rdf_version/1``
+   -----------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::rdf_version/1>`
+
+.. only:: latex
+
+   * ``rdf_version/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::rdf_version/1>`
 
 .. only:: not latex
 
@@ -29921,6 +30034,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``remove/1``
+   ------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::remove/1>`
+
+.. only:: latex
+
+   * ``remove/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::remove/1>`
+
+.. only:: not latex
+
    ``remove/3``
    ------------
 
@@ -29943,6 +30067,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``removeDependent/1`` - :ref:`subject <subject/0::removeDependent/1>`
+
+.. only:: not latex
+
+   ``remove_all/1``
+   ----------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::remove_all/1>`
+
+.. only:: latex
+
+   * ``remove_all/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::remove_all/1>`
 
 .. only:: not latex
 
@@ -30003,6 +30138,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``remove_graph/1``
+   ------------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::remove_graph/1>`
+
+.. only:: latex
+
+   * ``remove_graph/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::remove_graph/1>`
+
+.. only:: not latex
+
    ``remove_graph/3``
    ------------------
 
@@ -30011,6 +30157,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``remove_graph/3`` - :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::remove_graph/3>`
+
+.. only:: not latex
+
+   ``remove_matching/1``
+   ---------------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::remove_matching/1>`
+
+.. only:: latex
+
+   * ``remove_matching/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::remove_matching/1>`
 
 .. only:: not latex
 
@@ -33619,6 +33776,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``size/1``
+   ----------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::size/1>`
+
+.. only:: latex
+
+   * ``size/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::size/1>`
+
+.. only:: not latex
+
    ``size/2``
    ----------
 
@@ -33627,13 +33795,14 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`lru_cache_protocol <lru_cache_protocol/0::size/2>`
    * :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::size/2>`
    * :ref:`rdf_graph_protocol <rdf_graph_protocol/0::size/2>`
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::size/2>`
    * :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::size/2>`
    * :ref:`setp <setp/0::size/2>`
    * :ref:`trie(Representation) <trie/1::size/2>`
 
 .. only:: latex
 
-   * ``size/2`` - :ref:`dictionaryp <dictionaryp/0::size/2>`, :ref:`heap_protocol <heap_protocol/0::size/2>`, :ref:`lru_cache_protocol <lru_cache_protocol/0::size/2>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::size/2>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0::size/2>`, :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::size/2>`, :ref:`setp <setp/0::size/2>`, :ref:`trie(Representation) <trie/1::size/2>`
+   * ``size/2`` - :ref:`dictionaryp <dictionaryp/0::size/2>`, :ref:`heap_protocol <heap_protocol/0::size/2>`, :ref:`lru_cache_protocol <lru_cache_protocol/0::size/2>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::size/2>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0::size/2>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::size/2>`, :ref:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol/0::size/2>`, :ref:`setp <setp/0::size/2>`, :ref:`trie(Representation) <trie/1::size/2>`
 
 .. only:: not latex
 
@@ -35151,6 +35320,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``subfactorial/2`` - :ref:`natural <natural/0::subfactorial/2>`
+
+.. only:: not latex
+
+   ``subjects/1``
+   --------------
+
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::subjects/1>`
+
+.. only:: latex
+
+   * ``subjects/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::subjects/1>`
 
 .. only:: not latex
 
@@ -37109,10 +37289,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------
 
    * :ref:`rdf_graph_protocol <rdf_graph_protocol/0::triples/2>`
+   * :ref:`rdf_store_protocol <rdf_store_protocol/0::triples/2>`
 
 .. only:: latex
 
-   * ``triples/2`` - :ref:`rdf_graph_protocol <rdf_graph_protocol/0::triples/2>`
+   * ``triples/2`` - :ref:`rdf_graph_protocol <rdf_graph_protocol/0::triples/2>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::triples/2>`
 
 .. only:: not latex
 

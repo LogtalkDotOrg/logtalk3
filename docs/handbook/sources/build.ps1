@@ -352,6 +352,7 @@ Foreach-Object {
 (Get-Content ../../../library/rdf_graph/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_graph.rst
 (Get-Content ../../../library/rdf_isomorphism/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_isomorphism.rst
 (Get-Content ../../../library/rdf_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_protocols.rst
+(Get-Content ../../../library/rdf_store/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_store.rst
 (Get-Content ../../../library/rdf_syntax/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_syntax.rst
 (Get-Content ../../../library/rdf_tests/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_tests.rst
 (Get-Content ../../../library/reader/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/reader.rst

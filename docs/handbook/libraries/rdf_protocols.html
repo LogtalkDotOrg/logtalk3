@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="rdf_syntax" href="rdf_syntax.html" />
+    <link rel="next" title="rdf_store" href="rdf_store.html" />
     <link rel="prev" title="rdf_isomorphism" href="rdf_isomorphism.html" />
    
 </head>
@@ -348,6 +348,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#conventions">Conventions</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_store.html"><code class="docutils literal notranslate"><span class="pre">rdf_store</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_syntax.html"><code class="docutils literal notranslate"><span class="pre">rdf_syntax</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_tests.html"><code class="docutils literal notranslate"><span class="pre">rdf_tests</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rank_centrality.html"><code class="docutils literal notranslate"><span class="pre">rank_centrality</span></code></a></li>
@@ -485,6 +486,10 @@ common namespace)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_graph_protocol</span></code> - immutable graphs</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_dataset_protocol</span></code> - immutable datasets (a default graph plus
 named graphs)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rdf_store_protocol</span></code> - mutable stores (quads kept in the predicates
+of an object)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rdf_store_backend_protocol</span></code> - storage primitives of the mutable
+stores</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_handler_protocol</span></code> - parsing events handler (for streaming)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_parser_protocol</span></code> - syntax parsers</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_serializer_protocol</span></code> - syntax serializers</p></li>
@@ -584,9 +589,9 @@ the <code class="docutils literal notranslate"><span class="pre">json</span></co
 <code class="docutils literal notranslate"><span class="pre">syntax_error(rdf(Line,</span> <span class="pre">Column,</span> <span class="pre">Message))</span></code>.</p></li>
 <li><p>Streaming parser predicates send events to a handler object
 implementing the handler protocol. Handlers can be, for example,
-mutable stores that update their state when a statement is found.
-Parsers of syntaxes with graph blocks (e.g., TriG) also send the names
-of the graphs (including empty ones).</p></li>
+mutable stores (see the <code class="docutils literal notranslate"><span class="pre">rdf_store</span></code> library) that update their state
+when a statement is found. Parsers of syntaxes with graph blocks
+(e.g., TriG) also send the names of the graphs (including empty ones).</p></li>
 </ul>
 </section>
 </section>
@@ -596,7 +601,7 @@ of the graphs (including empty ones).</p></li>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="rdf_isomorphism.html" class="btn btn-neutral float-left" title="rdf_isomorphism" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rdf_syntax.html" class="btn btn-neutral float-right" title="rdf_syntax" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rdf_store.html" class="btn btn-neutral float-right" title="rdf_store" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

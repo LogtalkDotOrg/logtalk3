@@ -25,6 +25,8 @@
 		rdf_vocabulary_protocol,
 		rdf_graph_protocol,
 		rdf_dataset_protocol,
+		rdf_store_protocol,
+		rdf_store_backend_protocol,
 		rdf_handler_protocol,
 		rdf_parser_protocol,
 		rdf_serializer_protocol

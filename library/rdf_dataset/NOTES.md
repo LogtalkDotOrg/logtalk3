@@ -136,7 +136,8 @@ Limitations
 
 - Dataset representations depend on the dictionary object: datasets created
   using different dictionaries cannot be mixed in the same operation.
-- There is no mutable variant.
+- There is no mutable variant (see the `rdf_store` library for mutable
+  stores).
 - The isomorphism predicates represent the empty named graphs using pseudo
   quads that use the `urn:x-logtalk:rdf_dataset:empty_graph` IRI, which is
   reserved for this purpose.

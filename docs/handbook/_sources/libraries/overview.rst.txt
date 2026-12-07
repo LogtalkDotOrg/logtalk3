@@ -55,6 +55,10 @@ Library groups
     ``http_static_files``, ``http_websocket_messages``,
     ``http_websocket_service``, ``http_websocket_session``.
 
+- Semantic Web and linked data: ``iri``, ``xsd_datatypes``, ``rdf``,
+  ``rdf_protocols``, ``rdf_syntax``, ``rdf_graph``, ``rdf_dataset``,
+  ``rdf_store``, ``rdf_isomorphism``, ``rdf_canonicalization``,
+  ``n_triples``, ``n_quads``, ``turtle``, ``trig``, and ``rdf_tests``.
 - Identifiers: ``cuid2``, ``genint``, ``gensym``, ``ids``, ``ksuid``,
   ``nanoid``, ``snowflakeid``, ``sqids``, ``typeid``, ``ulid``, and
   ``uuid``.
@@ -65,11 +69,8 @@ Library groups
   ``csv``, ``json``, ``json_graph``, ``json_ld``, ``json_lines``,
   ``json_patch``, ``json_path``, ``json_pointer``, ``json_rpc``,
   ``json_schema``, ``message_pack``, ``mcp_server``, ``mqtt``,
-  ``n_quads``, ``n_triples``, ``protobuf``, ``rdf``,
-  ``rdf_canonicalization``, ``rdf_dataset``, ``rdf_graph``,
-  ``rdf_isomorphism``, ``rdf_protocols``, ``rdf_syntax``, ``rdf_tests``,
-  ``smtp``, ``stomp``, ``toml``, ``toon``, ``trig``, ``tsv``,
-  ``turtle``, ``xsd_datatypes``, and ``yaml``.
+  ``protobuf``, ``smtp``, ``stomp``, ``toml``, ``toon``, ``tsv``, and
+  ``yaml``.
 - Coordination and data stores: ``linda``, ``memcached``, and ``redis``.
 - System and external integration: ``crontab``, ``git``, ``java``,
   ``os``, and ``sockets``.

@@ -31,6 +31,9 @@ its concrete syntaxes:
 - `rdf_graph_protocol` - immutable graphs
 - `rdf_dataset_protocol` - immutable datasets (a default graph plus named
   graphs)
+- `rdf_store_protocol` - mutable stores (quads kept in the predicates of an
+  object)
+- `rdf_store_backend_protocol` - storage primitives of the mutable stores
 - `rdf_handler_protocol` - parsing events handler (for streaming)
 - `rdf_parser_protocol` - syntax parsers
 - `rdf_serializer_protocol` - syntax serializers
@@ -105,6 +108,7 @@ The conventions specified by the protocols are:
   `chars(List)`, and `atom(Atom)`.
 - Syntax errors are reported by throwing `syntax_error(rdf(Line, Column, Message))`.
 - Streaming parser predicates send events to a handler object implementing
-  the handler protocol. Handlers can be, for example, mutable stores that
+  the handler protocol. Handlers can be, for example, mutable stores (see the
+  `rdf_store` library) that
   update their state when a statement is found. Parsers of syntaxes with graph
   blocks (e.g., TriG) also send the names of the graphs (including empty ones).

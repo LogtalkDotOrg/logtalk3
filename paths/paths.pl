@@ -381,6 +381,7 @@ logtalk_library_path(rdf_dataset, library('rdf_dataset/')).
 logtalk_library_path(rdf_graph, library('rdf_graph/')).
 logtalk_library_path(rdf_isomorphism, library('rdf_isomorphism/')).
 logtalk_library_path(rdf_protocols, library('rdf_protocols/')).
+logtalk_library_path(rdf_store, library('rdf_store/')).
 logtalk_library_path(rdf_syntax, library('rdf_syntax/')).
 logtalk_library_path(rdf_tests, library('rdf_tests/')).
 logtalk_library_path(reader, library('reader/')).

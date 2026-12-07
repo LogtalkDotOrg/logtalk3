@@ -131,6 +131,8 @@ Categories
       rdf_options <rdf_options_0>
       rdf_parser_common <rdf_parser_common_0>
       rdf_serializer_common <rdf_serializer_common_0>
+      rdf_store_common <rdf_store_common_0>
+      rdf_store_dynamic <rdf_store_dynamic_0>
       rdf_types <rdf_types_0>
       rdf_vocabulary_common <rdf_vocabulary_common_0>
       read_file <read_file_0>
@@ -286,6 +288,8 @@ Categories
    * :doc:`rdf_options <rdf_options_0>`
    * :doc:`rdf_parser_common <rdf_parser_common_0>`
    * :doc:`rdf_serializer_common <rdf_serializer_common_0>`
+   * :doc:`rdf_store_common <rdf_store_common_0>`
+   * :doc:`rdf_store_dynamic <rdf_store_dynamic_0>`
    * :doc:`rdf_types <rdf_types_0>`
    * :doc:`rdf_vocabulary_common <rdf_vocabulary_common_0>`
    * :doc:`read_file <read_file_0>`
@@ -2583,6 +2587,8 @@ Protocols
       rdf_handler_protocol <rdf_handler_protocol_0>
       rdf_parser_protocol <rdf_parser_protocol_0>
       rdf_serializer_protocol <rdf_serializer_protocol_0>
+      rdf_store_backend_protocol <rdf_store_backend_protocol_0>
+      rdf_store_protocol <rdf_store_protocol_0>
       rdf_term_protocol <rdf_term_protocol_0>
       rdf_vocabulary_protocol <rdf_vocabulary_protocol_0>
       recommender_protocol <recommender_protocol_0>
@@ -2856,6 +2862,8 @@ Protocols
    * :doc:`rdf_handler_protocol <rdf_handler_protocol_0>`
    * :doc:`rdf_parser_protocol <rdf_parser_protocol_0>`
    * :doc:`rdf_serializer_protocol <rdf_serializer_protocol_0>`
+   * :doc:`rdf_store_backend_protocol <rdf_store_backend_protocol_0>`
+   * :doc:`rdf_store_protocol <rdf_store_protocol_0>`
    * :doc:`rdf_term_protocol <rdf_term_protocol_0>`
    * :doc:`rdf_vocabulary_protocol <rdf_vocabulary_protocol_0>`
    * :doc:`recommender_protocol <recommender_protocol_0>`

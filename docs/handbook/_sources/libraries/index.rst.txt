@@ -300,6 +300,7 @@ directory in the ``NOTES.md`` file.
    rdf_graph
    rdf_isomorphism
    rdf_protocols
+   rdf_store
    rdf_syntax
    rdf_tests
    rank_centrality

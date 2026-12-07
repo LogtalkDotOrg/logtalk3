@@ -1,0 +1,228 @@
+.. index:: single: rdf_store_backend_protocol
+.. _rdf_store_backend_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``rdf_store_backend_protocol``
+==============================
+
+Storage primitives protocol for mutable RDF stores. A storage option is a category that extends the ``rdf_store_common`` category and defines these protected predicates, which are the only ones that access the stored quads. The common category validates the statements, filters duplicates, creates the named graphs, and calls the update primitives inside the store mutex: the primitives can therefore assume ground and well-formed arguments (with the graph as ``default`` or an IRI or blank node term), that ``store_insert/4`` is only called for quads that are not in the store and ``store_delete/4`` only for quads that are in the store, and that updates are never concurrent. The query primitives may be called concurrently with an update.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(none)
+
+Protected predicates
+--------------------
+
+.. index:: store_insert/4
+.. _rdf_store_backend_protocol/0::store_insert/4:
+
+``store_insert/4``
+^^^^^^^^^^^^^^^^^^
+
+Inserts a quad that is not in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``store_insert(Subject,Predicate,Object,Graph)``
+| **Mode and number of proofs:**
+|    ``store_insert(+compound,+compound,+compound,+nonvar)`` - ``one``
+
+
+------------
+
+.. index:: store_delete/4
+.. _rdf_store_backend_protocol/0::store_delete/4:
+
+``store_delete/4``
+^^^^^^^^^^^^^^^^^^
+
+Deletes a quad that is in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``store_delete(Subject,Predicate,Object,Graph)``
+| **Mode and number of proofs:**
+|    ``store_delete(+compound,+compound,+compound,+nonvar)`` - ``one``
+
+
+------------
+
+.. index:: store_lookup/4
+.. _rdf_store_backend_protocol/0::store_lookup/4:
+
+``store_lookup/4``
+^^^^^^^^^^^^^^^^^^
+
+Enumerates, by backtracking, the quads in the store that unify with a quad pattern where any position can be unbound (including partially instantiated terms). The positions are not necessarily valid terms and must not raise errors. The storage should select the best index from the bound positions. An unbound graph position ranges over the default graph and the named graphs. The logical update view must be preserved.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``store_lookup(Subject,Predicate,Object,Graph)``
+| **Mode and number of proofs:**
+|    ``store_lookup(?term,?term,?term,?term)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: store_count/1
+.. _rdf_store_backend_protocol/0::store_count/1:
+
+``store_count/1``
+^^^^^^^^^^^^^^^^^
+
+Returns the number of quads in the store. Should take constant time.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``store_count(Count)``
+| **Mode and number of proofs:**
+|    ``store_count(-integer)`` - ``one``
+
+
+------------
+
+.. index:: store_insert_graph/1
+.. _rdf_store_backend_protocol/0::store_insert_graph/1:
+
+``store_insert_graph/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Records a named graph (an IRI or blank node term) that is not yet recorded. A named graph is recorded when it is explicitly added or when a quad is added to it, and remains recorded until it is explicitly removed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``store_insert_graph(Graph)``
+| **Mode and number of proofs:**
+|    ``store_insert_graph(+nonvar)`` - ``one``
+
+
+------------
+
+.. index:: store_delete_graph/1
+.. _rdf_store_backend_protocol/0::store_delete_graph/1:
+
+``store_delete_graph/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Forgets a recorded named graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``store_delete_graph(Graph)``
+| **Mode and number of proofs:**
+|    ``store_delete_graph(+nonvar)`` - ``one``
+
+
+------------
+
+.. index:: store_graph/1
+.. _rdf_store_backend_protocol/0::store_graph/1:
+
+``store_graph/1``
+^^^^^^^^^^^^^^^^^
+
+Enumerates, by backtracking, the recorded named graphs. When the argument is bound, it must be efficient and succeed at most once.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``store_graph(Graph)``
+| **Mode and number of proofs:**
+|    ``store_graph(?nonvar)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: store_bnode_in_use/1
+.. _rdf_store_backend_protocol/0::store_bnode_in_use/1:
+
+``store_bnode_in_use/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+True iff a blank node label occurs in a stored quad (as subject, object, graph name, or inside a triple term) or as a recorded graph name. May also succeed when the label does not occur (blank nodes are then renamed unnecessarily) but must not fail when it does.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``store_bnode_in_use(Label)``
+| **Mode and number of proofs:**
+|    ``store_bnode_in_use(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: store_clear/0
+.. _rdf_store_backend_protocol/0::store_clear/0:
+
+``store_clear/0``
+^^^^^^^^^^^^^^^^^
+
+Removes all quads and all recorded named graphs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``store_clear`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_store_protocol <rdf_store_protocol/0>`, :ref:`rdf_handler_protocol <rdf_handler_protocol/0>`
+

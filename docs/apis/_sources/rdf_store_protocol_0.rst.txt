@@ -1,0 +1,512 @@
+.. index:: single: rdf_store_protocol
+.. _rdf_store_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``rdf_store_protocol``
+======================
+
+Mutable RDF store protocol. A store holds a set of quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or an IRI or blank node term naming a graph (see the ``rdf_term_protocol`` protocol). A triple ``t(Subject, Predicate, Object)`` is accepted wherever a statement is expected and denotes the quad in the default graph. A store is an object, and its state is kept in the object predicates: there is no store term to thread, unlike in the ``rdf_graph_protocol`` and ``rdf_dataset_protocol`` protocols. Named graphs are first-class: a named graph can be empty and remains in the store when its last quad is removed (see the ``add_graph/1`` and ``remove_graph/1`` predicates).
+
+| **Availability:** 
+|    ``logtalk_load(rdf_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+
+   - Update view: The logical update view is assumed: the solutions of a call to the ``match/1`` predicate are not affected by updates made after the call started, which allows removing the statements being enumerated.
+   - Concurrency: The predicates that update the store are synchronized (they share a single mutex). The query predicates are not synchronized.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: add/1
+.. _rdf_store_protocol/0::add/1:
+
+``add/1``
+^^^^^^^^^
+
+Adds a triple (to the default graph) or a quad to the store, creating the named graph if necessary. Succeeds if the statement is already in the store. Blank nodes are not renamed: the same label denotes the same blank node.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``add(Statement)``
+| **Mode and number of proofs:**
+|    ``add(+compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Statement`` is not a ground term:
+|        ``instantiation_error``
+|    ``Statement`` is a ground ``t/3`` term but not a well-formed triple:
+|        ``domain_error(rdf_triple,Statement)``
+|    ``Statement`` is a ground ``q/4`` term but not a well-formed quad:
+|        ``domain_error(rdf_quad,Statement)``
+|    ``Statement`` is a ground term but not a ``t/3`` or ``q/4`` term:
+|        ``domain_error(rdf_statement,Statement)``
+
+
+------------
+
+.. index:: add_all/1
+.. _rdf_store_protocol/0::add_all/1:
+
+``add_all/1``
+^^^^^^^^^^^^^
+
+Adds a list of triples and quads to the store. The list is checked before any statement is added: the store is unchanged if an exception is thrown.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``add_all(Statements)``
+| **Mode and number of proofs:**
+|    ``add_all(+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Statements`` is a partial list or a list with an element which is not ground:
+|        ``instantiation_error``
+|    ``Statements`` is neither a partial list nor a list:
+|        ``type_error(list,Statements)``
+|    An element ``Statement`` of the ``Statements`` list is a ground ``t/3`` term but not a well-formed triple:
+|        ``domain_error(rdf_triple,Statement)``
+|    An element ``Statement`` of the ``Statements`` list is a ground ``q/4`` term but not a well-formed quad:
+|        ``domain_error(rdf_quad,Statement)``
+|    An element ``Statement`` of the ``Statements`` list is a ground term but not a ``t/3`` or ``q/4`` term:
+|        ``domain_error(rdf_statement,Statement)``
+
+
+------------
+
+.. index:: remove/1
+.. _rdf_store_protocol/0::remove/1:
+
+``remove/1``
+^^^^^^^^^^^^
+
+Removes a triple (from the default graph) or a quad from the store. Succeeds if the statement is not in the store. The named graph of a removed quad remains in the store even if it becomes empty.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove(Statement)``
+| **Mode and number of proofs:**
+|    ``remove(+compound)`` - ``one``
+
+
+------------
+
+.. index:: remove_all/1
+.. _rdf_store_protocol/0::remove_all/1:
+
+``remove_all/1``
+^^^^^^^^^^^^^^^^
+
+Removes a list of triples and quads from the store. Statements that are not in the store are ignored.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove_all(Statements)``
+| **Mode and number of proofs:**
+|    ``remove_all(+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Statements`` is a partial list:
+|        ``instantiation_error``
+|    ``Statements`` is neither a partial list nor a list:
+|        ``type_error(list,Statements)``
+
+
+------------
+
+.. index:: remove_matching/1
+.. _rdf_store_protocol/0::remove_matching/1:
+
+``remove_matching/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+Removes all the statements that unify with a triple or quad pattern where any position can be unbound. The patterns follow the ``match/1`` predicate. The removal is atomic.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove_matching(Pattern)``
+| **Mode and number of proofs:**
+|    ``remove_matching(+compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` is a variable:
+|        ``instantiation_error``
+|    ``Pattern`` is neither a variable nor a compound term:
+|        ``type_error(compound,Pattern)``
+|    ``Pattern`` is a compound term but not a ``t/3`` or ``q/4`` term:
+|        ``domain_error(rdf_statement,Pattern)``
+
+
+------------
+
+.. index:: add_graph/1
+.. _rdf_store_protocol/0::add_graph/1:
+
+``add_graph/1``
+^^^^^^^^^^^^^^^
+
+Adds a named graph, possibly empty, to the store. Succeeds if the store already has a graph with that name.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``add_graph(GraphName)``
+| **Mode and number of proofs:**
+|    ``add_graph(+nonvar)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``GraphName`` is a variable:
+|        ``instantiation_error``
+|    ``GraphName`` is not an IRI or blank node term (``default`` is not a valid name for a named graph):
+|        ``domain_error(rdf_graph_name,GraphName)``
+
+
+------------
+
+.. index:: remove_graph/1
+.. _rdf_store_protocol/0::remove_graph/1:
+
+``remove_graph/1``
+^^^^^^^^^^^^^^^^^^
+
+Removes a named graph and all its quads from the store. For the default graph, removes all its quads (the default graph is always present).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remove_graph(GraphName)``
+| **Mode and number of proofs:**
+|    ``remove_graph(+nonvar)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``GraphName`` is a variable:
+|        ``instantiation_error``
+
+
+------------
+
+.. index:: clear/0
+.. _rdf_store_protocol/0::clear/0:
+
+``clear/0``
+^^^^^^^^^^^
+
+Removes all the quads and all the named graphs from the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``clear`` - ``one``
+
+
+------------
+
+.. index:: contains/1
+.. _rdf_store_protocol/0::contains/1:
+
+``contains/1``
+^^^^^^^^^^^^^^
+
+True iff the (ground) triple or quad is in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``contains(Statement)``
+| **Mode and number of proofs:**
+|    ``contains(+compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: match/1
+.. _rdf_store_protocol/0::match/1:
+
+``match/1``
+^^^^^^^^^^^
+
+Enumerates, by backtracking, the statements in the store that unify with a triple or quad pattern where any position can be unbound. A ``t/3`` pattern only matches the default graph. For a ``q/4`` pattern, an unbound graph position ranges over the default graph (``default``) and all the named graphs. Statements are enumerated in an unspecified order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``match(Pattern)``
+| **Mode and number of proofs:**
+|    ``match(?compound)`` - ``zero_or_more_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` is a variable:
+|        ``instantiation_error``
+|    ``Pattern`` is neither a variable nor a compound term:
+|        ``type_error(compound,Pattern)``
+|    ``Pattern`` is a compound term but not a ``t/3`` or ``q/4`` term:
+|        ``domain_error(rdf_statement,Pattern)``
+
+
+------------
+
+.. index:: quads/1
+.. _rdf_store_protocol/0::quads/1:
+
+``quads/1``
+^^^^^^^^^^^
+
+Returns the list of all quads in the store sorted by the standard order of terms.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``quads(Quads)``
+| **Mode and number of proofs:**
+|    ``quads(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: triples/2
+.. _rdf_store_protocol/0::triples/2:
+
+``triples/2``
+^^^^^^^^^^^^^
+
+Returns the sorted list of triples of a graph (``default`` or a graph name). The list is empty when the graph is not in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``triples(GraphName,Triples)``
+| **Mode and number of proofs:**
+|    ``triples(+nonvar,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: graph_names/1
+.. _rdf_store_protocol/0::graph_names/1:
+
+``graph_names/1``
+^^^^^^^^^^^^^^^^^
+
+Returns the sorted list of the names of the named graphs in the store, including the empty named graphs (the default graph is not included).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``graph_names(GraphNames)``
+| **Mode and number of proofs:**
+|    ``graph_names(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: has_graph/1
+.. _rdf_store_protocol/0::has_graph/1:
+
+``has_graph/1``
+^^^^^^^^^^^^^^^
+
+True iff the store has a named graph with the given name, even if the graph is empty. The default graph is always present: the predicate is also true for ``default``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``has_graph(GraphName)``
+| **Mode and number of proofs:**
+|    ``has_graph(+nonvar)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: size/1
+.. _rdf_store_protocol/0::size/1:
+
+``size/1``
+^^^^^^^^^^
+
+Returns the total number of quads in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``size(Size)``
+| **Mode and number of proofs:**
+|    ``size(-integer)`` - ``one``
+
+
+------------
+
+.. index:: size/2
+.. _rdf_store_protocol/0::size/2:
+
+``size/2``
+^^^^^^^^^^
+
+Returns the number of quads in a graph (``default`` or a graph name). The size is zero when the graph is not in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``size(GraphName,Size)``
+| **Mode and number of proofs:**
+|    ``size(+nonvar,-integer)`` - ``one``
+
+
+------------
+
+.. index:: subjects/1
+.. _rdf_store_protocol/0::subjects/1:
+
+``subjects/1``
+^^^^^^^^^^^^^^
+
+Returns the sorted list of distinct subjects of the quads in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``subjects(Subjects)``
+| **Mode and number of proofs:**
+|    ``subjects(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: predicates/1
+.. _rdf_store_protocol/0::predicates/1:
+
+``predicates/1``
+^^^^^^^^^^^^^^^^
+
+Returns the sorted list of distinct predicates of the quads in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``predicates(Predicates)``
+| **Mode and number of proofs:**
+|    ``predicates(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: objects/1
+.. _rdf_store_protocol/0::objects/1:
+
+``objects/1``
+^^^^^^^^^^^^^
+
+Returns the sorted list of distinct objects of the quads in the store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``objects(Objects)``
+| **Mode and number of proofs:**
+|    ``objects(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: bnodes/1
+.. _rdf_store_protocol/0::bnodes/1:
+
+``bnodes/1``
+^^^^^^^^^^^^
+
+Returns the sorted list of distinct blank nodes occurring in the quads in the store (including in triple terms and as graph names) and as names of empty named graphs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bnodes(BNodes)``
+| **Mode and number of proofs:**
+|    ``bnodes(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: rdf_version/1
+.. _rdf_store_protocol/0::rdf_version/1:
+
+``rdf_version/1``
+^^^^^^^^^^^^^^^^^
+
+Returns the minimum RDF version (``'1.1'`` or ``'1.2'``) required by the quads in the store. The result is ``'1.2'`` iff the store contains a triple term or a directional language-tagged string.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``rdf_version(Version)``
+| **Mode and number of proofs:**
+|    ``rdf_version(-atom)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_term_protocol <rdf_term_protocol/0>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0>`, :ref:`rdf_handler_protocol <rdf_handler_protocol/0>`
+

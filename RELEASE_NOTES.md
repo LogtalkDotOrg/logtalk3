@@ -118,6 +118,12 @@ with unbounded integers).
 default graph plus named graphs) parameterized by the dictionary
 implementation.
 
+* ADDED: New `rdf_store` library implementing mutable RDF stores whose quads
+are kept in the dynamic predicates of the importing object, with a storage
+protocol that allows other storage options, update predicates declared
+synchronized, and a handler interface that allows the RDF parsers to stream
+documents into a store (renaming blank nodes as needed).
+
 * ADDED: New `rdf_syntax` library with the common code of the RDF syntax
 parsers and serializers (lexical grammar rules, source and sink handling,
 options, handler events, and syntax errors with line and column).

@@ -1,0 +1,370 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%  This file is part of Logtalk <https://logtalk.org/>
+%  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+%  SPDX-License-Identifier: Apache-2.0
+%
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+:- category(rdf_store_common,
+	implements((rdf_store_protocol, rdf_store_backend_protocol, rdf_handler_protocol))).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-07,
+		comment is 'Storage independent code of the mutable RDF stores: implements the ``rdf_store_protocol`` and ``rdf_handler_protocol`` protocols on top of the primitives of the ``rdf_store_backend_protocol`` protocol. This category is abstract: stores import a storage category that extends it and defines the primitives (e.g., ``rdf_store_dynamic``).',
+		remarks is [
+			'Validation' - 'The statements are checked here (using the ``rdf`` library) before being passed to the storage, which only receives ground and well-formed quads. Duplicated quads are discarded, and the named graph of a quad added to the store is created if necessary.',
+			'Synchronization' - 'All the predicates that update the store (or the state of the handler interface) are declared synchronized using a single directive, which makes them share a single mutex. They only call unsynchronized predicates, which avoids relying on reentrant mutexes. The query predicates are not synchronized.',
+			'Handler interface' - 'The ``rdf_handler_protocol`` predicates allow the parsers to stream the statements of a document into the store. Blank nodes in different documents are different blank nodes even if they have the same label: the blank nodes of a document whose label is already in use in the store are renamed by appending an underscore and a number to the label (as in the ``rdf_graph`` and ``rdf_dataset`` ``merge/3`` predicates). The statements are added when found and are not removed when a syntax error is found. One document at a time can be loaded into a store. The ``version/1``, ``base/1``, and ``prefix/2`` events are ignored.'
+		],
+		see_also is [rdf_store_protocol, rdf_store_backend_protocol, rdf_store_dynamic, rdf_handler_protocol, rdf]
+	]).
+
+	:- uses(list, [
+		length/2, member/2
+	]).
+
+	:- uses(rdf, [
+		is_bnode/1, is_iri/1, rdf_version/2 as term_rdf_version/2, well_formed_quad/1, well_formed_triple/1
+	]).
+
+	:- uses(user, [
+		atomic_list_concat/2
+	]).
+
+	:- synchronized([
+		add/1, add_all/1, remove/1, remove_all/1, remove_matching/1, add_graph/1, remove_graph/1, clear/0,
+		begin/0, statement/1, graph/1, end/0
+	]).
+
+	% blank node labels found in the document being loaded and the labels
+	% that they are mapped to (see the handler predicates)
+	:- private(bnode_map_/2).
+	:- dynamic(bnode_map_/2).
+	:- mode(bnode_map_(?atom, ?atom), zero_or_more).
+	:- info(bnode_map_/2, [
+		comment is 'Blank node labels found in the document being loaded and the labels that they are mapped to.',
+		argnames is ['DocumentLabel', 'StoreLabel']
+	]).
+
+	:- private(bnode_image_/1).
+	:- dynamic(bnode_image_/1).
+	:- mode(bnode_image_(?atom), zero_or_more).
+	:- info(bnode_image_/1, [
+		comment is 'Blank node labels that the labels of the document being loaded are mapped to.',
+		argnames is ['StoreLabel']
+	]).
+
+	% updates
+
+	add(Statement) :-
+		statement_quad(Statement, Quad),
+		insert_quad(Quad).
+
+	add_all(Statements) :-
+		context(Context),
+		type::check(list, Statements, Context),
+		statements_quads(Statements, Quads),
+		insert_quads(Quads).
+
+	remove(Statement) :-
+		(	ground(Statement),
+			lenient_quad(Statement, Quad) ->
+			delete_quad(Quad)
+		;	true
+		).
+
+	remove_all(Statements) :-
+		context(Context),
+		type::check(list, Statements, Context),
+		remove_all_(Statements).
+
+	remove_all_([]).
+	remove_all_([Statement| Statements]) :-
+		(	ground(Statement),
+			lenient_quad(Statement, Quad) ->
+			delete_quad(Quad)
+		;	true
+		),
+		remove_all_(Statements).
+
+	remove_matching(Pattern) :-
+		pattern_quad(Pattern, q(Subject, Predicate, Object, Graph)),
+		findall(q(Subject, Predicate, Object, Graph), ::store_lookup(Subject, Predicate, Object, Graph), Quads),
+		delete_quads(Quads).
+
+	add_graph(Graph) :-
+		graph_name(Graph),
+		ensure_graph(Graph).
+
+	remove_graph(Graph) :-
+		(	var(Graph) ->
+			instantiation_error
+		;	findall(q(Subject, Predicate, Object, Graph), ::store_lookup(Subject, Predicate, Object, Graph), Quads),
+			delete_quads(Quads),
+			(	::store_graph(Graph) ->
+				::store_delete_graph(Graph)
+			;	true
+			)
+		).
+
+	clear :-
+		::store_clear.
+
+	% queries
+
+	contains(Statement) :-
+		ground(Statement),
+		lenient_quad(Statement, q(Subject, Predicate, Object, Graph)),
+		::store_lookup(Subject, Predicate, Object, Graph),
+		!.
+
+	match(Pattern) :-
+		pattern_quad(Pattern, q(Subject, Predicate, Object, Graph)),
+		::store_lookup(Subject, Predicate, Object, Graph).
+
+	quads(Quads) :-
+		findall(q(Subject, Predicate, Object, Graph), ::store_lookup(Subject, Predicate, Object, Graph), Quads0),
+		sort(Quads0, Quads).
+
+	triples(Graph, Triples) :-
+		(	var(Graph) ->
+			instantiation_error
+		;	findall(t(Subject, Predicate, Object), ::store_lookup(Subject, Predicate, Object, Graph), Triples0),
+			sort(Triples0, Triples)
+		).
+
+	graph_names(Graphs) :-
+		findall(Graph, ::store_graph(Graph), Graphs0),
+		sort(Graphs0, Graphs).
+
+	has_graph(Graph) :-
+		(	var(Graph) ->
+			instantiation_error
+		;	Graph == default ->
+			true
+		;	::store_graph(Graph)
+		).
+
+	size(Size) :-
+		::store_count(Size).
+
+	size(Graph, Size) :-
+		(	var(Graph) ->
+			instantiation_error
+		;	findall(x, ::store_lookup(_, _, _, Graph), Xs),
+			length(Xs, Size)
+		).
+
+	subjects(Subjects) :-
+		findall(Subject, ::store_lookup(Subject, _, _, _), Subjects0),
+		sort(Subjects0, Subjects).
+
+	predicates(Predicates) :-
+		findall(Predicate, ::store_lookup(_, Predicate, _, _), Predicates0),
+		sort(Predicates0, Predicates).
+
+	objects(Objects) :-
+		findall(Object, ::store_lookup(_, _, Object, _), Objects0),
+		sort(Objects0, Objects).
+
+	bnodes(BNodes) :-
+		findall(
+			BNode,
+			(	(	::store_lookup(Subject, _, Object, Graph),
+					member(Term, [Subject, Object, Graph])
+				;	::store_graph(Term)
+				),
+				term_bnode(Term, BNode)
+			),
+			BNodes0
+		),
+		sort(BNodes0, BNodes).
+
+	rdf_version(Version) :-
+		(	::store_lookup(Subject, Predicate, Object, _),
+			term_rdf_version(t(Subject, Predicate, Object), '1.2') ->
+			Version = '1.2'
+		;	Version = '1.1'
+		).
+
+	% handler events
+
+	begin :-
+		clear_document_state.
+
+	statement(Statement) :-
+		statement_quad(Statement, q(Subject0, Predicate, Object0, Graph0)),
+		rename_term(Subject0, Subject),
+		rename_term(Object0, Object),
+		rename_term(Graph0, Graph),
+		insert_quad(q(Subject, Predicate, Object, Graph)).
+
+	graph(Graph0) :-
+		graph_name(Graph0),
+		rename_term(Graph0, Graph),
+		ensure_graph(Graph).
+
+	version(_).
+
+	base(_).
+
+	prefix(_, _).
+
+	end :-
+		clear_document_state.
+
+	% statement checking
+
+	% accepts triples and quads in the same way as the rdf library
+	statement_quad(Statement, Quad) :-
+		(	ground(Statement) ->
+			true
+		;	instantiation_error
+		),
+		(	Statement = t(Subject, Predicate, Object) ->
+			(	well_formed_triple(Statement) ->
+				Quad = q(Subject, Predicate, Object, default)
+			;	domain_error(rdf_triple, Statement)
+			)
+		;	Statement = q(_, _, _, _) ->
+			(	well_formed_quad(Statement) ->
+				Quad = Statement
+			;	domain_error(rdf_quad, Statement)
+			)
+		;	domain_error(rdf_statement, Statement)
+		).
+
+	statements_quads([], []).
+	statements_quads([Statement| Statements], [Quad| Quads]) :-
+		statement_quad(Statement, Quad),
+		statements_quads(Statements, Quads).
+
+	% fails instead of throwing an error for ground terms that cannot be in the store
+	lenient_quad(Statement, Quad) :-
+		(	Statement = t(Subject, Predicate, Object) ->
+			Quad = q(Subject, Predicate, Object, default)
+		;	Statement = q(_, _, _, _),
+			Quad = Statement
+		).
+
+	pattern_quad(Pattern, Quad) :-
+		(	var(Pattern) ->
+			instantiation_error
+		;	Pattern = t(Subject, Predicate, Object) ->
+			Quad = q(Subject, Predicate, Object, default)
+		;	Pattern = q(_, _, _, _) ->
+			Quad = Pattern
+		;	compound(Pattern) ->
+			domain_error(rdf_statement, Pattern)
+		;	type_error(compound, Pattern)
+		).
+
+	graph_name(Graph) :-
+		(	var(Graph) ->
+			instantiation_error
+		;	(	is_iri(Graph)
+			;	is_bnode(Graph)
+			) ->
+			true
+		;	domain_error(rdf_graph_name, Graph)
+		).
+
+	% updates calling the storage primitives; the quads are known to be ground and well-formed
+
+	insert_quads([]).
+	insert_quads([Quad| Quads]) :-
+		insert_quad(Quad),
+		insert_quads(Quads).
+
+	insert_quad(q(Subject, Predicate, Object, Graph)) :-
+		(	::store_lookup(Subject, Predicate, Object, Graph) ->
+			true
+		;	ensure_graph(Graph),
+			::store_insert(Subject, Predicate, Object, Graph)
+		).
+
+	delete_quads([]).
+	delete_quads([Quad| Quads]) :-
+		delete_quad(Quad),
+		delete_quads(Quads).
+
+	delete_quad(q(Subject, Predicate, Object, Graph)) :-
+		(	::store_lookup(Subject, Predicate, Object, Graph) ->
+			::store_delete(Subject, Predicate, Object, Graph)
+		;	true
+		).
+
+	ensure_graph(Graph) :-
+		(	Graph == default ->
+			true
+		;	::store_graph(Graph) ->
+			true
+		;	::store_insert_graph(Graph)
+		).
+
+	% blank nodes
+
+	term_bnode(bnode(Label), bnode(Label)).
+	term_bnode(triple_term(Subject, _, _), BNode) :-
+		term_bnode(Subject, BNode).
+	term_bnode(triple_term(_, _, Object), BNode) :-
+		term_bnode(Object, BNode).
+
+	clear_document_state :-
+		::retractall(bnode_map_(_, _)),
+		::retractall(bnode_image_(_)).
+
+	rename_term(Term, Renamed) :-
+		(	Term = bnode(Label0) ->
+			document_label(Label0, Label),
+			Renamed = bnode(Label)
+		;	Term = triple_term(Subject0, Predicate, Object0) ->
+			rename_term(Subject0, Subject),
+			rename_term(Object0, Object),
+			Renamed = triple_term(Subject, Predicate, Object)
+		;	Renamed = Term
+		).
+
+	document_label(Label0, Label) :-
+		(	::bnode_map_(Label0, Label1) ->
+			Label = Label1
+		;	(	label_taken(Label0) ->
+				fresh_label(Label0, 1, Label)
+			;	Label = Label0
+			),
+			::assertz(bnode_map_(Label0, Label)),
+			::assertz(bnode_image_(Label))
+		).
+
+	% fresh labels are the original labels followed by an underscore and a number
+	fresh_label(Label0, N, Label) :-
+		atomic_list_concat([Label0, '_', N], Candidate),
+		(	label_taken(Candidate) ->
+			N1 is N + 1,
+			fresh_label(Label0, N1, Label)
+		;	Label = Candidate
+		).
+
+	label_taken(Label) :-
+		(	::bnode_image_(Label) ->
+			true
+		;	::store_bnode_in_use(Label)
+		).
+
+:- end_category.

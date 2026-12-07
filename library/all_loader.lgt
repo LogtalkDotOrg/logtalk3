@@ -302,6 +302,7 @@
 		rdf(loader),
 		rdf_graph(loader),
 		rdf_dataset(loader),
+		rdf_store(loader),
 		rdf_isomorphism(loader),
 		rdf_canonicalization(loader),
 		rdf_syntax(loader),
