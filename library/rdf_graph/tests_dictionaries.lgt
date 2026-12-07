@@ -30,7 +30,8 @@
 	]).
 
 	:- uses([
-		rdf_graph(avltree) as graph
+		rdf_graph(avltree) as graph,
+		unweighted_directed_graph(avltree) as directed_graph
 	]).
 
 	:- include(tests).
@@ -49,7 +50,8 @@
 	]).
 
 	:- uses([
-		rdf_graph(rbtree) as graph
+		rdf_graph(rbtree) as graph,
+		unweighted_directed_graph(rbtree) as directed_graph
 	]).
 
 	:- include(tests).
@@ -68,7 +70,8 @@
 	]).
 
 	:- uses([
-		rdf_graph(bintree) as graph
+		rdf_graph(bintree) as graph,
+		unweighted_directed_graph(bintree) as directed_graph
 	]).
 
 	:- include(tests).
@@ -87,7 +90,8 @@
 	]).
 
 	:- uses([
-		rdf_graph(splaytree) as graph
+		rdf_graph(splaytree) as graph,
+		unweighted_directed_graph(splaytree) as directed_graph
 	]).
 
 	:- include(tests).
@@ -106,7 +110,8 @@
 	]).
 
 	:- uses([
-		rdf_graph(two3tree) as graph
+		rdf_graph(two3tree) as graph,
+		unweighted_directed_graph(two3tree) as directed_graph
 	]).
 
 	:- include(tests).

@@ -447,6 +447,146 @@
 		graph::remove(Graph0, t(iri(s3), iri(p1), triple_term(iri(s1), iri(p1), bnode(b2))), Graph),
 		graph::rdf_version(Graph, Version).
 
+	% as_directed_graph/2-3 and from_directed_graph/3 tests
+
+	test(as_directed_graph_2_01, deterministic(Edges == [])) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	% literals and triple terms are not selected by default
+	test(as_directed_graph_2_02, deterministic(Edges == [iri(s1)-iri(o1), iri(s1)-iri(o2), iri(s2)-bnode(b1), iri(s2)-iri(o1)])) :-
+		sample_graph(Graph),
+		graph::as_directed_graph(Graph, DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	test(as_directed_graph_3_01, deterministic(Edges == [iri(s1)-iri(o1), iri(s1)-iri(o2), iri(s2)-iri(o1)])) :-
+		sample_graph(Graph),
+		graph::as_directed_graph(Graph, [predicates([iri(p1)])], DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	test(as_directed_graph_3_02, deterministic(Edges == [iri(s2)-bnode(b1)])) :-
+		sample_graph(Graph),
+		graph::as_directed_graph(Graph, [predicates([iri(p3)])], DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	test(as_directed_graph_3_03, deterministic) :-
+		sample_graph(Graph),
+		graph::as_directed_graph(Graph, [predicates([])], DirectedGraph),
+		directed_graph::empty(DirectedGraph).
+
+	test(as_directed_graph_3_04, deterministic(Edges == [bnode(b1)-lang_literal(x, en), iri(s1)-iri(o1), iri(s1)-iri(o2), iri(s1)-literal('1', 'http://www.w3.org/2001/XMLSchema#integer'), iri(s2)-bnode(b1), iri(s2)-iri(o1)])) :-
+		sample_graph(Graph),
+		graph::as_directed_graph(Graph, [include_literals(true)], DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	test(as_directed_graph_3_05, deterministic(Edges == [iri(s1)-iri(o1), iri(s1)-iri(o2), iri(s2)-iri(o1)])) :-
+		sample_graph(Graph),
+		graph::as_directed_graph(Graph, [include_bnodes(false)], DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	% distinct predicates between the same subject and object are collapsed into a single edge
+	test(as_directed_graph_3_06, deterministic(Edges == [iri(s)-iri(o)])) :-
+		graph::new([t(iri(s), iri(p1), iri(o)), t(iri(s), iri(p2), iri(o))], Graph),
+		graph::as_directed_graph(Graph, DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	test(as_directed_graph_3_07, error(instantiation_error)) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, _, _).
+
+	test(as_directed_graph_3_08, error(type_error(list, foo))) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, foo, _).
+
+	test(as_directed_graph_3_09, error(instantiation_error)) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, [_], _).
+
+	test(as_directed_graph_3_10, error(type_error(compound, foo))) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, [foo], _).
+
+	test(as_directed_graph_3_11, error(domain_error(option, foo(bar)))) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, [foo(bar)], _).
+
+	test(as_directed_graph_3_12, error(domain_error(option, predicates([foo])))) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, [predicates([foo])], _).
+
+	test(as_directed_graph_3_13, error(domain_error(option, include_literals(maybe)))) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, [include_literals(maybe)], _).
+
+	test(as_directed_graph_3_14, error(domain_error(option, include_bnodes(1)))) :-
+		graph::new(Graph),
+		graph::as_directed_graph(Graph, [include_bnodes(1)], _).
+
+	% detect cycles in a class hierarchy
+	test(as_directed_graph_3_15, deterministic) :-
+		graph::new([t(iri(a), iri(sub_class_of), iri(b)), t(iri(b), iri(sub_class_of), iri(c)), t(iri(c), iri(sub_class_of), iri(a))], Graph),
+		graph::as_directed_graph(Graph, [predicates([iri(sub_class_of)])], DirectedGraph),
+		directed_graph::has_cycle(DirectedGraph).
+
+	test(as_directed_graph_3_16, deterministic(Sorted == [iri(a), iri(b), iri(c)])) :-
+		graph::new([t(iri(a), iri(sub_class_of), iri(b)), t(iri(b), iri(sub_class_of), iri(c))], Graph),
+		graph::as_directed_graph(Graph, [predicates([iri(sub_class_of)])], DirectedGraph),
+		directed_graph::topological_sort(DirectedGraph, Sorted).
+
+	% compute the transitive closure of a class hierarchy
+	test(as_directed_graph_3_17, deterministic(Reachable == [iri(a), iri(b), iri(c)])) :-
+		graph::new([t(iri(a), iri(sub_class_of), iri(b)), t(iri(b), iri(sub_class_of), iri(c))], Graph),
+		graph::as_directed_graph(Graph, [predicates([iri(sub_class_of)])], DirectedGraph),
+		directed_graph::reachable(iri(a), DirectedGraph, Reachable0),
+		sort(Reachable0, Reachable).
+
+	test(as_directed_graph_3_18, deterministic(Edges == [iri(s)-dir_lang_literal(a, en, ltr)])) :-
+		graph::new([t(iri(s), iri(p), dir_lang_literal(a, en, ltr))], Graph),
+		graph::as_directed_graph(Graph, [include_literals(true)], DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	test(as_directed_graph_3_19, deterministic(Edges == [])) :-
+		graph::new([t(iri(s), iri(p), dir_lang_literal(a, en, ltr))], Graph),
+		graph::as_directed_graph(Graph, DirectedGraph),
+		directed_graph::edges(DirectedGraph, Edges).
+
+	test(from_directed_graph_3_01, deterministic) :-
+		directed_graph::new(DirectedGraph),
+		graph::from_directed_graph(DirectedGraph, iri(p), Graph),
+		graph::empty(Graph).
+
+	test(from_directed_graph_3_02, deterministic(Triples == [t(iri(a), iri(p), iri(b)), t(iri(a), iri(p), iri(c)), t(iri(b), iri(p), iri(c))])) :-
+		directed_graph::new([], [iri(a)-iri(b), iri(a)-iri(c), iri(b)-iri(c)], DirectedGraph),
+		graph::from_directed_graph(DirectedGraph, iri(p), Graph),
+		graph::triples(Graph, Triples).
+
+	test(from_directed_graph_3_03, deterministic(Triples == [t(bnode(b), iri(p), iri(c))])) :-
+		directed_graph::new([], [bnode(b)-iri(c)], DirectedGraph),
+		graph::from_directed_graph(DirectedGraph, iri(p), Graph),
+		graph::triples(Graph, Triples).
+
+	test(from_directed_graph_3_04, error(instantiation_error)) :-
+		directed_graph::new(DirectedGraph),
+		graph::from_directed_graph(DirectedGraph, _, _).
+
+	test(from_directed_graph_3_05, error(type_error(rdf_iri, foo))) :-
+		directed_graph::new(DirectedGraph),
+		graph::from_directed_graph(DirectedGraph, foo, _).
+
+	test(from_directed_graph_3_06, error(domain_error(rdf_triple, t(literal(a, b), iri(p), iri(c))))) :-
+		directed_graph::new([], [literal(a, b)-iri(c)], DirectedGraph),
+		graph::from_directed_graph(DirectedGraph, iri(p), _).
+
+	% the projection of a graph with a single predicate is recovered by converting back
+	test(from_directed_graph_3_07, deterministic(Triples == Sorted)) :-
+		Triples0 = [t(iri(a), iri(p), iri(b)), t(iri(b), iri(p), bnode(c)), t(bnode(c), iri(p), iri(a))],
+		sort(Triples0, Sorted),
+		graph::new(Triples0, Graph0),
+		graph::as_directed_graph(Graph0, DirectedGraph),
+		graph::from_directed_graph(DirectedGraph, iri(p), Graph),
+		graph::triples(Graph, Triples).
+
 	% property-based tests using arbitrary triples
 
 	test(arbitrary_graphs_1_01, deterministic) :-

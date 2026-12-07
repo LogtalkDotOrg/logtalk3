@@ -344,6 +344,7 @@
 <li class="toctree-l4"><a class="reference internal" href="#creating-and-updating-graphs">Creating and updating graphs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#querying-graphs">Querying graphs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#set-operations">Set operations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#analyzing-graphs-as-directed-graphs">Analyzing graphs as directed graphs</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#rdf-version">RDF version</a></li>
 </ul>
 </li>
@@ -503,8 +504,8 @@ link in a web browser.</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(rdf_graph(loader)).
 </pre></div>
 </div>
-<p>The library also loads the <code class="docutils literal notranslate"><span class="pre">dictionaries</span></code>, <code class="docutils literal notranslate"><span class="pre">sets</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf</span></code>
-libraries.</p>
+<p>The library also loads the <code class="docutils literal notranslate"><span class="pre">dictionaries</span></code>, <code class="docutils literal notranslate"><span class="pre">graphs</span></code>, <code class="docutils literal notranslate"><span class="pre">options</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sets</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf</span></code> libraries.</p>
 </section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
@@ -596,6 +597,37 @@ label followed by an underscore and a number):</p>
 </pre></div>
 </div>
 </section>
+<section id="analyzing-graphs-as-directed-graphs">
+<h3>Analyzing graphs as directed graphs<a class="headerlink" href="#analyzing-graphs-as-directed-graphs" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">as_directed_graph/2-3</span></code> predicates project a graph into an
+unweighted directed graph of the <code class="docutils literal notranslate"><span class="pre">graphs</span></code> library (using the same
+dictionary object) with an edge from the subject to the object of each
+selected triple. This allows using the predicates of that library for
+analyzing the graph, e.g., detecting cycles in a class hierarchy,
+computing transitive closures, or finding connected components:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_graph<span class="o">::</span>new([
+         t(iri(a), iri(sub), iri(b)), t(iri(b), iri(sub), iri(c)),
+         t(iri(c), iri(sub), iri(a)), t(iri(a), iri(label), lang_literal(x, en))
+     ], <span class="nv">Graph</span>),
+     rdf_graph<span class="o">::</span>as_directed_graph(<span class="nv">Graph</span>, [predicates([iri(sub)])], <span class="nv">DirectedGraph</span>),
+     unweighted_directed_graph(avltree)<span class="o">::</span>has_cycle(<span class="nv">DirectedGraph</span>),
+     unweighted_directed_graph(avltree)<span class="o">::</span>edges(<span class="nv">DirectedGraph</span>, <span class="nv">Edges</span>).
+<span class="nv">Edges</span> <span class="o">=</span> [iri(a)<span class="o">-</span>iri(b), iri(b)<span class="o">-</span>iri(c), iri(c)<span class="o">-</span>iri(a)].
+</pre></div>
+</div>
+<p>The available options are <code class="docutils literal notranslate"><span class="pre">predicates(Predicates)</span></code> (a list of IRIs;
+all predicates by default), <code class="docutils literal notranslate"><span class="pre">include_literals(Boolean)</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code> by
+default), and <code class="docutils literal notranslate"><span class="pre">include_bnodes(Boolean)</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code> by default). Triples
+with a triple term as object are never selected. The
+<code class="docutils literal notranslate"><span class="pre">from_directed_graph/3</span></code> predicate converts a directed graph back into
+a graph using the given predicate IRI for all edges:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> unweighted_directed_graph(avltree)<span class="o">::</span>new([], [iri(a)<span class="o">-</span>iri(b)], <span class="nv">DirectedGraph</span>),
+     rdf_graph<span class="o">::</span>from_directed_graph(<span class="nv">DirectedGraph</span>, iri(p), <span class="nv">Graph</span>),
+     rdf_graph<span class="o">::</span>triples(<span class="nv">Graph</span>, <span class="nv">Triples</span>).
+<span class="nv">Triples</span> <span class="o">=</span> [t(iri(a), iri(p), iri(b))].
+</pre></div>
+</div>
+</section>
 <section id="rdf-version">
 <h3>RDF version<a class="headerlink" href="#rdf-version" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">rdf_version/2</span></code> predicate returns the minimum RDF version required
@@ -606,10 +638,15 @@ directional language-tagged string and <code class="docutils literal notranslate
 <section id="limitations">
 <h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>The <code class="docutils literal notranslate"><span class="pre">two3tree</span></code>, <code class="docutils literal notranslate"><span class="pre">avltree</span></code>, <code class="docutils literal notranslate"><span class="pre">rbtree</span></code>, <code class="docutils literal notranslate"><span class="pre">bintree</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">splaytree</span></code> dictionaries are supported and tested.</p></li>
-<li><p>Graph representations depend on the dictionary object. Graphs created
-using different dictionaries cannot be mixed in the same operation.</p></li>
+<li><p>The directed graph projection is lossy: edges do not carry predicates,
+so triples with the same subject and object but different predicates
+are represented by a single edge, and the selection options are the
+only way to distinguish predicates. It is meant for analysis and not
+for storage.</p></li>
+<li><p>All the <code class="docutils literal notranslate"><span class="pre">dictionaries</span></code> library dictionaries are supported and
+tested.- Graph representations depend on the dictionary object. Graphs
+created using different dictionaries cannot be mixed in the same
+operation.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">union/3</span></code>, <code class="docutils literal notranslate"><span class="pre">merge/3</span></code>, and <code class="docutils literal notranslate"><span class="pre">difference/3</span></code> predicates traverse
 and update one of the graphs triple by triple. They are not optimized
 for very large graphs.</p></li>

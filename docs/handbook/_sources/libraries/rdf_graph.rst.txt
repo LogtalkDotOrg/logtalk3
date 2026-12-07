@@ -39,8 +39,8 @@ To load this library, load its ``loader.lgt`` file:
 
    | ?- logtalk_load(rdf_graph(loader)).
 
-The library also loads the ``dictionaries``, ``sets``, and ``rdf``
-libraries.
+The library also loads the ``dictionaries``, ``graphs``, ``options``,
+``sets``, and ``rdf`` libraries.
 
 Testing
 -------
@@ -136,6 +136,41 @@ label followed by an underscore and a number):
         rdf_graph::triples(Merge, Triples).
    Triples = [t(bnode(b), iri(p), iri(o)), t(bnode(b_1), iri(p), iri(o2))].
 
+Analyzing graphs as directed graphs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The ``as_directed_graph/2-3`` predicates project a graph into an
+unweighted directed graph of the ``graphs`` library (using the same
+dictionary object) with an edge from the subject to the object of each
+selected triple. This allows using the predicates of that library for
+analyzing the graph, e.g., detecting cycles in a class hierarchy,
+computing transitive closures, or finding connected components:
+
+::
+
+   | ?- rdf_graph::new([
+            t(iri(a), iri(sub), iri(b)), t(iri(b), iri(sub), iri(c)),
+            t(iri(c), iri(sub), iri(a)), t(iri(a), iri(label), lang_literal(x, en))
+        ], Graph),
+        rdf_graph::as_directed_graph(Graph, [predicates([iri(sub)])], DirectedGraph),
+        unweighted_directed_graph(avltree)::has_cycle(DirectedGraph),
+        unweighted_directed_graph(avltree)::edges(DirectedGraph, Edges).
+   Edges = [iri(a)-iri(b), iri(b)-iri(c), iri(c)-iri(a)].
+
+The available options are ``predicates(Predicates)`` (a list of IRIs;
+all predicates by default), ``include_literals(Boolean)`` (``false`` by
+default), and ``include_bnodes(Boolean)`` (``true`` by default). Triples
+with a triple term as object are never selected. The
+``from_directed_graph/3`` predicate converts a directed graph back into
+a graph using the given predicate IRI for all edges:
+
+::
+
+   | ?- unweighted_directed_graph(avltree)::new([], [iri(a)-iri(b)], DirectedGraph),
+        rdf_graph::from_directed_graph(DirectedGraph, iri(p), Graph),
+        rdf_graph::triples(Graph, Triples).
+   Triples = [t(iri(a), iri(p), iri(b))].
+
 RDF version
 ~~~~~~~~~~~
 
@@ -146,10 +181,15 @@ directional language-tagged string and ``'1.1'`` otherwise.
 Limitations
 -----------
 
-- The ``two3tree``, ``avltree``, ``rbtree``, ``bintree``, and
-  ``splaytree`` dictionaries are supported and tested.
-- Graph representations depend on the dictionary object. Graphs created
-  using different dictionaries cannot be mixed in the same operation.
+- The directed graph projection is lossy: edges do not carry predicates,
+  so triples with the same subject and object but different predicates
+  are represented by a single edge, and the selection options are the
+  only way to distinguish predicates. It is meant for analysis and not
+  for storage.
+- All the ``dictionaries`` library dictionaries are supported and
+  tested.- Graph representations depend on the dictionary object. Graphs
+  created using different dictionaries cannot be mixed in the same
+  operation.
 - The ``union/3``, ``merge/3``, and ``difference/3`` predicates traverse
   and update one of the graphs triple by triple. They are not optimized
   for very large graphs.

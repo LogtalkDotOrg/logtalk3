@@ -1290,6 +1290,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``as_directed_graph/2``
+   -----------------------
+
+   * :ref:`rdf_graph(Dictionary) <rdf_graph/1::as_directed_graph/2>`
+
+.. only:: latex
+
+   * ``as_directed_graph/2`` - :ref:`rdf_graph(Dictionary) <rdf_graph/1::as_directed_graph/2>`
+
+.. only:: not latex
+
+   ``as_directed_graph/3``
+   -----------------------
+
+   * :ref:`rdf_graph(Dictionary) <rdf_graph/1::as_directed_graph/3>`
+
+.. only:: latex
+
+   * ``as_directed_graph/3`` - :ref:`rdf_graph(Dictionary) <rdf_graph/1::as_directed_graph/3>`
+
+.. only:: not latex
+
    ``as_heap/2``
    -------------
 
@@ -12784,6 +12806,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``frobenius_norm/2`` - :ref:`linear_algebra_protocol <linear_algebra_protocol/0::frobenius_norm/2>`
+
+.. only:: not latex
+
+   ``from_directed_graph/3``
+   -------------------------
+
+   * :ref:`rdf_graph(Dictionary) <rdf_graph/1::from_directed_graph/3>`
+
+.. only:: latex
+
+   * ``from_directed_graph/3`` - :ref:`rdf_graph(Dictionary) <rdf_graph/1::from_directed_graph/3>`
 
 .. only:: not latex
 

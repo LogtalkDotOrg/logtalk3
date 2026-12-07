@@ -26,11 +26,14 @@ Immutable RDF graph using three nested dictionary indexes. The parametric object
 
 | **Implements:**
 |    ``public`` :ref:`rdf_graph_protocol <rdf_graph_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
 | **Uses:**
 |    :ref:`list <list/0>`
 |    :ref:`rdf <rdf/0>`
 |    :ref:`set <set/0>`
 |    :ref:`type <type/0>`
+|    :ref:`unweighted_directed_graph(Dictionary) <unweighted_directed_graph/1>`
 |    :ref:`user <user/0>`
 
 | **Remarks:**
@@ -39,9 +42,10 @@ Immutable RDF graph using three nested dictionary indexes. The parametric object
    - Index selection: The ``match/2`` predicate selects the index from the ground positions of the triple pattern: ``SPO`` for patterns with a ground subject (except when only the subject and the object are ground), ``OSP`` for patterns with a ground object (except when only the predicate and the object are ground), and ``POS`` for patterns with a ground predicate. Lookups of ground positions take logarithmic time (for balanced tree dictionaries).
    - Triple order: As the dictionaries order keys by the standard order of terms, the ``triples/2``, ``subjects/2``, ``predicates/2``, and ``objects/2`` predicates return sorted lists without any extra sorting step, which makes serializing graphs in a deterministic order cheap.
    - Ground terms: Triples must be ground (dictionary keys must be ground terms) and well-formed (see the ``rdf`` library).
+   - Directed graph projection: The ``as_directed_graph/2-3`` and ``from_directed_graph/3`` predicates convert between RDF graphs and the unweighted directed graphs of the ``graphs`` library using the same dictionary object. Directed graphs cannot represent parallel edges with different labels. The projection is therefore meant for analysis (e.g., finding cycles in ``rdfs:subClassOf`` statements, computing transitive closures, or finding connected components) and not for storage.
 
 | **Inherited public predicates:**
-|     :ref:`rdf_graph_protocol/0::add/3`  :ref:`rdf_graph_protocol/0::add_all/3`  :ref:`rdf_graph_protocol/0::bnodes/2`  :ref:`rdf_graph_protocol/0::contains/2`  :ref:`rdf_graph_protocol/0::difference/3`  :ref:`rdf_graph_protocol/0::empty/1`  :ref:`rdf_graph_protocol/0::match/2`  :ref:`rdf_graph_protocol/0::merge/3`  :ref:`rdf_graph_protocol/0::new/1`  :ref:`rdf_graph_protocol/0::new/2`  :ref:`rdf_graph_protocol/0::objects/2`  :ref:`rdf_graph_protocol/0::predicates/2`  :ref:`rdf_graph_protocol/0::rdf_version/2`  :ref:`rdf_graph_protocol/0::remove/3`  :ref:`rdf_graph_protocol/0::remove_all/3`  :ref:`rdf_graph_protocol/0::size/2`  :ref:`rdf_graph_protocol/0::subjects/2`  :ref:`rdf_graph_protocol/0::triples/2`  :ref:`rdf_graph_protocol/0::union/3`  
+|     :ref:`rdf_graph_protocol/0::add/3`  :ref:`rdf_graph_protocol/0::add_all/3`  :ref:`rdf_graph_protocol/0::bnodes/2`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`rdf_graph_protocol/0::contains/2`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`rdf_graph_protocol/0::difference/3`  :ref:`rdf_graph_protocol/0::empty/1`  :ref:`rdf_graph_protocol/0::match/2`  :ref:`rdf_graph_protocol/0::merge/3`  :ref:`rdf_graph_protocol/0::new/1`  :ref:`rdf_graph_protocol/0::new/2`  :ref:`rdf_graph_protocol/0::objects/2`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_graph_protocol/0::predicates/2`  :ref:`rdf_graph_protocol/0::rdf_version/2`  :ref:`rdf_graph_protocol/0::remove/3`  :ref:`rdf_graph_protocol/0::remove_all/3`  :ref:`rdf_graph_protocol/0::size/2`  :ref:`rdf_graph_protocol/0::subjects/2`  :ref:`rdf_graph_protocol/0::triples/2`  :ref:`rdf_graph_protocol/0::union/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:
@@ -50,7 +54,82 @@ Immutable RDF graph using three nested dictionary indexes. The parametric object
 Public predicates
 -----------------
 
-(no local declarations; see entity ancestors if any)
+.. index:: as_directed_graph/2
+.. _rdf_graph/1::as_directed_graph/2:
+
+``as_directed_graph/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Projects a graph into an unweighted directed graph using the default options. Same as calling ``as_directed_graph/3`` with an empty list of options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``as_directed_graph(Graph,DirectedGraph)``
+| **Mode and number of proofs:**
+|    ``as_directed_graph(+graph,-directed_graph)`` - ``one``
+
+
+------------
+
+.. index:: as_directed_graph/3
+.. _rdf_graph/1::as_directed_graph/3:
+
+``as_directed_graph/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Projects a graph into an unweighted directed graph (a ``unweighted_directed_graph(Dictionary)`` graph) where the vertices are the subjects and objects of the selected triples and each selected triple ``t(Subject, Predicate, Object)`` is represented by an edge from ``Subject`` to ``Object``. Triples whose object is a triple term are never selected. The predicates of the triples are not represented, which means that distinct triples with the same subject and object but different predicates are represented by a single edge. The available options are ``predicates(Predicates)`` (``all`` by default or a list of IRIs; only triples with one of these predicates are selected), ``include_literals(Boolean)`` (``false`` by default; when ``false`` triples with a literal object are not selected), and ``include_bnodes(Boolean)`` (``true`` by default; when ``false`` triples with a blank node subject or object are not selected).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``as_directed_graph(Graph,Options,DirectedGraph)``
+| **Mode and number of proofs:**
+|    ``as_directed_graph(+graph,+list(compound),-directed_graph)`` - ``one``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of ``Options`` is a variable:
+|        ``instantiation_error``
+|    An element ``Option`` of ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: from_directed_graph/3
+.. _rdf_graph/1::from_directed_graph/3:
+
+``from_directed_graph/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts an unweighted directed graph into a graph by representing each edge ``Vertex1-Vertex2`` by a triple ``t(Vertex1, Predicate, Vertex2)``. The vertices must be RDF terms that are valid in the subject and object positions.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``from_directed_graph(DirectedGraph,Predicate,Graph)``
+| **Mode and number of proofs:**
+|    ``from_directed_graph(+directed_graph,+iri,-graph)`` - ``one``
+
+| **Exceptions:**
+|    ``Predicate`` is a variable:
+|        ``instantiation_error``
+|    ``Predicate`` is neither a variable nor an IRI term:
+|        ``type_error(rdf_iri,Predicate)``
+|    An edge ``Vertex1-Vertex2`` does not result in a well-formed triple:
+|        ``domain_error(rdf_triple,t(Vertex1, Predicate, Vertex2))``
+
+
+------------
 
 Protected predicates
 --------------------
@@ -69,5 +148,5 @@ Operators
 
 .. seealso::
 
-   :ref:`rdf_graph <rdf_graph/0>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0>`, :ref:`rdf <rdf/0>`
+   :ref:`rdf_graph <rdf_graph/0>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0>`, :ref:`rdf <rdf/0>`, :ref:`unweighted_directed_graph(Dictionary) <unweighted_directed_graph/1>`
 

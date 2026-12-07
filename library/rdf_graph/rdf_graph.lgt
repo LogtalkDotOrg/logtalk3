@@ -20,7 +20,8 @@
 
 
 :- object(rdf_graph(_Dictionary_),
-	implements(rdf_graph_protocol)).
+	implements(rdf_graph_protocol),
+	imports(options)).
 
 	:- info([
 		version is 1:0:0,
@@ -34,9 +35,10 @@
 			'Representation' - 'A graph is represented by a ``graph(Size, SPO, POS, OSP)`` term where the last three arguments are indexes represented by nested dictionaries: ``SPO`` maps subjects to dictionaries mapping predicates to ordered sets of objects, ``POS`` maps predicates to dictionaries mapping objects to ordered sets of subjects, and ``OSP`` maps objects to dictionaries mapping subjects to ordered sets of predicates. Graph representations should be regarded as opaque terms.',
 			'Index selection' - 'The ``match/2`` predicate selects the index from the ground positions of the triple pattern: ``SPO`` for patterns with a ground subject (except when only the subject and the object are ground), ``OSP`` for patterns with a ground object (except when only the predicate and the object are ground), and ``POS`` for patterns with a ground predicate. Lookups of ground positions take logarithmic time (for balanced tree dictionaries).',
 			'Triple order' - 'As the dictionaries order keys by the standard order of terms, the ``triples/2``, ``subjects/2``, ``predicates/2``, and ``objects/2`` predicates return sorted lists without any extra sorting step, which makes serializing graphs in a deterministic order cheap.',
-			'Ground terms' - 'Triples must be ground (dictionary keys must be ground terms) and well-formed (see the ``rdf`` library).'
+			'Ground terms' - 'Triples must be ground (dictionary keys must be ground terms) and well-formed (see the ``rdf`` library).',
+			'Directed graph projection' - 'The ``as_directed_graph/2-3`` and ``from_directed_graph/3`` predicates convert between RDF graphs and the unweighted directed graphs of the ``graphs`` library using the same dictionary object. Directed graphs cannot represent parallel edges with different labels. The projection is therefore meant for analysis (e.g., finding cycles in ``rdfs:subClassOf`` statements, computing transitive closures, or finding connected components) and not for storage.'
 		],
-		see_also is [rdf_graph, rdf_graph_protocol, rdf]
+		see_also is [rdf_graph, rdf_graph_protocol, rdf, unweighted_directed_graph(_)]
 	]).
 
 	:- uses(_Dictionary_, [
@@ -55,7 +57,11 @@
 	]).
 
 	:- uses(rdf, [
-		rdf_version/2 as term_rdf_version/2, well_formed_triple/1
+		is_iri/1, rdf_version/2 as term_rdf_version/2, well_formed_triple/1
+	]).
+
+	:- uses(unweighted_directed_graph(_Dictionary_), [
+		new/3 as directed_graph_new/3, edges/2 as directed_graph_edges/2
 	]).
 
 	:- uses(user, [
@@ -316,7 +322,7 @@
 
 	rename_term(bnode(Label), Renaming, Term) :-
 		!,
-		(	memberchk(bnode(Label)-New, Renaming) ->
+		(	member(bnode(Label)-New, Renaming) ->
 			Term = New
 		;	Term = bnode(Label)
 		).
@@ -337,6 +343,115 @@
 			Version = '1.2'
 		;	Version = '1.1'
 		).
+
+	:- public(as_directed_graph/2).
+	:- mode(as_directed_graph(+graph, -directed_graph), one).
+	:- info(as_directed_graph/2, [
+		comment is 'Projects a graph into an unweighted directed graph using the default options. Same as calling ``as_directed_graph/3`` with an empty list of options.',
+		argnames is ['Graph', 'DirectedGraph']
+	]).
+
+	:- public(as_directed_graph/3).
+	:- mode(as_directed_graph(+graph, +list(compound), -directed_graph), one).
+	:- info(as_directed_graph/3, [
+		comment is 'Projects a graph into an unweighted directed graph (a ``unweighted_directed_graph(Dictionary)`` graph) where the vertices are the subjects and objects of the selected triples and each selected triple ``t(Subject, Predicate, Object)`` is represented by an edge from ``Subject`` to ``Object``. Triples whose object is a triple term are never selected. The predicates of the triples are not represented, which means that distinct triples with the same subject and object but different predicates are represented by a single edge. The available options are ``predicates(Predicates)`` (``all`` by default or a list of IRIs; only triples with one of these predicates are selected), ``include_literals(Boolean)`` (``false`` by default; when ``false`` triples with a literal object are not selected), and ``include_bnodes(Boolean)`` (``true`` by default; when ``false`` triples with a blank node subject or object are not selected).',
+		argnames is ['Graph', 'Options', 'DirectedGraph'],
+		exceptions is [
+			'``Options`` is a variable' - instantiation_error,
+			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
+			'An element ``Option`` of ``Options`` is a variable' - instantiation_error,
+			'An element ``Option`` of ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'An element ``Option`` of ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option')
+		]
+	]).
+
+	:- public(from_directed_graph/3).
+	:- mode(from_directed_graph(+directed_graph, +iri, -graph), one).
+	:- info(from_directed_graph/3, [
+		comment is 'Converts an unweighted directed graph into a graph by representing each edge ``Vertex1-Vertex2`` by a triple ``t(Vertex1, Predicate, Vertex2)``. The vertices must be RDF terms that are valid in the subject and object positions.',
+		argnames is ['DirectedGraph', 'Predicate', 'Graph'],
+		exceptions is [
+			'``Predicate`` is a variable' - instantiation_error,
+			'``Predicate`` is neither a variable nor an IRI term' - type_error(rdf_iri, 'Predicate'),
+			'An edge ``Vertex1-Vertex2`` does not result in a well-formed triple' - domain_error(rdf_triple, 't(Vertex1, Predicate, Vertex2)')
+		]
+	]).
+
+	as_directed_graph(Graph, DirectedGraph) :-
+		as_directed_graph(Graph, [], DirectedGraph).
+
+	as_directed_graph(Graph, UserOptions, DirectedGraph) :-
+		^^check_options(UserOptions),
+		^^merge_options(UserOptions, Options),
+		^^option(predicates(Predicates), Options),
+		^^option(include_literals(IncludeLiterals), Options),
+		^^option(include_bnodes(IncludeBNodes), Options),
+		triples(Graph, Triples),
+		projection_edges(Triples, Predicates, IncludeLiterals, IncludeBNodes, Edges),
+		directed_graph_new([], Edges, DirectedGraph).
+
+	projection_edges([], _, _, _, []).
+	projection_edges([t(Subject, Predicate, Object)| Triples], Predicates, IncludeLiterals, IncludeBNodes, Edges) :-
+		(	selected_triple(Subject, Predicate, Object, Predicates, IncludeLiterals, IncludeBNodes) ->
+			Edges = [Subject-Object| Edges1]
+		;	Edges = Edges1
+		),
+		projection_edges(Triples, Predicates, IncludeLiterals, IncludeBNodes, Edges1).
+
+	selected_triple(Subject, Predicate, Object, Predicates, IncludeLiterals, IncludeBNodes) :-
+		(	Predicates == all ->
+			true
+		;	memberchk(Predicate, Predicates)
+		),
+		Object \= triple_term(_, _, _),
+		(	IncludeLiterals == true ->
+			true
+		;	\+ literal_term(Object)
+		),
+		(	IncludeBNodes == true ->
+			true
+		;	Subject \= bnode(_),
+			Object \= bnode(_)
+		).
+
+	literal_term(literal(_, _)).
+	literal_term(lang_literal(_, _)).
+	literal_term(dir_lang_literal(_, _, _)).
+
+	from_directed_graph(DirectedGraph, Predicate, Graph) :-
+		context(Context),
+		type::check(rdf_iri, Predicate, Context),
+		directed_graph_edges(DirectedGraph, Edges),
+		empty_graph(Graph0),
+		edges_to_triples(Edges, Predicate, Triples),
+		add_all(Graph0, Triples, Graph).
+
+	edges_to_triples([], _, []).
+	edges_to_triples([Subject-Object| Edges], Predicate, [t(Subject, Predicate, Object)| Triples]) :-
+		edges_to_triples(Edges, Predicate, Triples).
+
+	default_option(predicates(all)).
+	default_option(include_literals(false)).
+	default_option(include_bnodes(true)).
+
+	valid_option(predicates(Predicates)) :-
+		(	Predicates == all ->
+			true
+		;	valid_iris(Predicates)
+		).
+	valid_option(include_literals(Boolean)) :-
+		once((Boolean == true; Boolean == false)).
+	valid_option(include_bnodes(Boolean)) :-
+		once((Boolean == true; Boolean == false)).
+
+	valid_iris(Predicates) :-
+		nonvar(Predicates),
+		valid_iris_(Predicates).
+
+	valid_iris_([]).
+	valid_iris_([Predicate| Predicates]) :-
+		is_iri(Predicate),
+		valid_iris(Predicates).
 
 :- end_object.
 
