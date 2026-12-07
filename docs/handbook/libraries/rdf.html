@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="rdf_graph" href="rdf_graph.html" />
+    <link rel="next" title="rdf_canonicalization" href="rdf_canonicalization.html" />
     <link rel="prev" title="ranking_protocols" href="ranking_protocols.html" />
    
 </head>
@@ -294,6 +294,8 @@
 <li class="toctree-l2"><a class="reference internal" href="multivariate_distributions.html"><code class="docutils literal notranslate"><span class="pre">multivariate_distributions</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mutations.html"><code class="docutils literal notranslate"><span class="pre">mutations</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mutual_information_feature_selector.html"><code class="docutils literal notranslate"><span class="pre">mutual_information_feature_selector</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="n_quads.html"><code class="docutils literal notranslate"><span class="pre">n_quads</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="n_triples.html"><code class="docutils literal notranslate"><span class="pre">n_triples</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="naive_bayes_classifier.html"><code class="docutils literal notranslate"><span class="pre">naive_bayes_classifier</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="nanoid.html"><code class="docutils literal notranslate"><span class="pre">nanoid</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="nearest_centroid_classifier.html"><code class="docutils literal notranslate"><span class="pre">nearest_centroid_classifier</span></code></a></li>
@@ -351,9 +353,13 @@
 <li class="toctree-l3"><a class="reference internal" href="#standards">Standards</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_canonicalization.html"><code class="docutils literal notranslate"><span class="pre">rdf_canonicalization</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_dataset.html"><code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_graph.html"><code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_isomorphism.html"><code class="docutils literal notranslate"><span class="pre">rdf_isomorphism</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_protocols.html"><code class="docutils literal notranslate"><span class="pre">rdf_protocols</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_syntax.html"><code class="docutils literal notranslate"><span class="pre">rdf_syntax</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_tests.html"><code class="docutils literal notranslate"><span class="pre">rdf_tests</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rank_centrality.html"><code class="docutils literal notranslate"><span class="pre">rank_centrality</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="reader.html"><code class="docutils literal notranslate"><span class="pre">reader</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="recommender_protocols.html"><code class="docutils literal notranslate"><span class="pre">recommender_protocols</span></code></a></li>
@@ -412,10 +418,12 @@
 <li class="toctree-l2"><a class="reference internal" href="toon.html"><code class="docutils literal notranslate"><span class="pre">toon</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tptp.html"><code class="docutils literal notranslate"><span class="pre">tptp</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tries.html"><code class="docutils literal notranslate"><span class="pre">tries</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trig.html"><code class="docutils literal notranslate"><span class="pre">trig</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="trueskill_ranker.html"><code class="docutils literal notranslate"><span class="pre">trueskill_ranker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="truncated_svd_projection.html"><code class="docutils literal notranslate"><span class="pre">truncated_svd_projection</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tsne_projection.html"><code class="docutils literal notranslate"><span class="pre">tsne_projection</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tsv.html"><code class="docutils literal notranslate"><span class="pre">tsv</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="turtle.html"><code class="docutils literal notranslate"><span class="pre">turtle</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="typeid.html"><code class="docutils literal notranslate"><span class="pre">typeid</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="types.html"><code class="docutils literal notranslate"><span class="pre">types</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tzif.html"><code class="docutils literal notranslate"><span class="pre">tzif</span></code></a></li>
@@ -561,6 +569,22 @@ supported by the <code class="docutils literal notranslate"><span class="pre">xs
 <span class="k">false</span>.
 </pre></div>
 </div>
+<p>The <code class="docutils literal notranslate"><span class="pre">canonical_literal/2</span></code> predicate maps a well-typed literal with a
+datatype supported by the <code class="docutils literal notranslate"><span class="pre">xsd_datatypes</span></code> library to the literal with
+the canonical lexical form of the corresponding value (and fails
+otherwise):</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf<span class="o">::</span>canonical_literal(literal(<span class="s">&#39;01&#39;</span>, <span class="s">&#39;http://www.w3.org/2001/XMLSchema#integer&#39;</span>), <span class="nv">Canonical</span>).
+<span class="nv">Canonical</span> <span class="o">=</span> literal(<span class="s">&#39;1&#39;</span>, <span class="s">&#39;http://www.w3.org/2001/XMLSchema#integer&#39;</span>).
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">same_value/2</span></code> predicate compares two literals by value (using the
+<code class="docutils literal notranslate"><span class="pre">equal/4</span></code> predicate of the <code class="docutils literal notranslate"><span class="pre">xsd_datatypes</span></code> library) when they are
+well-typed literals with supported datatypes; all other literals are the
+same value only when they are the same term:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf<span class="o">::</span>same_value(literal(<span class="s">&#39;1&#39;</span>, <span class="s">&#39;http://www.w3.org/2001/XMLSchema#integer&#39;</span>), literal(<span class="s">&#39;1.0&#39;</span>, <span class="s">&#39;http://www.w3.org/2001/XMLSchema#decimal&#39;</span>)).
+<span class="k">true</span>.
+</pre></div>
+</div>
 </section>
 <section id="checking-terms-and-statements">
 <h3>Checking terms and statements<a class="headerlink" href="#checking-terms-and-statements" title="Link to this heading"></a></h3>
@@ -576,6 +600,18 @@ terms (RDF 1.2) can only be objects:</p>
 <span class="k">false</span>.
 
 | <span class="o">?-</span> rdf<span class="o">::</span>well_formed_quad(q(iri(<span class="s">&#39;http://example.org/s&#39;</span>), iri(<span class="s">&#39;http://example.org/p&#39;</span>), iri(<span class="s">&#39;http://example.org/o&#39;</span>), default)).
+<span class="k">true</span>.
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">valid_term/1</span></code>, <code class="docutils literal notranslate"><span class="pre">valid_triple/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">valid_quad/1</span></code>
+predicates also check the lexical validity of the terms (valid IRIs and
+blank node labels, well-formed lowercase language tags, and well-typed
+literals), which is useful for terms created without using the
+constructors:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf<span class="o">::</span>valid_triple(t(iri(<span class="s">&#39;http://example.org/s&#39;</span>), iri(<span class="s">&#39;http://example.org/p&#39;</span>), literal(<span class="s">&#39;abc&#39;</span>, <span class="s">&#39;http://www.w3.org/2001/XMLSchema#integer&#39;</span>))).
+<span class="k">false</span>.
+
+| <span class="o">?-</span> rdf<span class="o">::</span>valid_triple(t(iri(<span class="s">&#39;http://example.org/s&#39;</span>), iri(<span class="s">&#39;http://example.org/p&#39;</span>), literal(<span class="s">&#39;1&#39;</span>, <span class="s">&#39;http://www.w3.org/2001/XMLSchema#integer&#39;</span>))).
 <span class="k">true</span>.
 </pre></div>
 </div>
@@ -615,6 +651,13 @@ OWL 2 vocabularies:</p>
 <span class="nv">Namespace</span> <span class="o">=</span> <span class="s">&#39;http://www.w3.org/2002/07/owl#&#39;</span>.
 </pre></div>
 </div>
+<p>The <code class="docutils literal notranslate"><span class="pre">rdf_vocabulary</span></code> object also provides the container membership
+properties (<code class="docutils literal notranslate"><span class="pre">rdf:_1</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf:_2</span></code>, …) using the
+<code class="docutils literal notranslate"><span class="pre">container_membership_property/2</span></code> predicate (in both directions):</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_vocabulary<span class="o">::</span>container_membership_property(<span class="m">3</span>, <span class="nv">IRI</span>).
+<span class="nv">IRI</span> <span class="o">=</span> <span class="s">&#39;http://www.w3.org/1999/02/22-rdf-syntax-ns#_3&#39;</span>.
+</pre></div>
+</div>
 </section>
 <section id="types-and-arbitrary-terms">
 <h3>Types and arbitrary terms<a class="headerlink" href="#types-and-arbitrary-terms" title="Link to this heading"></a></h3>
@@ -638,10 +681,12 @@ and <code class="docutils literal notranslate"><span class="pre">rdf_triple_term
 <section id="limitations">
 <h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>The type-checking predicates only check the term structure. The
-lexical validity of IRIs, blank node labels, and language tags is only
-checked by the constructors. Terms created without using the
-constructors may thus contain invalid IRIs or labels.</p></li>
+<li><p>The type-checking predicates (<code class="docutils literal notranslate"><span class="pre">is_term/1</span></code>, <code class="docutils literal notranslate"><span class="pre">well_formed_triple/1</span></code>,
+etc.) only check the term structure. The lexical validity of IRIs,
+blank node labels, and language tags is checked by the constructors
+and by the <code class="docutils literal notranslate"><span class="pre">valid_term/1</span></code>, <code class="docutils literal notranslate"><span class="pre">valid_triple/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">valid_quad/1</span></code>
+predicates. Terms created without using the constructors may thus
+contain invalid IRIs or labels unless checked.</p></li>
 <li><p>IRIs must be absolute IRIs valid as per RFC 3987 (using the <code class="docutils literal notranslate"><span class="pre">iri</span></code>
 library). Relative IRIs must be resolved before creating IRI terms.</p></li>
 <li><p>Blank node labels must be valid in both the N-Triples and Turtle
@@ -655,14 +700,18 @@ other than conversion to lowercase (ASCII letters only).</p></li>
 <li><p>Lexical forms are never checked by the constructors against the
 character restrictions of any syntax. Serializers are responsible for
 escaping.</p></li>
-<li><p>Literals are compared by lexical form: <code class="docutils literal notranslate"><span class="pre">rdf</span></code> does not compare
-literals by value (e.g. <code class="docutils literal notranslate"><span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">01</span></code> are different integer
-literals).</p></li>
+<li><p>Terms (and the <code class="docutils literal notranslate"><span class="pre">compare_terms/3</span></code> predicate) compare literals by
+lexical form (e.g. <code class="docutils literal notranslate"><span class="pre">1</span></code> and <code class="docutils literal notranslate"><span class="pre">01</span></code> are different integer literals).
+Use the <code class="docutils literal notranslate"><span class="pre">same_value/2</span></code> predicate to compare literals by value, and
+the <code class="docutils literal notranslate"><span class="pre">canonical_literal/2</span></code> predicate to map literals to their
+canonical lexical form. There is no ordering of literals by value.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">compare_terms/3</span></code> predicate uses the standard order of atoms for
 IRIs, labels, lexical forms, datatypes, and language tags.</p></li>
 <li><p>The vocabulary objects list the terms of the W3C specifications but
-not the container membership properties (<code class="docutils literal notranslate"><span class="pre">rdf:_1</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf:_2</span></code>, …),
-the RDF/XML syntax terms, and the deprecated terms.</p></li>
+not the RDF/XML syntax terms and the deprecated terms. The container
+membership properties (<code class="docutils literal notranslate"><span class="pre">rdf:_1</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf:_2</span></code>, …) are only available
+using the <code class="docutils literal notranslate"><span class="pre">container_membership_property/2</span></code> predicate of the
+<code class="docutils literal notranslate"><span class="pre">rdf_vocabulary</span></code> object.</p></li>
 <li><p>The generators of arbitrary terms create IRIs and labels from a small
 range of integers and are not intended to produce large or diverse
 graphs.</p></li>
@@ -684,7 +733,7 @@ graphs.</p></li>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="ranking_protocols.html" class="btn btn-neutral float-left" title="ranking_protocols" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rdf_graph.html" class="btn btn-neutral float-right" title="rdf_graph" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rdf_canonicalization.html" class="btn btn-neutral float-right" title="rdf_canonicalization" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -1,0 +1,216 @@
+.. index:: single: rdf_serializer_common
+.. _rdf_serializer_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``rdf_serializer_common``
+=========================
+
+Common code for RDF syntax serializers: sink handling, option processing, statement validation, version selection, ordering, and writing of terms using the N-Triples syntax (also valid in Turtle and N-Quads). Serializers import this category and define the ``syntax/1``, ``normalize_statement/2``, and ``document_codes/3`` predicates.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_syntax(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Implements:**
+|    ``public`` :ref:`rdf_serializer_protocol <rdf_serializer_protocol/0>`
+| **Extends:**
+|    ``public`` :ref:`rdf_options <rdf_options/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`rdf <rdf/0>`
+|    :ref:`rdf_files <rdf_files/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+
+   - Version: The effective version is the minimum version required by the statements when the ``version/1`` option is ``auto``. Serializers announce the version of the document (using the syntax version directive) only when the ``version/1`` option explicitly selects ``'1.2'``, which means that the default output of N-Triples and N-Quads serializers is in the canonical form (which must not include a version directive).
+   - Term syntax: Literal lexical forms are written using the canonical N-Triples escapes. Literals with the ``xsd:string`` datatype are written without the datatype.
+   - Encoding: Documents written to files are encoded as UTF-8 on the backends that support selecting the encoding when opening a file. On other backends, the default encoding of the backend is used. Documents written to streams are encoded using the encoding of the stream, which is set by the application.
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_serializer_protocol/0::serialize/2`  :ref:`rdf_serializer_protocol/0::serialize/3`  :ref:`rdf_serializer_protocol/0::syntax/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: normalize_statement/2
+.. _rdf_serializer_common/0::normalize_statement/2:
+
+``normalize_statement/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts a well-formed statement into the statement form supported by the syntax. Fails if the statement is not supported.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``normalize_statement(Statement,Normalized)``
+| **Mode and number of proofs:**
+|    ``normalize_statement(+compound,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: document_codes/3
+.. _rdf_serializer_common/0::document_codes/3:
+
+``document_codes/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Generates the list of code points of a document for a list of normalized statements using the given configuration, ``config(Order, Version, Announce, Base, Prefixes, Pretty, DirectiveStyle)``, where ``Announce`` is a boolean.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``document_codes(Statements,Config,Codes)``
+| **Mode and number of proofs:**
+|    ``document_codes(+list(compound),+compound,-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: incremental/1
+.. _rdf_serializer_common/0::incremental/1:
+
+``incremental/1``
+^^^^^^^^^^^^^^^^^
+
+True iff documents are generated incrementally, in chunks of statements, for the given configuration when writing to files and streams (instead of generating the whole document as a list of code points). Serializers that support incremental generation define this predicate and the ``chunk_codes/4`` predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``incremental(Config)``
+| **Mode and number of proofs:**
+|    ``incremental(+compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: chunk_codes/4
+.. _rdf_serializer_common/0::chunk_codes/4:
+
+``chunk_codes/4``
+^^^^^^^^^^^^^^^^^
+
+Generates the list of code points for a chunk of normalized statements of an incrementally generated document. The first argument is ``first`` for the first chunk, which includes the document header (e.g. declarations), and ``rest`` for the other chunks. The first chunk can have no statements.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``chunk_codes(Position,Statements,Config,Codes)``
+| **Mode and number of proofs:**
+|    ``chunk_codes(+atom,+list(compound),+compound,-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: nt_term//1
+.. _rdf_serializer_common/0::nt_term//1:
+
+``nt_term//1``
+^^^^^^^^^^^^^^
+
+Generates the N-Triples representation of a term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``nt_term(Term)``
+| **Mode and number of proofs:**
+|    ``nt_term(+compound)`` - ``one``
+
+
+------------
+
+.. index:: nt_literal//1
+.. _rdf_serializer_common/0::nt_literal//1:
+
+``nt_literal//1``
+^^^^^^^^^^^^^^^^^
+
+Generates a quoted and escaped literal lexical form.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``nt_literal(Lexical)``
+| **Mode and number of proofs:**
+|    ``nt_literal(+atom)`` - ``one``
+
+
+------------
+
+.. index:: literal_code//1
+.. _rdf_serializer_common/0::literal_code//1:
+
+``literal_code//1``
+^^^^^^^^^^^^^^^^^^^
+
+Generates the canonical N-Triples representation of a code point of a literal lexical form (using the escape sequences).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``literal_code(Code)``
+| **Mode and number of proofs:**
+|    ``literal_code(+integer)`` - ``one``
+
+
+------------
+
+.. index:: atom_text//1
+.. _rdf_serializer_common/0::atom_text//1:
+
+``atom_text//1``
+^^^^^^^^^^^^^^^^
+
+Generates the code points of an atom.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``atom_text(Atom)``
+| **Mode and number of proofs:**
+|    ``atom_text(+atom)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

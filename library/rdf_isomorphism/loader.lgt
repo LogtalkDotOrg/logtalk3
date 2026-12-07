@@ -21,6 +21,7 @@
 
 :- initialization((
 	logtalk_load(types(loader)),
+	logtalk_load(options(loader)),
 	logtalk_load(dictionaries(loader)),
 	logtalk_load(rdf(loader)),
 	logtalk_load(rdf_isomorphism, [optimize(on)])

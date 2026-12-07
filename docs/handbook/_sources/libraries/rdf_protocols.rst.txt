@@ -106,3 +106,5 @@ The conventions specified by the protocols are:
 - Streaming parser predicates send events to a handler object
   implementing the handler protocol. Handlers can be, for example,
   mutable stores that update their state when a statement is found.
+  Parsers of syntaxes with graph blocks (e.g., TriG) also send the names
+  of the graphs (including empty ones).

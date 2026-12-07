@@ -1,0 +1,322 @@
+.. index:: single: turtle_grammar
+.. _turtle_grammar/0:
+
+.. rst-class:: right
+
+**category**
+
+``turtle_grammar``
+==================
+
+Document grammar of the Turtle parser (RDF 1.1 and RDF 1.2). The importing object must also import the ``rdf_parser_common`` category. The parser is a deterministic recursive descent parser over the list of code points of the document with one or two code points of lookahead. The grammar productions that are specific to RDF 1.2 (version directives, triple terms, reifying triples, annotations, and directional language-tagged strings) are checked against the effective version.
+
+| **Availability:** 
+|    ``logtalk_load(turtle(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf_lexical <rdf_lexical/0>`
+
+| **Remarks:**
+
+   - Parser state: The state ``s(Version, Base, Prefixes, BNodes, Out)`` is threaded through the grammar rules, where ``Version`` is the effective version (see the ``version/1`` option), ``Base`` is the current base IRI (or ``none``), ``Prefixes`` is a dictionary mapping prefixes to namespace IRIs, ``BNodes`` is the blank node scope state, and ``Out`` is the output state.
+   - Emission order: Statements are emitted as soon as their last term is parsed. For nested constructs (blank node property lists, collections, reifiers, and annotations), the statements of the nested constructs are emitted before the statement that contains them, except for the ``rdf:reifies`` statements of annotations, which are emitted right after the annotated statement.
+   - Reifiers: Reifying triples and annotations are expanded into explicit ``rdf:reifies`` statements whose object is a triple term.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: parse_turtle/4
+.. _turtle_grammar/0::parse_turtle/4:
+
+``parse_turtle/4``
+^^^^^^^^^^^^^^^^^^
+
+Parses a Turtle document using the given parser configuration and output state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_turtle(Codes,Config,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``parse_turtle(+list(integer),+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: peek//1
+.. _turtle_grammar/0::peek//1:
+
+``peek//1``
+^^^^^^^^^^^
+
+Returns the next code point without consuming it (-1 at the end of the document).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``peek(Code)``
+| **Mode and number of proofs:**
+|    ``peek(-integer)`` - ``one``
+
+
+------------
+
+.. index:: ws//0
+.. _turtle_grammar/0::ws//0:
+
+``ws//0``
+^^^^^^^^^
+
+Skips white space and comments.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``ws`` - ``one``
+
+
+------------
+
+.. index:: check_version//2
+.. _turtle_grammar/0::check_version//2:
+
+``check_version//2``
+^^^^^^^^^^^^^^^^^^^^
+
+Checks that a syntax feature is allowed by the parser version. Throws an internal syntax error when it is not.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_version(Feature,State)``
+| **Mode and number of proofs:**
+|    ``check_version(+atom,+compound)`` - ``one``
+
+
+------------
+
+.. index:: triples//3
+.. _turtle_grammar/0::triples//3:
+
+``triples//3``
+^^^^^^^^^^^^^^
+
+Parses a triples statement (a subject followed by its predicate-object list, a blank node property list, a collection, or a reifying triple) without the terminating full stop.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``triples(Config,State0,State)``
+| **Mode and number of proofs:**
+|    ``triples(+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: predicate_object_list//4
+.. _turtle_grammar/0::predicate_object_list//4:
+
+``predicate_object_list//4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parses a non-empty predicate-object list for a subject.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``predicate_object_list(Config,Subject,State0,State)``
+| **Mode and number of proofs:**
+|    ``predicate_object_list(+compound,+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: iri_term//3
+.. _turtle_grammar/0::iri_term//3:
+
+``iri_term//3``
+^^^^^^^^^^^^^^^
+
+Parses an IRI reference or a prefixed name and constructs an IRI term (reporting errors at the start of the token).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``iri_term(Config,State,Term)``
+| **Mode and number of proofs:**
+|    ``iri_term(+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: directive//3
+.. _turtle_grammar/0::directive//3:
+
+``directive//3``
+^^^^^^^^^^^^^^^^
+
+Parses a prefix, base, or version directive (in the Turtle or SPARQL styles). Fails if the next token is not a directive.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``directive(Config,State0,State)``
+| **Mode and number of proofs:**
+|    ``directive(+compound,+compound,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: keyword//1
+.. _turtle_grammar/0::keyword//1:
+
+``keyword//1``
+^^^^^^^^^^^^^^
+
+Parses a case-insensitive keyword (given as a list of uppercase code points) followed by white space, a less-than sign, or a quote.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``keyword(Word)``
+| **Mode and number of proofs:**
+|    ``keyword(+list(integer))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: bnode_node//4
+.. _turtle_grammar/0::bnode_node//4:
+
+``bnode_node//4``
+^^^^^^^^^^^^^^^^^
+
+Parses a blank node label and constructs a blank node term, updating the blank node scope state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bnode_node(Config,State0,State,Term)``
+| **Mode and number of proofs:**
+|    ``bnode_node(+compound,+compound,-compound,-compound)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+.. index:: iri_token//3
+.. _turtle_grammar/0::iri_token//3:
+
+``iri_token//3``
+^^^^^^^^^^^^^^^^
+
+Parses an IRI reference or a prefixed name and constructs an IRI term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``iri_token(Config,State,Term)``
+| **Mode and number of proofs:**
+|    ``iri_token(+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: string_object//3
+.. _turtle_grammar/0::string_object//3:
+
+``string_object//3``
+^^^^^^^^^^^^^^^^^^^^
+
+Parses a string and its optional language tag or datatype and constructs a literal term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``string_object(Config,State,Literal)``
+| **Mode and number of proofs:**
+|    ``string_object(+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: numeric_literal//2
+.. _turtle_grammar/0::numeric_literal//2:
+
+``numeric_literal//2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Parses a number and constructs a literal term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``numeric_literal(Config,Literal)``
+| **Mode and number of proofs:**
+|    ``numeric_literal(+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: boolean_literal//2
+.. _turtle_grammar/0::boolean_literal//2:
+
+``boolean_literal//2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Parses a boolean and constructs a literal term. Fails if the next token is not a boolean.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``boolean_literal(Config,Literal)``
+| **Mode and number of proofs:**
+|    ``boolean_literal(+compound,-compound)`` - ``zero_or_one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+

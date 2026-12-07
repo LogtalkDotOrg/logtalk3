@@ -29,7 +29,7 @@ RDF syntax parser protocol. Parsers read RDF documents from a source (``file(Pat
 
    - Code points: Documents are processed as sequences of Unicode code points.
    - Blank nodes: Blank node labels in documents are scoped to the document. By default, parsers rename the labeled blank nodes and generate fresh labels for anonymous blank nodes using the prefix given by the ``bnode_prefix/1`` option so that the statements of different documents can be merged without clashes.
-   - Option version(Version): Valid values are ``auto`` (default), ``'1.1'``, and ``'1.2'``. With ``auto``, the version is the one declared by the document, if any, and otherwise the parser accepts all supported constructs. With ``'1.1'``, constructs that require RDF 1.2 are syntax errors.
+   - Option version(Version): Valid values are ``auto`` (default), ``'1.1'``, ``'1.2-basic'`` (RDF 1.2 without triple terms, reifiers, and annotations), and ``'1.2'``. With ``auto``, the version is the one declared by the document, if any, and otherwise the parser accepts all supported constructs. With any other value, the version declared by the document is ignored and constructs that are not supported by the selected version are syntax errors.
    - Option base(IRI): Initial base IRI for resolving relative IRIs. By default there is no base IRI and relative IRIs are syntax errors.
    - Option bnode_prefix(Prefix): Prefix for generated and renamed blank node labels. The default is ``b``.
    - Option bnode_labels(Mode): Valid values are ``rename`` (default) and ``keep``, which uses the labels found in the document.

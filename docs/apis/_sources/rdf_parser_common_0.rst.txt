@@ -1,0 +1,410 @@
+.. index:: single: rdf_parser_common
+.. _rdf_parser_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``rdf_parser_common``
+=====================
+
+Common code for RDF syntax parsers: source handling, option processing, term construction, blank node scoping, handler events, and conversion of syntax errors. Parsers import this category and define the ``syntax/1`` and ``parse_document/4`` predicates.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_syntax(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Implements:**
+|    ``public`` :ref:`rdf_parser_protocol <rdf_parser_protocol/0>`
+| **Extends:**
+|    ``public`` :ref:`rdf_options <rdf_options/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf <rdf/0>`
+|    :ref:`rdf_files <rdf_files/0>`
+|    :ref:`reader <reader/0>`
+|    :ref:`type <type/0>`
+|    :ref:`user <user/0>`
+
+| **Remarks:**
+
+   - Parsing predicate: The ``parse_document(Codes, Config, Out0, Out)`` predicate defined by the parsers receives the list of code points of the document (without a leading byte order mark), the parser configuration (``config(Version, Base, BNodePrefix, BNodeLabels, ValidateIRIs, ValidateDatatypes)``), and the output state, which must be updated using the ``emit_*`` predicates. Syntax errors are reported by throwing ``rdf_syntax_error(Message, Rest)`` exceptions where ``Rest`` is the list of code points where the error was detected.
+   - Positions: Line and column numbers (starting at 1) are computed only when an error is found, by counting the code points consumed. A carriage return followed by a line feed counts as a single line break.
+   - Encoding: Documents read from files are decoded as UTF-8 on the backends that support selecting the encoding when opening a file. On other backends, the default encoding of the backend is used. Documents read from streams are decoded using the encoding of the stream, which is set by the application.
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_parser_protocol/0::parse/2`  :ref:`rdf_parser_protocol/0::parse/3`  :ref:`rdf_parser_protocol/0::parse_to/3`  :ref:`rdf_parser_protocol/0::syntax/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: parse_document/4
+.. _rdf_parser_common/0::parse_document/4:
+
+``parse_document/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Parses a document, given as a list of code points, sending the statements and events to the output state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_document(Codes,Config,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``parse_document(+list(integer),+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: line_oriented/0
+.. _rdf_parser_common/0::line_oriented/0:
+
+``line_oriented/0``
+^^^^^^^^^^^^^^^^^^^
+
+True iff the syntax is line-oriented: statements never span lines, which allows parsing documents read from files and streams one line at a time (in bounded memory) using the ``lines_start/3``, ``lines_chunk/4``, and ``lines_end/2`` predicates instead of the ``parse_document/4`` predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``line_oriented`` - ``zero_or_one``
+
+
+------------
+
+.. index:: lines_start/3
+.. _rdf_parser_common/0::lines_start/3:
+
+``lines_start/3``
+^^^^^^^^^^^^^^^^^
+
+Creates the initial parser state for parsing a line-oriented document one line at a time using the given parser configuration and output state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lines_start(Config,Out0,State)``
+| **Mode and number of proofs:**
+|    ``lines_start(+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: lines_chunk/4
+.. _rdf_parser_common/0::lines_chunk/4:
+
+``lines_chunk/4``
+^^^^^^^^^^^^^^^^^
+
+Parses a line of a line-oriented document (a list of code points including the line terminator, if any) updating the parser state. Throws an internal syntax error when the line is not valid.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lines_chunk(Codes,Config,State0,State)``
+| **Mode and number of proofs:**
+|    ``lines_chunk(+list(integer),+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: lines_end/2
+.. _rdf_parser_common/0::lines_end/2:
+
+``lines_end/2``
+^^^^^^^^^^^^^^^
+
+Returns the output state from the parser state at the end of a line-oriented document.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lines_end(State,Out)``
+| **Mode and number of proofs:**
+|    ``lines_end(+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: emit_statement/3
+.. _rdf_parser_common/0::emit_statement/3:
+
+``emit_statement/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Collects a statement or sends it to the handler object (depending on the output state).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``emit_statement(Statement,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``emit_statement(+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: emit_version/3
+.. _rdf_parser_common/0::emit_version/3:
+
+``emit_version/3``
+^^^^^^^^^^^^^^^^^^
+
+Sends a declared version event to the handler object, if any.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``emit_version(Version,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``emit_version(+atom,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: emit_base/3
+.. _rdf_parser_common/0::emit_base/3:
+
+``emit_base/3``
+^^^^^^^^^^^^^^^
+
+Sends a base IRI declaration event to the handler object, if any.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``emit_base(IRI,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``emit_base(+atom,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: emit_prefix/4
+.. _rdf_parser_common/0::emit_prefix/4:
+
+``emit_prefix/4``
+^^^^^^^^^^^^^^^^^
+
+Sends a prefix declaration event to the handler object, if any.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``emit_prefix(Prefix,Namespace,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``emit_prefix(+atom,+atom,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: make_iri/5
+.. _rdf_parser_common/0::make_iri/5:
+
+``make_iri/5``
+^^^^^^^^^^^^^^
+
+Constructs an IRI term (validating it unless disabled by the parser configuration). Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the IRI is invalid.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``make_iri(IRI,Config,Term,Rest0,Rest)``
+| **Mode and number of proofs:**
+|    ``make_iri(+atom,+compound,-compound,+list(integer),-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: make_literal/6
+.. _rdf_parser_common/0::make_literal/6:
+
+``make_literal/6``
+^^^^^^^^^^^^^^^^^^
+
+Constructs a typed literal term (checking it is well-typed if enabled by the parser configuration). Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the literal is invalid.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``make_literal(Lexical,Datatype,Config,Term,Rest0,Rest)``
+| **Mode and number of proofs:**
+|    ``make_literal(+atom,+atom,+compound,-compound,+list(integer),-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: make_lang_literal/6
+.. _rdf_parser_common/0::make_lang_literal/6:
+
+``make_lang_literal/6``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Constructs a language-tagged literal term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the language tag is invalid.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``make_lang_literal(Lexical,Tag,Config,Term,Rest0,Rest)``
+| **Mode and number of proofs:**
+|    ``make_lang_literal(+atom,+atom,+compound,-compound,+list(integer),-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: make_dir_lang_literal/7
+.. _rdf_parser_common/0::make_dir_lang_literal/7:
+
+``make_dir_lang_literal/7``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Constructs a directional language-tagged literal term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the language tag or the direction is invalid.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``make_dir_lang_literal(Lexical,Tag,Direction,Config,Term,Rest0,Rest)``
+| **Mode and number of proofs:**
+|    ``make_dir_lang_literal(+atom,+atom,+atom,+compound,-compound,+list(integer),-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: make_triple_term/6
+.. _rdf_parser_common/0::make_triple_term/6:
+
+``make_triple_term/6``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Constructs a triple term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the triple is not well-formed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``make_triple_term(Subject,Predicate,Object,Term,Rest0,Rest)``
+| **Mode and number of proofs:**
+|    ``make_triple_term(+compound,+compound,+compound,-compound,+list(integer),-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: labeled_bnode/5
+.. _rdf_parser_common/0::labeled_bnode/5:
+
+``labeled_bnode/5``
+^^^^^^^^^^^^^^^^^^^
+
+Maps a blank node label in the document to a blank node term, updating the blank node scope state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``labeled_bnode(Label,Config,State0,State,Term)``
+| **Mode and number of proofs:**
+|    ``labeled_bnode(+atom,+compound,+compound,-compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: fresh_bnode/4
+.. _rdf_parser_common/0::fresh_bnode/4:
+
+``fresh_bnode/4``
+^^^^^^^^^^^^^^^^^
+
+Generates a fresh blank node term, updating the blank node scope state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``fresh_bnode(Config,State0,State,Term)``
+| **Mode and number of proofs:**
+|    ``fresh_bnode(+compound,+compound,-compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: token//1
+.. _rdf_parser_common/0::token//1:
+
+``token//1``
+^^^^^^^^^^^^
+
+Parses a token. A syntax error thrown while parsing the token is reported at the start of the token.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``token(NonTerminal)``
+| **Meta-predicate template:**
+|    ``token(0)``
+| **Mode and number of proofs:**
+|    ``token(+callable)`` - ``one``
+
+
+------------
+
+.. index:: new_bnode_state/1
+.. _rdf_parser_common/0::new_bnode_state/1:
+
+``new_bnode_state/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+Creates a new blank node scope state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``new_bnode_state(State)``
+| **Mode and number of proofs:**
+|    ``new_bnode_state(-compound)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

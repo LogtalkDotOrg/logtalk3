@@ -1,0 +1,392 @@
+.. index:: single: rdf_lexical
+.. _rdf_lexical/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_lexical``
+===============
+
+Lexical grammar rules shared by the N-Triples, N-Quads, and Turtle parsers. The rules process lists of Unicode code points and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the list of code points where the error was found, which is converted by the ``rdf_parser_common`` category into a syntax error with line and column.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_syntax(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+
+   - Escape sequences: Numeric escape sequences (``\uXXXX`` and ``\UXXXXXXXX``) that denote surrogates or code points above U+10FFFF are errors.
+   - Blank node labels: Trailing full stops are not part of blank node labels.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: bad//1
+.. _rdf_lexical/0::bad//1:
+
+``bad//1``
+^^^^^^^^^^
+
+Throws a syntax error with the given message at the current position.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bad(Message)``
+| **Mode and number of proofs:**
+|    ``bad(+atom)`` - ``one``
+
+
+------------
+
+.. index:: hspaces//0
+.. _rdf_lexical/0::hspaces//0:
+
+``hspaces//0``
+^^^^^^^^^^^^^^
+
+Skips spaces and tabs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``hspaces`` - ``one``
+
+
+------------
+
+.. index:: skip_comment//0
+.. _rdf_lexical/0::skip_comment//0:
+
+``skip_comment//0``
+^^^^^^^^^^^^^^^^^^^
+
+Skips a comment (a number sign and the following code points up to but not including the end of the line).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``skip_comment`` - ``one``
+
+
+------------
+
+.. index:: skip_to_eol//0
+.. _rdf_lexical/0::skip_to_eol//0:
+
+``skip_to_eol//0``
+^^^^^^^^^^^^^^^^^^
+
+Skips code points up to but not including the end of the line.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``skip_to_eol`` - ``one``
+
+
+------------
+
+.. index:: iriref//1
+.. _rdf_lexical/0::iriref//1:
+
+``iriref//1``
+^^^^^^^^^^^^^
+
+Parses an IRI reference between angle brackets (resolving the numeric escape sequences).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``iriref(IRI)``
+| **Mode and number of proofs:**
+|    ``iriref(-atom)`` - ``one``
+
+
+------------
+
+.. index:: string_literal//2
+.. _rdf_lexical/0::string_literal//2:
+
+``string_literal//2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Parses the rest of a single-line string literal (after the opening quote) delimited by the given quote code point, resolving the escape sequences.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``string_literal(Quote,String)``
+| **Mode and number of proofs:**
+|    ``string_literal(+integer,-atom)`` - ``one``
+
+
+------------
+
+.. index:: long_string_literal//2
+.. _rdf_lexical/0::long_string_literal//2:
+
+``long_string_literal//2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parses the rest of a long string literal (after the three opening quotes) delimited by the given quote code point repeated three times, resolving the escape sequences.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``long_string_literal(Quote,String)``
+| **Mode and number of proofs:**
+|    ``long_string_literal(+integer,-atom)`` - ``one``
+
+
+------------
+
+.. index:: blank_node_label//1
+.. _rdf_lexical/0::blank_node_label//1:
+
+``blank_node_label//1``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Parses a blank node label (including the underscore and colon prefix) returning the label without the prefix.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``blank_node_label(Label)``
+| **Mode and number of proofs:**
+|    ``blank_node_label(-atom)`` - ``one``
+
+
+------------
+
+.. index:: lang_dir//2
+.. _rdf_lexical/0::lang_dir//2:
+
+``lang_dir//2``
+^^^^^^^^^^^^^^^
+
+Parses a language tag with an optional initial text direction (including the at sign prefix) returning the language tag (in the original case) and the direction (``none`` when absent).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lang_dir(Tag,Direction)``
+| **Mode and number of proofs:**
+|    ``lang_dir(-atom,-atom)`` - ``one``
+
+
+------------
+
+.. index:: escape//1
+.. _rdf_lexical/0::escape//1:
+
+``escape//1``
+^^^^^^^^^^^^^
+
+Parses an escape sequence in a string (after the reverse solidus) returning the code point.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``escape(Code)``
+| **Mode and number of proofs:**
+|    ``escape(-integer)`` - ``one``
+
+
+------------
+
+.. index:: name_run//1
+.. _rdf_lexical/0::name_run//1:
+
+``name_run//1``
+^^^^^^^^^^^^^^^
+
+Parses a possibly empty sequence of code points that can occur in names (including full stops).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``name_run(Codes)``
+| **Mode and number of proofs:**
+|    ``name_run(-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: push_back//1
+.. _rdf_lexical/0::push_back//1:
+
+``push_back//1``
+^^^^^^^^^^^^^^^^
+
+Pushes code points back to the beginning of the remaining input.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``push_back(Codes)``
+| **Mode and number of proofs:**
+|    ``push_back(+list(integer))`` - ``one``
+
+
+------------
+
+.. index:: pn_chars_base/1
+.. _rdf_lexical/0::pn_chars_base/1:
+
+``pn_chars_base/1``
+^^^^^^^^^^^^^^^^^^^
+
+True iff the code point matches the ``PN_CHARS_BASE`` production of the Turtle grammar.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pn_chars_base(Code)``
+| **Mode and number of proofs:**
+|    ``pn_chars_base(+integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: pn_chars_u/1
+.. _rdf_lexical/0::pn_chars_u/1:
+
+``pn_chars_u/1``
+^^^^^^^^^^^^^^^^
+
+True iff the code point matches the ``PN_CHARS_U`` production of the Turtle grammar.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pn_chars_u(Code)``
+| **Mode and number of proofs:**
+|    ``pn_chars_u(+integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: pn_chars/1
+.. _rdf_lexical/0::pn_chars/1:
+
+``pn_chars/1``
+^^^^^^^^^^^^^^
+
+True iff the code point matches the ``PN_CHARS`` production of the Turtle grammar.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pn_chars(Code)``
+| **Mode and number of proofs:**
+|    ``pn_chars(+integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: hex_value/2
+.. _rdf_lexical/0::hex_value/2:
+
+``hex_value/2``
+^^^^^^^^^^^^^^^
+
+Value of a hexadecimal digit code point.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``hex_value(Code,Value)``
+| **Mode and number of proofs:**
+|    ``hex_value(+integer,-integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: alpha/1
+.. _rdf_lexical/0::alpha/1:
+
+``alpha/1``
+^^^^^^^^^^^
+
+True iff the code point is an ASCII letter.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``alpha(Code)``
+| **Mode and number of proofs:**
+|    ``alpha(+integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: digit/1
+.. _rdf_lexical/0::digit/1:
+
+``digit/1``
+^^^^^^^^^^^
+
+True iff the code point is an ASCII digit.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``digit(Code)``
+| **Mode and number of proofs:**
+|    ``digit(+integer)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

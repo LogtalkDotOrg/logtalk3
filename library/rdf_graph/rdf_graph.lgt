@@ -332,9 +332,25 @@
 		rename_term(Object0, Renaming, Object).
 	rename_term(Term, _, Term).
 
+	% the cost is proportional to the size of the smaller graph
 	difference(Graph1, Graph2, Difference) :-
-		triples(Graph2, Triples),
-		remove_all(Graph1, Triples, Difference).
+		size(Graph1, Size1),
+		size(Graph2, Size2),
+		(	Size1 =< Size2 ->
+			triples(Graph1, Triples),
+			not_contained(Triples, Graph2, Kept),
+			new(Kept, Difference)
+		;	triples(Graph2, Triples),
+			remove_all(Graph1, Triples, Difference)
+		).
+
+	not_contained([], _, []).
+	not_contained([Triple| Triples], Graph, Kept) :-
+		(	contains(Graph, Triple) ->
+			Kept = Kept1
+		;	Kept = [Triple| Kept1]
+		),
+		not_contained(Triples, Graph, Kept1).
 
 	rdf_version(Graph, Version) :-
 		objects(Graph, Objects),
@@ -352,16 +368,15 @@
 	]).
 
 	:- public(as_directed_graph/3).
-	:- mode(as_directed_graph(+graph, +list(compound), -directed_graph), one).
+	:- mode(as_directed_graph(+graph, -directed_graph, +list(compound)), one).
 	:- info(as_directed_graph/3, [
 		comment is 'Projects a graph into an unweighted directed graph (a ``unweighted_directed_graph(Dictionary)`` graph) where the vertices are the subjects and objects of the selected triples and each selected triple ``t(Subject, Predicate, Object)`` is represented by an edge from ``Subject`` to ``Object``. Triples whose object is a triple term are never selected. The predicates of the triples are not represented, which means that distinct triples with the same subject and object but different predicates are represented by a single edge. The available options are ``predicates(Predicates)`` (``all`` by default or a list of IRIs; only triples with one of these predicates are selected), ``include_literals(Boolean)`` (``false`` by default; when ``false`` triples with a literal object are not selected), and ``include_bnodes(Boolean)`` (``true`` by default; when ``false`` triples with a blank node subject or object are not selected).',
-		argnames is ['Graph', 'Options', 'DirectedGraph'],
+		argnames is ['Graph', 'DirectedGraph', 'Options'],
 		exceptions is [
-			'``Options`` is a variable' - instantiation_error,
-			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
-			'An element ``Option`` of ``Options`` is a variable' - instantiation_error,
-			'An element ``Option`` of ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
-			'An element ``Option`` of ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option')
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option')
 		]
 	]).
 
@@ -378,9 +393,9 @@
 	]).
 
 	as_directed_graph(Graph, DirectedGraph) :-
-		as_directed_graph(Graph, [], DirectedGraph).
+		as_directed_graph(Graph, DirectedGraph, []).
 
-	as_directed_graph(Graph, UserOptions, DirectedGraph) :-
+	as_directed_graph(Graph, DirectedGraph, UserOptions) :-
 		^^check_options(UserOptions),
 		^^merge_options(UserOptions, Options),
 		^^option(predicates(Predicates), Options),

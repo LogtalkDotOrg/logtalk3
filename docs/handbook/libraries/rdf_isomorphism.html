@@ -294,6 +294,8 @@
 <li class="toctree-l2"><a class="reference internal" href="multivariate_distributions.html"><code class="docutils literal notranslate"><span class="pre">multivariate_distributions</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mutations.html"><code class="docutils literal notranslate"><span class="pre">mutations</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mutual_information_feature_selector.html"><code class="docutils literal notranslate"><span class="pre">mutual_information_feature_selector</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="n_quads.html"><code class="docutils literal notranslate"><span class="pre">n_quads</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="n_triples.html"><code class="docutils literal notranslate"><span class="pre">n_triples</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="naive_bayes_classifier.html"><code class="docutils literal notranslate"><span class="pre">naive_bayes_classifier</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="nanoid.html"><code class="docutils literal notranslate"><span class="pre">nanoid</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="nearest_centroid_classifier.html"><code class="docutils literal notranslate"><span class="pre">nearest_centroid_classifier</span></code></a></li>
@@ -335,6 +337,8 @@
 <li class="toctree-l2"><a class="reference internal" href="ranked_pairs.html"><code class="docutils literal notranslate"><span class="pre">ranked_pairs</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="ranking_protocols.html"><code class="docutils literal notranslate"><span class="pre">ranking_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf.html"><code class="docutils literal notranslate"><span class="pre">rdf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_canonicalization.html"><code class="docutils literal notranslate"><span class="pre">rdf_canonicalization</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_dataset.html"><code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_graph.html"><code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code></a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">rdf_isomorphism</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#api-documentation">API documentation</a></li>
@@ -345,13 +349,17 @@
 <li class="toctree-l4"><a class="reference internal" href="#checking-isomorphism">Checking isomorphism</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#getting-the-blank-node-bijection">Getting the blank node bijection</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#using-graph-stores">Using graph stores</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#comparing-literals-by-value">Comparing literals by value</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#invalid-statements">Invalid statements</a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="#notes">Notes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_protocols.html"><code class="docutils literal notranslate"><span class="pre">rdf_protocols</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_syntax.html"><code class="docutils literal notranslate"><span class="pre">rdf_syntax</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_tests.html"><code class="docutils literal notranslate"><span class="pre">rdf_tests</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rank_centrality.html"><code class="docutils literal notranslate"><span class="pre">rank_centrality</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="reader.html"><code class="docutils literal notranslate"><span class="pre">reader</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="recommender_protocols.html"><code class="docutils literal notranslate"><span class="pre">recommender_protocols</span></code></a></li>
@@ -410,10 +418,12 @@
 <li class="toctree-l2"><a class="reference internal" href="toon.html"><code class="docutils literal notranslate"><span class="pre">toon</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tptp.html"><code class="docutils literal notranslate"><span class="pre">tptp</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tries.html"><code class="docutils literal notranslate"><span class="pre">tries</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trig.html"><code class="docutils literal notranslate"><span class="pre">trig</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="trueskill_ranker.html"><code class="docutils literal notranslate"><span class="pre">trueskill_ranker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="truncated_svd_projection.html"><code class="docutils literal notranslate"><span class="pre">truncated_svd_projection</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tsne_projection.html"><code class="docutils literal notranslate"><span class="pre">tsne_projection</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tsv.html"><code class="docutils literal notranslate"><span class="pre">tsv</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="turtle.html"><code class="docutils literal notranslate"><span class="pre">turtle</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="typeid.html"><code class="docutils literal notranslate"><span class="pre">typeid</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="types.html"><code class="docutils literal notranslate"><span class="pre">types</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tzif.html"><code class="docutils literal notranslate"><span class="pre">tzif</span></code></a></li>
@@ -486,7 +496,9 @@ represented by lists of triples (<code class="docutils literal notranslate"><spa
 datasets by lists of quads (<code class="docutils literal notranslate"><span class="pre">q(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code>),
 as returned by the <code class="docutils literal notranslate"><span class="pre">triples/2</span></code> and <code class="docutils literal notranslate"><span class="pre">quads/2</span></code> predicates of the RDF
 graph and dataset stores. Statements are handled as sets: the order of
-the statements and duplicated statements are irrelevant.</p>
+the statements and duplicated statements are irrelevant. The
+<code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code> library provides predicates that compare datasets
+(including the empty named graphs) using this library.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the
@@ -576,6 +588,26 @@ statements:</p>
 </pre></div>
 </div>
 </section>
+<section id="comparing-literals-by-value">
+<h3>Comparing literals by value<a class="headerlink" href="#comparing-literals-by-value" title="Link to this heading"></a></h3>
+<p>By default, literals are compared as terms, which means that literals
+with the same value but different lexical forms are different. With the
+<code class="docutils literal notranslate"><span class="pre">normalize_literals(true)</span></code> option, typed literals with datatypes
+supported by the <code class="docutils literal notranslate"><span class="pre">xsd_datatypes</span></code> library are mapped to the literal
+with the canonical lexical form (using the <code class="docutils literal notranslate"><span class="pre">canonical_literal/2</span></code>
+predicate of the <code class="docutils literal notranslate"><span class="pre">rdf</span></code> library) before comparing:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_isomorphism<span class="o">::</span>isomorphic(
+         [t(iri(s), iri(p), literal(<span class="s">&#39;01&#39;</span>, <span class="s">&#39;http://www.w3.org/2001/XMLSchema#integer&#39;</span>))],
+         [t(iri(s), iri(p), literal(<span class="s">&#39;1&#39;</span>, <span class="s">&#39;http://www.w3.org/2001/XMLSchema#integer&#39;</span>))],
+         [normalize_literals(<span class="k">true</span>)]
+     ).
+<span class="k">true</span>.
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">isomorphic/3</span></code> and <code class="docutils literal notranslate"><span class="pre">isomorphism/4</span></code> predicates accept this
+option. Literals that are ill-typed or have other datatypes are compared
+as they are.</p>
+</section>
 <section id="invalid-statements">
 <h3>Invalid statements<a class="headerlink" href="#invalid-statements" title="Link to this heading"></a></h3>
 <p>The statements must be ground and well-formed triples or quads.
@@ -586,22 +618,30 @@ Otherwise an exception is thrown:</p>
 </div>
 </section>
 </section>
+<section id="notes">
+<h2>Notes<a class="headerlink" href="#notes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The color refinement plus individualization search is exponential in
+the worst case, as the graph isomorphism problem is not known to be
+solvable in polynomial time. This case only happens for graphs with
+large classes of blank nodes that cannot be distinguished by their
+neighborhoods (e.g., highly regular graphs with many blank nodes),
+which is not typical of real-world RDF data. The common cases (blank
+nodes distinguished by their neighbors, or with few and small
+symmetric classes) are handled without backtracking.</p></li>
+</ul>
+</section>
 <section id="limitations">
 <h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>The statements are compared as terms: this library does not check the
-lexical validity of the terms (see the <code class="docutils literal notranslate"><span class="pre">rdf</span></code> library) and does not
-normalize literals. Two literals with the same value but different
-lexical forms are different terms.</p></li>
-<li><p>The color refinement plus individualization search is exponential in
-the worst case. This case only happens for graphs with large classes
-of blank nodes that cannot be distinguished by their neighborhoods
-(e.g., highly regular graphs with many blank nodes), which is not
-typical of real-world RDF data. The common cases (blank nodes
-distinguished by their neighbors, or with few and small symmetric
-classes) are handled without backtracking.</p></li>
-<li><p>No canonical labeling is computed. The RDFC-1.0 canonicalization
-algorithm is not implemented.</p></li>
+<li><p>The statements are compared as terms by default: this library does not
+check the lexical validity of the terms (see the <code class="docutils literal notranslate"><span class="pre">rdf</span></code> library). Two
+literals with the same value but different lexical forms are different
+terms unless the <code class="docutils literal notranslate"><span class="pre">normalize_literals(true)</span></code> option is used (which
+only handles the datatypes supported by the <code class="docutils literal notranslate"><span class="pre">xsd_datatypes</span></code>
+library).</p></li>
+<li><p>No canonical labeling is computed. See the <code class="docutils literal notranslate"><span class="pre">rdf_canonicalization</span></code>
+library for the RDFC-1.0 canonicalization algorithm.</p></li>
 <li><p>The two sets of statements are fully loaded in memory and the sets of
 statements are sorted as lists, which makes the library unsuitable for
 streaming comparison of very large graphs.</p></li>

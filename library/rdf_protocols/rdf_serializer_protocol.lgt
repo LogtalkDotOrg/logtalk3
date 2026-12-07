@@ -25,13 +25,14 @@
 		version is 1:0:0,
 		author is 'Paulo Moura',
 		date is 2026-12-06,
-		comment is 'RDF syntax serializer protocol. Serializers write lists of statements to a sink (``file(Path)``, ``stream(Stream)``, ``codes(List)``, ``chars(List)``, or ``atom(Atom)``, as in the ``json`` library). Statements are triples ``t(Subject, Predicate, Object)`` for syntaxes without named graphs and quads ``q(Subject, Predicate, Object, Graph)`` for syntaxes with named graphs (see the ``rdf_term_protocol`` protocol). Serializers that do not support named graphs fail for quads with a graph other than ``default``.',
+		comment is 'RDF syntax serializer protocol. Serializers write lists of statements to a sink (``file(Path)``, ``stream(Stream)``, ``codes(List)``, ``chars(List)``, or ``atom(Atom)``, as in the ``json`` library). Statements are triples ``t(Subject, Predicate, Object)`` for syntaxes without named graphs and quads ``q(Subject, Predicate, Object, Graph)`` for syntaxes with named graphs (see the ``rdf_term_protocol`` protocol). Serializers that do not support named graphs throw a domain error for quads with a graph other than ``default``.',
 		remarks is [
 			'Option order(Order)' - 'Valid values are ``insertion`` (default), which writes the statements in the given order, and ``sorted``, which writes them sorted in a deterministic way independent of the input order.',
-			'Option version(Version)' - 'Valid values are ``auto`` (default; uses ``''1.1''`` unless a statement requires ``''1.2''``), ``''1.1''``, and ``''1.2''``. It is an error to select ``''1.1''`` for statements that require ``''1.2''``.',
+			'Option version(Version)' - 'Valid values are ``auto`` (default; uses ``''1.1''`` unless a statement requires ``''1.2''``), ``''1.1''``, and ``''1.2''``. It is an error to select ``''1.1''`` for statements that require ``''1.2''``. The version is announced in the document (using the syntax version directive) only when ``''1.2''`` is selected.',
 			'Option base(IRI)' - 'For syntaxes that support base IRIs, relativize IRIs against the base IRI and write a base declaration.',
 			'Option prefixes(Pairs)' - 'For syntaxes that support prefixes, a list of ``Prefix-Namespace`` pairs used to abbreviate IRIs. By default IRIs are written in full.',
-			'Option pretty(Boolean)' - 'For syntaxes that support abbreviations, write grouped and abbreviated statements. The default is ``false``.'
+			'Option pretty(Boolean)' - 'For syntaxes that support abbreviations, write grouped and abbreviated statements. The default is ``false``.',
+			'Option directive_style(Style)' - 'For syntaxes that support both the Turtle-style and the SPARQL-style prefix and base declarations, select the style: ``turtle`` (default; ``@prefix`` and ``@base`` declarations ending with a full stop), ``sparql`` (``PREFIX`` and ``BASE`` declarations), or ``none`` (no declarations are written but the prefixes and base IRI are still used to abbreviate IRIs, which is useful when embedding the output in a document that declares them).'
 		],
 		see_also is [rdf_parser_protocol, rdf_term_protocol]
 	]).

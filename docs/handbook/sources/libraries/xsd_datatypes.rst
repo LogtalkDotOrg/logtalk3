@@ -61,6 +61,8 @@ derivation hierarchy.
 
 - Strings: ``string``, ``normalizedString``, ``token``, ``language``,
   and ``anyURI``
+- XML names: ``Name``, ``NCName``, ``NMTOKEN``, ``ID``, ``IDREF``, and
+  ``ENTITY``
 - Booleans: ``boolean``
 - Decimals and integers: ``decimal``, ``integer``,
   ``nonPositiveInteger``, ``negativeInteger``, ``long``, ``int``,
@@ -141,7 +143,10 @@ The following table summarizes the value representation:
 +==================================+================================================================+
 | ``string``,                      | text (same representation as the lexical form)                 |
 | ``normalizedString``, ``token``, |                                                                |
-| ``language``, ``anyURI``         |                                                                |
+| ``language``, ``Name``,          |                                                                |
+| ``NCName``, ``NMTOKEN``, ``ID``, |                                                                |
+| ``IDREF``, ``ENTITY``,           |                                                                |
+| ``anyURI``                       |                                                                |
 +----------------------------------+----------------------------------------------------------------+
 | ``boolean``                      | ``true`` or ``false``                                          |
 +----------------------------------+----------------------------------------------------------------+
@@ -208,6 +213,50 @@ lexical form of its value:
 The ``lexical/3`` predicate only accepts normalized values (i.e. the
 values returned by ``value/3``) and fails otherwise.
 
+Comparing values
+~~~~~~~~~~~~~~~~
+
+The ``compare/5`` and ``equal/4`` predicates compare the values denoted
+by two lexical forms in the value space (instead of comparing the
+lexical forms or the identity of the values):
+
+::
+
+   | ?- xsd_datatypes(atom)::equal(integer, '01', decimal, '1.00').
+   true.
+
+   | ?- xsd_datatypes(atom)::compare(Order, dateTime, '2020-01-01T00:00:00Z', dateTime, '2019-12-31T19:00:00-05:00').
+   Order = (=).
+
+   | ?- xsd_datatypes(atom)::compare(Order, double, '-INF', decimal, '0.5').
+   Order = (<).
+
+The predicates fail for lexical forms that are not in the lexical space
+of the datatype, for datatypes with different (incomparable) value
+spaces, and for values that cannot be compared: the ``nan`` value, date
+and time values with and without timezone whose order depends on the
+unspecified timezone (using the XSD 1.1 14-hour rule), and ``duration``
+values whose months and seconds are ordered differently:
+
+::
+
+   | ?- xsd_datatypes(atom)::compare(Order, dateTime, '2020-01-01T12:00:00', dateTime, '2020-01-01T12:00:00Z').
+   false.
+
+   | ?- xsd_datatypes(atom)::compare(Order, duration, 'P1M', duration, 'P30D').
+   false.
+
+The comparable value spaces are: the numeric datatypes (integers and
+decimals are compared exactly, and promoted to floating-point numbers
+when compared with ``float`` and ``double`` values), the string
+datatypes and ``anyURI``, ``boolean``, ``hexBinary`` and
+``base64Binary``, the duration datatypes, and each of the date and time
+datatypes (``dateTime`` and ``dateTimeStamp`` share the same value
+space). XSD does not define an order for strings, booleans, and binary
+data: the predicates use the code point order, ``false < true``, and the
+lexicographic order of the octets. The ``equal/4`` predicate also
+considers the ``nan`` value equal to itself.
+
 Errors
 ~~~~~~
 
@@ -223,34 +272,56 @@ distinguish between ill-typed literals and unknown datatypes. Use
    | ?- xsd_datatypes(atom)::datatype_iri(_, 'http://www.w3.org/2001/XMLSchema#date').
    true.
 
-Limitations
------------
+Notes
+-----
 
-- Only the lexical space, the lexical-to-value mapping, and the
-  canonical mapping are implemented. There are no value space
-  operations: no ordering, no equality that is not identity (e.g.
-  ``dateTime`` values with different timezones for the same instant are
-  different terms), no timezone normalization, no arithmetic, and no
-  type promotion or subtype tests of values.
 - Lexical forms are never whitespace-normalized. The XSD whitespace
   facet (``collapse``) is not applied before validation, as expected by
   RDF.
 - The ``float`` and ``double`` datatypes use the backend floating-point
-  numbers (usually double precision). Values of the ``float`` datatype
-  are not rounded to single precision: only values out of the single
-  precision range are mapped to infinity or zero. Canonical forms are
-  the shortest digit sequences that read back as the same float.
-  Positive zero is the float ``0.0`` while negative zero (a different
-  value in the XSD value space) is represented by the atom
-  ``negative_zero``, as not all backends support signed floating-point
-  zeros. The ``nan`` value is a single value.
+  numbers (usually double precision). Canonical forms are the shortest
+  digit sequences that read back as the same float. Positive zero is the
+  float ``0.0`` while negative zero (a different value in the XSD value
+  space) is represented by the atom ``negative_zero``, as not all
+  backends support signed floating-point zeros. The ``nan`` value is a
+  single value.
+- The ``base64Binary`` datatype accepts a single space after each
+  character (as per the XSD 1.1 lexical pattern) but other white space
+  characters are not accepted. Canonical forms contain no white space.
+- Date and time years follow the XSD 1.1 rules: year ``0000`` is allowed
+  and denotes 1 BCE, leap seconds are not allowed, and the ``24:00:00``
+  time is accepted. The proleptic Gregorian calendar is used.
+- The ``ID``, ``IDREF``, and ``ENTITY`` datatypes only check the
+  ``NCName`` lexical space: the uniqueness of identifiers and the
+  existence of the referenced identifiers or entities are document-level
+  constraints, not datatype constraints.
+- Predicates fail for lexical forms that are not in the lexical space
+  instead of throwing exceptions (an unsupported datatype is an error).
+
+Limitations
+-----------
+
+- Only the lexical space, the lexical-to-value mapping, the canonical
+  mapping, and the value comparison predicates (``compare/5`` and
+  ``equal/4``) are implemented. There is no arithmetic, no timezone
+  normalization of values, and no type promotion or subtype tests of
+  values. The comparison predicates compare the values of datatypes with
+  comparable value spaces only (e.g., ``date`` and ``dateTime`` values
+  are incomparable), compare floating-point numbers with decimals by
+  promoting the decimals to floating-point numbers, and approximate the
+  partial order of ``duration`` values by comparing the months and the
+  seconds separately (see below).
+- Lexical forms that are not in the lexical space are reported by
+  failing and not by exceptions that tell where or why the lexical form
+  is invalid.
+- The ``float`` datatype values are not rounded to single precision:
+  only values out of the single precision range are mapped to infinity
+  or zero.
 - Support for integers and decimals with a large number of digits
   requires a backend with unbounded integers. On backends with bounded
   integers, the ``long`` and ``unsignedLong`` datatypes, and any lexical
   form that does not fit the backend integer range, result in a
   backend-specific evaluation error.
-- The ``base64Binary`` datatype does not accept whitespace between
-  groups of characters.
 - The ``anyURI`` datatype accepts any string that is a valid IRI
   reference after escaping the characters that are not allowed in IRIs
   (e.g. spaces). There are no scheme-specific checks.
@@ -258,21 +329,15 @@ Limitations
   check for characters allowed in XML 1.0 documents. The ``language``
   datatype uses the XSD pattern and does not check tags against the IANA
   language subtag registry.
-- Date and time years follow the XSD 1.1 rules: year ``0000`` is allowed
-  and denotes 1 BCE, leap seconds are not allowed, and the ``24:00:00``
-  time is accepted. The proleptic Gregorian calendar is used.
 - Non-ASCII characters in lexical forms require a backend with Unicode
   support. The test suite skips the Unicode tests when the ``unicode``
   flag is set to ``unsupported``.
-- Other XSD built-in datatypes (e.g. ``Name``, ``NCName``, ``NMTOKEN``,
-  ``ID``, ``QName``, ``precisionDecimal``), list and union types,
+- Other XSD built-in datatypes (e.g. ``QName``, ``NOTATION``,
+  ``NMTOKENS``, ``precisionDecimal``), list and union types,
   user-defined types, and facets (patterns, lengths, and ranges) are not
   supported. The RDF datatypes ``rdf:langString``,
   ``rdf:dirLangString``, ``rdf:XMLLiteral``, ``rdf:HTML``, and
   ``rdf:JSON`` are also not handled by this library.
-- Predicates fail for lexical forms that are not in the lexical space
-  instead of throwing exceptions that report where or why the lexical
-  form is invalid.
 
 Standards
 ---------

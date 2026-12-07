@@ -184,6 +184,8 @@ mime_types
 modified_z_score_anomaly_detector
 mutations
 multisets
+n_quads
+n_triples
 nanoid
 naive_bayes_classifier
 nearest_centroid_classifier
@@ -217,9 +219,13 @@ rank_centrality
 ranked_pairs
 ranking_protocols
 rdf
+rdf_canonicalization
+rdf_dataset
 rdf_graph
 rdf_isomorphism
 rdf_protocols
+rdf_syntax
+rdf_tests
 reader
 recorded_database
 redis
@@ -251,8 +257,10 @@ timeout
 tle_orbits
 toml
 toon
+trig
 truncated_svd_projection
 tsv
+turtle
 types
 tzif
 ulid

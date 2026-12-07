@@ -1,0 +1,198 @@
+.. index:: single: rdf_tests
+.. _rdf_tests/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_tests``
+=============
+
+Runner for the W3C RDF test suites (https://github.com/w3c/rdf-tests) driven by their manifests. The manifests are parsed using the Turtle parser. Supports the N-Triples, N-Quads, Turtle, and TriG positive syntax, negative syntax, and evaluation tests, and the N-Triples and N-Quads canonicalization tests. The evaluation tests compare the parsed graph or dataset with the expected one using isomorphism and the canonicalization tests compare the serialized statements with the expected canonical document.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_tests(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`rdf_files <rdf_files/0>`
+|    :ref:`rdf_graph <rdf_graph/0>`
+|    :ref:`rdf_isomorphism <rdf_isomorphism/0>`
+|    :ref:`turtle <turtle/0>`
+
+| **Remarks:**
+
+   - Test results: The outcome of a test is ``pass``, ``fail(Reason)``, or ``skip(Reason)``. Tests of unsupported types are skipped.
+   - Base IRIs: Relative IRIs in the test documents are resolved using the base IRI given by the ``mf:assumedTestBase`` property of the manifest and the relative path of the test document.
+   - Manifests: Manifests are given by the (absolute) path of the manifest file. Included manifests (``mf:include``) are also processed.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: tests/2
+.. _rdf_tests/0::tests/2:
+
+``tests/2``
+^^^^^^^^^^^
+
+Returns the list of tests of a manifest (including the tests of the manifests included by it) as ``test(Test, Type, Name, Action, Result, Base)`` terms where ``Test`` is the test IRI, ``Type`` is the local name of the test type, ``Name`` is the test name, ``Action`` is the path of the test document, ``Result`` is the path of the expected result document (or ``none``), and ``Base`` is the base IRI for parsing the test document.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``tests(Manifest,Tests)``
+| **Mode and number of proofs:**
+|    ``tests(+atom,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: run_test/2
+.. _rdf_tests/0::run_test/2:
+
+``run_test/2``
+^^^^^^^^^^^^^^
+
+Runs a test and returns its outcome: ``pass``, ``fail(Reason)``, or ``skip(Reason)``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``run_test(Test,Outcome)``
+| **Mode and number of proofs:**
+|    ``run_test(+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: run/2
+.. _rdf_tests/0::run/2:
+
+``run/2``
+^^^^^^^^^
+
+Runs all the tests of a manifest returning a list of ``Test-Outcome`` pairs where ``Test`` is the test IRI.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``run(Manifest,Results)``
+| **Mode and number of proofs:**
+|    ``run(+atom,-list(pair))`` - ``one``
+
+
+------------
+
+.. index:: summary/4
+.. _rdf_tests/0::summary/4:
+
+``summary/4``
+^^^^^^^^^^^^^
+
+Counts the passed, failed, and skipped tests in a list of results.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``summary(Results,Passed,Failed,Skipped)``
+| **Mode and number of proofs:**
+|    ``summary(+list(pair),-integer,-integer,-integer)`` - ``one``
+
+
+------------
+
+.. index:: failures/2
+.. _rdf_tests/0::failures/2:
+
+``failures/2``
+^^^^^^^^^^^^^^
+
+Returns the results of the failed tests.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``failures(Results,Failures)``
+| **Mode and number of proofs:**
+|    ``failures(+list(pair),-list(pair))`` - ``one``
+
+
+------------
+
+.. index:: path_iri/2
+.. _rdf_tests/0::path_iri/2:
+
+``path_iri/2``
+^^^^^^^^^^^^^^
+
+Converts a file path to a ``file`` IRI. Backslashes are converted to slashes, drive letter paths (e.g., ``C:/dir/file``) get a leading slash (``file:///C:/dir/file``), and characters that are not allowed in IRIs (and the percent sign) are percent-encoded.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``path_iri(Path,IRI)``
+| **Mode and number of proofs:**
+|    ``path_iri(+atom,-atom)`` - ``one``
+
+
+------------
+
+.. index:: iri_path/2
+.. _rdf_tests/0::iri_path/2:
+
+``iri_path/2``
+^^^^^^^^^^^^^^
+
+Converts a ``file`` IRI to a file path (the inverse of the ``path_iri/2`` predicate). Fails if the IRI is not a ``file`` IRI.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``iri_path(IRI,Path)``
+| **Mode and number of proofs:**
+|    ``iri_path(+atom,-atom)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`turtle <turtle/0>`, :ref:`n_triples <n_triples/0>`, :ref:`n_quads <n_quads/0>`, :ref:`rdf_isomorphism <rdf_isomorphism/0>`
+

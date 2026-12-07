@@ -307,6 +307,8 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#mutations"><span class="xref std std-ref">mutations</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#mutual-information-feature-selector"><span class="xref std std-ref">mutual_information_feature_selector</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#n-grams"><span class="xref std std-ref">n_grams</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#n-quads"><span class="xref std std-ref">n_quads</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#n-triples"><span class="xref std std-ref">n_triples</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#naive-bayes-classifier"><span class="xref std std-ref">naive_bayes_classifier</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#nanoid"><span class="xref std std-ref">nanoid</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#nearest-centroid-classifier"><span class="xref std std-ref">nearest_centroid_classifier</span></a></li>
@@ -351,6 +353,8 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#ranked-pairs"><span class="xref std std-ref">ranked_pairs</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#ranking-protocols"><span class="xref std std-ref">ranking_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf"><span class="xref std std-ref">rdf</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-canonicalization"><span class="xref std std-ref">rdf_canonicalization</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-dataset"><span class="xref std std-ref">rdf_dataset</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-graph"><span class="xref std std-ref">rdf_graph</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-isomorphism"><span class="xref std std-ref">rdf_isomorphism</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#rdf-protocols"><span class="xref std std-ref">rdf_protocols</span></a><ul class="current">
@@ -363,6 +367,8 @@
 <li class="toctree-l3"><a class="reference internal" href="rdf_vocabulary_protocol_0.html">rdf_vocabulary_protocol</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-syntax"><span class="xref std std-ref">rdf_syntax</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-tests"><span class="xref std std-ref">rdf_tests</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#reader"><span class="xref std std-ref">reader</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#recommender-protocols"><span class="xref std std-ref">recommender_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#recorded-database"><span class="xref std std-ref">recorded_database</span></a></li>
@@ -424,10 +430,12 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#toychr"><span class="xref std std-ref">toychr</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#tptp"><span class="xref std std-ref">tptp</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#tries"><span class="xref std std-ref">tries</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#trig"><span class="xref std std-ref">trig</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#trueskill-ranker"><span class="xref std std-ref">trueskill_ranker</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#truncated-svd-projection"><span class="xref std std-ref">truncated_svd_projection</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#tsne-projection"><span class="xref std std-ref">tsne_projection</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#tsv"><span class="xref std std-ref">tsv</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#turtle"><span class="xref std std-ref">turtle</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#tutor"><span class="xref std std-ref">tutor</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#typeid"><span class="xref std std-ref">typeid</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#types"><span class="xref std std-ref">types</span></a></li>
@@ -499,7 +507,7 @@
   <p class="right" id="rdf-serializer-protocol-0"><span id="index-0"></span><strong>protocol</strong></p>
 <section id="rdf-serializer-protocol">
 <h1><code class="docutils literal notranslate"><span class="pre">rdf_serializer_protocol</span></code><a class="headerlink" href="#rdf-serializer-protocol" title="Link to this heading"></a></h1>
-<p>RDF syntax serializer protocol. Serializers write lists of statements to a sink (<code class="docutils literal notranslate"><span class="pre">file(Path)</span></code>, <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code>, <code class="docutils literal notranslate"><span class="pre">codes(List)</span></code>, <code class="docutils literal notranslate"><span class="pre">chars(List)</span></code>, or <code class="docutils literal notranslate"><span class="pre">atom(Atom)</span></code>, as in the <code class="docutils literal notranslate"><span class="pre">json</span></code> library). Statements are triples <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> for syntaxes without named graphs and quads <code class="docutils literal notranslate"><span class="pre">q(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> for syntaxes with named graphs (see the <code class="docutils literal notranslate"><span class="pre">rdf_term_protocol</span></code> protocol). Serializers that do not support named graphs fail for quads with a graph other than <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p>
+<p>RDF syntax serializer protocol. Serializers write lists of statements to a sink (<code class="docutils literal notranslate"><span class="pre">file(Path)</span></code>, <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code>, <code class="docutils literal notranslate"><span class="pre">codes(List)</span></code>, <code class="docutils literal notranslate"><span class="pre">chars(List)</span></code>, or <code class="docutils literal notranslate"><span class="pre">atom(Atom)</span></code>, as in the <code class="docutils literal notranslate"><span class="pre">json</span></code> library). Statements are triples <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> for syntaxes without named graphs and quads <code class="docutils literal notranslate"><span class="pre">q(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> for syntaxes with named graphs (see the <code class="docutils literal notranslate"><span class="pre">rdf_term_protocol</span></code> protocol). Serializers that do not support named graphs throw a domain error for quads with a graph other than <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -529,10 +537,11 @@
 <blockquote>
 <div><ul class="simple">
 <li><p>Option order(Order): Valid values are <code class="docutils literal notranslate"><span class="pre">insertion</span></code> (default), which writes the statements in the given order, and <code class="docutils literal notranslate"><span class="pre">sorted</span></code>, which writes them sorted in a deterministic way independent of the input order.</p></li>
-<li><p>Option version(Version): Valid values are <code class="docutils literal notranslate"><span class="pre">auto</span></code> (default; uses <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> unless a statement requires <code class="docutils literal notranslate"><span class="pre">'1.2'</span></code>), <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code>, and <code class="docutils literal notranslate"><span class="pre">'1.2'</span></code>. It is an error to select <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> for statements that require <code class="docutils literal notranslate"><span class="pre">'1.2'</span></code>.</p></li>
+<li><p>Option version(Version): Valid values are <code class="docutils literal notranslate"><span class="pre">auto</span></code> (default; uses <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> unless a statement requires <code class="docutils literal notranslate"><span class="pre">'1.2'</span></code>), <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code>, and <code class="docutils literal notranslate"><span class="pre">'1.2'</span></code>. It is an error to select <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> for statements that require <code class="docutils literal notranslate"><span class="pre">'1.2'</span></code>. The version is announced in the document (using the syntax version directive) only when <code class="docutils literal notranslate"><span class="pre">'1.2'</span></code> is selected.</p></li>
 <li><p>Option base(IRI): For syntaxes that support base IRIs, relativize IRIs against the base IRI and write a base declaration.</p></li>
 <li><p>Option prefixes(Pairs): For syntaxes that support prefixes, a list of <code class="docutils literal notranslate"><span class="pre">Prefix-Namespace</span></code> pairs used to abbreviate IRIs. By default IRIs are written in full.</p></li>
 <li><p>Option pretty(Boolean): For syntaxes that support abbreviations, write grouped and abbreviated statements. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+<li><p>Option directive_style(Style): For syntaxes that support both the Turtle-style and the SPARQL-style prefix and base declarations, select the style: <code class="docutils literal notranslate"><span class="pre">turtle</span></code> (default; <code class="docutils literal notranslate"><span class="pre">&#64;prefix</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;base</span></code> declarations ending with a full stop), <code class="docutils literal notranslate"><span class="pre">sparql</span></code> (<code class="docutils literal notranslate"><span class="pre">PREFIX</span></code> and <code class="docutils literal notranslate"><span class="pre">BASE</span></code> declarations), or <code class="docutils literal notranslate"><span class="pre">none</span></code> (no declarations are written but the prefixes and base IRI are still used to abbreviate IRIs, which is useful when embedding the output in a document that declares them).</p></li>
 </ul>
 </div></blockquote>
 <div class="line-block">

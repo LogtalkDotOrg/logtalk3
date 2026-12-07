@@ -42,6 +42,13 @@
 		argnames is ['Statement']
 	]).
 
+	:- public(graph/1).
+	:- mode(graph(+nonvar), one).
+	:- info(graph/1, [
+		comment is 'Called by the parsers of syntaxes with named graphs when a named graph block is found (including blocks with no statements, which allows empty named graphs to be represented), before the statements in the block. The graph name is an IRI or blank node term. Parsers of syntaxes without named graph blocks never call this predicate.',
+		argnames is ['GraphName']
+	]).
+
 	:- public(version/1).
 	:- mode(version(+atom), one).
 	:- info(version/1, [

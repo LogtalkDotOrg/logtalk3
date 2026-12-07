@@ -252,6 +252,8 @@ directory in the ``NOTES.md`` file.
    multivariate_distributions
    mutations
    mutual_information_feature_selector
+   n_quads
+   n_triples
    naive_bayes_classifier
    nanoid
    nearest_centroid_classifier
@@ -293,9 +295,13 @@ directory in the ``NOTES.md`` file.
    ranked_pairs
    ranking_protocols
    rdf
+   rdf_canonicalization
+   rdf_dataset
    rdf_graph
    rdf_isomorphism
    rdf_protocols
+   rdf_syntax
+   rdf_tests
    rank_centrality
    reader
    recommender_protocols
@@ -354,10 +360,12 @@ directory in the ``NOTES.md`` file.
    toon
    tptp
    tries
+   trig
    trueskill_ranker
    truncated_svd_projection
    tsne_projection
    tsv
+   turtle
    typeid
    types
    tzif

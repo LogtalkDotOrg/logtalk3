@@ -252,6 +252,8 @@ logtalk_library_path(minizinc, library('minizinc/')).
 logtalk_library_path(mlp_classifier, library('mlp_classifier/')).
 logtalk_library_path(modified_z_score_anomaly_detector, library('modified_z_score_anomaly_detector/')).
 logtalk_library_path(mqtt, library('mqtt/')).
+logtalk_library_path(n_quads, library('n_quads/')).
+logtalk_library_path(n_triples, library('n_triples/')).
 logtalk_library_path(mrmr_feature_selector, library('mrmr_feature_selector/')).
 logtalk_library_path(multisets, library('multisets/')).
 logtalk_library_path(multivariate_distributions, library('multivariate_distributions/')).
@@ -299,9 +301,13 @@ logtalk_library_path(rank_centrality, library('rank_centrality/')).
 logtalk_library_path(ranked_pairs, library('ranked_pairs/')).
 logtalk_library_path(ranking_protocols, library('ranking_protocols/')).
 logtalk_library_path(rdf, library('rdf/')).
+logtalk_library_path(rdf_canonicalization, library('rdf_canonicalization/')).
+logtalk_library_path(rdf_dataset, library('rdf_dataset/')).
 logtalk_library_path(rdf_graph, library('rdf_graph/')).
 logtalk_library_path(rdf_isomorphism, library('rdf_isomorphism/')).
 logtalk_library_path(rdf_protocols, library('rdf_protocols/')).
+logtalk_library_path(rdf_syntax, library('rdf_syntax/')).
+logtalk_library_path(rdf_tests, library('rdf_tests/')).
 logtalk_library_path(reader, library('reader/')).
 logtalk_library_path(recommender_protocols, library('recommender_protocols/')).
 logtalk_library_path(recorded_database, library('recorded_database/')).
@@ -359,10 +365,12 @@ logtalk_library_path(toml, library('toml/')).
 logtalk_library_path(toon, library('toon/')).
 logtalk_library_path(tptp, library('tptp/')).
 logtalk_library_path(tries, library('tries/')).
+logtalk_library_path(trig, library('trig/')).
 logtalk_library_path(trueskill_ranker, library('trueskill_ranker/')).
 logtalk_library_path(truncated_svd_projection, library('truncated_svd_projection/')).
 logtalk_library_path(tsne_projection, library('tsne_projection/')).
 logtalk_library_path(tsv, library('tsv/')).
+logtalk_library_path(turtle, library('turtle/')).
 logtalk_library_path(typeid, library('typeid/')).
 logtalk_library_path(types, library('types/')).
 logtalk_library_path(tzif, library('tzif/')).

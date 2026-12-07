@@ -1,0 +1,30 @@
+Source of the test files
+========================
+
+The files in this directory (except this file) are a subset of the RDFC-1.0
+(RDF Dataset Canonicalization) tests of the W3C RDF Dataset Canonicalization
+test suite:
+
+	https://github.com/w3c/rdf-canon/tree/main/tests/rdfc10
+
+Repository commit: 5ffaaa13c0e19a2a2f9e60d0ecd9efaf3edab633
+Commit date: 2026-11-14
+
+Files:
+
+- testNNN-in.nq: input datasets (N-Quads)
+- testNNN-rdfc10.nq: expected canonical N-Quads (RDFC-1.0 evaluation tests)
+- testNNN-rdfc10map.json: expected issued identifiers maps (RDFC-1.0 map tests)
+- LICENCE.md: license of the test suite (copied from the above repository
+  directory)
+
+Test 074 (a clique of 10 blank nodes) is a negative evaluation test: it has no
+expected output and canonicalization must be aborted (poison test). Test 075
+uses the SHA-384 hash algorithm. Test 060 requires full Unicode support. The
+other tests use the SHA-256 hash algorithm.
+
+The test files were downloaded unchanged. The test suite is distributed under
+both the W3C Test Suite License
+(https://www.w3.org/copyright/test-suites-licenses/) and the W3C 3-clause BSD
+License (https://www.w3.org/copyright/3-clause-bsd-license-2008/); see the
+LICENCE.md file. These files are not covered by the Logtalk license.

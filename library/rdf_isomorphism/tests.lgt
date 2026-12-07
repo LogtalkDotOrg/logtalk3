@@ -30,7 +30,7 @@
 	]).
 
 	:- uses(rdf_isomorphism, [
-		isomorphic/2, isomorphism/3
+		isomorphic/2, isomorphic/3, isomorphism/3, isomorphism/4
 	]).
 
 	:- uses(list, [
@@ -49,41 +49,41 @@
 
 	% ground statements
 
-	test(isomorphic_2_01, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_01, deterministic) :-
 		isomorphic([], []).
 
-	test(isomorphic_2_02, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_02, deterministic) :-
 		isomorphic([t(iri(s), iri(p), iri(o))], [t(iri(s), iri(p), iri(o))]).
 
-	test(isomorphic_2_03, false) :-
+	test(rdf_isomorphism_isomorphic_2_03, false) :-
 		isomorphic([t(iri(s), iri(p), iri(o))], [t(iri(s), iri(p), iri(o2))]).
 
-	test(isomorphic_2_04, false) :-
+	test(rdf_isomorphism_isomorphic_2_04, false) :-
 		isomorphic([t(iri(s), iri(p), iri(o))], []).
 
-	test(isomorphic_2_05, false) :-
+	test(rdf_isomorphism_isomorphic_2_05, false) :-
 		isomorphic([], [t(iri(s), iri(p), iri(o))]).
 
 	% the order of the statements and duplicated statements are irrelevant
-	test(isomorphic_2_06, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_06, deterministic) :-
 		isomorphic(
 			[t(iri(s), iri(p), iri(o1)), t(iri(s), iri(p), iri(o2)), t(iri(s), iri(p), iri(o1))],
 			[t(iri(s), iri(p), iri(o2)), t(iri(s), iri(p), iri(o1))]
 		).
 
-	test(isomorphic_2_07, false) :-
+	test(rdf_isomorphism_isomorphic_2_07, false) :-
 		isomorphic(
 			[t(bnode(a), iri(p), iri(o)), t(iri(s), iri(p), iri(o))],
 			[t(bnode(a), iri(p), iri(o)), t(iri(s), iri(p), iri(o2))]
 		).
 
-	test(isomorphic_2_08, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_08, deterministic) :-
 		isomorphic(
 			[t(iri(s), iri(p), literal(a, 'http://www.w3.org/2001/XMLSchema#string'))],
 			[t(iri(s), iri(p), literal(a, 'http://www.w3.org/2001/XMLSchema#string'))]
 		).
 
-	test(isomorphic_2_09, false) :-
+	test(rdf_isomorphism_isomorphic_2_09, false) :-
 		isomorphic(
 			[t(iri(s), iri(p), lang_literal(a, en))],
 			[t(iri(s), iri(p), lang_literal(a, pt))]
@@ -91,36 +91,36 @@
 
 	% blank nodes
 
-	test(isomorphism_3_01, deterministic(Bijection == [bnode(a)-bnode(b)])) :-
+	test(rdf_isomorphism_isomorphism_3_01, deterministic(Bijection == [bnode(a)-bnode(b)])) :-
 		isomorphism([t(bnode(a), iri(p), iri(o))], [t(bnode(b), iri(p), iri(o))], Bijection).
 
-	test(isomorphism_3_02, deterministic(Bijection == [bnode(a)-bnode(b)])) :-
+	test(rdf_isomorphism_isomorphism_3_02, deterministic(Bijection == [bnode(a)-bnode(b)])) :-
 		isomorphism([t(iri(s), iri(p), bnode(a))], [t(iri(s), iri(p), bnode(b))], Bijection).
 
-	test(isomorphic_2_10, false) :-
+	test(rdf_isomorphism_isomorphic_2_10, false) :-
 		isomorphic([t(bnode(a), iri(p), iri(o))], [t(iri(s), iri(p), iri(o))]).
 
-	test(isomorphic_2_11, false) :-
+	test(rdf_isomorphism_isomorphic_2_11, false) :-
 		isomorphic([t(bnode(a), iri(p), iri(o))], [t(bnode(a), iri(q), iri(o))]).
 
-	test(isomorphic_2_12, false) :-
+	test(rdf_isomorphism_isomorphic_2_12, false) :-
 		isomorphic([t(bnode(a), iri(p), iri(o))], [t(iri(o), iri(p), bnode(a))]).
 
 	% a bnode shared by two statements cannot be matched by two distinct bnodes
-	test(isomorphic_2_13, false) :-
+	test(rdf_isomorphism_isomorphic_2_13, false) :-
 		isomorphic(
 			[t(bnode(a), iri(p), iri(o1)), t(bnode(a), iri(p), iri(o2))],
 			[t(bnode(b), iri(p), iri(o1)), t(bnode(c), iri(p), iri(o2))]
 		).
 
-	test(isomorphic_2_14, false) :-
+	test(rdf_isomorphism_isomorphic_2_14, false) :-
 		isomorphic(
 			[t(bnode(b), iri(p), iri(o1)), t(bnode(c), iri(p), iri(o2))],
 			[t(bnode(a), iri(p), iri(o1)), t(bnode(a), iri(p), iri(o2))]
 		).
 
 	% the same labels with a different role
-	test(isomorphism_3_03, deterministic(Bijection == [bnode(a)-bnode(b), bnode(b)-bnode(a)])) :-
+	test(rdf_isomorphism_isomorphism_3_03, deterministic(Bijection == [bnode(a)-bnode(b), bnode(b)-bnode(a)])) :-
 		isomorphism(
 			[t(bnode(a), iri(p), iri(o1)), t(bnode(b), iri(p), iri(o2))],
 			[t(bnode(b), iri(p), iri(o1)), t(bnode(a), iri(p), iri(o2))],
@@ -128,7 +128,7 @@
 		).
 
 	% indistinguishable bnodes
-	test(isomorphism_3_04, deterministic) :-
+	test(rdf_isomorphism_isomorphism_3_04, deterministic) :-
 		isomorphism(
 			[t(iri(s), iri(p), bnode(a)), t(iri(s), iri(p), bnode(b)), t(iri(s), iri(p), bnode(c))],
 			[t(iri(s), iri(p), bnode(x)), t(iri(s), iri(p), bnode(y)), t(iri(s), iri(p), bnode(z))],
@@ -136,103 +136,103 @@
 		),
 		length(Bijection, 3).
 
-	test(isomorphic_2_15, false) :-
+	test(rdf_isomorphism_isomorphic_2_15, false) :-
 		isomorphic(
 			[t(iri(s), iri(p), bnode(a)), t(iri(s), iri(p), bnode(b)), t(iri(s), iri(p), bnode(c))],
 			[t(iri(s), iri(p), bnode(x)), t(iri(s), iri(p), bnode(y))]
 		).
 
 	% chains
-	test(isomorphic_2_16, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_16, deterministic) :-
 		isomorphic(
 			[t(iri(s), iri(p), bnode(a)), t(bnode(a), iri(p), bnode(b)), t(bnode(b), iri(p), iri(o))],
 			[t(bnode(y), iri(p), iri(o)), t(iri(s), iri(p), bnode(x)), t(bnode(x), iri(p), bnode(y))]
 		).
 
-	test(isomorphic_2_17, false) :-
+	test(rdf_isomorphism_isomorphic_2_17, false) :-
 		isomorphic(
 			[t(iri(s), iri(p), bnode(a)), t(bnode(a), iri(p), bnode(b)), t(bnode(b), iri(p), iri(o))],
 			[t(iri(s), iri(p), bnode(x)), t(bnode(x), iri(q), bnode(y)), t(bnode(y), iri(p), iri(o))]
 		).
 
 	% self loops
-	test(isomorphic_2_18, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_18, deterministic) :-
 		isomorphic([t(bnode(a), iri(p), bnode(a))], [t(bnode(b), iri(p), bnode(b))]).
 
-	test(isomorphic_2_19, false) :-
+	test(rdf_isomorphism_isomorphic_2_19, false) :-
 		isomorphic([t(bnode(a), iri(p), bnode(a))], [t(bnode(b), iri(p), bnode(c))]).
 
 	% triple terms (RDF 1.2)
-	test(isomorphic_2_20, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_20, deterministic) :-
 		isomorphic(
 			[t(iri(s), iri(p), triple_term(bnode(a), iri(q), iri(o))), t(bnode(a), iri(r), iri(o))],
 			[t(iri(s), iri(p), triple_term(bnode(b), iri(q), iri(o))), t(bnode(b), iri(r), iri(o))]
 		).
 
-	test(isomorphic_2_21, false) :-
+	test(rdf_isomorphism_isomorphic_2_21, false) :-
 		isomorphic(
 			[t(iri(s), iri(p), triple_term(bnode(a), iri(q), iri(o))), t(bnode(a), iri(r), iri(o))],
 			[t(iri(s), iri(p), triple_term(bnode(b), iri(q), iri(o))), t(bnode(c), iri(r), iri(o))]
 		).
 
-	test(isomorphic_2_22, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_22, deterministic) :-
 		isomorphic(
 			[t(iri(s), iri(p), triple_term(iri(a), iri(q), triple_term(bnode(a), iri(r), bnode(b))))],
 			[t(iri(s), iri(p), triple_term(iri(a), iri(q), triple_term(bnode(x), iri(r), bnode(y))))]
 		).
 
-	test(isomorphic_2_23, false) :-
+	test(rdf_isomorphism_isomorphic_2_23, false) :-
 		isomorphic(
 			[t(iri(s), iri(p), triple_term(iri(a), iri(q), triple_term(bnode(a), iri(r), bnode(a))))],
 			[t(iri(s), iri(p), triple_term(iri(a), iri(q), triple_term(bnode(x), iri(r), bnode(y))))]
 		).
 
 	% quads
-	test(isomorphic_2_24, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_24, deterministic) :-
 		isomorphic(
 			[q(iri(s), iri(p), iri(o), default), q(iri(s), iri(p), iri(o), bnode(g)), q(bnode(g), iri(p), iri(o), iri(g2))],
 			[q(iri(s), iri(p), iri(o), default), q(iri(s), iri(p), iri(o), bnode(h)), q(bnode(h), iri(p), iri(o), iri(g2))]
 		).
 
-	test(isomorphic_2_25, false) :-
+	test(rdf_isomorphism_isomorphic_2_25, false) :-
 		isomorphic(
 			[q(iri(s), iri(p), iri(o), bnode(g)), q(bnode(g), iri(p), iri(o), iri(g2))],
 			[q(iri(s), iri(p), iri(o), bnode(g)), q(bnode(h), iri(p), iri(o), iri(g2))]
 		).
 
-	test(isomorphic_2_26, false) :-
+	test(rdf_isomorphism_isomorphic_2_26, false) :-
 		isomorphic(
 			[q(iri(s), iri(p), iri(o), default)],
 			[q(iri(s), iri(p), iri(o), iri(g))]
 		).
 
-	test(isomorphic_2_27, false) :-
+	test(rdf_isomorphism_isomorphic_2_27, false) :-
 		isomorphic(
 			[t(iri(s), iri(p), iri(o))],
 			[q(iri(s), iri(p), iri(o), default)]
 		).
 
 	% the refinement is not enough to distinguish regular graphs
-	test(isomorphic_2_28, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_28, deterministic) :-
 		cycle(a, 6, Cycle1),
 		cycle(b, 6, Cycle2),
 		isomorphic(Cycle1, Cycle2).
 
-	test(isomorphic_2_29, false) :-
+	test(rdf_isomorphism_isomorphic_2_29, false) :-
 		cycle(a, 6, Cycle1),
 		cycle(b, 3, Cycle2),
 		cycle(c, 3, Cycle3),
 		append(Cycle2, Cycle3, Cycles),
 		isomorphic(Cycle1, Cycles).
 
-	test(isomorphic_2_30, false) :-
+	test(rdf_isomorphism_isomorphic_2_30, false) :-
 		cycle(a, 12, Cycle),
 		cycle(b, 6, Cycle1),
 		cycle(c, 6, Cycle2),
 		append(Cycle1, Cycle2, Cycles),
 		isomorphic(Cycle, Cycles).
 
-	test(isomorphic_2_31, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_31, deterministic) :-
 		cycle(a, 6, Cycle1),
 		cycle(b, 3, Cycle2),
 		cycle(c, 3, Cycle3),
@@ -246,18 +246,18 @@
 		isomorphic(Graph1, Graph3).
 
 	% complete directed graph
-	test(isomorphic_2_32, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_32, deterministic) :-
 		complete(a, 5, Graph1),
 		complete(b, 5, Graph2),
 		isomorphic(Graph1, Graph2).
 
-	test(isomorphic_2_33, false) :-
+	test(rdf_isomorphism_isomorphic_2_33, false) :-
 		complete(a, 5, [_| Graph1]),
 		complete(b, 5, Graph2),
 		isomorphic(Graph1, Graph2).
 
 	% two complete graphs with a missing edge in different places
-	test(isomorphic_2_34, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_34, deterministic) :-
 		complete(a, 4, [_| Graph1]),
 		complete(b, 4, Graph2),
 		reverse(Graph2, [_| Graph3]),
@@ -265,12 +265,12 @@
 		isomorphic(Graph1, Graph4).
 
 	% larger graphs
-	test(isomorphic_2_35, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_35, deterministic) :-
 		sample_graph(50, Graph1),
 		relabel(Graph1, Graph2),
 		isomorphic(Graph1, Graph2).
 
-	test(isomorphism_3_05, deterministic) :-
+	test(rdf_isomorphism_isomorphism_3_05, deterministic) :-
 		sample_graph(50, Graph1),
 		relabel(Graph1, Graph2),
 		reverse(Graph2, Graph3),
@@ -280,18 +280,18 @@
 		msort(Graph4, Sorted4),
 		^^assertion(Sorted3 == Sorted4).
 
-	test(isomorphic_2_36, false) :-
+	test(rdf_isomorphism_isomorphic_2_36, false) :-
 		sample_graph(50, [_| Graph1]),
 		sample_graph(50, Graph2),
 		relabel(Graph2, Graph3),
 		isomorphic(Graph1, Graph3).
 
-	test(isomorphic_2_37, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_37, deterministic) :-
 		cycle(a, 60, Cycle1),
 		cycle(b, 60, Cycle2),
 		isomorphic(Cycle1, Cycle2).
 
-	test(isomorphic_2_38, false) :-
+	test(rdf_isomorphism_isomorphic_2_38, false) :-
 		cycle(a, 24, Cycle),
 		cycle(b, 12, Cycle1),
 		cycle(c, 12, Cycle2),
@@ -299,7 +299,7 @@
 		isomorphic(Cycle, Cycles).
 
 	% several classes of indistinguishable bnodes
-	test(isomorphic_2_49, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_49, deterministic) :-
 		Graph1 = [
 			t(iri(s), iri(p), bnode(a1)), t(iri(s), iri(p), bnode(a2)), t(iri(s), iri(p), bnode(a3)),
 			t(iri(s), iri(q), bnode(b1)), t(iri(s), iri(q), bnode(b2))
@@ -308,7 +308,7 @@
 		reverse(Graph2, Graph3),
 		isomorphic(Graph1, Graph3).
 
-	test(isomorphic_2_50, deterministic) :-
+	test(rdf_isomorphism_isomorphic_2_50, deterministic) :-
 		Graph1 = [
 			t(iri(s), iri(p), bnode(a1)), t(iri(s), iri(p), bnode(a2)),
 			t(iri(s), iri(q), bnode(b1)), t(iri(s), iri(q), bnode(b2)), t(iri(s), iri(q), bnode(b3))
@@ -317,7 +317,7 @@
 		reverse(Graph2, Graph3),
 		isomorphic(Graph1, Graph3).
 
-	test(isomorphic_2_51, false) :-
+	test(rdf_isomorphism_isomorphic_2_51, false) :-
 		Graph1 = [
 			t(iri(s), iri(p), bnode(a1)), t(iri(s), iri(p), bnode(a2)),
 			t(iri(s), iri(q), bnode(b1)), t(iri(s), iri(q), bnode(b2)), t(iri(s), iri(q), bnode(b3))
@@ -330,35 +330,74 @@
 
 	% invalid arguments
 
-	test(isomorphic_2_39, error(instantiation_error)) :-
+	test(rdf_isomorphism_isomorphic_2_39, error(instantiation_error)) :-
 		isomorphic(_, []).
 
-	test(isomorphic_2_40, error(instantiation_error)) :-
+	test(rdf_isomorphism_isomorphic_2_40, error(instantiation_error)) :-
 		isomorphic([], _).
 
-	test(isomorphic_2_41, error(instantiation_error)) :-
+	test(rdf_isomorphism_isomorphic_2_41, error(instantiation_error)) :-
 		isomorphic([t(iri(s), iri(p), iri(o))| _], []).
 
-	test(isomorphic_2_42, error(type_error(list, foo))) :-
+	test(rdf_isomorphism_isomorphic_2_42, error(type_error(list, foo))) :-
 		isomorphic(foo, []).
 
-	test(isomorphic_2_43, error(type_error(list, foo))) :-
+	test(rdf_isomorphism_isomorphic_2_43, error(type_error(list, foo))) :-
 		isomorphic([], foo).
 
-	test(isomorphic_2_44, error(instantiation_error)) :-
+	test(rdf_isomorphism_isomorphic_2_44, error(instantiation_error)) :-
 		isomorphic([_], []).
 
-	test(isomorphic_2_45, error(instantiation_error)) :-
+	test(rdf_isomorphism_isomorphic_2_45, error(instantiation_error)) :-
 		isomorphic([], [t(iri(s), iri(p), _)]).
 
-	test(isomorphic_2_46, error(domain_error(rdf_statement, foo))) :-
+	test(rdf_isomorphism_isomorphic_2_46, error(domain_error(rdf_statement, foo))) :-
 		isomorphic([foo], []).
 
-	test(isomorphic_2_47, error(domain_error(rdf_statement, t(literal(a, b), iri(p), iri(o))))) :-
+	test(rdf_isomorphism_isomorphic_2_47, error(domain_error(rdf_statement, t(literal(a, b), iri(p), iri(o))))) :-
 		isomorphic([], [t(literal(a, b), iri(p), iri(o))]).
 
-	test(isomorphic_2_48, error(domain_error(rdf_statement, q(iri(s), iri(p), iri(o), literal(a, b))))) :-
+	test(rdf_isomorphism_isomorphic_2_48, error(domain_error(rdf_statement, q(iri(s), iri(p), iri(o), literal(a, b))))) :-
 		isomorphic([q(iri(s), iri(p), iri(o), literal(a, b))], []).
+
+	% normalize_literals(Boolean) option tests
+
+	test(rdf_isomorphism_isomorphic_3_01, false) :-
+		isomorphic([t(iri(s), iri(p), literal('01', 'http://www.w3.org/2001/XMLSchema#integer'))], [t(iri(s), iri(p), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))]).
+
+	test(rdf_isomorphism_isomorphic_3_02, deterministic) :-
+		isomorphic([t(iri(s), iri(p), literal('01', 'http://www.w3.org/2001/XMLSchema#integer'))], [t(iri(s), iri(p), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))], [normalize_literals(true)]).
+
+	test(rdf_isomorphism_isomorphic_3_03, false) :-
+		isomorphic([t(iri(s), iri(p), literal('01', 'http://www.w3.org/2001/XMLSchema#integer'))], [t(iri(s), iri(p), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))], [normalize_literals(false)]).
+
+	test(rdf_isomorphism_isomorphic_3_04, false) :-
+		isomorphic([t(iri(s), iri(p), literal(abc, 'http://www.w3.org/2001/XMLSchema#integer'))], [t(iri(s), iri(p), literal(abd, 'http://www.w3.org/2001/XMLSchema#integer'))], [normalize_literals(true)]).
+
+	test(rdf_isomorphism_isomorphic_3_05, deterministic) :-
+		isomorphic([t(bnode(a), iri(p), literal('+1', 'http://www.w3.org/2001/XMLSchema#integer'))], [t(bnode(b), iri(p), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))], [normalize_literals(true)]).
+
+	test(rdf_isomorphism_isomorphic_3_06, deterministic) :-
+		isomorphic(
+			[t(iri(s), iri(p), triple_term(iri(a), iri(b), literal('1.0', 'http://www.w3.org/2001/XMLSchema#decimal')))],
+			[t(iri(s), iri(p), triple_term(iri(a), iri(b), literal('1.00', 'http://www.w3.org/2001/XMLSchema#decimal')))],
+			[normalize_literals(true)]
+		).
+
+	test(rdf_isomorphism_isomorphic_3_07, deterministic) :-
+		isomorphic([q(iri(s), iri(p), literal('TRUE', 'http://www.w3.org/2001/XMLSchema#string'), iri(g))], [q(iri(s), iri(p), literal('TRUE', 'http://www.w3.org/2001/XMLSchema#string'), iri(g))], [normalize_literals(true)]).
+
+	test(rdf_isomorphism_isomorphic_3_08, error(domain_error(option, foo(bar)))) :-
+		isomorphic([], [], [foo(bar)]).
+
+	test(rdf_isomorphism_isomorphic_3_09, error(domain_error(option, normalize_literals(maybe)))) :-
+		isomorphic([], [], [normalize_literals(maybe)]).
+
+	test(rdf_isomorphism_isomorphic_3_10, error(instantiation_error)) :-
+		isomorphic([], [], _).
+
+	test(rdf_isomorphism_isomorphism_4_01, deterministic(Bijection == [bnode(a)-bnode(b)])) :-
+		isomorphism([t(bnode(a), iri(p), literal('01', 'http://www.w3.org/2001/XMLSchema#integer'))], [t(bnode(b), iri(p), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))], Bijection, [normalize_literals(true)]).
 
 	% auxiliary predicates
 

@@ -22,23 +22,35 @@
 	% non-ASCII characters in lexical forms; characters that are hard to read
 	% or edit are written using the ISO Prolog \xHHHH\ escape sequence
 
-	test(unicode_string_01, false) :-
+	test(xsd_datatypes_unicode_string_01, false) :-
 		xsd::valid(string, "a\xFFFE\b").
 
-	test(unicode_string_02, false) :-
+	test(xsd_datatypes_unicode_string_02, false) :-
 		xsd::valid(string, "a\xD7FF\\xE000\\xFFFD\\x10000\\x10FFFF\\xFFFF\").
 
-	test(unicode_string_03, deterministic) :-
+	test(xsd_datatypes_unicode_string_03, deterministic) :-
 		xsd::valid(string, "a\xD7FF\\xE000\\xFFFD\\x10000\\x10FFFF\").
 
-	test(unicode_string_04, deterministic(Value == "r\xE9\sum\xE9\ \x4F60\\x597D\")) :-
+	test(xsd_datatypes_unicode_string_04, deterministic(Value == "r\xE9\sum\xE9\ \x4F60\\x597D\")) :-
 		xsd::value(token, "r\xE9\sum\xE9\ \x4F60\\x597D\", Value).
 
-	test(unicode_language_05, false) :-
+	test(xsd_datatypes_unicode_language_05, false) :-
 		xsd::valid(language, "\xE9\n").
 
-	test(unicode_any_uri_06, deterministic) :-
+	test(xsd_datatypes_unicode_any_uri_06, deterministic) :-
 		xsd::valid(anyURI, "http://example.com/D\xFC\rst").
 
-	test(unicode_any_uri_07, deterministic) :-
+	test(xsd_datatypes_unicode_any_uri_07, deterministic) :-
 		xsd::valid(anyURI, "http://r\xE9\sum\xE9\.example.org/\x4F60\").
+
+	test(xsd_datatypes_unicode_names_08, deterministic) :-
+		xsd::valid('NCName', "r\xE9\sum\xE9\-\x4F60\\x597D\\x10000\").
+
+	test(xsd_datatypes_unicode_names_09, deterministic) :-
+		xsd::valid('NMTOKEN', "1\xB7\\x300\\x203F\").
+
+	test(xsd_datatypes_unicode_names_10, false) :-
+		xsd::valid('Name', "\xB7\abc").
+
+	test(xsd_datatypes_unicode_names_11, false) :-
+		xsd::valid('NCName', "a\xD7\b").

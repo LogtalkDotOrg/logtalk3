@@ -15,7 +15,9 @@ represented by lists of triples (``t(Subject, Predicate, Object)``) and
 datasets by lists of quads (``q(Subject, Predicate, Object, Graph)``),
 as returned by the ``triples/2`` and ``quads/2`` predicates of the RDF
 graph and dataset stores. Statements are handled as sets: the order of
-the statements and duplicated statements are irrelevant.
+the statements and duplicated statements are irrelevant. The
+``rdf_dataset`` library provides predicates that compare datasets
+(including the empty named graphs) using this library.
 
 API documentation
 -----------------
@@ -124,6 +126,29 @@ statements:
         rdf_graph::triples(Graph2, Triples2),
         rdf_isomorphism::isomorphic(Triples1, Triples2).
 
+Comparing literals by value
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+By default, literals are compared as terms, which means that literals
+with the same value but different lexical forms are different. With the
+``normalize_literals(true)`` option, typed literals with datatypes
+supported by the ``xsd_datatypes`` library are mapped to the literal
+with the canonical lexical form (using the ``canonical_literal/2``
+predicate of the ``rdf`` library) before comparing:
+
+::
+
+   | ?- rdf_isomorphism::isomorphic(
+            [t(iri(s), iri(p), literal('01', 'http://www.w3.org/2001/XMLSchema#integer'))],
+            [t(iri(s), iri(p), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))],
+            [normalize_literals(true)]
+        ).
+   true.
+
+The ``isomorphic/3`` and ``isomorphism/4`` predicates accept this
+option. Literals that are ill-typed or have other datatypes are compared
+as they are.
+
 Invalid statements
 ~~~~~~~~~~~~~~~~~~
 
@@ -135,22 +160,29 @@ Otherwise an exception is thrown:
    | ?- rdf_isomorphism::isomorphic([foo], []).
    ERROR: domain_error(rdf_statement, foo)
 
+Notes
+-----
+
+- The color refinement plus individualization search is exponential in
+  the worst case, as the graph isomorphism problem is not known to be
+  solvable in polynomial time. This case only happens for graphs with
+  large classes of blank nodes that cannot be distinguished by their
+  neighborhoods (e.g., highly regular graphs with many blank nodes),
+  which is not typical of real-world RDF data. The common cases (blank
+  nodes distinguished by their neighbors, or with few and small
+  symmetric classes) are handled without backtracking.
+
 Limitations
 -----------
 
-- The statements are compared as terms: this library does not check the
-  lexical validity of the terms (see the ``rdf`` library) and does not
-  normalize literals. Two literals with the same value but different
-  lexical forms are different terms.
-- The color refinement plus individualization search is exponential in
-  the worst case. This case only happens for graphs with large classes
-  of blank nodes that cannot be distinguished by their neighborhoods
-  (e.g., highly regular graphs with many blank nodes), which is not
-  typical of real-world RDF data. The common cases (blank nodes
-  distinguished by their neighbors, or with few and small symmetric
-  classes) are handled without backtracking.
-- No canonical labeling is computed. The RDFC-1.0 canonicalization
-  algorithm is not implemented.
+- The statements are compared as terms by default: this library does not
+  check the lexical validity of the terms (see the ``rdf`` library). Two
+  literals with the same value but different lexical forms are different
+  terms unless the ``normalize_literals(true)`` option is used (which
+  only handles the datatypes supported by the ``xsd_datatypes``
+  library).
+- No canonical labeling is computed. See the ``rdf_canonicalization``
+  library for the RDFC-1.0 canonicalization algorithm.
 - The two sets of statements are fully loaded in memory and the sets of
   statements are sorted as lists, which makes the library unsuitable for
   streaming comparison of very large graphs.

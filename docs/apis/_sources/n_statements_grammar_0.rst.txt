@@ -1,0 +1,223 @@
+.. index:: single: n_statements_grammar
+.. _n_statements_grammar/0:
+
+.. rst-class:: right
+
+**category**
+
+``n_statements_grammar``
+========================
+
+Document grammar shared by the N-Triples and N-Quads parsers (RDF 1.1 and RDF 1.2, including the version directive, triple terms, and directional language-tagged strings). The importing objects must also import the ``rdf_parser_common`` category and define the ``quads/0`` predicate, which is true when the statements can have a graph label.
+
+| **Availability:** 
+|    ``logtalk_load(n_triples(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`rdf_lexical <rdf_lexical/0>`
+
+| **Remarks:**
+
+   - Version: The effective version is the one selected by the ``version/1`` option (unless ``auto``) or otherwise the one declared by the last version directive in the document. In version ``'1.1'``, triple terms and directional language tags are errors. In version ``'1.2-basic'``, triple terms are errors.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: quads/0
+.. _n_statements_grammar/0::quads/0:
+
+``quads/0``
+^^^^^^^^^^^
+
+True if statements can have a graph label (N-Quads).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``quads`` - ``zero_or_one``
+
+
+------------
+
+.. index:: parse_statements/4
+.. _n_statements_grammar/0::parse_statements/4:
+
+``parse_statements/4``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Parses the statements of a document using the given parser configuration and output state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_statements(Codes,Config,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``parse_statements(+list(integer),+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: statements_start/3
+.. _n_statements_grammar/0::statements_start/3:
+
+``statements_start/3``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Creates the initial parser state for parsing the lines of a document one at a time using the given parser configuration and output state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``statements_start(Config,Out0,State)``
+| **Mode and number of proofs:**
+|    ``statements_start(+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: statements_line/4
+.. _n_statements_grammar/0::statements_line/4:
+
+``statements_line/4``
+^^^^^^^^^^^^^^^^^^^^^
+
+Parses a chunk of a document with complete lines (a statement, a comment, or a version directive never spans lines) updating the parser state. Throws an internal syntax error when the chunk is not valid.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``statements_line(Codes,Config,State0,State)``
+| **Mode and number of proofs:**
+|    ``statements_line(+list(integer),+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: statements_end/2
+.. _n_statements_grammar/0::statements_end/2:
+
+``statements_end/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Returns the output state from the parser state at the end of a document parsed one line at a time.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``statements_end(State,Out)``
+| **Mode and number of proofs:**
+|    ``statements_end(+compound,-compound)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+.. index:: peek//1
+.. _n_statements_grammar/0::peek//1:
+
+``peek//1``
+^^^^^^^^^^^
+
+Returns the next code point without consuming it. Fails at the end of the document.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``peek(Code)``
+| **Mode and number of proofs:**
+|    ``peek(-integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: iri_node//2
+.. _n_statements_grammar/0::iri_node//2:
+
+``iri_node//2``
+^^^^^^^^^^^^^^^
+
+Parses an IRI reference and constructs an IRI term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``iri_node(Config,Term)``
+| **Mode and number of proofs:**
+|    ``iri_node(+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: bnode_node//4
+.. _n_statements_grammar/0::bnode_node//4:
+
+``bnode_node//4``
+^^^^^^^^^^^^^^^^^
+
+Parses a blank node label and constructs a blank node term, updating the blank node scope state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bnode_node(Config,Term,BN0,BN)``
+| **Mode and number of proofs:**
+|    ``bnode_node(+compound,-compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: literal//3
+.. _n_statements_grammar/0::literal//3:
+
+``literal//3``
+^^^^^^^^^^^^^^
+
+Parses a literal and constructs a literal term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``literal(Config,Version,Literal)``
+| **Mode and number of proofs:**
+|    ``literal(+compound,+atom,-compound)`` - ``one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+

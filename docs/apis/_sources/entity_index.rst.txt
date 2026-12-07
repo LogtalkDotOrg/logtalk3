@@ -110,6 +110,7 @@ Categories
       mutation_testing_messages <mutation_testing_messages_0>
       mutations <mutations_0>
       mutator_common <mutator_common_0>
+      n_statements_grammar <n_statements_grammar_0>
       observer <observer_0>
       ode_solver(System) <ode_solver_1>
       open_id_helpers <open_id_helpers_0>
@@ -127,6 +128,9 @@ Categories
       quadrature(Function) <quadrature_1>
       ranker_common <ranker_common_0>
       ranking_dataset_common <ranking_dataset_common_0>
+      rdf_options <rdf_options_0>
+      rdf_parser_common <rdf_parser_common_0>
+      rdf_serializer_common <rdf_serializer_common_0>
       rdf_types <rdf_types_0>
       rdf_vocabulary_common <rdf_vocabulary_common_0>
       read_file <read_file_0>
@@ -152,6 +156,8 @@ Categories
       text_whitespace <text_whitespace_0>
       tokenizer_rules <tokenizer_rules_0>
       tool_diagnostics_common <tool_diagnostics_common_0>
+      trig_grammar <trig_grammar_0>
+      turtle_grammar <turtle_grammar_0>
       tutor_explanations <tutor_explanations_0>
       ulid_types <ulid_types_0>
       undirected_graph_common <undirected_graph_common_0>
@@ -259,6 +265,7 @@ Categories
    * :doc:`mutation_testing_messages <mutation_testing_messages_0>`
    * :doc:`mutations <mutations_0>`
    * :doc:`mutator_common <mutator_common_0>`
+   * :doc:`n_statements_grammar <n_statements_grammar_0>`
    * :doc:`observer <observer_0>`
    * :doc:`ode_solver(System) <ode_solver_1>`
    * :doc:`open_id_helpers <open_id_helpers_0>`
@@ -276,6 +283,9 @@ Categories
    * :doc:`quadrature(Function) <quadrature_1>`
    * :doc:`ranker_common <ranker_common_0>`
    * :doc:`ranking_dataset_common <ranking_dataset_common_0>`
+   * :doc:`rdf_options <rdf_options_0>`
+   * :doc:`rdf_parser_common <rdf_parser_common_0>`
+   * :doc:`rdf_serializer_common <rdf_serializer_common_0>`
    * :doc:`rdf_types <rdf_types_0>`
    * :doc:`rdf_vocabulary_common <rdf_vocabulary_common_0>`
    * :doc:`read_file <read_file_0>`
@@ -301,6 +311,8 @@ Categories
    * :doc:`text_whitespace <text_whitespace_0>`
    * :doc:`tokenizer_rules <tokenizer_rules_0>`
    * :doc:`tool_diagnostics_common <tool_diagnostics_common_0>`
+   * :doc:`trig_grammar <trig_grammar_0>`
+   * :doc:`turtle_grammar <turtle_grammar_0>`
    * :doc:`tutor_explanations <tutor_explanations_0>`
    * :doc:`ulid_types <ulid_types_0>`
    * :doc:`undirected_graph_common <undirected_graph_common_0>`
@@ -901,6 +913,8 @@ Objects
       mutual_information_score <mutual_information_score_0>
       mutual_information_score(Discretization) <mutual_information_score_1>
       n_grams(Representation) <n_grams_1>
+      n_quads <n_quads_0>
+      n_triples <n_triples_0>
       naive_bayes_classifier <naive_bayes_classifier_0>
       nanoid <nanoid_0>
       nanoid(Representation,Size,Alphabet) <nanoid_3>
@@ -1010,9 +1024,15 @@ Objects
       ranked_pairs <ranked_pairs_0>
       rbtree <rbtree_0>
       rdf <rdf_0>
+      rdf_canonicalization <rdf_canonicalization_0>
+      rdf_dataset <rdf_dataset_0>
+      rdf_dataset(Dictionary) <rdf_dataset_1>
+      rdf_files <rdf_files_0>
       rdf_graph <rdf_graph_0>
       rdf_graph(Dictionary) <rdf_graph_1>
       rdf_isomorphism <rdf_isomorphism_0>
+      rdf_lexical <rdf_lexical_0>
+      rdf_tests <rdf_tests_0>
       rdf_vocabulary <rdf_vocabulary_0>
       rdfs_vocabulary <rdfs_vocabulary_0>
       reader <reader_0>
@@ -1241,6 +1261,7 @@ Objects
       tr_language_profile <tr_language_profile_0>
       treap_set <treap_set_0>
       trie(Representation) <trie_1>
+      trig <trig_0>
       trueskill_ranker <trueskill_ranker_0>
       truncated_svd_projection <truncated_svd_projection_0>
       trust_region_newton_cg(Problem) <trust_region_newton_cg_1>
@@ -1249,6 +1270,7 @@ Objects
       tsv <tsv_0>
       tsv(Header) <tsv_1>
       tsv(Header,Comments) <tsv_2>
+      turtle <turtle_0>
       tutor <tutor_0>
       two3tree <two3tree_0>
       type <type_0>
@@ -1915,6 +1937,8 @@ Objects
    * :doc:`mutual_information_score <mutual_information_score_0>`
    * :doc:`mutual_information_score(Discretization) <mutual_information_score_1>`
    * :doc:`n_grams(Representation) <n_grams_1>`
+   * :doc:`n_quads <n_quads_0>`
+   * :doc:`n_triples <n_triples_0>`
    * :doc:`naive_bayes_classifier <naive_bayes_classifier_0>`
    * :doc:`nanoid <nanoid_0>`
    * :doc:`nanoid(Representation,Size,Alphabet) <nanoid_3>`
@@ -2024,9 +2048,15 @@ Objects
    * :doc:`ranked_pairs <ranked_pairs_0>`
    * :doc:`rbtree <rbtree_0>`
    * :doc:`rdf <rdf_0>`
+   * :doc:`rdf_canonicalization <rdf_canonicalization_0>`
+   * :doc:`rdf_dataset <rdf_dataset_0>`
+   * :doc:`rdf_dataset(Dictionary) <rdf_dataset_1>`
+   * :doc:`rdf_files <rdf_files_0>`
    * :doc:`rdf_graph <rdf_graph_0>`
    * :doc:`rdf_graph(Dictionary) <rdf_graph_1>`
    * :doc:`rdf_isomorphism <rdf_isomorphism_0>`
+   * :doc:`rdf_lexical <rdf_lexical_0>`
+   * :doc:`rdf_tests <rdf_tests_0>`
    * :doc:`rdf_vocabulary <rdf_vocabulary_0>`
    * :doc:`rdfs_vocabulary <rdfs_vocabulary_0>`
    * :doc:`reader <reader_0>`
@@ -2255,6 +2285,7 @@ Objects
    * :doc:`tr_language_profile <tr_language_profile_0>`
    * :doc:`treap_set <treap_set_0>`
    * :doc:`trie(Representation) <trie_1>`
+   * :doc:`trig <trig_0>`
    * :doc:`trueskill_ranker <trueskill_ranker_0>`
    * :doc:`truncated_svd_projection <truncated_svd_projection_0>`
    * :doc:`trust_region_newton_cg(Problem) <trust_region_newton_cg_1>`
@@ -2263,6 +2294,7 @@ Objects
    * :doc:`tsv <tsv_0>`
    * :doc:`tsv(Header) <tsv_1>`
    * :doc:`tsv(Header,Comments) <tsv_2>`
+   * :doc:`turtle <turtle_0>`
    * :doc:`tutor <tutor_0>`
    * :doc:`two3tree <two3tree_0>`
    * :doc:`type <type_0>`

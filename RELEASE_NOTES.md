@@ -109,6 +109,39 @@ difference.
 isomorphism (equality modulo blank node renaming) using iterated color
 refinement and backtracking search, returning the blank node bijection.
 
+* ADDED: New `rdf_canonicalization` library implementing the RDFC-1.0 RDF
+Dataset Canonicalization algorithm (canonical blank node labels, canonical
+N-Quads, and issued identifiers) using SHA-256 or SHA-384 (requires a backend
+with unbounded integers).
+
+* ADDED: New `rdf_dataset` library implementing immutable RDF datasets (a
+default graph plus named graphs) parameterized by the dictionary
+implementation.
+
+* ADDED: New `rdf_syntax` library with the common code of the RDF syntax
+parsers and serializers (lexical grammar rules, source and sink handling,
+options, handler events, and syntax errors with line and column).
+
+* ADDED: New `n_triples` and `n_quads` libraries implementing parsers and
+serializers for the RDF 1.1 and RDF 1.2 N-Triples and N-Quads syntaxes
+(including the `VERSION` directive, triple terms, and directional
+language-tagged strings).
+
+* ADDED: New `turtle` library implementing a parser and serializers (plain and
+pretty) for the RDF 1.1 and RDF 1.2 Turtle syntax (including the `VERSION`
+directive, triple terms, reifying triples, annotations, and directional
+language-tagged strings).
+
+* ADDED: New `trig` library implementing a parser and serializer for the
+RDF 1.1 and RDF 1.2 TriG syntax (graph blocks, including the `VERSION`
+directive, triple terms, reifying triples, annotations, and directional
+language-tagged strings) with support for named graphs with no triples when
+parsing and serializing.
+
+* ADDED: New `rdf_tests` library implementing a runner for the W3C RDF test
+suites driven by their manifests, bundling a pinned copy of the RDF 1.1 and
+RDF 1.2 N-Triples, N-Quads, Turtle, and TriG test suites.
+
 * ADDED: Support for the MCP Events extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_event_protocol` protocol.
 

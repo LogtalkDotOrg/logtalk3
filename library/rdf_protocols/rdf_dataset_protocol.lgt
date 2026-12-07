@@ -25,7 +25,7 @@
 		version is 1:0:0,
 		author is 'Paulo Moura',
 		date is 2026-12-06,
-		comment is 'Immutable RDF dataset protocol. A dataset is a default graph plus zero or more named graphs, whose names are IRI or blank node terms. Statements are quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph (see the ``rdf_term_protocol`` protocol). Dataset representations are opaque terms that must only be accessed using the protocol predicates. Predicates that update a dataset return a new dataset and follow the argument order of the ``rdf_graph_protocol`` protocol. Named graphs with no triples are not part of a dataset.',
+		comment is 'Immutable RDF dataset protocol. A dataset is a default graph plus zero or more named graphs, whose names are IRI or blank node terms. Statements are quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph (see the ``rdf_term_protocol`` protocol). Dataset representations are opaque terms that must only be accessed using the protocol predicates. Predicates that update a dataset return a new dataset and follow the argument order of the ``rdf_graph_protocol`` protocol. Named graphs are first-class: a named graph can be empty (see the ``add_graph/3`` predicate) and remains in the dataset when its last triple is removed.',
 		see_also is [rdf_term_protocol, rdf_graph_protocol]
 	]).
 
@@ -92,10 +92,28 @@
 		argnames is ['Dataset', 'Quads', 'NewDataset']
 	]).
 
+	:- public(add_graph/3).
+	:- mode(add_graph(+term, +nonvar, --term), one_or_error).
+	:- info(add_graph/3, [
+		comment is 'Adds a named graph, possibly empty, to a dataset. The dataset is unchanged if it already has a graph with that name.',
+		argnames is ['Dataset', 'GraphName', 'NewDataset'],
+		exceptions is [
+			'``GraphName`` is a variable' - instantiation_error,
+			'``GraphName`` is not an IRI or blank node term (``default`` is not a valid name for a named graph)' - domain_error(rdf_graph_name, 'GraphName')
+		]
+	]).
+
+	:- public(has_graph/2).
+	:- mode(has_graph(+term, +nonvar), zero_or_one).
+	:- info(has_graph/2, [
+		comment is 'True iff the dataset has a named graph with the given name, even if the graph is empty. The default graph is always present: the predicate is also true for ``default``.',
+		argnames is ['Dataset', 'GraphName']
+	]).
+
 	:- public(remove_graph/3).
-	:- mode(remove_graph(+term, +atomic, --term), one).
+	:- mode(remove_graph(+term, +nonvar, --term), one).
 	:- info(remove_graph/3, [
-		comment is 'Removes all the quads of a graph (``default`` or a graph name) from a dataset.',
+		comment is 'Removes a named graph and all its quads from a dataset. For the default graph, removes all its quads (the default graph is always present).',
 		argnames is ['Dataset', 'GraphName', 'NewDataset']
 	]).
 
@@ -121,7 +139,7 @@
 	]).
 
 	:- public(triples/3).
-	:- mode(triples(+term, +atomic, -list(compound)), one).
+	:- mode(triples(+term, +nonvar, -list(compound)), one).
 	:- info(triples/3, [
 		comment is 'Returns the sorted list of triples of a graph of a dataset (``default`` or a graph name). The list is empty when the graph is not in the dataset.',
 		argnames is ['Dataset', 'GraphName', 'Triples']
@@ -130,7 +148,7 @@
 	:- public(graph_names/2).
 	:- mode(graph_names(+term, -list(compound)), one).
 	:- info(graph_names/2, [
-		comment is 'Returns the sorted list of the names of the named graphs in a dataset (the default graph is not included).',
+		comment is 'Returns the sorted list of the names of the named graphs in a dataset, including the empty named graphs (the default graph is not included).',
 		argnames is ['Dataset', 'GraphNames']
 	]).
 

@@ -298,6 +298,8 @@ sed '1,19d' ../../../library/minizinc/NOTES.md | pandoc -f gfm -t rst -o librari
 sed '1,19d' ../../../library/mlp_classifier/NOTES.md | pandoc -f gfm -t rst -o libraries/mlp_classifier.rst
 sed '1,19d' ../../../library/modified_z_score_anomaly_detector/NOTES.md | pandoc -f gfm -t rst -o libraries/modified_z_score_anomaly_detector.rst
 sed '1,19d' ../../../library/mqtt/NOTES.md | pandoc -f gfm -t rst -o libraries/mqtt.rst
+sed '1,19d' ../../../library/n_quads/NOTES.md | pandoc -f gfm -t rst -o libraries/n_quads.rst
+sed '1,19d' ../../../library/n_triples/NOTES.md | pandoc -f gfm -t rst -o libraries/n_triples.rst
 sed '1,19d' ../../../library/mrmr_feature_selector/NOTES.md | pandoc -f gfm -t rst -o libraries/mrmr_feature_selector.rst
 sed '1,19d' ../../../library/multisets/NOTES.md | pandoc -f gfm -t rst -o libraries/multisets.rst
 sed '1,19d' ../../../library/multivariate_distributions/NOTES.md | pandoc -f gfm -t rst -o libraries/multivariate_distributions.rst
@@ -345,9 +347,13 @@ sed '1,19d' ../../../library/rank_centrality/NOTES.md | pandoc -f gfm -t rst -o 
 sed '1,19d' ../../../library/ranked_pairs/NOTES.md | pandoc -f gfm -t rst -o libraries/ranked_pairs.rst
 sed '1,19d' ../../../library/ranking_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/ranking_protocols.rst
 sed '1,19d' ../../../library/rdf/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf.rst
+sed '1,19d' ../../../library/rdf_canonicalization/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_canonicalization.rst
+sed '1,19d' ../../../library/rdf_dataset/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_dataset.rst
 sed '1,19d' ../../../library/rdf_graph/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_graph.rst
 sed '1,19d' ../../../library/rdf_isomorphism/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_isomorphism.rst
 sed '1,19d' ../../../library/rdf_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_protocols.rst
+sed '1,19d' ../../../library/rdf_syntax/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_syntax.rst
+sed '1,19d' ../../../library/rdf_tests/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_tests.rst
 sed '1,19d' ../../../library/reader/NOTES.md | pandoc -f gfm -t rst -o libraries/reader.rst
 sed '1,19d' ../../../library/recommender_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/recommender_protocols.rst
 sed '1,19d' ../../../library/recorded_database/NOTES.md | pandoc -f gfm -t rst -o libraries/recorded_database.rst
@@ -405,10 +411,12 @@ sed '1,19d' ../../../library/toml/NOTES.md | pandoc -f gfm -t rst -o libraries/t
 sed '1,19d' ../../../library/toon/NOTES.md | pandoc -f gfm -t rst -o libraries/toon.rst
 sed '1,19d' ../../../library/tptp/NOTES.md | pandoc -f gfm -t rst -o libraries/tptp.rst
 sed '1,19d' ../../../library/tries/NOTES.md | pandoc -f gfm -t rst -o libraries/tries.rst
+sed '1,19d' ../../../library/trig/NOTES.md | pandoc -f gfm -t rst -o libraries/trig.rst
 sed '1,19d' ../../../library/trueskill_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/trueskill_ranker.rst
 sed '1,19d' ../../../library/truncated_svd_projection/NOTES.md | pandoc -f gfm -t rst -o libraries/truncated_svd_projection.rst
 sed '1,19d' ../../../library/tsne_projection/NOTES.md | pandoc -f gfm -t rst -o libraries/tsne_projection.rst
 sed '1,19d' ../../../library/tsv/NOTES.md | pandoc -f gfm -t rst -o libraries/tsv.rst
+sed '1,19d' ../../../library/turtle/NOTES.md | pandoc -f gfm -t rst -o libraries/turtle.rst
 sed '1,19d' ../../../library/typeid/NOTES.md | pandoc -f gfm -t rst -o libraries/typeid.rst
 sed '1,19d' ../../../library/types/NOTES.md | pandoc -f gfm -t rst -o libraries/types.rst
 sed '1,19d' ../../../library/tzif/NOTES.md | pandoc -f gfm -t rst -o libraries/tzif.rst

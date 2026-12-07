@@ -29,8 +29,8 @@
 		comment is 'RDF 1.1 and RDF 1.2 terms, triples, and quads constructors, type-checking predicates, accessors, and comparison.',
 		remarks is [
 			'Constructors' - 'The constructors check the lexical validity of their arguments: IRIs must be valid as per RFC 3987 (using the ``iri`` library), blank node labels must be valid as per the N-Triples and Turtle ``BLANK_NODE_LABEL`` production, and language tags must be syntactically well-formed as per the N-Triples and Turtle ``LANGTAG`` production (there are no checks of the subtags against the IANA language subtag registry).',
-			'Type-checking predicates' - 'The ``is_term/1``, ``is_iri/1``, ``is_bnode/1``, ``is_literal/1``, ``is_triple_term/1``, ``well_formed_triple/1``, and ``well_formed_quad/1`` predicates only check the term structure, including the position rules (but not the lexical validity of IRIs, labels, or language tags), which makes them cheap enough to be used when updating graphs and datasets.',
-			'Literals' - 'Lexical forms are not validated against their datatypes by the constructors. Use the ``well_typed_literal/1`` predicate to check literals with datatypes supported by the ``xsd_datatypes`` library.',
+			'Type-checking predicates' - 'The ``is_term/1``, ``is_iri/1``, ``is_bnode/1``, ``is_literal/1``, ``is_triple_term/1``, ``well_formed_triple/1``, and ``well_formed_quad/1`` predicates only check the term structure, including the position rules (but not the lexical validity of IRIs, labels, or language tags), which makes them cheap enough to be used when updating graphs and datasets. Use the ``valid_term/1``, ``valid_triple/1``, and ``valid_quad/1`` predicates to also check the lexical validity of terms created without using the constructors.',
+			'Literals' - 'Lexical forms are not validated against their datatypes by the constructors. Use the ``well_typed_literal/1`` predicate to check literals with datatypes supported by the ``xsd_datatypes`` library, and the ``canonical_literal/2`` predicate to map them to their canonical lexical form.',
 			'Lowercase language tags' - 'Language tags are converted to lowercase (ASCII letters only) by the constructors, as language tags are case-insensitive.',
 			'Total order' - 'The ``compare_terms/3`` predicate uses the standard order of atoms for IRIs, labels, lexical forms, datatypes, and language tags.'
 		]
@@ -45,11 +45,15 @@
 	]).
 
 	:- uses(xsd_datatypes(atom), [
-		datatype_iri/2 as xsd_datatype_iri/2, valid/2 as xsd_valid/2
+		datatype_iri/2 as xsd_datatype_iri/2, canonical/3 as xsd_canonical/3, equal/4 as xsd_equal/4, valid/2 as xsd_valid/2
 	]).
 
 	:- uses(type, [
 		check/3
+	]).
+
+	:- uses(list, [
+		length/2
 	]).
 
 	new_iri(IRI, iri(IRI)) :-
@@ -147,6 +151,22 @@
 		;	true
 		).
 
+	same_value(Literal1, Literal2) :-
+		is_literal(Literal1),
+		is_literal(Literal2),
+		(	Literal1 == Literal2 ->
+			true
+		;	Literal1 = literal(Lexical1, Datatype1),
+			Literal2 = literal(Lexical2, Datatype2),
+			xsd_datatype_iri(Name1, Datatype1),
+			xsd_datatype_iri(Name2, Datatype2),
+			xsd_equal(Name1, Lexical1, Name2, Lexical2)
+		).
+
+	canonical_literal(literal(Lexical, Datatype), literal(Canonical, Datatype)) :-
+		xsd_datatype_iri(Name, Datatype),
+		xsd_canonical(Name, Lexical, Canonical).
+
 	well_formed_triple(Triple) :-
 		nonvar(Triple),
 		Triple = t(Subject, Predicate, Object),
@@ -169,6 +189,55 @@
 		nonvar(Term),
 		term_type_(Term, Type),
 		!.
+
+	valid_term(Term) :-
+		nonvar(Term),
+		valid_term_(Term).
+
+	valid_term_(iri(IRI)) :-
+		atom(IRI),
+		iri(atom)::valid(IRI).
+	valid_term_(bnode(Label)) :-
+		atom(Label),
+		atom_codes(Label, Codes),
+		bnode_label(Codes).
+	valid_term_(literal(Lexical, Datatype)) :-
+		atom(Lexical),
+		atom(Datatype),
+		\+ language_datatype(Datatype),
+		iri(atom)::valid(Datatype),
+		well_typed_literal(literal(Lexical, Datatype)).
+	valid_term_(lang_literal(Lexical, Tag)) :-
+		atom(Lexical),
+		valid_language_tag(Tag).
+	valid_term_(dir_lang_literal(Lexical, Tag, Direction)) :-
+		atom(Lexical),
+		valid_language_tag(Tag),
+		direction(Direction).
+	valid_term_(triple_term(Subject, Predicate, Object)) :-
+		valid_triple(t(Subject, Predicate, Object)).
+
+	valid_language_tag(Tag) :-
+		atom(Tag),
+		atom_codes(Tag, Codes),
+		language_tag_codes(Codes),
+		downcase_codes(Codes, Codes).
+
+	valid_triple(Triple) :-
+		well_formed_triple(Triple),
+		Triple = t(Subject, Predicate, Object),
+		valid_term_(Subject),
+		valid_term_(Predicate),
+		valid_term_(Object).
+
+	valid_quad(Quad) :-
+		well_formed_quad(Quad),
+		Quad = q(Subject, Predicate, Object, Graph),
+		valid_triple(t(Subject, Predicate, Object)),
+		(	Graph == default ->
+			true
+		;	valid_term_(Graph)
+		).
 
 	term_type_(iri(IRI), iri) :-
 		atom(IRI).
@@ -342,7 +411,9 @@
 		;	Code >= 0x203F, Code =< 0x2040
 		).
 
-	% [a-zA-Z]+ ('-' [a-zA-Z0-9]+)*
+	% well-formed language tags (BCP 47 section 2.2.9, without checking the registered subtag structure):
+	% a primary subtag with 2 to 8 letters (or a single x or i letter followed by other subtags)
+	% followed by subtags with 1 to 8 letters or digits
 	lowercase_language_tag(Tag, LowercaseTag) :-
 		atom_codes(Tag, Codes),
 		(	language_tag_codes(Codes) ->
@@ -351,29 +422,54 @@
 		;	domain_error(language_tag, Tag)
 		).
 
-	language_tag_codes([Code| Codes]) :-
+	language_tag_codes(Codes) :-
+		language_subtags(Codes, [Primary| Subtags]),
+		primary_subtag(Primary, Subtags),
+		language_subtags_ok(Subtags).
+
+	language_subtags(Codes, [Subtag| Subtags]) :-
+		language_subtag(Codes, Subtag, Rest),
+		(	Rest == [] ->
+			Subtags = []
+		;	Rest = [0'-| Rest1],
+			language_subtags(Rest1, Subtags)
+		).
+
+	language_subtag([Code| Codes], [Code| Subtag], Rest) :-
+		Code \== 0'-,
+		!,
+		language_subtag(Codes, Subtag, Rest).
+	language_subtag(Rest, [], Rest).
+
+	primary_subtag(Subtag, Subtags) :-
+		all_ascii_alpha(Subtag),
+		length(Subtag, Length),
+		(	Length >= 2,
+			Length =< 8 ->
+			true
+		;	Length =:= 1,
+			Subtag = [Code],
+			(Code == 0'x ; Code == 0'X ; Code == 0'i ; Code == 0'I),
+			Subtags \== []
+		).
+
+	language_subtags_ok([]).
+	language_subtags_ok([Subtag| Subtags]) :-
+		length(Subtag, Length),
+		Length >= 1,
+		Length =< 8,
+		all_ascii_alpha_numeric(Subtag),
+		language_subtags_ok(Subtags).
+
+	all_ascii_alpha([]).
+	all_ascii_alpha([Code| Codes]) :-
 		ascii_alpha(Code),
-		language_primary_subtag(Codes).
+		all_ascii_alpha(Codes).
 
-	language_primary_subtag([]).
-	language_primary_subtag([Code| Codes]) :-
-		(	ascii_alpha(Code) ->
-			language_primary_subtag(Codes)
-		;	Code == 0'-,
-			language_subtag_start(Codes)
-		).
-
-	language_subtag_start([Code| Codes]) :-
+	all_ascii_alpha_numeric([]).
+	all_ascii_alpha_numeric([Code| Codes]) :-
 		ascii_alpha_numeric(Code),
-		language_subtag(Codes).
-
-	language_subtag([]).
-	language_subtag([Code| Codes]) :-
-		(	ascii_alpha_numeric(Code) ->
-			language_subtag(Codes)
-		;	Code == 0'-,
-			language_subtag_start(Codes)
-		).
+		all_ascii_alpha_numeric(Codes).
 
 	downcase_codes([], []).
 	downcase_codes([Code| Codes], [Downcased| DowncasedCodes]) :-

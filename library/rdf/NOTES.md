@@ -111,6 +111,21 @@ check literals with datatypes supported by the `xsd_datatypes` library:
 	| ?- rdf::well_typed_literal(literal(abc, 'http://www.w3.org/2001/XMLSchema#integer')).
 	false.
 
+The `canonical_literal/2` predicate maps a well-typed literal with a datatype
+supported by the `xsd_datatypes` library to the literal with the canonical
+lexical form of the corresponding value (and fails otherwise):
+
+	| ?- rdf::canonical_literal(literal('01', 'http://www.w3.org/2001/XMLSchema#integer'), Canonical).
+	Canonical = literal('1', 'http://www.w3.org/2001/XMLSchema#integer').
+
+The `same_value/2` predicate compares two literals by value (using the
+`equal/4` predicate of the `xsd_datatypes` library) when they are well-typed
+literals with supported datatypes; all other literals are the same value only
+when they are the same term:
+
+	| ?- rdf::same_value(literal('1', 'http://www.w3.org/2001/XMLSchema#integer'), literal('1.0', 'http://www.w3.org/2001/XMLSchema#decimal')).
+	true.
+
 ### Checking terms and statements
 
 The type-checking predicates only check the term structure (including the
@@ -126,6 +141,17 @@ only be objects:
 	false.
 
 	| ?- rdf::well_formed_quad(q(iri('http://example.org/s'), iri('http://example.org/p'), iri('http://example.org/o'), default)).
+	true.
+
+The `valid_term/1`, `valid_triple/1`, and `valid_quad/1` predicates also check
+the lexical validity of the terms (valid IRIs and blank node labels,
+well-formed lowercase language tags, and well-typed literals), which is useful
+for terms created without using the constructors:
+
+	| ?- rdf::valid_triple(t(iri('http://example.org/s'), iri('http://example.org/p'), literal('abc', 'http://www.w3.org/2001/XMLSchema#integer'))).
+	false.
+
+	| ?- rdf::valid_triple(t(iri('http://example.org/s'), iri('http://example.org/p'), literal('1', 'http://www.w3.org/2001/XMLSchema#integer'))).
 	true.
 
 ### Accessors, comparison, and RDF version
@@ -161,6 +187,13 @@ datatype), RDF Schema, XML Schema datatypes, and OWL 2 vocabularies:
 	| ?- owl_vocabulary::namespace(Namespace).
 	Namespace = 'http://www.w3.org/2002/07/owl#'.
 
+The `rdf_vocabulary` object also provides the container membership properties
+(`rdf:_1`, `rdf:_2`, ...) using the `container_membership_property/2`
+predicate (in both directions):
+
+	| ?- rdf_vocabulary::container_membership_property(3, IRI).
+	IRI = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#_3'.
+
 ### Types and arbitrary terms
 
 The `rdf_types` category adds the `rdf_iri`, `rdf_bnode`, `rdf_literal`,
@@ -182,10 +215,11 @@ types to generate RDF 1.2 terms.
 Limitations
 -----------
 
-- The type-checking predicates only check the term structure. The lexical
-  validity of IRIs, blank node labels, and language tags is only checked by
-  the constructors. Terms created without using the constructors may thus
-  contain invalid IRIs or labels.
+- The type-checking predicates (`is_term/1`, `well_formed_triple/1`, etc.) only
+  check the term structure. The lexical validity of IRIs, blank node labels,
+  and language tags is checked by the constructors and by the `valid_term/1`,
+  `valid_triple/1`, and `valid_quad/1` predicates. Terms created without using
+  the constructors may thus contain invalid IRIs or labels unless checked.
 - IRIs must be absolute IRIs valid as per RFC 3987 (using the `iri`
   library). Relative IRIs must be resolved before creating IRI terms.
 - Blank node labels must be valid in both the N-Triples and Turtle syntaxes.
@@ -197,13 +231,17 @@ Limitations
   lowercase (ASCII letters only).
 - Lexical forms are never checked by the constructors against the character
   restrictions of any syntax. Serializers are responsible for escaping.
-- Literals are compared by lexical form: `rdf` does not compare literals by
-  value (e.g. `1` and `01` are different integer literals).
+- Terms (and the `compare_terms/3` predicate) compare literals by lexical
+  form (e.g. `1` and `01` are different integer literals). Use the
+  `same_value/2` predicate to compare literals by value, and the
+  `canonical_literal/2` predicate to map literals to their canonical lexical
+  form. There is no ordering of literals by value.
 - The `compare_terms/3` predicate uses the standard order of atoms for IRIs,
   labels, lexical forms, datatypes, and language tags.
 - The vocabulary objects list the terms of the W3C specifications but not
-  the container membership properties (`rdf:_1`, `rdf:_2`, ...), the RDF/XML
-  syntax terms, and the deprecated terms.
+  the RDF/XML syntax terms and the deprecated terms. The container membership
+  properties (`rdf:_1`, `rdf:_2`, ...) are only available using the
+  `container_membership_property/2` predicate of the `rdf_vocabulary` object.
 - The generators of arbitrary terms create IRIs and labels from a small
   range of integers and are not intended to produce large or diverse
   graphs.

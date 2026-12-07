@@ -27,11 +27,11 @@
 
 	cover(evidential_knn_classifier).
 
-	test(evidential_knn_classifier_protocol, deterministic) :-
+	test(dempster_shafer_classifiers_evidential_knn_classifier_protocol, deterministic) :-
 		conforms_to_protocol(evidential_knn_classifier, evidential_classifier_protocol),
 		conforms_to_protocol(evidential_knn_classifier, probabilistic_classifier_protocol).
 
-	test(evidential_knn_classifier_near_alpha, deterministic) :-
+	test(dempster_shafer_classifiers_evidential_knn_classifier_near_alpha, deterministic) :-
 		evidential_knn_classifier::learn(classifier_test_dataset, Classifier, [k(2)]),
 		evidential_knn_classifier::predict_mass_function(Classifier, [x-0.0, y-0.0], MassFunction),
 		evidential_knn_classifier::predict(Classifier, [x-0.0, y-0.0], Class),
@@ -42,7 +42,7 @@
 		memberchk(alpha-AlphaProbability, Probabilities),
 		assertion(AlphaProbability > 0.6).
 
-	test(evidential_knn_classifier_options, deterministic) :-
+	test(dempster_shafer_classifiers_evidential_knn_classifier_options, deterministic) :-
 		evidential_knn_classifier::learn(classifier_test_dataset, Classifier, [k(1), distance_metric(manhattan)]),
 		evidential_knn_classifier::predict_mass_function(
 			Classifier,
@@ -52,13 +52,13 @@
 		),
 		assertion(dempster_shafer::valid_mass_function(MassFunction)).
 
-	test(evidential_knn_classifier_unbound_distance_metric, error(domain_error(option, distance_metric(_)))) :-
+	test(dempster_shafer_classifiers_evidential_knn_classifier_unbound_distance_metric, error(domain_error(option, distance_metric(_)))) :-
 		evidential_knn_classifier::learn(classifier_test_dataset, _Classifier, [distance_metric(_)]).
 
-	test(evidential_knn_classifier_unbound_weight_scheme, error(domain_error(option, weight_scheme(_)))) :-
+	test(dempster_shafer_classifiers_evidential_knn_classifier_unbound_weight_scheme, error(domain_error(option, weight_scheme(_)))) :-
 		evidential_knn_classifier::learn(classifier_test_dataset, _Classifier, [weight_scheme(_)]).
 
-	test(evidential_knn_classifier_export, deterministic(memberchk(k(3), Options))) :-
+	test(dempster_shafer_classifiers_evidential_knn_classifier_export, deterministic(memberchk(k(3), Options))) :-
 		evidential_knn_classifier::learn(
 			classifier_test_dataset, Classifier
 		),

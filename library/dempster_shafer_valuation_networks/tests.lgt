@@ -28,16 +28,16 @@
 	cover(dempster_shafer_valuation).
 	cover(dempster_shafer_join_tree).
 
-	test(valuation_network_protocols_loaded, deterministic) :-
+	test(dempster_shafer_valuation_networks_valuation_network_protocols_loaded, deterministic) :-
 		current_protocol(valuation_protocol),
 		current_protocol(valuation_combination_protocol),
 		current_protocol(join_tree_protocol).
 
-	test(valuation_protocol_conformance, deterministic) :-
+	test(dempster_shafer_valuation_networks_valuation_protocol_conformance, deterministic) :-
 		conforms_to_protocol(dempster_shafer_valuation, valuation_protocol),
 		conforms_to_protocol(dempster_shafer_valuation, valuation_combination_protocol).
 
-	test(valuation_to_mass_function, deterministic(Specific =~= 0.7)) :-
+	test(dempster_shafer_valuation_networks_valuation_to_mass_function, deterministic(Specific =~= 0.7)) :-
 		dempster_shafer_valuation::valuation_new(
 			[x,y],
 			[x-[a,b], y-[u,v]],
@@ -54,7 +54,7 @@
 			Specific
 		).
 
-	test(mass_function_to_valuation, deterministic(Specific =~= 0.7)) :-
+	test(dempster_shafer_valuation_networks_mass_function_to_valuation, deterministic(Specific =~= 0.7)) :-
 		Frame = [
 			assignment([x-a, y-u]),
 			assignment([x-a, y-v]),
@@ -76,19 +76,19 @@
 		dempster_shafer_valuation::focal_constraints(Valuation, FocalConstraints),
 		memberchk([x-[a], y-[u,v]]-Specific, FocalConstraints).
 
-	test(valuation_conjunctive_combine, deterministic(BMass =~= 0.48)) :-
+	test(dempster_shafer_valuation_networks_valuation_conjunctive_combine, deterministic(BMass =~= 0.48)) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b,c]], [[x-[a,b]]-0.6, [x-[a,b,c]]-0.4], V1),
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b,c]], [[x-[b,c]]-0.8, [x-[a,b,c]]-0.2], V2),
 		dempster_shafer_valuation::combine(V1, V2, Combined),
 		dempster_shafer_valuation::mass(Combined, [x-[b]], BMass).
 
-	test(valuation_total_conflict, deterministic(Conflict =~= 1.0)) :-
+	test(dempster_shafer_valuation_networks_valuation_total_conflict, deterministic(Conflict =~= 1.0)) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[a]]-1.0], V1),
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[b]]-1.0], V2),
 		dempster_shafer_valuation::combine(V1, V2, Combined),
 		dempster_shafer_valuation::mass(Combined, contradiction, Conflict).
 
-	test(valuation_marginalize, deterministic) :-
+	test(dempster_shafer_valuation_networks_valuation_marginalize, deterministic) :-
 		dempster_shafer_valuation::valuation_new(
 			[x,y],
 			[x-[a,b], y-[u,v]],
@@ -104,7 +104,7 @@
 		assertion(A =~= 0.6),
 		assertion(B =~= 0.4).
 
-	test(valuation_extend_and_marginalize, deterministic(Mass =~= 1.0)) :-
+	test(dempster_shafer_valuation_networks_valuation_extend_and_marginalize, deterministic(Mass =~= 1.0)) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[a]]-1.0], Valuation),
 		dempster_shafer_valuation::extend(
 			Valuation,
@@ -115,13 +115,13 @@
 		dempster_shafer_valuation::marginalize(Extended, [x], Marginalized),
 		dempster_shafer_valuation::mass(Marginalized, [x-[a]], Mass).
 
-	test(valuation_combine_scopes, deterministic(Joint =~= 1.0)) :-
+	test(dempster_shafer_valuation_networks_valuation_combine_scopes, deterministic(Joint =~= 1.0)) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[a]]-1.0], V1),
 		dempster_shafer_valuation::valuation_new([y], [y-[u,v]], [[y-[u]]-1.0], V2),
 		dempster_shafer_valuation::combine(V1, V2, Combined),
 		dempster_shafer_valuation::mass(Combined, [x-[a], y-[u]], Joint).
 
-	test(valuation_normalize, deterministic) :-
+	test(dempster_shafer_valuation_networks_valuation_normalize, deterministic) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[a]]-0.6, [x-[a,b]]-0.4], V1),
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[b]]-0.8, [x-[a,b]]-0.2], V2),
 		dempster_shafer_valuation::combine(V1, V2, Combined),
@@ -133,13 +133,13 @@
 		assertion(A =~= ExpectedA),
 		assertion(B =~= ExpectedB).
 
-	test(valuation_normalize_total_conflict, error(domain_error(total_valuation_conflict, 0.0))) :-
+	test(dempster_shafer_valuation_networks_valuation_normalize_total_conflict, error(domain_error(total_valuation_conflict, 0.0))) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[a]]-1.0], V1),
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[b]]-1.0], V2),
 		dempster_shafer_valuation::combine(V1, V2, Combined),
 		dempster_shafer_valuation::normalize(Combined, _Normalized).
 
-	test(valuation_empty_constraint_canonicalization, deterministic(Conflict =~= 1.0)) :-
+	test(dempster_shafer_valuation_networks_valuation_empty_constraint_canonicalization, deterministic(Conflict =~= 1.0)) :-
 		dempster_shafer_valuation::valuation_new(
 			[x],
 			[x-[a,b]],
@@ -150,12 +150,12 @@
 		dempster_shafer_valuation::focal_constraints(Valuation, [contradiction-1.0]),
 		dempster_shafer_valuation::mass(Valuation, contradiction, Conflict).
 
-	test(valuation_explicit_dempster_rule, error(domain_error(total_valuation_conflict, 0.0))) :-
+	test(dempster_shafer_valuation_networks_valuation_explicit_dempster_rule, error(domain_error(total_valuation_conflict, 0.0))) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[a]]-1.0], V1),
 		dempster_shafer_valuation::valuation_new([x], [x-[a,b]], [[x-[b]]-1.0], V2),
 		dempster_shafer_valuation::combine(V1, V2, _Combined, [final_rule(dempster_rule)]).
 
-	test(valuation_assignment_bound, error(domain_error(maximum_local_assignments, 4))) :-
+	test(dempster_shafer_valuation_networks_valuation_assignment_bound, error(domain_error(maximum_local_assignments, 4))) :-
 		dempster_shafer_valuation::valuation_new(
 			[x,y],
 			[x-[a,b], y-[u,v]],
@@ -164,10 +164,10 @@
 		),
 		dempster_shafer_valuation::valuation_to_mass_function(Valuation, _MassFunction, [maximum_local_assignments(3)]).
 
-	test(join_tree_protocol_conformance, deterministic) :-
+	test(dempster_shafer_valuation_networks_join_tree_protocol_conformance, deterministic) :-
 		conforms_to_protocol(dempster_shafer_join_tree, join_tree_protocol).
 
-	test(join_tree_chain_query, deterministic(A =~= DirectA)) :-
+	test(dempster_shafer_valuation_networks_join_tree_chain_query, deterministic(A =~= DirectA)) :-
 		dempster_shafer_valuation::valuation_new(
 			[x,y],
 			[x-[a,b], y-[u,v]],
@@ -192,18 +192,18 @@
 		memberchk(calibrated(true), Diagnostics),
 		memberchk(message_count(2), Diagnostics).
 
-	test(valuation_unbound_world_option, error(domain_error(option, world(_)))) :-
+	test(dempster_shafer_valuation_networks_valuation_unbound_world_option, error(domain_error(option, world(_)))) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a]], [[x-[a]]-1.0], _Valuation, [world(_)]).
 
-	test(valuation_unbound_final_rule_option, error(domain_error(option, final_rule(_)))) :-
+	test(dempster_shafer_valuation_networks_valuation_unbound_final_rule_option, error(domain_error(option, final_rule(_)))) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a]], [[x-[a]]-1.0], Valuation),
 		dempster_shafer_valuation::combine(Valuation, Valuation, _Combined, [final_rule(_)]).
 
-	test(join_tree_unbound_order_option, error(domain_error(option, elimination_order(_)))) :-
+	test(dempster_shafer_valuation_networks_join_tree_unbound_order_option, error(domain_error(option, elimination_order(_)))) :-
 		dempster_shafer_valuation::valuation_new([x], [x-[a]], [[x-[a]]-1.0], Valuation),
 		dempster_shafer_join_tree::new([Valuation], _Tree, [elimination_order(_)]).
 
-	test(join_tree_diamond, deterministic(Largest =< 3)) :-
+	test(dempster_shafer_valuation_networks_join_tree_diamond, deterministic(Largest =< 3)) :-
 		chain_domains([x,y,z,w], Domains),
 		valuation_for_edge(x-y, Domains, XY),
 		valuation_for_edge(y-z, Domains, YZ),
@@ -216,7 +216,7 @@
 		dempster_shafer_join_tree::diagnostics(Tree, Diagnostics),
 		memberchk(largest_clique_size(Largest), Diagnostics).
 
-	test(join_tree_chain_scale, deterministic(Mass =~= 1.0)) :-
+	test(dempster_shafer_valuation_networks_join_tree_chain_scale, deterministic(Mass =~= 1.0)) :-
 		Variables = [
 			x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,
 			x11,x12,x13,x14,x15,x16,x17,x18,x19,x20

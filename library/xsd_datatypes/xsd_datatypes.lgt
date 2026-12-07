@@ -25,7 +25,7 @@
 		version is 1:0:0,
 		author is 'Paulo Moura',
 		date is 2026-12-06,
-		comment is 'XML Schema Definition Language (XSD) 1.1 Part 2 datatypes lexical validation, lexical-to-value mapping, and canonical mapping for the datatypes most commonly used with RDF: strings, booleans, decimals, integers, floating-point numbers, durations, dates and times, binary data, and URIs.',
+		comment is 'XML Schema Definition Language (XSD) 1.1 Part 2 datatypes lexical validation, lexical-to-value mapping, and canonical mapping for the datatypes most commonly used with RDF: strings, XML names, booleans, decimals, integers, floating-point numbers, durations, dates and times, binary data, and URIs.',
 		parameters is [
 			'Representation' - 'Lexical forms representation. Valid values are ``atom``, ``codes``, and ``chars``. The representation does not affect the datatype names (always atoms) nor the values (except for string-based datatypes, whose values are text using the same representation).'
 		],
@@ -90,6 +90,28 @@
 		]
 	]).
 
+	:- public(compare/5).
+	:- mode(compare(?atom, +atom, ++text, +atom, ++text), zero_or_one).
+	:- info(compare/5, [
+		comment is 'Compares the values of two lexical forms in the value space. Fails if any of the lexical forms is not in the lexical space of its datatype, if the datatypes have incomparable value spaces, or if the values are incomparable (the ``nan`` value; date and time values with and without timezone whose order is indeterminate as per the XSD 1.1 rules, i.e. when the order depends on the unspecified timezone offset, which can be at most 14 hours; and ``duration`` values with different order of their month and second components). The comparable value spaces are: the numeric datatypes (integers and decimals are compared exactly; when comparing with ``float`` or ``double`` values, both values are promoted to floating-point numbers; the infinities are the smallest and largest values and negative zero equals zero); the string datatypes (``string``, ``normalizedString``, ``token``, ``language``, ``Name``, ``NCName``, ``NMTOKEN``, ``ID``, ``IDREF``, and ``ENTITY``) and ``anyURI`` (compared using the code point order, which is not defined by XSD); ``boolean`` (``false`` is smaller than ``true``, which is not defined by XSD); ``hexBinary`` and ``base64Binary`` (compared by lexicographic order of their octets, which is not defined by XSD); the duration datatypes (``duration``, ``yearMonthDuration``, and ``dayTimeDuration``, which are partially ordered: the order is determined only when the order of the months and of the seconds is the same); and the date and time datatypes (``dateTime`` and ``dateTimeStamp``, ``date``, ``time``, ``gYearMonth``, ``gYear``, ``gMonthDay``, ``gDay``, and ``gMonth``; values of different datatypes, except ``dateTime`` and ``dateTimeStamp``, are incomparable). The datatypes can be given using their local names or their IRIs.',
+		argnames is ['Order', 'Datatype1', 'Lexical1', 'Datatype2', 'Lexical2'],
+		exceptions is [
+			'``Datatype1`` or ``Datatype2`` is a variable' - instantiation_error,
+			'``Datatype1`` or ``Datatype2`` is not a supported datatype' - domain_error(xsd_datatype, 'Datatype')
+		]
+	]).
+
+	:- public(equal/4).
+	:- mode(equal(+atom, ++text, +atom, ++text), zero_or_one).
+	:- info(equal/4, [
+		comment is 'True iff the values of two lexical forms are equal in the value space. Values are equal when the ``compare/5`` predicate would return ``=`` with the exception of the ``nan`` value, which is equal to itself (as it is a single value). Lexical forms that are not in the lexical space of their datatype, and values of datatypes with different value spaces, are never equal.',
+		argnames is ['Datatype1', 'Lexical1', 'Datatype2', 'Lexical2'],
+		exceptions is [
+			'``Datatype1`` or ``Datatype2`` is a variable' - instantiation_error,
+			'``Datatype1`` or ``Datatype2`` is not a supported datatype' - domain_error(xsd_datatype, 'Datatype')
+		]
+	]).
+
 	:- public(canonical/3).
 	:- mode(canonical(+atom, ++text, -text), zero_or_one).
 	:- info(canonical/3, [
@@ -111,6 +133,12 @@
 	datatype(normalizedString).
 	datatype(token).
 	datatype(language).
+	datatype('Name').
+	datatype('NCName').
+	datatype('NMTOKEN').
+	datatype('ID').
+	datatype('IDREF').
+	datatype('ENTITY').
 	datatype(anyURI).
 	datatype(boolean).
 	datatype(decimal).
@@ -164,6 +192,12 @@
 	base_type_(normalizedString, string).
 	base_type_(token, normalizedString).
 	base_type_(language, token).
+	base_type_('Name', token).
+	base_type_('NCName', 'Name').
+	base_type_('NMTOKEN', token).
+	base_type_('ID', 'NCName').
+	base_type_('IDREF', 'NCName').
+	base_type_('ENTITY', 'NCName').
 	base_type_(integer, decimal).
 	base_type_(nonPositiveInteger, integer).
 	base_type_(negativeInteger, nonPositiveInteger).
@@ -235,6 +269,255 @@
 		lexical(Datatype, Value, Canonical),
 		!.
 
+	compare(Order, Datatype1, Lexical1, Datatype2, Lexical2) :-
+		typed_value(Datatype1, Lexical1, Family, Value1),
+		typed_value(Datatype2, Lexical2, Family, Value2),
+		family_order(Family, Value1, Value2, Order0),
+		!,
+		Order = Order0.
+
+	equal(Datatype1, Lexical1, Datatype2, Lexical2) :-
+		typed_value(Datatype1, Lexical1, Family, Value1),
+		typed_value(Datatype2, Lexical2, Family, Value2),
+		family_equal(Family, Value1, Value2),
+		!.
+
+	typed_value(Datatype, Lexical, Family, Value) :-
+		datatype_name(Datatype, Name),
+		text_codes(Lexical, Codes),
+		value_codes(Name, Codes, Value),
+		!,
+		value_family(Name, Family).
+
+	% datatypes in the same family have comparable values
+	value_family(Name, Family) :-
+		(	text_datatype(Name),
+			Name \== anyURI ->
+			Family = text
+		;	numeric_datatype(Name) ->
+			Family = numeric
+		;	memberchk(Name, [duration, yearMonthDuration, dayTimeDuration]) ->
+			Family = duration
+		;	memberchk(Name, [dateTime, dateTimeStamp]) ->
+			Family = dateTime
+		;	Family = Name
+		).
+
+	numeric_datatype(decimal).
+	numeric_datatype(float).
+	numeric_datatype(double).
+	numeric_datatype(Name) :-
+		integer_bounds(Name, _, _).
+
+	family_order(numeric, Value1, Value2, Order) :-
+		numeric_order(Value1, Value2, Order).
+	family_order(text, Codes1, Codes2, Order) :-
+		compare_codes(Codes1, Codes2, Order).
+	family_order(anyURI, Codes1, Codes2, Order) :-
+		compare_codes(Codes1, Codes2, Order).
+	family_order(boolean, Value1, Value2, Order) :-
+		boolean_rank(Value1, Rank1),
+		boolean_rank(Value2, Rank2),
+		compare(Order, Rank1, Rank2).
+	family_order(hexBinary, Octets1, Octets2, Order) :-
+		compare_codes(Octets1, Octets2, Order).
+	family_order(base64Binary, Octets1, Octets2, Order) :-
+		compare_codes(Octets1, Octets2, Order).
+	family_order(duration, Value1, Value2, Order) :-
+		duration_order(Value1, Value2, Order).
+	family_order(Family, Value1, Value2, Order) :-
+		temporal_family(Family),
+		temporal_order(Family, Value1, Value2, Order).
+
+	family_equal(numeric, Value1, Value2) :-
+		(	Value1 == nan ->
+			Value2 == nan
+		;	Value2 \== nan,
+			numeric_order(Value1, Value2, (=))
+		).
+	family_equal(text, Codes, Codes).
+	family_equal(anyURI, Codes, Codes).
+	family_equal(boolean, Value, Value).
+	family_equal(hexBinary, Octets, Octets).
+	family_equal(base64Binary, Octets, Octets).
+	family_equal(duration, Value1, Value2) :-
+		duration_order(Value1, Value2, (=)).
+	family_equal(Family, Value1, Value2) :-
+		temporal_family(Family),
+		temporal_order(Family, Value1, Value2, (=)).
+
+	boolean_rank(false, 0).
+	boolean_rank(true, 1).
+
+	% lexicographic order
+	compare_codes([], [], (=)).
+	compare_codes([], [_| _], (<)) :-
+		!.
+	compare_codes([_| _], [], (>)) :-
+		!.
+	compare_codes([Code1| Codes1], [Code2| Codes2], Order) :-
+		(	Code1 < Code2 ->
+			Order = (<)
+		;	Code1 > Code2 ->
+			Order = (>)
+		;	compare_codes(Codes1, Codes2, Order)
+		).
+
+	% exact numbers are represented as decimal(Unscaled, Scale) terms
+	exact_number(Integer, decimal(Integer, 0)) :-
+		integer(Integer),
+		!.
+	exact_number(decimal(Unscaled, Scale), decimal(Unscaled, Scale)).
+
+	exact_order(decimal(Unscaled1, Scale1), decimal(Unscaled2, Scale2), Order) :-
+		Scaled1 is Unscaled1 * 10^Scale2,
+		Scaled2 is Unscaled2 * 10^Scale1,
+		compare(Order, Scaled1, Scaled2).
+
+	% infinities are the smallest and largest numbers; nan is not comparable
+	numeric_order(Value1, Value2, Order) :-
+		numeric_class(Value1, Class1, Number1),
+		numeric_class(Value2, Class2, Number2),
+		Class1 \== nan,
+		Class2 \== nan,
+		(	Class1 =\= Class2 ->
+			compare(Order, Class1, Class2)
+		;	Class1 =:= 0 ->
+			finite_order(Number1, Number2, Order)
+		;	Order = (=)
+		).
+
+	numeric_class(Value, Class, Number) :-
+		(	Value == nan ->
+			Class = nan
+		;	Value == positive_infinity ->
+			Class = 1
+		;	Value == negative_infinity ->
+			Class = -1
+		;	Value == negative_zero ->
+			Class = 0,
+			Number = decimal(0, 0)
+		;	float(Value) ->
+			Class = 0,
+			Number = Value
+		;	Class = 0,
+			exact_number(Value, Number)
+		).
+
+	finite_order(Number1, Number2, Order) :-
+		(	Number1 = decimal(_, _),
+			Number2 = decimal(_, _) ->
+			exact_order(Number1, Number2, Order)
+		;	promoted_float(Number1, Float1),
+			promoted_float(Number2, Float2),
+			(	Float1 < Float2 ->
+				Order = (<)
+			;	Float1 > Float2 ->
+				Order = (>)
+			;	Order = (=)
+			)
+		).
+
+	promoted_float(decimal(Unscaled, Scale), Float) :-
+		!,
+		Float is float(Unscaled) / 10.0 ** Scale.
+	promoted_float(Float, Float).
+
+	% partial order: the months and the seconds must not be ordered differently
+	duration_order(duration(Months1, Seconds1), duration(Months2, Seconds2), Order) :-
+		compare(MonthsOrder, Months1, Months2),
+		exact_number(Seconds1, Exact1),
+		exact_number(Seconds2, Exact2),
+		exact_order(Exact1, Exact2, SecondsOrder),
+		(	MonthsOrder == SecondsOrder ->
+			Order = MonthsOrder
+		;	MonthsOrder == (=) ->
+			Order = SecondsOrder
+		;	SecondsOrder == (=),
+			Order = MonthsOrder
+		).
+
+	temporal_family(dateTime).
+	temporal_family(date).
+	temporal_family(time).
+	temporal_family(gYearMonth).
+	temporal_family(gYear).
+	temporal_family(gMonthDay).
+	temporal_family(gDay).
+	temporal_family(gMonth).
+
+	% values with and without timezone are compared as defined in XSD 1.1: the order is only determined when it
+	% holds for all the possible timezone offsets (between -14:00 and +14:00) of the value without timezone
+	temporal_order(Family, Value1, Value2, Order) :-
+		temporal_fields(Family, Value1, Fields1, Timezone1),
+		temporal_fields(Family, Value2, Fields2, Timezone2),
+		(	Timezone1 == none,
+			Timezone2 == none ->
+			instant(Fields1, 0, Instant1),
+			instant(Fields2, 0, Instant2),
+			exact_order(Instant1, Instant2, Order)
+		;	Timezone1 \== none,
+			Timezone2 \== none ->
+			instant(Fields1, Timezone1, Instant1),
+			instant(Fields2, Timezone2, Instant2),
+			exact_order(Instant1, Instant2, Order)
+		;	Timezone1 == none ->
+			instant(Fields1, -840, Latest1),
+			instant(Fields1, 840, Earliest1),
+			instant(Fields2, Timezone2, Instant2),
+			(	exact_order(Latest1, Instant2, (<)) ->
+				Order = (<)
+			;	exact_order(Earliest1, Instant2, (>)),
+				Order = (>)
+			)
+		;	instant(Fields1, Timezone1, Instant1),
+			instant(Fields2, 840, Earliest2),
+			instant(Fields2, -840, Latest2),
+			(	exact_order(Instant1, Earliest2, (<)) ->
+				Order = (<)
+			;	exact_order(Instant1, Latest2, (>)),
+				Order = (>)
+			)
+		).
+
+	% the fields of date and time values are mapped to the fields of a date and time (with reference values for the
+	% fields that are not present)
+	temporal_fields(dateTime, dateTime(Year, Month, Day, Hour, Minute, Second, Timezone), f(Year, Month, Day, Hour, Minute, Second), Timezone).
+	temporal_fields(date, date(Year, Month, Day, Timezone), f(Year, Month, Day, 0, 0, 0), Timezone).
+	temporal_fields(time, time(Hour, Minute, Second, Timezone), f(1972, 12, 31, Hour, Minute, Second), Timezone).
+	temporal_fields(gYearMonth, g_year_month(Year, Month, Timezone), f(Year, Month, 1, 0, 0, 0), Timezone).
+	temporal_fields(gYear, g_year(Year, Timezone), f(Year, 1, 1, 0, 0, 0), Timezone).
+	temporal_fields(gMonthDay, g_month_day(Month, Day, Timezone), f(1972, Month, Day, 0, 0, 0), Timezone).
+	temporal_fields(gDay, g_day(Day, Timezone), f(1972, 12, Day, 0, 0, 0), Timezone).
+	temporal_fields(gMonth, g_month(Month, Timezone), f(1972, Month, 1, 0, 0, 0), Timezone).
+
+	% the instant (as an exact number of seconds since 1970-01-01T00:00:00Z) for fields in a timezone given as an
+	% offset in minutes
+	instant(f(Year, Month, Day, Hour, Minute, Second), Offset, decimal(Unscaled, Scale)) :-
+		days_from_civil(Year, Month, Day, Days),
+		Seconds is Days * 86400 + Hour * 3600 + Minute * 60 - Offset * 60,
+		(	Second = decimal(SecondUnscaled, Scale) ->
+			Unscaled is Seconds * 10^Scale + SecondUnscaled
+		;	Unscaled is Seconds + Second,
+			Scale = 0
+		).
+
+	% days since 1970-01-01 in the proleptic Gregorian calendar (year zero is 1 BCE)
+	days_from_civil(Year0, Month, Day, Days) :-
+		(	Month =< 2 ->
+			Year is Year0 - 1
+		;	Year = Year0
+		),
+		Era is (Year - Year mod 400) // 400,
+		YearOfEra is Year - Era * 400,
+		(	Month > 2 ->
+			MonthIndex is Month - 3
+		;	MonthIndex is Month + 9
+		),
+		DayOfYear is (153 * MonthIndex + 2) // 5 + Day - 1,
+		DayOfEra is YearOfEra * 365 + YearOfEra // 4 - YearOfEra // 100 + DayOfYear,
+		Days is Era * 146097 + DayOfEra - 719468.
+
 	datatype_name(Datatype, Name) :-
 		(	var(Datatype) ->
 			instantiation_error
@@ -252,6 +535,12 @@
 	text_datatype(normalizedString).
 	text_datatype(token).
 	text_datatype(language).
+	text_datatype('Name').
+	text_datatype('NCName').
+	text_datatype('NMTOKEN').
+	text_datatype('ID').
+	text_datatype('IDREF').
+	text_datatype('ENTITY').
 	text_datatype(anyURI).
 
 	% lexical-to-value mapping
@@ -267,6 +556,18 @@
 		collapsed_spaces(Codes).
 	value_codes(language, Codes, Codes) :-
 		language_tag(Codes).
+	value_codes('Name', Codes, Codes) :-
+		xml_name(Codes, true).
+	value_codes('NCName', Codes, Codes) :-
+		xml_name(Codes, false).
+	value_codes('NMTOKEN', Codes, Codes) :-
+		xml_name_token(Codes).
+	value_codes('ID', Codes, Codes) :-
+		xml_name(Codes, false).
+	value_codes('IDREF', Codes, Codes) :-
+		xml_name(Codes, false).
+	value_codes('ENTITY', Codes, Codes) :-
+		xml_name(Codes, false).
 	value_codes(anyURI, Codes, Codes) :-
 		xml_chars(Codes),
 		escape_uri_codes(Codes, EscapedCodes),
@@ -308,7 +609,8 @@
 	value_codes(hexBinary, Codes, Value) :-
 		phrase(hex_binary_lexical(Value), Codes).
 	value_codes(base64Binary, Codes, Value) :-
-		phrase(base64_binary_lexical(Value), Codes).
+		base64_despace(Codes, Stripped),
+		phrase(base64_binary_lexical(Value), Stripped).
 	value_codes(Name, Codes, Value) :-
 		integer_bounds(Name, Minimum, Maximum),
 		phrase(integer_lexical(Value), Codes),
@@ -378,6 +680,51 @@
 			Next \== 32,
 			collapsed_spaces_rest(Codes)
 		;	collapsed_spaces_rest(Codes)
+		).
+
+	% XML 1.0 (fifth edition) Name and NCName productions; the Boolean argument
+	% tells if colons are allowed
+	xml_name([Code| Codes], Colons) :-
+		name_start_char(Code, Colons),
+		name_chars(Codes, Colons).
+
+	xml_name_token([Code| Codes]) :-
+		name_char(Code, true),
+		name_chars(Codes, true).
+
+	name_chars([], _).
+	name_chars([Code| Codes], Colons) :-
+		name_char(Code, Colons),
+		name_chars(Codes, Colons).
+
+	name_start_char(Code, Colons) :-
+		(	Code == 0': ->
+			Colons == true
+		;	Code >= 0'A, Code =< 0'Z -> true
+		;	Code == 0'_ -> true
+		;	Code >= 0'a, Code =< 0'z -> true
+		;	Code >= 0xC0, Code =< 0xD6 -> true
+		;	Code >= 0xD8, Code =< 0xF6 -> true
+		;	Code >= 0xF8, Code =< 0x2FF -> true
+		;	Code >= 0x370, Code =< 0x37D -> true
+		;	Code >= 0x37F, Code =< 0x1FFF -> true
+		;	Code >= 0x200C, Code =< 0x200D -> true
+		;	Code >= 0x2070, Code =< 0x218F -> true
+		;	Code >= 0x2C00, Code =< 0x2FEF -> true
+		;	Code >= 0x3001, Code =< 0xD7FF -> true
+		;	Code >= 0xF900, Code =< 0xFDCF -> true
+		;	Code >= 0xFDF0, Code =< 0xFFFD -> true
+		;	Code >= 0x10000, Code =< 0xEFFFF
+		).
+
+	name_char(Code, Colons) :-
+		(	name_start_char(Code, Colons) -> true
+		;	Code == 0'- -> true
+		;	Code == 0'. -> true
+		;	Code >= 0'0, Code =< 0'9 -> true
+		;	Code == 0xB7 -> true
+		;	Code >= 0x300, Code =< 0x36F -> true
+		;	Code >= 0x203F, Code =< 0x2040
 		).
 
 	% [a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*
@@ -897,8 +1244,19 @@
 	hex_binary_lexical([]) -->
 		[].
 
-	% groups of four characters, with the last group possibly padded; spaces
-	% between groups are not supported
+	% groups of four characters, with the last group possibly padded; the white
+	% space between the characters is removed before parsing
+	base64_despace([], []).
+	base64_despace([Code| Codes], [Code| Stripped]) :-
+		Code =\= 32,
+		(	Codes = [32| Codes1],
+			(	Code =\= 0'=
+			;	Codes1 = [0'=| _]
+			) ->
+			base64_despace(Codes1, Stripped)
+		;	base64_despace(Codes, Stripped)
+		).
+
 	base64_binary_lexical([Octet1, Octet2, Octet3| Octets]) -->
 		base64_char(A),
 		base64_char(B),

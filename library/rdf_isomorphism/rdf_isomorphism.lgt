@@ -19,7 +19,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf_isomorphism).
+:- object(rdf_isomorphism,
+	imports(options)).
 
 	:- info([
 		version is 1:0:0,
@@ -64,6 +65,23 @@
 		]
 	]).
 
+	:- public(isomorphic/3).
+	:- mode(isomorphic(+list(compound), +list(compound), +list(compound)), zero_or_one_or_error).
+	:- info(isomorphic/3, [
+		comment is 'True iff the two lists of statements (triples or quads) are isomorphic. Supported options: ``normalize_literals(Boolean)`` (default ``false``) to compare literals by value: when ``true``, typed literals with datatypes recognized by the ``rdf`` library are replaced by the literal with the canonical lexical form before comparing (ill-typed literals and literals with other datatypes are compared as they are).',
+		argnames is ['Statements1', 'Statements2', 'Options'],
+		exceptions is [
+			'``Statements1`` or ``Statements2`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Statements1`` or ``Statements2`` is neither a partial list nor a list' - type_error(list, 'Statements'),
+			'An element ``Statement`` of ``Statements1`` or ``Statements2`` is not ground' - instantiation_error,
+			'An element ``Statement`` of ``Statements1`` or ``Statements2`` is ground but not a well-formed triple or quad' - domain_error(rdf_statement, 'Statement'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option')
+		]
+	]).
+
 	:- public(isomorphism/3).
 	:- mode(isomorphism(+list(compound), +list(compound), -list(pair)), zero_or_one_or_error).
 	:- info(isomorphism/3, [
@@ -77,21 +95,49 @@
 		]
 	]).
 
+	:- public(isomorphism/4).
+	:- mode(isomorphism(+list(compound), +list(compound), -list(pair), +list(compound)), zero_or_one_or_error).
+	:- info(isomorphism/4, [
+		comment is 'True iff the two lists of statements (triples or quads) are isomorphic. The bijection is returned as in the ``isomorphism/3`` predicate. Supported options: see the ``isomorphic/3`` predicate.',
+		argnames is ['Statements1', 'Statements2', 'Bijection', 'Options'],
+		exceptions is [
+			'``Statements1`` or ``Statements2`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Statements1`` or ``Statements2`` is neither a partial list nor a list' - type_error(list, 'Statements'),
+			'An element ``Statement`` of ``Statements1`` or ``Statements2`` is not ground' - instantiation_error,
+			'An element ``Statement`` of ``Statements1`` or ``Statements2`` is ground but not a well-formed triple or quad' - domain_error(rdf_statement, 'Statement'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option')
+		]
+	]).
+
 	:- uses(type, [
 		check/3
 	]).
 
 	isomorphic(Statements1, Statements2) :-
-		isomorphism(Statements1, Statements2, _).
+		isomorphism(Statements1, Statements2, _, []).
+
+	isomorphic(Statements1, Statements2, Options) :-
+		isomorphism(Statements1, Statements2, _, Options).
 
 	isomorphism(Statements1, Statements2, Bijection) :-
+		isomorphism(Statements1, Statements2, Bijection, []).
+
+	isomorphism(Statements1, Statements2, Bijection, Options) :-
 		context(Context),
 		check(list, Statements1, Context),
 		check(list, Statements2, Context),
+		^^check_options(Options),
+		^^merge_options(Options, Merged),
+		^^option(normalize_literals(Normalize), Merged),
 		check_statements(Statements1),
 		check_statements(Statements2),
-		sort(Statements1, Sorted1),
-		sort(Statements2, Sorted2),
+		normalize_statements(Normalize, Statements1, Normalized1),
+		normalize_statements(Normalize, Statements2, Normalized2),
+		sort(Normalized1, Sorted1),
+		sort(Normalized2, Sorted2),
 		split_statements(Sorted1, Ground1, Blank1),
 		split_statements(Sorted2, Ground2, Blank2),
 		Ground1 == Ground2,
@@ -110,6 +156,42 @@
 		search(Colors3, Colors4, NumberOfColors, Incidences1, Incidences2, Statements3, Target, Pairs),
 		!,
 		bnode_pairs(Pairs, Bijection).
+
+	% options (see the options library)
+
+	default_option(normalize_literals(false)).
+
+	valid_option(normalize_literals(Boolean)) :-
+		once((Boolean == true; Boolean == false)).
+
+	% literals with the same value but different lexical forms are mapped to the same literal
+	normalize_statements(false, Statements, Statements).
+	normalize_statements(true, Statements0, Statements) :-
+		normalize_statements_(Statements0, Statements).
+
+	normalize_statements_([], []).
+	normalize_statements_([Statement0| Statements0], [Statement| Statements]) :-
+		Statement0 =.. [Functor| Terms0],
+		normalize_terms(Terms0, Terms),
+		Statement =.. [Functor| Terms],
+		normalize_statements_(Statements0, Statements).
+
+	normalize_terms([], []).
+	normalize_terms([Term0| Terms0], [Term| Terms]) :-
+		normalize_term(Term0, Term),
+		normalize_terms(Terms0, Terms).
+
+	normalize_term(literal(Lexical, Datatype), Term) :-
+		!,
+		(	rdf::canonical_literal(literal(Lexical, Datatype), Canonical) ->
+			Term = Canonical
+		;	Term = literal(Lexical, Datatype)
+		).
+	normalize_term(triple_term(Subject0, Predicate, Object0), triple_term(Subject, Predicate, Object)) :-
+		!,
+		normalize_term(Subject0, Subject),
+		normalize_term(Object0, Object).
+	normalize_term(Term, Term).
 
 	check_statements([]).
 	check_statements([Statement| Statements]) :-

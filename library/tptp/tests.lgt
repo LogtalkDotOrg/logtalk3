@@ -58,39 +58,39 @@
 
 	% lexer tests
 
-	test(lexer_words_and_variables, deterministic(Summary == [word-p, variable-'X', word-'hello world', word-'it\'s', word-'a\\b', end-none])) :-
+	test(tptp_lexer_words_and_variables, deterministic(Summary == [word-p, variable-'X', word-'hello world', word-'it\'s', word-'a\\b', end-none])) :-
 		tokens('p X \'hello world\' \'it\\\'s\' \'a\\\\b\'', Summary).
 
-	test(lexer_quoted_lower_word_is_a_word, deterministic(Summary == [word-abc, end-none])) :-
+	test(tptp_lexer_quoted_lower_word_is_a_word, deterministic(Summary == [word-abc, end-none])) :-
 		tokens('\'abc\'', Summary).
 
-	test(lexer_distinct_object, deterministic(Summary == [distinct-'a "b" c', end-none])) :-
+	test(tptp_lexer_distinct_object, deterministic(Summary == [distinct-'a "b" c', end-none])) :-
 		tokens('"a \\"b\\" c"', Summary).
 
-	test(lexer_dollar_words, deterministic(Summary == [dollar-'$true', dollar-'$$sys', dollar-'$tType', end-none])) :-
+	test(tptp_lexer_dollar_words, deterministic(Summary == [dollar-'$true', dollar-'$$sys', dollar-'$tType', end-none])) :-
 		tokens('$true $$sys $tType', Summary).
 
-	test(lexer_numbers, deterministic(Summary == [integer-12, integer-(-3), integer-4, rational-(1/2), rational-(-1/3), real-'1.5', real-'-2.5e-3', real-'1e5', real-'1e+5', end-none])) :-
+	test(tptp_lexer_numbers, deterministic(Summary == [integer-12, integer-(-3), integer-4, rational-(1/2), rational-(-1/3), real-'1.5', real-'-2.5e-3', real-'1e5', real-'1e+5', end-none])) :-
 		tokens('12 -3 +4 1/2 -1/3 1.5 -2.5e-3 1e5 1E+5', Summary).
 
-	test(lexer_integer_followed_by_period, deterministic(Summary == [integer-1, punctuation-'.', end-none])) :-
+	test(tptp_lexer_integer_followed_by_period, deterministic(Summary == [integer-1, punctuation-'.', end-none])) :-
 		tokens('1.', Summary).
 
-	test(lexer_punctuation, deterministic(Atom == '<~> <=> <= => ~| ~& != !> = ! ? ~ & | ( ) [ ] , : > *')) :-
+	test(tptp_lexer_punctuation, deterministic(Atom == '<~> <=> <= => ~| ~& != !> = ! ? ~ & | ( ) [ ] , : > *')) :-
 		% punctuation atoms are not written as arguments (some of them are operators)
 		atom_codes('<~> <=> <= => ~| ~& != !> = ! ? ~ & | ( ) [ ] , : > *', Codes),
 		tptp_lexer::tokens(Codes, Tokens),
 		punctuation_text(Tokens, Atom).
 
-	test(lexer_extended_punctuation, deterministic(Atom == '--> @+ @- ?* << == := !! ?? @@+ @@- @=')) :-
+	test(tptp_lexer_extended_punctuation, deterministic(Atom == '--> @+ @- ?* << == := !! ?? @@+ @@- @=')) :-
 		atom_codes('--> @+ @- ?* << == := !! ?? @@+ @@- @=', Codes),
 		tptp_lexer::tokens(Codes, Tokens),
 		punctuation_text(Tokens, Atom).
 
-	test(lexer_comments, deterministic(Summary == [comment-(line-' a line'), word-a, comment-((block)-' a\nblock '), word-b, end-none])) :-
+	test(tptp_lexer_comments, deterministic(Summary == [comment-(line-' a line'), word-a, comment-((block)-' a\nblock '), word-b, end-none])) :-
 		tokens('% a line\na /* a\nblock */ b', Summary).
 
-	test(lexer_positions, deterministic) :-
+	test(tptp_lexer_positions, deterministic) :-
 		atom_codes('fof( \n  a\n/*x\n*/b', Codes),
 		tptp_lexer::tokens(Codes, Tokens),
 		Tokens = [token(word, fof, L1, C1), token(punctuation, '(', L2, C2), token(word, a, L3, C3), token(comment, _, L4, C4), token(word, b, L5, C5), token(end, _, _, _)],
@@ -101,33 +101,33 @@
 		% the block comment spans two lines
 		assertion(L5-C5 == 4-3).
 
-	test(lexer_unterminated_quoted, error(syntax_error(tptp(1, 1, unterminated_quoted_text)))) :-
+	test(tptp_lexer_unterminated_quoted, error(syntax_error(tptp(1, 1, unterminated_quoted_text)))) :-
 		tokens('\'abc', _).
 
-	test(lexer_unterminated_block_comment, error(syntax_error(tptp(1, 3, unterminated_block_comment)))) :-
+	test(tptp_lexer_unterminated_block_comment, error(syntax_error(tptp(1, 3, unterminated_block_comment)))) :-
 		tokens('a /* abc', _).
 
-	test(lexer_unexpected_character, error(syntax_error(tptp(1, 3, unexpected_character('#'))))) :-
+	test(tptp_lexer_unexpected_character, error(syntax_error(tptp(1, 3, unexpected_character('#'))))) :-
 		tokens('a #', _).
 
-	test(lexer_invalid_dollar_word, error(syntax_error(tptp(1, 1, invalid_dollar_word)))) :-
+	test(tptp_lexer_invalid_dollar_word, error(syntax_error(tptp(1, 1, invalid_dollar_word)))) :-
 		tokens('$ x', _).
 
-	test(lexer_not_codes, error(type_error(codes, foo))) :-
+	test(tptp_lexer_not_codes, error(type_error(codes, foo))) :-
 		tptp_lexer::tokens(foo, _).
 
 	% parser tests: annotated formulae
 
-	test(parser_atoms_and_terms, deterministic(Item == annotated(fof, a, axiom, atom(p, [var('X'), fun(f, [fun(c, []), integer(1), rational(1, 2), real('1.5'), distinct_object(obj)]), fun('$sum', [integer(1), integer(2)])]), none))) :-
+	test(tptp_parser_atoms_and_terms, deterministic(Item == annotated(fof, a, axiom, atom(p, [var('X'), fun(f, [fun(c, []), integer(1), rational(1, 2), real('1.5'), distinct_object(obj)]), fun('$sum', [integer(1), integer(2)])]), none))) :-
 		parse_item('fof(a, axiom, p(X, f(c, 1, 1/2, 1.5, "obj"), $sum(1, 2))).', Item).
 
-	test(parser_constants_and_defined_atoms, deterministic(Item == annotated(fof, a, axiom, and([atom(p, []), atom('$true', []), atom('$less', [integer(1), integer(2)])]), none))) :-
+	test(tptp_parser_constants_and_defined_atoms, deterministic(Item == annotated(fof, a, axiom, and([atom(p, []), atom('$true', []), atom('$less', [integer(1), integer(2)])]), none))) :-
 		parse_item('fof(a, axiom, (p & $true & $less(1, 2))).', Item).
 
-	test(parser_equality, deterministic(Item == annotated(fof, a, axiom, and([equal(fun(f, [var('X')]), fun(a, [])), not_equal(var('X'), var('Y')), not(equal(fun(a, []), fun(b, [])))]), none))) :-
+	test(tptp_parser_equality, deterministic(Item == annotated(fof, a, axiom, and([equal(fun(f, [var('X')]), fun(a, [])), not_equal(var('X'), var('Y')), not(equal(fun(a, []), fun(b, [])))]), none))) :-
 		parse_item('fof(a, axiom, (f(X) = a & X != Y & ~ a = b)).', Item).
 
-	test(parser_all_connectives, deterministic) :-
+	test(tptp_parser_all_connectives, deterministic) :-
 		parse_formula(fof, 'p => q', implies(atom(p, []), atom(q, []))),
 		parse_formula(fof, 'p <= q', implied_by(atom(p, []), atom(q, []))),
 		parse_formula(fof, 'p <=> q', equiv(atom(p, []), atom(q, []))),
@@ -135,39 +135,39 @@
 		parse_formula(fof, 'p ~| q', nor(atom(p, []), atom(q, []))),
 		parse_formula(fof, 'p ~& q', nand(atom(p, []), atom(q, []))).
 
-	test(parser_associative_chains_are_flat, deterministic) :-
+	test(tptp_parser_associative_chains_are_flat, deterministic) :-
 		parse_formula(fof, 'p & q & r', and([atom(p, []), atom(q, []), atom(r, [])])),
 		parse_formula(fof, 'p | q | r | s', or([atom(p, []), atom(q, []), atom(r, []), atom(s, [])])).
 
-	test(parser_parentheses_are_kept_as_nesting, deterministic) :-
+	test(tptp_parser_parentheses_are_kept_as_nesting, deterministic) :-
 		parse_formula(fof, '(p & q) & r', and([and([atom(p, []), atom(q, [])]), atom(r, [])])),
 		parse_formula(fof, 'p & (q & r)', and([atom(p, []), and([atom(q, []), atom(r, [])])])),
 		parse_formula(fof, '((p))', atom(p, [])).
 
-	test(parser_negation, deterministic) :-
+	test(tptp_parser_negation, deterministic) :-
 		parse_formula(fof, '~ ~ p', not(not(atom(p, [])))),
 		parse_formula(fof, '~ (p | q)', not(or([atom(p, []), atom(q, [])]))).
 
-	test(parser_quantifiers, deterministic) :-
+	test(tptp_parser_quantifiers, deterministic) :-
 		parse_formula(fof, '! [X, Y] : ? [Z] : p(X, Y, Z)', forall([var('X'), var('Y')], exists([var('Z')], atom(p, [var('X'), var('Y'), var('Z')])))),
 		% the body of a quantifier is a unitary formula
 		parse_formula(fof, '! [X] : p(X) & q', and([forall([var('X')], atom(p, [var('X')])), atom(q, [])])),
 		parse_formula(fof, '! [X] : (p(X) & q)', forall([var('X')], and([atom(p, [var('X')]), atom(q, [])]))).
 
-	test(parser_negated_quantifier, deterministic) :-
+	test(tptp_parser_negated_quantifier, deterministic) :-
 		parse_formula(fof, '~ ! [X] : (p(X) | q)', not(forall([var('X')], or([atom(p, [var('X')]), atom(q, [])])))).
 
-	test(parser_roles_and_names, deterministic) :-
+	test(tptp_parser_roles_and_names, deterministic) :-
 		parse_item('fof(\'Hello World\', hypothesis, p).', annotated(fof, 'Hello World', hypothesis, atom(p, []), none)),
 		parse_item('fof(42, negated_conjecture, p).', annotated(fof, 42, negated_conjecture, atom(p, []), none)),
 		parse_item('fof(\'abc\', plain, p).', annotated(fof, abc, plain, atom(p, []), none)).
 
-	test(parser_cnf_clauses, deterministic) :-
+	test(tptp_parser_cnf_clauses, deterministic) :-
 		parse_item('cnf(c1, axiom, (p(X) | ~ q(X, f(Y)))).', annotated(cnf, c1, axiom, or([atom(p, [var('X')]), not(atom(q, [var('X'), fun(f, [var('Y')])]))]), none)),
 		parse_item('cnf(c2, axiom, ~ p).', annotated(cnf, c2, axiom, not(atom(p, [])), none)),
 		parse_item('cnf(c3, axiom, a != b | X = Y).', annotated(cnf, c3, axiom, or([not_equal(fun(a, []), fun(b, [])), equal(var('X'), var('Y'))]), none)).
 
-	test(parser_tff_types, deterministic) :-
+	test(tptp_parser_tff_types, deterministic) :-
 		parse_item('tff(t1, type, list: $tType).', annotated(tff, t1, type, type(list, fun('$tType', [])), none)),
 		parse_item('tff(t2, type, nil: list).', annotated(tff, t2, type, type(nil, fun(list, [])), none)),
 		parse_item('tff(t3, type, len: list > $int).', annotated(tff, t3, type, type(len, mapping([fun(list, [])], fun('$int', []))), none)),
@@ -175,150 +175,150 @@
 		parse_item('tff(t5, type, (p: $o)).', annotated(tff, t5, type, type(p, fun('$o', [])), none)),
 		parse_item('tff(t6, type, g: (($int * $int)) > $int).', annotated(tff, t6, type, type(g, mapping([fun('$int', []), fun('$int', [])], fun('$int', []))), none)).
 
-	test(parser_tff_typed_quantifiers, deterministic) :-
+	test(tptp_parser_tff_typed_quantifiers, deterministic) :-
 		parse_formula(tff, '! [X: $int, Y] : $less(X, Y)', forall([var('X', fun('$int', [])), var('Y')], atom('$less', [var('X'), var('Y')]))).
 
-	test(parser_tff_formula, deterministic) :-
+	test(tptp_parser_tff_formula, deterministic) :-
 		parse_item('tff(a, axiom, ![L: list]: ($greater(len(L), -1))).', annotated(tff, a, axiom, forall([var('L', fun(list, []))], atom('$greater', [fun(len, [var('L')]), integer(-1)])), none)).
 
-	test(parser_tff1_polymorphic_type, deterministic(Item == annotated(tff, poly, type, type(identity, forall_type([var('A', fun('$tType', []))], mapping([var('A')], var('A')))), none))) :-
+	test(tptp_parser_tff1_polymorphic_type, deterministic(Item == annotated(tff, poly, type, type(identity, forall_type([var('A', fun('$tType', []))], mapping([var('A')], var('A')))), none))) :-
 		parse_item('tff(poly,type,identity: !>[A: $tType]: (A > A)).', Item).
 
-	test(parser_tff_tuples_conditionals_and_lets, deterministic) :-
+	test(tptp_parser_tff_tuples_conditionals_and_lets, deterministic) :-
 		parse_formula(tff, '[a,b] = [c,d]', equal(tuple([fun(a, []), fun(b, [])]), tuple([fun(c, []), fun(d, [])]))),
 		parse_formula(tff, '$ite(p(X), a, b)', conditional(atom(p, [var('X')]), fun(a, []), fun(b, []))),
 		parse_formula(tff, '$let([a: $int], [a := 1], p(a))', let([typing(a, fun('$int', []))], [assignment(fun(a, []), integer(1))], fun(p, [fun(a, [])]))).
 
-	test(parser_thf_application_lambda_and_types, deterministic) :-
+	test(tptp_parser_thf_application_lambda_and_types, deterministic) :-
 		parse_formula(thf, 'p @ a @ (q @ b)', apply(apply(fun(p, []), fun(a, [])), apply(fun(q, []), fun(b, [])))),
 		parse_formula(thf, '^ [X: $i]: (p @ X)', lambda([var('X', fun('$i', []))], apply(fun(p, []), var('X')))),
 		parse_item('thf(t,type,id: !>[A: $tType]: A > A).', annotated(thf, t, type, type(id, forall_type([var('A', fun('$tType', []))], mapping([var('A')], var('A')))), none)).
 
-	test(parser_tcf_and_tpi, deterministic) :-
+	test(tptp_parser_tcf_and_tpi, deterministic) :-
 		parse_item('tcf(c,plain,![X: $int]: (p(X) | ~q(X))).', annotated(tcf, c, plain, forall([var('X', fun('$int', []))], or([atom(p, [var('X')]), not(atom(q, [var('X')]))])), none)),
 		parse_item('tcf(t,type,(a: $int)).', annotated(tcf, t, type, typing(a, fun('$int', [])), none)),
 		parse_item('tpi(1,execute,\'STATUS\' = \'/bin/prover\').', annotated(tpi, 1, execute, equal(fun('STATUS', []), fun('/bin/prover', [])), none)).
 
 	% annotations
 
-	test(parser_source_only, deterministic(Item == annotated(fof, a, axiom, atom(p, []), source(fun(file, [fun('Axioms/SET001-0.ax', []), fun(a, [])]))))) :-
+	test(tptp_parser_source_only, deterministic(Item == annotated(fof, a, axiom, atom(p, []), source(fun(file, [fun('Axioms/SET001-0.ax', []), fun(a, [])]))))) :-
 		parse_item('fof(a, axiom, p, file(\'Axioms/SET001-0.ax\', a)).', Item).
 
-	test(parser_source_and_useful_info, deterministic(Item == annotated(fof, a, plain, atom(p, []), source(fun(inference, [fun(resolution, []), [fun(status, [fun(thm, [])])], [fun(b, []), integer(3)]]), [fun(iquote, [fun(text, [])])])))) :-
+	test(tptp_parser_source_and_useful_info, deterministic(Item == annotated(fof, a, plain, atom(p, []), source(fun(inference, [fun(resolution, []), [fun(status, [fun(thm, [])])], [fun(b, []), integer(3)]]), [fun(iquote, [fun(text, [])])])))) :-
 		parse_item('fof(a, plain, p, inference(resolution, [status(thm)], [b, 3]), [iquote(text)]).', Item).
 
-	test(parser_general_terms, deterministic) :-
+	test(tptp_parser_general_terms, deterministic) :-
 		parse_item('fof(a, plain, p, introduced(definition, [new_symbols(definition, [X0, \'c\']), 1.5, a:b, "o"])).', annotated(fof, a, plain, atom(p, []), source(fun(introduced, [fun(definition, []), [fun(new_symbols, [fun(definition, []), [var('X0'), fun(c, [])]]), real('1.5'), colon(fun(a, []), fun(b, [])), distinct_object(o)]])))).
 
-	test(parser_formula_data, deterministic) :-
+	test(tptp_parser_formula_data, deterministic) :-
 		parse_item('fof(a, plain, p, introduced(definition, [$fof(p | q), $cnf(~ r), $fot(f(a))])).', annotated(fof, a, plain, atom(p, []), source(fun(introduced, [fun(definition, []), [formula_data(fof, or([atom(p, []), atom(q, [])])), formula_data(cnf, not(atom(r, []))), formula_data(fot, fun(f, [fun(a, [])]))]])))).
 
-	test(parser_thf_formula_data, deterministic(Item == annotated(fof, a, plain, atom(p, []), source(formula_data(thf, apply(fun(f, []), fun(a, []))))))) :-
+	test(tptp_parser_thf_formula_data, deterministic(Item == annotated(fof, a, plain, atom(p, []), source(formula_data(thf, apply(fun(f, []), fun(a, []))))))) :-
 		parse_item('fof(a,plain,p,$thf(f @ a)).', Item).
 
-	test(parser_empty_list, deterministic(Item == annotated(fof, a, plain, atom(p, []), source(fun(inference, [fun(rule, []), [], []]))))) :-
+	test(tptp_parser_empty_list, deterministic(Item == annotated(fof, a, plain, atom(p, []), source(fun(inference, [fun(rule, []), [], []]))))) :-
 		parse_item('fof(a, plain, p, inference(rule, [], [])).', Item).
 
 	% include directives, comments, and multiple items
 
-	test(parser_include, deterministic(Items == [include('Axioms/SET001-0.ax', all), include('f.ax', [a, 2, 'B c'])])) :-
+	test(tptp_parser_include, deterministic(Items == [include('Axioms/SET001-0.ax', all), include('f.ax', [a, 2, 'B c'])])) :-
 		tptp::parse(atom('include(\'Axioms/SET001-0.ax\').\ninclude(\'f.ax\', [a, 2, \'B c\']).'), Items).
 
-	test(parser_comments_are_discarded, deterministic(Items == [annotated(fof, a, axiom, atom(p, []), none)])) :-
+	test(tptp_parser_comments_are_discarded, deterministic(Items == [annotated(fof, a, axiom, atom(p, []), none)])) :-
 		tptp::parse(atom('% comment\nfof(a, axiom, /* inside */ p). % trailing\n/* block */'), Items).
 
-	test(parser_comments_option, deterministic(Items == [comment(line, ' comment'), annotated(fof, a, axiom, atom(p, []), none), comment(line, ' trailing'), comment(block, ' block ')])) :-
+	test(tptp_parser_comments_option, deterministic(Items == [comment(line, ' comment'), annotated(fof, a, axiom, atom(p, []), none), comment(line, ' trailing'), comment(block, ' block ')])) :-
 		tptp::parse(atom('% comment\nfof(a, axiom, /* inside */ p). % trailing\n/* block */'), Items, [comments(true)]).
 
-	test(parser_empty_input, deterministic(Items == [])) :-
+	test(tptp_parser_empty_input, deterministic(Items == [])) :-
 		tptp::parse(atom(''), Items).
 
-	test(parser_only_comments, deterministic(Items == [])) :-
+	test(tptp_parser_only_comments, deterministic(Items == [])) :-
 		tptp::parse(atom('% only a comment\n'), Items).
 
 	% parser errors
 
-	test(parser_error_mixed_connectives_in_parentheses, error(syntax_error(tptp(1, 22, expected(')'))))) :-
+	test(tptp_parser_error_mixed_connectives_in_parentheses, error(syntax_error(tptp(1, 22, expected(')'))))) :-
 		tptp::parse(atom('fof(a, axiom, (p & q | r)).'), _).
 
-	test(parser_error_unparenthesized_mix, error(syntax_error(tptp(_, _, _)))) :-
+	test(tptp_parser_error_unparenthesized_mix, error(syntax_error(tptp(_, _, _)))) :-
 		tptp::parse(atom('fof(a, axiom, p & q | r).'), _).
 
-	test(parser_error_missing_period, error(syntax_error(tptp(_, _, unexpected_end_of_input)))) :-
+	test(tptp_parser_error_missing_period, error(syntax_error(tptp(_, _, unexpected_end_of_input)))) :-
 		tptp::parse(atom('fof(a, axiom, p)'), _).
 
-	test(parser_error_unsupported_language, error(syntax_error(tptp(1, 1, unsupported_statement(fpi))))) :-
+	test(tptp_parser_error_unsupported_language, error(syntax_error(tptp(1, 1, unsupported_statement(fpi))))) :-
 		tptp::parse(atom('fpi(a, axiom, p).'), _).
 
-	test(parser_error_variable_as_atom, error(syntax_error(tptp(1, 15, expected(atomic_formula))))) :-
+	test(tptp_parser_error_variable_as_atom, error(syntax_error(tptp(1, 15, expected(atomic_formula))))) :-
 		tptp::parse(atom('fof(a, axiom, X).'), _).
 
-	test(parser_error_number_as_atom, error(syntax_error(tptp(_, _, expected(atomic_formula))))) :-
+	test(tptp_parser_error_number_as_atom, error(syntax_error(tptp(_, _, expected(atomic_formula))))) :-
 		tptp::parse(atom('fof(a, axiom, 1).'), _).
 
-	test(parser_error_invalid_clause, error(syntax_error(tptp(1, 15, invalid_clause)))) :-
+	test(tptp_parser_error_invalid_clause, error(syntax_error(tptp(1, 15, invalid_clause)))) :-
 		tptp::parse(atom('cnf(a, axiom, ! [X] : p(X)).'), _).
 
-	test(parser_error_cnf_connective, error(syntax_error(tptp(_, _, invalid_clause)))) :-
+	test(tptp_parser_error_cnf_connective, error(syntax_error(tptp(_, _, invalid_clause)))) :-
 		tptp::parse(atom('cnf(a, axiom, (p => q)).'), _).
 
-	test(parser_error_missing_comma, error(syntax_error(tptp(_, _, expected(',')))))	:-
+	test(tptp_parser_error_missing_comma, error(syntax_error(tptp(_, _, expected(',')))))	:-
 		tptp::parse(atom('fof(a axiom, p).'), _).
 
-	test(parser_error_unexpected_token_after_period, error(syntax_error(tptp(_, _, _)))) :-
+	test(tptp_parser_error_unexpected_token_after_period, error(syntax_error(tptp(_, _, _)))) :-
 		tptp::parse(atom('fof(a, axiom, p) q.'), _).
 
-	test(parser_error_empty_quantifier_variables, error(syntax_error(tptp(_, _, expected(variable))))) :-
+	test(tptp_parser_error_empty_quantifier_variables, error(syntax_error(tptp(_, _, expected(variable))))) :-
 		tptp::parse(atom('fof(a, axiom, ! [] : p).'), _).
 
-	test(parser_error_untyped_fof_colon, error(syntax_error(tptp(_, _, _)))) :-
+	test(tptp_parser_error_untyped_fof_colon, error(syntax_error(tptp(_, _, _)))) :-
 		tptp::parse(atom('fof(a, axiom, ! [X: $int] : p(X)).'), _).
 
-	test(parser_error_position, error(syntax_error(tptp(2, 7, expected(')'))))) :-
+	test(tptp_parser_error_position, error(syntax_error(tptp(2, 7, expected(')'))))) :-
 		tptp::parse(atom('fof(a, axiom,\n  p(a b)).'), _).
 
-	test(parser_error_invalid_formula_language, error(domain_error(tptp_language, fpi))) :-
+	test(tptp_parser_error_invalid_formula_language, error(domain_error(tptp_language, fpi))) :-
 		tptp::parse_formula(fpi, atom('p'), _).
 
-	test(parser_error_trailing_formula_tokens, error(syntax_error(tptp(_, _, unexpected_token)))) :-
+	test(tptp_parser_error_trailing_formula_tokens, error(syntax_error(tptp(_, _, unexpected_token)))) :-
 		tptp::parse_formula(fof, atom('p q'), _).
 
-	test(parser_error_cnf_formula_data, error(syntax_error(tptp(_, _, invalid_clause)))) :-
+	test(tptp_parser_error_cnf_formula_data, error(syntax_error(tptp(_, _, invalid_clause)))) :-
 		tptp::parse(atom('fof(a, plain, p, $cnf(p & q)).'), _).
 
 	% writer tests
 
-	test(writer_formulas, deterministic) :-
+	test(tptp_writer_formulas, deterministic) :-
 		generate_formula(forall([var('X')], implies(atom(man, [var('X')]), atom(mortal, [var('X')]))), '! [X] : (man(X) => mortal(X))'),
 		generate_formula(and([atom(p, []), atom(q, []), or([atom(r, []), not(atom(s, []))])]), 'p & q & (r | ~ s)'),
 		generate_formula(equal(fun(f, [var('X')]), fun(a, [])), 'f(X) = a'),
 		generate_formula(not_equal(var('X'), var('Y')), 'X != Y'),
 		generate_formula(not(equal(var('X'), var('Y'))), '~ X = Y').
 
-	test(writer_parenthesization, deterministic) :-
+	test(tptp_writer_parenthesization, deterministic) :-
 		generate_formula(not(and([atom(p, []), atom(q, [])])), '~ (p & q)'),
 		generate_formula(forall([var('X')], and([atom(p, [var('X')]), atom(q, [])])), '! [X] : (p(X) & q)'),
 		generate_formula(and([forall([var('X')], atom(p, [var('X')])), atom(q, [])]), '! [X] : p(X) & q'),
 		generate_formula(implies(implies(atom(p, []), atom(q, [])), atom(r, [])), '(p => q) => r'),
 		generate_formula(and([and([atom(p, []), atom(q, [])]), atom(r, [])]), '(p & q) & r').
 
-	test(writer_all_connectives, deterministic) :-
+	test(tptp_writer_all_connectives, deterministic) :-
 		generate_formula(implied_by(atom(p, []), atom(q, [])), 'p <= q'),
 		generate_formula(equiv(atom(p, []), atom(q, [])), 'p <=> q'),
 		generate_formula(xor(atom(p, []), atom(q, [])), 'p <~> q'),
 		generate_formula(nor(atom(p, []), atom(q, [])), 'p ~| q'),
 		generate_formula(nand(atom(p, []), atom(q, [])), 'p ~& q').
 
-	test(writer_terms, deterministic) :-
+	test(tptp_writer_terms, deterministic) :-
 		generate_formula(atom(p, [integer(-1), rational(-1, 2), real('1.5e-3'), distinct_object('a "b" \\ c'), fun('$sum', [integer(1), integer(2)])]), 'p(-1,-1/2,1.5e-3,"a \\"b\\" \\\\ c",$sum(1,2))').
 
-	test(writer_quoted_atoms, deterministic) :-
+	test(tptp_writer_quoted_atoms, deterministic) :-
 		generate_formula(atom('Hello World', [fun('it\'s', []), fun('a\\b', []), fun('Upper', []), fun('1abc', []), fun(a_B1, [])]), '\'Hello World\'(\'it\\\'s\',\'a\\\\b\',\'Upper\',\'1abc\',a_B1)').
 
-	test(writer_typed_variables, deterministic) :-
+	test(tptp_writer_typed_variables, deterministic) :-
 		generate_formula(forall([var('X', fun('$int', [])), var('Y', fun(list, []))], atom(p, [var('X'), var('Y')])), '! [X: $int, Y: list] : p(X,Y)').
 
-	test(writer_standalone_terms_and_types, deterministic) :-
+	test(tptp_writer_standalone_terms_and_types, deterministic) :-
 		generate_formula(fun(f, [fun(a, []), var('X')]), 'f(a,X)'),
 		generate_formula(real('1E+5'), '1e+5'),
 		generate_formula(tuple([fun(a, []), integer(1)]), '[a,1]'),
@@ -326,17 +326,17 @@
 		generate_formula(forall_type([var('A', fun('$tType', []))], mapping([var('A')], var('A'))), '!> [A: $tType] : (A > A)'),
 		generate_formula(lambda([var('X', fun('$i', []))], apply(fun(p, []), var('X'))), '^ [X: $i] : (p @ X)').
 
-	test(writer_mapping_types, deterministic) :-
+	test(tptp_writer_mapping_types, deterministic) :-
 		tptp_writer::generate([annotated(tff, f, type, type(f, mapping([fun('$int', []), fun('$i', [])], fun('$o', []))), none), annotated(tff, g, type, type(g, mapping([fun(list, [])], fun('$int', []))), none)], Codes),
 		atom_codes(Atom, Codes),
 		assertion(Atom == 'tff(f,type,f: ($int * $i) > $o).\ntff(g,type,g: list > $int).\n').
 
-	test(writer_annotated_formulas, deterministic) :-
+	test(tptp_writer_annotated_formulas, deterministic) :-
 		tptp_writer::generate([annotated(fof, a, axiom, atom(p, []), none), annotated(cnf, 'B c', plain, or([atom(p, []), not(atom(q, []))]), source(fun(file, [fun('f.p', []), fun(a, [])]))), annotated(fof, 3, plain, atom(p, []), source(fun(inference, [fun(rule, []), [fun(status, [fun(thm, [])])], [fun(a, []), fun(b, [])]]), [fun(x, [])]))], Codes),
 		atom_codes(Atom, Codes),
 		assertion(Atom == 'fof(a,axiom,(p)).\ncnf(\'B c\',plain,(p | ~ q),file(\'f.p\',a)).\nfof(3,plain,(p),inference(rule,[status(thm)],[a,b]),[x]).\n').
 
-	test(writer_extended_languages_round_trip, deterministic) :-
+	test(tptp_writer_extended_languages_round_trip, deterministic) :-
 		Items = [
 			annotated(tff, tuple, axiom, equal(tuple([fun(a, []), fun(b, [])]), tuple([fun(c, []), fun(d, [])])), none),
 			annotated(thf, application, axiom, apply(apply(fun(p, []), fun(a, [])), fun(b, [])), none),
@@ -346,44 +346,44 @@
 		tptp::generate(atom(Source), Items),
 		tptp::parse(atom(Source), Items).
 
-	test(lexer_error_empty_quoted_atom, error(syntax_error(tptp(1, 15, empty_quoted_atom)))) :-
+	test(tptp_lexer_error_empty_quoted_atom, error(syntax_error(tptp(1, 15, empty_quoted_atom)))) :-
 		tptp::parse(atom('fof(a,axiom,p(\'\')).'), _).
 
-	test(lexer_error_empty_distinct_object, error(syntax_error(tptp(1, 15, empty_distinct_object)))) :-
+	test(tptp_lexer_error_empty_distinct_object, error(syntax_error(tptp(1, 15, empty_distinct_object)))) :-
 		tptp::parse(atom('fof(a,axiom,p("")).'), _).
 
-	test(writer_error_empty_distinct_object, error(domain_error(tptp_term, distinct_object('')))) :-
+	test(tptp_writer_error_empty_distinct_object, error(domain_error(tptp_term, distinct_object('')))) :-
 		tptp::generate(atom(_), [annotated(fof, a, axiom, atom(p, [distinct_object('')]), none)]).
 
-	test(lexer_error_integer_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
+	test(tptp_lexer_error_integer_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
 		tptp::parse(atom('fof(a,axiom,p(007)).'), _).
 
-	test(lexer_error_negative_integer_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
+	test(tptp_lexer_error_negative_integer_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
 		tptp::parse(atom('fof(a,axiom,p(-01)).'), _).
 
-	test(lexer_error_rational_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
+	test(tptp_lexer_error_rational_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
 		tptp::parse(atom('fof(a,axiom,p(1/02)).'), _).
 
-	test(lexer_error_decimal_fraction_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
+	test(tptp_lexer_error_decimal_fraction_leading_zeros, error(syntax_error(tptp(1, 15, leading_zeros)))) :-
 		tptp::parse(atom('fof(a,axiom,p(01.5)).'), _).
 
-	test(lexer_error_name_leading_zeros, error(syntax_error(tptp(1, 5, leading_zeros)))) :-
+	test(tptp_lexer_error_name_leading_zeros, error(syntax_error(tptp(1, 5, leading_zeros)))) :-
 		tptp::parse(atom('fof(01,axiom,p).'), _).
 
-	test(lexer_zero_and_fraction_digits_with_zeros, deterministic(Items == [annotated(fof, a, axiom, atom(p, [integer(0), integer(0), rational(0, 5), real('0.007'), real('007e5'), real('1.5e007')]), none)])) :-
+	test(tptp_lexer_zero_and_fraction_digits_with_zeros, deterministic(Items == [annotated(fof, a, axiom, atom(p, [integer(0), integer(0), rational(0, 5), real('0.007'), real('007e5'), real('1.5e007')]), none)])) :-
 		tptp::parse(atom('fof(a,axiom,p(0,-0,0/5,0.007,007e5,1.5e007)).'), Items).
 
-	test(lexer_error_zero_denominator, error(syntax_error(tptp(1, 15, invalid_rational_denominator)))) :-
+	test(tptp_lexer_error_zero_denominator, error(syntax_error(tptp(1, 15, invalid_rational_denominator)))) :-
 		tptp::parse(atom('fof(a,axiom,p(1/0)).'), _).
 
-	test(parser_tff_parenthesized_formula_equality, deterministic(Items == [
+	test(tptp_parser_tff_parenthesized_formula_equality, deterministic(Items == [
 		annotated(tff, a, axiom, equal(and([atom(p, []), atom(q, [])]), fun(c, [])), none),
 		annotated(tff, b, axiom, not_equal(not(atom(p, [])), fun(c, [])), none),
 		annotated(tff, c, axiom, equal(atom(a, []), fun(c, [])), none)
 	])) :-
 		tptp::parse(atom('tff(a,axiom,(p&q)=c). tff(b,axiom,(~p)!=c). tff(c,axiom,(a)=c).'), Items).
 
-	test(parser_thf_quantifier_body_excludes_application, deterministic(Items == [
+	test(tptp_parser_thf_quantifier_body_excludes_application, deterministic(Items == [
 		annotated(thf, a, axiom, apply(forall([var('X', fun('$i', []))], fun(p, [])), var('X')), none),
 		annotated(thf, b, axiom, apply(lambda([var('X', fun('$i', []))], fun(f, [])), fun(a, [])), none),
 		annotated(thf, c, axiom, forall([var('X', fun('$i', []))], equal(var('X'), fun(a, []))), none),
@@ -391,34 +391,34 @@
 	])) :-
 		tptp::parse(atom('thf(a,axiom,![X:$i]:p@X). thf(b,axiom,^[X:$i]:f@a). thf(c,axiom,![X:$i]:X=a). thf(d,axiom,![X:$i]:(p@X)).'), Items).
 
-	test(parser_tff_subtype, deterministic(Items == [
+	test(tptp_parser_tff_subtype, deterministic(Items == [
 		annotated(tff, s1, axiom, subtype(fun(a, []), fun(b, [])), none),
 		annotated(tff, s2, type, subtype(fun(list, [var('A')]), fun('$i', [])), none),
 		annotated(tff, f, axiom, atom(p, [fun(a, [])]), none)
 	])) :-
 		tptp::parse(atom('tff(s1,axiom,a<<b). tff(s2,type,list(A)<<$i). tff(f,axiom,p(a)).'), Items).
 
-	test(parser_tff_subtype_missing_right_type, error(syntax_error(tptp(1, _, expected(type))))) :-
+	test(tptp_parser_tff_subtype_missing_right_type, error(syntax_error(tptp(1, _, expected(type))))) :-
 		tptp::parse(atom('tff(s,axiom,a<<).'), _).
 
-	test(writer_tff_subtype_round_trip, deterministic(Source == 'tff(s,axiom,a << list(b)).\n')) :-
+	test(tptp_writer_tff_subtype_round_trip, deterministic(Source == 'tff(s,axiom,a << list(b)).\n')) :-
 		Items = [annotated(tff, s, axiom, subtype(fun(a, []), fun(list, [fun(b, [])])), none)],
 		tptp::generate(atom(Source), Items),
 		tptp::parse(atom(Source), Items).
 
-	test(writer_error_tff_subtype_of_mapping, error(domain_error(tptp_type, mapping(_, _)))) :-
+	test(tptp_writer_error_tff_subtype_of_mapping, error(domain_error(tptp_type, mapping(_, _)))) :-
 		tptp::generate(atom(_), [annotated(tff, s, axiom, subtype(mapping([fun(a, [])], fun(b, [])), fun(c, [])), none)]).
 
-	test(parser_thf_parenthesized_defined_terms, deterministic(Item == annotated(thf, a, axiom, apply(fun('!!', []), fun(p, [])), none))) :-
+	test(tptp_parser_thf_parenthesized_defined_terms, deterministic(Item == annotated(thf, a, axiom, apply(fun('!!', []), fun(p, [])), none))) :-
 		tptp::parse(atom('thf(a,axiom,(!!)@p).'), [Item]).
 
-	test(parser_thf_parenthesized_connective, deterministic(Item == annotated(thf, a, axiom, apply(connective('~'), fun(p, [])), none))) :-
+	test(tptp_parser_thf_parenthesized_connective, deterministic(Item == annotated(thf, a, axiom, apply(connective('~'), fun(p, [])), none))) :-
 		tptp::parse(atom('thf(a,axiom,(~)@p).'), [Item]).
 
-	test(parser_thf_parenthesized_non_formula, error(syntax_error(tptp(1, _, expected(thf_formula))))) :-
+	test(tptp_parser_thf_parenthesized_non_formula, error(syntax_error(tptp(1, _, expected(thf_formula))))) :-
 		tptp::parse(atom('thf(a,axiom,(:)).'), _).
 
-	test(writer_tff_formula_equality_round_trip, deterministic) :-
+	test(tptp_writer_tff_formula_equality_round_trip, deterministic) :-
 		Items = [
 			annotated(tff, a, axiom, equal(and([atom(p, []), atom(q, [])]), fun(c, [])), none),
 			annotated(tff, b, axiom, not_equal(forall([var('X', fun('$i', []))], atom(p, [var('X')])), fun(c, [])), none),
@@ -427,7 +427,7 @@
 		tptp::generate(atom(Source), Items),
 		tptp::parse(atom(Source), Items).
 
-	test(writer_thf_type_parentheses, deterministic) :-
+	test(tptp_writer_thf_type_parentheses, deterministic) :-
 		forall(
 			member(Type, [
 				mapping([mapping([fun(a, [])], fun(b, []))], fun(c, [])),
@@ -445,13 +445,13 @@
 			assertion(type_round_trips(Type))
 		).
 
-	test(writer_thf_nested_mapping_text, deterministic(Text == 'thf(t,type,f: (a > b) > c).\n')) :-
+	test(tptp_writer_thf_nested_mapping_text, deterministic(Text == 'thf(t,type,f: (a > b) > c).\n')) :-
 		tptp::generate(atom(Text), [annotated(thf, t, type, type(f, mapping([mapping([fun(a, [])], fun(b, []))], fun(c, []))), none)]).
 
-	test(writer_thf_product_of_mapping_text, deterministic(Text == 'thf(t,type,f: (a > b) * c).\n')) :-
+	test(tptp_writer_thf_product_of_mapping_text, deterministic(Text == 'thf(t,type,f: (a > b) * c).\n')) :-
 		tptp::generate(atom(Text), [annotated(thf, t, type, type(f, product([mapping([fun(a, [])], fun(b, [])), fun(c, [])])), none)]).
 
-	test(writer_thf_type_quantifier_formula_round_trip, deterministic) :-
+	test(tptp_writer_thf_type_quantifier_formula_round_trip, deterministic) :-
 		Items = [
 			annotated(thf, a, axiom, forall_type([var('A', fun('$tType', []))], equal(apply(fun(c, []), var('A')), apply(fun(c, []), var('A')))), none),
 			annotated(thf, b, axiom, exists_type([var('A', fun('$tType', []))], apply(fun(p, []), var('A'))), none)
@@ -459,18 +459,18 @@
 		tptp::generate(atom(Source), Items),
 		tptp::parse(atom(Source), Items).
 
-	test(writer_thf_type_quantifier_standalone, deterministic) :-
+	test(tptp_writer_thf_type_quantifier_standalone, deterministic) :-
 		tptp::generate_formula(atom(Type), forall_type([var('A', fun('$tType', []))], mapping([var('A')], var('A')))),
 		assertion(Type == '!> [A: $tType] : (A > A)'),
 		tptp::generate_formula(atom(Formula), forall_type([var('A', fun('$tType', []))], equal(fun(a, []), fun(a, [])))),
 		assertion(Formula == '!> [A: $tType] : (a = a)').
 
-	test(writer_tcf_nested_quantifiers_round_trip, deterministic(Source == 'tcf(a,axiom,! [X: $i] : ! [Y: $i] : (p(X) | q(Y))).\n')) :-
+	test(tptp_writer_tcf_nested_quantifiers_round_trip, deterministic(Source == 'tcf(a,axiom,! [X: $i] : ! [Y: $i] : (p(X) | q(Y))).\n')) :-
 		Items = [annotated(tcf, a, axiom, forall([var('X', fun('$i', []))], forall([var('Y', fun('$i', []))], or([atom(p, [var('X')]), atom(q, [var('Y')])]))), none)],
 		tptp::generate(atom(Source), Items),
 		tptp::parse(atom(Source), Items).
 
-	test(writer_dollar_words_in_names_roles_and_type_symbols, deterministic) :-
+	test(tptp_writer_dollar_words_in_names_roles_and_type_symbols, deterministic) :-
 		Items = [
 			annotated(fof, '$name', '$role', atom(p, []), none),
 			annotated(tff, t, type, type('$symbol', fun('$i', [])), none),
@@ -480,88 +480,88 @@
 		assertion(Source == 'fof(\'$name\',\'$role\',(p)).\ntff(t,type,\'$symbol\': $i).\ntff(a,axiom,($less(1,2))).\n'),
 		tptp::parse(atom(Source), Items).
 
-	test(writer_error_tff_tuple_in_fof, error(domain_error(tptp_term, tuple([fun(a, [])])))) :-
+	test(tptp_writer_error_tff_tuple_in_fof, error(domain_error(tptp_term, tuple([fun(a, [])])))) :-
 		tptp::generate(atom(_), [annotated(fof, a, axiom, atom(p, [tuple([fun(a, [])])]), none)]).
 
-	test(writer_general_terms, deterministic) :-
+	test(tptp_writer_general_terms, deterministic) :-
 		tptp_writer::generate([annotated(fof, a, plain, atom(p, []), source(fun(introduced, [fun(definition, []), [colon(fun(a, []), fun(b, [])), formula_data(fof, or([atom(p, []), atom(q, [])])), formula_data(fot, fun(f, [fun(a, [])])), var('X'), integer(1), real('2.5'), distinct_object(o)]])))], Codes),
 		atom_codes(Atom, Codes),
 		assertion(Atom == 'fof(a,plain,(p),introduced(definition,[a:b,$fof(p | q),$fot(f(a)),X,1,2.5,"o"])).\n').
 
-	test(writer_includes_and_comments, deterministic) :-
+	test(tptp_writer_includes_and_comments, deterministic) :-
 		tptp_writer::generate([include('Axioms/SET001-0.ax', all), include('f.ax', [a, 2, 'B c']), comment(line, 'one\ntwo'), comment(block, ' block ')], Codes),
 		atom_codes(Atom, Codes),
 		assertion(Atom == 'include(\'Axioms/SET001-0.ax\').\ninclude(\'f.ax\',[a,2,\'B c\']).\n%one\n%two\n/* block */\n').
 
-	test(writer_empty, deterministic(Atom == '')) :-
+	test(tptp_writer_empty, deterministic(Atom == '')) :-
 		tptp::generate(atom(Atom), []).
 
-	test(writer_error_invalid_item, error(domain_error(tptp_item, foo))) :-
+	test(tptp_writer_error_invalid_item, error(domain_error(tptp_item, foo))) :-
 		tptp::generate(atom(_), [foo]).
 
-	test(writer_error_invalid_include_names, error(domain_error(tptp_name_list, foo))) :-
+	test(tptp_writer_error_invalid_include_names, error(domain_error(tptp_name_list, foo))) :-
 		tptp::generate(atom(_), [include('f.p', foo)]).
 
-	test(writer_error_invalid_language, error(domain_error(tptp_language, fpi))) :-
+	test(tptp_writer_error_invalid_language, error(domain_error(tptp_language, fpi))) :-
 		tptp::generate(atom(_), [annotated(fpi, a, axiom, atom(p, []), none)]).
 
-	test(writer_error_invalid_variable_name, error(domain_error(tptp_variable_name, x))) :-
+	test(tptp_writer_error_invalid_variable_name, error(domain_error(tptp_variable_name, x))) :-
 		tptp::generate_formula(atom(_), forall([var(x)], atom(p, []))).
 
-	test(writer_error_invalid_formula, error(domain_error(tptp_formula, foo(a)))) :-
+	test(tptp_writer_error_invalid_formula, error(domain_error(tptp_formula, foo(a)))) :-
 		tptp::generate_formula(atom(_), foo(a)).
 
-	test(writer_error_binary_with_one_operand, error(domain_error(tptp_formula, '&'-[_]))) :-
+	test(tptp_writer_error_binary_with_one_operand, error(domain_error(tptp_formula, '&'-[_]))) :-
 		tptp::generate_formula(atom(_), and([atom(p, [])])).
 
-	test(writer_error_invalid_clause, error(domain_error(tptp_clause, forall([var('X')], atom(p, []))))) :-
+	test(tptp_writer_error_invalid_clause, error(domain_error(tptp_clause, forall([var('X')], atom(p, []))))) :-
 		tptp::generate(atom(_), [annotated(cnf, a, axiom, forall([var('X')], atom(p, [])), none)]).
 
-	test(writer_error_cnf_formula_data, error(domain_error(tptp_clause, and([atom(p, []), atom(q, [])])))) :-
+	test(tptp_writer_error_cnf_formula_data, error(domain_error(tptp_clause, and([atom(p, []), atom(q, [])])))) :-
 		tptp::generate(atom(_), [annotated(fof, a, plain, atom(p, []), source(formula_data(cnf, and([atom(p, []), atom(q, [])]))))]).
 
-	test(writer_error_typed_fof_variable, error(domain_error(tptp_variable, var('X', fun('$int', []))))) :-
+	test(tptp_writer_error_typed_fof_variable, error(domain_error(tptp_variable, var('X', fun('$int', []))))) :-
 		tptp::generate(atom(_), [annotated(fof, a, axiom, forall([var('X', fun('$int', []))], atom(p, [var('X')])), none)]).
 
-	test(writer_error_nested_mapping, error(domain_error(tptp_type, mapping([mapping([fun(a, [])], fun(b, []))], fun(c, []))))) :-
+	test(tptp_writer_error_nested_mapping, error(domain_error(tptp_type, mapping([mapping([fun(a, [])], fun(b, []))], fun(c, []))))) :-
 		tptp::generate(atom(_), [annotated(tff, a, type, type(f, mapping([mapping([fun(a, [])], fun(b, []))], fun(c, []))), none)]).
 
-	test(writer_error_empty_atom, error(domain_error(tptp_atomic_word, ''))) :-
+	test(tptp_writer_error_empty_atom, error(domain_error(tptp_atomic_word, ''))) :-
 		tptp::generate_formula(atom(_), atom('', [])).
 
-	test(writer_error_invalid_annotations, error(domain_error(tptp_annotations, foo))) :-
+	test(tptp_writer_error_invalid_annotations, error(domain_error(tptp_annotations, foo))) :-
 		tptp::generate(atom(_), [annotated(fof, a, axiom, atom(p, []), foo)]).
 
-	test(writer_error_invalid_real, error(domain_error(tptp_term, real(foo)))) :-
+	test(tptp_writer_error_invalid_real, error(domain_error(tptp_term, real(foo)))) :-
 		tptp::generate_formula(atom(_), real(foo)).
 
-	test(writer_error_real_with_trailing_space, error(domain_error(tptp_term, real('1.5 ')))) :-
+	test(tptp_writer_error_real_with_trailing_space, error(domain_error(tptp_term, real('1.5 ')))) :-
 		tptp::generate_formula(atom(_), real('1.5 ')).
 
-	test(writer_error_invalid_rational, error(domain_error(tptp_term, rational(1, 0)))) :-
+	test(tptp_writer_error_invalid_rational, error(domain_error(tptp_term, rational(1, 0)))) :-
 		tptp::generate_formula(atom(_), rational(1, 0)).
 
-	test(writer_error_invalid_general_rational, error(domain_error(tptp_general_term, rational(1, 0)))) :-
+	test(tptp_writer_error_invalid_general_rational, error(domain_error(tptp_general_term, rational(1, 0)))) :-
 		tptp::generate(atom(_), [annotated(fof, a, plain, atom(p, []), source(rational(1, 0)))]).
 
-	test(writer_error_empty_quantifier, error(domain_error(tptp_variables, []))) :-
+	test(tptp_writer_error_empty_quantifier, error(domain_error(tptp_variables, []))) :-
 		tptp::generate_formula(atom(_), forall([], atom(p, []))).
 
-	test(writer_error_invalid_arguments, error(domain_error(tptp_arguments, foo))) :-
+	test(tptp_writer_error_invalid_arguments, error(domain_error(tptp_arguments, foo))) :-
 		tptp::generate_formula(atom(_), fun(p, foo)).
 
-	test(writer_error_improper_operands, error(domain_error(tptp_formula, '&'-[atom(p, []), atom(q, [])| foo]))) :-
+	test(tptp_writer_error_improper_operands, error(domain_error(tptp_formula, '&'-[atom(p, []), atom(q, [])| foo]))) :-
 		tptp::generate_formula(atom(_), and([atom(p, []), atom(q, [])| foo])).
 
-	test(writer_error_not_ground, error(instantiation_error)) :-
+	test(tptp_writer_error_not_ground, error(instantiation_error)) :-
 		tptp::generate(atom(_), [annotated(fof, a, axiom, atom(p, [_]), none)]).
 
-	test(writer_error_not_a_list, error(type_error(list, foo))) :-
+	test(tptp_writer_error_not_a_list, error(type_error(list, foo))) :-
 		tptp::generate(atom(_), foo).
 
 	% sources and sinks
 
-	test(sources_and_sinks, deterministic) :-
+	test(tptp_sources_and_sinks, deterministic) :-
 		Item = annotated(fof, a, axiom, atom(p, [var('X')]), none),
 		tptp::generate(codes(Codes), [Item]),
 		tptp::generate(chars(Chars), [Item]),
@@ -575,7 +575,7 @@
 		assertion(Items2 == [Item]),
 		assertion(Items3 == [Item]).
 
-	test(sources_and_sinks_files, deterministic) :-
+	test(tptp_sources_and_sinks_files, deterministic) :-
 		temporary_directory(Directory),
 		atom_concat(Directory, '/logtalk_tptp_test.p', Path),
 		Items = [annotated(fof, a, axiom, forall([var('X')], atom(p, [var('X')])), none), include('x.ax', all)],
@@ -584,7 +584,7 @@
 		delete_file(Path),
 		assertion(Parsed == Items).
 
-	test(sources_and_sinks_streams, deterministic) :-
+	test(tptp_sources_and_sinks_streams, deterministic) :-
 		temporary_directory(Directory),
 		atom_concat(Directory, '/logtalk_tptp_test_stream.p', Path),
 		Items = [annotated(fof, a, axiom, atom(p, []), none)],
@@ -597,22 +597,22 @@
 		delete_file(Path),
 		assertion(Parsed == Items).
 
-	test(source_invalid, error(domain_error(tptp_source, foo(bar)))) :-
+	test(tptp_source_invalid, error(domain_error(tptp_source, foo(bar)))) :-
 		tptp::parse(foo(bar), _).
 
-	test(source_not_ground, error(instantiation_error)) :-
+	test(tptp_source_not_ground, error(instantiation_error)) :-
 		tptp::parse(atom(_), _).
 
-	test(sink_invalid, error(domain_error(tptp_sink, foo(bar)))) :-
+	test(tptp_sink_invalid, error(domain_error(tptp_sink, foo(bar)))) :-
 		tptp::generate(foo(bar), []).
 
-	test(sink_unbound, error(instantiation_error)) :-
+	test(tptp_sink_unbound, error(instantiation_error)) :-
 		tptp::generate(_, []).
 
-	test(option_invalid, error(domain_error(option, comments(maybe)))) :-
+	test(tptp_option_invalid, error(domain_error(option, comments(maybe)))) :-
 		tptp::parse(atom(''), _, [comments(maybe)]).
 
-	test(vampire_arguments, deterministic(Arguments == [
+	test(tptp_vampire_arguments, deterministic(Arguments == [
 		'--input_syntax', tptp, '--output_mode', szs,
 		'--proof', off, '--time_limit', '5', '--memory_limit', '128',
 		'--mode', vampire
@@ -622,10 +622,10 @@
 			arguments(['--mode', vampire])
 		], Arguments).
 
-	test(vampire_default_executable, deterministic(Executable == vampire)) :-
+	test(tptp_vampire_default_executable, deterministic(Executable == vampire)) :-
 		tptp_vampire::default_executable(Executable).
 
-	test(vampire_unlimited_time_argument, deterministic(Arguments == [
+	test(tptp_vampire_unlimited_time_argument, deterministic(Arguments == [
 		'--input_syntax', tptp, '--output_mode', szs,
 		'--proof', tptp, '--time_limit', '0'
 	])) :-
@@ -633,7 +633,7 @@
 			prover(vampire), time_limit(0), memory_limit(0), proof(true), arguments([])
 		], Arguments).
 
-	test(eprover_arguments, deterministic(Arguments == [
+	test(tptp_eprover_arguments, deterministic(Arguments == [
 		'--tstp-format', '--auto-schedule', '--silent',
 		'--proof-object=0', '--cpu-limit=5', '--memory-limit=128',
 		'--auto'
@@ -643,10 +643,10 @@
 			arguments(['--auto'])
 		], Arguments).
 
-	test(eprover_default_executable, deterministic(Executable == eprover)) :-
+	test(tptp_eprover_default_executable, deterministic(Executable == eprover)) :-
 		tptp_eprover::default_executable(Executable).
 
-	test(tptp_output_with_proof, deterministic) :-
+	test(tptp_tptp_output_with_proof, deterministic) :-
 		atom_codes('% SZS status Theorem for sample\n% proof\nfof(f1,plain,p).', Codes),
 		tptp_output::decode(
 			tptp_vampire, Codes, exit(0), exit(0), [], [line(1, 1, unknown)], true,
@@ -658,12 +658,12 @@
 		assertion(memberchk(szs_class(success), Properties)),
 		assertion(memberchk(termination(completed), Properties)).
 
-	test(tptp_output_without_proof, deterministic(Proof == none)) :-
+	test(tptp_tptp_output_without_proof, deterministic(Proof == none)) :-
 		atom_codes('% SZS status Timeout for sample\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(0), exit(0), [], [], false, tptp_result(_, _, Proof, Properties)),
 		assertion(memberchk(termination(resource_limit), Properties)).
 
-	test(eprover_output_with_proof, deterministic) :-
+	test(tptp_eprover_output_with_proof, deterministic) :-
 		atom_codes('% SZS status Unsatisfiable\ncnf(f1,plain,$false).', Codes),
 		tptp_output::decode(
 			tptp_eprover, Codes, exit(0), exit(0), [], [], true,
@@ -672,7 +672,7 @@
 		assertion(Item == annotated(cnf, f1, plain, atom('$false', []), none)),
 		assertion(memberchk(prover(eprover), Properties)).
 
-	test(eprover_output_resource_exit, deterministic(Termination == resource_limit)) :-
+	test(tptp_eprover_output_resource_exit, deterministic(Termination == resource_limit)) :-
 		atom_codes('% SZS status GaveUp\n', Codes),
 		tptp_output::decode(
 			tptp_eprover, Codes, exit(9), exit(9), [], [], false,
@@ -680,23 +680,23 @@
 		),
 		memberchk(termination(Termination), Properties).
 
-	test(vampire_output_time_limit_without_status, deterministic) :-
+	test(tptp_vampire_output_time_limit_without_status, deterministic) :-
 		atom_codes('% Time limit reached! \n% ------------------------------\n% Termination reason: Time limit\n% Termination phase: Saturation\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(1), exit(1), [], [], true, Result),
 		Result = tptp_result('Timeout', none, none, Properties),
 		assertion(memberchk(szs_class(no_success), Properties)),
 		assertion(memberchk(termination(resource_limit), Properties)).
 
-	test(vampire_output_memory_limit_without_status, deterministic(Status == 'MemoryOut')) :-
+	test(tptp_vampire_output_memory_limit_without_status, deterministic(Status == 'MemoryOut')) :-
 		atom_codes('% Termination reason: Memory limit\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(1), exit(1), [], [], false, tptp_result(Status, _, _, _)).
 
-	test(vampire_output_unknown_exit_status, deterministic) :-
+	test(tptp_vampire_output_unknown_exit_status, deterministic) :-
 		atom_codes('% Termination reason: Time limit\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, 1, unknown(1), [], [], false, tptp_result('Timeout', none, none, Properties)),
 		assertion(memberchk(termination(resource_limit), Properties)).
 
-	test(eprover_output_unknown_exit_status, deterministic) :-
+	test(tptp_eprover_output_unknown_exit_status, deterministic) :-
 		atom_codes('% SZS status CounterSatisfiable\n', Codes),
 		tptp_output::decode(tptp_eprover, Codes, 1, unknown(1), [], [], false, tptp_result('CounterSatisfiable', none, none, Properties)),
 		assertion(memberchk(termination(completed), Properties)),
@@ -704,15 +704,15 @@
 		tptp_output::decode(tptp_eprover, Codes2, 1, unknown(1), [], [], false, tptp_result('Theorem', none, none, Properties2)),
 		assertion(memberchk(termination(interrupted), Properties2)).
 
-	test(vampire_output_exit_one_without_reason, error(domain_error(tptp_output, status-missing))) :-
+	test(tptp_vampire_output_exit_one_without_reason, error(domain_error(tptp_output, status-missing))) :-
 		atom_codes('% Termination reason: Refutation not found\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(1), exit(1), [], [], false, _).
 
-	test(vampire_output_user_error_exit, error(domain_error(tptp_output, status-missing))) :-
+	test(tptp_vampire_output_user_error_exit, error(domain_error(tptp_output, status-missing))) :-
 		atom_codes('parse error in "syn.p", line 1: formula or term expected (text: |)\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(4), exit(4), [], [], true, _).
 
-	test(vampire_output_saturation_is_not_a_proof, deterministic) :-
+	test(tptp_vampire_output_saturation_is_not_a_proof, deterministic) :-
 		atom_codes('% SZS status CounterSatisfiable for sat\n% SZS output start Saturation.\ncnf(u15,axiom,\n    (p(a))).\n\n% SZS output end Saturation.\n% SZS output start Definitions and Model Updates.\nfor all inputs,\n    define p(X0) := $true\n% SZS output end Definitions and Model Updates.\n% ------------------------------\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(0), exit(0), [], [], true, Result),
 		Result = tptp_result('CounterSatisfiable', sat, Proof, Properties),
@@ -720,39 +720,39 @@
 		assertion(memberchk(szs_class(success), Properties)),
 		assertion(memberchk(termination(completed), Properties)).
 
-	test(vampire_output_proof_block_only, deterministic(Proof == [annotated(cnf, f1, plain, atom(p, []), none)])) :-
+	test(tptp_vampire_output_proof_block_only, deterministic(Proof == [annotated(cnf, f1, plain, atom(p, []), none)])) :-
 		atom_codes('% SZS status Unsatisfiable for sample\ncnf(noise,axiom,q).\n% SZS output start Proof for sample\r\ncnf(f1,plain,p).\r\n% SZS output end Proof for sample\n% SZS output start Saturation.\nnot tptp at all\n% SZS output end Saturation.\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(0), exit(0), [], [], true, tptp_result(_, _, Proof, _)).
 
-	test(eprover_output_satisfiable_exit, deterministic) :-
+	test(tptp_eprover_output_satisfiable_exit, deterministic) :-
 		atom_codes('% SZS status CounterSatisfiable\n% SZS output start Saturation\ncnf(c_0_1,plain,(p),inference(r,[status(thm)],[a]),[\'final\']).\n% SZS output end Saturation\n', Codes),
 		tptp_output::decode(tptp_eprover, Codes, exit(1), exit(1), [], [], true, Result),
 		Result = tptp_result('CounterSatisfiable', none, Proof, Properties),
 		assertion(Proof == none),
 		assertion(memberchk(termination(completed), Properties)).
 
-	test(eprover_output_resource_out_exit, deterministic(Termination == resource_limit)) :-
+	test(tptp_eprover_output_resource_out_exit, deterministic(Termination == resource_limit)) :-
 		atom_codes('% SZS status ResourceOut\n', Codes),
 		tptp_output::decode(tptp_eprover, Codes, exit(8), exit(8), [], [], false, tptp_result(_, _, _, Properties)),
 		memberchk(termination(Termination), Properties).
 
-	test(eprover_output_unexpected_exit_one, error(domain_error(tptp_process_status, exit(1)))) :-
+	test(tptp_eprover_output_unexpected_exit_one, error(domain_error(tptp_process_status, exit(1)))) :-
 		atom_codes('% SZS status Theorem\n', Codes),
 		tptp_output::decode(tptp_eprover, Codes, exit(1), exit(1), [], [], false, _).
 
-	test(tptp_output_missing_status, error(domain_error(tptp_output, status-missing))) :-
+	test(tptp_tptp_output_missing_status, error(domain_error(tptp_output, status-missing))) :-
 		atom_codes('% no status\nfof(f1,plain,p).', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(0), exit(0), [], [], true, _).
 
-	test(tptp_output_nonzero_exit, error(domain_error(tptp_process_status, exit(2)))) :-
+	test(tptp_tptp_output_nonzero_exit, error(domain_error(tptp_process_status, exit(2)))) :-
 		atom_codes('% SZS status Theorem for sample\n', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(2), exit(2), [], [], false, _).
 
-	test(tptp_output_malformed_proof, error(syntax_error(tptp(_, _, _)))) :-
+	test(tptp_tptp_output_malformed_proof, error(syntax_error(tptp(_, _, _)))) :-
 		atom_codes('% SZS status Theorem for sample\nfof(a,plain,p', Codes),
 		tptp_output::decode(tptp_vampire, Codes, exit(0), exit(0), [], [], true, _).
 
-	test(tptp_result_accessors, deterministic) :-
+	test(tptp_tptp_result_accessors, deterministic) :-
 		Item1 = annotated(fof, f1, plain, atom(p, []), none),
 		Item2 = annotated(fof, f2, plain, atom(q, []), none),
 		Result = tptp_result('Theorem', sample, [Item1, Item2], [prover(vampire)]),
@@ -760,23 +760,23 @@
 		once(tptp::result_property(Result, status('Theorem'))),
 		once(tptp::result_property(Result, prover(vampire))).
 
-	test(solve_missing_executable_path, error(existence_error(command, '/nonexistent/directory/prover'))) :-
+	test(tptp_solve_missing_executable_path, error(existence_error(command, '/nonexistent/directory/prover'))) :-
 		tptp::solve(items([]), _, [executable('/nonexistent/directory/prover')]).
 
-	test(inference_with_non_name_parents, deterministic(Parents == [f1, 3, f2, fun(theory, [fun(equality, [])]), fun(inference, [fun(r, []), [], [fun(f3, [])]])])) :-
+	test(tptp_inference_with_non_name_parents, deterministic(Parents == [f1, 3, f2, fun(theory, [fun(equality, [])]), fun(inference, [fun(r, []), [], [fun(f3, [])]])])) :-
 		tptp::parse(atom('fof(a,plain,p,inference(rule,[],[f1,3,f2:x,theory(equality),inference(r,[],[f3])])).'), [annotated(_, _, _, _, source(Source))]),
 		tptp::inference(Source, rule, [], Parents).
 
-	test(solve_invalid_prover, error(domain_error(option, prover(invalid)))) :-
+	test(tptp_solve_invalid_prover, error(domain_error(option, prover(invalid)))) :-
 		tptp::solve(items([]), _, [prover(invalid)]).
 
-	test(solve_invalid_time_limit, error(domain_error(option, time_limit(-1)))) :-
+	test(tptp_solve_invalid_time_limit, error(domain_error(option, time_limit(-1)))) :-
 		tptp::solve(items([]), _, [time_limit(-1)]).
 
-	test(solve_missing_executable, error(existence_error(command, logtalk_tptp_missing_executable))) :-
+	test(tptp_solve_missing_executable, error(existence_error(command, logtalk_tptp_missing_executable))) :-
 		tptp::solve(items([]), _, [executable(logtalk_tptp_missing_executable)]).
 
-	test(tptp_transport_large_captures, deterministic) :-
+	test(tptp_tptp_transport_large_captures, deterministic) :-
 		workspace_names(Before),
 		transport_fixture(capture, Executable, Arguments, Path),
 		tptp_process::run(Executable, Arguments, file(Path), Output, Diagnostics, _, Status),
@@ -788,7 +788,7 @@
 		workspace_names(After),
 		assertion(Before == After).
 
-	test(tptp_transport_failed_child_cleanup, deterministic) :-
+	test(tptp_tptp_transport_failed_child_cleanup, deterministic) :-
 		workspace_names(Before),
 		transport_fixture(failure, Executable, Arguments, Path),
 		tptp_process::run(Executable, Arguments, file(Path), _, Diagnostics, _, Status),
@@ -799,19 +799,19 @@
 
 	% sample problems and prover output (Vampire proofs in the TSTP format)
 
-	test(sample_problems_round_trip, deterministic) :-
+	test(tptp_sample_problems_round_trip, deterministic) :-
 		forall(
 			member(File, ['socrates.p', 'tff1.p', 'group.p', 'cnf1.p', 'tff2.p', 'setpr.p', 'tff_extended.p', 'thf_features.p', 'tcf_tpi.p']),
 			assertion(round_trip_file(File))
 		).
 
-	test(sample_proofs_round_trip, deterministic) :-
+	test(tptp_sample_proofs_round_trip, deterministic) :-
 		forall(
 			member(File, ['socrates.output', 'group.output', 'cnf1.output', 'tff2.output', 'setpr.output']),
 			assertion(round_trip_file(File))
 		).
 
-	test(sample_group_proof_structure, deterministic) :-
+	test(tptp_sample_group_proof_structure, deterministic) :-
 		test_file('group.output', Path),
 		tptp::parse(file(Path), Items),
 		last(Items, annotated(fof, _, plain, Formula, source(Source))),
@@ -820,7 +820,7 @@
 		% Skolemization steps have general terms with variables in their useful information
 		assertion(( member(annotated(_, _, _, _, source(S)), Items), tptp::inference(S, skolemize, Info, _), memberchk(fun(new_symbols, [fun(skolem, []), [fun(sK0, [])]]), Info) )).
 
-	test(sample_proof_inference_records, deterministic) :-
+	test(tptp_sample_proof_inference_records, deterministic) :-
 		test_file('socrates.output', Path),
 		tptp::parse(file(Path), Items),
 		once(member(annotated(fof, f10, plain, atom(mortal, [fun(socrates, [])]), source(Source)), Items)),
@@ -831,69 +831,69 @@
 		once(member(annotated(fof, f4, negated_conjecture, not(atom(mortal, [fun(socrates, [])])), source(Source4)), Items)),
 		assertion(tptp::inference(Source4, conjecture_negation, [fun(status, [fun(cth, [])])], [f3])).
 
-	test(sample_tff_proof_types, deterministic) :-
+	test(tptp_sample_tff_proof_types, deterministic) :-
 		test_file('tff2.output', Path),
 		tptp::parse(file(Path), Items),
 		assertion(member(annotated(tff, _, type, type(p, mapping([fun('$int', [])], fun('$o', []))), _), Items)),
 		assertion(member(annotated(tff, _, type, type(f, mapping([fun('$int', []), fun('$int', [])], fun('$int', []))), _), Items)).
 
-	test(sample_cnf_input, deterministic) :-
+	test(tptp_sample_cnf_input, deterministic) :-
 		test_file('cnf1.p', Path),
 		tptp::parse(file(Path), Items),
 		assertion(Items == [annotated(cnf, a1, axiom, or([atom(p, [var('X')]), not(atom(q, [var('X'), fun(f, [var('Y')])]))]), none), annotated(cnf, a2, axiom, atom(q, [fun(a, []), fun(f, [fun(b, [])])]), none), annotated(cnf, a3, axiom, not(atom(p, [fun(a, [])])), none)]).
 
 	% SZS ontology
 
-	test(szs_status_with_problem, deterministic) :-
+	test(tptp_szs_status_with_problem, deterministic) :-
 		test_file('group.output', Path),
 		tptp::szs_status(file(Path), Status, Problem),
 		assertion(Status == 'Theorem'),
 		assertion(Problem == group).
 
-	test(szs_status_unsatisfiable, deterministic) :-
+	test(tptp_szs_status_unsatisfiable, deterministic) :-
 		test_file('cnf1.output', Path),
 		tptp::szs_status(file(Path), Status, Problem),
 		assertion(Status == 'Unsatisfiable'),
 		assertion(Problem == cnf1).
 
-	test(szs_status_without_problem, deterministic) :-
+	test(tptp_szs_status_without_problem, deterministic) :-
 		tptp::szs_status(atom('some output\n% SZS status GaveUp\nmore'), Status, Problem),
 		assertion(Status == 'GaveUp'),
 		assertion(Problem == none).
 
-	test(szs_status_first_one_wins, deterministic) :-
+	test(tptp_szs_status_first_one_wins, deterministic) :-
 		tptp::szs_status(atom('% SZS status Timeout for a\n% SZS status Theorem for b'), Status, Problem),
 		assertion(Status == 'Timeout'),
 		assertion(Problem == a).
 
-	test(szs_status_missing, fail) :-
+	test(tptp_szs_status_missing, fail) :-
 		tptp::szs_status(atom('no status here\n'), _, _).
 
-	test(szs_status_crlf, deterministic) :-
+	test(tptp_szs_status_crlf, deterministic) :-
 		tptp::szs_status(atom('% SZS status Theorem for p\r\n'), Status, Problem),
 		assertion(Status == 'Theorem'),
 		assertion(Problem == p).
 
-	test(szs_class_success, deterministic) :-
+	test(tptp_szs_class_success, deterministic) :-
 		forall(member(Status, ['Theorem', 'Unsatisfiable', 'Satisfiable', 'CounterSatisfiable', 'ContradictoryAxioms']), assertion(tptp::szs_class(Status, success))).
 
-	test(szs_class_no_success, deterministic) :-
+	test(tptp_szs_class_no_success, deterministic) :-
 		forall(member(Status, ['GaveUp', 'Timeout', 'Unknown', 'Error', 'ResourceOut']), assertion(tptp::szs_class(Status, no_success))).
 
-	test(szs_class_unknown_status, fail) :-
+	test(tptp_szs_class_unknown_status, fail) :-
 		tptp::szs_class('NotAStatus', _).
 
-	test(inference_not_an_inference, fail) :-
+	test(tptp_inference_not_an_inference, fail) :-
 		tptp::inference(fun(file, [fun('f.p', []), fun(a, [])]), _, _, _).
 
-	test(inference_parents_with_integers, deterministic(Parents == [1, 2, a])) :-
+	test(tptp_inference_parents_with_integers, deterministic(Parents == [1, 2, a])) :-
 		tptp::inference(fun(inference, [fun(rule, []), [], [integer(1), integer(2), colon(fun(a, []), fun(x, []))]]), rule, [], Parents).
 
 	% random formulas: generate, parse, and compare
 
 	% every truncation, character deletion, and character substitution of valid
 	% statements must either be parsed or be reported as a syntax error
-	test(parser_mutations_never_fail_silently, deterministic) :-
+	test(tptp_parser_mutations_never_fail_silently, deterministic) :-
 		mutation_corpus(Corpus),
 		forall(
 			(	member(Source, Corpus),
@@ -902,15 +902,15 @@
 			assertion(parses_or_syntax_error(Mutation))
 		).
 
-	test(random_formulas_round_trip, deterministic) :-
+	test(tptp_random_formulas_round_trip, deterministic) :-
 		random_round_trips(200, 20241128).
 
-	test(random_clauses_round_trip, deterministic) :-
+	test(tptp_random_clauses_round_trip, deterministic) :-
 		random_clause_round_trips(100, 4242).
 
 	% generated problems proved by Vampire (conditional on the prover being available)
 
-	test(prover_socrates, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_socrates, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		Items = [
 			annotated(fof, all_men_mortal, axiom, forall([var('X')], implies(atom(man, [var('X')]), atom(mortal, [var('X')]))), none),
 			annotated(fof, socrates_man, axiom, atom(man, [fun(socrates, [])]), none),
@@ -922,7 +922,7 @@
 		assertion(Last == atom('$false', [])),
 		assertion(memberchk(prover(vampire), Properties)).
 
-	test(prover_equality_and_quoted_names, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_equality_and_quoted_names, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		Items = [
 			annotated(fof, 'left identity', axiom, forall([var('X')], equal(fun(mult, [fun(e, []), var('X')]), var('X'))), none),
 			annotated(fof, 'left inverse', axiom, forall([var('X')], equal(fun(mult, [fun(inv, [var('X')]), var('X')]), fun(e, []))), none),
@@ -933,7 +933,7 @@
 		assertion(Status == 'Theorem'),
 		assertion(member(annotated(_, _, _, _, source(fun(file, [_, fun('left inverse', [])]))), Proof)).
 
-	test(prover_typed_arithmetic, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_typed_arithmetic, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		Items = [
 			annotated(tff, p_type, type, type(p, mapping([fun('$int', [])], fun('$o', []))), none),
 			annotated(tff, a1, axiom, forall([var('X', fun('$int', []))], equiv(atom(p, [var('X')]), atom('$less', [var('X'), integer(10)]))), none),
@@ -943,7 +943,7 @@
 		assertion(Status == 'Theorem'),
 		assertion(member(annotated(tff, _, type, type(p, _), _), Proof)).
 
-	test(prover_cnf_and_clause_syntax, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_cnf_and_clause_syntax, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		Items = [
 			annotated(cnf, a1, axiom, or([atom(p, [var('X')]), not(atom(q, [var('X'), fun(f, [var('Y')])]))]), none),
 			annotated(cnf, a2, axiom, atom(q, [fun(a, []), fun(f, [fun(b, [])])]), none),
@@ -952,34 +952,34 @@
 		tptp::solve(items(Items), tptp_result(Status, _, _, _), [time_limit(2), proof(false)]),
 		assertion(Status == 'Unsatisfiable').
 
-	test(prover_rejects_invalid_syntax, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_rejects_invalid_syntax, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		% a mixed connective without parentheses is invalid TPTP (checks that the prover is strict)
 		tptp::solve(atom('fof(a, axiom, p & q | r).\n'), tptp_result(Status, _, none, _), [time_limit(2), proof(false)]),
 		assertion(Status \== 'Theorem').
 
-	test(prover_object_source, deterministic(Status == 'Theorem'), [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_object_source, deterministic(Status == 'Theorem'), [condition(os::resolve_command_path(vampire, _))]) :-
 		tptp::solve(object(tptp_socrates_problem), tptp_result(Status, _, _, Properties), [time_limit(2)]),
 		assertion(memberchk(source_map([line(1, 1, object(tptp_socrates_problem)), line(2, 2, object(tptp_socrates_problem)), line(3, 3, object(tptp_socrates_problem))]), Properties)).
 
-	test(prover_file_source_without_proof, deterministic(Proof == none), [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_file_source_without_proof, deterministic(Proof == none), [condition(os::resolve_command_path(vampire, _))]) :-
 		test_file('socrates.p', Path),
 		tptp::solve(file(Path), tptp_result('Theorem', socrates, Proof, _), [time_limit(2), proof(false)]).
 
-	test(prover_satisfiable_without_proof, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_satisfiable_without_proof, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		test_file('satisfiable.p', Path),
 		tptp::solve(file(Path), tptp_result(Status, satisfiable, Proof, Properties), [time_limit(2)]),
 		assertion(Status == 'CounterSatisfiable'),
 		assertion(Proof == none),
 		assertion(memberchk(termination(completed), Properties)).
 
-	test(prover_time_limit, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_time_limit, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		test_file('infinite_model.p', Path),
 		tptp::solve(file(Path), tptp_result(Status, _, Proof, Properties), [time_limit(1)]),
 		assertion(Status == 'Timeout'),
 		assertion(Proof == none),
 		assertion(memberchk(termination(resource_limit), Properties)).
 
-	test(prover_text_sources, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
+	test(tptp_prover_text_sources, deterministic, [condition(os::resolve_command_path(vampire, _))]) :-
 		test_file('socrates.p', Path),
 		reader::file_to_codes(Path, Codes),
 		atom_codes(Atom, Codes),
@@ -992,7 +992,7 @@
 		tptp::solve(stream(Stream), tptp_result('Theorem', _, none, _), [time_limit(2), proof(false)]),
 		close(Stream).
 
-	test(eprover_socrates, deterministic, [condition(os::resolve_command_path(eprover, _))]) :-
+	test(tptp_eprover_socrates, deterministic, [condition(os::resolve_command_path(eprover, _))]) :-
 		test_file('socrates.p', Path),
 		tptp::solve(
 			file(Path),
@@ -1003,7 +1003,7 @@
 		assertion(member(annotated(_, _, _, atom('$false', []), _), Proof)),
 		assertion(memberchk(prover(eprover), Properties)).
 
-	test(eprover_cnf_without_proof, deterministic(Proof == none), [condition(os::resolve_command_path(eprover, _))]) :-
+	test(tptp_eprover_cnf_without_proof, deterministic(Proof == none), [condition(os::resolve_command_path(eprover, _))]) :-
 		test_file('cnf1.p', Path),
 		tptp::solve(
 			file(Path),
@@ -1011,7 +1011,7 @@
 			[prover(eprover), time_limit(2), proof(false)]
 		).
 
-	test(eprover_object_source, deterministic(Status == 'Theorem'), [condition(os::resolve_command_path(eprover, _))]) :-
+	test(tptp_eprover_object_source, deterministic(Status == 'Theorem'), [condition(os::resolve_command_path(eprover, _))]) :-
 		tptp::solve(
 			object(tptp_socrates_problem),
 			tptp_result(Status, _, _, Properties),
@@ -1019,14 +1019,14 @@
 		),
 		assertion(memberchk(prover(eprover), Properties)).
 
-	test(eprover_satisfiable_without_proof, deterministic, [condition(os::resolve_command_path(eprover, _))]) :-
+	test(tptp_eprover_satisfiable_without_proof, deterministic, [condition(os::resolve_command_path(eprover, _))]) :-
 		test_file('satisfiable.p', Path),
 		tptp::solve(file(Path), tptp_result(Status, _, Proof, Properties), [prover(eprover), time_limit(2)]),
 		assertion(Status == 'CounterSatisfiable'),
 		assertion(Proof == none),
 		assertion(memberchk(termination(completed), Properties)).
 
-	test(eprover_resource_limit, deterministic(Status == 'GaveUp'), [condition(os::resolve_command_path(eprover, _))]) :-
+	test(tptp_eprover_resource_limit, deterministic(Status == 'GaveUp'), [condition(os::resolve_command_path(eprover, _))]) :-
 		test_file('group.p', Path),
 		tptp::solve(
 			file(Path),

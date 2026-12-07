@@ -24,6 +24,8 @@ Internationalized Resource Identifier (IRI) validating, parsing, generating, res
 |    ``static, context_switching_calls``
 
 
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
 | **Uses:**
 |    :ref:`list <list/0>`
 |    :ref:`sequence_grammars <sequence_grammars/0>`
@@ -32,7 +34,7 @@ Internationalized Resource Identifier (IRI) validating, parsing, generating, res
 |    (none)
 
 | **Inherited public predicates:**
-|    (none)
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:
@@ -161,7 +163,7 @@ Generates an IRI reference from a list of components (using the same terms as ``
 ``resolve/3``
 ^^^^^^^^^^^^^
 
-Resolves an IRI reference against a base IRI following the RFC 3986 section 5.2 algorithm (strict mode). The only normalization performed is the removal of dot segments from the resolved path; percent-encoded octets and non-ASCII characters are preserved. Any fragment in the base IRI is ignored. Fails if the base is not a valid IRI or the reference is not a valid IRI reference.
+Resolves an IRI reference against a base IRI following the RFC 3986 section 5.2 algorithm (strict mode). Same as calling ``resolve/4`` with an empty list of options.
 
 | **Compilation flags:**
 |    ``static``
@@ -170,6 +172,33 @@ Resolves an IRI reference against a base IRI following the RFC 3986 section 5.2 
 |    ``resolve(Base,Reference,Resolved)``
 | **Mode and number of proofs:**
 |    ``resolve(++text,++text,-text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: resolve/4
+.. _iri/1::resolve/4:
+
+``resolve/4``
+^^^^^^^^^^^^^
+
+Resolves an IRI reference against a base IRI following the RFC 3986 section 5.2 algorithm. The only normalization performed is the removal of dot segments from the resolved path; percent-encoded octets and non-ASCII characters are preserved. Any fragment in the base IRI is ignored. Fails if the base is not a valid IRI or the reference is not a valid IRI reference. The ``strict(Boolean)`` option (default ``true``) selects the strict mode; in the non-strict mode (``strict(false)``), a reference with the same scheme as the base IRI is treated as a relative reference (RFC 3986 section 5.2.2).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``resolve(Base,Reference,Resolved,Options)``
+| **Mode and number of proofs:**
+|    ``resolve(++text,++text,-text,++list(compound))`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element of ``Options`` is neither a variable nor a valid option:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -199,7 +228,7 @@ Computes a (possibly empty) relative reference that resolves to the target IRI w
 ``normalize/2``
 ^^^^^^^^^^^^^^^
 
-Applies the RFC 3986 syntax-based normalization (case normalization of scheme and host using only ASCII letters, percent-encoding normalization, and dot segment removal) to an IRI reference. Percent-encoded octets are only decoded when they represent unreserved ASCII characters. No Unicode normalization, scheme-based normalization, or IDNA processing is performed. Dot segments are only removed from references with a scheme, an authority, or an absolute path. Fails if the argument is not a valid IRI reference.
+Applies the RFC 3986 syntax-based normalization to an IRI reference. Same as calling ``normalize/3`` with an empty list of options.
 
 | **Compilation flags:**
 |    ``static``
@@ -208,6 +237,33 @@ Applies the RFC 3986 syntax-based normalization (case normalization of scheme an
 |    ``normalize(Reference,Normalized)``
 | **Mode and number of proofs:**
 |    ``normalize(++text,-text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: normalize/3
+.. _iri/1::normalize/3:
+
+``normalize/3``
+^^^^^^^^^^^^^^^
+
+Applies the RFC 3986 syntax-based normalization (case normalization of scheme and host using only ASCII letters, percent-encoding normalization, and dot segment removal) to an IRI reference. Percent-encoded octets are only decoded when they represent unreserved ASCII characters. Dot segments are removed from all references. In relative path references, leading ``..`` segments are preserved and the result is prefixed with ``./`` when needed to keep it a relative path reference. A path starting with ``//`` and without an authority is prefixed with ``/.``. No Unicode normalization or IDNA processing is performed. The ``scheme_based(Boolean)`` option (default ``false``) enables the RFC 3986 section 6.2.3 scheme-based normalization for the ``http``, ``https``, ``ws``, ``wss``, ``ftp``, and ``file`` schemes: empty and default ports are removed, an empty path with an authority is replaced by ``/``, and the ``localhost`` authority of ``file`` IRIs is removed. Fails if the argument is not a valid IRI reference.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``normalize(Reference,Normalized,Options)``
+| **Mode and number of proofs:**
+|    ``normalize(++text,-text,++list(compound))`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element of ``Options`` is neither a variable nor a valid option:
+|        ``domain_error(option,Option)``
 
 
 ------------
@@ -227,6 +283,33 @@ True iff both arguments are valid IRI references that are identical after applyi
 |    ``equivalent(Reference1,Reference2)``
 | **Mode and number of proofs:**
 |    ``equivalent(++text,++text)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: equivalent/3
+.. _iri/1::equivalent/3:
+
+``equivalent/3``
+^^^^^^^^^^^^^^^^
+
+True iff both arguments are valid IRI references that are identical after applying the ``normalize/3`` predicate using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``equivalent(Reference1,Reference2,Options)``
+| **Mode and number of proofs:**
+|    ``equivalent(++text,++text,++list(compound))`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Options`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element of ``Options`` is neither a variable nor a valid option:
+|        ``domain_error(option,Option)``
 
 
 ------------

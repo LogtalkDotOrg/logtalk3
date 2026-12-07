@@ -148,7 +148,7 @@ components:
 	         t(iri(a), iri(sub), iri(b)), t(iri(b), iri(sub), iri(c)),
 	         t(iri(c), iri(sub), iri(a)), t(iri(a), iri(label), lang_literal(x, en))
 	     ], Graph),
-	     rdf_graph::as_directed_graph(Graph, [predicates([iri(sub)])], DirectedGraph),
+	     rdf_graph::as_directed_graph(Graph, DirectedGraph, [predicates([iri(sub)])]),
 	     unweighted_directed_graph(avltree)::has_cycle(DirectedGraph),
 	     unweighted_directed_graph(avltree)::edges(DirectedGraph, Edges).
 	Edges = [iri(a)-iri(b), iri(b)-iri(c), iri(c)-iri(a)].
@@ -178,11 +178,15 @@ Limitations
   triples with the same subject and object but different predicates are
   represented by a single edge, and the selection options are the only way to
   distinguish predicates. It is meant for analysis and not for storage.
-- All the `dictionaries` library dictionaries are supported and tested.- Graph representations depend on the dictionary object. Graphs created using
+- All the `dictionaries` library dictionaries are supported and tested.
+- Graph representations depend on the dictionary object. Graphs created using
   different dictionaries cannot be mixed in the same operation.
-- The `union/3`, `merge/3`, and `difference/3` predicates traverse and update
-  one of the graphs triple by triple. They are not optimized for very large
-  graphs.
+- The `union/3` and `merge/3` predicates add the triples of the smaller graph
+  to the larger graph, and the `difference/3` predicate either removes the
+  triples of the second graph from the first graph or keeps the triples of the
+  first graph not contained in the second graph (whichever is smaller). The
+  cost is proportional to the size of the smaller graph (times the cost of
+  a dictionary update) but they are still not optimized for very large graphs.
 - Named graphs are not supported. See the `rdf_dataset` library for quads
   support.
 - The `merge/3` fresh blank node labels are deterministic, which is useful for

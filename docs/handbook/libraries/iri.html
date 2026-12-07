@@ -311,6 +311,8 @@
 <li class="toctree-l2"><a class="reference internal" href="multivariate_distributions.html"><code class="docutils literal notranslate"><span class="pre">multivariate_distributions</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mutations.html"><code class="docutils literal notranslate"><span class="pre">mutations</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="mutual_information_feature_selector.html"><code class="docutils literal notranslate"><span class="pre">mutual_information_feature_selector</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="n_quads.html"><code class="docutils literal notranslate"><span class="pre">n_quads</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="n_triples.html"><code class="docutils literal notranslate"><span class="pre">n_triples</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="naive_bayes_classifier.html"><code class="docutils literal notranslate"><span class="pre">naive_bayes_classifier</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="nanoid.html"><code class="docutils literal notranslate"><span class="pre">nanoid</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="nearest_centroid_classifier.html"><code class="docutils literal notranslate"><span class="pre">nearest_centroid_classifier</span></code></a></li>
@@ -352,9 +354,13 @@
 <li class="toctree-l2"><a class="reference internal" href="ranked_pairs.html"><code class="docutils literal notranslate"><span class="pre">ranked_pairs</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="ranking_protocols.html"><code class="docutils literal notranslate"><span class="pre">ranking_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf.html"><code class="docutils literal notranslate"><span class="pre">rdf</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_canonicalization.html"><code class="docutils literal notranslate"><span class="pre">rdf_canonicalization</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_dataset.html"><code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_graph.html"><code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_isomorphism.html"><code class="docutils literal notranslate"><span class="pre">rdf_isomorphism</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_protocols.html"><code class="docutils literal notranslate"><span class="pre">rdf_protocols</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_syntax.html"><code class="docutils literal notranslate"><span class="pre">rdf_syntax</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_tests.html"><code class="docutils literal notranslate"><span class="pre">rdf_tests</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rank_centrality.html"><code class="docutils literal notranslate"><span class="pre">rank_centrality</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="reader.html"><code class="docutils literal notranslate"><span class="pre">reader</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="recommender_protocols.html"><code class="docutils literal notranslate"><span class="pre">recommender_protocols</span></code></a></li>
@@ -413,10 +419,12 @@
 <li class="toctree-l2"><a class="reference internal" href="toon.html"><code class="docutils literal notranslate"><span class="pre">toon</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tptp.html"><code class="docutils literal notranslate"><span class="pre">tptp</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tries.html"><code class="docutils literal notranslate"><span class="pre">tries</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="trig.html"><code class="docutils literal notranslate"><span class="pre">trig</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="trueskill_ranker.html"><code class="docutils literal notranslate"><span class="pre">trueskill_ranker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="truncated_svd_projection.html"><code class="docutils literal notranslate"><span class="pre">truncated_svd_projection</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tsne_projection.html"><code class="docutils literal notranslate"><span class="pre">tsne_projection</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tsv.html"><code class="docutils literal notranslate"><span class="pre">tsv</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="turtle.html"><code class="docutils literal notranslate"><span class="pre">turtle</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="typeid.html"><code class="docutils literal notranslate"><span class="pre">typeid</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="types.html"><code class="docutils literal notranslate"><span class="pre">types</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="tzif.html"><code class="docutils literal notranslate"><span class="pre">tzif</span></code></a></li>
@@ -494,7 +502,7 @@ object, where <code class="docutils literal notranslate"><span class="pre">_Repr
 main difference is that, in the <code class="docutils literal notranslate"><span class="pre">url</span></code> library, parsing, generating,
 and resolving normalize their arguments (e.g. non-ASCII characters are
 percent-encoded), which changes the identity of an IRI. In this library,
-only the <code class="docutils literal notranslate"><span class="pre">normalize/2</span></code> and <code class="docutils literal notranslate"><span class="pre">equivalent/2</span></code> predicates perform
+only the <code class="docutils literal notranslate"><span class="pre">normalize/2-3</span></code> and <code class="docutils literal notranslate"><span class="pre">equivalent/2-3</span></code> predicates perform
 normalization. All other predicates preserve the case, percent-encoded
 octets, and non-ASCII characters in their arguments. The <code class="docutils literal notranslate"><span class="pre">to_uri/2</span></code>
 and <code class="docutils literal notranslate"><span class="pre">from_uri/2</span></code> predicates can be used to convert between IRIs and
@@ -594,6 +602,17 @@ percent-encoded dot segments are not dot segments:</p>
 <span class="nv">Resolved</span> <span class="o">=</span> <span class="s">&#39;http://example.com/a/b&#39;</span>.
 </pre></div>
 </div>
+<p>The <code class="docutils literal notranslate"><span class="pre">resolve/4</span></code> predicate accepts the <code class="docutils literal notranslate"><span class="pre">strict(Boolean)</span></code> option
+(default <code class="docutils literal notranslate"><span class="pre">true</span></code>). With <code class="docutils literal notranslate"><span class="pre">strict(false)</span></code>, a reference with the same
+scheme as the base IRI is treated as a relative reference (RFC 3986
+section 5.2.2):</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> iri(atom)<span class="o">::</span>resolve(<span class="s">&#39;http://example.com/a/b&#39;</span>, <span class="s">&#39;http:c&#39;</span>, <span class="nv">Resolved</span>).
+<span class="nv">Resolved</span> <span class="o">=</span> <span class="s">&#39;http:c&#39;</span>.
+
+| <span class="o">?-</span> iri(atom)<span class="o">::</span>resolve(<span class="s">&#39;http://example.com/a/b&#39;</span>, <span class="s">&#39;http:c&#39;</span>, <span class="nv">Resolved</span>, [strict(<span class="k">false</span>)]).
+<span class="nv">Resolved</span> <span class="o">=</span> <span class="s">&#39;http://example.com/a/c&#39;</span>.
+</pre></div>
+</div>
 <p>The <code class="docutils literal notranslate"><span class="pre">relativize/3</span></code> predicate computes a relative reference (possibly
 empty) that resolves back to the target:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> iri(atom)<span class="o">::</span>relativize(<span class="s">&#39;http://example.com/a/b/c&#39;</span>, <span class="s">&#39;http://example.com/v1&#39;</span>, <span class="nv">Relative</span>).
@@ -609,15 +628,33 @@ empty) that resolves back to the target:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">normalize/2</span></code> predicate applies the RFC 3986 syntax-based
 normalization: ASCII case normalization of the scheme and host,
 uppercase hexadecimal digits in percent-encoded octets, decoding of
-percent-encoded unreserved ASCII characters, and removal of dot segments
-(for references with a scheme, an authority, or an absolute path). It
-does not perform Unicode normalization, scheme-based normalization (e.g.
-default ports or empty paths), or IDNA processing. The <code class="docutils literal notranslate"><span class="pre">equivalent/2</span></code>
+percent-encoded unreserved ASCII characters, and removal of dot
+segments. In relative path references, leading <code class="docutils literal notranslate"><span class="pre">..</span></code> segments are
+preserved and a <code class="docutils literal notranslate"><span class="pre">./</span></code> prefix is added when needed to keep the result a
+relative path reference; a path starting with <code class="docutils literal notranslate"><span class="pre">//</span></code> and without an
+authority is prefixed with <code class="docutils literal notranslate"><span class="pre">/.</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">foo:/.//x</span></code>). It does not
+perform Unicode normalization or IDNA processing. The <code class="docutils literal notranslate"><span class="pre">equivalent/2</span></code>
 predicate compares two references after normalizing them:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> iri(atom)<span class="o">::</span>normalize(<span class="s">&#39;HTTP://Example.COM/a/./b/%7euser?%7e&#39;</span>, <span class="nv">Normalized</span>).
 <span class="nv">Normalized</span> <span class="o">=</span> <span class="s">&#39;http://example.com/a/b/~user?~&#39;</span>.
 
+| <span class="o">?-</span> iri(atom)<span class="o">::</span>normalize(<span class="s">&#39;../a/./b/../c&#39;</span>, <span class="nv">Normalized</span>).
+<span class="nv">Normalized</span> <span class="o">=</span> <span class="s">&#39;../a/c&#39;</span>.
+
 | <span class="o">?-</span> iri(atom)<span class="o">::</span>equivalent(<span class="s">&#39;http://a/%c3%bc&#39;</span>, <span class="s">&#39;http://a/%C3%BC&#39;</span>).
+<span class="k">true</span>.
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">normalize/3</span></code> and <code class="docutils literal notranslate"><span class="pre">equivalent/3</span></code> predicates accept the
+<code class="docutils literal notranslate"><span class="pre">scheme_based(Boolean)</span></code> option (default <code class="docutils literal notranslate"><span class="pre">false</span></code>), which enables the
+RFC 3986 section 6.2.3 scheme-based normalization for the <code class="docutils literal notranslate"><span class="pre">http</span></code>,
+<code class="docutils literal notranslate"><span class="pre">https</span></code>, <code class="docutils literal notranslate"><span class="pre">ws</span></code>, <code class="docutils literal notranslate"><span class="pre">wss</span></code>, <code class="docutils literal notranslate"><span class="pre">ftp</span></code>, and <code class="docutils literal notranslate"><span class="pre">file</span></code> schemes: empty ports
+and default ports are removed, an empty path with an authority becomes
+<code class="docutils literal notranslate"><span class="pre">/</span></code>, and the <code class="docutils literal notranslate"><span class="pre">localhost</span></code> authority of <code class="docutils literal notranslate"><span class="pre">file</span></code> IRIs is removed:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> iri(atom)<span class="o">::</span>normalize(<span class="s">&#39;HTTP://Example.COM:80&#39;</span>, <span class="nv">Normalized</span>, [scheme_based(<span class="k">true</span>)]).
+<span class="nv">Normalized</span> <span class="o">=</span> <span class="s">&#39;http://example.com/&#39;</span>.
+
+| <span class="o">?-</span> iri(atom)<span class="o">::</span>equivalent(<span class="s">&#39;file://localhost/a&#39;</span>, <span class="s">&#39;file:///a&#39;</span>, [scheme_based(<span class="k">true</span>)]).
 <span class="k">true</span>.
 </pre></div>
 </div>
@@ -672,18 +709,16 @@ normalization (e.g. NFC) is performed. IRIs that differ only in
 Unicode normalization form or in the case of non-ASCII characters are
 different IRIs. The <code class="docutils literal notranslate"><span class="pre">to_uri/2</span></code> predicate percent-encodes non-ASCII
 host name characters instead of using Punycode.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">normalize/2</span></code> and <code class="docutils literal notranslate"><span class="pre">equivalent/2</span></code> predicates only implement RFC
-3986 syntax-based normalization. They do not implement scheme-based or
-protocol-based normalization (e.g. removing default ports or
-converting an empty path to <code class="docutils literal notranslate"><span class="pre">/</span></code>) and only lowercase ASCII letters in
-the scheme and host. Dot segments are not removed from relative path
-references, and <code class="docutils literal notranslate"><span class="pre">normalize/2</span></code> fails if removing dot segments from a
-reference without authority would change its syntax (e.g.
-<code class="docutils literal notranslate"><span class="pre">foo:/.//x</span></code>).</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">resolve/3</span></code> predicate requires an IRI (a reference with a
-scheme) as base and always uses the strict RFC 3986 algorithm: a
-reference with a scheme is never treated as relative to the base, even
-if it has the same scheme.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">normalize/2-3</span></code> and <code class="docutils literal notranslate"><span class="pre">equivalent/2-3</span></code> predicates only implement
+RFC 3986 syntax-based normalization and, when the
+<code class="docutils literal notranslate"><span class="pre">scheme_based(true)</span></code> option is used, the scheme-based normalization
+of the <code class="docutils literal notranslate"><span class="pre">http</span></code>, <code class="docutils literal notranslate"><span class="pre">https</span></code>, <code class="docutils literal notranslate"><span class="pre">ws</span></code>, <code class="docutils literal notranslate"><span class="pre">wss</span></code>, <code class="docutils literal notranslate"><span class="pre">ftp</span></code>, and <code class="docutils literal notranslate"><span class="pre">file</span></code>
+schemes (default and empty ports, empty paths, and the <code class="docutils literal notranslate"><span class="pre">localhost</span></code>
+authority of <code class="docutils literal notranslate"><span class="pre">file</span></code> IRIs). They do not implement other scheme-based
+or protocol-based normalizations and only lowercase ASCII letters in
+the scheme and host.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">resolve/3-4</span></code> predicates require an IRI (a reference with a
+scheme) as base.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">relativize/3</span></code> predicate requires the base and target to have
 the same scheme and authority, and fails when the target path contains
 dot segments or when no candidate reference resolves back to the
@@ -701,7 +736,7 @@ non-ASCII characters are not supported.</p></li>
 <li><p>The library has no dependencies on the <code class="docutils literal notranslate"><span class="pre">url</span></code> library; use
 <code class="docutils literal notranslate"><span class="pre">to_uri/2</span></code> and <code class="docutils literal notranslate"><span class="pre">from_uri/2</span></code> to convert between IRIs and URIs when
 interoperating with it. Internally, the library depends on the
-<code class="docutils literal notranslate"><span class="pre">grammars</span></code> library.</p></li>
+<code class="docutils literal notranslate"><span class="pre">grammars</span></code> and <code class="docutils literal notranslate"><span class="pre">options</span></code> libraries.</p></li>
 </ul>
 </section>
 </section>

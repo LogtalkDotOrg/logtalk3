@@ -361,6 +361,44 @@ True iff the argument is a literal term that is not ill-typed. Language-tagged s
 
 ------------
 
+.. index:: same_value/2
+.. _rdf_term_protocol/0::same_value/2:
+
+``same_value/2``
+^^^^^^^^^^^^^^^^
+
+True iff the two literal terms denote the same value. Typed literals with datatypes recognized by the implementation and well-typed denote the same value iff their values are equal in the value space of their datatypes (e.g. ``"1"^^xsd:integer`` and ``"01"^^xsd:decimal``, which are equal when compared using the numeric promotion rules). All other literal terms (literals with unrecognized datatypes, ill-typed literals, language-tagged strings, and directional language-tagged strings) denote the same value iff they are the same term. Fails if any of the arguments is not a literal term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``same_value(Literal1,Literal2)``
+| **Mode and number of proofs:**
+|    ``same_value(+compound,+compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: canonical_literal/2
+.. _rdf_term_protocol/0::canonical_literal/2:
+
+``canonical_literal/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Maps a typed literal term with a recognized datatype to the equivalent literal term with the canonical lexical form of the corresponding value (e.g. ``"01"^^xsd:integer`` to ``"1"^^xsd:integer``). Fails if the argument is not a typed literal term, if the datatype is not recognized by the implementation, or if the literal is ill-typed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``canonical_literal(Literal,Canonical)``
+| **Mode and number of proofs:**
+|    ``canonical_literal(+compound,-compound)`` - ``zero_or_one``
+
+
+------------
+
 .. index:: well_formed_triple/1
 .. _rdf_term_protocol/0::well_formed_triple/1:
 
@@ -395,6 +433,63 @@ True iff the argument is a well-formed quad ``q(Subject, Predicate, Object, Grap
 |    ``well_formed_quad(Quad)``
 | **Mode and number of proofs:**
 |    ``well_formed_quad(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: valid_term/1
+.. _rdf_term_protocol/0::valid_term/1:
+
+``valid_term/1``
+^^^^^^^^^^^^^^^^
+
+True iff the argument is a well-formed term whose components are also lexically valid: IRIs are valid as per RFC 3987, blank node labels are valid, language tags are well-formed and in lowercase, typed literals are well-typed (see the ``well_typed_literal/1`` predicate) and have valid datatype IRIs, and triple terms are valid triples. Fails instead of throwing exceptions.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_term(Term)``
+| **Mode and number of proofs:**
+|    ``valid_term(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: valid_triple/1
+.. _rdf_term_protocol/0::valid_triple/1:
+
+``valid_triple/1``
+^^^^^^^^^^^^^^^^^^
+
+True iff the argument is a well-formed triple whose terms are all valid (see the ``valid_term/1`` predicate).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_triple(Triple)``
+| **Mode and number of proofs:**
+|    ``valid_triple(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: valid_quad/1
+.. _rdf_term_protocol/0::valid_quad/1:
+
+``valid_quad/1``
+^^^^^^^^^^^^^^^^
+
+True iff the argument is a well-formed quad whose terms and graph name are all valid (see the ``valid_term/1`` predicate).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_quad(Quad)``
+| **Mode and number of proofs:**
+|    ``valid_quad(@term)`` - ``zero_or_one``
 
 
 ------------

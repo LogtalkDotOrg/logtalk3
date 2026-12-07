@@ -1,0 +1,97 @@
+.. index:: single: trig_grammar
+.. _trig_grammar/0:
+
+.. rst-class:: right
+
+**category**
+
+``trig_grammar``
+================
+
+Document grammar of the TriG parser (RDF 1.1 and RDF 1.2). The grammar extends the Turtle grammar with graph blocks. The importing object must also import the ``rdf_parser_common`` category and redefine the ``emit_statement/3``, ``emit_version/3``, ``emit_base/3``, and ``emit_prefix/4`` predicates for the output state used by this grammar and define the ``emit_graph/3`` predicate.
+
+| **Availability:** 
+|    ``logtalk_load(trig(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Extends:**
+|    ``public`` :ref:`turtle_grammar <turtle_grammar/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`rdf_lexical <rdf_lexical/0>`
+
+| **Remarks:**
+
+   - Output state: The output state is ``out(Handler, Statements, Graph)`` where ``Graph`` is the name of the graph of the current block (``default`` outside graph blocks).
+   - Graph blocks: The graph blocks are ``{ ... }`` (the default graph), ``Name { ... }``, and ``GRAPH Name { ... }`` where the name is an IRI, a prefixed name, a blank node label, or ``[]`` (a fresh blank node). Triples outside graph blocks are in the default graph. Blank node labels have the scope of the whole document.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: parse_trig/4
+.. _trig_grammar/0::parse_trig/4:
+
+``parse_trig/4``
+^^^^^^^^^^^^^^^^
+
+Parses a TriG document using the given parser configuration and output state (``out(Handler, Statements)``).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_trig(Codes,Config,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``parse_trig(+list(integer),+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: emit_graph/3
+.. _trig_grammar/0::emit_graph/3:
+
+``emit_graph/3``
+^^^^^^^^^^^^^^^^
+
+Sends a named graph event to the handler object, if any.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``emit_graph(Name,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``emit_graph(+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

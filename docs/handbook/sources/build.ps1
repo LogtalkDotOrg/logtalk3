@@ -298,6 +298,8 @@ Foreach-Object {
 (Get-Content ../../../library/mlp_classifier/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/mlp_classifier.rst
 (Get-Content ../../../library/modified_z_score_anomaly_detector/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/modified_z_score_anomaly_detector.rst
 (Get-Content ../../../library/mqtt/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/mqtt.rst
+(Get-Content ../../../library/n_quads/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/n_quads.rst
+(Get-Content ../../../library/n_triples/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/n_triples.rst
 (Get-Content ../../../library/mrmr_feature_selector/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/mrmr_feature_selector.rst
 (Get-Content ../../../library/multisets/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/multisets.rst
 (Get-Content ../../../library/multivariate_distributions/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/multivariate_distributions.rst
@@ -345,9 +347,13 @@ Foreach-Object {
 (Get-Content ../../../library/ranked_pairs/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/ranked_pairs.rst
 (Get-Content ../../../library/ranking_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/ranking_protocols.rst
 (Get-Content ../../../library/rdf/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf.rst
+(Get-Content ../../../library/rdf_canonicalization/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_canonicalization.rst
+(Get-Content ../../../library/rdf_dataset/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_dataset.rst
 (Get-Content ../../../library/rdf_graph/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_graph.rst
 (Get-Content ../../../library/rdf_isomorphism/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_isomorphism.rst
 (Get-Content ../../../library/rdf_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_protocols.rst
+(Get-Content ../../../library/rdf_syntax/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_syntax.rst
+(Get-Content ../../../library/rdf_tests/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_tests.rst
 (Get-Content ../../../library/reader/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/reader.rst
 (Get-Content ../../../library/recommender_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/recommender_protocols.rst
 (Get-Content ../../../library/recorded_database/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/recorded_database.rst
@@ -405,10 +411,12 @@ Foreach-Object {
 (Get-Content ../../../library/toon/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/toon.rst
 (Get-Content ../../../library/tptp/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/tptp.rst
 (Get-Content ../../../library/tries/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/tries.rst
+(Get-Content ../../../library/trig/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/trig.rst
 (Get-Content ../../../library/trueskill_ranker/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/trueskill_ranker.rst
 (Get-Content ../../../library/truncated_svd_projection/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/truncated_svd_projection.rst
 (Get-Content ../../../library/tsne_projection/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/tsne_projection.rst
 (Get-Content ../../../library/tsv/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/tsv.rst
+(Get-Content ../../../library/turtle/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/turtle.rst
 (Get-Content ../../../library/typeid/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/typeid.rst
 (Get-Content ../../../library/types/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/types.rst
 (Get-Content ../../../library/tzif/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/tzif.rst

@@ -4498,6 +4498,36 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`n_grams(Representation) <n_grams_1>`
    * :doc:`n_grams_protocol <n_grams_protocol_0>`
 
+``library/n_quads/``
+--------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      n_quads <n_quads_0>
+
+.. only:: latex
+
+   * :doc:`n_quads <n_quads_0>`
+
+``library/n_triples/``
+----------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      n_statements_grammar <n_statements_grammar_0>
+      n_triples <n_triples_0>
+
+.. only:: latex
+
+   * :doc:`n_statements_grammar <n_statements_grammar_0>`
+   * :doc:`n_triples <n_triples_0>`
+
 ``library/naive_bayes_classifier/``
 -----------------------------------
 
@@ -5270,6 +5300,36 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`rdfs_vocabulary <rdfs_vocabulary_0>`
    * :doc:`xsd_vocabulary <xsd_vocabulary_0>`
 
+``library/rdf_canonicalization/``
+---------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      rdf_canonicalization <rdf_canonicalization_0>
+
+.. only:: latex
+
+   * :doc:`rdf_canonicalization <rdf_canonicalization_0>`
+
+``library/rdf_dataset/``
+------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      rdf_dataset <rdf_dataset_0>
+      rdf_dataset(Dictionary) <rdf_dataset_1>
+
+.. only:: latex
+
+   * :doc:`rdf_dataset <rdf_dataset_0>`
+   * :doc:`rdf_dataset(Dictionary) <rdf_dataset_1>`
+
 ``library/rdf_graph/``
 ----------------------
 
@@ -5325,6 +5385,42 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`rdf_serializer_protocol <rdf_serializer_protocol_0>`
    * :doc:`rdf_term_protocol <rdf_term_protocol_0>`
    * :doc:`rdf_vocabulary_protocol <rdf_vocabulary_protocol_0>`
+
+``library/rdf_syntax/``
+-----------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      rdf_files <rdf_files_0>
+      rdf_lexical <rdf_lexical_0>
+      rdf_options <rdf_options_0>
+      rdf_parser_common <rdf_parser_common_0>
+      rdf_serializer_common <rdf_serializer_common_0>
+
+.. only:: latex
+
+   * :doc:`rdf_files <rdf_files_0>`
+   * :doc:`rdf_lexical <rdf_lexical_0>`
+   * :doc:`rdf_options <rdf_options_0>`
+   * :doc:`rdf_parser_common <rdf_parser_common_0>`
+   * :doc:`rdf_serializer_common <rdf_serializer_common_0>`
+
+``library/rdf_tests/``
+----------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      rdf_tests <rdf_tests_0>
+
+.. only:: latex
+
+   * :doc:`rdf_tests <rdf_tests_0>`
 
 ``library/reader/``
 -------------------
@@ -6524,6 +6620,22 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`trie(Representation) <trie_1>`
 
+``library/trig/``
+-----------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      trig <trig_0>
+      trig_grammar <trig_grammar_0>
+
+.. only:: latex
+
+   * :doc:`trig <trig_0>`
+   * :doc:`trig_grammar <trig_grammar_0>`
+
 ``library/trueskill_ranker/``
 -----------------------------
 
@@ -6585,6 +6697,22 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`tsv(Header) <tsv_1>`
    * :doc:`tsv(Header,Comments) <tsv_2>`
    * :doc:`tsv_protocol <tsv_protocol_0>`
+
+``library/turtle/``
+-------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      turtle <turtle_0>
+      turtle_grammar <turtle_grammar_0>
+
+.. only:: latex
+
+   * :doc:`turtle <turtle_0>`
+   * :doc:`turtle_grammar <turtle_grammar_0>`
 
 ``library/typeid/``
 -------------------

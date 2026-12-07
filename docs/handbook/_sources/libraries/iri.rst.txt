@@ -20,7 +20,7 @@ The API follows the one of the ``url`` library where applicable. The
 main difference is that, in the ``url`` library, parsing, generating,
 and resolving normalize their arguments (e.g. non-ASCII characters are
 percent-encoded), which changes the identity of an IRI. In this library,
-only the ``normalize/2`` and ``equivalent/2`` predicates perform
+only the ``normalize/2-3`` and ``equivalent/2-3`` predicates perform
 normalization. All other predicates preserve the case, percent-encoded
 octets, and non-ASCII characters in their arguments. The ``to_uri/2``
 and ``from_uri/2`` predicates can be used to convert between IRIs and
@@ -139,6 +139,19 @@ percent-encoded dot segments are not dot segments:
    | ?- iri(atom)::resolve('http://example.com/a/b', '', Resolved).
    Resolved = 'http://example.com/a/b'.
 
+The ``resolve/4`` predicate accepts the ``strict(Boolean)`` option
+(default ``true``). With ``strict(false)``, a reference with the same
+scheme as the base IRI is treated as a relative reference (RFC 3986
+section 5.2.2):
+
+::
+
+   | ?- iri(atom)::resolve('http://example.com/a/b', 'http:c', Resolved).
+   Resolved = 'http:c'.
+
+   | ?- iri(atom)::resolve('http://example.com/a/b', 'http:c', Resolved, [strict(false)]).
+   Resolved = 'http://example.com/a/c'.
+
 The ``relativize/3`` predicate computes a relative reference (possibly
 empty) that resolves back to the target:
 
@@ -156,10 +169,12 @@ Normalizing
 The ``normalize/2`` predicate applies the RFC 3986 syntax-based
 normalization: ASCII case normalization of the scheme and host,
 uppercase hexadecimal digits in percent-encoded octets, decoding of
-percent-encoded unreserved ASCII characters, and removal of dot segments
-(for references with a scheme, an authority, or an absolute path). It
-does not perform Unicode normalization, scheme-based normalization (e.g.
-default ports or empty paths), or IDNA processing. The ``equivalent/2``
+percent-encoded unreserved ASCII characters, and removal of dot
+segments. In relative path references, leading ``..`` segments are
+preserved and a ``./`` prefix is added when needed to keep the result a
+relative path reference; a path starting with ``//`` and without an
+authority is prefixed with ``/.`` (e.g. ``foo:/.//x``). It does not
+perform Unicode normalization or IDNA processing. The ``equivalent/2``
 predicate compares two references after normalizing them:
 
 ::
@@ -167,7 +182,25 @@ predicate compares two references after normalizing them:
    | ?- iri(atom)::normalize('HTTP://Example.COM/a/./b/%7euser?%7e', Normalized).
    Normalized = 'http://example.com/a/b/~user?~'.
 
+   | ?- iri(atom)::normalize('../a/./b/../c', Normalized).
+   Normalized = '../a/c'.
+
    | ?- iri(atom)::equivalent('http://a/%c3%bc', 'http://a/%C3%BC').
+   true.
+
+The ``normalize/3`` and ``equivalent/3`` predicates accept the
+``scheme_based(Boolean)`` option (default ``false``), which enables the
+RFC 3986 section 6.2.3 scheme-based normalization for the ``http``,
+``https``, ``ws``, ``wss``, ``ftp``, and ``file`` schemes: empty ports
+and default ports are removed, an empty path with an authority becomes
+``/``, and the ``localhost`` authority of ``file`` IRIs is removed:
+
+::
+
+   | ?- iri(atom)::normalize('HTTP://Example.COM:80', Normalized, [scheme_based(true)]).
+   Normalized = 'http://example.com/'.
+
+   | ?- iri(atom)::equivalent('file://localhost/a', 'file:///a', [scheme_based(true)]).
    true.
 
 Converting between IRIs and URIs
@@ -221,18 +254,16 @@ Limitations
   Unicode normalization form or in the case of non-ASCII characters are
   different IRIs. The ``to_uri/2`` predicate percent-encodes non-ASCII
   host name characters instead of using Punycode.
-- The ``normalize/2`` and ``equivalent/2`` predicates only implement RFC
-  3986 syntax-based normalization. They do not implement scheme-based or
-  protocol-based normalization (e.g. removing default ports or
-  converting an empty path to ``/``) and only lowercase ASCII letters in
-  the scheme and host. Dot segments are not removed from relative path
-  references, and ``normalize/2`` fails if removing dot segments from a
-  reference without authority would change its syntax (e.g.
-  ``foo:/.//x``).
-- The ``resolve/3`` predicate requires an IRI (a reference with a
-  scheme) as base and always uses the strict RFC 3986 algorithm: a
-  reference with a scheme is never treated as relative to the base, even
-  if it has the same scheme.
+- The ``normalize/2-3`` and ``equivalent/2-3`` predicates only implement
+  RFC 3986 syntax-based normalization and, when the
+  ``scheme_based(true)`` option is used, the scheme-based normalization
+  of the ``http``, ``https``, ``ws``, ``wss``, ``ftp``, and ``file``
+  schemes (default and empty ports, empty paths, and the ``localhost``
+  authority of ``file`` IRIs). They do not implement other scheme-based
+  or protocol-based normalizations and only lowercase ASCII letters in
+  the scheme and host.
+- The ``resolve/3-4`` predicates require an IRI (a reference with a
+  scheme) as base.
 - The ``relativize/3`` predicate requires the base and target to have
   the same scheme and authority, and fails when the target path contains
   dot segments or when no candidate reference resolves back to the
@@ -250,4 +281,4 @@ Limitations
 - The library has no dependencies on the ``url`` library; use
   ``to_uri/2`` and ``from_uri/2`` to convert between IRIs and URIs when
   interoperating with it. Internally, the library depends on the
-  ``grammars`` library.
+  ``grammars`` and ``options`` libraries.

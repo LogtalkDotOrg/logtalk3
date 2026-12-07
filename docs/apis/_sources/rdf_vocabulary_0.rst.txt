@@ -8,7 +8,7 @@
 ``rdf_vocabulary``
 ==================
 
-RDF vocabulary (``rdf:`` namespace) including the RDF 1.2 terms. The container membership properties (``rdf:_1``, ``rdf:_2``, ...) are not listed.
+RDF vocabulary (``rdf:`` namespace) including the RDF 1.2 terms. The container membership properties (``rdf:_1``, ``rdf:_2``, ...) are not listed by the ``iri/2`` and ``term/2`` predicates; use the ``container_membership_property/2`` predicate.
 
 | **Availability:** 
 |    ``logtalk_load(rdf(loader))``
@@ -23,6 +23,9 @@ RDF vocabulary (``rdf:`` namespace) including the RDF 1.2 terms. The container m
 
 | **Imports:**
 |    ``public`` :ref:`rdf_vocabulary_common <rdf_vocabulary_common/0>`
+| **Uses:**
+|    :ref:`type <type/0>`
+|    :ref:`user <user/0>`
 
 | **Remarks:**
 |    (none)
@@ -37,7 +40,34 @@ RDF vocabulary (``rdf:`` namespace) including the RDF 1.2 terms. The container m
 Public predicates
 -----------------
 
-(no local declarations; see entity ancestors if any)
+.. index:: container_membership_property/2
+.. _rdf_vocabulary/0::container_membership_property/2:
+
+``container_membership_property/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Container membership property (``rdf:_1``, ``rdf:_2``, ...) with the given index. At least one of the arguments must be bound. When the second argument is bound, it must be the IRI of a container membership property: indexes are positive integers without leading zeros.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``container_membership_property(Index,IRI)``
+| **Mode and number of proofs:**
+|    ``container_membership_property(?positive_integer,?atom)`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Index`` and ``IRI`` are both variables:
+|        ``instantiation_error``
+|    ``Index`` is neither a variable nor an integer:
+|        ``type_error(integer,Index)``
+|    ``Index`` is an integer but not a positive integer:
+|        ``domain_error(positive_integer,Index)``
+|    ``IRI`` is neither a variable nor an atom:
+|        ``type_error(atom,IRI)``
+
+
+------------
 
 Protected predicates
 --------------------

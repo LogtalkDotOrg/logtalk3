@@ -74,6 +74,25 @@ Called for each statement (a well-formed triple or quad) in the order found in t
 
 ------------
 
+.. index:: graph/1
+.. _rdf_handler_protocol/0::graph/1:
+
+``graph/1``
+^^^^^^^^^^^
+
+Called by the parsers of syntaxes with named graphs when a named graph block is found (including blocks with no statements, which allows empty named graphs to be represented), before the statements in the block. The graph name is an IRI or blank node term. Parsers of syntaxes without named graph blocks never call this predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``graph(GraphName)``
+| **Mode and number of proofs:**
+|    ``graph(+nonvar)`` - ``one``
+
+
+------------
+
 .. index:: version/1
 .. _rdf_handler_protocol/0::version/1:
 

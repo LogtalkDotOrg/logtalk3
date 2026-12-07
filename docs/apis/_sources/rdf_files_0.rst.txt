@@ -1,0 +1,109 @@
+.. index:: single: rdf_files
+.. _rdf_files/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_files``
+=============
+
+Predicates for opening and reading RDF documents stored in files as UTF-8 (the encoding required by the RDF syntaxes).
+
+| **Availability:** 
+|    ``logtalk_load(rdf_syntax(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`reader <reader/0>`
+
+| **Remarks:**
+
+   - Backend support: The UTF-8 encoding is selected using the ``encoding('UTF-8')`` stream option and line break translations are disabled using the ``eol(lf)`` stream option when supported by the backend. When the options are not supported, the backend defaults are used.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: open_file/3
+.. _rdf_files/0::open_file/3:
+
+``open_file/3``
+^^^^^^^^^^^^^^^
+
+Opens a file in the given mode (``read`` or ``write``) using the UTF-8 encoding when supported by the backend.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_file(File,Mode,Stream)``
+| **Mode and number of proofs:**
+|    ``open_file(+atom,+atom,-stream)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``File`` is a variable:
+|        ``instantiation_error``
+|    The file cannot be opened:
+|        ``permission_error(open,source_sink,File)``
+|    The file does not exist (read mode):
+|        ``existence_error(source_sink,File)``
+
+
+------------
+
+.. index:: file_to_codes/2
+.. _rdf_files/0::file_to_codes/2:
+
+``file_to_codes/2``
+^^^^^^^^^^^^^^^^^^^
+
+Reads a file into a list of code points using the UTF-8 encoding when supported by the backend.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``file_to_codes(File,Codes)``
+| **Mode and number of proofs:**
+|    ``file_to_codes(+atom,-list(integer))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``File`` is a variable:
+|        ``instantiation_error``
+|    The file cannot be opened:
+|        ``permission_error(open,source_sink,File)``
+|    The file does not exist:
+|        ``existence_error(source_sink,File)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

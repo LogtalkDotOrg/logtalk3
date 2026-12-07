@@ -19,7 +19,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(iri(_Representation_)).
+:- object(iri(_Representation_),
+	imports(options)).
 
 	:- info([
 		version is 1:0:0,
@@ -77,8 +78,20 @@
 	:- public(resolve/3).
 	:- mode(resolve(++text, ++text, -text), zero_or_one).
 	:- info(resolve/3, [
-		comment is 'Resolves an IRI reference against a base IRI following the RFC 3986 section 5.2 algorithm (strict mode). The only normalization performed is the removal of dot segments from the resolved path; percent-encoded octets and non-ASCII characters are preserved. Any fragment in the base IRI is ignored. Fails if the base is not a valid IRI or the reference is not a valid IRI reference.',
+		comment is 'Resolves an IRI reference against a base IRI following the RFC 3986 section 5.2 algorithm (strict mode). Same as calling ``resolve/4`` with an empty list of options.',
 		argnames is ['Base', 'Reference', 'Resolved']
+	]).
+
+	:- public(resolve/4).
+	:- mode(resolve(++text, ++text, -text, ++list(compound)), zero_or_one).
+	:- info(resolve/4, [
+		comment is 'Resolves an IRI reference against a base IRI following the RFC 3986 section 5.2 algorithm. The only normalization performed is the removal of dot segments from the resolved path; percent-encoded octets and non-ASCII characters are preserved. Any fragment in the base IRI is ignored. Fails if the base is not a valid IRI or the reference is not a valid IRI reference. The ``strict(Boolean)`` option (default ``true``) selects the strict mode; in the non-strict mode (``strict(false)``), a reference with the same scheme as the base IRI is treated as a relative reference (RFC 3986 section 5.2.2).',
+		argnames is ['Base', 'Reference', 'Resolved', 'Options'],
+		exceptions is [
+			'``Options`` is a variable' - instantiation_error,
+			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
+			'An element of ``Options`` is neither a variable nor a valid option' - domain_error(option, 'Option')
+		]
 	]).
 
 	:- public(relativize/3).
@@ -91,8 +104,20 @@
 	:- public(normalize/2).
 	:- mode(normalize(++text, -text), zero_or_one).
 	:- info(normalize/2, [
-		comment is 'Applies the RFC 3986 syntax-based normalization (case normalization of scheme and host using only ASCII letters, percent-encoding normalization, and dot segment removal) to an IRI reference. Percent-encoded octets are only decoded when they represent unreserved ASCII characters. No Unicode normalization, scheme-based normalization, or IDNA processing is performed. Dot segments are only removed from references with a scheme, an authority, or an absolute path. Fails if the argument is not a valid IRI reference.',
+		comment is 'Applies the RFC 3986 syntax-based normalization to an IRI reference. Same as calling ``normalize/3`` with an empty list of options.',
 		argnames is ['Reference', 'Normalized']
+	]).
+
+	:- public(normalize/3).
+	:- mode(normalize(++text, -text, ++list(compound)), zero_or_one).
+	:- info(normalize/3, [
+		comment is 'Applies the RFC 3986 syntax-based normalization (case normalization of scheme and host using only ASCII letters, percent-encoding normalization, and dot segment removal) to an IRI reference. Percent-encoded octets are only decoded when they represent unreserved ASCII characters. Dot segments are removed from all references. In relative path references, leading ``..`` segments are preserved and the result is prefixed with ``./`` when needed to keep it a relative path reference. A path starting with ``//`` and without an authority is prefixed with ``/.``. No Unicode normalization or IDNA processing is performed. The ``scheme_based(Boolean)`` option (default ``false``) enables the RFC 3986 section 6.2.3 scheme-based normalization for the ``http``, ``https``, ``ws``, ``wss``, ``ftp``, and ``file`` schemes: empty and default ports are removed, an empty path with an authority is replaced by ``/``, and the ``localhost`` authority of ``file`` IRIs is removed. Fails if the argument is not a valid IRI reference.',
+		argnames is ['Reference', 'Normalized', 'Options'],
+		exceptions is [
+			'``Options`` is a variable' - instantiation_error,
+			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
+			'An element of ``Options`` is neither a variable nor a valid option' - domain_error(option, 'Option')
+		]
 	]).
 
 	:- public(equivalent/2).
@@ -100,6 +125,18 @@
 	:- info(equivalent/2, [
 		comment is 'True iff both arguments are valid IRI references that are identical after applying the ``normalize/2`` predicate.',
 		argnames is ['Reference1', 'Reference2']
+	]).
+
+	:- public(equivalent/3).
+	:- mode(equivalent(++text, ++text, ++list(compound)), zero_or_one).
+	:- info(equivalent/3, [
+		comment is 'True iff both arguments are valid IRI references that are identical after applying the ``normalize/3`` predicate using the given options.',
+		argnames is ['Reference1', 'Reference2', 'Options'],
+		exceptions is [
+			'``Options`` is a variable' - instantiation_error,
+			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
+			'An element of ``Options`` is neither a variable nor a valid option' - domain_error(option, 'Option')
+		]
 	]).
 
 	:- public(to_uri/2).
@@ -117,7 +154,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, memberchk/2, reverse/2
+		append/2, append/3, memberchk/2, reverse/2
 	]).
 
 	:- uses(sequence_grammars, [
@@ -160,14 +197,28 @@
 		codes_text(Codes, Reference).
 
 	resolve(Base, Reference, Resolved) :-
+		resolve(Base, Reference, Resolved, []).
+
+	resolve(Base, Reference, Resolved, Options) :-
+		^^check_options(Options),
+		^^merge_options(Options, Merged),
+		^^option(strict(Strict), Merged),
 		text_codes(Base, BaseCodes),
 		parse_codes(BaseCodes, BaseParts),
-		BaseParts = parts(some(_), _, _, _, _),
+		BaseParts = parts(some(BaseScheme), _, _, _, _),
 		text_codes(Reference, ReferenceCodes),
-		parse_codes(ReferenceCodes, ReferenceParts),
-		resolve_parts(BaseParts, ReferenceParts, ResolvedParts),
-		parts_codes(ResolvedParts, ResolvedCodes),
+		parse_codes(ReferenceCodes, ReferenceParts0),
+		non_strict_reference(Strict, BaseScheme, ReferenceParts0, ReferenceParts),
+		resolve_parts(BaseParts, ReferenceParts, parts(Scheme, Authority, Path0, Query, Fragment)),
+		guard_path(Authority, Path0, Path),
+		parts_codes(parts(Scheme, Authority, Path, Query, Fragment), ResolvedCodes),
 		codes_text(ResolvedCodes, Resolved).
+
+	non_strict_reference(false, BaseScheme, parts(some(Scheme), Authority, Path, Query, Fragment), parts(none, Authority, Path, Query, Fragment)) :-
+		downcase_codes(Scheme, Downcased),
+		downcase_codes(BaseScheme, Downcased),
+		!.
+	non_strict_reference(_, _, Parts, Parts).
 
 	relativize(Base, Target, Relative) :-
 		text_codes(Base, BaseCodes),
@@ -184,14 +235,22 @@
 		codes_text(CandidateCodes, Relative).
 
 	normalize(Reference, Normalized) :-
+		normalize(Reference, Normalized, []).
+
+	normalize(Reference, Normalized, Options) :-
+		^^check_options(Options),
+		^^merge_options(Options, Merged),
+		^^option(scheme_based(SchemeBased), Merged),
 		text_codes(Reference, Codes),
 		parse_codes(Codes, parts(Scheme0, Authority0, Path0, Query0, Fragment0)),
 		normalize_scheme(Scheme0, Scheme),
-		normalize_authority(Authority0, Authority),
+		normalize_authority(Authority0, Authority1),
 		normalize_percent_encoding(Path0, Path1),
-		(	( Scheme \== none; Authority \== none; Path1 = [0'/| _] ) ->
-			remove_dot_segments(Path1, Path)
-		;	Path = Path1
+		normalize_path(Scheme, Authority1, Path1, Path2),
+		(	SchemeBased == true ->
+			scheme_based_normalization(Scheme, Authority1, Path2, Authority, Path)
+		;	Authority = Authority1,
+			Path = Path2
 		),
 		normalize_optional(Query0, Query),
 		normalize_optional(Fragment0, Fragment),
@@ -202,8 +261,11 @@
 		codes_text(NormalizedCodes, Normalized).
 
 	equivalent(Reference1, Reference2) :-
-		normalize(Reference1, Normalized1),
-		normalize(Reference2, Normalized2),
+		equivalent(Reference1, Reference2, []).
+
+	equivalent(Reference1, Reference2, Options) :-
+		normalize(Reference1, Normalized1, Options),
+		normalize(Reference2, Normalized2, Options),
 		Normalized1 == Normalized2.
 
 	to_uri(IRI, URI) :-
@@ -650,7 +712,7 @@
 	remove_dot_segments(Path, Output) :-
 		remove_dot_segments(Path, [], ReversedSegments),
 		reverse(ReversedSegments, Segments),
-		concatenate(Segments, Output).
+		append(Segments, Output).
 
 	remove_dot_segments([], Segments, Segments) :-
 		!.
@@ -678,11 +740,6 @@
 
 	remove_last_segment([], []).
 	remove_last_segment([_| Segments], Segments).
-
-	concatenate([], []).
-	concatenate([Codes| Segments], All) :-
-		append(Codes, All0, All),
-		concatenate(Segments, All0).
 
 	% relativization
 
@@ -735,6 +792,158 @@
 		directory_segments(Segments, Codes0).
 
 	% normalization
+
+	% options (see the options library)
+
+	default_option(strict(true)).
+	default_option(scheme_based(false)).
+
+	valid_option(strict(Boolean)) :-
+		boolean(Boolean).
+	valid_option(scheme_based(Boolean)) :-
+		boolean(Boolean).
+
+	boolean(true).
+	boolean(false).
+
+	% a path starting with two slashes and without an authority would be parsed as an authority
+	guard_path(Authority, Path0, Path) :-
+		(	Authority == none,
+			Path0 = [0'/, 0'/| _] ->
+			Path = [0'/, 0'.| Path0]
+		;	Path = Path0
+		).
+
+	normalize_path(Scheme, Authority, Path0, Path) :-
+		(	( Scheme \== none; Authority \== none; Path0 = [0'/| _] ) ->
+			remove_dot_segments(Path0, Path1)
+		;	remove_relative_dot_segments(Path0, Path1)
+		),
+		guard_path(Authority, Path1, Path).
+
+	% relative path references: leading parent directory segments are preserved
+	remove_relative_dot_segments(Path0, Path) :-
+		split_on(Path0, 0'/, Segments0),
+		(	dot_segment_present(Segments0) ->
+			relative_segments(Segments0, [], ReversedSegments),
+			reverse(ReversedSegments, Segments),
+			join_segments(Segments, Path1),
+			relative_path_guard(Path1, Path)
+		;	Path = Path0
+		).
+
+	dot_segment_present([Segment| Segments]) :-
+		(	Segment == [0'.] ->
+			true
+		;	Segment == [0'., 0'.] ->
+			true
+		;	dot_segment_present(Segments)
+		).
+
+	relative_segments([], Segments, Segments).
+	relative_segments([Segment| Segments], Segments0, Segments1) :-
+		(	Segment == [0'.] ->
+			(	Segments == [] ->
+				Segments1 = [[]| Segments0]
+			;	relative_segments(Segments, Segments0, Segments1)
+			)
+		;	Segment == [0'., 0'.] ->
+			(	Segments0 = [Previous| Segments2],
+				Previous \== [0'., 0'.] ->
+				(	Segments == [] ->
+					Segments1 = [[]| Segments2]
+				;	relative_segments(Segments, Segments2, Segments1)
+				)
+			;	relative_segments(Segments, [Segment| Segments0], Segments1)
+			)
+		;	relative_segments(Segments, [Segment| Segments0], Segments1)
+		).
+
+	join_segments([], []).
+	join_segments([Segment| Segments], Path) :-
+		(	Segments == [] ->
+			Path = Segment
+		;	append(Segment, [0'/| Path0], Path),
+			join_segments(Segments, Path0)
+		).
+
+	% the result must still be parsed as a relative path reference
+	relative_path_guard(Path0, Path) :-
+		(	Path0 == [] ->
+			Path = [0'., 0'/]
+		;	Path0 = [0'/| _] ->
+			Path = [0'., 0'/| Path0]
+		;	phrase(without([0'/], FirstSegment), Path0, _),
+			memberchk(0':, FirstSegment) ->
+			Path = [0'., 0'/| Path0]
+		;	Path = Path0
+		).
+
+	% RFC 3986 section 6.2.3 for a few well-known schemes
+	scheme_based_normalization(Scheme, Authority0, Path0, Authority, Path) :-
+		(	Scheme = some(SchemeCodes),
+			atom_codes(SchemeAtom, SchemeCodes),
+			hierarchical_scheme(SchemeAtom) ->
+			scheme_authority(Authority0, SchemeAtom, Authority),
+			(	Authority \== none,
+				Path0 == [] ->
+				Path = [0'/]
+			;	Path = Path0
+			)
+		;	Authority = Authority0,
+			Path = Path0
+		).
+
+	hierarchical_scheme(http).
+	hierarchical_scheme(https).
+	hierarchical_scheme(ws).
+	hierarchical_scheme(wss).
+	hierarchical_scheme(ftp).
+	hierarchical_scheme(file).
+
+	default_port(http, '80').
+	default_port(https, '443').
+	default_port(ws, '80').
+	default_port(wss, '443').
+	default_port(ftp, '21').
+
+	scheme_authority(none, _, none).
+	scheme_authority(some(Codes0), Scheme, some(Codes)) :-
+		(	append(UserInfo, [0'@| HostPort], Codes0) ->
+			append(UserInfo, [0'@], Prefix)
+		;	Prefix = [],
+			HostPort = Codes0
+		),
+		split_port(HostPort, Host, Port),
+		(	Port = some(PortCodes),
+			PortCodes \== [],
+			\+ ( default_port(Scheme, DefaultPort), atom_codes(DefaultPort, PortCodes) ) ->
+			NormalizedPort = [0':| PortCodes]
+		;	NormalizedPort = []
+		),
+		(	Scheme == file,
+			Prefix == [],
+			atom_codes(localhost, Host) ->
+			Codes = []
+		;	append(Prefix, Host, Codes1),
+			append(Codes1, NormalizedPort, Codes)
+		).
+
+	split_port(HostPort, Host, Port) :-
+		(	HostPort = [0'[| _],
+			append(Prefix, [0']| Rest], HostPort) ->
+			append(Prefix, [0']], Host),
+			(	Rest = [0':| PortCodes] ->
+				Port = some(PortCodes)
+			;	Port = none
+			)
+		;	append(Host0, [0':| PortCodes], HostPort),
+			\+ memberchk(0':, PortCodes) ->
+			Host = Host0,
+			Port = some(PortCodes)
+		;	Host = HostPort,
+			Port = none
+		).
 
 	normalize_scheme(none, none).
 	normalize_scheme(some(Codes0), some(Codes)) :-

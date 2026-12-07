@@ -21,6 +21,8 @@ RDF graph and dataset isomorphism checking: two sets of statements are isomorphi
 |    ``static, context_switching_calls``
 
 
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
 | **Uses:**
 |    :ref:`avltree <avltree/0>`
 |    :ref:`list <list/0>`
@@ -35,7 +37,7 @@ RDF graph and dataset isomorphism checking: two sets of statements are isomorphi
    - Algorithm: The blank nodes of both sets are jointly colored by iterated refinement of signatures made of the color of the blank node and of the sorted statements where it occurs (with the blank node itself and the other blank nodes abstracted by their colors). Sets with different color distributions are not isomorphic. When the refinement stabilizes with blank nodes that cannot be distinguished, the search individualizes one blank node of the first set, tries each blank node with the same color of the second set, and refines again. Each candidate bijection is verified before being returned.
 
 | **Inherited public predicates:**
-|    (none)
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:
@@ -73,6 +75,43 @@ True iff the two lists of statements (triples or quads) are isomorphic.
 
 ------------
 
+.. index:: isomorphic/3
+.. _rdf_isomorphism/0::isomorphic/3:
+
+``isomorphic/3``
+^^^^^^^^^^^^^^^^
+
+True iff the two lists of statements (triples or quads) are isomorphic. Supported options: ``normalize_literals(Boolean)`` (default ``false``) to compare literals by value: when ``true``, typed literals with datatypes recognized by the ``rdf`` library are replaced by the literal with the canonical lexical form before comparing (ill-typed literals and literals with other datatypes are compared as they are).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``isomorphic(Statements1,Statements2,Options)``
+| **Mode and number of proofs:**
+|    ``isomorphic(+list(compound),+list(compound),+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Statements1`` or ``Statements2`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Statements1`` or ``Statements2`` is neither a partial list nor a list:
+|        ``type_error(list,Statements)``
+|    An element ``Statement`` of ``Statements1`` or ``Statements2`` is not ground:
+|        ``instantiation_error``
+|    An element ``Statement`` of ``Statements1`` or ``Statements2`` is ground but not a well-formed triple or quad:
+|        ``domain_error(rdf_statement,Statement)``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
 .. index:: isomorphism/3
 .. _rdf_isomorphism/0::isomorphism/3:
 
@@ -98,6 +137,43 @@ True iff the two lists of statements (triples or quads) are isomorphic. The bije
 |        ``instantiation_error``
 |    An element ``Statement`` of ``Statements1`` or ``Statements2`` is ground but not a well-formed triple or quad:
 |        ``domain_error(rdf_statement,Statement)``
+
+
+------------
+
+.. index:: isomorphism/4
+.. _rdf_isomorphism/0::isomorphism/4:
+
+``isomorphism/4``
+^^^^^^^^^^^^^^^^^
+
+True iff the two lists of statements (triples or quads) are isomorphic. The bijection is returned as in the ``isomorphism/3`` predicate. Supported options: see the ``isomorphic/3`` predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``isomorphism(Statements1,Statements2,Bijection,Options)``
+| **Mode and number of proofs:**
+|    ``isomorphism(+list(compound),+list(compound),-list(pair),+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Statements1`` or ``Statements2`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Statements1`` or ``Statements2`` is neither a partial list nor a list:
+|        ``type_error(list,Statements)``
+|    An element ``Statement`` of ``Statements1`` or ``Statements2`` is not ground:
+|        ``instantiation_error``
+|    An element ``Statement`` of ``Statements1`` or ``Statements2`` is ground but not a well-formed triple or quad:
+|        ``domain_error(rdf_statement,Statement)``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
 
 
 ------------

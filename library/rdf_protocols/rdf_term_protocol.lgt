@@ -165,6 +165,20 @@
 		argnames is ['Literal']
 	]).
 
+	:- public(same_value/2).
+	:- mode(same_value(+compound, +compound), zero_or_one).
+	:- info(same_value/2, [
+		comment is 'True iff the two literal terms denote the same value. Typed literals with datatypes recognized by the implementation and well-typed denote the same value iff their values are equal in the value space of their datatypes (e.g. ``"1"^^xsd:integer`` and ``"01"^^xsd:decimal``, which are equal when compared using the numeric promotion rules). All other literal terms (literals with unrecognized datatypes, ill-typed literals, language-tagged strings, and directional language-tagged strings) denote the same value iff they are the same term. Fails if any of the arguments is not a literal term.',
+		argnames is ['Literal1', 'Literal2']
+	]).
+
+	:- public(canonical_literal/2).
+	:- mode(canonical_literal(+compound, -compound), zero_or_one).
+	:- info(canonical_literal/2, [
+		comment is 'Maps a typed literal term with a recognized datatype to the equivalent literal term with the canonical lexical form of the corresponding value (e.g. ``"01"^^xsd:integer`` to ``"1"^^xsd:integer``). Fails if the argument is not a typed literal term, if the datatype is not recognized by the implementation, or if the literal is ill-typed.',
+		argnames is ['Literal', 'Canonical']
+	]).
+
 	:- public(well_formed_triple/1).
 	:- mode(well_formed_triple(@term), zero_or_one).
 	:- info(well_formed_triple/1, [
@@ -176,6 +190,27 @@
 	:- mode(well_formed_quad(@term), zero_or_one).
 	:- info(well_formed_quad/1, [
 		comment is 'True iff the argument is a well-formed quad ``q(Subject, Predicate, Object, Graph)``: the subject, predicate, and object form a well-formed triple and the graph is ``default``, an IRI, or a blank node.',
+		argnames is ['Quad']
+	]).
+
+	:- public(valid_term/1).
+	:- mode(valid_term(@term), zero_or_one).
+	:- info(valid_term/1, [
+		comment is 'True iff the argument is a well-formed term whose components are also lexically valid: IRIs are valid as per RFC 3987, blank node labels are valid, language tags are well-formed and in lowercase, typed literals are well-typed (see the ``well_typed_literal/1`` predicate) and have valid datatype IRIs, and triple terms are valid triples. Fails instead of throwing exceptions.',
+		argnames is ['Term']
+	]).
+
+	:- public(valid_triple/1).
+	:- mode(valid_triple(@term), zero_or_one).
+	:- info(valid_triple/1, [
+		comment is 'True iff the argument is a well-formed triple whose terms are all valid (see the ``valid_term/1`` predicate).',
+		argnames is ['Triple']
+	]).
+
+	:- public(valid_quad/1).
+	:- mode(valid_quad(@term), zero_or_one).
+	:- info(valid_quad/1, [
+		comment is 'True iff the argument is a well-formed quad whose terms and graph name are all valid (see the ``valid_term/1`` predicate).',
 		argnames is ['Quad']
 	]).
 

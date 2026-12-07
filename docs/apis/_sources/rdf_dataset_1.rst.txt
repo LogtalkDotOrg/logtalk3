@@ -1,0 +1,225 @@
+.. index:: single: rdf_dataset(Dictionary)
+.. _rdf_dataset/1:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_dataset(Dictionary)``
+===========================
+
+* ``Dictionary`` - Dictionary object implementing the ``dictionaryp`` protocol (``avltree``, ``bintree``, ``rbtree``, ``splaytree``, or ``two3tree``).
+
+
+Immutable RDF dataset (a default graph plus named graphs) using immutable ``rdf_graph(Dictionary)`` graphs. The parametric object parameter is the dictionary to use for the graph indexes and for mapping graph names to graphs.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_dataset(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`rdf <rdf/0>`
+|    :ref:`rdf_graph(Dictionary) <rdf_graph/1>`
+|    :ref:`rdf_isomorphism <rdf_isomorphism/0>`
+|    :ref:`set <set/0>`
+|    :ref:`type <type/0>`
+|    :ref:`user <user/0>`
+
+| **Remarks:**
+
+   - Representation: A dataset is represented by a ``dataset(Size, DefaultGraph, NamedGraphs)`` term where ``Size`` is the total number of quads, ``DefaultGraph`` is a graph, and ``NamedGraphs`` is a dictionary mapping graph names to graphs (possibly empty). Dataset representations should be regarded as opaque terms.
+   - Named graphs: Graph names are IRIs or blank nodes. A named graph can be empty and remains in the dataset when its last triple is removed (use the ``remove_graph/3`` predicate to remove a named graph). Empty named graphs are created using the ``add_graph/3`` predicate and are listed by the ``graph_names/2`` predicate but do not contribute to the dataset size.
+   - Blank nodes: Blank nodes are scoped to the dataset: the same blank node label in different graphs denotes the same blank node.
+
+| **Inherited public predicates:**
+|     :ref:`rdf_dataset_protocol/0::add/3`  :ref:`rdf_dataset_protocol/0::add_all/3`  :ref:`rdf_dataset_protocol/0::add_graph/3`  :ref:`rdf_dataset_protocol/0::contains/2`  :ref:`rdf_dataset_protocol/0::empty/1`  :ref:`rdf_dataset_protocol/0::graph_names/2`  :ref:`rdf_dataset_protocol/0::has_graph/2`  :ref:`rdf_dataset_protocol/0::match/2`  :ref:`rdf_dataset_protocol/0::new/1`  :ref:`rdf_dataset_protocol/0::new/2`  :ref:`rdf_dataset_protocol/0::quads/2`  :ref:`rdf_dataset_protocol/0::rdf_version/2`  :ref:`rdf_dataset_protocol/0::remove/3`  :ref:`rdf_dataset_protocol/0::remove_all/3`  :ref:`rdf_dataset_protocol/0::remove_graph/3`  :ref:`rdf_dataset_protocol/0::size/2`  :ref:`rdf_dataset_protocol/0::triples/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: isomorphic/2
+.. _rdf_dataset/1::isomorphic/2:
+
+``isomorphic/2``
+^^^^^^^^^^^^^^^^
+
+True iff the two datasets are isomorphic: there is a bijection between their blank nodes (including blank node graph names) that maps the quads of one dataset into the quads of the other dataset and the two datasets have the same empty named graphs (after renaming blank node graph names).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``isomorphic(Dataset1,Dataset2)``
+| **Mode and number of proofs:**
+|    ``isomorphic(+term,+term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: isomorphic/3
+.. _rdf_dataset/1::isomorphic/3:
+
+``isomorphic/3``
+^^^^^^^^^^^^^^^^
+
+True iff the two datasets are isomorphic. The supported options are the ones of the ``rdf_isomorphism::isomorphic/3`` predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``isomorphic(Dataset1,Dataset2,Options)``
+| **Mode and number of proofs:**
+|    ``isomorphic(+term,+term,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: isomorphism/3
+.. _rdf_dataset/1::isomorphism/3:
+
+``isomorphism/3``
+^^^^^^^^^^^^^^^^^
+
+True iff the two datasets are isomorphic. The bijection between the blank nodes of the first dataset and the blank nodes of the second dataset is returned as in the ``rdf_isomorphism::isomorphism/3`` predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``isomorphism(Dataset1,Dataset2,Bijection)``
+| **Mode and number of proofs:**
+|    ``isomorphism(+term,+term,-list(pair))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: isomorphism/4
+.. _rdf_dataset/1::isomorphism/4:
+
+``isomorphism/4``
+^^^^^^^^^^^^^^^^^
+
+True iff the two datasets are isomorphic. The bijection is returned as in the ``rdf_isomorphism::isomorphism/3`` predicate. The supported options are the ones of the ``rdf_isomorphism::isomorphic/3`` predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``isomorphism(Dataset1,Dataset2,Bijection,Options)``
+| **Mode and number of proofs:**
+|    ``isomorphism(+term,+term,-list(pair),+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+
+
+------------
+
+.. index:: union/3
+.. _rdf_dataset/1::union/3:
+
+``union/3``
+^^^^^^^^^^^
+
+Returns the set union of two datasets: the default graphs are merged and the named graphs with the same name are merged. Blank nodes with the same label in both datasets are assumed to be the same blank node.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``union(Dataset1,Dataset2,Union)``
+| **Mode and number of proofs:**
+|    ``union(+term,+term,--term)`` - ``one``
+
+
+------------
+
+.. index:: merge/3
+.. _rdf_dataset/1::merge/3:
+
+``merge/3``
+^^^^^^^^^^^
+
+Returns the RDF merge of two datasets: the union of the first dataset with a copy of the second dataset where the blank nodes that also occur in the first dataset (in any graph, including as graph names) are renamed apart using fresh labels. The same renaming is used in all the graphs of the second dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``merge(Dataset1,Dataset2,Merge)``
+| **Mode and number of proofs:**
+|    ``merge(+term,+term,--term)`` - ``one``
+
+
+------------
+
+.. index:: difference/3
+.. _rdf_dataset/1::difference/3:
+
+``difference/3``
+^^^^^^^^^^^^^^^^
+
+Returns the dataset with the quads of the first dataset that are not in the second dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``difference(Dataset1,Dataset2,Difference)``
+| **Mode and number of proofs:**
+|    ``difference(+term,+term,--term)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_dataset <rdf_dataset/0>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0>`, :ref:`rdf_graph(Dictionary) <rdf_graph/1>`
+

@@ -1,0 +1,73 @@
+.. index:: single: turtle
+.. _turtle/0:
+
+.. rst-class:: right
+
+**object**
+
+``turtle``
+==========
+
+Turtle parser and serializer supporting RDF 1.1 and RDF 1.2 (version directives, triple terms, reifying triples, annotations, and directional language-tagged strings). Statements are triples ``t(Subject, Predicate, Object)``.
+
+| **Availability:** 
+|    ``logtalk_load(turtle(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`rdf_parser_common <rdf_parser_common/0>`
+|    ``public`` :ref:`rdf_serializer_common <rdf_serializer_common/0>`
+|    ``public`` :ref:`turtle_grammar <turtle_grammar/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf <rdf/0>`
+|    :ref:`rdf_lexical <rdf_lexical/0>`
+
+| **Remarks:**
+
+   - Protocols: Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.
+   - Parser: Supports ``@prefix``, ``@base``, and ``@version`` directives and their SPARQL-style forms, prefixed names (including percent-encoded and escaped local names), the ``a`` keyword, predicate lists, object lists, blank node property lists, collections, numeric and boolean literals, all string forms, triple terms, reifying triples, and annotations. Relative IRIs are resolved against the base IRI as per RFC 3986 section 5.2 (without normalization).
+   - Plain serializer: By default, statements are written one per line using full IRIs, in the given order (or sorted using the ``order(sorted)`` option). If the ``prefixes/1`` option is used, the prefix declarations are written and IRIs are abbreviated whenever the local name does not require escaping. If the ``base/1`` option is used, the base declaration is written and IRIs are relativized when possible.
+   - Pretty serializer: With the ``pretty(true)`` option, statements are grouped by subject and predicate (``;`` and ``,``), ``rdf:type`` is written as ``a``, numeric and boolean literals are abbreviated, strings with line breaks are written as long strings, blank nodes that occur exactly once as an object, and not in a triple term, are written as ``[ ... ]`` property lists, and well-formed collections are written as ``( ... )``. Reifying statements of asserted triples are written using the annotation syntax (``~ Reifier`` and ``{| ... |}``); the first reifying statement of a reifier that is not written as an annotation and that has other statements is written using the reifying triple syntax (``<< s p o ~ Reifier >>`` as the subject, omitting the reifier when it is a blank node used nowhere else); other reifying statements are written as explicit ``rdf:reifies`` triples.
+   - Directive style: The ``directive_style(Style)`` option selects the style of the prefix and base declarations: ``turtle`` (default; ``@prefix`` and ``@base``), ``sparql`` (``PREFIX`` and ``BASE``), or ``none`` (no declarations; the prefixes and base IRI are still used to abbreviate IRIs).
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_parser_protocol/0::parse/2`  :ref:`rdf_parser_protocol/0::parse/3`  :ref:`rdf_parser_protocol/0::parse_to/3`  :ref:`rdf_serializer_protocol/0::serialize/2`  :ref:`rdf_serializer_protocol/0::serialize/3`  :ref:`rdf_parser_protocol/0::syntax/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`n_triples <n_triples/0>`, :ref:`n_quads <n_quads/0>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0>`, :ref:`rdf_serializer_protocol <rdf_serializer_protocol/0>`
+

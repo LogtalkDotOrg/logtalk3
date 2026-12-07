@@ -11,7 +11,7 @@
 * ``Representation`` - Lexical forms representation. Valid values are ``atom``, ``codes``, and ``chars``. The representation does not affect the datatype names (always atoms) nor the values (except for string-based datatypes, whose values are text using the same representation).
 
 
-XML Schema Definition Language (XSD) 1.1 Part 2 datatypes lexical validation, lexical-to-value mapping, and canonical mapping for the datatypes most commonly used with RDF: strings, booleans, decimals, integers, floating-point numbers, durations, dates and times, binary data, and URIs.
+XML Schema Definition Language (XSD) 1.1 Part 2 datatypes lexical validation, lexical-to-value mapping, and canonical mapping for the datatypes most commonly used with RDF: strings, XML names, booleans, decimals, integers, floating-point numbers, durations, dates and times, binary data, and URIs.
 
 | **Availability:** 
 |    ``logtalk_load(xsd_datatypes(loader))``
@@ -174,6 +174,56 @@ Maps a value of the datatype (see the ``value/3`` predicate) to its canonical le
 |    ``Datatype`` is a variable:
 |        ``instantiation_error``
 |    ``Datatype`` is not a supported datatype:
+|        ``domain_error(xsd_datatype,Datatype)``
+
+
+------------
+
+.. index:: compare/5
+.. _xsd_datatypes/1::compare/5:
+
+``compare/5``
+^^^^^^^^^^^^^
+
+Compares the values of two lexical forms in the value space. Fails if any of the lexical forms is not in the lexical space of its datatype, if the datatypes have incomparable value spaces, or if the values are incomparable (the ``nan`` value; date and time values with and without timezone whose order is indeterminate as per the XSD 1.1 rules, i.e. when the order depends on the unspecified timezone offset, which can be at most 14 hours; and ``duration`` values with different order of their month and second components). The comparable value spaces are: the numeric datatypes (integers and decimals are compared exactly; when comparing with ``float`` or ``double`` values, both values are promoted to floating-point numbers; the infinities are the smallest and largest values and negative zero equals zero); the string datatypes (``string``, ``normalizedString``, ``token``, ``language``, ``Name``, ``NCName``, ``NMTOKEN``, ``ID``, ``IDREF``, and ``ENTITY``) and ``anyURI`` (compared using the code point order, which is not defined by XSD); ``boolean`` (``false`` is smaller than ``true``, which is not defined by XSD); ``hexBinary`` and ``base64Binary`` (compared by lexicographic order of their octets, which is not defined by XSD); the duration datatypes (``duration``, ``yearMonthDuration``, and ``dayTimeDuration``, which are partially ordered: the order is determined only when the order of the months and of the seconds is the same); and the date and time datatypes (``dateTime`` and ``dateTimeStamp``, ``date``, ``time``, ``gYearMonth``, ``gYear``, ``gMonthDay``, ``gDay``, and ``gMonth``; values of different datatypes, except ``dateTime`` and ``dateTimeStamp``, are incomparable). The datatypes can be given using their local names or their IRIs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``compare(Order,Datatype1,Lexical1,Datatype2,Lexical2)``
+| **Mode and number of proofs:**
+|    ``compare(?atom,+atom,++text,+atom,++text)`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Datatype1`` or ``Datatype2`` is a variable:
+|        ``instantiation_error``
+|    ``Datatype1`` or ``Datatype2`` is not a supported datatype:
+|        ``domain_error(xsd_datatype,Datatype)``
+
+
+------------
+
+.. index:: equal/4
+.. _xsd_datatypes/1::equal/4:
+
+``equal/4``
+^^^^^^^^^^^
+
+True iff the values of two lexical forms are equal in the value space. Values are equal when the ``compare/5`` predicate would return ``=`` with the exception of the ``nan`` value, which is equal to itself (as it is a single value). Lexical forms that are not in the lexical space of their datatype, and values of datatypes with different value spaces, are never equal.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``equal(Datatype1,Lexical1,Datatype2,Lexical2)``
+| **Mode and number of proofs:**
+|    ``equal(+atom,++text,+atom,++text)`` - ``zero_or_one``
+
+| **Exceptions:**
+|    ``Datatype1`` or ``Datatype2`` is a variable:
+|        ``instantiation_error``
+|    ``Datatype1`` or ``Datatype2`` is not a supported datatype:
 |        ``domain_error(xsd_datatype,Datatype)``
 
 

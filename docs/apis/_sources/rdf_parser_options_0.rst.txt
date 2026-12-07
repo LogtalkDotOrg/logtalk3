@@ -1,0 +1,78 @@
+.. index:: single: rdf_parser_options
+.. _rdf_parser_options/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_parser_options``
+======================
+
+Default and valid options of the RDF syntax parsers (see the ``rdf_parser_protocol`` protocol).
+
+| **Availability:** 
+|    ``logtalk_load(rdf_syntax(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf <rdf/0>`
+|    :ref:`user <user/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: merge_options/2
+.. _rdf_parser_options/0::merge_options/2:
+
+``merge_options/2``
+^^^^^^^^^^^^^^^^^^^
+
+Merges the user options with the default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``merge_options(UserOptions,Options)``
+| **Mode and number of proofs:**
+|    ``merge_options(+list(compound),-list(compound))`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

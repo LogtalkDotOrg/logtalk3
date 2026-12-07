@@ -1,0 +1,60 @@
+.. index:: single: rdf_dataset
+.. _rdf_dataset/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_dataset``
+===============
+
+Immutable RDF dataset using AVL trees as the dictionary representation.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_dataset(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Extends:**
+|    ``public`` :ref:`rdf_dataset(avltree) <rdf_dataset/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`rdf_dataset_protocol/0::add/3`  :ref:`rdf_dataset_protocol/0::add_all/3`  :ref:`rdf_dataset_protocol/0::add_graph/3`  :ref:`rdf_dataset_protocol/0::contains/2`  :ref:`rdf_dataset/1::difference/3`  :ref:`rdf_dataset_protocol/0::empty/1`  :ref:`rdf_dataset_protocol/0::graph_names/2`  :ref:`rdf_dataset_protocol/0::has_graph/2`  :ref:`rdf_dataset/1::isomorphic/2`  :ref:`rdf_dataset/1::isomorphic/3`  :ref:`rdf_dataset/1::isomorphism/3`  :ref:`rdf_dataset/1::isomorphism/4`  :ref:`rdf_dataset_protocol/0::match/2`  :ref:`rdf_dataset/1::merge/3`  :ref:`rdf_dataset_protocol/0::new/1`  :ref:`rdf_dataset_protocol/0::new/2`  :ref:`rdf_dataset_protocol/0::quads/2`  :ref:`rdf_dataset_protocol/0::rdf_version/2`  :ref:`rdf_dataset_protocol/0::remove/3`  :ref:`rdf_dataset_protocol/0::remove_all/3`  :ref:`rdf_dataset_protocol/0::remove_graph/3`  :ref:`rdf_dataset_protocol/0::size/2`  :ref:`rdf_dataset_protocol/0::triples/3`  :ref:`rdf_dataset/1::union/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`rdf_dataset(Dictionary) <rdf_dataset/1>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0>`
+
