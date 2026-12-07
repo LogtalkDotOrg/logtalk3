@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 1751,-140 1751,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol chain_diagnostics_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 00:58</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 02:15</text>
 <g id="clust1" class="cluster">
 <title>cluster_chain_diagnostics_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="chain_diagnostics_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1727,-46 1727,-46 1733,-46 1739,-52 1739,-58 1739,-58 1739,-116 1739,-116 1739,-122 1733,-128 1727,-128 1727,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">chain_diagnostics_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Extracts the series of values of a state coordinate (1&#45;based index) from a list of samples. Fails if the index is out of range.">
 <polygon fill="springgreen" stroke="black" points="163.81,-92 18.19,-92 18.19,-56 163.81,-56 163.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.59" y="-75.71" font-family="monospace" font-size="11.00">dimension_values/3</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Estimates the effective sample size of a series using Geyer&#39;s initial positive sequence estimator of the integrated autocorrelation time. Series with negligible variance (e.g. chains that never move) have an effective sample size of ``1.0``. The estimate is capped at ``N*log10(N)`` where ``N`` is the series length.">
 <polygon fill="springgreen" stroke="black" points="360.31,-92 181.69,-92 181.69,-56 360.31,-56 360.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="189.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L39">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L39">
 <text xml:space="preserve" text-anchor="start" x="195.09" y="-75.71" font-family="monospace" font-size="11.00">effective_sample_size/2</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Estimates the pooled effective sample size of the series of a single coordinate from one or more chains (all truncated to the length of the shortest one) using the multiple&#45;chain estimator of Vehtari et al. (2021) with Geyer&#39;s initial monotone positive sequence. Autocorrelations are estimated from the within&#45;chain autocovariances and the total variance estimate, which accounts for the between&#45;chain variance; poorly mixing chains with different locations thus have a small effective sample size. Series with negligible variance have an effective sample size of ``1.0``. The estimate is capped at ``S*log10(S)`` where ``S`` is the total number of draws. For a single chain, the result is close to but not identical to ``effective_sample_size/2``. Fails if the list of chains is empty or if the shortest series has fewer than four values.">
 <polygon fill="springgreen" stroke="black" points="603.42,-92 378.58,-92 378.58,-56 603.42,-56 603.42,-92"/>
 <text xml:space="preserve" text-anchor="start" x="386.58" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L46">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="391.98" y="-75.71" font-family="monospace" font-size="11.00">effective_sample_size_chains/2</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Estimates the Monte Carlo standard error of the mean of a series (the series standard deviation divided by the square root of its effective sample size). Fails if the series has fewer than two values.">
 <polygon fill="springgreen" stroke="black" points="688.2,-92 621.8,-92 621.8,-56 688.2,-56 688.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="629.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L53">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L53">
 <text xml:space="preserve" text-anchor="start" x="635.2" y="-75.71" font-family="monospace" font-size="11.00">mcse/2</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Computes the split potential scale reduction factor (R&#45;hat) for the series of a single coordinate from one or more chains (all truncated to the length of the shortest one). Each chain is split in two halves, which are treated as separate chains. Values close to ``1.0`` indicate convergence. Returns the atom ``positive_infinity`` when the within&#45;chain variance is zero but the chain means differ. Fails if the shortest series has fewer than four values.">
 <polygon fill="springgreen" stroke="black" points="819.31,-92 706.69,-92 706.69,-56 819.31,-56 819.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="714.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L60">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="720.09" y="-75.71" font-family="monospace" font-size="11.00">split_r_hat/2</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Computes the split R&#45;hat of every state coordinate from the samples of one or more chains. Fails if the shortest chain has fewer than four samples.">
 <polygon fill="springgreen" stroke="black" points="956.61,-92 837.39,-92 837.39,-56 956.61,-56 956.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="845.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L67">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L67">
 <text xml:space="preserve" text-anchor="start" x="850.79" y="-75.71" font-family="monospace" font-size="11.00">split_r_hats/2</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Computes the classic (non&#45;split) potential scale reduction factor (R&#45;hat) of Gelman and Rubin for the series of a single coordinate from two or more chains (all truncated to the length of the shortest one). Values close to ``1.0`` indicate convergence. Returns the atom ``positive_infinity`` when the within&#45;chain variance is zero but the chain means differ. Fails if there are fewer than two chains or if the shortest series has fewer than two values. As it cannot detect trends within a chain, ``split_r_hat/2`` is preferred.">
 <polygon fill="springgreen" stroke="black" points="1047.5,-92 974.5,-92 974.5,-56 1047.5,-56 1047.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="982.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L74">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="987.9" y="-75.71" font-family="monospace" font-size="11.00">r_hat/2</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Computes the classic R&#45;hat of every state coordinate from the samples of two or more chains. Fails if there are fewer than two chains or if the shortest chain has fewer than two samples.">
 <polygon fill="springgreen" stroke="black" points="1144.81,-92 1065.19,-92 1065.19,-56 1144.81,-56 1144.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1073.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L81">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="1078.6" y="-75.71" font-family="monospace" font-size="11.00">r_hats/2</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Computes the rank&#45;normalized split R&#45;hat of Vehtari et al. (2021) for the series of a single coordinate from one or more chains (all truncated to the length of the shortest one). The chains are split in two halves, the pooled draws are replaced by normal scores of their average ranks, and the maximum of the split R&#45;hat of the normal scores (sensitive to differences in location) and of the split R&#45;hat of the normal scores of the draws folded around the median (sensitive to differences in scale, i.e. in the tails) is returned. Being rank&#45;based, it is invariant to monotone transformations and well defined for heavy&#45;tailed draws. A value below ``1.01`` is recommended for convergence. Returns the atom ``positive_infinity`` when the within&#45;chain variance is zero but the chain means differ. Fails if the shortest series has fewer than four values.">
 <polygon fill="springgreen" stroke="black" points="1381.12,-92 1162.88,-92 1162.88,-56 1381.12,-56 1381.12,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1170.88" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L88">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="1176.28" y="-75.71" font-family="monospace" font-size="11.00">rank_normalized_split_r_hat/2</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Computes the rank&#45;normalized split R&#45;hat of every state coordinate from the samples of one or more chains. Fails if the shortest chain has fewer than four samples.">
 <polygon fill="springgreen" stroke="black" points="1624.42,-92 1399.58,-92 1399.58,-56 1624.42,-56 1624.42,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1407.58" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L95">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1412.98" y="-75.71" font-family="monospace" font-size="11.00">rank_normalized_split_r_hats/2</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Computes per&#45;coordinate summaries of a list of samples as a list of ``summary(Index, Mean, StandardDeviation, ESS, MCSE)`` terms. Series with fewer than four values have an effective sample size equal to their length; series with a single value have zero standard deviation and MCSE.">
 <polygon fill="springgreen" stroke="black" points="1729.11,-92 1642.89,-92 1642.89,-56 1729.11,-56 1729.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1650.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/sampling_protocols/chain_diagnostics_protocol.lgt#L102">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/sampling_protocols/chain_diagnostics_protocol.lgt#L102">
 <text xml:space="preserve" text-anchor="start" x="1656.3" y="-75.71" font-family="monospace" font-size="11.00">summary/2</text>
 </a>
 </g>

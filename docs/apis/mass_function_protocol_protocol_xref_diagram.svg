@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 2548,-140 2548,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol mass_function_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 00:58</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 02:15</text>
 <g id="clust1" class="cluster">
 <title>cluster_mass_function_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="mass_function_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2524,-46 2524,-46 2530,-46 2536,-52 2536,-58 2536,-58 2536,-116 2536,-116 2536,-122 2530,-128 2524,-128 2524,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">mass_function_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Constructs a closed&#45;world mass function from a frame and a list of ``FocalSet&#45;Mass`` pairs using default options.">
 <polygon fill="springgreen" stroke="black" points="77.9,-92 18.1,-92 18.1,-56 77.9,-56 77.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L20">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L20">
 <text xml:space="preserve" text-anchor="start" x="31.5" y="-75.71" font-family="monospace" font-size="11.00">new/3</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Constructs a mass function from a frame and a list of ``FocalSet&#45;Mass`` pairs using the given options.">
 <polygon fill="springgreen" stroke="black" points="155.9,-92 96.1,-92 96.1,-56 155.9,-56 155.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="104.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L34">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L34">
 <text xml:space="preserve" text-anchor="start" x="109.5" y="-75.71" font-family="monospace" font-size="11.00">new/4</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Constructs a vacuous mass function that assigns all mass to the frame.">
 <polygon fill="springgreen" stroke="black" points="260.11,-92 173.89,-92 173.89,-56 260.11,-56 260.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="181.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L48">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L48">
 <text xml:space="preserve" text-anchor="start" x="187.3" y="-75.71" font-family="monospace" font-size="11.00">vacuous/2</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Constructs a vacuous mass function using the given options.">
 <polygon fill="springgreen" stroke="black" points="364.11,-92 277.89,-92 277.89,-56 364.11,-56 364.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="285.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L60">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="291.3" y="-75.71" font-family="monospace" font-size="11.00">vacuous/3</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Constructs a simple&#45;support mass function assigning ``Support`` to the given focal set and the remainder to the frame.">
 <polygon fill="springgreen" stroke="black" points="514.21,-92 381.79,-92 381.79,-56 514.21,-56 514.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="389.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L73">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="395.19" y="-75.71" font-family="monospace" font-size="11.00">simple_support/4</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Constructs a simple&#45;support mass function using the given options.">
 <polygon fill="springgreen" stroke="black" points="664.21,-92 531.79,-92 531.79,-56 664.21,-56 664.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="539.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L87">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="545.19" y="-75.71" font-family="monospace" font-size="11.00">simple_support/5</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Constructs a Bayesian mass function from ``Hypothesis&#45;Mass`` pairs using default options.">
 <polygon fill="springgreen" stroke="black" points="775.41,-92 682.59,-92 682.59,-56 775.41,-56 775.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="690.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L104">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="695.99" y="-75.71" font-family="monospace" font-size="11.00">bayesian/2</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Constructs a Bayesian mass function from ``Hypothesis&#45;Mass`` pairs using the given options.">
 <polygon fill="springgreen" stroke="black" points="886.41,-92 793.59,-92 793.59,-56 886.41,-56 886.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="801.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L118">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="806.99" y="-75.71" font-family="monospace" font-size="11.00">bayesian/3</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Constructs a mass function assigning all mass to a singleton hypothesis.">
 <polygon fill="springgreen" stroke="black" points="1017.31,-92 904.69,-92 904.69,-56 1017.31,-56 1017.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="912.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L133">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="918.09" y="-75.71" font-family="monospace" font-size="11.00">categorical/3</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Constructs a categorical mass function using the given options.">
 <polygon fill="springgreen" stroke="black" points="1148.31,-92 1035.69,-92 1035.69,-56 1148.31,-56 1148.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1043.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L145">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1049.09" y="-75.71" font-family="monospace" font-size="11.00">categorical/4</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Checks that a term is a valid mass function and throws an exception otherwise.">
 <polygon fill="springgreen" stroke="black" points="1331.71,-92 1166.29,-92 1166.29,-56 1331.71,-56 1331.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1174.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L159">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L159">
 <text xml:space="preserve" text-anchor="start" x="1179.69" y="-75.71" font-family="monospace" font-size="11.00">check_mass_function/1</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Checks that a term is a valid mass function using the given options.">
 <polygon fill="springgreen" stroke="black" points="1514.71,-92 1349.29,-92 1349.29,-56 1514.71,-56 1514.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1357.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L170" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L170">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L170" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L170">
 <text xml:space="preserve" text-anchor="start" x="1362.69" y="-75.71" font-family="monospace" font-size="11.00">check_mass_function/2</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="True when the term is a valid mass function.">
 <polygon fill="springgreen" stroke="black" points="1697.71,-92 1532.29,-92 1532.29,-56 1697.71,-56 1697.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1540.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L184" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L184">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L184" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L184">
 <text xml:space="preserve" text-anchor="start" x="1545.69" y="-75.71" font-family="monospace" font-size="11.00">valid_mass_function/1</text>
 </a>
 </g>
@@ -251,7 +251,7 @@
 <g id="a_node14"><a xlink:title="True when the term is a valid mass function under the given options.">
 <polygon fill="springgreen" stroke="black" points="1880.71,-92 1715.29,-92 1715.29,-56 1880.71,-56 1880.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1723.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L191">
+<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L191">
 <text xml:space="preserve" text-anchor="start" x="1728.69" y="-75.71" font-family="monospace" font-size="11.00">valid_mass_function/2</text>
 </a>
 </g>
@@ -268,7 +268,7 @@
 <g id="a_node15"><a xlink:title="Returns the canonical frame of discernment.">
 <polygon fill="springgreen" stroke="black" points="1971.5,-92 1898.5,-92 1898.5,-56 1971.5,-56 1971.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1906.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L198">
+<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L198" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L198">
 <text xml:space="preserve" text-anchor="start" x="1911.9" y="-75.71" font-family="monospace" font-size="11.00">frame/2</text>
 </a>
 </g>
@@ -285,7 +285,7 @@
 <g id="a_node16"><a xlink:title="Returns the canonical sorted list of ``FocalSet&#45;Mass`` pairs.">
 <polygon fill="springgreen" stroke="black" points="2122.21,-92 1989.79,-92 1989.79,-56 2122.21,-56 2122.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1997.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L209" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L209">
+<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L209" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L209">
 <text xml:space="preserve" text-anchor="start" x="2003.19" y="-75.71" font-family="monospace" font-size="11.00">focal_elements/2</text>
 </a>
 </g>
@@ -302,7 +302,7 @@
 <g id="a_node17"><a xlink:title="Returns the mass of a subset, or zero when the subset is not a focal element.">
 <polygon fill="springgreen" stroke="black" points="2206.2,-92 2139.8,-92 2139.8,-56 2206.2,-56 2206.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2147.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L220">
+<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="2153.2" y="-75.71" font-family="monospace" font-size="11.00">mass/3</text>
 </a>
 </g>
@@ -319,7 +319,7 @@
 <g id="a_node18"><a xlink:title="Returns ``closed`` or ``open``, identifying whether the mass is closed&#45;world or permits non&#45;zero mass on the empty set.">
 <polygon fill="springgreen" stroke="black" points="2297.5,-92 2224.5,-92 2224.5,-56 2297.5,-56 2297.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2232.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L232">
+<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L232">
 <text xml:space="preserve" text-anchor="start" x="2237.9" y="-75.71" font-family="monospace" font-size="11.00">world/2</text>
 </a>
 </g>
@@ -336,7 +336,7 @@
 <g id="a_node19"><a xlink:title="Returns the effective options recorded when the mass function was constructed.">
 <polygon fill="springgreen" stroke="black" points="2402.11,-92 2315.89,-92 2315.89,-56 2402.11,-56 2402.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2323.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L243">
+<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L243" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L243">
 <text xml:space="preserve" text-anchor="start" x="2329.3" y="-75.71" font-family="monospace" font-size="11.00">options/2</text>
 </a>
 </g>
@@ -353,7 +353,7 @@
 <g id="a_node20"><a xlink:title="True when two mass functions have the same frame, world, and masses within the given tolerance option.">
 <polygon fill="springgreen" stroke="black" points="2526.01,-92 2419.99,-92 2419.99,-56 2526.01,-56 2526.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2427.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/cda064d6175f2c548aa4bee4dcbbdbb7d240d4a5/library/dempster_shafer_protocols/mass_function_protocol.lgt#L254">
+<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/954344b6ad368493d01211420d40fa958eb8f5d3/library/dempster_shafer_protocols/mass_function_protocol.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="2433.39" y="-75.71" font-family="monospace" font-size="11.00">equivalent/3</text>
 </a>
 </g>
