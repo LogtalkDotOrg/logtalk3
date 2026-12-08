@@ -23,14 +23,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-08,
 		comment is 'Unit tests for the "problog" library.'
 	]).
 
 	:- uses(lgtunit, [
-		assertion/1
+		op(700, xfx, =~=), (=~=)/2, assertion/1
 	]).
 
 	:- uses(list, [
@@ -47,6 +47,10 @@
 
 	:- uses(reader, [
 		file_to_codes/2
+	]).
+
+	:- uses(term_io, [
+		read_term_from_codes/3, read_term_from_codes/4
 	]).
 
 	cover(problog).
@@ -77,12 +81,18 @@
 	test(problog_program_empty, deterministic(Codes == [])) :-
 		problog_program::serialize([], Codes).
 
-	test(problog_program_coin_golden, deterministic(Atom == '0.5::heads1.\nquery(heads1).\n')) :-
+	test(problog_program_coin_golden, deterministic) :-
 		problog::program(terms([
 			probabilistic_fact(0.5, function(heads1, [])),
 			query(function(heads1, []))
 		]), Codes),
-		atom_codes(Atom, Codes).
+		read_term_from_codes(Codes, Term1, Tail, []),
+		read_term_from_codes(Tail, Term2, _, []),
+		Term1 = HeadsValue::Heads1,
+		assertion(HeadsValue =~= 0.5),
+		assertion(Heads1 == heads1),
+		Term2 = query(Query),
+		assertion(Query == heads1).
 
 	test(problog_program_bad_probability, error(domain_error(problog_statement, _))) :-
 		problog_program::serialize([probabilistic_fact(1.1, function(a, []))], _).
@@ -90,14 +100,19 @@
 	test(problog_program_bad_statement, error(domain_error(problog_statement, bad))) :-
 		problog_program::serialize([bad], _).
 
-	test(problog_program_annotated_golden, deterministic(Atom == '0.3::coin(heads); 0.7::coin(tails).\n')) :-
+	test(problog_program_annotated_golden, deterministic) :-
 		problog_program::serialize([
 			annotated_disjunction([
 				0.3-function(coin,[atom(heads)]),
 				0.7-function(coin,[atom(tails)])
 			], true)
 		], Codes),
-		atom_codes(Atom, Codes).
+		read_term_from_codes(Codes, Term, []),
+		Term = (HeadsValue::coin(Heads); TailsValue::coin(Tails)),
+		assertion(HeadsValue =~= 0.3),
+		assertion(Heads == heads),
+		assertion(TailsValue =~= 0.7),
+		assertion(Tails == tails).
 
 	test(problog_program_annotated_overfull, error(domain_error(problog_statement, _))) :-
 		problog_program::serialize([
