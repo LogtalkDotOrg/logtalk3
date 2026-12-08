@@ -1,7 +1,7 @@
 #############################################################################
 ## 
 ##   Logtalk Dockerfile
-##   Last updated on December 4, 2026
+##   Last updated on December 8, 2026
 ## 
 ##   This file is part of Logtalk <https://logtalk.org/>  
 ##   SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
@@ -35,7 +35,7 @@ ARG LOGTALK_VERSION=master
 ARG LOGTALK_TEXINFO_VERSION=3.104.0
 # Backends
 ARG B_VERSION=81
-ARG CIAO_VERSION=v1.23.0-m1
+ARG CIAO_VERSION=v1.26.0
 ARG CX_VERSION=0.98.3
 ARG ECLIPSE_VERSION=7.2_13
 ARG GNU_VERSION=master
@@ -311,7 +311,7 @@ WORKDIR /downloads
 RUN if [ "$CIAO_VERSION" != "none" ] ; then \
         git clone --depth 1 --branch ${CIAO_VERSION} https://github.com/ciao-lang/ciao \
         && cd ciao \
-        && ./ciao-boot.sh global-install && ./ciao-boot.sh realclean \
+        && ./ciao-boot.sh global-install \
         && rm -rf /downloads/ciao ; \
     fi
 
