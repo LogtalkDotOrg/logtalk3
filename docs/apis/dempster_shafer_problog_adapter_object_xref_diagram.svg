@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-257 436,-257 436,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object dempster_shafer_problog_adapter</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 22:21</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;08, 13:54</text>
 <g id="clust1" class="cluster">
 <title>cluster_dempster_shafer_problog_adapter_object</title>
 <g id="a_clust1"><a xlink:title="dempster_shafer_problog_adapter">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 412,-46 412,-46 418,-46 424,-52 424,-58 424,-58 424,-233 424,-233 424,-239 418,-245 412,-245 412,-245 20,-245 20,-245 14,-245 8,-239 8,-233 8,-233 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-229.46" font-family="monospace" font-size="10.00" fill="dimgray">dempster_shafer_problog_adapter</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Converts a collected ProbLog query&#45;probability distribution into a Bayesian mass function.">
 <polygon fill="springgreen" stroke="black" points="289.71,-209 124.29,-209 124.29,-173 289.71,-173 289.71,-209"/>
 <text xml:space="preserve" text-anchor="start" x="132.29" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L19" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L19">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L19" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L19">
 <text xml:space="preserve" text-anchor="start" x="137.69" y="-192.71" font-family="monospace" font-size="11.00">problog_result_mass/2</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- problog_result_mass/2&#45;&gt;problog::probability/3 -->
 <g id="edge1" class="edge">
 <title>problog_result_mass/2&#45;&gt;problog::probability/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32" xlink:title="calls">
 <path fill="none" stroke="black" d="M191.36,-172.53C174.24,-153.43 146.64,-122.61 127.05,-100.73"/>
 <polygon fill="black" stroke="black" points="129.74,-98.49 120.46,-93.38 124.53,-103.17 129.74,-98.49"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="158.59" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -85,12 +85,12 @@
 <!-- problog_result_mass/2&#45;&gt;dempster_shafer::bayesian/2 -->
 <g id="edge2" class="edge">
 <title>problog_result_mass/2&#45;&gt;dempster_shafer::bayesian/2</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32" xlink:title="calls">
 <path fill="none" stroke="black" d="M222.8,-172.53C240.08,-153.43 267.94,-122.61 287.73,-100.73"/>
 <polygon fill="black" stroke="black" points="290.27,-103.14 294.38,-93.38 285.08,-98.45 290.27,-103.14"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer_symbolic_adapters/dempster_shafer_problog_adapter.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="262.12" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

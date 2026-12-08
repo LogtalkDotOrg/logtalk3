@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-842 1654,-842 1654,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category weighted_evidence_common</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;07, 22:21</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;08, 13:54</text>
 <g id="clust1" class="cluster">
 <title>cluster_weighted_evidence_common_category</title>
 <g id="a_clust1"><a xlink:title="weighted_evidence_common">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1630,-46 1630,-46 1636,-46 1642,-52 1642,-58 1642,-58 1642,-818 1642,-818 1642,-824 1636,-830 1630,-830 1630,-830 20,-830 20,-830 14,-830 8,-824 8,-818 8,-818 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-814.46" font-family="monospace" font-size="10.00" fill="dimgray">weighted_evidence_common</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Computes one normalized source weight for every evidence term.">
 <polygon fill="yellow" stroke="black" points="150.21,-794 17.79,-794 17.79,-758 150.21,-758 150.21,-794"/>
 <text xml:space="preserve" text-anchor="start" x="25.79" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L20">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L20">
 <text xml:space="preserve" text-anchor="start" x="31.19" y="-777.71" font-family="monospace" font-size="11.00">source_weights/3</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>combine/3</title>
 <polygon fill="cornsilk" stroke="black" points="254.11,-794 167.89,-794 167.89,-758 254.11,-758 254.11,-794"/>
 <text xml:space="preserve" text-anchor="start" x="175.89" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L42">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L42">
 <text xml:space="preserve" text-anchor="start" x="181.3" y="-777.71" font-family="monospace" font-size="11.00">combine/3</text>
 </a>
 </g>
@@ -69,12 +69,12 @@
 <!-- combine/3&#45;&gt;::combine_all/2 -->
 <g id="edge12" class="edge">
 <title>combine/3&#45;&gt;::combine_all/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L42" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L42" xlink:title="calls">
 <path fill="none" stroke="black" d="M210.54,-757.53C210.07,-739.28 209.31,-710.33 208.75,-688.7"/>
 <polygon fill="black" stroke="black" points="212.25,-688.67 208.49,-678.77 205.25,-688.85 212.25,-688.67"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L42">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L42">
 <text xml:space="preserve" text-anchor="start" x="209.59" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -84,7 +84,7 @@
 <title>combine/4</title>
 <polygon fill="cornsilk" stroke="black" points="496.11,-794 409.89,-794 409.89,-758 496.11,-758 496.11,-794"/>
 <text xml:space="preserve" text-anchor="start" x="417.89" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L45">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L45">
 <text xml:space="preserve" text-anchor="start" x="423.3" y="-777.71" font-family="monospace" font-size="11.00">combine/4</text>
 </a>
 </g>
@@ -107,12 +107,12 @@
 <!-- combine/4&#45;&gt;::combine_all/3 -->
 <g id="edge13" class="edge">
 <title>combine/4&#45;&gt;::combine_all/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L45" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L45" xlink:title="calls">
 <path fill="none" stroke="black" d="M437.66,-757.53C420.88,-738.43 393.81,-707.61 374.6,-685.73"/>
 <polygon fill="black" stroke="black" points="377.38,-683.59 368.15,-678.39 372.12,-688.21 377.38,-683.59"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L45">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L45">
 <text xml:space="preserve" text-anchor="start" x="405.53" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -122,7 +122,7 @@
 <title>combine_all/2</title>
 <polygon fill="cornsilk" stroke="black" points="392.31,-794 279.69,-794 279.69,-758 392.31,-758 392.31,-794"/>
 <text xml:space="preserve" text-anchor="start" x="287.69" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L48">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L48">
 <text xml:space="preserve" text-anchor="start" x="293.09" y="-777.71" font-family="monospace" font-size="11.00">combine_all/2</text>
 </a>
 </g>
@@ -134,12 +134,12 @@
 <!-- combine_all/2&#45;&gt;::combine_all/3 -->
 <g id="edge14" class="edge">
 <title>combine_all/2&#45;&gt;::combine_all/3</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L48" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L48" xlink:title="calls">
 <path fill="none" stroke="black" d="M338.43,-757.53C340.98,-739.19 345.04,-710.06 348.05,-688.4"/>
 <polygon fill="black" stroke="black" points="351.48,-689.14 349.39,-678.75 344.55,-688.17 351.48,-689.14"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L48">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L48">
 <text xml:space="preserve" text-anchor="start" x="344.48" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <title>combine_all/3</title>
 <polygon fill="cornsilk" stroke="black" points="630.31,-794 517.69,-794 517.69,-758 630.31,-758 630.31,-794"/>
 <text xml:space="preserve" text-anchor="start" x="525.69" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L51">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L51">
 <text xml:space="preserve" text-anchor="start" x="531.09" y="-777.71" font-family="monospace" font-size="11.00">combine_all/3</text>
 </a>
 </g>
@@ -163,7 +163,7 @@
 <title>combine_all_rule/3</title>
 <polygon fill="cornsilk" stroke="black" points="647.81,-677 502.19,-677 502.19,-641 647.81,-641 647.81,-677"/>
 <text xml:space="preserve" text-anchor="start" x="510.19" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="515.59" y="-660.71" font-family="monospace" font-size="11.00">combine_all_rule/3</text>
 </a>
 </g>
@@ -175,12 +175,12 @@
 <!-- combine_all/3&#45;&gt;combine_all_rule/3 -->
 <g id="edge1" class="edge">
 <title>combine_all/3&#45;&gt;combine_all_rule/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="calls">
 <path fill="none" stroke="black" d="M574.15,-757.53C574.31,-739.28 574.56,-710.33 574.75,-688.7"/>
 <polygon fill="black" stroke="black" points="578.25,-688.8 574.84,-678.77 571.25,-688.74 578.25,-688.8"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L51">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L51">
 <text xml:space="preserve" text-anchor="start" x="574.53" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -202,12 +202,12 @@
 <!-- combine_all/3&#45;&gt;list::valid/1 -->
 <g id="edge17" class="edge">
 <title>combine_all/3&#45;&gt;list::valid/1</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="calls">
 <path fill="none" stroke="black" d="M554.97,-757.59C516.3,-722.26 431.54,-645.13 424,-641 411.41,-634.1 239.85,-587.49 141.69,-561.11"/>
 <polygon fill="black" stroke="black" points="142.71,-557.76 132.15,-558.55 140.9,-564.52 142.71,-557.76"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L51">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L51">
 <text xml:space="preserve" text-anchor="start" x="465.04" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <title>weighted_average/5</title>
 <polygon fill="cornsilk" stroke="black" points="1105.81,-560 960.19,-560 960.19,-524 1105.81,-524 1105.81,-560"/>
 <text xml:space="preserve" text-anchor="start" x="968.19" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_node9_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="973.59" y="-543.71" font-family="monospace" font-size="11.00">weighted_average/5</text>
 </a>
 </g>
@@ -229,12 +229,12 @@
 <!-- combine_all_rule/3&#45;&gt;weighted_average/5 -->
 <g id="edge2" class="edge">
 <title>combine_all_rule/3&#45;&gt;weighted_average/5</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
 <path fill="none" stroke="black" d="M644.56,-640.53C727.35,-619.75 865.34,-585.1 952.62,-563.18"/>
 <polygon fill="black" stroke="black" points="953.22,-566.64 962.07,-560.81 951.52,-559.85 953.22,-566.64"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="817.73" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -244,7 +244,7 @@
 <title>combine_repeated/5</title>
 <polygon fill="cornsilk" stroke="black" points="293.81,-560 148.19,-560 148.19,-524 293.81,-524 293.81,-560"/>
 <text xml:space="preserve" text-anchor="start" x="156.19" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L129">
+<g id="a_node15_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L129">
 <text xml:space="preserve" text-anchor="start" x="161.59" y="-543.71" font-family="monospace" font-size="11.00">combine_repeated/5</text>
 </a>
 </g>
@@ -256,12 +256,12 @@
 <!-- combine_all_rule/3&#45;&gt;combine_repeated/5 -->
 <g id="edge3" class="edge">
 <title>combine_all_rule/3&#45;&gt;combine_repeated/5</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
 <path fill="none" stroke="black" d="M559.95,-640.67C546.5,-626.36 525.49,-606.71 503,-596 424.64,-558.68 394.08,-575.7 305.41,-560.34"/>
 <polygon fill="black" stroke="black" points="306.25,-556.93 295.79,-558.57 304.99,-563.82 306.25,-556.93"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="518.68" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -271,7 +271,7 @@
 <title>put_weighted_diagnostics/2</title>
 <polygon fill="cornsilk" stroke="black" points="510.21,-560 311.79,-560 311.79,-524 510.21,-524 510.21,-560"/>
 <text xml:space="preserve" text-anchor="start" x="319.79" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L136">
+<g id="a_node16_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L136">
 <text xml:space="preserve" text-anchor="start" x="325.19" y="-543.71" font-family="monospace" font-size="11.00">put_weighted_diagnostics/2</text>
 </a>
 </g>
@@ -283,12 +283,12 @@
 <!-- combine_all_rule/3&#45;&gt;put_weighted_diagnostics/2 -->
 <g id="edge4" class="edge">
 <title>combine_all_rule/3&#45;&gt;put_weighted_diagnostics/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
 <path fill="none" stroke="black" d="M572.89,-640.64C570.36,-626.89 564.86,-608.05 553,-596 539.58,-582.36 522.32,-572.19 504.49,-564.62"/>
 <polygon fill="black" stroke="black" points="505.95,-561.43 495.36,-561.02 503.38,-567.95 505.95,-561.43"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="559.59" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -296,12 +296,12 @@
 <!-- combine_all_rule/3&#45;&gt;list::valid/1 -->
 <g id="edge18" class="edge">
 <title>combine_all_rule/3&#45;&gt;list::valid/1</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
 <path fill="none" stroke="black" d="M541.49,-640.6C507.02,-622.76 457.69,-597.41 453,-596 321.9,-556.57 279.24,-584.34 141.57,-560.3"/>
 <polygon fill="black" stroke="black" points="142.57,-556.92 132.1,-558.58 141.32,-563.81 142.57,-556.92"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="471.04" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -323,12 +323,12 @@
 <!-- combine_all_rule/3&#45;&gt;dempster_shafer::operation_tolerance/3 -->
 <g id="edge19" class="edge">
 <title>combine_all_rule/3&#45;&gt;dempster_shafer::operation_tolerance/3</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
 <path fill="none" stroke="black" d="M588.97,-640.53C604.19,-621.51 628.69,-590.88 646.18,-569.02"/>
 <polygon fill="black" stroke="black" points="648.74,-571.43 652.25,-561.44 643.27,-567.06 648.74,-571.43"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="623.76" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -350,12 +350,12 @@
 <!-- combine_all_rule/3&#45;&gt;list::length/2 -->
 <g id="edge20" class="edge">
 <title>combine_all_rule/3&#45;&gt;list::length/2</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="calls">
 <path fill="none" stroke="black" d="M621.78,-640.53C676.44,-620.13 766.86,-586.36 825.69,-564.4"/>
 <polygon fill="black" stroke="black" points="826.72,-567.75 834.87,-560.97 824.28,-561.19 826.72,-567.75"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L61">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="738.24" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -365,7 +365,7 @@
 <title>conflict/4</title>
 <polygon fill="cornsilk" stroke="black" points="1266.41,-677 1173.59,-677 1173.59,-641 1266.41,-641 1266.41,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1181.59" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70">
+<g id="a_node7_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70">
 <text xml:space="preserve" text-anchor="start" x="1186.99" y="-660.71" font-family="monospace" font-size="11.00">conflict/4</text>
 </a>
 </g>
@@ -377,12 +377,12 @@
 <!-- conflict/4&#45;&gt;weighted_average/5 -->
 <g id="edge5" class="edge">
 <title>conflict/4&#45;&gt;weighted_average/5</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="calls">
 <path fill="none" stroke="black" d="M1191.6,-640.53C1159.38,-620.72 1106.68,-588.31 1070.96,-566.34"/>
 <polygon fill="black" stroke="black" points="1073,-563.49 1062.65,-561.23 1069.34,-569.45 1073,-563.49"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70">
 <text xml:space="preserve" text-anchor="start" x="1132.11" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -404,12 +404,12 @@
 <!-- conflict/4&#45;&gt;dempster_shafer::operation_tolerance/4 -->
 <g id="edge21" class="edge">
 <title>conflict/4&#45;&gt;dempster_shafer::operation_tolerance/4</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="calls">
 <path fill="none" stroke="black" d="M1258.43,-640.53C1302.86,-620.34 1376.06,-587.06 1424.41,-565.09"/>
 <polygon fill="black" stroke="black" points="1425.6,-568.39 1433.25,-561.07 1422.7,-562.02 1425.6,-568.39"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70">
 <text xml:space="preserve" text-anchor="start" x="1354.09" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -431,12 +431,12 @@
 <!-- conflict/4&#45;&gt;dempster_rule::conflict/4 -->
 <g id="edge22" class="edge">
 <title>conflict/4&#45;&gt;dempster_rule::conflict/4</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="calls">
 <path fill="none" stroke="black" d="M1220,-640.53C1220,-622.28 1220,-593.33 1220,-571.7"/>
 <polygon fill="black" stroke="black" points="1223.5,-571.77 1220,-561.77 1216.5,-571.77 1223.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L70">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L70">
 <text xml:space="preserve" text-anchor="start" x="1220" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -446,7 +446,7 @@
 <title>check_combination_input/2</title>
 <polygon fill="cornsilk" stroke="black" points="1625.91,-677 1434.09,-677 1434.09,-641 1625.91,-641 1625.91,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1442.09" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L76">
+<g id="a_node8_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L76">
 <text xml:space="preserve" text-anchor="start" x="1447.49" y="-660.71" font-family="monospace" font-size="11.00">check_combination_input/2</text>
 </a>
 </g>
@@ -458,12 +458,12 @@
 <!-- check_combination_input/2&#45;&gt;dempster_shafer::operation_tolerance/4 -->
 <g id="edge23" class="edge">
 <title>check_combination_input/2&#45;&gt;dempster_shafer::operation_tolerance/4</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="calls">
 <path fill="none" stroke="black" d="M1521.34,-640.53C1512.12,-621.94 1497.41,-592.24 1486.63,-570.5"/>
 <polygon fill="black" stroke="black" points="1489.8,-569.02 1482.22,-561.61 1483.53,-572.12 1489.8,-569.02"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L76">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L76">
 <text xml:space="preserve" text-anchor="start" x="1503.21" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -485,12 +485,12 @@
 <!-- check_combination_input/2&#45;&gt;dempster_shafer::check_mass_function/2 -->
 <g id="edge24" class="edge">
 <title>check_combination_input/2&#45;&gt;dempster_shafer::check_mass_function/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="calls">
 <path fill="none" stroke="black" d="M1554.32,-640.59C1576.47,-623.1 1607.68,-593.93 1621,-560 1626.85,-545.11 1622.75,-539.9 1621,-524 1615.19,-471.05 1621.1,-453.44 1595,-407 1578.29,-377.27 1549.7,-350.96 1527.03,-333.1"/>
 <polygon fill="black" stroke="black" points="1529.31,-330.44 1519.24,-327.14 1525.05,-336 1529.31,-330.44"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L76">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L76">
 <text xml:space="preserve" text-anchor="start" x="1618" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -500,7 +500,7 @@
 <title>check_input_mass_functions/2</title>
 <polygon fill="cornsilk" stroke="black" points="1585.82,-443 1374.18,-443 1374.18,-407 1585.82,-407 1585.82,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1382.18" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L90">
+<g id="a_node10_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="1387.58" y="-426.71" font-family="monospace" font-size="11.00">check_input_mass_functions/2</text>
 </a>
 </g>
@@ -512,12 +512,12 @@
 <!-- weighted_average/5&#45;&gt;check_input_mass_functions/2 -->
 <g id="edge6" class="edge">
 <title>weighted_average/5&#45;&gt;check_input_mass_functions/2</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M1100.89,-523.53C1181.61,-502.77 1316.1,-468.17 1401.29,-446.25"/>
 <polygon fill="black" stroke="black" points="1401.93,-449.7 1410.74,-443.82 1400.18,-442.92 1401.93,-449.7"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="1269.9" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -527,7 +527,7 @@
 <title>weighted_frame/3</title>
 <polygon fill="cornsilk" stroke="black" points="1356.21,-443 1223.79,-443 1223.79,-407 1356.21,-407 1356.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1231.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95">
+<g id="a_node11_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1237.19" y="-426.71" font-family="monospace" font-size="11.00">weighted_frame/3</text>
 </a>
 </g>
@@ -539,12 +539,12 @@
 <!-- weighted_average/5&#45;&gt;weighted_frame/3 -->
 <g id="edge7" class="edge">
 <title>weighted_average/5&#45;&gt;weighted_frame/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M1072.03,-523.53C1117.17,-503.34 1191.53,-470.06 1240.64,-448.09"/>
 <polygon fill="black" stroke="black" points="1241.94,-451.34 1249.64,-444.06 1239.08,-444.95 1241.94,-451.34"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="1169.21" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -554,7 +554,7 @@
 <title>weighted_average_pairs/4</title>
 <polygon fill="cornsilk" stroke="black" points="440.61,-443 255.39,-443 255.39,-407 440.61,-407 440.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="263.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L114">
+<g id="a_node13_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L114">
 <text xml:space="preserve" text-anchor="start" x="268.79" y="-426.71" font-family="monospace" font-size="11.00">weighted_average_pairs/4</text>
 </a>
 </g>
@@ -566,12 +566,12 @@
 <!-- weighted_average/5&#45;&gt;weighted_average_pairs/4 -->
 <g id="edge8" class="edge">
 <title>weighted_average/5&#45;&gt;weighted_average_pairs/4</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M959.74,-525.43C957.13,-524.94 954.55,-524.46 952,-524 847.16,-505.05 820.19,-504.87 715,-488 626.24,-473.76 525.58,-456.69 452.16,-444.07"/>
 <polygon fill="black" stroke="black" points="453.01,-440.67 442.56,-442.42 451.82,-447.56 453.01,-440.67"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="715" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -593,12 +593,12 @@
 <!-- weighted_average/5&#45;&gt;avltree::new/1 -->
 <g id="edge25" class="edge">
 <title>weighted_average/5&#45;&gt;avltree::new/1</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M960.07,-525.69C873.8,-507.43 725.57,-475.58 589.11,-443.7"/>
 <polygon fill="black" stroke="black" points="590.05,-440.33 579.52,-441.46 588.46,-447.15 590.05,-440.33"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="781.92" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -620,12 +620,12 @@
 <!-- weighted_average/5&#45;&gt;avltree::as_list/2 -->
 <g id="edge26" class="edge">
 <title>weighted_average/5&#45;&gt;avltree::as_list/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M977.56,-523.53C912.26,-502.96 803.85,-468.8 734.19,-446.86"/>
 <polygon fill="black" stroke="black" points="735.39,-443.56 724.8,-443.9 733.29,-450.24 735.39,-443.56"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="861.44" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -647,12 +647,12 @@
 <!-- weighted_average/5&#45;&gt;dempster_shafer::new/4 -->
 <g id="edge27" class="edge">
 <title>weighted_average/5&#45;&gt;dempster_shafer::new/4</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M1004.45,-523.53C972.05,-503.72 919.08,-471.31 883.16,-449.34"/>
 <polygon fill="black" stroke="black" points="885.16,-446.46 874.8,-444.23 881.51,-452.44 885.16,-446.46"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="944.64" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -671,12 +671,12 @@
 <!-- weighted_average/5&#45;&gt;::source_weights/3 -->
 <g id="edge15" class="edge">
 <title>weighted_average/5&#45;&gt;::source_weights/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M1031.33,-523.53C1029.58,-505.28 1026.81,-476.33 1024.75,-454.7"/>
 <polygon fill="black" stroke="black" points="1028.23,-454.38 1023.79,-444.76 1021.26,-455.05 1028.23,-454.38"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="1027.83" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -695,12 +695,12 @@
 <!-- weighted_average/5&#45;&gt;^^option/2 -->
 <g id="edge16" class="edge">
 <title>weighted_average/5&#45;&gt;^^option/2</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M1052.14,-523.53C1073.35,-504.17 1107.74,-472.79 1131.76,-450.86"/>
 <polygon fill="black" stroke="black" points="1133.95,-453.6 1138.98,-444.27 1129.23,-448.43 1133.95,-453.6"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L80">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="1099.78" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -708,12 +708,12 @@
 <!-- check_input_mass_functions/2&#45;&gt;dempster_shafer::check_mass_function/2 -->
 <g id="edge28" class="edge">
 <title>check_input_mass_functions/2&#45;&gt;dempster_shafer::check_mass_function/2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L91" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L91" xlink:title="calls">
 <path fill="none" stroke="black" d="M1481.97,-406.53C1484.05,-388.19 1487.34,-359.06 1489.79,-337.4"/>
 <polygon fill="black" stroke="black" points="1493.23,-338.09 1490.88,-327.76 1486.28,-337.3 1493.23,-338.09"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L91">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L91">
 <text xml:space="preserve" text-anchor="start" x="1486.89" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -723,7 +723,7 @@
 <title>weighted_frame_/3</title>
 <polygon fill="cornsilk" stroke="black" points="1272.51,-326 1133.49,-326 1133.49,-290 1272.51,-290 1272.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1141.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L100">
+<g id="a_node12_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L100">
 <text xml:space="preserve" text-anchor="start" x="1146.89" y="-309.71" font-family="monospace" font-size="11.00">weighted_frame_/3</text>
 </a>
 </g>
@@ -735,12 +735,12 @@
 <!-- weighted_frame/3&#45;&gt;weighted_frame_/3 -->
 <g id="edge9" class="edge">
 <title>weighted_frame/3&#45;&gt;weighted_frame_/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="calls">
 <path fill="none" stroke="black" d="M1276.79,-406.53C1262.46,-387.6 1239.43,-357.16 1222.91,-335.32"/>
 <polygon fill="black" stroke="black" points="1225.79,-333.32 1216.97,-327.46 1220.21,-337.55 1225.79,-333.32"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1249.11" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -762,12 +762,12 @@
 <!-- weighted_frame/3&#45;&gt;dempster_shafer::frame/2 -->
 <g id="edge29" class="edge">
 <title>weighted_frame/3&#45;&gt;dempster_shafer::frame/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="calls">
 <path fill="none" stroke="black" d="M1290.75,-406.56C1292.46,-366.83 1296.67,-269.26 1298.77,-220.58"/>
 <polygon fill="black" stroke="black" points="1302.25,-220.98 1299.19,-210.84 1295.26,-220.68 1302.25,-220.98"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1295.66" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -789,12 +789,12 @@
 <!-- weighted_frame/3&#45;&gt;dempster_shafer::world/2 -->
 <g id="edge30" class="edge">
 <title>weighted_frame/3&#45;&gt;dempster_shafer::world/2</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="calls">
 <path fill="none" stroke="black" d="M1223.55,-408.87C1179.63,-395.11 1125.14,-370 1097,-326 1076.71,-294.29 1080.06,-249.17 1085.28,-220.23"/>
 <polygon fill="black" stroke="black" points="1088.64,-221.25 1087.19,-210.76 1081.78,-219.87 1088.64,-221.25"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L95">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1097" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -802,12 +802,12 @@
 <!-- weighted_frame_/3&#45;&gt;dempster_shafer::frame/2 -->
 <g id="edge31" class="edge">
 <title>weighted_frame_/3&#45;&gt;dempster_shafer::frame/2</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L101" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L101" xlink:title="calls">
 <path fill="none" stroke="black" d="M1217.73,-289.53C1233.78,-270.51 1259.61,-239.88 1278.05,-218.02"/>
 <polygon fill="black" stroke="black" points="1280.7,-220.31 1284.47,-210.41 1275.35,-215.8 1280.7,-220.31"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L101">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L101">
 <text xml:space="preserve" text-anchor="start" x="1254.41" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -815,12 +815,12 @@
 <!-- weighted_frame_/3&#45;&gt;dempster_shafer::world/2 -->
 <g id="edge32" class="edge">
 <title>weighted_frame_/3&#45;&gt;dempster_shafer::world/2</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L101" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L101" xlink:title="calls">
 <path fill="none" stroke="black" d="M1186.14,-289.53C1167.62,-270.34 1137.69,-239.33 1116.56,-217.44"/>
 <polygon fill="black" stroke="black" points="1119.17,-215.11 1109.7,-210.34 1114.13,-219.97 1119.17,-215.11"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L101">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L101">
 <text xml:space="preserve" text-anchor="start" x="1150.83" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -830,7 +830,7 @@
 <title>weighted_focals/4</title>
 <polygon fill="cornsilk" stroke="black" points="498.51,-326 359.49,-326 359.49,-290 498.51,-290 498.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="367.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L120">
+<g id="a_node14_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L120">
 <text xml:space="preserve" text-anchor="start" x="372.89" y="-309.71" font-family="monospace" font-size="11.00">weighted_focals/4</text>
 </a>
 </g>
@@ -842,12 +842,12 @@
 <!-- weighted_average_pairs/4&#45;&gt;weighted_focals/4 -->
 <g id="edge10" class="edge">
 <title>weighted_average_pairs/4&#45;&gt;weighted_focals/4</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L115" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L115" xlink:title="calls">
 <path fill="none" stroke="black" d="M360.3,-406.53C373.58,-387.68 394.89,-357.43 410.26,-335.61"/>
 <polygon fill="black" stroke="black" points="413.08,-337.68 415.98,-327.49 407.36,-333.65 413.08,-337.68"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L115" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L115">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L115" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L115">
 <text xml:space="preserve" text-anchor="start" x="390.93" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -869,12 +869,12 @@
 <!-- weighted_average_pairs/4&#45;&gt;dempster_shafer::focal_elements/2 -->
 <g id="edge33" class="edge">
 <title>weighted_average_pairs/4&#45;&gt;dempster_shafer::focal_elements/2</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L115" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L115" xlink:title="calls">
 <path fill="none" stroke="black" d="M328.41,-406.53C306.69,-387.17 271.48,-355.79 246.89,-333.86"/>
 <polygon fill="black" stroke="black" points="249.28,-331.3 239.48,-327.26 244.62,-336.53 249.28,-331.3"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L115" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L115">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L115" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L115">
 <text xml:space="preserve" text-anchor="start" x="287.37" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -884,7 +884,7 @@
 <title>accumulate_mass/4</title>
 <polygon fill="cornsilk" stroke="black" points="498.51,-209 359.49,-209 359.49,-173 498.51,-173 498.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="367.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138">
+<g id="a_node17_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="372.89" y="-192.71" font-family="monospace" font-size="11.00">accumulate_mass/4</text>
 </a>
 </g>
@@ -896,12 +896,12 @@
 <!-- weighted_focals/4&#45;&gt;accumulate_mass/4 -->
 <g id="edge11" class="edge">
 <title>weighted_focals/4&#45;&gt;accumulate_mass/4</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L121" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L121" xlink:title="calls">
 <path fill="none" stroke="black" d="M429,-289.53C429,-271.28 429,-242.33 429,-220.7"/>
 <polygon fill="black" stroke="black" points="432.5,-220.77 429,-210.77 425.5,-220.77 432.5,-220.77"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L121">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L121">
 <text xml:space="preserve" text-anchor="start" x="429" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -923,12 +923,12 @@
 <!-- combine_repeated/5&#45;&gt;dempster_rule::combine/4 -->
 <g id="edge34" class="edge">
 <title>combine_repeated/5&#45;&gt;dempster_rule::combine/4</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L131" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L131" xlink:title="calls">
 <path fill="none" stroke="black" d="M209.46,-523.53C197,-504.68 177.01,-474.43 162.59,-452.61"/>
 <polygon fill="black" stroke="black" points="165.67,-450.93 157.24,-444.52 159.83,-454.79 165.67,-450.93"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L131" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L131">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L131" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L131">
 <text xml:space="preserve" text-anchor="start" x="185.28" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -950,12 +950,12 @@
 <!-- accumulate_mass/4&#45;&gt;avltree::lookup/3 -->
 <g id="edge35" class="edge">
 <title>accumulate_mass/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M405.16,-172.53C378.45,-152.97 334.99,-121.14 305.03,-99.19"/>
 <polygon fill="black" stroke="black" points="307.17,-96.42 297.03,-93.34 303.03,-102.07 307.17,-96.42"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="355.21" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -977,12 +977,12 @@
 <!-- accumulate_mass/4&#45;&gt;avltree::update/4 -->
 <g id="edge36" class="edge">
 <title>accumulate_mass/4&#45;&gt;avltree::update/4</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M429,-172.53C429,-154.28 429,-125.33 429,-103.7"/>
 <polygon fill="black" stroke="black" points="432.5,-103.77 429,-93.77 425.5,-103.77 432.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="429" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1004,12 +1004,12 @@
 <!-- accumulate_mass/4&#45;&gt;avltree::insert/4 -->
 <g id="edge37" class="edge">
 <title>accumulate_mass/4&#45;&gt;avltree::insert/4</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M452.84,-172.53C479.55,-152.97 523.01,-121.14 552.97,-99.19"/>
 <polygon fill="black" stroke="black" points="554.97,-102.07 560.97,-93.34 550.83,-96.42 554.97,-102.07"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/9d0dfab257d5e4b5d64eb5002df3dddd0932b38e/library/dempster_shafer/weighted_evidence_common.lgt#L138">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/dempster_shafer/weighted_evidence_common.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="512.21" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
