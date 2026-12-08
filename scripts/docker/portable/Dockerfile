@@ -125,12 +125,37 @@ RUN apt-get update \
 #     && rm Bitwuzla-Linux-x86_64-static.zip
 # ENV PATH=$PATH:/downloads/Bitwuzla-Linux-x86_64-static/bin
 
+# Install cadical
+WORKDIR /downloads
+RUN curl -sL https://github.com/arminbiere/cadical/archive/refs/tags/rel-3.1.0.tar.gz | tar xz \
+    && cd cadical-rel-3.1.0/src \
+    && ./configure && make && mv ../build/cadical /usr/local/bin \
+    && rm -rf /downloads/cadical-rel-3.1.0
+
+# Install cvc5
+WORKDIR /downloads
+RUN curl -OL https://github.com/cvc5/cvc5/releases/download/cvc5-1.4.2/cvc5-Linux-x86_64-static-gpl.zip \
+    && unzip cvc5-Linux-x86_64-static-gpl.zip -d .
+ENV PATH=$PATH:/downloads/cvc5-Linux-x86_64-static-gpl/bin
+
+# Install Kissat
+WORKDIR /downloads
+RUN curl -sL https://github.com/arminbiere/kissat/archive/refs/tags/rel-4.0.4.tar.gz | tar xz \
+    && cd kissat-rel-4.0.4/src \
+    && ./configure && make && mv ../build/kissat /usr/local/bin \
+    && rm -rf /downloads/kissat-rel-4.0.4
+
 # Install Ganak
 WORKDIR /downloads
 RUN curl -sL https://github.com/meelgroup/ganak/releases/download/release%2Fv2.10.1/ganak-v2.10.1-linux-amd64.tar.gz | tar xz \
     && mv bdnnf /usr/local/bin \
     && mv ganak /usr/local/bin \
     && mv ganak-model /usr/local/bin
+
+# Install yices2
+RUN add-apt-repository ppa:sri-csl/formal-methods \
+    && apt-get update \
+    && apt-get install --no-install-recommends -y yices2
 
 # Install MiniZinc
 COPY --from=ghcr.io/minizinc/minizinc:2.10.1-dist /opt/minizinc /opt/minizinc
