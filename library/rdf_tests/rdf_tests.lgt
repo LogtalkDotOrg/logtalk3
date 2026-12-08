@@ -24,8 +24,8 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
-		comment is 'Runner for the W3C RDF test suites (https://github.com/w3c/rdf-tests) driven by their manifests. The manifests are parsed using the Turtle parser. Supports the N-Triples, N-Quads, Turtle, and TriG positive syntax, negative syntax, and evaluation tests, and the N-Triples and N-Quads canonicalization tests. The evaluation tests compare the parsed graph or dataset with the expected one using isomorphism and the canonicalization tests compare the serialized statements with the expected canonical document.',
+		date is 2026-12-08,
+		comment is 'Runner for the W3C RDF test suites (https://github.com/w3c/rdf-tests) driven by their manifests. The manifests are parsed using the Turtle parser. Supports the N-Triples, N-Quads, Turtle, TriG, and RDF/XML positive syntax, negative syntax, and evaluation tests, and the N-Triples and N-Quads canonicalization tests. The evaluation tests compare the parsed graph or dataset with the expected one using isomorphism and the canonicalization tests compare the serialized statements with the expected canonical document.',
 		remarks is [
 			'Test results' - 'The outcome of a test is ``pass``, ``fail(Reason)``, or ``skip(Reason)``. Tests of unsupported types are skipped.',
 			'Base IRIs' - 'Relative IRIs in the test documents are resolved using the base IRI given by the ``mf:assumedTestBase`` property of the manifest and the relative path of the test document.',
@@ -286,6 +286,8 @@
 	test_kind('TestNQuadsNegativeSyntax', n_quads, negative_syntax).
 	test_kind('TestNTriplesPositiveC14N', n_triples, c14n).
 	test_kind('TestNQuadsPositiveC14N', n_quads, c14n).
+	test_kind('TestXMLEval', rdf_xml, eval).
+	test_kind('TestXMLNegativeSyntax', rdf_xml, negative_syntax).
 
 	run_kind(positive_syntax, Syntax, Action, _, Base, Outcome) :-
 		parse_options(Syntax, Base, Options),
@@ -335,10 +337,13 @@
 	% the syntax of the documents with the expected results
 	result_syntax(turtle, n_triples).
 	result_syntax(trig, n_quads).
+	result_syntax(rdf_xml, n_triples).
 
 	parse_options(turtle, Base, [base(Base)]) :-
 		!.
 	parse_options(trig, Base, [base(Base)]) :-
+		!.
+	parse_options(rdf_xml, Base, [base(Base)]) :-
 		!.
 	parse_options(_, _, []).
 

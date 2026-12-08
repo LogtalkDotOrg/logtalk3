@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rdf:RDF [
+	<!ENTITY ex "http://example.org/">
+	<!ENTITY xsd "http://www.w3.org/2001/XMLSchema#">
+]>
+<!-- a small document using most of the RDF/XML constructs -->
+<rdf:RDF
+	xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	xmlns:ex="http://example.org/"
+	xml:base="http://example.org/doc/">
+	<rdf:Description rdf:about="&ex;alice" ex:age="42">
+		<ex:name xml:lang="en">Alice</ex:name>
+		<ex:knows rdf:resource="&ex;bob"/>
+		<ex:height rdf:datatype="&xsd;decimal">1.70</ex:height>
+	</rdf:Description>
+	<ex:Person rdf:ID="bob">
+		<ex:friends rdf:parseType="Collection">
+			<rdf:Description rdf:about="&ex;alice"/>
+			<rdf:Description rdf:about="&ex;carol"/>
+		</ex:friends>
+	</ex:Person>
+</rdf:RDF>

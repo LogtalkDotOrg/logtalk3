@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 7, 2026
+##   Last updated on December 8, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -355,6 +355,7 @@ sed '1,19d' ../../../library/rdf_protocols/NOTES.md | pandoc -f gfm -t rst -o li
 sed '1,19d' ../../../library/rdf_store/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_store.rst
 sed '1,19d' ../../../library/rdf_syntax/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_syntax.rst
 sed '1,19d' ../../../library/rdf_tests/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_tests.rst
+sed '1,19d' ../../../library/rdf_xml/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_xml.rst
 sed '1,19d' ../../../library/reader/NOTES.md | pandoc -f gfm -t rst -o libraries/reader.rst
 sed '1,19d' ../../../library/recommender_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/recommender_protocols.rst
 sed '1,19d' ../../../library/recorded_database/NOTES.md | pandoc -f gfm -t rst -o libraries/recorded_database.rst

@@ -304,6 +304,7 @@ directory in the ``NOTES.md`` file.
    rdf_syntax
    rdf_tests
    rank_centrality
+   rdf_xml
    reader
    recommender_protocols
    recorded_database

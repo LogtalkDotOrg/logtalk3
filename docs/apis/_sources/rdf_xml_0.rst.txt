@@ -1,0 +1,64 @@
+.. index:: single: rdf_xml
+.. _rdf_xml/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_xml``
+===========
+
+RDF/XML parser supporting RDF 1.1 XML Syntax and RDF 1.2 XML Syntax (triple terms, annotations, directional language-tagged strings, and version announcements). Statements are triples ``t(Subject, Predicate, Object)``.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_xml(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`rdf_parser_common <rdf_parser_common/0>`
+|    ``public`` :ref:`rdf_xml_grammar <rdf_xml_grammar/0>`
+
+| **Remarks:**
+
+   - Protocols: Implements the ``rdf_parser_protocol`` protocol. There is no serializer.
+   - Parser: The document is read as a whole into a tree by the ``rdf_xml_reader`` object, which supports the subset of XML required by RDF/XML (UTF-8 documents, namespaces, character and internal general entity references, CDATA sections, comments, and processing instructions), and the tree is translated into triples. The ``parse_to/3`` predicate sends the statements to the handler after the whole document is read. Relative IRIs are resolved using ``xml:base`` attributes and the ``base(IRI)`` option. The ``version(Version)`` option selects the RDF version: with ``auto`` (default), the version is announced by the ``rdf:version`` attribute, with RDF 1.1 as the default; the ``'1.1'`` version rejects annotations and triple terms.
+   - Limitations: External entities and parameter entities are not supported, and the attribute defaults declared in a DOCTYPE declaration are not applied. Entity declarations in the internal subset are expanded using a limit of 10000 expansions. The lexical form of XML literals is computed using exclusive XML canonicalization without comments.
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_parser_protocol/0::parse/2`  :ref:`rdf_parser_protocol/0::parse/3`  :ref:`rdf_parser_protocol/0::parse_to/3`  :ref:`rdf_parser_protocol/0::syntax/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`turtle <turtle/0>`, :ref:`n_triples <n_triples/0>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0>`, :ref:`rdf_handler_protocol <rdf_handler_protocol/0>`
+

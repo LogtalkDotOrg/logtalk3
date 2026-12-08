@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-08,
 		comment is 'Document grammar of the TriG parser (RDF 1.1 and RDF 1.2). The grammar extends the Turtle grammar with graph blocks. The importing object must also import the ``rdf_parser_common`` category and redefine the ``emit_statement/3``, ``emit_version/3``, ``emit_base/3``, and ``emit_prefix/4`` predicates for the output state used by this grammar and define the ``emit_graph/3`` predicate.',
 		remarks is [
 			'Output state' - 'The output state is ``out(Handler, Statements, Graph)`` where ``Graph`` is the name of the graph of the current block (``default`` outside graph blocks).',
@@ -70,7 +70,7 @@
 		).
 
 	trig_document(Config, State0, State) -->
-		::ws,
+		^^ws,
 		(	eos ->
 			{State = State0}
 		;	block(Config, State0, State1),
@@ -78,9 +78,9 @@
 		).
 
 	block(Config, State0, State) -->
-		(	::directive(Config, State0, State1) ->
+		(	^^directive(Config, State0, State1) ->
 			{State = State1}
-		;	::peek(Code),
+		;	^^peek(Code),
 			block(Code, Config, State0, State)
 		).
 
@@ -93,9 +93,9 @@
 		!,
 		(	call(anonymous_graph_ahead) ->
 			[0'[],
-			::ws,
+			^^ws,
 			[0']],
-			::ws,
+			^^ws,
 			{::fresh_bnode(Config, State0, State1, Name)},
 			wrapped_graph(Config, Name, State1, State)
 		;	triples_statement(Config, State0, State)
@@ -106,16 +106,16 @@
 	block(_, Config, State0, State) -->
 		(	call(reifying_triple_ahead) ->
 			triples_statement(Config, State0, State)
-		;	::keyword([0'G, 0'R, 0'A, 0'P, 0'H]) ->
-			::ws,
+		;	^^keyword([0'G, 0'R, 0'A, 0'P, 0'H]) ->
+			^^ws,
 			graph_name(Config, State0, State1, Name),
-			::ws,
+			^^ws,
 			(	call(wrapped_graph_ahead) ->
 				wrapped_graph(Config, Name, State1, State)
 			;	bad('expected a left curly bracket')
 			)
 		;	label_or_subject(Config, State0, State1, Subject),
-			::ws,
+			^^ws,
 			subject_or_graph(Config, Subject, State1, State)
 		).
 
@@ -123,14 +123,14 @@
 	subject_or_graph(Config, Subject, State0, State) -->
 		(	call(wrapped_graph_ahead) ->
 			wrapped_graph(Config, Subject, State0, State)
-		;	::predicate_object_list(Config, Subject, State0, State1),
-			::ws,
+		;	^^predicate_object_list(Config, Subject, State0, State1),
+			^^ws,
 			full_stop(State1, State)
 		).
 
 	triples_statement(Config, State0, State) -->
-		::triples(Config, State0, State1),
-		::ws,
+		^^triples(Config, State0, State1),
+		^^ws,
 		full_stop(State1, State).
 
 	full_stop(State, State) -->
@@ -140,18 +140,18 @@
 		).
 
 	label_or_subject(Config, State0, State, Subject) -->
-		::peek(Code),
+		^^peek(Code),
 		(	{Code == 0'_} ->
 			::token(::bnode_node(Config, State0, State, Subject))
 		;	{State = State0},
-			::iri_term(Config, State0, Subject)
+			^^iri_term(Config, State0, Subject)
 		).
 
 	graph_name(Config, State0, State, Name) -->
-		::peek(Code),
+		^^peek(Code),
 		(	{Code == 0'[} ->
 			[0'[],
-			::ws,
+			^^ws,
 			(	[0']] ->
 				{::fresh_bnode(Config, State0, State, Name)}
 			;	bad('expected a graph name')
@@ -168,17 +168,17 @@
 			;	announce_graph(Name, State1, State2)
 			)
 		},
-		::ws,
+		^^ws,
 		graph_triples(Config, State2, State3),
 		{set_graph(default, State3, State)}.
 
 	graph_triples(Config, State0, State) -->
 		(	[0'}] ->
 			{State = State0}
-		;	::triples(Config, State0, State1),
-			::ws,
+		;	^^triples(Config, State0, State1),
+			^^ws,
 			(	[0'.] ->
-				::ws,
+				^^ws,
 				graph_triples(Config, State1, State)
 			;	[0'}] ->
 				{State = State1}
@@ -197,9 +197,9 @@
 
 	anonymous_graph_prefix -->
 		[0'[],
-		::ws,
+		^^ws,
 		[0']],
-		::ws,
+		^^ws,
 		[0'{].
 
 	wrapped_graph_ahead([0'{| Codes], [0'{| Codes]).

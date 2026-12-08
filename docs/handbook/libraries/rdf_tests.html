@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="rank_centrality" href="rank_centrality.html" />
+    <link rel="next" title="rdf_xml" href="rdf_xml.html" />
     <link rel="prev" title="rdf_syntax" href="rdf_syntax.html" />
    
 </head>
@@ -353,7 +353,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="rank_centrality.html"><code class="docutils literal notranslate"><span class="pre">rank_centrality</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_xml.html"><code class="docutils literal notranslate"><span class="pre">rdf_xml</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="reader.html"><code class="docutils literal notranslate"><span class="pre">reader</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="recommender_protocols.html"><code class="docutils literal notranslate"><span class="pre">recommender_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="recorded_database.html"><code class="docutils literal notranslate"><span class="pre">recorded_database</span></code></a></li>
@@ -480,17 +480,18 @@
 <span id="library-rdf-tests"></span><h1><code class="docutils literal notranslate"><span class="pre">rdf_tests</span></code><a class="headerlink" href="#rdf-tests" title="Link to this heading"></a></h1>
 <p>This library implements a runner for the W3C RDF test suites
 (<a class="reference external" href="https://github.com/w3c/rdf-tests">https://github.com/w3c/rdf-tests</a>), driven by their manifests, and
-bundles a pinned copy of the N-Triples, N-Quads, Turtle, and TriG test
-suites for RDF 1.1 and RDF 1.2. The manifests (which are Turtle
-documents) are parsed using the <code class="docutils literal notranslate"><span class="pre">turtle</span></code> library. The runner supports
-the following test types:</p>
+bundles a pinned copy of the N-Triples, N-Quads, Turtle, TriG, and
+RDF/XML test suites for RDF 1.1 and RDF 1.2. The manifests (which are
+Turtle documents) are parsed using the <code class="docutils literal notranslate"><span class="pre">turtle</span></code> library. The runner
+supports the following test types:</p>
 <ul class="simple">
 <li><p>positive syntax tests (the document must be parsed without errors);</p></li>
 <li><p>negative syntax tests (parsing the document must throw a syntax
 error);</p></li>
 <li><p>evaluation tests (the graph or dataset produced by parsing the
 document must be isomorphic to the expected graph or dataset, which is
-compared using the <code class="docutils literal notranslate"><span class="pre">rdf_isomorphism</span></code> library);</p></li>
+compared using the <code class="docutils literal notranslate"><span class="pre">rdf_isomorphism</span></code> library); the expected results
+of the RDF/XML tests are N-Triples documents;</p></li>
 <li><p>N-Triples and N-Quads canonicalization tests (the document produced by
 serializing the parsed statements must be equal to the expected
 canonical document).</p></li>
@@ -509,7 +510,8 @@ link in a web browser.</p>
 </pre></div>
 </div>
 <p>The library also loads the <code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_isomorphism</span></code>,
-<code class="docutils literal notranslate"><span class="pre">turtle</span></code>, <code class="docutils literal notranslate"><span class="pre">trig</span></code>, <code class="docutils literal notranslate"><span class="pre">n_triples</span></code>, and <code class="docutils literal notranslate"><span class="pre">n_quads</span></code> libraries.</p>
+<code class="docutils literal notranslate"><span class="pre">turtle</span></code>, <code class="docutils literal notranslate"><span class="pre">trig</span></code>, <code class="docutils literal notranslate"><span class="pre">n_triples</span></code>, <code class="docutils literal notranslate"><span class="pre">n_quads</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf_xml</span></code>
+libraries.</p>
 </section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
@@ -551,9 +553,9 @@ suites, copied from the <code class="docutils literal notranslate"><span class="
 file):</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf11/rdf-n-triples</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf11/rdf-n-quads</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf11/rdf-turtle</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">rdf11/rdf-trig</span></code> (RDF 1.1);</p></li>
+<code class="docutils literal notranslate"><span class="pre">rdf11/rdf-trig</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf11/rdf-xml</span></code> (RDF 1.1);</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf12/rdf-n-triples</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf12/rdf-n-quads</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf12/rdf-turtle</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">rdf12/rdf-trig</span></code> (RDF 1.2).</p></li>
+<code class="docutils literal notranslate"><span class="pre">rdf12/rdf-trig</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf12/rdf-xml</span></code> (RDF 1.2).</p></li>
 </ul>
 <p>These test suites are distributed under both the W3C Test Suite License
 and the W3C 3-clause BSD License (see the <code class="docutils literal notranslate"><span class="pre">test_files/LICENSE.md</span></code>
@@ -576,9 +578,8 @@ UTF-8 on the backends that support selecting the encoding when opening
 a file (see the <code class="docutils literal notranslate"><span class="pre">rdf_syntax</span></code> library). The bundled test suites are
 therefore only run (by the library tests) on backends with full
 Unicode support (e.g., they are not run on GNU Prolog and ECLiPSe).</p></li>
-<li><p>The RDF/XML tests and the test suites of other RDF-related
-specifications (e.g., the semantics, JSON-LD, and SPARQL test suites)
-are not supported.</p></li>
+<li><p>The test suites of other RDF-related specifications (e.g., the
+semantics, JSON-LD, and SPARQL test suites) are not supported.</p></li>
 <li><p>The test results are not reported using the W3C EARL vocabulary.</p></li>
 </ul>
 </section>
@@ -589,7 +590,7 @@ are not supported.</p></li>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="rdf_syntax.html" class="btn btn-neutral float-left" title="rdf_syntax" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rank_centrality.html" class="btn btn-neutral float-right" title="rank_centrality" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rdf_xml.html" class="btn btn-neutral float-right" title="rdf_xml" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -306,6 +306,7 @@
 		rdf_isomorphism(loader),
 		rdf_canonicalization(loader),
 		rdf_syntax(loader),
+		rdf_xml(loader),
 		n_triples(loader),
 		n_quads(loader),
 		turtle(loader),

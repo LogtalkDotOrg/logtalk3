@@ -15,7 +15,7 @@ RDF syntax parser protocol. Parsers read RDF documents from a source (``file(Pat
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-06
+| **Date:** 2026-12-08
 
 | **Compilation flags:**
 |    ``static``
@@ -52,7 +52,7 @@ Public predicates
 ``syntax/1``
 ^^^^^^^^^^^^
 
-Name of the syntax supported by the parser (e.g. ``n_triples``, ``n_quads``, or ``turtle``).
+Name of the syntax supported by the parser (e.g. ``n_triples``, ``n_quads``, ``turtle``, or ``rdf_xml``).
 
 | **Compilation flags:**
 |    ``static``

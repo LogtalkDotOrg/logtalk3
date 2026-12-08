@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-08,
 		comment is 'Unit tests for the "trig" library.'
 	]).
 
@@ -41,7 +41,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, member/2, msort/2
+		length/2, msort/2
 	]).
 
 	:- uses(integer, [

@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
+		date is 2026-12-08,
 		comment is 'RDF syntax parser protocol. Parsers read RDF documents from a source (``file(Path)``, ``stream(Stream)``, ``codes(List)``, ``chars(List)``, or ``atom(Atom)``, as in the ``json`` library) and either collect the statements in a list (``parse/2-3``) or send them to a handler object as they are found (``parse_to/3``), which allows processing large documents without building them in memory. Statements are triples ``t(Subject, Predicate, Object)`` for syntaxes without named graphs and quads ``q(Subject, Predicate, Object, Graph)`` for syntaxes with named graphs (see the ``rdf_term_protocol`` protocol). Use the ``rdf_graph_protocol`` and ``rdf_dataset_protocol`` implementations to build graphs and datasets from the lists of statements.',
 		remarks is [
 			'Code points' - 'Documents are processed as sequences of Unicode code points.',
@@ -42,7 +42,7 @@
 	:- public(syntax/1).
 	:- mode(syntax(-atom), one).
 	:- info(syntax/1, [
-		comment is 'Name of the syntax supported by the parser (e.g. ``n_triples``, ``n_quads``, or ``turtle``).',
+		comment is 'Name of the syntax supported by the parser (e.g. ``n_triples``, ``n_quads``, ``turtle``, or ``rdf_xml``).',
 		argnames is ['Syntax']
 	]).
 

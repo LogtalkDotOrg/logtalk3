@@ -5446,6 +5446,26 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`rdf_tests <rdf_tests_0>`
 
+``library/rdf_xml/``
+--------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      rdf_xml <rdf_xml_0>
+      rdf_xml_c14n <rdf_xml_c14n_0>
+      rdf_xml_grammar <rdf_xml_grammar_0>
+      rdf_xml_reader <rdf_xml_reader_0>
+
+.. only:: latex
+
+   * :doc:`rdf_xml <rdf_xml_0>`
+   * :doc:`rdf_xml_c14n <rdf_xml_c14n_0>`
+   * :doc:`rdf_xml_grammar <rdf_xml_grammar_0>`
+   * :doc:`rdf_xml_reader <rdf_xml_reader_0>`
+
 ``library/reader/``
 -------------------
 

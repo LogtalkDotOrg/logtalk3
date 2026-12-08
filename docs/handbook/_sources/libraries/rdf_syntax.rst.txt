@@ -4,9 +4,9 @@
 ==============
 
 This library provides the common code of the RDF syntax parsers and
-serializers (the ``n_triples``, ``n_quads``, ``turtle``, and ``trig``
-libraries). It is not meant to be used directly by applications. The
-library defines:
+serializers (the ``n_triples``, ``n_quads``, ``turtle``, ``trig``, and
+``rdf_xml`` libraries). It is not meant to be used directly by
+applications. The library defines:
 
 - ``rdf_lexical`` - object with the lexical grammar rules shared by the
   syntaxes (escape sequences, IRI references, string literals, blank

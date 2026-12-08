@@ -1,0 +1,80 @@
+.. index:: single: rdf_xml_reader
+.. _rdf_xml_reader/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_xml_reader``
+==================
+
+Namespace-aware reader for the subset of XML 1.0 required by RDF/XML documents. Documents are lists of code points and are read into a tree of elements, with every name expanded using the in-scope namespace declarations.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_xml(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`rdf_lexical <rdf_lexical/0>`
+
+| **Remarks:**
+
+   - Tree: The document is returned as ``document(Root)`` where elements are ``e(Prefix, Local, Namespace, Attributes, InScope, Children, Start)`` terms, attributes are ``a(Prefix, Local, Namespace, Value)`` terms (with the namespace declarations removed), ``InScope`` is a list of ``Prefix-Namespace`` pairs (the default namespace uses the empty atom as the prefix), and ``Start`` is the list of code points where the start tag of the element begins (used for reporting positions). Children are ``text(Codes)``, ``comment(Codes)``, ``pi(Target, Codes)``, and element terms. CDATA sections are returned as text.
+   - Supported XML: XML declaration (UTF-8 or US-ASCII encodings only), elements, attributes, character data, character references, predefined entities, CDATA sections, comments, processing instructions, and a DOCTYPE declaration whose internal subset can declare general internal entities. Other declarations in the internal subset are skipped. External entities and parameter entities are not supported. Line breaks are normalized.
+   - Entity expansion: The number of entity expansions is limited by the ``MaxExpansions`` argument of the ``read/3`` predicate. Entities are expanded as if their replacement text was found in the document, which means that the positions reported for errors found after an entity expansion are not accurate.
+   - Errors: Syntax errors are reported by throwing ``rdf_syntax_error(Message, Rest)`` exceptions where ``Rest`` is the list of code points where the error was detected.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: read/3
+.. _rdf_xml_reader/0::read/3:
+
+``read/3``
+^^^^^^^^^^
+
+Reads an XML document given as a list of code points. Syntax errors are reported by throwing internal ``rdf_syntax_error(Message, Rest)`` exceptions, which the RDF parsers convert to ``syntax_error(rdf(Line, Column, Message))`` errors.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read(Codes,MaxExpansions,Document)``
+| **Mode and number of proofs:**
+|    ``read(+list(integer),+integer,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

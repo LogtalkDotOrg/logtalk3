@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-08,
 		comment is 'N-Triples parser and serializer supporting RDF 1.1 and RDF 1.2 (version directive, triple terms, and directional language-tagged strings). Statements are triples ``t(Subject, Predicate, Object)``.',
 		remarks is [
 			'Protocols' - 'Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.',
@@ -37,18 +37,18 @@
 	syntax(n_triples).
 
 	parse_document(Codes, Config, Out0, Out) :-
-		::parse_statements(Codes, Config, Out0, Out).
+		^^parse_statements(Codes, Config, Out0, Out).
 
 	line_oriented.
 
 	lines_start(Config, Out0, State) :-
-		::statements_start(Config, Out0, State).
+		^^statements_start(Config, Out0, State).
 
 	lines_chunk(Codes, Config, State0, State) :-
-		::statements_line(Codes, Config, State0, State).
+		^^statements_line(Codes, Config, State0, State).
 
 	lines_end(State, Out) :-
-		::statements_end(State, Out).
+		^^statements_end(State, Out).
 
 	quads :-
 		fail.
@@ -80,11 +80,11 @@
 	triples([]) -->
 		[].
 	triples([t(Subject, Predicate, Object)| Triples]) -->
-		::nt_term(Subject),
+		^^nt_term(Subject),
 		[32],
-		::nt_term(Predicate),
+		^^nt_term(Predicate),
 		[32],
-		::nt_term(Object),
+		^^nt_term(Object),
 		[32, 0'., 0'\n],
 		triples(Triples).
 

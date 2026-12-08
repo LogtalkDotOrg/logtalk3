@@ -1,0 +1,74 @@
+.. index:: single: rdf_xml_c14n
+.. _rdf_xml_c14n/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_xml_c14n``
+================
+
+Exclusive XML canonicalization (without comments) of the content of an element read by the ``rdf_xml_reader`` object. Used to compute the lexical form of ``rdf:XMLLiteral`` literals from ``rdf:parseType="Literal"`` property elements.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_xml(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+
+   - Canonical form: Namespace declarations are only output where they are visibly utilized and not already output by an ancestor. Namespace declarations are sorted by prefix, attributes by namespace and local name. Empty elements are written as start and end tag pairs. Comments are removed. Text and attribute values use the canonical XML escapes.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: canonical/2
+.. _rdf_xml_c14n/0::canonical/2:
+
+``canonical/2``
+^^^^^^^^^^^^^^^
+
+Canonical form, as a list of code points, of a list of nodes (children of an element) as returned by the ``rdf_xml_reader`` object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``canonical(Nodes,Codes)``
+| **Mode and number of proofs:**
+|    ``canonical(+list(compound),-list(integer))`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

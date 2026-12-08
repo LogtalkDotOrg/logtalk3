@@ -8,14 +8,14 @@
 ``rdf_tests``
 =============
 
-Runner for the W3C RDF test suites (https://github.com/w3c/rdf-tests) driven by their manifests. The manifests are parsed using the Turtle parser. Supports the N-Triples, N-Quads, Turtle, and TriG positive syntax, negative syntax, and evaluation tests, and the N-Triples and N-Quads canonicalization tests. The evaluation tests compare the parsed graph or dataset with the expected one using isomorphism and the canonicalization tests compare the serialized statements with the expected canonical document.
+Runner for the W3C RDF test suites (https://github.com/w3c/rdf-tests) driven by their manifests. The manifests are parsed using the Turtle parser. Supports the N-Triples, N-Quads, Turtle, TriG, and RDF/XML positive syntax, negative syntax, and evaluation tests, and the N-Triples and N-Quads canonicalization tests. The evaluation tests compare the parsed graph or dataset with the expected one using isomorphism and the canonicalization tests compare the serialized statements with the expected canonical document.
 
 | **Availability:** 
 |    ``logtalk_load(rdf_tests(loader))``
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-07
+| **Date:** 2026-12-08
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``

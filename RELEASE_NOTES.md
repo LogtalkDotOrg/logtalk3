@@ -144,9 +144,14 @@ directive, triple terms, reifying triples, annotations, and directional
 language-tagged strings) with support for named graphs with no triples when
 parsing and serializing.
 
+* ADDED: New `rdf_xml` library implementing a parser for the RDF 1.1 and
+RDF 1.2 RDF/XML syntax (including triple terms, annotations, directional
+language-tagged strings, and version announcements) using a namespace-aware
+reader for the subset of XML required by RDF/XML.
+
 * ADDED: New `rdf_tests` library implementing a runner for the W3C RDF test
 suites driven by their manifests, bundling a pinned copy of the RDF 1.1 and
-RDF 1.2 N-Triples, N-Quads, Turtle, and TriG test suites.
+RDF 1.2 N-Triples, N-Quads, Turtle, TriG, and RDF/XML test suites.
 
 * ADDED: Support for the MCP Events extension to the `mcp_server` library
 2026-07-28 spec via a new `mcp_event_protocol` protocol.

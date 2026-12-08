@@ -1,0 +1,80 @@
+.. index:: single: rdf_xml_grammar
+.. _rdf_xml_grammar/0:
+
+.. rst-class:: right
+
+**category**
+
+``rdf_xml_grammar``
+===================
+
+Grammar of the RDF/XML parser (RDF 1.1 and RDF 1.2). The importing object must also import the ``rdf_parser_common`` category. The XML document is read into a tree by the ``rdf_xml_reader`` object and the tree is translated into triples following the productions of the RDF/XML grammar.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_xml(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-07
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf_lexical <rdf_lexical/0>`
+|    :ref:`rdf_xml_c14n <rdf_xml_c14n/0>`
+|    :ref:`rdf_xml_reader <rdf_xml_reader/0>`
+
+| **Remarks:**
+
+   - Parser state: The state ``st(BNodes, Out, Ids)`` is threaded through the grammar rules, where ``BNodes`` is the blank node scope state, ``Out`` is the output state, and ``Ids`` is the set of the ``rdf:ID`` identifiers (as IRIs) used by the document. The context ``ctx(Base, Language, Direction, Version, Fixed)`` is computed for each element where ``Version`` is ``none`` when the version is not announced by the document, ``Fixed`` is true when the version is selected by the ``version/1`` option, and ``Language`` and ``Direction`` are ``none`` when not in scope.
+   - Version announcements: RDF 1.2 features are enabled by the ``rdf:version`` attribute. Annotations are accepted unless the version is ``'1.1'`` or ``'1.2-basic'``. Triple terms (``rdf:parseType="Triple"``) require RDF 1.2: when the version is not announced, the property element is ignored. The ``its:dir`` attribute is only recognized when the version is ``'1.2-basic'`` or ``'1.2'``.
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: parse_rdf_xml/4
+.. _rdf_xml_grammar/0::parse_rdf_xml/4:
+
+``parse_rdf_xml/4``
+^^^^^^^^^^^^^^^^^^^
+
+Parses an RDF/XML document using the given parser configuration and output state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_rdf_xml(Codes,Config,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``parse_rdf_xml(+list(integer),+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

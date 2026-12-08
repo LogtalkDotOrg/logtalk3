@@ -23,15 +23,16 @@ ________________________________________________________________________
 
 This library implements a runner for the W3C RDF test suites
 (<https://github.com/w3c/rdf-tests>), driven by their manifests, and bundles a
-pinned copy of the N-Triples, N-Quads, Turtle, and TriG test suites for RDF 1.1
-and RDF 1.2. The manifests (which are Turtle documents) are parsed using the
-`turtle` library. The runner supports the following test types:
+pinned copy of the N-Triples, N-Quads, Turtle, TriG, and RDF/XML test suites for
+RDF 1.1 and RDF 1.2. The manifests (which are Turtle documents) are parsed using
+the `turtle` library. The runner supports the following test types:
 
 - positive syntax tests (the document must be parsed without errors);
 - negative syntax tests (parsing the document must throw a syntax error);
 - evaluation tests (the graph or dataset produced by parsing the document must
   be isomorphic to the expected graph or dataset, which is compared using the
-  `rdf_isomorphism` library);
+  `rdf_isomorphism` library); the expected results of the RDF/XML tests are
+  N-Triples documents;
 - N-Triples and N-Quads canonicalization tests (the document produced by
   serializing the parsed statements must be equal to the expected canonical
   document).
@@ -54,7 +55,7 @@ To load this library, load its `loader.lgt` file:
 	| ?- logtalk_load(rdf_tests(loader)).
 
 The library also loads the `rdf_graph`, `rdf_isomorphism`, `turtle`, `trig`,
-`n_triples`, and `n_quads` libraries.
+`n_triples`, `n_quads`, and `rdf_xml` libraries.
 
 
 Testing
@@ -100,10 +101,10 @@ copied from the `w3c/rdf-tests` repository (commit
 `5d724d7c47aa213e62d396e914093b80c734fb34`, 2026-12-04), without the
 `reports` directories and the archives (see also the `SOURCE.txt` file):
 
-- `rdf11/rdf-n-triples`, `rdf11/rdf-n-quads`, `rdf11/rdf-turtle`, and
-  `rdf11/rdf-trig` (RDF 1.1);
-- `rdf12/rdf-n-triples`, `rdf12/rdf-n-quads`, `rdf12/rdf-turtle`, and
-  `rdf12/rdf-trig` (RDF 1.2).
+- `rdf11/rdf-n-triples`, `rdf11/rdf-n-quads`, `rdf11/rdf-turtle`,
+  `rdf11/rdf-trig`, and `rdf11/rdf-xml` (RDF 1.1);
+- `rdf12/rdf-n-triples`, `rdf12/rdf-n-quads`, `rdf12/rdf-turtle`,
+  `rdf12/rdf-trig`, and `rdf12/rdf-xml` (RDF 1.2).
 
 These test suites are distributed under both the W3C Test Suite License and the
 W3C 3-clause BSD License (see the `test_files/LICENSE.md` file). The RDF 1.2
@@ -125,7 +126,6 @@ Limitations
   (see the `rdf_syntax` library). The bundled test suites are therefore only
   run (by the library tests) on backends with full Unicode support (e.g.,
   they are not run on GNU Prolog and ECLiPSe).
-- The RDF/XML tests and the test suites of other RDF-related
-  specifications (e.g., the semantics, JSON-LD, and SPARQL test suites) are not
-  supported.
+- The test suites of other RDF-related specifications (e.g., the semantics,
+  JSON-LD, and SPARQL test suites) are not supported.
 - The test results are not reported using the W3C EARL vocabulary.

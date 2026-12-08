@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-08,
 		comment is 'Turtle parser and serializer supporting RDF 1.1 and RDF 1.2 (version directives, triple terms, reifying triples, annotations, and directional language-tagged strings). Statements are triples ``t(Subject, Predicate, Object)``.',
 		remarks is [
 			'Protocols' - 'Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.',
@@ -53,7 +53,7 @@
 	syntax(turtle).
 
 	parse_document(Codes, Config, Out0, Out) :-
-		::parse_turtle(Codes, Config, Out0, Out).
+		^^parse_turtle(Codes, Config, Out0, Out).
 
 	normalize_statement(Statement, Triple) :-
 		(	Statement = q(Subject, Predicate, Object, default) ->
@@ -119,14 +119,14 @@
 	prefix_declarations([Prefix-Namespace| Prefixes], Style) -->
 		(	{Style == sparql} ->
 			[0'P, 0'R, 0'E, 0'F, 0'I, 0'X, 32],
-			::atom_text(Prefix),
+			^^atom_text(Prefix),
 			[0':, 32, 0'<],
-			::atom_text(Namespace),
+			^^atom_text(Namespace),
 			[0'>, 0'\n]
 		;	[0'@, 0'p, 0'r, 0'e, 0'f, 0'i, 0'x, 32],
-			::atom_text(Prefix),
+			^^atom_text(Prefix),
 			[0':, 32, 0'<],
-			::atom_text(Namespace),
+			^^atom_text(Namespace),
 			[0'>, 32, 0'., 0'\n]
 		),
 		prefix_declarations(Prefixes, Style).
@@ -140,10 +140,10 @@
 	base_declaration(Base, Style) -->
 		(	{Style == sparql} ->
 			[0'B, 0'A, 0'S, 0'E, 32, 0'<],
-			::atom_text(Base),
+			^^atom_text(Base),
 			[0'>, 0'\n]
 		;	[0'@, 0'b, 0'a, 0's, 0'e, 32, 0'<],
-			::atom_text(Base),
+			^^atom_text(Base),
 			[0'>, 32, 0'., 0'\n]
 		).
 
@@ -177,19 +177,19 @@
 		ttl_iri(IRI, Context).
 	ttl_term(bnode(Label), _) -->
 		[0'_, 0':],
-		::atom_text(Label).
+		^^atom_text(Label).
 	ttl_term(literal(Lexical, Datatype), Context) -->
 		ttl_literal(Lexical, Datatype, Context).
 	ttl_term(lang_literal(Lexical, Tag), Context) -->
 		string_form(Lexical, Context),
 		[0'@],
-		::atom_text(Tag).
+		^^atom_text(Tag).
 	ttl_term(dir_lang_literal(Lexical, Tag, Direction), Context) -->
 		string_form(Lexical, Context),
 		[0'@],
-		::atom_text(Tag),
+		^^atom_text(Tag),
 		[0'-, 0'-],
-		::atom_text(Direction).
+		^^atom_text(Direction).
 	ttl_term(triple_term(Subject, Predicate, Object), Context) -->
 		[0'<, 0'<, 0'(, 32],
 		ttl_term(Subject, Context),
@@ -201,12 +201,12 @@
 
 	ttl_iri(IRI, context(Base, Prefixes, _)) -->
 		(	{prefixed_name(Prefixes, IRI, Prefix, Local)} ->
-			::atom_text(Prefix),
+			^^atom_text(Prefix),
 			[0':],
-			::atom_text(Local)
+			^^atom_text(Local)
 		;	{Base \== none, catch(iri(atom)::relativize(Base, IRI, Relative), _, fail)} ->
-			::nt_term(iri(Relative))
-		;	::nt_term(iri(IRI))
+			^^nt_term(iri(Relative))
+		;	^^nt_term(iri(IRI))
 		).
 
 	prefixed_name([Prefix-Namespace| Prefixes], IRI, Prefix1, Local) :-
@@ -263,7 +263,7 @@
 
 	ttl_literal(Lexical, Datatype, Context) -->
 		(	{shorthand(Datatype, Lexical)} ->
-			::atom_text(Lexical)
+			^^atom_text(Lexical)
 		;	{Datatype == 'http://www.w3.org/2001/XMLSchema#string'} ->
 			string_form(Lexical, Context)
 		;	string_form(Lexical, Context),
@@ -278,7 +278,7 @@
 			{atom_codes(Lexical, Codes)},
 			long_codes(Codes),
 			[0'", 0'", 0'"]
-		;	::nt_literal(Lexical)
+		;	^^nt_literal(Lexical)
 		).
 
 	long_codes([]) -->
@@ -286,7 +286,7 @@
 	long_codes([Code| Codes]) -->
 		(	{Code == 10} ->
 			[10]
-		;	::literal_code(Code)
+		;	^^literal_code(Code)
 		),
 		long_codes(Codes).
 

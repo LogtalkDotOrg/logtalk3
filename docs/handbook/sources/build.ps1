@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 7, 2026
+##   Last updated on December 8, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -355,6 +355,7 @@ Foreach-Object {
 (Get-Content ../../../library/rdf_store/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_store.rst
 (Get-Content ../../../library/rdf_syntax/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_syntax.rst
 (Get-Content ../../../library/rdf_tests/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_tests.rst
+(Get-Content ../../../library/rdf_xml/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/rdf_xml.rst
 (Get-Content ../../../library/reader/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/reader.rst
 (Get-Content ../../../library/recommender_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/recommender_protocols.rst
 (Get-Content ../../../library/recorded_database/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/recorded_database.rst

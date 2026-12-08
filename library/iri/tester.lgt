@@ -19,27 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- if(\+ current_logtalk_flag(prolog_dialect, xvm)).
-
-	:- initialization((
-		set_logtalk_flag(report, warnings),
-		logtalk_load(basic_types(loader)),
-		logtalk_load(options(loader)),
-		logtalk_load(grammars(loader)),
-		logtalk_load(iri, [debug(on), source_data(on)]),
-		logtalk_load(lgtunit(loader)),
-		logtalk_load([tests_atom, tests_chars, tests_codes], [hook(lgtunit)]),
-		lgtunit::run_test_sets([
-			tests_atom,
-			tests_chars,
-			tests_codes
-		])
-	)).
-
-:- else.
-
-	:- initialization((
-		write('(not applicable)'), nl
-	)).
-
-:- endif.
+:- initialization((
+	set_logtalk_flag(report, warnings),
+	logtalk_load(basic_types(loader)),
+	logtalk_load(options(loader)),
+	logtalk_load(grammars(loader)),
+	logtalk_load(iri, [debug(on), source_data(on)]),
+	logtalk_load(lgtunit(loader)),
+	logtalk_load([tests_atom, tests_chars, tests_codes], [hook(lgtunit)]),
+	lgtunit::run_test_sets([
+		tests_atom,
+		tests_chars,
+		tests_codes
+	])
+)).

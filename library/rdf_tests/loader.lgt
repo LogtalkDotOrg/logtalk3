@@ -27,5 +27,6 @@
 	logtalk_load(trig(loader)),
 	logtalk_load(n_triples(loader)),
 	logtalk_load(n_quads(loader)),
+	logtalk_load(rdf_xml(loader)),
 	logtalk_load(rdf_tests, [optimize(on)])
 )).

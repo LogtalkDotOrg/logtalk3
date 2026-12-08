@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-08,
 		comment is 'Unit tests for the "rdf_tests" library. The W3C test suites are run using the vendored copies of the test files and checking the number of passed tests.'
 	]).
 
@@ -65,6 +65,12 @@
 
 	test(rdf_tests_rdf12_n_quads_1_01, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
 		suite('rdf12/rdf-n-quads', 72).
+
+	test(rdf_tests_rdf11_rdf_xml_1_01, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
+		suite('rdf11/rdf-xml', 166).
+
+	test(rdf_tests_rdf12_rdf_xml_1_01, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
+		suite('rdf12/rdf-xml', 31).
 
 	% tests/2 tests
 
@@ -112,8 +118,8 @@
 
 	% run_test/2 tests
 
-	test(rdf_tests_run_test_2_01, deterministic(Outcome == skip(unsupported('TestXMLEval')))) :-
-		run_test(test(test, 'TestXMLEval', name, none, none, none), Outcome).
+	test(rdf_tests_run_test_2_01, deterministic(Outcome == skip(unsupported('TestJSONLDEval')))) :-
+		run_test(test(test, 'TestJSONLDEval', name, none, none, none), Outcome).
 
 	test(rdf_tests_run_test_2_02, deterministic(Outcome == pass)) :-
 		^^file_path('test_files/rdf11/rdf-n-triples/nt-syntax-file-01.nt', Action),

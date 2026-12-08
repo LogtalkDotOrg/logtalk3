@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default standard library paths
-%  Last updated on December 7, 2026
+%  Last updated on December 8, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -309,6 +309,7 @@ logtalk_library_path(rdf_protocols, library('rdf_protocols/')).
 logtalk_library_path(rdf_store, library('rdf_store/')).
 logtalk_library_path(rdf_syntax, library('rdf_syntax/')).
 logtalk_library_path(rdf_tests, library('rdf_tests/')).
+logtalk_library_path(rdf_xml, library('rdf_xml/')).
 logtalk_library_path(reader, library('reader/')).
 logtalk_library_path(recommender_protocols, library('recommender_protocols/')).
 logtalk_library_path(recorded_database, library('recorded_database/')).
