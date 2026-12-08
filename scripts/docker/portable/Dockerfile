@@ -161,6 +161,12 @@ RUN git clone --depth 1 https://github.com/sat-group/open-wbo.git \
     && mv open-wbo_static /usr/local/bin/open-wbo \
     && rm -rf /downloads/open-wbo
 
+# Install OptiMathSAT
+WORKDIR /downloads
+RUN curl -sL https://optimathsat.disi.unitn.it/releases/optimathsat-1.7.3/optimathsat-1.7.3-linux-64-bit.tar.gz | tar xz \
+    && mv optimathsat-1.7.3-linux-64-bit/bin/optimathsat /usr/local/bin \
+    && rm -rf /downloads/optimathsat-1.7.3-linux-64-bit
+
 # Install yices2
 RUN add-apt-repository ppa:sri-csl/formal-methods \
     && apt-get update \
