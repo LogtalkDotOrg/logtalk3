@@ -89,6 +89,7 @@ RUN apt-get update \
     && python3 -m pip install sphinxcontrib-spelling==8.0.1 \
     && python3 -m pip install clingo \
     && python3 -m pip install problog \
+    && python3 -m pip install python-sat \
     && python3 -m pip install z3-solver
 
 # Install a recent ncat (7.99) from source – Ubuntu 22.04 only has an old version
@@ -151,6 +152,14 @@ RUN curl -sL https://github.com/meelgroup/ganak/releases/download/release%2Fv2.1
     && mv bdnnf /usr/local/bin \
     && mv ganak /usr/local/bin \
     && mv ganak-model /usr/local/bin
+
+# Install Open-WBO
+WORKDIR /downloads
+RUN git clone --depth 1 https://github.com/sat-group/open-wbo.git \
+    && cd open-wbo \
+    && make rs \
+    && mv open-wbo_static /usr/local/bin/open-wbo \
+    && rm -rf /downloads/open-wbo
 
 # Install yices2
 RUN add-apt-repository ppa:sri-csl/formal-methods \
