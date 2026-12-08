@@ -118,6 +118,20 @@ RUN apt-get update \
     && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/*
 
+# Install Bitwuzla - commented out as it requires GLIBC 2.8
+# WORKDIR /downloads
+# RUN curl -OL https://github.com/bitwuzla/bitwuzla/releases/download/0.11.1/Bitwuzla-Linux-x86_64-static.zip \
+#     && unzip Bitwuzla-Linux-x86_64-static.zip \
+#     && rm Bitwuzla-Linux-x86_64-static.zip
+# ENV PATH=$PATH:/downloads/Bitwuzla-Linux-x86_64-static/bin
+
+# Install Ganak
+WORKDIR /downloads
+RUN curl -sL https://github.com/meelgroup/ganak/releases/download/release%2Fv2.10.1/ganak-v2.10.1-linux-amd64.tar.gz | tar xz \
+    && mv bdnnf /usr/local/bin \
+    && mv ganak /usr/local/bin \
+    && mv ganak-model /usr/local/bin
+
 # Install MiniZinc
 COPY --from=ghcr.io/minizinc/minizinc:2.10.1-dist /opt/minizinc /opt/minizinc
 ENV PATH=/opt/minizinc/bin:$PATH LD_LIBRARY_PATH=/opt/minizinc/lib
@@ -280,10 +294,10 @@ RUN logtalk_user_setup
 
 # Install d2
 WORKDIR /downloads
-RUN curl -fsSLO https://github.com/terrastruct/d2/releases/download/v0.9.0/d2-v0.9.0-linux-amd64.tar.gz \
-    && tar -xzf d2-v0.9.0-linux-amd64.tar.gz \
-    && make -sC "d2-v0.9.0" install \
-    && rm -rf d2-v0.9.0-linux-amd64.tar.gz
+RUN curl -fsSLO https://github.com/terrastruct/d2/releases/download/v0.10.1/d2-v0.10.1-linux-amd64.tar.gz \
+    && tar -xzf d2-v0.10.1-linux-amd64.tar.gz \
+    && make -sC "d2-v0.10.1" install \
+    && rm -rf d2-v0.10.1-linux-amd64.tar.gz
 
 # Install B-Prolog
 WORKDIR /downloads
