@@ -28,7 +28,7 @@ JSON parser and generator. Uses curly terms for parsed JSON objects, dashes for 
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`json_protocol/0::generate/2`  :ref:`json_protocol/0::parse/2`  
+|     :ref:`json_protocol/0::generate/2`  :ref:`json_protocol/0::generate_canonical/2`  :ref:`json_protocol/0::parse/2`  
 
 .. contents::
    :local:

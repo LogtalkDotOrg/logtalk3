@@ -237,6 +237,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#representation">Representation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#encoding">Encoding</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#canonical-encoding">Canonical encoding</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#decoding">Decoding</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#known-issues">Known issues</a></li>
 </ul>
@@ -343,6 +344,7 @@
 <li class="toctree-l2"><a class="reference internal" href="random_forest_classifier.html"><code class="docutils literal notranslate"><span class="pre">random_forest_classifier</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="random_forest_regression.html"><code class="docutils literal notranslate"><span class="pre">random_forest_regression</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="random_projection.html"><code class="docutils literal notranslate"><span class="pre">random_projection</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rank_centrality.html"><code class="docutils literal notranslate"><span class="pre">rank_centrality</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="ranked_pairs.html"><code class="docutils literal notranslate"><span class="pre">ranked_pairs</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="ranking_protocols.html"><code class="docutils literal notranslate"><span class="pre">ranking_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf.html"><code class="docutils literal notranslate"><span class="pre">rdf</span></code></a></li>
@@ -485,6 +487,11 @@ in the JSON format based on the specification and standard found at:</p>
 <li><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc8259">https://www.rfc-editor.org/rfc/rfc8259</a></p></li>
 <li><p><a class="reference external" href="https://ecma-international.org/publications-and-standards/standards/ecma-404/">https://ecma-international.org/publications-and-standards/standards/ecma-404/</a></p></li>
 </ul>
+<p>It also supports generating canonical JSON as specified in the JSON
+Canonicalization Scheme (JCS):</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc8785">https://www.rfc-editor.org/rfc/rfc8785</a></p></li>
+</ul>
 <p>It includes parametric objects whose parameters allow selecting the
 representation for parsed JSON objects (<code class="docutils literal notranslate"><span class="pre">curly</span></code> or <code class="docutils literal notranslate"><span class="pre">list</span></code>), JSON
 text strings (<code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>) and JSON pairs
@@ -508,6 +515,10 @@ link in a web browser.</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(json(tester)).
 </pre></div>
 </div>
+<p>The tests of the canonical generation of non-ASCII text are in the
+<code class="docutils literal notranslate"><span class="pre">tests_unicode.lgt</span></code> file, which is only loaded when the backend
+supports Unicode (supplementary plane characters are only tested when
+the backend provides full Unicode support).</p>
 <p>Some of the sample JSON test files are based on examples published at:</p>
 <p><a class="reference external" href="https://www.json.org/">https://www.json.org/</a></p>
 </section>
@@ -753,6 +764,56 @@ corresponds to the JSON syntax in Prolog and produces the corresponding
 JSON output in the format specified in the first argument:
 (<code class="docutils literal notranslate"><span class="pre">codes(Variable)</span></code>, <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code>, <code class="docutils literal notranslate"><span class="pre">file(File)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">chars(Variable)</span></code> or <code class="docutils literal notranslate"><span class="pre">atom(Variable)</span></code>).</p>
+</section>
+<section id="canonical-encoding">
+<h2>Canonical encoding<a class="headerlink" href="#canonical-encoding" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">generate_canonical/2</span></code> predicate generates JSON using the JSON
+Canonicalization Scheme (JCS) specified in RFC 8785, which is useful for
+hashing and signing JSON data. It supports the same sink arguments as
+<code class="docutils literal notranslate"><span class="pre">generate/2</span></code> (<code class="docutils literal notranslate"><span class="pre">codes(Variable)</span></code>, <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code>, <code class="docutils literal notranslate"><span class="pre">file(File)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">chars(Variable)</span></code> and <code class="docutils literal notranslate"><span class="pre">atom(Variable)</span></code>) and the term representations
+of the parametric objects. For example:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json<span class="o">::</span>generate_canonical(<span class="k">atom</span>(<span class="nv">Encoding</span>), <span class="k">{</span>numbers<span class="o">-</span>[<span class="m">333333333.33333329</span>, <span class="m">1.0e30</span>, <span class="m">4.50</span>, <span class="m">2.0e-3</span>, <span class="m">1.0e-27</span>], string<span class="o">-</span><span class="s">&#39;a/b&#39;</span>, literals<span class="o">-</span>[<span class="o">@</span>null, <span class="o">@</span><span class="k">true</span>, <span class="o">@</span><span class="k">false</span>]<span class="k">}</span>).
+<span class="nv">Encoding</span> <span class="o">=</span> <span class="s">&#39;{&quot;literals&quot;:[null,true,false],&quot;numbers&quot;:[333333333.3333333,1e+30,4.5,0.002,1e-27],&quot;string&quot;:&quot;a/b&quot;}&#39;</span>
+yes
+</pre></div>
+</div>
+<p>The generated text has no insignificant white space, object members are
+sorted by name using the UTF-16 code unit order (thus, characters above
+U+FFFF sort by their surrogate pairs, which differs from sorting by code
+point), strings are escaped minimally (only <code class="docutils literal notranslate"><span class="pre">\b</span></code>, <code class="docutils literal notranslate"><span class="pre">\t</span></code>, <code class="docutils literal notranslate"><span class="pre">\n</span></code>,
+<code class="docutils literal notranslate"><span class="pre">\f</span></code>, <code class="docutils literal notranslate"><span class="pre">\r</span></code>, <code class="docutils literal notranslate"><span class="pre">\&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">\\</span></code>, plus lowercase <code class="docutils literal notranslate"><span class="pre">\u00xx</span></code> escapes
+for the other control characters below U+0020; the <code class="docutils literal notranslate"><span class="pre">/</span></code> character and
+non-ASCII characters are written as is), and numbers are serialized as
+the ECMAScript <code class="docutils literal notranslate"><span class="pre">Number.prototype.toString()</span></code> method does (RFC 8785
+section 3.2.2.3). Integers are written as is. Floats are written using
+the shortest digit sequence that round-trips; integral floats are
+written without a fraction (e.g. <code class="docutils literal notranslate"><span class="pre">1.0</span></code> is written as <code class="docutils literal notranslate"><span class="pre">1</span></code> and
+<code class="docutils literal notranslate"><span class="pre">-0.0</span></code> as <code class="docutils literal notranslate"><span class="pre">0</span></code>), and the decimal form is used for exponents from -7
+to 20 (e.g. <code class="docutils literal notranslate"><span class="pre">0.000001</span></code> and <code class="docutils literal notranslate"><span class="pre">100000000000000000000</span></code>) with the
+exponent form otherwise (e.g. <code class="docutils literal notranslate"><span class="pre">1e-7</span></code>, <code class="docutils literal notranslate"><span class="pre">1.5e-7</span></code>, and <code class="docutils literal notranslate"><span class="pre">1e+21</span></code>).
+Literals <code class="docutils literal notranslate"><span class="pre">&#64;true</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;false</span></code>, and <code class="docutils literal notranslate"><span class="pre">&#64;null</span></code> are written as <code class="docutils literal notranslate"><span class="pre">true</span></code>,
+<code class="docutils literal notranslate"><span class="pre">false</span></code>, and <code class="docutils literal notranslate"><span class="pre">null</span></code>.</p>
+<p>The shortest digit sequence is computed portably using integer
+arithmetic on the exact decimal expansion of the float and by testing
+candidates using the backend <code class="docutils literal notranslate"><span class="pre">number_codes/2</span></code> predicate to parse them
+back; it doesn’t depend on how the backend prints floats. This requires
+that the backend reads floats correctly rounded, which is the case for
+the supported backends. Notice that, as in the case of JavaScript, the
+specification does not handle integers that cannot be exactly
+represented as IEEE 754 double precision floats: integers are written as
+is, regardless of their magnitude, and it is the responsibility of the
+application to avoid them if the consumers of the canonical output are
+limited to double precision numbers. Non-finite floats cannot be
+represented in JSON. Duplicate object member names are not detected.
+Sorting members requires processing the whole object before writing it.
+Object member names that are not atoms, <code class="docutils literal notranslate"><span class="pre">chars(Chars)</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code> terms and terms that cannot be represented in JSON
+result in a <code class="docutils literal notranslate"><span class="pre">domain_error(json_term,</span> <span class="pre">Term)</span></code> error.</p>
+<p>Some backends normalize atoms containing certain characters (e.g. U+FB33
+in XVM); if the normalization is a concern, use <code class="docutils literal notranslate"><span class="pre">chars(Chars)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code> text representations and the <code class="docutils literal notranslate"><span class="pre">chars(Variable)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">codes(Variable)</span></code> sinks.</p>
 </section>
 <section id="decoding">
 <h2>Decoding<a class="headerlink" href="#decoding" title="Link to this heading"></a></h2>

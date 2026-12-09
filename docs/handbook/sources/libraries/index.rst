@@ -292,6 +292,7 @@ directory in the ``NOTES.md`` file.
    random_forest_classifier
    random_forest_regression
    random_projection
+   rank_centrality
    ranked_pairs
    ranking_protocols
    rdf
@@ -303,7 +304,6 @@ directory in the ``NOTES.md`` file.
    rdf_store
    rdf_syntax
    rdf_tests
-   rank_centrality
    rdf_xml
    reader
    recommender_protocols

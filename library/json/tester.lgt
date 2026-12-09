@@ -19,11 +19,29 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- initialization((
-	set_logtalk_flag(report, warnings),
-	logtalk_load(reader(loader)),
-	logtalk_load([json_protocol, json], [source_data(on), debug(on)]),
-	logtalk_load(lgtunit(loader)),
-	logtalk_load(tests, [hook(lgtunit)]),
-	tests::run
-)).
+:- if(\+ current_logtalk_flag(unicode, unsupported)).
+
+	:- initialization((
+		set_logtalk_flag(report, warnings),
+		logtalk_load(reader(loader)),
+		logtalk_load([json_protocol, json], [source_data(on), debug(on)]),
+		logtalk_load(lgtunit(loader)),
+		logtalk_load([tests, tests_unicode], [hook(lgtunit)]),
+		lgtunit::run_test_sets([
+			tests,
+			tests_unicode
+		])
+	)).
+
+:- else.
+
+	:- initialization((
+		set_logtalk_flag(report, warnings),
+		logtalk_load(reader(loader)),
+		logtalk_load([json_protocol, json], [source_data(on), debug(on)]),
+		logtalk_load(lgtunit(loader)),
+		logtalk_load(tests, [hook(lgtunit)]),
+		tests::run
+	)).
+
+:- endif.

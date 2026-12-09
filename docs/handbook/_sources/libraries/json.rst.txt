@@ -9,6 +9,11 @@ in the JSON format based on the specification and standard found at:
 - https://www.rfc-editor.org/rfc/rfc8259
 - https://ecma-international.org/publications-and-standards/standards/ecma-404/
 
+It also supports generating canonical JSON as specified in the JSON
+Canonicalization Scheme (JCS):
+
+- https://www.rfc-editor.org/rfc/rfc8785
+
 It includes parametric objects whose parameters allow selecting the
 representation for parsed JSON objects (``curly`` or ``list``), JSON
 text strings (``atom``, ``chars``, or ``codes``) and JSON pairs
@@ -38,6 +43,11 @@ To test this library, load its ``tester.lgt`` file:
 ::
 
    | ?- logtalk_load(json(tester)).
+
+The tests of the canonical generation of non-ASCII text are in the
+``tests_unicode.lgt`` file, which is only loaded when the backend
+supports Unicode (supplementary plane characters are only tested when
+the backend provides full Unicode support).
 
 Some of the sample JSON test files are based on examples published at:
 
@@ -207,6 +217,61 @@ corresponds to the JSON syntax in Prolog and produces the corresponding
 JSON output in the format specified in the first argument:
 (``codes(Variable)``, ``stream(Stream)``, ``file(File)``,
 ``chars(Variable)`` or ``atom(Variable)``).
+
+Canonical encoding
+------------------
+
+The ``generate_canonical/2`` predicate generates JSON using the JSON
+Canonicalization Scheme (JCS) specified in RFC 8785, which is useful for
+hashing and signing JSON data. It supports the same sink arguments as
+``generate/2`` (``codes(Variable)``, ``stream(Stream)``, ``file(File)``,
+``chars(Variable)`` and ``atom(Variable)``) and the term representations
+of the parametric objects. For example:
+
+::
+
+   | ?- json::generate_canonical(atom(Encoding), {numbers-[333333333.33333329, 1.0e30, 4.50, 2.0e-3, 1.0e-27], string-'a/b', literals-[@null, @true, @false]}).
+   Encoding = '{"literals":[null,true,false],"numbers":[333333333.3333333,1e+30,4.5,0.002,1e-27],"string":"a/b"}'
+   yes
+
+The generated text has no insignificant white space, object members are
+sorted by name using the UTF-16 code unit order (thus, characters above
+U+FFFF sort by their surrogate pairs, which differs from sorting by code
+point), strings are escaped minimally (only ``\b``, ``\t``, ``\n``,
+``\f``, ``\r``, ``\"``, and ``\\``, plus lowercase ``\u00xx`` escapes
+for the other control characters below U+0020; the ``/`` character and
+non-ASCII characters are written as is), and numbers are serialized as
+the ECMAScript ``Number.prototype.toString()`` method does (RFC 8785
+section 3.2.2.3). Integers are written as is. Floats are written using
+the shortest digit sequence that round-trips; integral floats are
+written without a fraction (e.g. ``1.0`` is written as ``1`` and
+``-0.0`` as ``0``), and the decimal form is used for exponents from -7
+to 20 (e.g. ``0.000001`` and ``100000000000000000000``) with the
+exponent form otherwise (e.g. ``1e-7``, ``1.5e-7``, and ``1e+21``).
+Literals ``@true``, ``@false``, and ``@null`` are written as ``true``,
+``false``, and ``null``.
+
+The shortest digit sequence is computed portably using integer
+arithmetic on the exact decimal expansion of the float and by testing
+candidates using the backend ``number_codes/2`` predicate to parse them
+back; it doesn't depend on how the backend prints floats. This requires
+that the backend reads floats correctly rounded, which is the case for
+the supported backends. Notice that, as in the case of JavaScript, the
+specification does not handle integers that cannot be exactly
+represented as IEEE 754 double precision floats: integers are written as
+is, regardless of their magnitude, and it is the responsibility of the
+application to avoid them if the consumers of the canonical output are
+limited to double precision numbers. Non-finite floats cannot be
+represented in JSON. Duplicate object member names are not detected.
+Sorting members requires processing the whole object before writing it.
+Object member names that are not atoms, ``chars(Chars)``, or
+``codes(Codes)`` terms and terms that cannot be represented in JSON
+result in a ``domain_error(json_term, Term)`` error.
+
+Some backends normalize atoms containing certain characters (e.g. U+FB33
+in XVM); if the normalization is a concern, use ``chars(Chars)`` or
+``codes(Codes)`` text representations and the ``chars(Variable)`` or
+``codes(Variable)`` sinks.
 
 Decoding
 --------

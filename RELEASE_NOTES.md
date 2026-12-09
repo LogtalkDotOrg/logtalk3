@@ -149,6 +149,10 @@ RDF 1.2 RDF/XML syntax (including triple terms, annotations, directional
 language-tagged strings, and version announcements) using a namespace-aware
 reader for the subset of XML required by RDF/XML.
 
+* ADDED: Support for generating canonical JSON as specified in RFC 8785 (JSON
+Canonicalization Scheme) to the `json` library with the new `generate_canonical/2`
+predicate.
+
 * ADDED: New `rdf_tests` library implementing a runner for the W3C RDF test
 suites driven by their manifests, bundling a pinned copy of the RDF 1.1 and
 RDF 1.2 N-Triples, N-Quads, Turtle, TriG, and RDF/XML test suites.

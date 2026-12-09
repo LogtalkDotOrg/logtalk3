@@ -19,8 +19,8 @@ JSON parser and generator.
 |    ``logtalk_load(json(loader))``
 
 | **Author:** Paulo Moura and Jacinto Dávila
-| **Version:** 1:0:1
-| **Date:** 2026-12-02
+| **Version:** 1:1:0
+| **Date:** 2026-12-09
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -35,7 +35,7 @@ JSON parser and generator.
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`json_protocol/0::generate/2`  :ref:`json_protocol/0::parse/2`  
+|     :ref:`json_protocol/0::generate/2`  :ref:`json_protocol/0::generate_canonical/2`  :ref:`json_protocol/0::parse/2`  
 
 .. contents::
    :local:
