@@ -36,7 +36,10 @@
 	:- mode(throw_json_ld_error(+atom, @term), error).
 	:- info(throw_json_ld_error/2, [
 		comment is 'Throws a ``domain_error(json_ld_Code, Culprit)`` error.',
-		argnames is ['Code', 'Culprit']
+		argnames is ['Code', 'Culprit'],
+		exceptions is [
+			'Always' - domain_error('json_ld_Code', 'Culprit')
+		]
 	]).
 
 	:- public(is_keyword/1).

@@ -59,6 +59,10 @@ Compacts an expanded document given the active context (result of processing the
 | **Mode and number of proofs:**
 |    ``compact_document(+list,+compound,+term,-term,+list)`` - ``one_or_error``
 
+| **Exceptions:**
+|    The document violates a JSON-LD 1.1 compaction rule (e.g. ``compaction_to_list_of_lists`` or ``iri_confused_with_prefix``) or the context violates a context processing rule:
+|        ``domain_error(json_ld_Code,Culprit)``
+
 
 ------------
 
@@ -77,6 +81,10 @@ Compaction algorithm. The arguments are the compaction context ``compaction_cont
 |    ``compact_element(CompactionContext,Property,Element,Result,Options)``
 | **Mode and number of proofs:**
 |    ``compact_element(+compound,+term,+term,-term,+list)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The element violates a JSON-LD 1.1 compaction rule (e.g. ``compaction_to_list_of_lists`` or ``iri_confused_with_prefix``) or a scoped context violates a context processing rule:
+|        ``domain_error(json_ld_Code,Culprit)``
 
 
 ------------

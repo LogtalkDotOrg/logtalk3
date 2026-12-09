@@ -597,6 +597,15 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">compact_document(+list,+compound,+term,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The document violates a JSON-LD 1.1 compaction rule (e.g. <code class="docutils literal notranslate"><span class="pre">compaction_to_list_of_lists</span></code> or <code class="docutils literal notranslate"><span class="pre">iri_confused_with_prefix</span></code>) or the context violates a context processing rule:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="compact-element-5">
@@ -616,6 +625,15 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">compact_element(+compound,+term,+term,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The element violates a JSON-LD 1.1 compaction rule (e.g. <code class="docutils literal notranslate"><span class="pre">compaction_to_list_of_lists</span></code> or <code class="docutils literal notranslate"><span class="pre">iri_confused_with_prefix</span></code>) or a scoped context violates a context processing rule:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />

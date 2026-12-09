@@ -52,14 +52,20 @@
 	:- mode(compact_document(+list, +compound, +term, -term, +list), one_or_error).
 	:- info(compact_document/5, [
 		comment is 'Compacts an expanded document given the active context (result of processing the compaction context), the original context value (``none`` if the result must not include a context), and the options.',
-		argnames is ['Expanded', 'Active', 'Context', 'Compacted', 'Options']
+		argnames is ['Expanded', 'Active', 'Context', 'Compacted', 'Options'],
+		exceptions is [
+			'The document violates a JSON-LD 1.1 compaction rule (e.g. ``compaction_to_list_of_lists`` or ``iri_confused_with_prefix``) or the context violates a context processing rule' - domain_error('json_ld_Code', 'Culprit')
+		]
 	]).
 
 	:- public(compact_element/5).
 	:- mode(compact_element(+compound, +term, +term, -term, +list), one_or_error).
 	:- info(compact_element/5, [
 		comment is 'Compaction algorithm. The arguments are the compaction context ``compaction_context(Active, Inverse)``, the active property, the expanded element, the compacted result, and the options.',
-		argnames is ['CompactionContext', 'Property', 'Element', 'Result', 'Options']
+		argnames is ['CompactionContext', 'Property', 'Element', 'Result', 'Options'],
+		exceptions is [
+			'The element violates a JSON-LD 1.1 compaction rule (e.g. ``compaction_to_list_of_lists`` or ``iri_confused_with_prefix``) or a scoped context violates a context processing rule' - domain_error('json_ld_Code', 'Culprit')
+		]
 	]).
 
 	:- public(make_compaction_context/2).

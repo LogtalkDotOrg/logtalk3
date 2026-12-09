@@ -58,6 +58,12 @@ Converts a term in the selected representation to the canonical representation.
 | **Mode and number of proofs:**
 |    ``to_canonical_form(+term,-term)`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``Term`` is a variable or contains a variable:
+|        ``instantiation_error``
+|    ``Term`` is not a valid term in the selected representation:
+|        ``domain_error(json_term,Term)``
+
 
 ------------
 

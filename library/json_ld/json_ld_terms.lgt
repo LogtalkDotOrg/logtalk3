@@ -41,7 +41,11 @@
 	:- mode(to_canonical_form(+term, -term), one_or_error).
 	:- info(to_canonical_form/2, [
 		comment is 'Converts a term in the selected representation to the canonical representation.',
-		argnames is ['Term', 'Canonical']
+		argnames is ['Term', 'Canonical'],
+		exceptions is [
+			'``Term`` is a variable or contains a variable' - instantiation_error,
+			'``Term`` is not a valid term in the selected representation' - domain_error(json_term, 'Term')
+		]
 	]).
 
 	:- public(from_canonical_form/2).

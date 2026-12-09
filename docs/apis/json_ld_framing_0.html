@@ -595,6 +595,23 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">frame_document(+term,+term,+term,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The frame is not a valid frame:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_frame,Frame)</span></code></div>
+</div>
+<div class="line">A framing flag has an invalid value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_embed_value,Value)</span></code></div>
+</div>
+<div class="line">The document or a context violates a JSON-LD 1.1 context processing, expansion, or compaction rule:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+</div>
+</div>
+</div>
 </section>
 </section>
 <hr class="docutils" />

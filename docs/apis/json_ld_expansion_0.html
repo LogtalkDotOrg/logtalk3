@@ -593,6 +593,19 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">expand_document(+term,+term,-list,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The document or a context violates a JSON-LD 1.1 context processing or expansion rule (e.g. <code class="docutils literal notranslate"><span class="pre">invalid_term_definition</span></code> or <code class="docutils literal notranslate"><span class="pre">invalid_value_object</span></code>):</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+</div>
+<div class="line">A remote context cannot be loaded:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_remote_context_failed,URL)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="expand-element-7">
@@ -612,6 +625,19 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">expand_element(+compound,+term,+term,+term,+atom,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The element or a context violates a JSON-LD 1.1 context processing or expansion rule (e.g. <code class="docutils literal notranslate"><span class="pre">invalid_term_definition</span></code> or <code class="docutils literal notranslate"><span class="pre">invalid_value_object</span></code>):</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+</div>
+<div class="line">A remote context cannot be loaded:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_remote_context_failed,URL)</span></code></div>
+</div>
 </div>
 </div>
 </section>

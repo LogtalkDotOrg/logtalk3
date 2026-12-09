@@ -48,14 +48,22 @@
 	:- mode(expand_document(+term, +term, -list, +list), one_or_error).
 	:- info(expand_document/4, [
 		comment is 'Expands a document given its base IRI (``none`` if there is none) and the processing options.',
-		argnames is ['Document', 'Base', 'Expanded', 'Options']
+		argnames is ['Document', 'Base', 'Expanded', 'Options'],
+		exceptions is [
+			'The document or a context violates a JSON-LD 1.1 context processing or expansion rule (e.g. ``invalid_term_definition`` or ``invalid_value_object``)' - domain_error('json_ld_Code', 'Culprit'),
+			'A remote context cannot be loaded' - domain_error(json_ld_loading_remote_context_failed, 'URL')
+		]
 	]).
 
 	:- public(expand_element/7).
 	:- mode(expand_element(+compound, +term, +term, +term, +atom, -term, +list), one_or_error).
 	:- info(expand_element/7, [
 		comment is 'Expansion algorithm. The arguments are the active context, the active property, the element, the base URL, the from map flag, the result (``json_literal(null)`` if the element is dropped), and the options.',
-		argnames is ['Active', 'Property', 'Element', 'Base', 'FromMap', 'Result', 'Options']
+		argnames is ['Active', 'Property', 'Element', 'Base', 'FromMap', 'Result', 'Options'],
+		exceptions is [
+			'The element or a context violates a JSON-LD 1.1 context processing or expansion rule (e.g. ``invalid_term_definition`` or ``invalid_value_object``)' - domain_error('json_ld_Code', 'Culprit'),
+			'A remote context cannot be loaded' - domain_error(json_ld_loading_remote_context_failed, 'URL')
+		]
 	]).
 
 	expand_document(Input, Base, Expanded, Options) :-

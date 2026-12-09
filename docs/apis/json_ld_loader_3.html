@@ -597,6 +597,23 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">load_document(+term,+atom,-term,-list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">URL</span></code> is not a valid URL:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_url,URL)</span></code></div>
+</div>
+<div class="line">The document cannot be loaded or is not usable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_document_failed,URL)</span></code></div>
+</div>
+<div class="line">The response has more than one context link:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_multiple_context_link_headers,URL)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="load-4">
@@ -616,6 +633,23 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">load(+term,+atom,-term,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">URL</span></code> is not a valid URL:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_url,URL)</span></code></div>
+</div>
+<div class="line">The document cannot be loaded or is not usable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_document_failed,URL)</span></code></div>
+</div>
+<div class="line">The response has more than one context link:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_multiple_context_link_headers,URL)</span></code></div>
+</div>
 </div>
 </div>
 </section>

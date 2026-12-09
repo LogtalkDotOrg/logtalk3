@@ -55,6 +55,10 @@ Generates a node map from an expanded document.
 | **Mode and number of proofs:**
 |    ``generate_node_map(+list,-compound)`` - ``one_or_error``
 
+| **Exceptions:**
+|    Two node objects with the same identifier have different ``@index`` values:
+|        ``domain_error(json_ld_conflicting_indexes,Culprit)``
+
 
 ------------
 
@@ -92,6 +96,10 @@ Flattens an expanded document.
 |    ``flatten_expanded(Expanded,Flattened)``
 | **Mode and number of proofs:**
 |    ``flatten_expanded(+list,-list)`` - ``one_or_error``
+
+| **Exceptions:**
+|    Two node objects with the same identifier have different ``@index`` values:
+|        ``domain_error(json_ld_conflicting_indexes,Culprit)``
 
 
 ------------

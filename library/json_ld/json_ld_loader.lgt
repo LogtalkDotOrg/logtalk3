@@ -65,14 +65,24 @@
 	:- mode(load_document(+term, +atom, -term, -list(compound)), one_or_error).
 	:- info(load_document/4, [
 		comment is 'Loads a remote document given a loader (``default`` or an object implementing a ``load/3`` or a ``load/2`` predicate that takes a URL and returns a parsed document in the representation of the ``json_ld`` object plus, in the case of ``load/3``, a list of metadata terms) and its URL. Returns the document in the canonical representation and the metadata: ``document_url(URL)`` (the final URL after redirects), ``content_type(MediaType)``, and ``context_url(URL)`` (a context linked using an HTTP ``Link`` header).',
-		argnames is ['Loader', 'URL', 'Document', 'Metadata']
+		argnames is ['Loader', 'URL', 'Document', 'Metadata'],
+		exceptions is [
+			'``URL`` is not a valid URL' - domain_error(json_ld_url, 'URL'),
+			'The document cannot be loaded or is not usable' - domain_error(json_ld_loading_document_failed, 'URL'),
+			'The response has more than one context link' - domain_error(json_ld_multiple_context_link_headers, 'URL')
+		]
 	]).
 
 	:- public(load/4).
 	:- mode(load(+term, +atom, -term, -atom), one_or_error).
 	:- info(load/4, [
 		comment is 'Loads a document given a loader and its URL. Returns the document in the canonical representation and its final URL.',
-		argnames is ['Loader', 'URL', 'Document', 'DocumentURL']
+		argnames is ['Loader', 'URL', 'Document', 'DocumentURL'],
+		exceptions is [
+			'``URL`` is not a valid URL' - domain_error(json_ld_url, 'URL'),
+			'The document cannot be loaded or is not usable' - domain_error(json_ld_loading_document_failed, 'URL'),
+			'The response has more than one context link' - domain_error(json_ld_multiple_context_link_headers, 'URL')
+		]
 	]).
 
 	load(Loader, URL, Document, DocumentURL) :-

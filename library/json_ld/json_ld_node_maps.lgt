@@ -45,7 +45,10 @@
 	:- mode(generate_node_map(+list, -compound), one_or_error).
 	:- info(generate_node_map/2, [
 		comment is 'Generates a node map from an expanded document.',
-		argnames is ['Expanded', 'NodeMap']
+		argnames is ['Expanded', 'NodeMap'],
+		exceptions is [
+			'Two node objects with the same identifier have different ``@index`` values' - domain_error(json_ld_conflicting_indexes, 'Culprit')
+		]
 	]).
 
 	:- public(flatten_node_map/2).
@@ -59,7 +62,10 @@
 	:- mode(flatten_expanded(+list, -list), one_or_error).
 	:- info(flatten_expanded/2, [
 		comment is 'Flattens an expanded document.',
-		argnames is ['Expanded', 'Flattened']
+		argnames is ['Expanded', 'Flattened'],
+		exceptions is [
+			'Two node objects with the same identifier have different ``@index`` values' - domain_error(json_ld_conflicting_indexes, 'Culprit')
+		]
 	]).
 
 	:- public(graph_nodes/3).

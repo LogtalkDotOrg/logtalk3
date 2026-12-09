@@ -64,6 +64,14 @@ Loads a remote document given a loader (``default`` or an object implementing a 
 | **Mode and number of proofs:**
 |    ``load_document(+term,+atom,-term,-list(compound))`` - ``one_or_error``
 
+| **Exceptions:**
+|    ``URL`` is not a valid URL:
+|        ``domain_error(json_ld_url,URL)``
+|    The document cannot be loaded or is not usable:
+|        ``domain_error(json_ld_loading_document_failed,URL)``
+|    The response has more than one context link:
+|        ``domain_error(json_ld_multiple_context_link_headers,URL)``
+
 
 ------------
 
@@ -82,6 +90,14 @@ Loads a document given a loader and its URL. Returns the document in the canonic
 |    ``load(Loader,URL,Document,DocumentURL)``
 | **Mode and number of proofs:**
 |    ``load(+term,+atom,-term,-atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``URL`` is not a valid URL:
+|        ``domain_error(json_ld_url,URL)``
+|    The document cannot be loaded or is not usable:
+|        ``domain_error(json_ld_loading_document_failed,URL)``
+|    The response has more than one context link:
+|        ``domain_error(json_ld_multiple_context_link_headers,URL)``
 
 
 ------------

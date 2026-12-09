@@ -50,7 +50,12 @@
 	:- mode(frame_document(+term, +term, +term, -term, +list), one_or_error).
 	:- info(frame_document/5, [
 		comment is 'Frames a document (in the canonical representation) using a frame, given the base IRI and the options.',
-		argnames is ['Document', 'Frame', 'Base', 'Framed', 'Options']
+		argnames is ['Document', 'Frame', 'Base', 'Framed', 'Options'],
+		exceptions is [
+			'The frame is not a valid frame' - domain_error(json_ld_invalid_frame, 'Frame'),
+			'A framing flag has an invalid value' - domain_error(json_ld_invalid_embed_value, 'Value'),
+			'The document or a context violates a JSON-LD 1.1 context processing, expansion, or compaction rule' - domain_error('json_ld_Code', 'Culprit')
+		]
 	]).
 
 	frame_document(Input, Frame, Base, Framed, Options) :-

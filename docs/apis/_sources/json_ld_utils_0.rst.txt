@@ -54,6 +54,10 @@ Throws a ``domain_error(json_ld_Code, Culprit)`` error.
 | **Mode and number of proofs:**
 |    ``throw_json_ld_error(+atom,@term)`` - ``error``
 
+| **Exceptions:**
+|    Always:
+|        ``domain_error(json_ld_Code,Culprit)``
+
 
 ------------
 
