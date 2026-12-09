@@ -45,6 +45,9 @@ internal predicate to also expand paths that are just an environment variable.
 Library
 -------
 
+* CHANGED: The `smtp::open/8` library predicate to throw an error instead of
+simply failing when the OpenSSL executable is not found.
+
 * REMOVED: The `quote/3` public predicate from the `asp`, `linear_programming`,
 `minizinc`, `problog`, `sat`, `smt`, and `souffle` libraries (moved to the
 `process` library).

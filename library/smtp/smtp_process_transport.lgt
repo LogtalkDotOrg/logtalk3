@@ -22,9 +22,9 @@
 :- object(smtp_process_transport).
 
 	:- info([
-		version is 1:2:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-11-12,
+		date is 2026-12-09,
 		comment is 'Process-backed TLS transport support for the SMTP client.'
 	]).
 
@@ -32,7 +32,10 @@
 	:- mode(open(+atom, +integer, +atom, +atom, +atom, +atom, +list, --compound), one_or_error).
 	:- info(open/8, [
 		comment is 'Opens an implicit TLS or STARTTLS SMTP connection using OpenSSL.',
-		argnames is ['Host', 'Port', 'Security', 'Helo', 'Executable', 'ServerName', 'Options', 'Connection']
+		argnames is ['Host', 'Port', 'Security', 'Helo', 'Executable', 'ServerName', 'Options', 'Connection'],
+		exceptions is [
+			'OpenSSL executable does not exist' - existence_error(executable, 'Executable')
+		]
 	]).
 
 	:- public(streams/3).
@@ -72,7 +75,10 @@
 	]).
 
 	open(Host, Port, Security, Helo, Executable, ServerName, Options, Connection) :-
-		resolve_command_path(Executable, ExecutablePath),
+		(	resolve_command_path(Executable, ExecutablePath) ->
+			true
+		;	existence_error(executable, Executable)
+		),
 		connection_arguments(Host, Port, Security, Helo, ServerName, Options, Arguments),
 		% the type/1 option is only effective for some backends
 		process::create(ExecutablePath, Arguments, [stdin(Output), stdout(Input), stderr(Error), process(Process), type(binary)]),
