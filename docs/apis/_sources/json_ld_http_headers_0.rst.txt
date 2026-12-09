@@ -1,0 +1,97 @@
+.. index:: single: json_ld_http_headers
+.. _json_ld_http_headers/0:
+
+.. rst-class:: right
+
+**object**
+
+``json_ld_http_headers``
+========================
+
+Internal parsing of HTTP response headers and selection of the JSON-LD document to use for a remote document response. Not part of the public API of the ``json_ld`` library.
+
+| **Availability:** 
+|    ``logtalk_load(json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-09
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`json_ld_utils <json_ld_utils/0>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: parse_response_headers/3
+.. _json_ld_http_headers/0::parse_response_headers/3:
+
+``parse_response_headers/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parses the headers of the last response in a header dump (a redirect sequence has one response per block), given as a list of codes. Returns the media type of the ``Content-Type`` header (lowercase, without parameters, or ``none`` when there is no such header) and the list of the links in all the ``Link`` headers as ``link(URL, Parameters)`` terms where ``Parameters`` is a list of ``Name-Value`` pairs with lowercase atom names.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_response_headers(Codes,ContentType,Links)``
+| **Mode and number of proofs:**
+|    ``parse_response_headers(+list(integer),-atom,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: select_document/4
+.. _json_ld_http_headers/0::select_document/4:
+
+``select_document/4``
+^^^^^^^^^^^^^^^^^^^^^
+
+Selects how to use a remote document response given its media type, its links, and the URL of the response. The action is ``use_document(ContextURL)`` for responses with a JSON media type (the context URL is ``none`` unless the response is not an ``application/ld+json`` response and has a link with the ``http://www.w3.org/ns/json-ld#context`` relation) or ``fetch(URL)`` for responses with other media types that have an alternate ``application/ld+json`` link. Fails if the response cannot be used.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``select_document(ContentType,Links,DocumentURL,Action)``
+| **Mode and number of proofs:**
+|    ``select_document(+atom,+list(compound),+atom,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The response has more than one context link:
+|        ``domain_error(json_ld_multiple_context_link_headers,DocumentURL)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

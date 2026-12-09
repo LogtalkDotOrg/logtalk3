@@ -1,0 +1,285 @@
+.. index:: single: json_ld_contexts
+.. _json_ld_contexts/0:
+
+.. rst-class:: right
+
+**object**
+
+``json_ld_contexts``
+====================
+
+Internal JSON-LD 1.1 context processing, term definition creation, and IRI expansion algorithms. Active contexts are ``active_context(Base, OriginalBase, Vocab, Language, Direction, Definitions, Previous)`` terms where ``Definitions`` is a list of ``Term-term_definition(Pairs)`` pairs. Not part of the public API of the ``json_ld`` library.
+
+| **Availability:** 
+|    ``logtalk_load(json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-08
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`json_ld_utils <json_ld_utils/0>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: initial_context/2
+.. _json_ld_contexts/0::initial_context/2:
+
+``initial_context/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Creates an initial active context for a base IRI (``none`` if there is no base IRI).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``initial_context(Base,Context)``
+| **Mode and number of proofs:**
+|    ``initial_context(+term,-compound)`` - ``one``
+
+
+------------
+
+.. index:: process_context/9
+.. _json_ld_contexts/0::process_context/9:
+
+``process_context/9``
+^^^^^^^^^^^^^^^^^^^^^
+
+Context processing algorithm. The arguments are the active context, the local context, the base URL, the list of remote contexts, the override protected flag, the propagate flag, the validate scoped context flag, the processing options, and the resulting active context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``process_context(Active,Local,Base,Remotes,Override,Propagate,Validate,New,Options)``
+| **Mode and number of proofs:**
+|    ``process_context(+compound,+term,+term,+list,+atom,+atom,+atom,-compound,+list)`` - ``one``
+
+
+------------
+
+.. index:: expand_iri/5
+.. _json_ld_contexts/0::expand_iri/5:
+
+``expand_iri/5``
+^^^^^^^^^^^^^^^^
+
+IRI expansion algorithm without a local context. The arguments are the active context, the value, the document relative flag, the vocab flag, and the expanded IRI (``json_literal(null)`` if there is none).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``expand_iri(Active,Value,DocumentRelative,Vocab,IRI)``
+| **Mode and number of proofs:**
+|    ``expand_iri(+compound,+term,+atom,+atom,-term)`` - ``one``
+
+
+------------
+
+.. index:: lookup_term_definition/3
+.. _json_ld_contexts/0::lookup_term_definition/3:
+
+``lookup_term_definition/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the term definition of a term in an active context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lookup_term_definition(Active,Term,Definition)``
+| **Mode and number of proofs:**
+|    ``lookup_term_definition(+compound,+atom,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: term_definition_field/3
+.. _json_ld_contexts/0::term_definition_field/3:
+
+``term_definition_field/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Gets a field of a term definition. Optional fields (``language``, ``direction``, ``index``, ``nest``, and ``context``) fail when absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``term_definition_field(Field,Definition,Value)``
+| **Mode and number of proofs:**
+|    ``term_definition_field(+atom,+compound,-term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: context_vocabulary/2
+.. _json_ld_contexts/0::context_vocabulary/2:
+
+``context_vocabulary/2``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the vocabulary mapping of an active context (``none`` if there is none).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``context_vocabulary(Context,Vocab)``
+| **Mode and number of proofs:**
+|    ``context_vocabulary(+compound,-term)`` - ``one``
+
+
+------------
+
+.. index:: context_base/2
+.. _json_ld_contexts/0::context_base/2:
+
+``context_base/2``
+^^^^^^^^^^^^^^^^^^
+
+Returns the base IRI of an active context (``none`` if there is none).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``context_base(Context,Base)``
+| **Mode and number of proofs:**
+|    ``context_base(+compound,-term)`` - ``one``
+
+
+------------
+
+.. index:: context_default_language/2
+.. _json_ld_contexts/0::context_default_language/2:
+
+``context_default_language/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the default language of an active context (``none`` if there is none).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``context_default_language(Context,Language)``
+| **Mode and number of proofs:**
+|    ``context_default_language(+compound,-term)`` - ``one``
+
+
+------------
+
+.. index:: context_default_direction/2
+.. _json_ld_contexts/0::context_default_direction/2:
+
+``context_default_direction/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the default base direction of an active context (``none`` if there is none).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``context_default_direction(Context,Direction)``
+| **Mode and number of proofs:**
+|    ``context_default_direction(+compound,-term)`` - ``one``
+
+
+------------
+
+.. index:: context_term_definitions/2
+.. _json_ld_contexts/0::context_term_definitions/2:
+
+``context_term_definitions/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the term definitions of an active context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``context_term_definitions(Context,Definitions)``
+| **Mode and number of proofs:**
+|    ``context_term_definitions(+compound,-list)`` - ``one``
+
+
+------------
+
+.. index:: context_previous/2
+.. _json_ld_contexts/0::context_previous/2:
+
+``context_previous/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the previous context of an active context (``none`` if there is none).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``context_previous(Context,Previous)``
+| **Mode and number of proofs:**
+|    ``context_previous(+compound,-term)`` - ``one``
+
+
+------------
+
+.. index:: set_context_previous/3
+.. _json_ld_contexts/0::set_context_previous/3:
+
+``set_context_previous/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Sets the previous context of an active context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``set_context_previous(Context0,Previous,Context)``
+| **Mode and number of proofs:**
+|    ``set_context_previous(+compound,+term,-compound)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

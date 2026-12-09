@@ -1,0 +1,155 @@
+.. index:: single: json_ld_compaction
+.. _json_ld_compaction/0:
+
+.. rst-class:: right
+
+**object**
+
+``json_ld_compaction``
+======================
+
+Internal JSON-LD 1.1 compaction algorithms: inverse context creation, term selection, IRI compaction, value compaction, and the compaction algorithm. Compaction contexts are ``compaction_context(Active, Inverse)`` terms. Not part of the public API of the ``json_ld`` library.
+
+| **Availability:** 
+|    ``logtalk_load(json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-08
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`json_ld_contexts <json_ld_contexts/0>`
+|    :ref:`json_ld_utils <json_ld_utils/0>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: compact_document/5
+.. _json_ld_compaction/0::compact_document/5:
+
+``compact_document/5``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Compacts an expanded document given the active context (result of processing the compaction context), the original context value (``none`` if the result must not include a context), and the options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``compact_document(Expanded,Active,Context,Compacted,Options)``
+| **Mode and number of proofs:**
+|    ``compact_document(+list,+compound,+term,-term,+list)`` - ``one_or_error``
+
+
+------------
+
+.. index:: compact_element/5
+.. _json_ld_compaction/0::compact_element/5:
+
+``compact_element/5``
+^^^^^^^^^^^^^^^^^^^^^
+
+Compaction algorithm. The arguments are the compaction context ``compaction_context(Active, Inverse)``, the active property, the expanded element, the compacted result, and the options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``compact_element(CompactionContext,Property,Element,Result,Options)``
+| **Mode and number of proofs:**
+|    ``compact_element(+compound,+term,+term,-term,+list)`` - ``one_or_error``
+
+
+------------
+
+.. index:: make_compaction_context/2
+.. _json_ld_compaction/0::make_compaction_context/2:
+
+``make_compaction_context/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Creates a compaction context from an active context by building its inverse context.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``make_compaction_context(Active,CompactionContext)``
+| **Mode and number of proofs:**
+|    ``make_compaction_context(+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: compact_iri/7
+.. _json_ld_compaction/0::compact_iri/7:
+
+``compact_iri/7``
+^^^^^^^^^^^^^^^^^
+
+IRI compaction algorithm. The arguments are the compaction context, the IRI, the value (``none`` if there is none), the vocab flag, the reverse flag, the compacted IRI, and the options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``compact_iri(CompactionContext,IRI,Value,Vocab,Reverse,Compacted,Options)``
+| **Mode and number of proofs:**
+|    ``compact_iri(+compound,+term,+term,+atom,+atom,-term,+list)`` - ``one``
+
+
+------------
+
+.. index:: compact_value/5
+.. _json_ld_compaction/0::compact_value/5:
+
+``compact_value/5``
+^^^^^^^^^^^^^^^^^^^
+
+Value compaction algorithm. The arguments are the compaction context, the active property, the value, the compacted value, and the options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``compact_value(CompactionContext,Property,Value,Compacted,Options)``
+| **Mode and number of proofs:**
+|    ``compact_value(+compound,+term,+term,-term,+list)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

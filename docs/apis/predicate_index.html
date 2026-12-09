@@ -159,6 +159,7 @@
 <li><a class="reference internal" href="#append-2"><code class="docutils literal notranslate"><span class="pre">append/2</span></code></a></li>
 <li><a class="reference internal" href="#append-3"><code class="docutils literal notranslate"><span class="pre">append/3</span></code></a></li>
 <li><a class="reference internal" href="#append-4"><code class="docutils literal notranslate"><span class="pre">append/4</span></code></a></li>
+<li><a class="reference internal" href="#append-missing-values-3"><code class="docutils literal notranslate"><span class="pre">append_missing_values/3</span></code></a></li>
 <li><a class="reference internal" href="#apply-2"><code class="docutils literal notranslate"><span class="pre">apply/2</span></code></a></li>
 <li><a class="reference internal" href="#apply-3"><code class="docutils literal notranslate"><span class="pre">apply/3</span></code></a></li>
 <li><a class="reference internal" href="#apply-4"><code class="docutils literal notranslate"><span class="pre">apply/4</span></code></a></li>
@@ -519,6 +520,10 @@
 <li><a class="reference internal" href="#commonality-table-3"><code class="docutils literal notranslate"><span class="pre">commonality_table/3</span></code></a></li>
 <li><a class="reference internal" href="#compact-3"><code class="docutils literal notranslate"><span class="pre">compact/3</span></code></a></li>
 <li><a class="reference internal" href="#compact-4"><code class="docutils literal notranslate"><span class="pre">compact/4</span></code></a></li>
+<li><a class="reference internal" href="#compact-document-5"><code class="docutils literal notranslate"><span class="pre">compact_document/5</span></code></a></li>
+<li><a class="reference internal" href="#compact-element-5"><code class="docutils literal notranslate"><span class="pre">compact_element/5</span></code></a></li>
+<li><a class="reference internal" href="#compact-iri-7"><code class="docutils literal notranslate"><span class="pre">compact_iri/7</span></code></a></li>
+<li><a class="reference internal" href="#compact-value-5"><code class="docutils literal notranslate"><span class="pre">compact_value/5</span></code></a></li>
 <li><a class="reference internal" href="#company-2"><code class="docutils literal notranslate"><span class="pre">company/2</span></code></a></li>
 <li><a class="reference internal" href="#compare-5"><code class="docutils literal notranslate"><span class="pre">compare/5</span></code></a></li>
 <li><a class="reference internal" href="#compare-date-time-3"><code class="docutils literal notranslate"><span class="pre">compare_date_time/3</span></code></a></li>
@@ -557,6 +562,12 @@
 <li><a class="reference internal" href="#container-membership-property-2"><code class="docutils literal notranslate"><span class="pre">container_membership_property/2</span></code></a></li>
 <li><a class="reference internal" href="#contains-1"><code class="docutils literal notranslate"><span class="pre">contains/1</span></code></a></li>
 <li><a class="reference internal" href="#contains-2"><code class="docutils literal notranslate"><span class="pre">contains/2</span></code></a></li>
+<li><a class="reference internal" href="#context-base-2"><code class="docutils literal notranslate"><span class="pre">context_base/2</span></code></a></li>
+<li><a class="reference internal" href="#context-default-direction-2"><code class="docutils literal notranslate"><span class="pre">context_default_direction/2</span></code></a></li>
+<li><a class="reference internal" href="#context-default-language-2"><code class="docutils literal notranslate"><span class="pre">context_default_language/2</span></code></a></li>
+<li><a class="reference internal" href="#context-previous-2"><code class="docutils literal notranslate"><span class="pre">context_previous/2</span></code></a></li>
+<li><a class="reference internal" href="#context-term-definitions-2"><code class="docutils literal notranslate"><span class="pre">context_term_definitions/2</span></code></a></li>
+<li><a class="reference internal" href="#context-vocabulary-2"><code class="docutils literal notranslate"><span class="pre">context_vocabulary/2</span></code></a></li>
 <li><a class="reference internal" href="#contextual-discount-3"><code class="docutils literal notranslate"><span class="pre">contextual_discount/3</span></code></a></li>
 <li><a class="reference internal" href="#contextual-discount-4"><code class="docutils literal notranslate"><span class="pre">contextual_discount/4</span></code></a></li>
 <li><a class="reference internal" href="#contradiction-2"><code class="docutils literal notranslate"><span class="pre">contradiction/2</span></code></a></li>
@@ -755,6 +766,8 @@
 <li><a class="reference internal" href="#delete-min-4"><code class="docutils literal notranslate"><span class="pre">delete_min/4</span></code></a></li>
 <li><a class="reference internal" href="#delete-object-4"><code class="docutils literal notranslate"><span class="pre">delete_object/4</span></code></a></li>
 <li><a class="reference internal" href="#delete-object-5"><code class="docutils literal notranslate"><span class="pre">delete_object/5</span></code></a></li>
+<li><a class="reference internal" href="#delete-object-entry-3"><code class="docutils literal notranslate"><span class="pre">delete_object_entry/3</span></code></a></li>
+<li><a class="reference internal" href="#delete-pair-3"><code class="docutils literal notranslate"><span class="pre">delete_pair/3</span></code></a></li>
 <li><a class="reference internal" href="#delete-prefix-3"><code class="docutils literal notranslate"><span class="pre">delete_prefix/3</span></code></a></li>
 <li><a class="reference internal" href="#delete-vertex-3"><code class="docutils literal notranslate"><span class="pre">delete_vertex/3</span></code></a></li>
 <li><a class="reference internal" href="#delete-vertices-3"><code class="docutils literal notranslate"><span class="pre">delete_vertices/3</span></code></a></li>
@@ -975,7 +988,9 @@
 <li><a class="reference internal" href="#encrypt-padded-5"><code class="docutils literal notranslate"><span class="pre">encrypt_padded/5</span></code></a></li>
 <li><a class="reference internal" href="#encrypt-prepared-block-3"><code class="docutils literal notranslate"><span class="pre">encrypt_prepared_block/3</span></code></a></li>
 <li><a class="reference internal" href="#end-0"><code class="docutils literal notranslate"><span class="pre">end/0</span></code></a></li>
+<li><a class="reference internal" href="#ends-with-general-delimiter-1"><code class="docutils literal notranslate"><span class="pre">ends_with_general_delimiter/1</span></code></a></li>
 <li><a class="reference internal" href="#ensure-2"><code class="docutils literal notranslate"><span class="pre">ensure/2</span></code></a></li>
+<li><a class="reference internal" href="#ensure-array-2"><code class="docutils literal notranslate"><span class="pre">ensure_array/2</span></code></a></li>
 <li><a class="reference internal" href="#ensure-directory-1"><code class="docutils literal notranslate"><span class="pre">ensure_directory/1</span></code></a></li>
 <li><a class="reference internal" href="#ensure-file-1"><code class="docutils literal notranslate"><span class="pre">ensure_file/1</span></code></a></li>
 <li><a class="reference internal" href="#entailment-explanations-5"><code class="docutils literal notranslate"><span class="pre">entailment_explanations/5</span></code></a></li>
@@ -1051,7 +1066,10 @@
 <li><a class="reference internal" href="#expand-2"><code class="docutils literal notranslate"><span class="pre">expand/2</span></code></a></li>
 <li><a class="reference internal" href="#expand-3"><code class="docutils literal notranslate"><span class="pre">expand/3</span></code></a></li>
 <li><a class="reference internal" href="#expand-4"><code class="docutils literal notranslate"><span class="pre">expand/4</span></code></a></li>
+<li><a class="reference internal" href="#expand-document-4"><code class="docutils literal notranslate"><span class="pre">expand_document/4</span></code></a></li>
+<li><a class="reference internal" href="#expand-element-7"><code class="docutils literal notranslate"><span class="pre">expand_element/7</span></code></a></li>
 <li><a class="reference internal" href="#expand-int-3"><code class="docutils literal notranslate"><span class="pre">expand_int/3</span></code></a></li>
+<li><a class="reference internal" href="#expand-iri-5"><code class="docutils literal notranslate"><span class="pre">expand_iri/5</span></code></a></li>
 <li><a class="reference internal" href="#expand-library-path-2"><code class="docutils literal notranslate"><span class="pre">expand_library_path/2</span></code></a></li>
 <li><a class="reference internal" href="#expected-1"><code class="docutils literal notranslate"><span class="pre">expected/1</span></code></a></li>
 <li><a class="reference internal" href="#expecteds-2"><code class="docutils literal notranslate"><span class="pre">expecteds/2</span></code></a></li>
@@ -1164,6 +1182,10 @@
 <li><a class="reference internal" href="#flat-map-2"><code class="docutils literal notranslate"><span class="pre">flat_map/2</span></code></a></li>
 <li><a class="reference internal" href="#flatten-1"><code class="docutils literal notranslate"><span class="pre">flatten/1</span></code></a></li>
 <li><a class="reference internal" href="#flatten-2"><code class="docutils literal notranslate"><span class="pre">flatten/2</span></code></a></li>
+<li><a class="reference internal" href="#flatten-3"><code class="docutils literal notranslate"><span class="pre">flatten/3</span></code></a></li>
+<li><a class="reference internal" href="#flatten-4"><code class="docutils literal notranslate"><span class="pre">flatten/4</span></code></a></li>
+<li><a class="reference internal" href="#flatten-expanded-2"><code class="docutils literal notranslate"><span class="pre">flatten_expanded/2</span></code></a></li>
+<li><a class="reference internal" href="#flatten-node-map-2"><code class="docutils literal notranslate"><span class="pre">flatten_node_map/2</span></code></a></li>
 <li><a class="reference internal" href="#float-1"><code class="docutils literal notranslate"><span class="pre">float//1</span></code></a></li>
 <li><a class="reference internal" href="#flow-balances-3"><code class="docutils literal notranslate"><span class="pre">flow_balances/3</span></code></a></li>
 <li><a class="reference internal" href="#flow-cost-3"><code class="docutils literal notranslate"><span class="pre">flow_cost/3</span></code></a></li>
@@ -1214,9 +1236,11 @@
 <li><a class="reference internal" href="#fractile-3"><code class="docutils literal notranslate"><span class="pre">fractile/3</span></code></a></li>
 <li><a class="reference internal" href="#frame-2"><code class="docutils literal notranslate"><span class="pre">frame/2</span></code></a></li>
 <li><a class="reference internal" href="#frame-3"><code class="docutils literal notranslate"><span class="pre">frame/3</span></code></a></li>
+<li><a class="reference internal" href="#frame-4"><code class="docutils literal notranslate"><span class="pre">frame/4</span></code></a></li>
 <li><a class="reference internal" href="#frame-5"><code class="docutils literal notranslate"><span class="pre">frame/5</span></code></a></li>
 <li><a class="reference internal" href="#frame-body-2"><code class="docutils literal notranslate"><span class="pre">frame_body/2</span></code></a></li>
 <li><a class="reference internal" href="#frame-command-2"><code class="docutils literal notranslate"><span class="pre">frame_command/2</span></code></a></li>
+<li><a class="reference internal" href="#frame-document-5"><code class="docutils literal notranslate"><span class="pre">frame_document/5</span></code></a></li>
 <li><a class="reference internal" href="#frame-header-3"><code class="docutils literal notranslate"><span class="pre">frame_header/3</span></code></a></li>
 <li><a class="reference internal" href="#frame-headers-2"><code class="docutils literal notranslate"><span class="pre">frame_headers/2</span></code></a></li>
 <li><a class="reference internal" href="#frame-type-2"><code class="docutils literal notranslate"><span class="pre">frame_type/2</span></code></a></li>
@@ -1224,6 +1248,7 @@
 <li><a class="reference internal" href="#frequency-1"><code class="docutils literal notranslate"><span class="pre">frequency/1</span></code></a></li>
 <li><a class="reference internal" href="#frequency-distribution-2"><code class="docutils literal notranslate"><span class="pre">frequency_distribution/2</span></code></a></li>
 <li><a class="reference internal" href="#frobenius-norm-2"><code class="docutils literal notranslate"><span class="pre">frobenius_norm/2</span></code></a></li>
+<li><a class="reference internal" href="#from-canonical-form-2"><code class="docutils literal notranslate"><span class="pre">from_canonical_form/2</span></code></a></li>
 <li><a class="reference internal" href="#from-directed-graph-3"><code class="docutils literal notranslate"><span class="pre">from_directed_graph/3</span></code></a></li>
 <li><a class="reference internal" href="#from-expected-2"><code class="docutils literal notranslate"><span class="pre">from_expected/2</span></code></a></li>
 <li><a class="reference internal" href="#from-facts-2"><code class="docutils literal notranslate"><span class="pre">from_facts/2</span></code></a></li>
@@ -1275,6 +1300,7 @@
 <li><a class="reference internal" href="#generate-frames-3"><code class="docutils literal notranslate"><span class="pre">generate_frames/3</span></code></a></li>
 <li><a class="reference internal" href="#generate-headers-2"><code class="docutils literal notranslate"><span class="pre">generate_headers/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-idle-packet-4"><code class="docutils literal notranslate"><span class="pre">generate_idle_packet/4</span></code></a></li>
+<li><a class="reference internal" href="#generate-node-map-2"><code class="docutils literal notranslate"><span class="pre">generate_node_map/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-relative-2"><code class="docutils literal notranslate"><span class="pre">generate_relative/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-request-2"><code class="docutils literal notranslate"><span class="pre">generate_request/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-request-line-2"><code class="docutils literal notranslate"><span class="pre">generate_request_line/2</span></code></a></li>
@@ -1312,6 +1338,7 @@
 <li><a class="reference internal" href="#graph-header-5"><code class="docutils literal notranslate"><span class="pre">graph_header/5</span></code></a></li>
 <li><a class="reference internal" href="#graph-names-1"><code class="docutils literal notranslate"><span class="pre">graph_names/1</span></code></a></li>
 <li><a class="reference internal" href="#graph-names-2"><code class="docutils literal notranslate"><span class="pre">graph_names/2</span></code></a></li>
+<li><a class="reference internal" href="#graph-nodes-3"><code class="docutils literal notranslate"><span class="pre">graph_nodes/3</span></code></a></li>
 <li><a class="reference internal" href="#ground-1"><code class="docutils literal notranslate"><span class="pre">ground/1</span></code></a></li>
 <li><a class="reference internal" href="#ground-track-5"><code class="docutils literal notranslate"><span class="pre">ground_track/5</span></code></a></li>
 <li><a class="reference internal" href="#ground-track-6"><code class="docutils literal notranslate"><span class="pre">ground_track/6</span></code></a></li>
@@ -1349,6 +1376,7 @@
 <li><a class="reference internal" href="#has-cycle-1"><code class="docutils literal notranslate"><span class="pre">has_cycle/1</span></code></a></li>
 <li><a class="reference internal" href="#has-graph-1"><code class="docutils literal notranslate"><span class="pre">has_graph/1</span></code></a></li>
 <li><a class="reference internal" href="#has-graph-2"><code class="docutils literal notranslate"><span class="pre">has_graph/2</span></code></a></li>
+<li><a class="reference internal" href="#has-keyword-form-1"><code class="docutils literal notranslate"><span class="pre">has_keyword_form/1</span></code></a></li>
 <li><a class="reference internal" href="#has-negative-cycle-1"><code class="docutils literal notranslate"><span class="pre">has_negative_cycle/1</span></code></a></li>
 <li><a class="reference internal" href="#has-path-3"><code class="docutils literal notranslate"><span class="pre">has_path/3</span></code></a></li>
 <li><a class="reference internal" href="#hash-2"><code class="docutils literal notranslate"><span class="pre">hash/2</span></code></a></li>
@@ -1437,6 +1465,7 @@
 <li><a class="reference internal" href="#init-tails-2"><code class="docutils literal notranslate"><span class="pre">init_tails/2</span></code></a></li>
 <li><a class="reference internal" href="#initial-bearing-3"><code class="docutils literal notranslate"><span class="pre">initial_bearing/3</span></code></a></li>
 <li><a class="reference internal" href="#initial-channel-reassembly-state-1"><code class="docutils literal notranslate"><span class="pre">initial_channel_reassembly_state/1</span></code></a></li>
+<li><a class="reference internal" href="#initial-context-2"><code class="docutils literal notranslate"><span class="pre">initial_context/2</span></code></a></li>
 <li><a class="reference internal" href="#initial-point-1"><code class="docutils literal notranslate"><span class="pre">initial_point/1</span></code></a></li>
 <li><a class="reference internal" href="#initial-population-1"><code class="docutils literal notranslate"><span class="pre">initial_population/1</span></code></a></li>
 <li><a class="reference internal" href="#initial-positions-1"><code class="docutils literal notranslate"><span class="pre">initial_positions/1</span></code></a></li>
@@ -1510,15 +1539,20 @@
 <li><a class="reference internal" href="#iri-path-2"><code class="docutils literal notranslate"><span class="pre">iri_path/2</span></code></a></li>
 <li><a class="reference internal" href="#iriref-1"><code class="docutils literal notranslate"><span class="pre">iriref//1</span></code></a></li>
 <li><a class="reference internal" href="#is-absolute-file-name-1"><code class="docutils literal notranslate"><span class="pre">is_absolute_file_name/1</span></code></a></li>
+<li><a class="reference internal" href="#is-absolute-iri-1"><code class="docutils literal notranslate"><span class="pre">is_absolute_iri/1</span></code></a></li>
 <li><a class="reference internal" href="#is-acyclic-1"><code class="docutils literal notranslate"><span class="pre">is_acyclic/1</span></code></a></li>
 <li><a class="reference internal" href="#is-alpha-1"><code class="docutils literal notranslate"><span class="pre">is_alpha/1</span></code></a></li>
 <li><a class="reference internal" href="#is-alphanumeric-1"><code class="docutils literal notranslate"><span class="pre">is_alphanumeric/1</span></code></a></li>
+<li><a class="reference internal" href="#is-array-1"><code class="docutils literal notranslate"><span class="pre">is_array/1</span></code></a></li>
 <li><a class="reference internal" href="#is-ascii-1"><code class="docutils literal notranslate"><span class="pre">is_ascii/1</span></code></a></li>
+<li><a class="reference internal" href="#is-atom-prefix-2"><code class="docutils literal notranslate"><span class="pre">is_atom_prefix/2</span></code></a></li>
 <li><a class="reference internal" href="#is-batch-1"><code class="docutils literal notranslate"><span class="pre">is_batch/1</span></code></a></li>
 <li><a class="reference internal" href="#is-bin-digit-1"><code class="docutils literal notranslate"><span class="pre">is_bin_digit/1</span></code></a></li>
 <li><a class="reference internal" href="#is-bipartite-1"><code class="docutils literal notranslate"><span class="pre">is_bipartite/1</span></code></a></li>
+<li><a class="reference internal" href="#is-blank-node-identifier-1"><code class="docutils literal notranslate"><span class="pre">is_blank_node_identifier/1</span></code></a></li>
 <li><a class="reference internal" href="#is-bnode-1"><code class="docutils literal notranslate"><span class="pre">is_bnode/1</span></code></a></li>
 <li><a class="reference internal" href="#is-body-1"><code class="docutils literal notranslate"><span class="pre">is_body/1</span></code></a></li>
+<li><a class="reference internal" href="#is-boolean-1"><code class="docutils literal notranslate"><span class="pre">is_boolean/1</span></code></a></li>
 <li><a class="reference internal" href="#is-boosted-request-1"><code class="docutils literal notranslate"><span class="pre">is_boosted_request/1</span></code></a></li>
 <li><a class="reference internal" href="#is-clockwise-polygon-1"><code class="docutils literal notranslate"><span class="pre">is_clockwise_polygon/1</span></code></a></li>
 <li><a class="reference internal" href="#is-complete-1"><code class="docutils literal notranslate"><span class="pre">is_complete/1</span></code></a></li>
@@ -1533,11 +1567,13 @@
 <li><a class="reference internal" href="#is-false-1"><code class="docutils literal notranslate"><span class="pre">is_false/1</span></code></a></li>
 <li><a class="reference internal" href="#is-fragment-request-1"><code class="docutils literal notranslate"><span class="pre">is_fragment_request/1</span></code></a></li>
 <li><a class="reference internal" href="#is-frame-1"><code class="docutils literal notranslate"><span class="pre">is_frame/1</span></code></a></li>
+<li><a class="reference internal" href="#is-framing-keyword-1"><code class="docutils literal notranslate"><span class="pre">is_framing_keyword/1</span></code></a></li>
 <li><a class="reference internal" href="#is-hex-digit-1"><code class="docutils literal notranslate"><span class="pre">is_hex_digit/1</span></code></a></li>
 <li><a class="reference internal" href="#is-history-restore-request-1"><code class="docutils literal notranslate"><span class="pre">is_history_restore_request/1</span></code></a></li>
 <li><a class="reference internal" href="#is-htmx-request-1"><code class="docutils literal notranslate"><span class="pre">is_htmx_request/1</span></code></a></li>
 <li><a class="reference internal" href="#is-invalid-0"><code class="docutils literal notranslate"><span class="pre">is_invalid/0</span></code></a></li>
 <li><a class="reference internal" href="#is-iri-1"><code class="docutils literal notranslate"><span class="pre">is_iri/1</span></code></a></li>
+<li><a class="reference internal" href="#is-keyword-1"><code class="docutils literal notranslate"><span class="pre">is_keyword/1</span></code></a></li>
 <li><a class="reference internal" href="#is-layout-1"><code class="docutils literal notranslate"><span class="pre">is_layout/1</span></code></a></li>
 <li><a class="reference internal" href="#is-letter-1"><code class="docutils literal notranslate"><span class="pre">is_letter/1</span></code></a></li>
 <li><a class="reference internal" href="#is-literal-1"><code class="docutils literal notranslate"><span class="pre">is_literal/1</span></code></a></li>
@@ -1557,9 +1593,11 @@
 <li><a class="reference internal" href="#is-quote-1"><code class="docutils literal notranslate"><span class="pre">is_quote/1</span></code></a></li>
 <li><a class="reference internal" href="#is-request-1"><code class="docutils literal notranslate"><span class="pre">is_request/1</span></code></a></li>
 <li><a class="reference internal" href="#is-response-1"><code class="docutils literal notranslate"><span class="pre">is_response/1</span></code></a></li>
+<li><a class="reference internal" href="#is-scalar-1"><code class="docutils literal notranslate"><span class="pre">is_scalar/1</span></code></a></li>
 <li><a class="reference internal" href="#is-sparse-1"><code class="docutils literal notranslate"><span class="pre">is_sparse/1</span></code></a></li>
 <li><a class="reference internal" href="#is-state-1"><code class="docutils literal notranslate"><span class="pre">is_state/1</span></code></a></li>
 <li><a class="reference internal" href="#is-stop-word-1"><code class="docutils literal notranslate"><span class="pre">is_stop_word/1</span></code></a></li>
+<li><a class="reference internal" href="#is-string-1"><code class="docutils literal notranslate"><span class="pre">is_string/1</span></code></a></li>
 <li><a class="reference internal" href="#is-subsequence-of-2"><code class="docutils literal notranslate"><span class="pre">is_subsequence_of/2</span></code></a></li>
 <li><a class="reference internal" href="#is-suffix-of-2"><code class="docutils literal notranslate"><span class="pre">is_suffix_of/2</span></code></a></li>
 <li><a class="reference internal" href="#is-term-1"><code class="docutils literal notranslate"><span class="pre">is_term/1</span></code></a></li>
@@ -1594,8 +1632,10 @@
 <li><a class="reference internal" href="#join-packet-zone-4"><code class="docutils literal notranslate"><span class="pre">join_packet_zone/4</span></code></a></li>
 <li><a class="reference internal" href="#json-array-body-2"><code class="docutils literal notranslate"><span class="pre">json_array_body/2</span></code></a></li>
 <li><a class="reference internal" href="#json-body-2"><code class="docutils literal notranslate"><span class="pre">json_body/2</span></code></a></li>
+<li><a class="reference internal" href="#json-equal-2"><code class="docutils literal notranslate"><span class="pre">json_equal/2</span></code></a></li>
 <li><a class="reference internal" href="#json-media-descriptor-2"><code class="docutils literal notranslate"><span class="pre">json_media_descriptor/2</span></code></a></li>
 <li><a class="reference internal" href="#json-media-descriptor-3"><code class="docutils literal notranslate"><span class="pre">json_media_descriptor/3</span></code></a></li>
+<li><a class="reference internal" href="#json-member-2"><code class="docutils literal notranslate"><span class="pre">json_member/2</span></code></a></li>
 <li><a class="reference internal" href="#json-object-body-2"><code class="docutils literal notranslate"><span class="pre">json_object_body/2</span></code></a></li>
 <li><a class="reference internal" href="#json-request-body-descriptor-4"><code class="docutils literal notranslate"><span class="pre">json_request_body_descriptor/4</span></code></a></li>
 <li><a class="reference internal" href="#json-request-body-descriptor-5"><code class="docutils literal notranslate"><span class="pre">json_request_body_descriptor/5</span></code></a></li>
@@ -1715,8 +1755,10 @@
 <li><a class="reference internal" href="#llen-3"><code class="docutils literal notranslate"><span class="pre">llen/3</span></code></a></li>
 <li><a class="reference internal" href="#load-1"><code class="docutils literal notranslate"><span class="pre">load/1</span></code></a></li>
 <li><a class="reference internal" href="#load-2"><code class="docutils literal notranslate"><span class="pre">load/2</span></code></a></li>
+<li><a class="reference internal" href="#load-4"><code class="docutils literal notranslate"><span class="pre">load/4</span></code></a></li>
 <li><a class="reference internal" href="#load-config-1"><code class="docutils literal notranslate"><span class="pre">load_config/1</span></code></a></li>
 <li><a class="reference internal" href="#load-coverage-config-1"><code class="docutils literal notranslate"><span class="pre">load_coverage_config/1</span></code></a></li>
+<li><a class="reference internal" href="#load-document-4"><code class="docutils literal notranslate"><span class="pre">load_document/4</span></code></a></li>
 <li><a class="reference internal" href="#load-dut1-override-1"><code class="docutils literal notranslate"><span class="pre">load_dut1_override/1</span></code></a></li>
 <li><a class="reference internal" href="#load-leap-seconds-override-1"><code class="docutils literal notranslate"><span class="pre">load_leap_seconds_override/1</span></code></a></li>
 <li><a class="reference internal" href="#load-program-1"><code class="docutils literal notranslate"><span class="pre">load_program/1</span></code></a></li>
@@ -1810,11 +1852,15 @@
 <li><a class="reference internal" href="#lookup-3"><code class="docutils literal notranslate"><span class="pre">lookup/3</span></code></a></li>
 <li><a class="reference internal" href="#lookup-4"><code class="docutils literal notranslate"><span class="pre">lookup/4</span></code></a></li>
 <li><a class="reference internal" href="#lookup-in-3"><code class="docutils literal notranslate"><span class="pre">lookup_in/3</span></code></a></li>
+<li><a class="reference internal" href="#lookup-object-value-3"><code class="docutils literal notranslate"><span class="pre">lookup_object_value/3</span></code></a></li>
+<li><a class="reference internal" href="#lookup-pair-value-3"><code class="docutils literal notranslate"><span class="pre">lookup_pair_value/3</span></code></a></li>
 <li><a class="reference internal" href="#lookup-prefix-4"><code class="docutils literal notranslate"><span class="pre">lookup_prefix/4</span></code></a></li>
+<li><a class="reference internal" href="#lookup-term-definition-3"><code class="docutils literal notranslate"><span class="pre">lookup_term_definition/3</span></code></a></li>
 <li><a class="reference internal" href="#lower-case-2"><code class="docutils literal notranslate"><span class="pre">lower_case/2</span></code></a></li>
 <li><a class="reference internal" href="#lower-triangular-part-2"><code class="docutils literal notranslate"><span class="pre">lower_triangular_part/2</span></code></a></li>
 <li><a class="reference internal" href="#lower-triangular-part-3"><code class="docutils literal notranslate"><span class="pre">lower_triangular_part/3</span></code></a></li>
 <li><a class="reference internal" href="#lower-upper-2"><code class="docutils literal notranslate"><span class="pre">lower_upper/2</span></code></a></li>
+<li><a class="reference internal" href="#lowercase-ascii-2"><code class="docutils literal notranslate"><span class="pre">lowercase_ascii/2</span></code></a></li>
 <li><a class="reference internal" href="#lpop-3"><code class="docutils literal notranslate"><span class="pre">lpop/3</span></code></a></li>
 <li><a class="reference internal" href="#lpush-4"><code class="docutils literal notranslate"><span class="pre">lpush/4</span></code></a></li>
 <li><a class="reference internal" href="#lrange-5"><code class="docutils literal notranslate"><span class="pre">lrange/5</span></code></a></li>
@@ -1825,6 +1871,7 @@
 <li><a class="reference internal" href="#magicise-4"><code class="docutils literal notranslate"><span class="pre">magicise/4</span></code></a></li>
 <li><a class="reference internal" href="#mahalanobis-distance-4"><code class="docutils literal notranslate"><span class="pre">mahalanobis_distance/4</span></code></a></li>
 <li><a class="reference internal" href="#mahalanobis-distance-5"><code class="docutils literal notranslate"><span class="pre">mahalanobis_distance/5</span></code></a></li>
+<li><a class="reference internal" href="#make-compaction-context-2"><code class="docutils literal notranslate"><span class="pre">make_compaction_context/2</span></code></a></li>
 <li><a class="reference internal" href="#make-directory-1"><code class="docutils literal notranslate"><span class="pre">make_directory/1</span></code></a></li>
 <li><a class="reference internal" href="#make-directory-path-1"><code class="docutils literal notranslate"><span class="pre">make_directory_path/1</span></code></a></li>
 <li><a class="reference internal" href="#make-set-3"><code class="docutils literal notranslate"><span class="pre">make_set/3</span></code></a></li>
@@ -2166,6 +2213,7 @@
 <li><a class="reference internal" href="#numbervars-3"><code class="docutils literal notranslate"><span class="pre">numbervars/3</span></code></a></li>
 <li><a class="reference internal" href="#nysiis-2"><code class="docutils literal notranslate"><span class="pre">nysiis/2</span></code></a></li>
 <li><a class="reference internal" href="#nysiis-match-2"><code class="docutils literal notranslate"><span class="pre">nysiis_match/2</span></code></a></li>
+<li><a class="reference internal" href="#object-keys-2"><code class="docutils literal notranslate"><span class="pre">object_keys/2</span></code></a></li>
 <li><a class="reference internal" href="#objective-2"><code class="docutils literal notranslate"><span class="pre">objective/2</span></code></a></li>
 <li><a class="reference internal" href="#objective-3"><code class="docutils literal notranslate"><span class="pre">objective/3</span></code></a></li>
 <li><a class="reference internal" href="#objective-4"><code class="docutils literal notranslate"><span class="pre">objective/4</span></code></a></li>
@@ -2314,6 +2362,7 @@
 <li><a class="reference internal" href="#parse-request-2"><code class="docutils literal notranslate"><span class="pre">parse_request/2</span></code></a></li>
 <li><a class="reference internal" href="#parse-request-line-2"><code class="docutils literal notranslate"><span class="pre">parse_request_line/2</span></code></a></li>
 <li><a class="reference internal" href="#parse-response-2"><code class="docutils literal notranslate"><span class="pre">parse_response/2</span></code></a></li>
+<li><a class="reference internal" href="#parse-response-headers-3"><code class="docutils literal notranslate"><span class="pre">parse_response_headers/3</span></code></a></li>
 <li><a class="reference internal" href="#parse-set-cookie-4"><code class="docutils literal notranslate"><span class="pre">parse_set_cookie/4</span></code></a></li>
 <li><a class="reference internal" href="#parse-status-line-2"><code class="docutils literal notranslate"><span class="pre">parse_status_line/2</span></code></a></li>
 <li><a class="reference internal" href="#parse-to-3"><code class="docutils literal notranslate"><span class="pre">parse_to/3</span></code></a></li>
@@ -2497,6 +2546,7 @@
 <li><a class="reference internal" href="#problem-response-descriptor-3"><code class="docutils literal notranslate"><span class="pre">problem_response_descriptor/3</span></code></a></li>
 <li><a class="reference internal" href="#problog-result-mass-2"><code class="docutils literal notranslate"><span class="pre">problog_result_mass/2</span></code></a></li>
 <li><a class="reference internal" href="#problog-statement-2"><code class="docutils literal notranslate"><span class="pre">problog_statement/2</span></code></a></li>
+<li><a class="reference internal" href="#process-context-9"><code class="docutils literal notranslate"><span class="pre">process_context/9</span></code></a></li>
 <li><a class="reference internal" href="#product-2"><code class="docutils literal notranslate"><span class="pre">product/2</span></code></a></li>
 <li><a class="reference internal" href="#product-3"><code class="docutils literal notranslate"><span class="pre">product/3</span></code></a></li>
 <li><a class="reference internal" href="#profile-2"><code class="docutils literal notranslate"><span class="pre">profile/2</span></code></a></li>
@@ -2723,6 +2773,7 @@
 <li><a class="reference internal" href="#relation-set-1"><code class="docutils literal notranslate"><span class="pre">relation_set/1</span></code></a></li>
 <li><a class="reference internal" href="#relative-standard-deviation-2"><code class="docutils literal notranslate"><span class="pre">relative_standard_deviation/2</span></code></a></li>
 <li><a class="reference internal" href="#relativize-3"><code class="docutils literal notranslate"><span class="pre">relativize/3</span></code></a></li>
+<li><a class="reference internal" href="#relativize-iri-3"><code class="docutils literal notranslate"><span class="pre">relativize_iri/3</span></code></a></li>
 <li><a class="reference internal" href="#release-1"><code class="docutils literal notranslate"><span class="pre">release/1</span></code></a></li>
 <li><a class="reference internal" href="#release-date-1"><code class="docutils literal notranslate"><span class="pre">release_date/1</span></code></a></li>
 <li><a class="reference internal" href="#relevance-3"><code class="docutils literal notranslate"><span class="pre">relevance/3</span></code></a></li>
@@ -2799,6 +2850,7 @@
 <li><a class="reference internal" href="#resolve-command-path-2"><code class="docutils literal notranslate"><span class="pre">resolve_command_path/2</span></code></a></li>
 <li><a class="reference internal" href="#resolve-contradiction-4"><code class="docutils literal notranslate"><span class="pre">resolve_contradiction/4</span></code></a></li>
 <li><a class="reference internal" href="#resolve-contradictions-3"><code class="docutils literal notranslate"><span class="pre">resolve_contradictions/3</span></code></a></li>
+<li><a class="reference internal" href="#resolve-iri-3"><code class="docutils literal notranslate"><span class="pre">resolve_iri/3</span></code></a></li>
 <li><a class="reference internal" href="#resource-directory-2"><code class="docutils literal notranslate"><span class="pre">resource_directory/2</span></code></a></li>
 <li><a class="reference internal" href="#resource-read-3"><code class="docutils literal notranslate"><span class="pre">resource_read/3</span></code></a></li>
 <li><a class="reference internal" href="#resource-read-round-4"><code class="docutils literal notranslate"><span class="pre">resource_read_round/4</span></code></a></li>
@@ -2943,6 +2995,7 @@
 <li><a class="reference internal" href="#segments-5"><code class="docutils literal notranslate"><span class="pre">segments/5</span></code></a></li>
 <li><a class="reference internal" href="#select-3"><code class="docutils literal notranslate"><span class="pre">select/3</span></code></a></li>
 <li><a class="reference internal" href="#select-4"><code class="docutils literal notranslate"><span class="pre">select/4</span></code></a></li>
+<li><a class="reference internal" href="#select-document-4"><code class="docutils literal notranslate"><span class="pre">select_document/4</span></code></a></li>
 <li><a class="reference internal" href="#select-key-3"><code class="docutils literal notranslate"><span class="pre">select_key/3</span></code></a></li>
 <li><a class="reference internal" href="#select-key-4"><code class="docutils literal notranslate"><span class="pre">select_key/4</span></code></a></li>
 <li><a class="reference internal" href="#select-keys-4"><code class="docutils literal notranslate"><span class="pre">select_keys/4</span></code></a></li>
@@ -3014,11 +3067,14 @@
 <li><a class="reference internal" href="#set-3"><code class="docutils literal notranslate"><span class="pre">set/3</span></code></a></li>
 <li><a class="reference internal" href="#set-4"><code class="docutils literal notranslate"><span class="pre">set/4</span></code></a></li>
 <li><a class="reference internal" href="#set-5"><code class="docutils literal notranslate"><span class="pre">set/5</span></code></a></li>
+<li><a class="reference internal" href="#set-context-previous-3"><code class="docutils literal notranslate"><span class="pre">set_context_previous/3</span></code></a></li>
 <li><a class="reference internal" href="#set-element-2"><code class="docutils literal notranslate"><span class="pre">set_element/2</span></code></a></li>
 <li><a class="reference internal" href="#set-field-2"><code class="docutils literal notranslate"><span class="pre">set_field/2</span></code></a></li>
 <li><a class="reference internal" href="#set-flag-value-2"><code class="docutils literal notranslate"><span class="pre">set_flag_value/2</span></code></a></li>
 <li><a class="reference internal" href="#set-flag-value-3"><code class="docutils literal notranslate"><span class="pre">set_flag_value/3</span></code></a></li>
 <li><a class="reference internal" href="#set-monitor-4"><code class="docutils literal notranslate"><span class="pre">set_monitor/4</span></code></a></li>
+<li><a class="reference internal" href="#set-object-value-4"><code class="docutils literal notranslate"><span class="pre">set_object_value/4</span></code></a></li>
+<li><a class="reference internal" href="#set-pair-value-4"><code class="docutils literal notranslate"><span class="pre">set_pair_value/4</span></code></a></li>
 <li><a class="reference internal" href="#set-rating-scale-3"><code class="docutils literal notranslate"><span class="pre">set_rating_scale/3</span></code></a></li>
 <li><a class="reference internal" href="#set-seed-1"><code class="docutils literal notranslate"><span class="pre">set_seed/1</span></code></a></li>
 <li><a class="reference internal" href="#set-spy-point-4"><code class="docutils literal notranslate"><span class="pre">set_spy_point/4</span></code></a></li>
@@ -3084,6 +3140,7 @@
 <li><a class="reference internal" href="#sort-2"><code class="docutils literal notranslate"><span class="pre">sort/2</span></code></a></li>
 <li><a class="reference internal" href="#sort-3"><code class="docutils literal notranslate"><span class="pre">sort/3</span></code></a></li>
 <li><a class="reference internal" href="#sort-4"><code class="docutils literal notranslate"><span class="pre">sort/4</span></code></a></li>
+<li><a class="reference internal" href="#sort-pairs-by-key-2"><code class="docutils literal notranslate"><span class="pre">sort_pairs_by_key/2</span></code></a></li>
 <li><a class="reference internal" href="#souffle-statement-2"><code class="docutils literal notranslate"><span class="pre">souffle_statement/2</span></code></a></li>
 <li><a class="reference internal" href="#soundex-2"><code class="docutils literal notranslate"><span class="pre">soundex/2</span></code></a></li>
 <li><a class="reference internal" href="#soundex-match-2"><code class="docutils literal notranslate"><span class="pre">soundex_match/2</span></code></a></li>
@@ -3096,6 +3153,7 @@
 <li><a class="reference internal" href="#split-3"><code class="docutils literal notranslate"><span class="pre">split/3</span></code></a></li>
 <li><a class="reference internal" href="#split-4"><code class="docutils literal notranslate"><span class="pre">split/4</span></code></a></li>
 <li><a class="reference internal" href="#split-aos-packet-zone-3"><code class="docutils literal notranslate"><span class="pre">split_aos_packet_zone/3</span></code></a></li>
+<li><a class="reference internal" href="#split-compact-iri-3"><code class="docutils literal notranslate"><span class="pre">split_compact_iri/3</span></code></a></li>
 <li><a class="reference internal" href="#split-packet-zone-4"><code class="docutils literal notranslate"><span class="pre">split_packet_zone/4</span></code></a></li>
 <li><a class="reference internal" href="#split-r-hat-2"><code class="docutils literal notranslate"><span class="pre">split_r_hat/2</span></code></a></li>
 <li><a class="reference internal" href="#split-r-hats-2"><code class="docutils literal notranslate"><span class="pre">split_r_hats/2</span></code></a></li>
@@ -3288,6 +3346,7 @@
 <li><a class="reference internal" href="#temporary-tls-credentials-files-3"><code class="docutils literal notranslate"><span class="pre">temporary_tls_credentials_files/3</span></code></a></li>
 <li><a class="reference internal" href="#term-2"><code class="docutils literal notranslate"><span class="pre">term/2</span></code></a></li>
 <li><a class="reference internal" href="#term-4"><code class="docutils literal notranslate"><span class="pre">term/4</span></code></a></li>
+<li><a class="reference internal" href="#term-definition-field-3"><code class="docutils literal notranslate"><span class="pre">term_definition_field/3</span></code></a></li>
 <li><a class="reference internal" href="#term-expansion-2"><code class="docutils literal notranslate"><span class="pre">term_expansion/2</span></code></a></li>
 <li><a class="reference internal" href="#term-type-2"><code class="docutils literal notranslate"><span class="pre">term_type/2</span></code></a></li>
 <li><a class="reference internal" href="#termination-3"><code class="docutils literal notranslate"><span class="pre">termination/3</span></code></a></li>
@@ -3295,6 +3354,7 @@
 <li><a class="reference internal" href="#test-1"><code class="docutils literal notranslate"><span class="pre">test/1</span></code></a></li>
 <li><a class="reference internal" href="#tests-2"><code class="docutils literal notranslate"><span class="pre">tests/2</span></code></a></li>
 <li><a class="reference internal" href="#text-body-2"><code class="docutils literal notranslate"><span class="pre">text_body/2</span></code></a></li>
+<li><a class="reference internal" href="#throw-json-ld-error-2"><code class="docutils literal notranslate"><span class="pre">throw_json_ld_error/2</span></code></a></li>
 <li><a class="reference internal" href="#time-of-day-4"><code class="docutils literal notranslate"><span class="pre">time_of_day/4</span></code></a></li>
 <li><a class="reference internal" href="#time-points-2"><code class="docutils literal notranslate"><span class="pre">time_points/2</span></code></a></li>
 <li><a class="reference internal" href="#time-stamp-1"><code class="docutils literal notranslate"><span class="pre">time_stamp/1</span></code></a></li>
@@ -3306,6 +3366,7 @@
 <li><a class="reference internal" href="#timestamp-2"><code class="docutils literal notranslate"><span class="pre">timestamp/2</span></code></a></li>
 <li><a class="reference internal" href="#timestamp-8"><code class="docutils literal notranslate"><span class="pre">timestamp/8</span></code></a></li>
 <li><a class="reference internal" href="#title-case-2"><code class="docutils literal notranslate"><span class="pre">title_case/2</span></code></a></li>
+<li><a class="reference internal" href="#to-canonical-form-2"><code class="docutils literal notranslate"><span class="pre">to_canonical_form/2</span></code></a></li>
 <li><a class="reference internal" href="#to-expected-1"><code class="docutils literal notranslate"><span class="pre">to_expected/1</span></code></a></li>
 <li><a class="reference internal" href="#to-expected-2"><code class="docutils literal notranslate"><span class="pre">to_expected/2</span></code></a></li>
 <li><a class="reference internal" href="#to-list-2"><code class="docutils literal notranslate"><span class="pre">to_list/2</span></code></a></li>
@@ -4281,6 +4342,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">append/4</span></code><a class="headerlink" href="#append-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="redis_0.html#redis-0-append-4"><span class="std std-ref">redis</span></a></p></li>
+</ul>
+</section>
+<section id="append-missing-values-3">
+<h2><code class="docutils literal notranslate"><span class="pre">append_missing_values/3</span></code><a class="headerlink" href="#append-missing-values-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-append-missing-values-3"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="apply-2">
@@ -5451,6 +5518,7 @@
 <section id="canonical-form-2">
 <h2><code class="docutils literal notranslate"><span class="pre">canonical_form/2</span></code><a class="headerlink" href="#canonical-form-2" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-canonical-form-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
 <li><p><a class="reference internal" href="rdf_canonicalization_0.html#rdf-canonicalization-0-canonical-form-2"><span class="std std-ref">rdf_canonicalization</span></a></p></li>
 </ul>
 </section>
@@ -6518,7 +6586,32 @@
 <section id="compact-4">
 <h2><code class="docutils literal notranslate"><span class="pre">compact/4</span></code><a class="headerlink" href="#compact-4" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-compact-4"><span class="std std-ref">json_ld_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="jwt_compact_0.html#jwt-compact-0-compact-4"><span class="std std-ref">jwt_compact</span></a></p></li>
+</ul>
+</section>
+<section id="compact-document-5">
+<h2><code class="docutils literal notranslate"><span class="pre">compact_document/5</span></code><a class="headerlink" href="#compact-document-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_compaction_0.html#json-ld-compaction-0-compact-document-5"><span class="std std-ref">json_ld_compaction</span></a></p></li>
+</ul>
+</section>
+<section id="compact-element-5">
+<h2><code class="docutils literal notranslate"><span class="pre">compact_element/5</span></code><a class="headerlink" href="#compact-element-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_compaction_0.html#json-ld-compaction-0-compact-element-5"><span class="std std-ref">json_ld_compaction</span></a></p></li>
+</ul>
+</section>
+<section id="compact-iri-7">
+<h2><code class="docutils literal notranslate"><span class="pre">compact_iri/7</span></code><a class="headerlink" href="#compact-iri-7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_compaction_0.html#json-ld-compaction-0-compact-iri-7"><span class="std std-ref">json_ld_compaction</span></a></p></li>
+</ul>
+</section>
+<section id="compact-value-5">
+<h2><code class="docutils literal notranslate"><span class="pre">compact_value/5</span></code><a class="headerlink" href="#compact-value-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_compaction_0.html#json-ld-compaction-0-compact-value-5"><span class="std std-ref">json_ld_compaction</span></a></p></li>
 </ul>
 </section>
 <section id="company-2">
@@ -6765,6 +6858,42 @@
 <li><p><a class="reference internal" href="interval_protocol_0.html#interval-protocol-0-contains-2"><span class="std std-ref">interval_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-contains-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="rdf_graph_protocol_0.html#rdf-graph-protocol-0-contains-2"><span class="std std-ref">rdf_graph_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="context-base-2">
+<h2><code class="docutils literal notranslate"><span class="pre">context_base/2</span></code><a class="headerlink" href="#context-base-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-context-base-2"><span class="std std-ref">json_ld_contexts</span></a></p></li>
+</ul>
+</section>
+<section id="context-default-direction-2">
+<h2><code class="docutils literal notranslate"><span class="pre">context_default_direction/2</span></code><a class="headerlink" href="#context-default-direction-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-context-default-direction-2"><span class="std std-ref">json_ld_contexts</span></a></p></li>
+</ul>
+</section>
+<section id="context-default-language-2">
+<h2><code class="docutils literal notranslate"><span class="pre">context_default_language/2</span></code><a class="headerlink" href="#context-default-language-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-context-default-language-2"><span class="std std-ref">json_ld_contexts</span></a></p></li>
+</ul>
+</section>
+<section id="context-previous-2">
+<h2><code class="docutils literal notranslate"><span class="pre">context_previous/2</span></code><a class="headerlink" href="#context-previous-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-context-previous-2"><span class="std std-ref">json_ld_contexts</span></a></p></li>
+</ul>
+</section>
+<section id="context-term-definitions-2">
+<h2><code class="docutils literal notranslate"><span class="pre">context_term_definitions/2</span></code><a class="headerlink" href="#context-term-definitions-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-context-term-definitions-2"><span class="std std-ref">json_ld_contexts</span></a></p></li>
+</ul>
+</section>
+<section id="context-vocabulary-2">
+<h2><code class="docutils literal notranslate"><span class="pre">context_vocabulary/2</span></code><a class="headerlink" href="#context-vocabulary-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-context-vocabulary-2"><span class="std std-ref">json_ld_contexts</span></a></p></li>
 </ul>
 </section>
 <section id="contextual-discount-3">
@@ -8004,6 +8133,18 @@
 <h2><code class="docutils literal notranslate"><span class="pre">delete_object/5</span></code><a class="headerlink" href="#delete-object-5" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="s3_session_1.html#s3-session-1-delete-object-5"><span class="std std-ref">s3_session(HTTPTransport)</span></a></p></li>
+</ul>
+</section>
+<section id="delete-object-entry-3">
+<h2><code class="docutils literal notranslate"><span class="pre">delete_object_entry/3</span></code><a class="headerlink" href="#delete-object-entry-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-delete-object-entry-3"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
+<section id="delete-pair-3">
+<h2><code class="docutils literal notranslate"><span class="pre">delete_pair/3</span></code><a class="headerlink" href="#delete-pair-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-delete-pair-3"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="delete-prefix-3">
@@ -9424,10 +9565,22 @@
 <li><p><a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-end-0"><span class="std std-ref">rdf_handler_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="ends-with-general-delimiter-1">
+<h2><code class="docutils literal notranslate"><span class="pre">ends_with_general_delimiter/1</span></code><a class="headerlink" href="#ends-with-general-delimiter-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-ends-with-general-delimiter-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="ensure-2">
 <h2><code class="docutils literal notranslate"><span class="pre">ensure/2</span></code><a class="headerlink" href="#ensure-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_server_core_session_0.html#http-server-core-session-0-ensure-2"><span class="std std-ref">http_server_core_session</span></a></p></li>
+</ul>
+</section>
+<section id="ensure-array-2">
+<h2><code class="docutils literal notranslate"><span class="pre">ensure_array/2</span></code><a class="headerlink" href="#ensure-array-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-ensure-array-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="ensure-directory-1">
@@ -9899,6 +10052,7 @@
 <section id="expand-3">
 <h2><code class="docutils literal notranslate"><span class="pre">expand/3</span></code><a class="headerlink" href="#expand-3" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-expand-3"><span class="std std-ref">json_ld_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="uri_template_1.html#uri-template-1-expand-3"><span class="std std-ref">uri_template(Representation)</span></a></p></li>
 </ul>
 </section>
@@ -9908,10 +10062,28 @@
 <li><p><a class="reference internal" href="uri_template_1.html#uri-template-1-expand-4"><span class="std std-ref">uri_template(Representation)</span></a></p></li>
 </ul>
 </section>
+<section id="expand-document-4">
+<h2><code class="docutils literal notranslate"><span class="pre">expand_document/4</span></code><a class="headerlink" href="#expand-document-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_expansion_0.html#json-ld-expansion-0-expand-document-4"><span class="std std-ref">json_ld_expansion</span></a></p></li>
+</ul>
+</section>
+<section id="expand-element-7">
+<h2><code class="docutils literal notranslate"><span class="pre">expand_element/7</span></code><a class="headerlink" href="#expand-element-7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_expansion_0.html#json-ld-expansion-0-expand-element-7"><span class="std std-ref">json_ld_expansion</span></a></p></li>
+</ul>
+</section>
 <section id="expand-int-3">
 <h2><code class="docutils literal notranslate"><span class="pre">expand_int/3</span></code><a class="headerlink" href="#expand-int-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="geohash_protocol_0.html#geohash-protocol-0-expand-int-3"><span class="std std-ref">geohash_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="expand-iri-5">
+<h2><code class="docutils literal notranslate"><span class="pre">expand_iri/5</span></code><a class="headerlink" href="#expand-iri-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-expand-iri-5"><span class="std std-ref">json_ld_contexts</span></a></p></li>
 </ul>
 </section>
 <section id="expand-library-path-2">
@@ -10639,6 +10811,30 @@
 <li><p><a class="reference internal" href="varlistp_0.html#varlistp-0-flatten-2"><span class="std std-ref">varlistp</span></a></p></li>
 </ul>
 </section>
+<section id="flatten-3">
+<h2><code class="docutils literal notranslate"><span class="pre">flatten/3</span></code><a class="headerlink" href="#flatten-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-flatten-3"><span class="std std-ref">json_ld_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="flatten-4">
+<h2><code class="docutils literal notranslate"><span class="pre">flatten/4</span></code><a class="headerlink" href="#flatten-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-flatten-4"><span class="std std-ref">json_ld_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="flatten-expanded-2">
+<h2><code class="docutils literal notranslate"><span class="pre">flatten_expanded/2</span></code><a class="headerlink" href="#flatten-expanded-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_node_maps_0.html#json-ld-node-maps-0-flatten-expanded-2"><span class="std std-ref">json_ld_node_maps</span></a></p></li>
+</ul>
+</section>
+<section id="flatten-node-map-2">
+<h2><code class="docutils literal notranslate"><span class="pre">flatten_node_map/2</span></code><a class="headerlink" href="#flatten-node-map-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_node_maps_0.html#json-ld-node-maps-0-flatten-node-map-2"><span class="std std-ref">json_ld_node_maps</span></a></p></li>
+</ul>
+</section>
 <section id="float-1">
 <h2><code class="docutils literal notranslate"><span class="pre">float//1</span></code><a class="headerlink" href="#float-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -10943,6 +11139,12 @@
 <li><p><a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-frame-3"><span class="std std-ref">json_ld_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="frame-4">
+<h2><code class="docutils literal notranslate"><span class="pre">frame/4</span></code><a class="headerlink" href="#frame-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-frame-4"><span class="std std-ref">json_ld_protocol</span></a></p></li>
+</ul>
+</section>
 <section id="frame-5">
 <h2><code class="docutils literal notranslate"><span class="pre">frame/5</span></code><a class="headerlink" href="#frame-5" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -10959,6 +11161,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">frame_command/2</span></code><a class="headerlink" href="#frame-command-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="stomp_0.html#stomp-0-frame-command-2"><span class="std std-ref">stomp</span></a></p></li>
+</ul>
+</section>
+<section id="frame-document-5">
+<h2><code class="docutils literal notranslate"><span class="pre">frame_document/5</span></code><a class="headerlink" href="#frame-document-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_framing_0.html#json-ld-framing-0-frame-document-5"><span class="std std-ref">json_ld_framing</span></a></p></li>
 </ul>
 </section>
 <section id="frame-header-3">
@@ -11002,6 +11210,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">frobenius_norm/2</span></code><a class="headerlink" href="#frobenius-norm-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="linear_algebra_protocol_0.html#linear-algebra-protocol-0-frobenius-norm-2"><span class="std std-ref">linear_algebra_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="from-canonical-form-2">
+<h2><code class="docutils literal notranslate"><span class="pre">from_canonical_form/2</span></code><a class="headerlink" href="#from-canonical-form-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_terms_3.html#json-ld-terms-3-from-canonical-form-2"><span class="std std-ref">json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)</span></a></p></li>
 </ul>
 </section>
 <section id="from-directed-graph-3">
@@ -11383,6 +11597,12 @@
 <li><p><a class="reference internal" href="ccsds_packetization_0.html#ccsds-packetization-0-generate-idle-packet-4"><span class="std std-ref">ccsds_packetization</span></a></p></li>
 </ul>
 </section>
+<section id="generate-node-map-2">
+<h2><code class="docutils literal notranslate"><span class="pre">generate_node_map/2</span></code><a class="headerlink" href="#generate-node-map-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_node_maps_0.html#json-ld-node-maps-0-generate-node-map-2"><span class="std std-ref">json_ld_node_maps</span></a></p></li>
+</ul>
+</section>
 <section id="generate-relative-2">
 <h2><code class="docutils literal notranslate"><span class="pre">generate_relative/2</span></code><a class="headerlink" href="#generate-relative-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -11611,7 +11831,14 @@
 <section id="graph-names-2">
 <h2><code class="docutils literal notranslate"><span class="pre">graph_names/2</span></code><a class="headerlink" href="#graph-names-2" title="Link to this heading"></a></h2>
 <ul class="simple">
+<li><p><a class="reference internal" href="json_ld_node_maps_0.html#json-ld-node-maps-0-graph-names-2"><span class="std std-ref">json_ld_node_maps</span></a></p></li>
 <li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-graph-names-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="graph-nodes-3">
+<h2><code class="docutils literal notranslate"><span class="pre">graph_nodes/3</span></code><a class="headerlink" href="#graph-nodes-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_node_maps_0.html#json-ld-node-maps-0-graph-nodes-3"><span class="std std-ref">json_ld_node_maps</span></a></p></li>
 </ul>
 </section>
 <section id="ground-1">
@@ -11838,6 +12065,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">has_graph/2</span></code><a class="headerlink" href="#has-graph-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="rdf_dataset_protocol_0.html#rdf-dataset-protocol-0-has-graph-2"><span class="std std-ref">rdf_dataset_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="has-keyword-form-1">
+<h2><code class="docutils literal notranslate"><span class="pre">has_keyword_form/1</span></code><a class="headerlink" href="#has-keyword-form-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-has-keyword-form-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="has-negative-cycle-1">
@@ -12382,6 +12615,12 @@
 <li><p><a class="reference internal" href="ccsds_packet_services_0.html#ccsds-packet-services-0-initial-channel-reassembly-state-1"><span class="std std-ref">ccsds_packet_services</span></a></p></li>
 </ul>
 </section>
+<section id="initial-context-2">
+<h2><code class="docutils literal notranslate"><span class="pre">initial_context/2</span></code><a class="headerlink" href="#initial-context-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-initial-context-2"><span class="std std-ref">json_ld_contexts</span></a></p></li>
+</ul>
+</section>
 <section id="initial-point-1">
 <h2><code class="docutils literal notranslate"><span class="pre">initial_point/1</span></code><a class="headerlink" href="#initial-point-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -12831,6 +13070,12 @@
 <li><p><a class="reference internal" href="osp_0.html#osp-0-is-absolute-file-name-1"><span class="std std-ref">osp</span></a></p></li>
 </ul>
 </section>
+<section id="is-absolute-iri-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_absolute_iri/1</span></code><a class="headerlink" href="#is-absolute-iri-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-absolute-iri-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="is-acyclic-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_acyclic/1</span></code><a class="headerlink" href="#is-acyclic-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -12849,10 +13094,22 @@
 <li><p><a class="reference internal" href="characterp_0.html#characterp-0-is-alphanumeric-1"><span class="std std-ref">characterp</span></a></p></li>
 </ul>
 </section>
+<section id="is-array-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_array/1</span></code><a class="headerlink" href="#is-array-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-array-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="is-ascii-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_ascii/1</span></code><a class="headerlink" href="#is-ascii-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="characterp_0.html#characterp-0-is-ascii-1"><span class="std std-ref">characterp</span></a></p></li>
+</ul>
+</section>
+<section id="is-atom-prefix-2">
+<h2><code class="docutils literal notranslate"><span class="pre">is_atom_prefix/2</span></code><a class="headerlink" href="#is-atom-prefix-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-atom-prefix-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="is-batch-1">
@@ -12873,6 +13130,12 @@
 <li><p><a class="reference internal" href="graph_protocol_0.html#graph-protocol-0-is-bipartite-1"><span class="std std-ref">graph_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="is-blank-node-identifier-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_blank_node_identifier/1</span></code><a class="headerlink" href="#is-blank-node-identifier-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-blank-node-identifier-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="is-bnode-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_bnode/1</span></code><a class="headerlink" href="#is-bnode-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -12883,6 +13146,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">is_body/1</span></code><a class="headerlink" href="#is-body-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_multipart_0.html#http-multipart-0-is-body-1"><span class="std std-ref">http_multipart</span></a></p></li>
+</ul>
+</section>
+<section id="is-boolean-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_boolean/1</span></code><a class="headerlink" href="#is-boolean-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-boolean-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="is-boosted-request-1">
@@ -12969,6 +13238,12 @@
 <li><p><a class="reference internal" href="http_websocket_frames_0.html#http-websocket-frames-0-is-frame-1"><span class="std std-ref">http_websocket_frames</span></a></p></li>
 </ul>
 </section>
+<section id="is-framing-keyword-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_framing_keyword/1</span></code><a class="headerlink" href="#is-framing-keyword-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-framing-keyword-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="is-hex-digit-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_hex_digit/1</span></code><a class="headerlink" href="#is-hex-digit-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -12997,6 +13272,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">is_iri/1</span></code><a class="headerlink" href="#is-iri-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0-is-iri-1"><span class="std std-ref">rdf_term_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="is-keyword-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_keyword/1</span></code><a class="headerlink" href="#is-keyword-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-keyword-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="is-layout-1">
@@ -13045,12 +13326,14 @@
 <h2><code class="docutils literal notranslate"><span class="pre">is_null/1</span></code><a class="headerlink" href="#is-null-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="java_utils_protocol_0.html#java-utils-protocol-0-is-null-1"><span class="std std-ref">java_utils_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-null-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="is-object-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_object/1</span></code><a class="headerlink" href="#is-object-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="java_utils_protocol_0.html#java-utils-protocol-0-is-object-1"><span class="std std-ref">java_utils_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-object-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="is-octal-digit-1">
@@ -13115,6 +13398,12 @@
 <li><p><a class="reference internal" href="json_rpc_0.html#json-rpc-0-is-response-1"><span class="std std-ref">json_rpc</span></a></p></li>
 </ul>
 </section>
+<section id="is-scalar-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_scalar/1</span></code><a class="headerlink" href="#is-scalar-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-scalar-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="is-sparse-1">
 <h2><code class="docutils literal notranslate"><span class="pre">is_sparse/1</span></code><a class="headerlink" href="#is-sparse-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -13131,6 +13420,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">is_stop_word/1</span></code><a class="headerlink" href="#is-stop-word-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="stop_words_protocol_0.html#stop-words-protocol-0-is-stop-word-1"><span class="std std-ref">stop_words_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="is-string-1">
+<h2><code class="docutils literal notranslate"><span class="pre">is_string/1</span></code><a class="headerlink" href="#is-string-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-is-string-1"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="is-subsequence-of-2">
@@ -13346,6 +13641,12 @@
 <li><p><a class="reference internal" href="rest_0.html#rest-0-json-body-2"><span class="std std-ref">rest</span></a></p></li>
 </ul>
 </section>
+<section id="json-equal-2">
+<h2><code class="docutils literal notranslate"><span class="pre">json_equal/2</span></code><a class="headerlink" href="#json-equal-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-json-equal-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="json-media-descriptor-2">
 <h2><code class="docutils literal notranslate"><span class="pre">json_media_descriptor/2</span></code><a class="headerlink" href="#json-media-descriptor-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -13356,6 +13657,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">json_media_descriptor/3</span></code><a class="headerlink" href="#json-media-descriptor-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="open_api_0.html#open-api-0-json-media-descriptor-3"><span class="std std-ref">open_api</span></a></p></li>
+</ul>
+</section>
+<section id="json-member-2">
+<h2><code class="docutils literal notranslate"><span class="pre">json_member/2</span></code><a class="headerlink" href="#json-member-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-json-member-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="json-object-body-2">
@@ -14132,6 +14439,12 @@
 <li><p><a class="reference internal" href="tzif_protocol_0.html#tzif-protocol-0-load-2"><span class="std std-ref">tzif_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="load-4">
+<h2><code class="docutils literal notranslate"><span class="pre">load/4</span></code><a class="headerlink" href="#load-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_loader_3.html#json-ld-loader-3-load-4"><span class="std std-ref">json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation)</span></a></p></li>
+</ul>
+</section>
 <section id="load-config-1">
 <h2><code class="docutils literal notranslate"><span class="pre">load_config/1</span></code><a class="headerlink" href="#load-config-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -14142,6 +14455,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">load_coverage_config/1</span></code><a class="headerlink" href="#load-coverage-config-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="subprocess_coverage_hook_0.html#subprocess-coverage-hook-0-load-coverage-config-1"><span class="std std-ref">subprocess_coverage_hook</span></a></p></li>
+</ul>
+</section>
+<section id="load-document-4">
+<h2><code class="docutils literal notranslate"><span class="pre">load_document/4</span></code><a class="headerlink" href="#load-document-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_loader_3.html#json-ld-loader-3-load-document-4"><span class="std std-ref">json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation)</span></a></p></li>
 </ul>
 </section>
 <section id="load-dut1-override-1">
@@ -14709,10 +15028,28 @@
 <li><p><a class="reference internal" href="nested_dictionary_protocol_0.html#nested-dictionary-protocol-0-lookup-in-3"><span class="std std-ref">nested_dictionary_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="lookup-object-value-3">
+<h2><code class="docutils literal notranslate"><span class="pre">lookup_object_value/3</span></code><a class="headerlink" href="#lookup-object-value-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-lookup-object-value-3"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
+<section id="lookup-pair-value-3">
+<h2><code class="docutils literal notranslate"><span class="pre">lookup_pair_value/3</span></code><a class="headerlink" href="#lookup-pair-value-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-lookup-pair-value-3"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="lookup-prefix-4">
 <h2><code class="docutils literal notranslate"><span class="pre">lookup_prefix/4</span></code><a class="headerlink" href="#lookup-prefix-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="trie_1.html#trie-1-lookup-prefix-4"><span class="std std-ref">trie(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="lookup-term-definition-3">
+<h2><code class="docutils literal notranslate"><span class="pre">lookup_term_definition/3</span></code><a class="headerlink" href="#lookup-term-definition-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-lookup-term-definition-3"><span class="std std-ref">json_ld_contexts</span></a></p></li>
 </ul>
 </section>
 <section id="lower-case-2">
@@ -14737,6 +15074,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">lower_upper/2</span></code><a class="headerlink" href="#lower-upper-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="characterp_0.html#characterp-0-lower-upper-2"><span class="std std-ref">characterp</span></a></p></li>
+</ul>
+</section>
+<section id="lowercase-ascii-2">
+<h2><code class="docutils literal notranslate"><span class="pre">lowercase_ascii/2</span></code><a class="headerlink" href="#lowercase-ascii-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-lowercase-ascii-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="lpop-3">
@@ -14797,6 +15140,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">mahalanobis_distance/5</span></code><a class="headerlink" href="#mahalanobis-distance-5" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="multivariate_distributions_protocol_0.html#multivariate-distributions-protocol-0-mahalanobis-distance-5"><span class="std std-ref">multivariate_distributions_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="make-compaction-context-2">
+<h2><code class="docutils literal notranslate"><span class="pre">make_compaction_context/2</span></code><a class="headerlink" href="#make-compaction-context-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_compaction_0.html#json-ld-compaction-0-make-compaction-context-2"><span class="std std-ref">json_ld_compaction</span></a></p></li>
 </ul>
 </section>
 <section id="make-directory-1">
@@ -16946,6 +17295,12 @@
 <li><p><a class="reference internal" href="string_distance_1.html#string-distance-1-nysiis-match-2"><span class="std std-ref">string_distance(Representation)</span></a></p></li>
 </ul>
 </section>
+<section id="object-keys-2">
+<h2><code class="docutils literal notranslate"><span class="pre">object_keys/2</span></code><a class="headerlink" href="#object-keys-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-object-keys-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="objective-2">
 <h2><code class="docutils literal notranslate"><span class="pre">objective/2</span></code><a class="headerlink" href="#objective-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -17921,6 +18276,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">parse_response/2</span></code><a class="headerlink" href="#parse-response-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_core_0.html#http-core-0-parse-response-2"><span class="std std-ref">http_core</span></a></p></li>
+</ul>
+</section>
+<section id="parse-response-headers-3">
+<h2><code class="docutils literal notranslate"><span class="pre">parse_response_headers/3</span></code><a class="headerlink" href="#parse-response-headers-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_http_headers_0.html#json-ld-http-headers-0-parse-response-headers-3"><span class="std std-ref">json_ld_http_headers</span></a></p></li>
 </ul>
 </section>
 <section id="parse-set-cookie-4">
@@ -19082,6 +19443,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">problog_statement/2</span></code><a class="headerlink" href="#problog-statement-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="problog_problem_protocol_0.html#problog-problem-protocol-0-problog-statement-2"><span class="std std-ref">problog_problem_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="process-context-9">
+<h2><code class="docutils literal notranslate"><span class="pre">process_context/9</span></code><a class="headerlink" href="#process-context-9" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-process-context-9"><span class="std std-ref">json_ld_contexts</span></a></p></li>
 </ul>
 </section>
 <section id="product-2">
@@ -20522,6 +20889,12 @@
 <li><p><a class="reference internal" href="url_1.html#url-1-relativize-3"><span class="std std-ref">url(Representation)</span></a></p></li>
 </ul>
 </section>
+<section id="relativize-iri-3">
+<h2><code class="docutils literal notranslate"><span class="pre">relativize_iri/3</span></code><a class="headerlink" href="#relativize-iri-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-relativize-iri-3"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="release-1">
 <h2><code class="docutils literal notranslate"><span class="pre">release/1</span></code><a class="headerlink" href="#release-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -21000,6 +21373,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">resolve_contradictions/3</span></code><a class="headerlink" href="#resolve-contradictions-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="jtms_protocol_0.html#jtms-protocol-0-resolve-contradictions-3"><span class="std std-ref">jtms_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="resolve-iri-3">
+<h2><code class="docutils literal notranslate"><span class="pre">resolve_iri/3</span></code><a class="headerlink" href="#resolve-iri-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-resolve-iri-3"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="resource-directory-2">
@@ -21945,6 +22324,12 @@
 <li><p><a class="reference internal" href="random_protocol_0.html#random-protocol-0-select-4"><span class="std std-ref">random_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="select-document-4">
+<h2><code class="docutils literal notranslate"><span class="pre">select_document/4</span></code><a class="headerlink" href="#select-document-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_http_headers_0.html#json-ld-http-headers-0-select-document-4"><span class="std std-ref">json_ld_http_headers</span></a></p></li>
+</ul>
+</section>
 <section id="select-key-3">
 <h2><code class="docutils literal notranslate"><span class="pre">select_key/3</span></code><a class="headerlink" href="#select-key-3" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -22419,6 +22804,12 @@
 <li><p><a class="reference internal" href="memcached_0.html#memcached-0-set-5"><span class="std std-ref">memcached</span></a></p></li>
 </ul>
 </section>
+<section id="set-context-previous-3">
+<h2><code class="docutils literal notranslate"><span class="pre">set_context_previous/3</span></code><a class="headerlink" href="#set-context-previous-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-set-context-previous-3"><span class="std std-ref">json_ld_contexts</span></a></p></li>
+</ul>
+</section>
 <section id="set-element-2">
 <h2><code class="docutils literal notranslate"><span class="pre">set_element/2</span></code><a class="headerlink" href="#set-element-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -22447,6 +22838,18 @@
 <h2><code class="docutils literal notranslate"><span class="pre">set_monitor/4</span></code><a class="headerlink" href="#set-monitor-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="event_registryp_0.html#event-registryp-0-set-monitor-4"><span class="std std-ref">event_registryp</span></a></p></li>
+</ul>
+</section>
+<section id="set-object-value-4">
+<h2><code class="docutils literal notranslate"><span class="pre">set_object_value/4</span></code><a class="headerlink" href="#set-object-value-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-set-object-value-4"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
+<section id="set-pair-value-4">
+<h2><code class="docutils literal notranslate"><span class="pre">set_pair_value/4</span></code><a class="headerlink" href="#set-pair-value-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-set-pair-value-4"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="set-rating-scale-3">
@@ -22872,6 +23275,12 @@
 <li><p><a class="reference internal" href="listp_0.html#listp-0-sort-4"><span class="std std-ref">listp</span></a></p></li>
 </ul>
 </section>
+<section id="sort-pairs-by-key-2">
+<h2><code class="docutils literal notranslate"><span class="pre">sort_pairs_by_key/2</span></code><a class="headerlink" href="#sort-pairs-by-key-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-sort-pairs-by-key-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
+</ul>
+</section>
 <section id="souffle-statement-2">
 <h2><code class="docutils literal notranslate"><span class="pre">souffle_statement/2</span></code><a class="headerlink" href="#souffle-statement-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -22944,6 +23353,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">split_aos_packet_zone/3</span></code><a class="headerlink" href="#split-aos-packet-zone-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="ccsds_packet_services_0.html#ccsds-packet-services-0-split-aos-packet-zone-3"><span class="std std-ref">ccsds_packet_services</span></a></p></li>
+</ul>
+</section>
+<section id="split-compact-iri-3">
+<h2><code class="docutils literal notranslate"><span class="pre">split_compact_iri/3</span></code><a class="headerlink" href="#split-compact-iri-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-split-compact-iri-3"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="split-packet-zone-4">
@@ -24138,6 +24553,12 @@
 <li><p><a class="reference internal" href="sarif_0.html#sarif-0-term-4"><span class="std std-ref">sarif</span></a></p></li>
 </ul>
 </section>
+<section id="term-definition-field-3">
+<h2><code class="docutils literal notranslate"><span class="pre">term_definition_field/3</span></code><a class="headerlink" href="#term-definition-field-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0-term-definition-field-3"><span class="std std-ref">json_ld_contexts</span></a></p></li>
+</ul>
+</section>
 <section id="term-expansion-2">
 <h2><code class="docutils literal notranslate"><span class="pre">term_expansion/2</span></code><a class="headerlink" href="#term-expansion-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -24178,6 +24599,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">text_body/2</span></code><a class="headerlink" href="#text-body-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="rest_0.html#rest-0-text-body-2"><span class="std std-ref">rest</span></a></p></li>
+</ul>
+</section>
+<section id="throw-json-ld-error-2">
+<h2><code class="docutils literal notranslate"><span class="pre">throw_json_ld_error/2</span></code><a class="headerlink" href="#throw-json-ld-error-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0-throw-json-ld-error-2"><span class="std std-ref">json_ld_utils</span></a></p></li>
 </ul>
 </section>
 <section id="time-of-day-4">
@@ -24244,6 +24671,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">title_case/2</span></code><a class="headerlink" href="#title-case-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="text_normalizer_protocol_0.html#text-normalizer-protocol-0-title-case-2"><span class="std std-ref">text_normalizer_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="to-canonical-form-2">
+<h2><code class="docutils literal notranslate"><span class="pre">to_canonical_form/2</span></code><a class="headerlink" href="#to-canonical-form-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="json_ld_terms_3.html#json-ld-terms-3-to-canonical-form-2"><span class="std std-ref">json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)</span></a></p></li>
 </ul>
 </section>
 <section id="to-expected-1">

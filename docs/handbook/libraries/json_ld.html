@@ -243,9 +243,11 @@
 <li class="toctree-l3"><a class="reference internal" href="#compaction">Compaction</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#flattening">Flattening</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#framing">Framing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#implemented-features">Implemented Features</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#known-limitations">Known Limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#remote-documents-and-contexts">Remote documents and contexts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#implemented-features">Implemented features</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#representation">Representation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#implementation">Implementation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="json_lines.html"><code class="docutils literal notranslate"><span class="pre">json_lines</span></code></a></li>
@@ -487,15 +489,22 @@
 <span id="library-json-ld"></span><h1><code class="docutils literal notranslate"><span class="pre">json_ld</span></code><a class="headerlink" href="#json-ld" title="Link to this heading"></a></h1>
 <p>The <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library provides predicates for parsing, generating,
 expanding, compacting, flattening, and framing JSON-LD 1.1 (JSON-based
-Serialization for Linked Data) documents based on the W3C Recommendation
-found at:</p>
-<p><a class="reference external" href="https://www.w3.org/TR/json-ld11/">https://www.w3.org/TR/json-ld11/</a></p>
+Serialization for Linked Data) documents based on the W3C
+Recommendations found at:</p>
+<div class="line-block">
+<div class="line"><a class="reference external" href="https://www.w3.org/TR/json-ld11/">https://www.w3.org/TR/json-ld11/</a></div>
+<div class="line"><a class="reference external" href="https://www.w3.org/TR/json-ld11-api/">https://www.w3.org/TR/json-ld11-api/</a></div>
+<div class="line"><a class="reference external" href="https://www.w3.org/TR/json-ld11-framing/">https://www.w3.org/TR/json-ld11-framing/</a></div>
+</div>
 <p>This library builds on top of the <code class="docutils literal notranslate"><span class="pre">json</span></code> library for JSON parsing and
 generation, and uses the same representation choices for JSON data. It
 includes parametric objects whose parameters allow selecting the
 representation for parsed JSON objects (<code class="docutils literal notranslate"><span class="pre">curly</span></code> or <code class="docutils literal notranslate"><span class="pre">list</span></code>), JSON
 text strings (<code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>) and JSON pairs
 (<code class="docutils literal notranslate"><span class="pre">dash</span></code>, <code class="docutils literal notranslate"><span class="pre">equal</span></code>, or <code class="docutils literal notranslate"><span class="pre">colon</span></code>).</p>
+<p>The conversion between JSON-LD and RDF is provided by the
+<code class="docutils literal notranslate"><span class="pre">json_ld_rdf</span></code> library, which implements the RDF parser and serializer
+protocols using this library.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the
@@ -508,6 +517,8 @@ link in a web browser.</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(json_ld(loader)).
 </pre></div>
 </div>
+<p>The library also loads the <code class="docutils literal notranslate"><span class="pre">json</span></code>, <code class="docutils literal notranslate"><span class="pre">iri</span></code>, <code class="docutils literal notranslate"><span class="pre">dictionaries</span></code>,
+<code class="docutils literal notranslate"><span class="pre">options</span></code>, and <code class="docutils literal notranslate"><span class="pre">os</span></code> libraries.</p>
 </section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
@@ -547,178 +558,184 @@ data in a context-independent way:</p>
 yes
 </pre></div>
 </div>
+<p>The <code class="docutils literal notranslate"><span class="pre">expand/3</span></code> predicate takes a list of options. The supported
+options are described in the protocol documentation and include
+<code class="docutils literal notranslate"><span class="pre">base(IRI)</span></code>, <code class="docutils literal notranslate"><span class="pre">expand_context(Context)</span></code>, <code class="docutils literal notranslate"><span class="pre">processing_mode(Mode)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ordered(Boolean)</span></code>, and <code class="docutils literal notranslate"><span class="pre">document_loader(Loader)</span></code>.</p>
 </section>
 <section id="compaction">
 <h2>Compaction<a class="headerlink" href="#compaction" title="Link to this heading"></a></h2>
 <p>Compaction is the process of applying a context to shorten IRIs to terms
-or compact IRIs. The current implementation provides basic key and value
-compaction but does not yet implement the full JSON-LD 1.1 inverse
-context selection algorithm:</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json_ld<span class="o">::</span>expand(<span class="k">{</span><span class="s">&#39;@context&#39;</span><span class="o">-</span><span class="k">{</span>name<span class="o">-</span><span class="s">&#39;http://schema.org/name&#39;</span><span class="k">}</span>, name<span class="o">-</span><span class="s">&#39;Manu Sporny&#39;</span><span class="k">}</span>, <span class="nv">Expanded</span>),
-     json_ld<span class="o">::</span>compact(<span class="nv">Expanded</span>, <span class="k">{</span><span class="s">&#39;@context&#39;</span><span class="o">-</span><span class="k">{</span>name<span class="o">-</span><span class="s">&#39;http://schema.org/name&#39;</span><span class="k">}}</span>, <span class="nv">Compacted</span>).
+or compact IRIs. The library implements the JSON-LD 1.1 compaction
+algorithm (including the inverse context and term selection that takes
+into account containers, types, languages, base directions, reverse
+properties, and indexes). The document to be compacted is expanded first
+and the result includes the context:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json_ld<span class="o">::</span>compact(
+         <span class="k">{</span><span class="s">&#39;@id&#39;</span><span class="o">-</span><span class="s">&#39;http://example.org/a&#39;</span>, <span class="s">&#39;http://schema.org/name&#39;</span><span class="o">-</span>[<span class="k">{</span><span class="s">&#39;@value&#39;</span><span class="o">-</span><span class="s">&#39;Manu Sporny&#39;</span><span class="k">}</span>]<span class="k">}</span>,
+         <span class="k">{</span><span class="s">&#39;@context&#39;</span><span class="o">-</span><span class="k">{</span>name<span class="o">-</span><span class="s">&#39;http://schema.org/name&#39;</span><span class="k">}}</span>,
+         <span class="nv">Compacted</span>).
+<span class="nv">Compacted</span> <span class="o">=</span> <span class="k">{</span><span class="s">&#39;@context&#39;</span><span class="o">-</span><span class="k">{</span>name<span class="o">-</span><span class="s">&#39;http://schema.org/name&#39;</span><span class="k">}</span>, <span class="s">&#39;@id&#39;</span><span class="o">-</span><span class="s">&#39;http://example.org/a&#39;</span>, name<span class="o">-</span><span class="s">&#39;Manu Sporny&#39;</span><span class="k">}</span>
+yes
 </pre></div>
 </div>
+<p>The <code class="docutils literal notranslate"><span class="pre">compact/4</span></code> predicate takes a list of options, including
+<code class="docutils literal notranslate"><span class="pre">compact_arrays(Boolean)</span></code> and <code class="docutils literal notranslate"><span class="pre">compact_to_relative(Boolean)</span></code>.</p>
 </section>
 <section id="flattening">
 <h2>Flattening<a class="headerlink" href="#flattening" title="Link to this heading"></a></h2>
 <p>Flattening uses node map generation to collect node objects into an
 expanded flat array, with nested node objects replaced by references.
 Blank node identifiers are generated for nodes that don’t have an
-<code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> and existing blank node identifiers are relabeled consistently:</p>
-<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json_ld<span class="o">::</span>parse(<span class="k">atom</span>(<span class="s">&#39;{&quot;@context&quot;:{&quot;knows&quot;:&quot;http://xmlns.com/foaf/0.1/knows&quot;},&quot;@id&quot;:&quot;http://example.org/john&quot;,&quot;knows&quot;:{&quot;@id&quot;:&quot;http://example.org/jane&quot;}}&#39;</span>), <span class="nv">Doc</span>),
-     json_ld<span class="o">::</span>expand(<span class="nv">Doc</span>, <span class="nv">Expanded</span>),
-     json_ld<span class="o">::</span>flatten(<span class="nv">Expanded</span>, <span class="nv">Flattened</span>).
+<code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> and existing blank node identifiers are relabeled consistently.
+Nodes are sorted by their identifiers and nodes that have no properties
+other than <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> are not included in the output:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json_ld<span class="o">::</span>parse(<span class="k">atom</span>(<span class="s">&#39;{&quot;@context&quot;:{&quot;knows&quot;:&quot;http://xmlns.com/foaf/0.1/knows&quot;},&quot;@id&quot;:&quot;http://example.org/john&quot;,&quot;knows&quot;:{&quot;@id&quot;:&quot;http://example.org/jane&quot;,&quot;knows&quot;:{&quot;@id&quot;:&quot;http://example.org/john&quot;}}}&#39;</span>), <span class="nv">Doc</span>),
+     json_ld<span class="o">::</span>flatten(<span class="nv">Doc</span>, <span class="nv">Flattened</span>).
 </pre></div>
 </div>
+<p>The <code class="docutils literal notranslate"><span class="pre">flatten/3-4</span></code> predicates compact the flattened document using a
+given context (the result is an object with a <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code> entry).</p>
 </section>
 <section id="framing">
 <h2>Framing<a class="headerlink" href="#framing" title="Link to this heading"></a></h2>
 <p>Framing selects and shapes nodes from a JSON-LD document using a frame.
-The <code class="docutils literal notranslate"><span class="pre">frame/3</span></code> predicate expands the input document and frame,
-generates a node map, matches nodes by <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code>, and framed
-properties, and embeds referenced nodes according to the framing
-options. When the frame includes a context, the framed result is
-compacted using that context:</p>
-<p>| ?- json_ld::frame(
-<a class="reference external" href="mailto:{'&#37;&#52;&#48;context'-{name">{‘<span>&#64;</span>context’-{name</a>-’<a class="reference external" href="http://schema.org/name'}">http://schema.org/name’}</a>,
-<a class="reference external" href="mailto:'&#37;&#52;&#48;id'-'http">‘<span>&#64;</span>id’-‘http</a>://example.org/alice’, name-‘Alice’},
-<a class="reference external" href="mailto:{'&#37;&#52;&#48;context'-{name">{‘<span>&#64;</span>context’-{name</a>-’<a class="reference external" href="http://schema.org/name'}">http://schema.org/name’}</a>,
-<a class="reference external" href="mailto:'&#37;&#52;&#48;id">‘<span>&#64;</span>id</a>’-’<a class="reference external" href="http://example.org/alice'}">http://example.org/alice’}</a>,
-Framed).</p>
+The <code class="docutils literal notranslate"><span class="pre">frame/3-4</span></code> predicates expand the input document and the frame,
+merge the graphs of the input document (unless the frame has a top-level
+<code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code> entry), match nodes by <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code>, and property
+patterns (wildcards, match none, value patterns, and node patterns),
+embed referenced nodes according to the framing flags, and compact the
+result using the context of the frame:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json_ld<span class="o">::</span>frame(
+         <span class="k">{</span><span class="s">&#39;@context&#39;</span><span class="o">-</span><span class="k">{</span>name<span class="o">-</span><span class="s">&#39;http://schema.org/name&#39;</span><span class="k">}</span>, <span class="s">&#39;@id&#39;</span><span class="o">-</span><span class="s">&#39;http://example.org/alice&#39;</span>, name<span class="o">-</span><span class="s">&#39;Alice&#39;</span><span class="k">}</span>,
+         <span class="k">{</span><span class="s">&#39;@context&#39;</span><span class="o">-</span><span class="k">{</span>name<span class="o">-</span><span class="s">&#39;http://schema.org/name&#39;</span><span class="k">}</span>, <span class="s">&#39;@id&#39;</span><span class="o">-</span><span class="s">&#39;http://example.org/alice&#39;</span><span class="k">}</span>,
+         <span class="nv">Framed</span>).
+</pre></div>
+</div>
+<p>The supported framing options are <code class="docutils literal notranslate"><span class="pre">embed(Embed)</span></code> (<code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code>,
+<code class="docutils literal notranslate"><span class="pre">'&#64;always'</span></code>, <code class="docutils literal notranslate"><span class="pre">'&#64;once'</span></code>, or <code class="docutils literal notranslate"><span class="pre">'&#64;never'</span></code>), <code class="docutils literal notranslate"><span class="pre">explicit(Boolean)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">require_all(Boolean)</span></code>, <code class="docutils literal notranslate"><span class="pre">omit_default(Boolean)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">omit_graph(Boolean)</span></code>, and <code class="docutils literal notranslate"><span class="pre">prune_blank_node_identifiers(Boolean)</span></code>.
+Each of the first four options can also be set per frame using the
+corresponding framing keyword.</p>
+</section>
+<section id="remote-documents-and-contexts">
+<h2>Remote documents and contexts<a class="headerlink" href="#remote-documents-and-contexts" title="Link to this heading"></a></h2>
+<p>Contexts referenced by IRI (including the contexts in the <code class="docutils literal notranslate"><span class="pre">&#64;import</span></code>
+entry of a context) are loaded using the <code class="docutils literal notranslate"><span class="pre">document_loader/1</span></code> option.
+By default, <code class="docutils literal notranslate"><span class="pre">file:</span></code> URLs and plain file paths are read from the file
+system, and <code class="docutils literal notranslate"><span class="pre">http:</span></code> and <code class="docutils literal notranslate"><span class="pre">https:</span></code> URLs are fetched using the <code class="docutils literal notranslate"><span class="pre">curl</span></code>
+command-line tool (that must be in the path). Relative context
+references are resolved against the base IRI given using the <code class="docutils literal notranslate"><span class="pre">base/1</span></code>
+option, if any.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">expand/2-3</span></code>, <code class="docutils literal notranslate"><span class="pre">compact/3-4</span></code>, <code class="docutils literal notranslate"><span class="pre">flatten/2-4</span></code>, and <code class="docutils literal notranslate"><span class="pre">frame/3-4</span></code>
+predicates also accept a document, a context, or a frame given as
+<code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>. The document is then loaded using the same loader. The
+final URL of the document (after redirects) is used as the base IRI,
+unless the <code class="docutils literal notranslate"><span class="pre">base/1</span></code> option is given. For HTTP(S) URLs, the response
+headers are processed as specified by the JSON-LD 1.1 API:</p>
+<ul class="simple">
+<li><p>responses with the <code class="docutils literal notranslate"><span class="pre">application/ld+json</span></code> media type are used as they
+are;</p></li>
+<li><p>responses with the <code class="docutils literal notranslate"><span class="pre">application/json</span></code> media type or a media type
+with the <code class="docutils literal notranslate"><span class="pre">+json</span></code> suffix can link a context using a <code class="docutils literal notranslate"><span class="pre">Link</span></code> header
+with the <code class="docutils literal notranslate"><span class="pre">http://www.w3.org/ns/json-ld#context</span></code> relation; the
+context is applied before the context of the document (a response with
+more than one context link is an error);</p></li>
+<li><p>for other media types, a <code class="docutils literal notranslate"><span class="pre">Link</span></code> header with the <code class="docutils literal notranslate"><span class="pre">alternate</span></code>
+relation and the <code class="docutils literal notranslate"><span class="pre">application/ld+json</span></code> type is followed (once);
+other responses are an error.</p></li>
+</ul>
+<p>For example:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json_ld<span class="o">::</span>compact(url(<span class="s">&#39;http://example.org/doc.json&#39;</span>), url(<span class="s">&#39;http://example.org/context.jsonld&#39;</span>), <span class="nv">Compacted</span>).
+</pre></div>
+</div>
+<p>Applications can override the loader using an object that implements a
+<code class="docutils literal notranslate"><span class="pre">load/3</span></code> predicate that takes the URL and returns the parsed document
+and a list of metadata terms (<code class="docutils literal notranslate"><span class="pre">document_url(URL)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">content_type(MediaType)</span></code>, and <code class="docutils literal notranslate"><span class="pre">context_url(URL)</span></code>), or a <code class="docutils literal notranslate"><span class="pre">load/2</span></code>
+predicate that only returns the document. This is useful for caching and
+for avoiding network access. For example:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_loader).
+
+<span class="p">    :- </span><span class="k">public</span>(load<span class="o">/</span><span class="m">2</span>).
+    load(<span class="s">&#39;http://example.org/context&#39;</span>, <span class="k">{</span><span class="s">&#39;@context&#39;</span><span class="o">-</span><span class="k">{</span>name<span class="o">-</span><span class="s">&#39;http://schema.org/name&#39;</span><span class="k">}}</span>).
+
+<span class="p">:- </span><span class="k">end_object</span>.
+</pre></div>
+</div>
+<p>Using it in a query:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json_ld<span class="o">::</span>expand(<span class="k">{</span><span class="s">&#39;@context&#39;</span><span class="o">-</span><span class="s">&#39;http://example.org/context&#39;</span>, name<span class="o">-</span><span class="s">&#39;Manu&#39;</span><span class="k">}</span>, [document_loader(my_loader)], <span class="nv">Expanded</span>).
+</pre></div>
+</div>
+<p>Cycles in remote contexts are detected. Loading failures result in
+<code class="docutils literal notranslate"><span class="pre">json_ld_loading_remote_context_failed</span></code> or
+<code class="docutils literal notranslate"><span class="pre">json_ld_loading_document_failed</span></code> domain errors.</p>
 </section>
 <section id="implemented-features">
-<h2>Implemented Features<a class="headerlink" href="#implemented-features" title="Link to this heading"></a></h2>
-<p>The library currently implements the following JSON-LD 1.1 processing
-features:</p>
+<h2>Implemented features<a class="headerlink" href="#implemented-features" title="Link to this heading"></a></h2>
+<p>The library implements the JSON-LD 1.1 context processing, expansion,
+node map generation, flattening, compaction, and framing algorithms. The
+implementation passes the W3C expansion, compaction, flattening, and
+framing test suites for the JSON-LD 1.1 processing mode (and the
+<code class="docutils literal notranslate"><span class="pre">json_ld_rdf</span></code> library passes the <code class="docutils literal notranslate"><span class="pre">toRdf</span></code> and <code class="docutils literal notranslate"><span class="pre">fromRdf</span></code> test
+suites). The tests for the JSON-LD 1.0 processing mode and the HTML
+tests are not applicable to this library, and the RDF conversion tests
+are applicable to the <code class="docutils literal notranslate"><span class="pre">json_ld_rdf</span></code> library. In particular:</p>
 <p><strong>Context processing:</strong></p>
 <ul class="simple">
-<li><p>Inline context definitions (<code class="docutils literal notranslate"><span class="pre">&#64;context</span></code>)</p></li>
-<li><p>Vocabulary mapping (<code class="docutils literal notranslate"><span class="pre">&#64;vocab</span></code>)</p></li>
-<li><p>Base IRI (<code class="docutils literal notranslate"><span class="pre">&#64;base</span></code>)</p></li>
-<li><p>Relative IRI resolution against <code class="docutils literal notranslate"><span class="pre">&#64;base</span></code>, including common path,
-query, and fragment references</p></li>
-<li><p>Default language (<code class="docutils literal notranslate"><span class="pre">&#64;language</span></code>) for string values</p></li>
-<li><p>Validation of base direction (<code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code>) values</p></li>
-<li><p>Compact IRIs (prefix:suffix notation)</p></li>
-<li><p>Term definitions with simple IRI mappings and expanded <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>
-mappings</p></li>
-<li><p>Type coercion for <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;vocab</span></code>, and typed literals in term
-definitions</p></li>
-<li><p>Context arrays (multiple contexts)</p></li>
-<li><p>Validation of <code class="docutils literal notranslate"><span class="pre">&#64;version</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;base</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;vocab</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;propagate</span></code>, and <code class="docutils literal notranslate"><span class="pre">&#64;protected</span></code> context values</p></li>
-</ul>
-<p><strong>Node objects:</strong></p>
-<ul class="simple">
-<li><p>Node identifiers (<code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>)</p></li>
-<li><p>Node types (<code class="docutils literal notranslate"><span class="pre">&#64;type</span></code>)</p></li>
-<li><p>Blank node identifiers (<code class="docutils literal notranslate"><span class="pre">_:name</span></code>)</p></li>
-</ul>
-<p><strong>Value objects:</strong></p>
-<ul class="simple">
-<li><p>String, numeric, and boolean property values expanded as value objects</p></li>
-<li><p>Typed values (<code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> with <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code>)</p></li>
-<li><p>Language-tagged strings (<code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> with <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code>)</p></li>
-<li><p>Direction-tagged value objects (<code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> with <code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code>)</p></li>
-<li><p>Ordinary <code class="docutils literal notranslate"><span class="pre">null</span></code> property values are dropped during expansion</p></li>
-</ul>
-<p><strong>Graph support:</strong></p>
-<ul class="simple">
-<li><p>Named graphs (<code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code>)</p></li>
-<li><p>Default graph</p></li>
-</ul>
-<p><strong>Collections:</strong></p>
-<ul class="simple">
-<li><p>Ordered lists (<code class="docutils literal notranslate"><span class="pre">&#64;list</span></code>)</p></li>
-<li><p>Unordered sets (<code class="docutils literal notranslate"><span class="pre">&#64;set</span></code>)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&#64;list</span></code> rejects nested arrays during expansion</p></li>
-</ul>
-<p><strong>Other features:</strong></p>
-<ul class="simple">
-<li><p>Reverse properties (<code class="docutils literal notranslate"><span class="pre">&#64;reverse</span></code>)</p></li>
-<li><p>Included blocks (<code class="docutils literal notranslate"><span class="pre">&#64;included</span></code>)</p></li>
-<li><p>Index preservation (<code class="docutils literal notranslate"><span class="pre">&#64;index</span></code>)</p></li>
-<li><p>Nested property blocks (<code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code>)</p></li>
-<li><p>Basic compaction (<code class="docutils literal notranslate"><span class="pre">compact/3</span></code>)</p></li>
-<li><p>Node map based flattening (<code class="docutils literal notranslate"><span class="pre">flatten/2</span></code>), including named graphs,
-reverse properties, included blocks, lists, duplicate suppression,
-type merging, conflicting index detection, and deterministic blank
-node relabeling</p></li>
-<li><p>Framing (<code class="docutils literal notranslate"><span class="pre">frame/3</span></code>) with <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code> matching, nested
-frames, <code class="docutils literal notranslate"><span class="pre">&#64;embed</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;explicit</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;requireAll</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;omitDefault</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&#64;default</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;reverse</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;list</span></code>, cycle prevention, and
-context-based compaction of framed output</p></li>
-</ul>
-</section>
-<section id="known-limitations">
-<h2>Known Limitations<a class="headerlink" href="#known-limitations" title="Link to this heading"></a></h2>
-<p>The implementation is intentionally portable and currently incomplete
-with respect to full JSON-LD 1.1 API conformance. Known limitations
-include:</p>
-<p><strong>Context processing:</strong></p>
-<ul class="simple">
-<li><p>Remote contexts referenced by URL are not fetched.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&#64;import</span></code> is rejected with a
-<code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_context_import,</span> <span class="pre">Value)</span></code> error; imported
-contexts are not loaded or merged.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&#64;protected</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;propagate</span></code> values are validated but their full
-JSON-LD scoping and term redefinition semantics are not yet
-implemented.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&#64;container</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;prefix</span></code>, scoped contexts, reverse properties in
-term definitions, index mappings, language maps, and graph containers
-are not yet implemented.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code> is preserved in explicit value objects and validated in
-contexts, but default direction is not yet applied to string values
-during expansion.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">&#64;type:</span> <span class="pre">&#64;json</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;type:</span> <span class="pre">&#64;none</span></code> coercion are not yet
-implemented.</p></li>
+<li><p>Local contexts, context arrays, <code class="docutils literal notranslate"><span class="pre">null</span></code> contexts, remote contexts,
+and <code class="docutils literal notranslate"><span class="pre">&#64;import</span></code></p></li>
+<li><p>Vocabulary mapping (<code class="docutils literal notranslate"><span class="pre">&#64;vocab</span></code>), including compact IRI and relative
+values</p></li>
+<li><p>Base IRI (<code class="docutils literal notranslate"><span class="pre">&#64;base</span></code>), resolved using the <code class="docutils literal notranslate"><span class="pre">iri</span></code> library</p></li>
+<li><p>Default language (<code class="docutils literal notranslate"><span class="pre">&#64;language</span></code>) and default base direction
+(<code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code>)</p></li>
+<li><p>Term definitions: IRI mappings, compact IRIs, keyword aliases,
+<code class="docutils literal notranslate"><span class="pre">&#64;type</span></code> mappings (<code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;vocab</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;json</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;none</span></code>, and
+datatype IRIs), <code class="docutils literal notranslate"><span class="pre">&#64;reverse</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;container</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;list</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;set</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&#64;index</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code>, and their
+valid combinations), <code class="docutils literal notranslate"><span class="pre">&#64;index</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;prefix</span></code>, and scoped contexts (<code class="docutils literal notranslate"><span class="pre">&#64;context</span></code>)</p></li>
+<li><p>Property-scoped and type-scoped contexts, including non-propagated
+contexts (<code class="docutils literal notranslate"><span class="pre">&#64;propagate</span></code>)</p></li>
+<li><p>Protected terms (<code class="docutils literal notranslate"><span class="pre">&#64;protected</span></code>) and the protected term redefinition
+rules</p></li>
+<li><p>Validation of the context entries and of the term definitions</p></li>
+<li><p>Processing modes (<code class="docutils literal notranslate"><span class="pre">processing_mode('1.0')</span></code> rejects the JSON-LD 1.1
+features)</p></li>
 </ul>
 <p><strong>Expansion:</strong></p>
 <ul class="simple">
-<li><p>Expansion implements common node, value, list, set, reverse, included,
-index, and nest cases but does not yet implement all validation rules
-from the JSON-LD 1.1 expansion algorithm.</p></li>
-<li><p>Container expansion for <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;index</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;list</span></code>, and <code class="docutils literal notranslate"><span class="pre">&#64;set</span></code> containers is not yet implemented.</p></li>
-<li><p>Reverse property validation is partial.</p></li>
-<li><p>Absolute IRI detection and compact IRI processing are sufficient for
-common <code class="docutils literal notranslate"><span class="pre">://</span></code>, <code class="docutils literal notranslate"><span class="pre">urn:</span></code>, and prefix:suffix cases but are not a
-complete RFC 3986/3987 implementation.</p></li>
+<li><p>Node objects, value objects, list objects, set objects, graph objects,
+<code class="docutils literal notranslate"><span class="pre">&#64;included</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;reverse</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;index</span></code>, and <code class="docutils literal notranslate"><span class="pre">&#64;json</span></code>
+literals</p></li>
+<li><p>Language maps, index maps (including property-valued indexes), id
+maps, type maps, and graph containers</p></li>
+<li><p>Lists of lists</p></li>
+<li><p>Validation of value objects, typed values, language-tagged strings,
+lists, sets, and reverse properties</p></li>
+<li><p>Frame expansion (used by framing)</p></li>
 </ul>
 <p><strong>Compaction:</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">compact/3</span></code> performs basic key and value compaction but does not yet
-build or use the JSON-LD inverse context.</p></li>
-<li><p>Term selection does not yet account for container, type, language,
-direction, reverse, or index preferences.</p></li>
-<li><p>The result is a compacted term tree and does not yet implement the
-full JSON-LD compact API output shape, including context injection and
-all compact arrays rules.</p></li>
+<li><p>Inverse context creation and term selection</p></li>
+<li><p>IRI compaction (terms, compact IRIs, <code class="docutils literal notranslate"><span class="pre">&#64;vocab</span></code>, and relative IRIs)
+and value compaction</p></li>
+<li><p>Compaction of lists, sets, graphs, nested properties, reverse
+properties, language maps, index maps, id maps, type maps, and graph
+maps</p></li>
+<li><p>Context injection and the <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code> wrapping of multiple nodes</p></li>
 </ul>
-<p><strong>Flattening:</strong></p>
+<p><strong>Flattening and framing:</strong></p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">flatten/2</span></code> returns expanded flattened output and does not implement
-a separate compacted flattening API variant with context injection.</p></li>
-<li><p>The node map implementation covers common node, named graph, reverse,
-included, list, duplicate suppression, type merging, and blank node
-relabeling cases, but some edge-case validation from the full JSON-LD
-1.1 algorithms is still partial.</p></li>
-</ul>
-<p><strong>Framing:</strong></p>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">frame/3</span></code> implements portable JSON-LD framing for common expanded
-and compacted inputs, including nested embedding, reverse properties,
-lists, defaults, and cycle prevention.</p></li>
-<li><p>Full JSON-LD 1.1 framing edge-case semantics are not yet implemented,
-including all <code class="docutils literal notranslate"><span class="pre">&#64;embed</span></code> modes beyond boolean behavior, all default
-object shapes, graph map framing details, <code class="docutils literal notranslate"><span class="pre">&#64;included</span></code> framing
-details, and all validation/error cases from the Recommendation.</p></li>
-</ul>
-<p><strong>Not currently supported:</strong></p>
-<ul class="simple">
-<li><p>Remote context fetching (contexts referenced by URL)</p></li>
-<li><p>Full JSON-LD 1.1 compaction algorithm</p></li>
-<li><p>RDF conversion, normalization, or dataset processing</p></li>
+<li><p>Node map generation with named graphs and deterministic blank node
+relabeling</p></li>
+<li><p>Flattening with optional compaction</p></li>
+<li><p>Framing with <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code>, property, value, and list patterns,
+nested frames, <code class="docutils literal notranslate"><span class="pre">&#64;included</span></code> frames, defaults, <code class="docutils literal notranslate"><span class="pre">&#64;reverse</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&#64;embed</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;explicit</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;requireAll</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;omitDefault</span></code>, merged
+graphs, named graphs, and blank node pruning</p></li>
 </ul>
 </section>
 <section id="representation">
@@ -754,7 +771,39 @@ example:</p>
 </table>
 <p>As with the <code class="docutils literal notranslate"><span class="pre">json</span></code> library, objects can be represented using curly
 terms (default) or list terms, and pairs can use dash, equal, or colon
-notation.</p>
+notation. String values can be represented as atoms (default), lists of
+characters, or lists of codes.</p>
+</section>
+<section id="implementation">
+<h2>Implementation<a class="headerlink" href="#implementation" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> objects convert the terms given by the application to a
+canonical representation (that doesn’t depend on the parameters) used by
+the internal objects that implement the algorithms, and convert the
+results back. The internal objects (<code class="docutils literal notranslate"><span class="pre">json_ld_utils</span></code>,
+<code class="docutils literal notranslate"><span class="pre">json_ld_contexts</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld_expansion</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld_node_maps</span></code>,
+<code class="docutils literal notranslate"><span class="pre">json_ld_compaction</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld_framing</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld_terms</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">json_ld_loader</span></code>) are not part of the public API.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">&lt;script&gt;</span></code> elements of HTML documents are not supported (HTML
+documents are only supported when an alternate <code class="docutils literal notranslate"><span class="pre">application/ld+json</span></code>
+document is linked using an HTTP <code class="docutils literal notranslate"><span class="pre">Link</span></code> header). Documents loaded
+using <code class="docutils literal notranslate"><span class="pre">curl</span></code> are not cached.</p></li>
+<li><p>IRI validation and resolution use the <code class="docutils literal notranslate"><span class="pre">iri</span></code> library. Relative IRI
+references that cannot be resolved are kept as they are.</p></li>
+<li><p>The expansion, compaction, flattening, and framing predicates take
+JSON-LD documents. In particular, the expanded form of a document
+where a keyword-like IRI is mapped to a <code class="docutils literal notranslate"><span class="pre">null</span></code> <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> (as generated
+by the expansion algorithm) is not a valid JSON-LD document and cannot
+be expanded again.</p></li>
+<li><p>Normalization (canonicalization) is not implemented by this library.
+See the <code class="docutils literal notranslate"><span class="pre">json_ld_rdf</span></code> library for the use of the
+<code class="docutils literal notranslate"><span class="pre">rdf_canonicalization</span></code> library to canonicalize the RDF dataset
+obtained from a JSON-LD document.</p></li>
+<li><p>Language tags are normalized to lowercase.</p></li>
+</ul>
 </section>
 </section>
 

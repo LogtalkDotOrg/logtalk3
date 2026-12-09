@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="json_ld_protocol" href="json_ld_protocol_0.html" />
+    <link rel="next" title="json_ld_compaction" href="json_ld_compaction_0.html" />
     <link rel="prev" title="json_ld(StringRepresentation)" href="json_ld_1.html" />
    
 </head>
@@ -243,7 +243,16 @@
 <li class="toctree-l3"><a class="reference internal" href="json_ld_0.html">json_ld</a></li>
 <li class="toctree-l3"><a class="reference internal" href="json_ld_1.html">json_ld(StringRepresentation)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">json_ld(ObjectRepresentation,PairRepresentation,StringRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_compaction_0.html">json_ld_compaction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_contexts_0.html">json_ld_contexts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_expansion_0.html">json_ld_expansion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_framing_0.html">json_ld_framing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_http_headers_0.html">json_ld_http_headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_loader_3.html">json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_node_maps_0.html">json_ld_node_maps</a></li>
 <li class="toctree-l3"><a class="reference internal" href="json_ld_protocol_0.html">json_ld_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_terms_3.html">json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_utils_0.html">json_ld_utils</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#json-lines"><span class="xref std std-ref">json_lines</span></a></li>
@@ -520,8 +529,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:5:0</div>
-<div class="line"><strong>Date:</strong> 2026-11-04</div>
+<div class="line"><strong>Version:</strong> 2:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-09</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -534,11 +543,22 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0"><span class="std std-ref">json_ld_protocol</span></a></div>
 </div>
+<div class="line"><strong>Imports:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="options_0.html#options-0"><span class="std std-ref">options</span></a></div>
+</div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="json_3.html#json-3"><span class="std std-ref">json(ObjectRepresentation,PairRepresentation,StringRepresentation)</span></a></div>
+<div class="line"><a class="reference internal" href="json_ld_compaction_0.html#json-ld-compaction-0"><span class="std std-ref">json_ld_compaction</span></a></div>
+<div class="line"><a class="reference internal" href="json_ld_contexts_0.html#json-ld-contexts-0"><span class="std std-ref">json_ld_contexts</span></a></div>
+<div class="line"><a class="reference internal" href="json_ld_expansion_0.html#json-ld-expansion-0"><span class="std std-ref">json_ld_expansion</span></a></div>
+<div class="line"><a class="reference internal" href="json_ld_framing_0.html#json-ld-framing-0"><span class="std std-ref">json_ld_framing</span></a></div>
+<div class="line"><a class="reference internal" href="json_ld_loader_3.html#json-ld-loader-3"><span class="std std-ref">json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation)</span></a></div>
+<div class="line"><a class="reference internal" href="json_ld_node_maps_0.html#json-ld-node-maps-0"><span class="std std-ref">json_ld_node_maps</span></a></div>
+<div class="line"><a class="reference internal" href="json_ld_terms_3.html#json-ld-terms-3"><span class="std std-ref">json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)</span></a></div>
+<div class="line"><a class="reference internal" href="json_ld_utils_0.html#json-ld-utils-0"><span class="std std-ref">json_ld_utils</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
-<div class="line"><a class="reference internal" href="user_0.html#user-0"><span class="std std-ref">user</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -550,7 +570,7 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-compact-3"><span class="std std-ref">compact/3</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-expand-2"><span class="std std-ref">expand/2</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-flatten-2"><span class="std std-ref">flatten/2</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-frame-3"><span class="std std-ref">frame/3</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-generate-2"><span class="std std-ref">generate/2</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-parse-2"><span class="std std-ref">parse/2</span></a></div>
+<div class="line"> <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-compact-3"><span class="std std-ref">compact/3</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-compact-4"><span class="std std-ref">compact/4</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-expand-2"><span class="std std-ref">expand/2</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-expand-3"><span class="std std-ref">expand/3</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-flatten-2"><span class="std std-ref">flatten/2</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-flatten-3"><span class="std std-ref">flatten/3</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-flatten-4"><span class="std std-ref">flatten/4</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-frame-3"><span class="std std-ref">frame/3</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-frame-4"><span class="std std-ref">frame/4</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-generate-2"><span class="std std-ref">generate/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-parse-2"><span class="std std-ref">parse/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
@@ -584,7 +604,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="json_ld_1.html" class="btn btn-neutral float-left" title="json_ld(StringRepresentation)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="json_ld_protocol_0.html" class="btn btn-neutral float-right" title="json_ld_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="json_ld_compaction_0.html" class="btn btn-neutral float-right" title="json_ld_compaction" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

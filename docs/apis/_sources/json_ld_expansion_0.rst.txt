@@ -1,0 +1,97 @@
+.. index:: single: json_ld_expansion
+.. _json_ld_expansion/0:
+
+.. rst-class:: right
+
+**object**
+
+``json_ld_expansion``
+=====================
+
+Internal JSON-LD 1.1 expansion algorithm. Not part of the public API of the ``json_ld`` library.
+
+| **Availability:** 
+|    ``logtalk_load(json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-08
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`json_ld_contexts <json_ld_contexts/0>`
+|    :ref:`json_ld_utils <json_ld_utils/0>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: expand_document/4
+.. _json_ld_expansion/0::expand_document/4:
+
+``expand_document/4``
+^^^^^^^^^^^^^^^^^^^^^
+
+Expands a document given its base IRI (``none`` if there is none) and the processing options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``expand_document(Document,Base,Expanded,Options)``
+| **Mode and number of proofs:**
+|    ``expand_document(+term,+term,-list,+list)`` - ``one_or_error``
+
+
+------------
+
+.. index:: expand_element/7
+.. _json_ld_expansion/0::expand_element/7:
+
+``expand_element/7``
+^^^^^^^^^^^^^^^^^^^^
+
+Expansion algorithm. The arguments are the active context, the active property, the element, the base URL, the from map flag, the result (``json_literal(null)`` if the element is dropped), and the options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``expand_element(Active,Property,Element,Base,FromMap,Result,Options)``
+| **Mode and number of proofs:**
+|    ``expand_element(+compound,+term,+term,+term,+atom,-term,+list)`` - ``one_or_error``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

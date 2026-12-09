@@ -1,0 +1,103 @@
+.. index:: single: json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation)
+.. _json_ld_loader/3:
+
+.. rst-class:: right
+
+**object**
+
+``json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation)``
+================================================================================
+
+* ``ObjectRepresentation`` - Object representation. Possible values are ``curly`` and ``list``.
+* ``PairRepresentation`` - Pair representation. Possible values are ``dash``, ``equal``, and ``colon``.
+* ``StringRepresentation`` - Text representation. Possible values are ``atom``, ``chars``, and ``codes``.
+
+
+Internal remote document loader. Documents are read from local files (``file:`` URLs and paths) or, for ``http:`` and ``https:`` URLs, fetched using the ``curl`` command-line tool. Applications can override the loader using an object implementing a ``load/3`` predicate (or a ``load/2`` predicate when no metadata needs to be returned). Not part of the public API of the ``json_ld`` library.
+
+| **Availability:** 
+|    ``logtalk_load(json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 2:0:0
+| **Date:** 2026-12-09
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`json(ObjectRepresentation,PairRepresentation,StringRepresentation) <json/3>`
+|    :ref:`json_ld_http_headers <json_ld_http_headers/0>`
+|    :ref:`json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_terms/3>`
+|    :ref:`json_ld_utils <json_ld_utils/0>`
+|    :ref:`list <list/0>`
+|    :ref:`os <os/0>`
+|    :ref:`reader <reader/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: load_document/4
+.. _json_ld_loader/3::load_document/4:
+
+``load_document/4``
+^^^^^^^^^^^^^^^^^^^
+
+Loads a remote document given a loader (``default`` or an object implementing a ``load/3`` or a ``load/2`` predicate that takes a URL and returns a parsed document in the representation of the ``json_ld`` object plus, in the case of ``load/3``, a list of metadata terms) and its URL. Returns the document in the canonical representation and the metadata: ``document_url(URL)`` (the final URL after redirects), ``content_type(MediaType)``, and ``context_url(URL)`` (a context linked using an HTTP ``Link`` header).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``load_document(Loader,URL,Document,Metadata)``
+| **Mode and number of proofs:**
+|    ``load_document(+term,+atom,-term,-list(compound))`` - ``one_or_error``
+
+
+------------
+
+.. index:: load/4
+.. _json_ld_loader/3::load/4:
+
+``load/4``
+^^^^^^^^^^
+
+Loads a document given a loader and its URL. Returns the document in the canonical representation and its final URL.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``load(Loader,URL,Document,DocumentURL)``
+| **Mode and number of proofs:**
+|    ``load(+term,+atom,-term,-atom)`` - ``one_or_error``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

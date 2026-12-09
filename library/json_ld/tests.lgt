@@ -30,11 +30,11 @@
 	]).
 
 	:- uses(json_ld, [
-		parse/2, generate/2, expand/2, compact/3, flatten/2, frame/3
+		parse/2, generate/2, expand/2, expand/3, compact/3, compact/4, flatten/2, flatten/3, flatten/4, frame/3, frame/4
 	]).
 
 	:- uses(list, [
-		length/2, valid/1 as is_list/1
+		valid/1 as is_list/1
 	]).
 
 	:- uses(lgtunit, [
@@ -77,6 +77,21 @@
 
 	test(json_ld_frame_error_var_frame, error(instantiation_error)) :-
 		frame({}, _, _).
+
+	test(json_ld_expand_error_var_options, error(instantiation_error)) :-
+		expand({}, _, _).
+
+	test(json_ld_expand_error_options_not_list, error(type_error(list, foo))) :-
+		expand({}, _, foo).
+
+	test(json_ld_expand_error_unknown_option, error(domain_error(option, foo(bar)))) :-
+		expand({}, _, [foo(bar)]).
+
+	test(json_ld_expand_error_invalid_option_value, error(domain_error(option, processing_mode('2.0')))) :-
+		expand({}, _, [processing_mode('2.0')]).
+
+	test(json_ld_frame_error_invalid_option_value, error(domain_error(option, embed(sometimes)))) :-
+		frame({}, {}, _, [embed(sometimes)]).
 
 	% =============== Parsing Tests ===============
 
@@ -170,14 +185,14 @@
 		expand(Doc, [Node]),
 		assertion(Node = {'@id'-'http://example.org/person/1', 'http://schema.org/name'-_}).
 
-	test(json_ld_expand_base_parent_path, deterministic(Expanded == [{'@id'-'http://example.org/a/d'}])) :-
-		expand({'@context'-{'@base'-'http://example.org/a/b/c'}, '@id'-'../d'}, Expanded).
+	test(json_ld_expand_base_parent_path, deterministic(Expanded == [{'@id'-'http://example.org/a/d', '@type'-['http://example.org/T']}])) :-
+		expand({'@context'-{'@base'-'http://example.org/a/b/c'}, '@id'-'../d', '@type'-'http://example.org/T'}, Expanded).
 
-	test(json_ld_expand_base_query_reference, deterministic(Expanded == [{'@id'-'http://example.org/a/b?q=1'}])) :-
-		expand({'@context'-{'@base'-'http://example.org/a/b?old#frag'}, '@id'-'?q=1'}, Expanded).
+	test(json_ld_expand_base_query_reference, deterministic(Expanded == [{'@id'-'http://example.org/a/b?q=1', '@type'-['http://example.org/T']}])) :-
+		expand({'@context'-{'@base'-'http://example.org/a/b?old#frag'}, '@id'-'?q=1', '@type'-'http://example.org/T'}, Expanded).
 
-	test(json_ld_expand_base_fragment_reference, deterministic(Expanded == [{'@id'-'http://example.org/a/b?old#new'}])) :-
-		expand({'@context'-{'@base'-'http://example.org/a/b?old#frag'}, '@id'-'#new'}, Expanded).
+	test(json_ld_expand_base_fragment_reference, deterministic(Expanded == [{'@id'-'http://example.org/a/b?old#new', '@type'-['http://example.org/T']}])) :-
+		expand({'@context'-{'@base'-'http://example.org/a/b?old#frag'}, '@id'-'#new', '@type'-'http://example.org/T'}, Expanded).
 
 	test(json_ld_expand_compact_iri, deterministic) :-
 		^^file_path('test_files/compact_iri.jsonld', Path),
@@ -210,8 +225,8 @@
 	test(json_ld_expand_graph, deterministic) :-
 		^^file_path('test_files/graph.jsonld', Path),
 		parse(file(Path), Doc),
-		expand(Doc, [Node]),
-		assertion(Node = {'@graph'-_}).
+		expand(Doc, Nodes),
+		assertion(Nodes = [{'@id'-'http://example.org/people/1', '@type'-['http://schema.org/Person'], 'http://schema.org/name'-_}, {'@id'-'http://example.org/people/2', '@type'-['http://schema.org/Person'], 'http://schema.org/name'-_}]).
 
 	test(json_ld_expand_reverse, deterministic) :-
 		^^file_path('test_files/reverse_property.jsonld', Path),
@@ -228,14 +243,16 @@
 	test(json_ld_expand_list_null, deterministic(Expanded == [{'http://example.org/items'-[{'@list'-[]}]}])) :-
 		expand({'@context'-{'@vocab'-'http://example.org/'}, items-{'@list'- @null}}, Expanded).
 
-	test(json_ld_expand_list_of_lists, error(domain_error(json_ld_list_of_lists, _))) :-
-		expand({'@context'-{'@vocab'-'http://example.org/'}, items-{'@list'-[[a]]}}, _).
+	% lists of lists are allowed in JSON-LD 1.1
+	% lists of lists are allowed in JSON-LD 1.1
+	test(json_ld_expand_list_of_lists, deterministic(Expanded == [{'http://example.org/items'-[{'@list'-[{'@list'-[{'@value'-a}]}]}]}])) :-
+		expand({'@context'-{items-{'@id'-'http://example.org/items', '@container'-'@list'}}, items-[[a]]}, Expanded).
 
 	test(json_ld_expand_set, deterministic) :-
 		^^file_path('test_files/set.jsonld', Path),
 		parse(file(Path), Doc),
 		expand(Doc, Expanded),
-		assertion(Expanded == [{'@id'-'http://example.org/people/1', 'http://xmlns.com/foaf/0.1/nick'-[{'@set'-[{'@value'-'joe'}, {'@value'-'bob'}]}]}]).
+		assertion(Expanded == [{'@id'-'http://example.org/people/1', 'http://xmlns.com/foaf/0.1/nick'-[{'@value'-'joe'}, {'@value'-'bob'}]}]).
 
 	test(json_ld_expand_included, deterministic) :-
 		^^file_path('test_files/included.jsonld', Path),
@@ -353,7 +370,7 @@
 		compact(Expanded, Context, Compacted),
 		assertion(ground(Compacted)).
 
-	test(json_ld_compact_empty_list, deterministic(Compacted == [])) :-
+	test(json_ld_compact_empty_list, deterministic(Compacted == {})) :-
 		compact([], {'@context'-{}}, Compacted).
 
 	% =============== Parametric Object Tests ===============
@@ -424,15 +441,16 @@
 		expand([], Expanded).
 
 	% expand_document/3 clause 4: scalar value
-	test(json_ld_expand_scalar_value, deterministic(Expanded == [42])) :-
+	% free-floating values are dropped
+	test(json_ld_expand_scalar_value, deterministic(Expanded == [])) :-
 		expand(42, Expanded).
 
 	% expand_document/3 clause 4: string value
-	test(json_ld_expand_string_value, deterministic(Expanded == [hello])) :-
+	test(json_ld_expand_string_value, deterministic(Expanded == [])) :-
 		expand(hello, Expanded).
 
 	% compact_document/3 clause 4: scalar value
-	test(json_ld_compact_scalar_value, deterministic(Compacted == 42)) :-
+	test(json_ld_compact_scalar_value, deterministic(Compacted == {})) :-
 		compact(42, {'@context'-{}}, Compacted).
 
 	% compact_value_array/3 clause 1: empty array
@@ -506,9 +524,39 @@
 		expand({'@context'-{'@protected'-false, name-'http://schema.org/name'}, name-'test'}, _).
 
 	% process_context_entry/4: @import requires an external document loader
-	test(json_ld_context_import, error(domain_error(json_ld_context_import, _))) :-
-		parse(atom('{"@context":{"@import":"http://example.org/context","name":"http://schema.org/name"},"name":"test"}'), Doc),
-		expand(Doc, _).
+	% @import loads a context from a document and merges it with the local context
+	test(json_ld_context_import, deterministic(Expanded == [{'http://example.org/alias'-[{'@value'-test}], 'http://schema.org/age'-[{'@value'-30}]}])) :-
+		^^file_path('test_files/remote_context.jsonld', Path),
+		expand({'@context'-{'@import'-Path, name-'http://example.org/alias'}, name-test, age-30}, Expanded).
+
+	test(json_ld_context_import_invalid_value, error(domain_error(json_ld_invalid_import_value, _))) :-
+		expand({'@context'-{'@import'-42}, name-test}, _).
+
+	% remote contexts are loaded from file paths and file URLs
+	test(json_ld_remote_context_path, deterministic(Expanded == [{'http://schema.org/name'-[{'@value'-test}], 'http://schema.org/age'-[{'@value'-30}]}])) :-
+		^^file_path('test_files/remote_context.jsonld', Path),
+		expand({'@context'-Path, name-test, age-30}, Expanded).
+
+	test(json_ld_remote_context_file_url, deterministic(Expanded == [{'http://schema.org/name'-[{'@value'-test}]}])) :-
+		^^file_path('test_files/remote_context.jsonld', Path),
+		atom_concat('file://', Path, URL),
+		expand({'@context'-URL, name-test}, Expanded).
+
+	test(json_ld_remote_context_array, deterministic(Expanded == [{'http://schema.org/name'-[{'@value'-bob}], 'http://example.org/nick'-[{'@value'-test}]}])) :-
+		^^file_path('test_files/remote_context.jsonld', Path),
+		expand({'@context'-[Path, {nick-'http://example.org/nick'}], name-bob, nick-test}, Expanded).
+
+	test(json_ld_remote_context_custom_loader, deterministic(Expanded == [{'http://example.org/name'-[{'@value'-test}]}])) :-
+		expand({'@context'-'http://example.org/context', name-test}, Expanded, [document_loader(json_ld_test_loader)]).
+
+	test(json_ld_remote_context_loader_failure, error(domain_error(json_ld_loading_remote_context_failed, _))) :-
+		expand({'@context'-'http://example.org/missing', name-test}, _, [document_loader(json_ld_test_loader)]).
+
+	test(json_ld_remote_context_invalid_document, error(domain_error(json_ld_invalid_remote_context, _))) :-
+		expand({'@context'-'http://example.org/invalid', name-test}, _, [document_loader(json_ld_test_loader)]).
+
+	test(json_ld_remote_context_cycle, deterministic(Expanded == [{'http://example.org/name'-[{'@value'-test}]}])) :-
+		expand({'@context'-'http://example.org/cycle', name-test}, Expanded, [document_loader(json_ld_test_loader)]).
 
 	% process_context_entry/4: term definition to null
 	test(json_ld_context_term_null, deterministic) :-
@@ -524,10 +572,9 @@
 		assertion(is_list(Expanded)).
 
 	% remove_context_value/3: @base to null
-	test(json_ld_context_base_null, deterministic) :-
-		parse(atom('{"@context":[{"@base":"http://example.org/"},{"@base":null}],"@id":"foo"}'), Doc),
-		expand(Doc, [Node]),
-		assertion(ground(Node)).
+	test(json_ld_context_base_null, deterministic(Expanded == [{'@id'-foo, '@type'-['http://example.org/T']}])) :-
+		parse(atom('{"@context":[{"@base":"http://example.org/"},{"@base":null}],"@id":"foo","@type":"http://example.org/T"}'), Doc),
+		expand(Doc, Expanded).
 
 	% remove_context_value/3: @language to null
 	test(json_ld_context_language_null, deterministic) :-
@@ -590,14 +637,12 @@
 		assertion(Term == {'@id'-'http://example.org/1'}).
 
 	% pair_key_value/3 with equal representation
-	test(json_ld_expand_equal_representation, deterministic) :-
-		json_ld(list, equal, atom)::expand(json(['@context'={'@vocab'='http://example.org/'}, name='Test']), Expanded),
-		assertion(is_list(Expanded)).
+	test(json_ld_expand_equal_representation, deterministic(Expanded == [json(['http://example.org/name'=[json(['@value'='Test'])]])])) :-
+		json_ld(list, equal, atom)::expand(json(['@context'=json(['@vocab'='http://example.org/']), name='Test']), Expanded).
 
 	% pair_key_value/3 with colon representation
-	test(json_ld_expand_colon_representation, deterministic) :-
-		json_ld(list, colon, atom)::expand(json([':'('@context',':'('@vocab','http://example.org/')), ':'(name,'Test')]), Expanded),
-		assertion(is_list(Expanded)).
+	test(json_ld_expand_colon_representation, deterministic(Expanded == [json([':'('http://example.org/name', [json([':'('@value', 'Test')])])])])) :-
+		json_ld(list, colon, atom)::expand(json([':'('@context', json([':'('@vocab','http://example.org/')])), ':'(name,'Test')]), Expanded).
 
 	% expand_pair/4 clause 13: @nest (ignored)
 	test(json_ld_expand_nest, deterministic) :-
@@ -686,8 +731,8 @@
 
 	% Flatten nested nodes - nested node should be extracted
 	test(json_ld_flatten_nested_nodes, deterministic(Flattened == [
-			{'@id'-'http://example.org/john', 'http://schema.org/knows'-[{'@id'-'http://example.org/jane'}]},
-			{'@id'-'http://example.org/jane', 'http://schema.org/name'-[{'@value'-'Jane'}]}
+			{'@id'-'http://example.org/jane', 'http://schema.org/name'-[{'@value'-'Jane'}]},
+			{'@id'-'http://example.org/john', 'http://schema.org/knows'-[{'@id'-'http://example.org/jane'}]}
 		])) :-
 		Expanded = [{'@id'-'http://example.org/john',
 			'http://schema.org/knows'-[{'@id'-'http://example.org/jane', 'http://schema.org/name'-[{'@value'-'Jane'}]}]}],
@@ -704,8 +749,9 @@
 		true.
 
 	% Flatten multiple top-level nodes
-	test(json_ld_flatten_multiple_nodes, deterministic(Flattened == [{'@id'-'http://example.org/b'}, {'@id'-'http://example.org/a'}])) :-
-		Expanded = [{'@id'-'http://example.org/a'}, {'@id'-'http://example.org/b'}],
+	% nodes are sorted by identifier and nodes with no properties are dropped
+	test(json_ld_flatten_multiple_nodes, deterministic(Flattened == [{'@id'-'http://example.org/a', '@type'-['http://example.org/T']}, {'@id'-'http://example.org/b', '@type'-['http://example.org/T']}])) :-
+		Expanded = [{'@id'-'http://example.org/b', '@type'-['http://example.org/T']}, {'@id'-'http://example.org/a', '@type'-['http://example.org/T']}, {'@id'-'http://example.org/c'}],
 		flatten(Expanded, Flattened).
 
 	% Flatten merges nodes with same @id
@@ -742,24 +788,21 @@
 
 	% Flatten reverse properties onto the referenced nodes
 	test(json_ld_flatten_reverse_properties, deterministic(Flattened == [
-			{'@id'-'http://example.org/bob', 'http://schema.org/knows'-[{'@id'-'http://example.org/alice'}], 'http://schema.org/name'-[{'@value'-'Bob'}]},
-			{'@id'-'http://example.org/alice'}
+			{'@id'-'http://example.org/bob', 'http://schema.org/name'-[{'@value'-'Bob'}], 'http://schema.org/knows'-[{'@id'-'http://example.org/alice'}]}
 		])) :-
 		Expanded = [{'@id'-'http://example.org/alice', '@reverse'-{'http://schema.org/knows'-[{'@id'-'http://example.org/bob', 'http://schema.org/name'-[{'@value'-'Bob'}]}]}}],
 		flatten(Expanded, Flattened).
 
 	% Flatten included blocks into the active graph
 	test(json_ld_flatten_included, deterministic(Flattened == [
-			{'@id'-'http://example.org/item', 'http://schema.org/name'-[{'@value'-'Item'}]},
-			{'@id'-'http://example.org/collection'}
+			{'@id'-'http://example.org/item', 'http://schema.org/name'-[{'@value'-'Item'}]}
 		])) :-
 		Expanded = [{'@id'-'http://example.org/collection', '@included'-[{'@id'-'http://example.org/item', 'http://schema.org/name'-[{'@value'-'Item'}]}]}],
 		flatten(Expanded, Flattened).
 
 	% Flatten suppresses duplicate values
 	test(json_ld_flatten_duplicate_suppression, deterministic(Flattened == [
-			{'@id'-'http://example.org/a', 'http://schema.org/knows'-[{'@id'-'http://example.org/b'}]},
-			{'@id'-'http://example.org/b'}
+			{'@id'-'http://example.org/a', 'http://schema.org/knows'-[{'@id'-'http://example.org/b'}]}
 		])) :-
 		Expanded = [{'@id'-'http://example.org/a', 'http://schema.org/knows'-[{'@id'-'http://example.org/b'}, {'@id'-'http://example.org/b'}]}],
 		flatten(Expanded, Flattened).
@@ -785,14 +828,14 @@
 	% =============== Framing Tests ===============
 
 	% Frame nodes by @type
-	test(json_ld_frame_type, deterministic(Framed == [{'@id'-'http://example.org/alice', '@type'-['http://schema.org/Person'], 'http://schema.org/name'-[{'@value'-'Alice'}]}])) :-
+	test(json_ld_frame_type, deterministic(Framed == {'@id'-'http://example.org/alice', '@type'-'http://schema.org/Person', 'http://schema.org/name'-'Alice'})) :-
 		Document = [{'@id'-'http://example.org/alice', '@type'-['http://schema.org/Person'], 'http://schema.org/name'-[{'@value'-'Alice'}]}, {'@id'-'http://example.org/acme', '@type'-['http://schema.org/Organization']}],
 		Frame = {'@type'-'http://schema.org/Person'},
 		frame(Document, Frame, Framed).
 
 	% Frame nodes by @id
-	test(json_ld_frame_id, deterministic(Framed == [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}]}])) :-
-		Document = [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}]}, {'@id'-'http://example.org/bob'}],
+	test(json_ld_frame_id, deterministic(Framed == {'@id'-'http://example.org/alice', 'http://schema.org/name'-'Alice'})) :-
+		Document = [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}]}, {'@id'-'http://example.org/bob', 'http://schema.org/name'-[{'@value'-'Bob'}]}],
 		Frame = {'@id'-'http://example.org/alice'},
 		frame(Document, Frame, Framed).
 
@@ -803,67 +846,333 @@
 		frame(Document, Frame, Framed).
 
 	% Nested frames embed referenced nodes by default
-	test(json_ld_frame_nested_embed, deterministic(Framed == [{'@id'-'http://example.org/alice', 'http://schema.org/knows'-[{'@id'-'http://example.org/bob', 'http://schema.org/name'-[{'@value'-'Bob'}]}]}])) :-
+	test(json_ld_frame_nested_embed, deterministic(Framed == {'@id'-'http://example.org/alice', 'http://schema.org/knows'-{'@id'-'http://example.org/bob', 'http://schema.org/name'-'Bob'}})) :-
 		Document = [{'@id'-'http://example.org/alice', 'http://schema.org/knows'-[{'@id'-'http://example.org/bob'}]}, {'@id'-'http://example.org/bob', 'http://schema.org/name'-[{'@value'-'Bob'}]}],
 		Frame = {'@id'-'http://example.org/alice', 'http://schema.org/knows'-[{}]},
 		frame(Document, Frame, Framed).
 
 	% @embed false keeps references instead of embedding node objects
-	test(json_ld_frame_embed_false, deterministic(Framed == [{'@id'-'http://example.org/alice', 'http://schema.org/knows'-[{'@id'-'http://example.org/bob'}]}])) :-
+	test(json_ld_frame_embed_false, deterministic(Framed == {'@id'-'http://example.org/alice', 'http://schema.org/knows'-{'@id'-'http://example.org/bob'}})) :-
 		Document = [{'@id'-'http://example.org/alice', 'http://schema.org/knows'-[{'@id'-'http://example.org/bob'}]}, {'@id'-'http://example.org/bob', 'http://schema.org/name'-[{'@value'-'Bob'}]}],
 		Frame = {'@id'-'http://example.org/alice', 'http://schema.org/knows'-[{'@embed'- @false}]},
 		frame(Document, Frame, Framed).
 
-	test(json_ld_frame_invalid_embed_prolog_false, error(domain_error(json_ld_framing_boolean, _))) :-
-		Document = [{'@id'-'http://example.org/alice'}],
-		Frame = {'@id'-'http://example.org/alice', '@embed'-false},
+	test(json_ld_frame_invalid_embed_value, error(domain_error(json_ld_invalid_embed_value, _))) :-
+		Document = [{'@id'-'http://example.org/alice', '@type'-['http://example.org/T']}],
+		Frame = {'@id'-'http://example.org/alice', '@embed'-maybe},
 		frame(Document, Frame, _).
 
 	% @explicit true only includes properties present in the frame
-	test(json_ld_frame_explicit, deterministic(Framed == [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}]}])) :-
+	test(json_ld_frame_explicit, deterministic(Framed == {'@id'-'http://example.org/alice', 'http://schema.org/name'-'Alice'})) :-
 		Document = [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}], 'http://schema.org/age'-[{'@value'-30}]}],
 		Frame = {'@id'-'http://example.org/alice', '@explicit'- @true, 'http://schema.org/name'-[{}]},
 		frame(Document, Frame, Framed).
 
-	test(json_ld_frame_invalid_explicit_prolog_true, error(domain_error(json_ld_framing_boolean, _))) :-
-		Document = [{'@id'-'http://example.org/alice'}],
-		Frame = {'@id'-'http://example.org/alice', '@explicit'-true},
+	test(json_ld_frame_invalid_explicit_value, error(domain_error(json_ld_framing_boolean, _))) :-
+		Document = [{'@id'-'http://example.org/alice', '@type'-['http://example.org/T']}],
+		Frame = {'@id'-'http://example.org/alice', '@explicit'-maybe},
 		frame(Document, Frame, _).
 
 	% @requireAll true requires all framed properties to be present
-	test(json_ld_frame_require_all, deterministic(Framed == [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}], 'http://schema.org/age'-[{'@value'-30}]}])) :-
+	test(json_ld_frame_require_all, deterministic(Framed == {'@id'-'http://example.org/alice', 'http://schema.org/age'-30, 'http://schema.org/name'-'Alice'})) :-
 		Document = [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}], 'http://schema.org/age'-[{'@value'-30}]}, {'@id'-'http://example.org/bob', 'http://schema.org/name'-[{'@value'-'Bob'}]}],
 		Frame = {'@requireAll'- @true, 'http://schema.org/name'-[{}], 'http://schema.org/age'-[{}]},
 		frame(Document, Frame, Framed).
 
 	% @default supplies missing framed properties unless omitted
-	test(json_ld_frame_default, deterministic(Framed == [{'@id'-'http://example.org/alice', 'http://schema.org/nick'-['unknown']}])) :-
-		Document = [{'@id'-'http://example.org/alice'}],
+	test(json_ld_frame_default, deterministic(Framed == {'@id'-'http://example.org/alice', 'http://schema.org/nick'-unknown})) :-
+		Document = [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}]}],
 		Frame = {'@id'-'http://example.org/alice', '@explicit'- @true, 'http://schema.org/nick'-[{'@default'-'unknown'}]},
 		frame(Document, Frame, Framed).
 
 	% @omitDefault true suppresses missing default values
-	test(json_ld_frame_omit_default, deterministic(Framed == [{'@id'-'http://example.org/alice'}])) :-
-		Document = [{'@id'-'http://example.org/alice'}],
+	test(json_ld_frame_omit_default, deterministic(Framed == {'@id'-'http://example.org/alice'})) :-
+		Document = [{'@id'-'http://example.org/alice', 'http://schema.org/name'-[{'@value'-'Alice'}]}],
 		Frame = {'@id'-'http://example.org/alice', '@explicit'- @true, '@omitDefault'- @true, 'http://schema.org/nick'-[{'@default'-'unknown'}]},
 		frame(Document, Frame, Framed).
 
 	% @reverse frames nodes that reference the matched node
-	test(json_ld_frame_reverse, deterministic(Framed == [{'@id'-'http://example.org/alice', '@reverse'-{'http://schema.org/knows'-[{'@id'-'http://example.org/bob', 'http://schema.org/knows'-[{'@id'-'http://example.org/alice'}]}]}}])) :-
+	test(json_ld_frame_reverse, deterministic(Framed == {'@id'-'http://example.org/alice', '@reverse'-{'http://schema.org/knows'-{'@id'-'http://example.org/bob', 'http://schema.org/knows'-{'@id'-'http://example.org/alice'}}}})) :-
 		Document = [{'@id'-'http://example.org/alice'}, {'@id'-'http://example.org/bob', 'http://schema.org/knows'-[{'@id'-'http://example.org/alice'}]}],
 		Frame = {'@id'-'http://example.org/alice', '@reverse'-{'http://schema.org/knows'-[{}]}},
 		frame(Document, Frame, Framed).
 
 	% @list frames node references inside list objects
-	test(json_ld_frame_list, deterministic(Framed == [{'@id'-'http://example.org/list', 'http://schema.org/items'-[{'@list'-[{'@id'-'http://example.org/item', 'http://schema.org/name'-[{'@value'-'Item'}]}]}]}])) :-
+	test(json_ld_frame_list, deterministic(Framed == {'@id'-'http://example.org/list', 'http://schema.org/items'-{'@list'-[{'@id'-'http://example.org/item', 'http://schema.org/name'-'Item'}]}})) :-
 		Document = [{'@id'-'http://example.org/list', 'http://schema.org/items'-[{'@list'-[{'@id'-'http://example.org/item'}]}]}, {'@id'-'http://example.org/item', 'http://schema.org/name'-[{'@value'-'Item'}]}],
 		Frame = {'@id'-'http://example.org/list', 'http://schema.org/items'-[{'@list'-[{}]}]},
 		frame(Document, Frame, Framed).
 
 	% Recursive embedding stops at cycles and keeps the repeated node as a reference
-	test(json_ld_frame_cycle_prevention, deterministic(Framed == [{'@id'-'http://example.org/a', 'http://schema.org/knows'-[{'@id'-'http://example.org/b', 'http://schema.org/knows'-[{'@id'-'http://example.org/a'}]}]}])) :-
+	test(json_ld_frame_cycle_prevention, deterministic(Framed == {'@id'-'http://example.org/a', 'http://schema.org/knows'-{'@id'-'http://example.org/b', 'http://schema.org/knows'-{'@id'-'http://example.org/a'}}})) :-
 		Document = [{'@id'-'http://example.org/a', 'http://schema.org/knows'-[{'@id'-'http://example.org/b'}]}, {'@id'-'http://example.org/b', 'http://schema.org/knows'-[{'@id'-'http://example.org/a'}]}],
 		Frame = {'@id'-'http://example.org/a', 'http://schema.org/knows'-[{'http://schema.org/knows'-[{}]}]},
 		frame(Document, Frame, Framed).
+
+	% =============== Context Processing and Expansion Tests (JSON-LD 1.1) ===============
+
+	test(json_ld_expand_language_map, deterministic(Expanded == [{'http://ex/label'-[{'@value'-'Hello', '@language'-en}, {'@value'-a, '@language'-de}, {'@value'-b, '@language'-de}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', label-{'@container'-'@language'}}, label-{en-'Hello', de-[a, b]}}, Expanded).
+
+	test(json_ld_expand_index_map, deterministic(Expanded == [{'http://ex/author'-[{'@index'-x, 'http://ex/name'-[{'@value'-'A'}]}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', author-{'@container'-'@index'}}, author-{x-{name-'A'}}}, Expanded).
+
+	test(json_ld_expand_id_map, deterministic(Expanded == [{'http://ex/author'-[{'@id'-'http://ex/a', 'http://ex/name'-[{'@value'-'A'}]}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', author-{'@container'-'@id'}}, author-{'http://ex/a'-{name-'A'}}}, Expanded).
+
+	test(json_ld_expand_type_map, deterministic(Expanded == [{'http://ex/typed'-[{'http://ex/name'-[{'@value'-'A'}], '@type'-['http://ex/T']}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', typed-{'@container'-'@type'}}, typed-{'T'-{name-'A'}}}, Expanded).
+
+	test(json_ld_expand_graph_container, deterministic(Expanded == [{'http://ex/g'-[{'@graph'-[{'http://ex/name'-[{'@value'-'A'}]}]}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', g-{'@container'-'@graph'}}, g-{name-'A'}}, Expanded).
+
+	test(json_ld_expand_list_container, deterministic(Expanded == [{'http://ex/l'-[{'@list'-[{'@value'-1}, {'@value'-2}]}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', l-{'@container'-'@list'}}, l-[1, 2]}, Expanded).
+
+	test(json_ld_expand_reverse_term, deterministic(Expanded == [{'@id'-'http://ex/a', '@reverse'-{'http://ex/knows'-[{'@id'-'http://ex/b'}]}}])) :-
+		expand({'@context'-{knows-{'@reverse'-'http://ex/knows'}}, '@id'-'http://ex/a', knows-{'@id'-'http://ex/b'}}, Expanded).
+
+	test(json_ld_expand_prefix_flag, deterministic(Expanded == [{'http://ex/p'-[{'@value'-v}]}])) :-
+		expand({'@context'-{ex-{'@id'-'http://ex/', '@prefix'- @true}}, 'ex:p'-v}, Expanded).
+
+	test(json_ld_expand_compact_iri_vocab, deterministic(Expanded == [{'http://ex/ns/p'-[{'@value'-v}]}])) :-
+		expand({'@context'-[{ex-'http://ex/'}, {'@vocab'-'ex:ns/'}], p-v}, Expanded).
+
+	test(json_ld_expand_property_scoped_context, deterministic(Expanded == [{'http://ex/a'-[{'http://other/b'-[{'@value'-1}]}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', a-{'@context'-{'@vocab'-'http://other/'}}}, a-{b-1}}, Expanded).
+
+	test(json_ld_expand_type_scoped_context, deterministic(Expanded == [{'@type'-['http://ex/T'], 'http://other/name'-[{'@value'-n}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', 'T'-{'@context'-{name-'http://other/name'}}}, '@type'-'T', name-n}, Expanded).
+
+	test(json_ld_expand_protected_term_redefinition, error(domain_error(json_ld_protected_term_redefinition, name))) :-
+		expand({'@context'-[{'@protected'- @true, name-'http://a/name'}, {name-'http://b/name'}], name-n}, _).
+
+	test(json_ld_expand_json_literal, deterministic(Expanded == [{'http://ex/data'-[{'@value'-{a-[1, 2]}, '@type'-'@json'}]}])) :-
+		expand({'@context'-{data-{'@id'-'http://ex/data', '@type'-'@json'}}, data-{a-[1, 2]}}, Expanded).
+
+	test(json_ld_expand_type_none, deterministic(Expanded == [{'http://ex/v'-[{'@value'-text, '@language'-en}]}])) :-
+		expand({'@context'-{'@language'-en, v-{'@id'-'http://ex/v', '@type'-'@none'}}, v-text}, Expanded).
+
+	test(json_ld_expand_default_direction, deterministic(Expanded == [{'http://ex/v'-[{'@value'-text, '@language'-ar, '@direction'-rtl}]}])) :-
+		expand({'@context'-{'@vocab'-'http://ex/', '@direction'-rtl, '@language'-ar}, v-text}, Expanded).
+
+	test(json_ld_expand_cyclic_iri_mapping, error(domain_error(json_ld_cyclic_iri_mapping, a))) :-
+		expand({'@context'-{a-'b:x', b-'a:y'}, a-1}, _).
+
+	test(json_ld_expand_keyword_redefinition, error(domain_error(json_ld_keyword_redefinition, '@id'))) :-
+		expand({'@context'-{'@id'-'http://ex/x'}, a-1}, _).
+
+	test(json_ld_expand_processing_mode_1_0, error(domain_error(json_ld_processing_mode_conflict, _))) :-
+		expand({'@context'-{'@version'-1.1}, '@id'-'http://x', a-1}, _, [processing_mode('1.0')]).
+
+	test(json_ld_expand_invalid_container, error(domain_error(json_ld_invalid_container_mapping, _))) :-
+		expand({'@context'-{a-{'@id'-'http://ex/a', '@container'-'@foo'}}, a-1}, _).
+
+	test(json_ld_expand_option_expand_context, deterministic(Expanded == [{'http://ex/name'-[{'@value'-n}]}])) :-
+		expand({name-n}, Expanded, [expand_context({'@vocab'-'http://ex/'})]).
+
+	test(json_ld_expand_option_ordered, deterministic(Expanded == [{'http://ex/a'-[{'@value'-2}], 'http://ex/b'-[{'@value'-1}]}])) :-
+		expand({b-1, a-2}, Expanded, [expand_context({'@vocab'-'http://ex/'}), ordered(true)]).
+
+	test(json_ld_expand_option_base, deterministic(Expanded == [{'@id'-'http://ex/d/x', '@type'-['http://ex/T']}])) :-
+		expand({'@id'-x, '@type'-'http://ex/T'}, Expanded, [base('http://ex/d/')]).
+
+	% =============== Compaction Tests (JSON-LD 1.1) ===============
+
+	test(json_ld_compact_language_map, deterministic(Compacted == {'@context'-{label-{'@id'-'http://ex/label', '@container'-'@language'}}, '@id'-'http://ex/a', label-{en-'Hello', de-'Hallo'}})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/label'-[{'@value'-'Hello', '@language'-en}, {'@value'-'Hallo', '@language'-de}]}, {'@context'-{label-{'@id'-'http://ex/label', '@container'-'@language'}}}, Compacted).
+
+	test(json_ld_compact_typed_term, deterministic(Compacted == {'@context'-{d-{'@id'-'http://ex/d', '@type'-'http://ex/date'}, d2-'http://ex/d'}, '@id'-'http://ex/a', d-'2020'})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/d'-[{'@value'-'2020', '@type'-'http://ex/date'}]}, {'@context'-{d-{'@id'-'http://ex/d', '@type'-'http://ex/date'}, d2-'http://ex/d'}}, Compacted).
+
+	test(json_ld_compact_set_container, deterministic(Compacted == {'@context'-{s-{'@id'-'http://ex/s', '@container'-'@set'}}, '@id'-'http://ex/a', s-[1]})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/s'-[{'@value'-1}]}, {'@context'-{s-{'@id'-'http://ex/s', '@container'-'@set'}}}, Compacted).
+
+	test(json_ld_compact_list_container, deterministic(Compacted == {'@context'-{l-{'@id'-'http://ex/l', '@container'-'@list'}}, '@id'-'http://ex/a', l-[1, 2]})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/l'-[{'@list'-[{'@value'-1}, {'@value'-2}]}]}, {'@context'-{l-{'@id'-'http://ex/l', '@container'-'@list'}}}, Compacted).
+
+	test(json_ld_compact_index_map, deterministic(Compacted == {'@context'-{i-{'@id'-'http://ex/i', '@container'-'@index'}}, '@id'-'http://ex/a', i-{k-{'@id'-'http://ex/b'}}})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/i'-[{'@id'-'http://ex/b', '@index'-k}]}, {'@context'-{i-{'@id'-'http://ex/i', '@container'-'@index'}}}, Compacted).
+
+	test(json_ld_compact_property_valued_index_map, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/', i-{'@container'-'@index', '@index'-k}}, '@id'-'http://ex/a', i-{kk-{'@id'-'http://ex/b'}}})) :-
+		compact([{'@id'-'http://ex/a', 'http://ex/i'-[{'@id'-'http://ex/b', 'http://ex/k'-[{'@value'-kk}]}]}], {'@context'-{'@vocab'-'http://ex/', i-{'@container'-'@index', '@index'-k}}}, Compacted).
+
+	test(json_ld_compact_id_map, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/', m-{'@container'-'@id'}}, '@id'-'http://ex/a', m-{'http://ex/b'-{n-1}}})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/m'-[{'@id'-'http://ex/b', 'http://ex/n'-[{'@value'-1}]}]}, {'@context'-{'@vocab'-'http://ex/', m-{'@container'-'@id'}}}, Compacted).
+
+	test(json_ld_compact_type_map, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/', m-{'@container'-'@type'}}, '@id'-'http://ex/a', m-{'T'-{n-1}}})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/m'-[{'@type'-['http://ex/T'], 'http://ex/n'-[{'@value'-1}]}]}, {'@context'-{'@vocab'-'http://ex/', m-{'@container'-'@type'}}}, Compacted).
+
+	test(json_ld_compact_vocab_and_prefix, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/', o-'http://other/'}, '@id'-'http://ex/a', '@type'-'T', 'o:p'-1})) :-
+		compact({'@id'-'http://ex/a', '@type'-['http://ex/T'], 'http://other/p'-[{'@value'-1}]}, {'@context'-{'@vocab'-'http://ex/', o-'http://other/'}}, Compacted).
+
+	test(json_ld_compact_named_graph, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/'}, '@id'-'http://ex/g', '@graph'-[{'@id'-'http://ex/a', p-1}]})) :-
+		compact({'@id'-'http://ex/g', '@graph'-[{'@id'-'http://ex/a', 'http://ex/p'-[{'@value'-1}]}]}, {'@context'-{'@vocab'-'http://ex/'}}, Compacted).
+
+	test(json_ld_compact_multiple_nodes, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/'}, '@graph'-[{'@id'-'http://ex/a', p-1}, {'@id'-'http://ex/b', p-2}]})) :-
+		compact([{'@id'-'http://ex/a', 'http://ex/p'-[{'@value'-1}]}, {'@id'-'http://ex/b', 'http://ex/p'-[{'@value'-2}]}], {'@context'-{'@vocab'-'http://ex/'}}, Compacted).
+
+	test(json_ld_compact_option_compact_arrays_false, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/'}, '@graph'-[{'@id'-'http://ex/a', p-[1]}]})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/p'-[{'@value'-1}]}, {'@context'-{'@vocab'-'http://ex/'}}, Compacted, [compact_arrays(false)]).
+
+	test(json_ld_compact_nest, deterministic(Compacted == {'@context'-{p-{'@id'-'http://ex/p', '@nest'-'@nest'}}, '@id'-'http://ex/a', '@nest'-{p-1}})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/p'-[{'@value'-1}]}, {'@context'-{p-{'@id'-'http://ex/p', '@nest'-'@nest'}}}, Compacted).
+
+	test(json_ld_compact_reverse_term, deterministic(Compacted == {'@context'-{knows-{'@reverse'-'http://ex/knows'}}, '@id'-'http://ex/a', knows-{'@id'-'http://ex/b'}})) :-
+		compact({'@id'-'http://ex/a', '@reverse'-{'http://ex/knows'-[{'@id'-'http://ex/b'}]}}, {'@context'-{knows-{'@reverse'-'http://ex/knows'}}}, Compacted).
+
+	test(json_ld_compact_keyword_aliases, deterministic(Compacted == {'@context'-{id-'@id', type-'@type'}, id-'http://ex/a', type-'http://ex/T'})) :-
+		compact({'@id'-'http://ex/a', '@type'-['http://ex/T']}, {'@context'-{id-'@id', type-'@type'}}, Compacted).
+
+	test(json_ld_compact_relative_iris, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/'}, '@id'-b, p-{'@id'-c}})) :-
+		compact({'@id'-'http://ex/a/b', 'http://ex/p'-[{'@id'-'http://ex/a/c'}]}, {'@context'-{'@vocab'-'http://ex/'}}, Compacted, [base('http://ex/a/x')]).
+
+	test(json_ld_compact_type_scoped_context, deterministic(Compacted == {'@context'-{'@vocab'-'http://ex/', 'T'-{'@context'-{nn-'http://ex/n'}}}, '@type'-'T', nn-1})) :-
+		compact({'@type'-['http://ex/T'], 'http://ex/n'-[{'@value'-1}]}, {'@context'-{'@vocab'-'http://ex/', 'T'-{'@context'-{nn-'http://ex/n'}}}}, Compacted).
+
+	test(json_ld_compact_direction, deterministic(Compacted == {'@context'-{p-{'@id'-'http://ex/p', '@language'-ar, '@direction'-rtl}}, p-t})) :-
+		compact({'http://ex/p'-[{'@value'-t, '@language'-ar, '@direction'-rtl}]}, {'@context'-{p-{'@id'-'http://ex/p', '@language'-ar, '@direction'-rtl}}}, Compacted).
+
+	test(json_ld_compact_without_context_entry, deterministic(Compacted == {'@id'-'http://ex/a', 'http://ex/p'-1})) :-
+		compact({'@id'-'http://ex/a', 'http://ex/p'-[{'@value'-1}]}, {}, Compacted).
+
+	test(json_ld_compact_iri_confused_with_prefix, error(domain_error(json_ld_iri_confused_with_prefix, _))) :-
+		compact({'@id'-'http://ex/a', 'ex:p'-[{'@value'-1}]}, {'@context'-{ex-'http://ex/'}}, _).
+
+	% =============== Flattening and Framing Tests (JSON-LD 1.1) ===============
+
+	test(json_ld_flatten_compacted, deterministic(Flattened == {'@context'-{p-'http://ex/p'}, '@graph'-[{'@id'-'http://ex/a', p-{'@id'-'http://ex/b'}}, {'@id'-'http://ex/b', p-1}]})) :-
+		flatten({'@context'-{p-'http://ex/p'}, '@id'-'http://ex/a', p-{'@id'-'http://ex/b', p-1}}, {'@context'-{p-'http://ex/p'}}, Flattened).
+
+	test(json_ld_flatten_blank_node_labels, deterministic(Flattened == [{'@id'-'_:b0', 'http://ex/p'-[{'@id'-'_:b1'}]}, {'@id'-'_:b1', 'http://ex/q'-[{'@value'-1}]}])) :-
+		flatten({'http://ex/p'-{'http://ex/q'-1}}, Flattened).
+
+	test(json_ld_frame_embed_never_option, deterministic(Framed == {'@id'-'http://ex/a', 'http://ex/k'-{'@id'-'http://ex/b'}})) :-
+		Document = [{'@id'-'http://ex/a', 'http://ex/k'-[{'@id'-'http://ex/b'}]}, {'@id'-'http://ex/b', 'http://ex/n'-[{'@value'-'B'}]}],
+		frame(Document, {'@id'-'http://ex/a', 'http://ex/k'-[{}]}, Framed, [embed('@never')]).
+
+	test(json_ld_frame_omit_graph_false, deterministic(Framed == {'@graph'-[{'@id'-'http://ex/a', 'http://ex/n'-'A'}]})) :-
+		frame([{'@id'-'http://ex/a', 'http://ex/n'-[{'@value'-'A'}]}], {'@id'-'http://ex/a'}, Framed, [omit_graph(false)]).
+
+	test(json_ld_frame_multiple_matches, deterministic(Framed == {'@context'-{'@vocab'-'http://ex/'}, '@graph'-[{'@id'-'http://ex/a', k-{'@id'-'http://ex/b', n-'B'}}, {'@id'-'http://ex/b', n-'B'}]})) :-
+		Document = [{'@id'-'http://ex/a', 'http://ex/k'-[{'@id'-'http://ex/b'}]}, {'@id'-'http://ex/b', 'http://ex/n'-[{'@value'-'B'}]}],
+		frame(Document, {'@context'-{'@vocab'-'http://ex/'}, '@id'-['http://ex/a', 'http://ex/b']}, Framed).
+
+	test(json_ld_frame_type_wildcard, deterministic(Framed == {'@id'-'http://ex/a', '@type'-'http://ex/T'})) :-
+		Document = [{'@id'-'http://ex/a', '@type'-['http://ex/T']}, {'@id'-'http://ex/b', 'http://ex/n'-[{'@value'-1}]}],
+		frame(Document, {'@type'-{}}, Framed).
+
+	test(json_ld_frame_value_pattern, deterministic(Framed == {'@id'-'http://ex/a', 'http://ex/n'-{'@value'-x, '@language'-en}})) :-
+		Document = [{'@id'-'http://ex/a', 'http://ex/n'-[{'@value'-x, '@language'-en}, {'@value'-y}]}],
+		frame(Document, {'@id'-'http://ex/a', 'http://ex/n'-{'@value'-{}, '@language'-'EN'}}, Framed).
+
+	test(json_ld_frame_invalid_blank_node_id, error(domain_error(json_ld_invalid_frame, _))) :-
+		frame([{'@id'-'http://ex/a', '@type'-['http://ex/T']}], {'@id'-'_:b'}, _).
+
+	test(json_ld_frame_list_items, deterministic(Framed == {'@id'-'http://ex/a', 'http://ex/l'-{'@list'-[{'@id'-'http://ex/x', 'http://ex/n'-1}, v]}})) :-
+		Document = [{'@id'-'http://ex/a', 'http://ex/l'-[{'@list'-[{'@id'-'http://ex/x'}, {'@id'-'http://ex/y'}, {'@value'-v}]}]}, {'@id'-'http://ex/x', 'http://ex/n'-[{'@value'-1}]}, {'@id'-'http://ex/y', 'http://ex/n'-[{'@value'-2}]}],
+		frame(Document, {'@id'-'http://ex/a', 'http://ex/l'-{'@list'-[{'@id'-'http://ex/x'}]}}, Framed).
+
+	test(json_ld_frame_included, deterministic(Framed == {'@context'-{'@vocab'-'http://ex/'}, foo-bar, p-value, '@included'-{foo-bar, p-value2}})) :-
+		Document = [{'http://ex/p'-[{'@value'-value}], 'http://ex/foo'-[{'@value'-bar}]}, {'http://ex/p'-[{'@value'-value2}], 'http://ex/foo'-[{'@value'-bar}]}],
+		Frame = {'@context'-{'@vocab'-'http://ex/'}, '@requireAll'- @true, p-value, foo-bar, '@included'-[{'@requireAll'- @true, p-value2, foo-bar}]},
+		frame(Document, Frame, Framed).
+
+	% a top-level @graph in the frame selects the default graph
+	test(json_ld_frame_default_graph, deterministic(Framed == {'@context'-{'@vocab'-'http://ex/'}, '@id'-'http://ex/c', proof-{'@graph'-{'@type'-'Proof', signer-{'@id'-'http://ex/s', n-signer}}}})) :-
+		frame_graph_document(Document),
+		frame(Document, {'@context'-{'@vocab'-'http://ex/'}, '@graph'-{proof-{}}}, Framed).
+
+	% otherwise the graphs are merged
+	test(json_ld_frame_merged_graph, deterministic(Framed == {'@context'-{'@vocab'-'http://ex/'}, '@id'-'http://ex/s', n-[subject, signer]})) :-
+		frame_graph_document(Document),
+		frame(Document, {'@context'-{'@vocab'-'http://ex/'}, '@id'-'http://ex/s'}, Framed).
+
+	test(json_ld_frame_prune_blank_nodes_in_types, deterministic(Framed == {'@context'-{'@vocab'-'http://ex/'}, '@graph'-[{'@type'-'_:b1', p-1}, {'@id'-'_:b1', n-t}]})) :-
+		Document = [{'@id'-'_:a', '@type'-['_:t'], 'http://ex/p'-[{'@value'-1}]}, {'@id'-'_:t', 'http://ex/n'-[{'@value'-t}]}],
+		frame(Document, {'@context'-{'@vocab'-'http://ex/'}}, Framed).
+
+	% =============== Remote Documents ===============
+
+	test(json_ld_expand_remote_document_file_url, deterministic) :-
+		^^file_path('test_files/remote_document.jsonld', Path),
+		atom_concat('file://', Path, URL),
+		expand(url(URL), [{'@id'-Id, 'http://schema.org/name'-[{'@value'-'Alice'}]}]),
+		assertion(sub_atom(Id, _, _, 0, '/test_files/alice')).
+
+	test(json_ld_expand_remote_document_loader, deterministic(Expanded == [{'@id'-'http://example.org/docs/alice', 'http://schema.org/name'-[{'@value'-'Alice'}]}])) :-
+		expand(url('http://example.org/docs/doc.json'), Expanded, [document_loader(json_ld_test_remote_loader)]).
+
+	test(json_ld_expand_remote_document_redirect_base, deterministic(Expanded == [{'@id'-'http://example.org/final/x', 'http://schema.org/name'-[{'@value'-'R'}]}])) :-
+		expand(url('http://example.org/redirect'), Expanded, [document_loader(json_ld_test_remote_loader)]).
+
+	test(json_ld_expand_remote_document_base_option, deterministic(Expanded == [{'@id'-'http://other.org/x', 'http://schema.org/name'-[{'@value'-'R'}]}])) :-
+		expand(url('http://example.org/redirect'), Expanded, [document_loader(json_ld_test_remote_loader), base('http://other.org/')]).
+
+	test(json_ld_expand_remote_document_linked_context, deterministic(Expanded == [{'http://schema.org/name'-[{'@value'-'Bob'}]}])) :-
+		expand(url('http://example.org/docs/linked.json'), Expanded, [document_loader(json_ld_test_remote_loader)]).
+
+	test(json_ld_expand_remote_document_missing, error(domain_error(json_ld_loading_document_failed, _))) :-
+		expand(url('http://example.org/missing'), _, [document_loader(json_ld_test_remote_loader)]).
+
+	test(json_ld_expand_remote_document_var_url, error(instantiation_error)) :-
+		expand(url(_), _).
+
+	test(json_ld_expand_remote_document_invalid_url, error(type_error(atom, 42))) :-
+		expand(url(42), _).
+
+	test(json_ld_compact_remote_context, deterministic(Compacted == {'@context'-{name-'http://schema.org/name'}, name-'Bob'})) :-
+		compact({'http://schema.org/name'-'Bob'}, url('http://example.org/docs/ctx.json'), Compacted, [document_loader(json_ld_test_remote_loader)]).
+
+	test(json_ld_compact_remote_document, deterministic(Compacted == {'@context'-{name-'http://schema.org/name'}, '@id'-alice, name-'Alice'})) :-
+		compact(url('http://example.org/docs/doc.json'), {'@context'-{name-'http://schema.org/name'}}, Compacted, [document_loader(json_ld_test_remote_loader), base('http://example.org/docs/')]).
+
+	test(json_ld_flatten_remote_document, deterministic(Flattened == [{'@id'-'http://example.org/docs/alice', 'http://schema.org/name'-[{'@value'-'Alice'}]}])) :-
+		flatten(url('http://example.org/docs/doc.json'), @null, Flattened, [document_loader(json_ld_test_remote_loader)]).
+
+	test(json_ld_frame_remote_document_and_frame, deterministic(Framed == {'@context'-{name-'http://schema.org/name'}, '@id'-alice, name-'Alice'})) :-
+		frame(url('http://example.org/docs/doc.json'), url('http://example.org/docs/frame.json'), Framed, [document_loader(json_ld_test_remote_loader)]).
+
+	test(json_ld_http_headers_content_type_and_links, deterministic) :-
+		atom_codes('HTTP/1.1 200 OK\r\nContent-Type: Application/JSON; charset=utf-8\r\nLink: <ctx.jsonld>; rel="http://www.w3.org/ns/json-ld#context"; type="application/ld+json"\r\nLink: <http://a/b>; rel="alternate foo", <http://c/d>;rel=next\r\n\r\n', Codes),
+		json_ld_http_headers::parse_response_headers(Codes, ContentType, Links),
+		assertion(ContentType == 'application/json'),
+		assertion(Links == [link('ctx.jsonld', [rel-'http://www.w3.org/ns/json-ld#context', type-'application/ld+json']), link('http://a/b', [rel-'alternate foo']), link('http://c/d', [rel-next])]).
+
+	test(json_ld_http_headers_last_response, deterministic) :-
+		atom_codes('HTTP/1.1 301 Moved\r\nContent-Type: text/html\r\nLink: <http://a/old>; rel=alternate\r\n\r\nHTTP/1.1 200 OK\r\nContent-Type: application/ld+json\r\n\r\n', Codes),
+		json_ld_http_headers::parse_response_headers(Codes, ContentType, Links),
+		assertion(ContentType == 'application/ld+json'),
+		assertion(Links == []).
+
+	test(json_ld_http_headers_no_content_type, deterministic(ContentType == none)) :-
+		atom_codes('HTTP/1.1 200 OK\r\nServer: test\r\n\r\n', Codes),
+		json_ld_http_headers::parse_response_headers(Codes, ContentType, _).
+
+	test(json_ld_http_headers_select_json_ld, deterministic(Action == use_document(none))) :-
+		json_ld_http_headers::select_document('application/ld+json', [link(ctx, [rel-'http://www.w3.org/ns/json-ld#context'])], 'http://ex.org/d', Action).
+
+	test(json_ld_http_headers_select_json_with_context_link, deterministic(Action == use_document('http://ex.org/docs/ctx.jsonld'))) :-
+		json_ld_http_headers::select_document('application/json', [link('ctx.jsonld', [rel-'http://www.w3.org/ns/json-ld#context'])], 'http://ex.org/docs/d.json', Action).
+
+	test(json_ld_http_headers_select_plus_json_suffix, deterministic(Action == use_document(none))) :-
+		json_ld_http_headers::select_document('application/vnd.api+json', [], 'http://ex.org/d', Action).
+
+	test(json_ld_http_headers_select_multiple_context_links, error(domain_error(json_ld_multiple_context_link_headers, _))) :-
+		json_ld_http_headers::select_document('application/json', [link(a, [rel-'http://www.w3.org/ns/json-ld#context']), link(b, [rel-'http://www.w3.org/ns/json-ld#context'])], 'http://ex.org/d', _).
+
+	test(json_ld_http_headers_select_alternate, deterministic(Action == fetch('http://ex.org/docs/alt.jsonld'))) :-
+		json_ld_http_headers::select_document('text/html', [link('alt.jsonld', [rel-alternate, type-'application/ld+json'])], 'http://ex.org/docs/page.html', Action).
+
+	test(json_ld_http_headers_select_unusable, fail) :-
+		json_ld_http_headers::select_document('text/html', [link(x, [rel-next])], 'http://ex.org/d', _).
+
+	% auxiliary predicates
+
+	frame_graph_document([
+		{'@id'-'http://ex/c', 'http://ex/proof'-[{'@id'-'_:g'}]},
+		{'@id'-'_:g', '@graph'-[{'@id'-'_:p', '@type'-['http://ex/Proof'], 'http://ex/signer'-[{'@id'-'http://ex/s'}]}, {'@id'-'http://ex/s', 'http://ex/n'-[{'@value'-signer}]}]},
+		{'@id'-'http://ex/s', 'http://ex/n'-[{'@value'-subject}]}
+	]).
 
 :- end_object.

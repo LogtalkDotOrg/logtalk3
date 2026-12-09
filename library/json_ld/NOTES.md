@@ -23,9 +23,11 @@ ________________________________________________________________________
 
 The `json_ld` library provides predicates for parsing, generating, expanding,
 compacting, flattening, and framing JSON-LD 1.1 (JSON-based Serialization for
-Linked Data) documents based on the W3C Recommendation found at:
+Linked Data) documents based on the W3C Recommendations found at:
 
-https://www.w3.org/TR/json-ld11/
+https://www.w3.org/TR/json-ld11/  
+https://www.w3.org/TR/json-ld11-api/  
+https://www.w3.org/TR/json-ld11-framing/
 
 This library builds on top of the `json` library for JSON parsing and
 generation, and uses the same representation choices for JSON data.
@@ -33,6 +35,10 @@ It includes parametric objects whose parameters allow selecting the
 representation for parsed JSON objects (`curly` or `list`), JSON text
 strings (`atom`, `chars`, or `codes`) and JSON pairs (`dash`, `equal`,
 or `colon`).
+
+The conversion between JSON-LD and RDF is provided by the `json_ld_rdf`
+library, which implements the RDF parser and serializer protocols using
+this library.
 
 
 API documentation
@@ -48,6 +54,8 @@ Loading
 To load this library, load its `loader.lgt` file:
 
 	| ?- logtalk_load(json_ld(loader)).
+
+The library also loads the `json`, `iri`, `dictionaries`, `options`, and `os` libraries.
 
 
 Testing
@@ -92,17 +100,31 @@ data in a context-independent way:
 	Expanded = [{'http://schema.org/name'-[{'@value'-'Manu Sporny'}]}]
 	yes
 
+The `expand/3` predicate takes a list of options. The supported options are
+described in the protocol documentation and include `base(IRI)`,
+`expand_context(Context)`, `processing_mode(Mode)`, `ordered(Boolean)`, and
+`document_loader(Loader)`.
+
 
 Compaction
 ----------
 
 Compaction is the process of applying a context to shorten IRIs to terms
-or compact IRIs. The current implementation provides basic key and value
-compaction but does not yet implement the full JSON-LD 1.1 inverse context
-selection algorithm:
+or compact IRIs. The library implements the JSON-LD 1.1 compaction algorithm
+(including the inverse context and term selection that takes into account
+containers, types, languages, base directions, reverse properties, and
+indexes). The document to be compacted is expanded first and the result
+includes the context:
 
-	| ?- json_ld::expand({'@context'-{name-'http://schema.org/name'}, name-'Manu Sporny'}, Expanded),
-	     json_ld::compact(Expanded, {'@context'-{name-'http://schema.org/name'}}, Compacted).
+	| ?- json_ld::compact(
+	         {'@id'-'http://example.org/a', 'http://schema.org/name'-[{'@value'-'Manu Sporny'}]},
+	         {'@context'-{name-'http://schema.org/name'}},
+	         Compacted).
+	Compacted = {'@context'-{name-'http://schema.org/name'}, '@id'-'http://example.org/a', name-'Manu Sporny'}
+	yes
+
+The `compact/4` predicate takes a list of options, including
+`compact_arrays(Boolean)` and `compact_to_relative(Boolean)`.
 
 
 Flattening
@@ -111,156 +133,148 @@ Flattening
 Flattening uses node map generation to collect node objects into an expanded
 flat array, with nested node objects replaced by references. Blank node
 identifiers are generated for nodes that don't have an `@id` and existing blank
-node identifiers are relabeled consistently:
+node identifiers are relabeled consistently. Nodes are sorted by their
+identifiers and nodes that have no properties other than `@id` are not included
+in the output:
 
-	| ?- json_ld::parse(atom('{"@context":{"knows":"http://xmlns.com/foaf/0.1/knows"},"@id":"http://example.org/john","knows":{"@id":"http://example.org/jane"}}'), Doc),
-	     json_ld::expand(Doc, Expanded),
-	     json_ld::flatten(Expanded, Flattened).
+	| ?- json_ld::parse(atom('{"@context":{"knows":"http://xmlns.com/foaf/0.1/knows"},"@id":"http://example.org/john","knows":{"@id":"http://example.org/jane","knows":{"@id":"http://example.org/john"}}}'), Doc),
+	     json_ld::flatten(Doc, Flattened).
+
+The `flatten/3-4` predicates compact the flattened document using a given
+context (the result is an object with a `@graph` entry).
 
 
 Framing
 -------
 
 Framing selects and shapes nodes from a JSON-LD document using a frame. The
-`frame/3` predicate expands the input document and frame, generates a node map,
-matches nodes by `@id`, `@type`, and framed properties, and embeds referenced
-nodes according to the framing options. When the frame includes a context, the
-framed result is compacted using that context:
+`frame/3-4` predicates expand the input document and the frame, merge the
+graphs of the input document (unless the frame has a top-level `@graph`
+entry), match nodes by `@id`, `@type`, and property patterns (wildcards, match
+none, value patterns, and node patterns), embed referenced nodes according to
+the framing flags, and compact the result using the context of the frame:
 
-  | ?- json_ld::frame(
-          {'@context'-{name-'http://schema.org/name'}, '@id'-'http://example.org/alice', name-'Alice'},
-          {'@context'-{name-'http://schema.org/name'}, '@id'-'http://example.org/alice'},
-          Framed).
+	| ?- json_ld::frame(
+	         {'@context'-{name-'http://schema.org/name'}, '@id'-'http://example.org/alice', name-'Alice'},
+	         {'@context'-{name-'http://schema.org/name'}, '@id'-'http://example.org/alice'},
+	         Framed).
+
+The supported framing options are `embed(Embed)` (`true`, `false`, `'@always'`,
+`'@once'`, or `'@never'`), `explicit(Boolean)`, `require_all(Boolean)`,
+`omit_default(Boolean)`, `omit_graph(Boolean)`, and
+`prune_blank_node_identifiers(Boolean)`. Each of the first four options can
+also be set per frame using the corresponding framing keyword.
 
 
-Implemented Features
+Remote documents and contexts
+-----------------------------
+
+Contexts referenced by IRI (including the contexts in the `@import` entry of
+a context) are loaded using the `document_loader/1` option. By default,
+`file:` URLs and plain file paths are read from the file system, and `http:`
+and `https:` URLs are fetched using the `curl` command-line tool (that must
+be in the path). Relative context references are resolved against the base IRI
+given using the `base/1` option, if any.
+
+The `expand/2-3`, `compact/3-4`, `flatten/2-4`, and `frame/3-4` predicates also
+accept a document, a context, or a frame given as `url(URL)`. The document is
+then loaded using the same loader. The final URL of the document (after
+redirects) is used as the base IRI, unless the `base/1` option is given. For
+HTTP(S) URLs, the response headers are processed as specified by the JSON-LD 1.1
+API:
+
+- responses with the `application/ld+json` media type are used as they are;
+- responses with the `application/json` media type or a media type with the
+  `+json` suffix can link a context using a `Link` header with the
+  `http://www.w3.org/ns/json-ld#context` relation; the context is applied
+  before the context of the document (a response with more than one context
+  link is an error);
+- for other media types, a `Link` header with the `alternate` relation and the
+  `application/ld+json` type is followed (once); other responses are an error.
+
+For example:
+
+	| ?- json_ld::compact(url('http://example.org/doc.json'), url('http://example.org/context.jsonld'), Compacted).
+
+Applications can override the loader using an object that implements a
+`load/3` predicate that takes the URL and returns the parsed document and a
+list of metadata terms (`document_url(URL)`, `content_type(MediaType)`, and
+`context_url(URL)`), or a `load/2` predicate that only returns the document.
+This is useful for caching and for avoiding network access. For example:
+
+	:- object(my_loader).
+
+		:- public(load/2).
+		load('http://example.org/context', {'@context'-{name-'http://schema.org/name'}}).
+
+	:- end_object.
+
+Using it in a query:
+
+	| ?- json_ld::expand({'@context'-'http://example.org/context', name-'Manu'}, [document_loader(my_loader)], Expanded).
+
+Cycles in remote contexts are detected. Loading failures result in
+`json_ld_loading_remote_context_failed` or `json_ld_loading_document_failed`
+domain errors.
+
+
+Implemented features
 --------------------
 
-The library currently implements the following JSON-LD 1.1 processing features:
+The library implements the JSON-LD 1.1 context processing, expansion, node
+map generation, flattening, compaction, and framing algorithms. The
+implementation passes the W3C expansion, compaction, flattening, and framing
+test suites for the JSON-LD 1.1 processing mode (and the `json_ld_rdf` library
+passes the `toRdf` and `fromRdf` test suites). The tests for the JSON-LD 1.0
+processing mode and the HTML tests are not applicable to this library, and the
+RDF conversion tests are applicable to the `json_ld_rdf` library. In
+particular:
 
 **Context processing:**
 
-- Inline context definitions (`@context`)
-- Vocabulary mapping (`@vocab`)
-- Base IRI (`@base`)
-- Relative IRI resolution against `@base`, including common path, query, and
-  fragment references
-- Default language (`@language`) for string values
-- Validation of base direction (`@direction`) values
-- Compact IRIs (prefix:suffix notation)
-- Term definitions with simple IRI mappings and expanded `@id` mappings
-- Type coercion for `@id`, `@vocab`, and typed literals in term definitions
-- Context arrays (multiple contexts)
-- Validation of `@version`, `@base`, `@vocab`, `@language`, `@direction`,
-  `@propagate`, and `@protected` context values
-
-**Node objects:**
-
-- Node identifiers (`@id`)
-- Node types (`@type`)
-- Blank node identifiers (`_:name`)
-
-**Value objects:**
-
-- String, numeric, and boolean property values expanded as value objects
-- Typed values (`@value` with `@type`)
-- Language-tagged strings (`@value` with `@language`)
-- Direction-tagged value objects (`@value` with `@direction`)
-- Ordinary `null` property values are dropped during expansion
-
-**Graph support:**
-
-- Named graphs (`@graph`)
-- Default graph
-
-**Collections:**
-
-- Ordered lists (`@list`)
-- Unordered sets (`@set`)
-- `@list` rejects nested arrays during expansion
-
-**Other features:**
-
-- Reverse properties (`@reverse`)
-- Included blocks (`@included`)
-- Index preservation (`@index`)
-- Nested property blocks (`@nest`)
-- Basic compaction (`compact/3`)
-- Node map based flattening (`flatten/2`), including named graphs, reverse
-  properties, included blocks, lists, duplicate suppression, type merging,
-  conflicting index detection, and deterministic blank node relabeling
-- Framing (`frame/3`) with `@id` and `@type` matching, nested frames,
-  `@embed`, `@explicit`, `@requireAll`, `@omitDefault`, `@default`, `@reverse`,
-  `@list`, cycle prevention, and context-based compaction of framed output
-
-
-Known Limitations
------------------
-
-The implementation is intentionally portable and currently incomplete with
-respect to full JSON-LD 1.1 API conformance. Known limitations include:
-
-**Context processing:**
-
-- Remote contexts referenced by URL are not fetched.
-- `@import` is rejected with a `domain_error(json_ld_context_import, Value)`
-  error; imported contexts are not loaded or merged.
-- `@protected` and `@propagate` values are validated but their full JSON-LD
-  scoping and term redefinition semantics are not yet implemented.
-- `@container`, `@prefix`, scoped contexts, reverse properties in term
-  definitions, index mappings, language maps, and graph containers are not yet
-  implemented.
-- `@direction` is preserved in explicit value objects and validated in
-  contexts, but default direction is not yet applied to string values during
-  expansion.
-- `@type: @json` and `@type: @none` coercion are not yet implemented.
+- Local contexts, context arrays, `null` contexts, remote contexts, and `@import`
+- Vocabulary mapping (`@vocab`), including compact IRI and relative values
+- Base IRI (`@base`), resolved using the `iri` library
+- Default language (`@language`) and default base direction (`@direction`)
+- Term definitions: IRI mappings, compact IRIs, keyword aliases, `@type`
+  mappings (`@id`, `@vocab`, `@json`, `@none`, and datatype IRIs), `@reverse`,
+  `@container` (`@list`, `@set`, `@index`, `@language`, `@id`, `@type`,
+  `@graph`, and their valid combinations), `@index`, `@language`,
+  `@direction`, `@nest`, `@prefix`, and scoped contexts (`@context`)
+- Property-scoped and type-scoped contexts, including non-propagated contexts
+  (`@propagate`)
+- Protected terms (`@protected`) and the protected term redefinition rules
+- Validation of the context entries and of the term definitions
+- Processing modes (`processing_mode('1.0')` rejects the JSON-LD 1.1 features)
 
 **Expansion:**
 
-- Expansion implements common node, value, list, set, reverse, included,
-  index, and nest cases but does not yet implement all validation rules from
-  the JSON-LD 1.1 expansion algorithm.
-- Container expansion for `@language`, `@index`, `@id`, `@type`, `@graph`,
-  `@list`, and `@set` containers is not yet implemented.
-- Reverse property validation is partial.
-- Absolute IRI detection and compact IRI processing are sufficient for common
-  `://`, `urn:`, and prefix:suffix cases but are not a complete RFC 3986/3987
-  implementation.
+- Node objects, value objects, list objects, set objects, graph objects,
+  `@included`, `@reverse`, `@nest`, `@index`, and `@json` literals
+- Language maps, index maps (including property-valued indexes), id maps, type
+  maps, and graph containers
+- Lists of lists
+- Validation of value objects, typed values, language-tagged strings, lists, sets,
+  and reverse properties
+- Frame expansion (used by framing)
 
 **Compaction:**
 
-- `compact/3` performs basic key and value compaction but does not yet build
-  or use the JSON-LD inverse context.
-- Term selection does not yet account for container, type, language, direction,
-  reverse, or index preferences.
-- The result is a compacted term tree and does not yet implement the full
-  JSON-LD compact API output shape, including context injection and all compact
-  arrays rules.
+- Inverse context creation and term selection
+- IRI compaction (terms, compact IRIs, `@vocab`, and relative IRIs) and value
+  compaction
+- Compaction of lists, sets, graphs, nested properties, reverse properties,
+  language maps, index maps, id maps, type maps, and graph maps
+- Context injection and the `@graph` wrapping of multiple nodes
 
-**Flattening:**
+**Flattening and framing:**
 
-- `flatten/2` returns expanded flattened output and does not implement a
-  separate compacted flattening API variant with context injection.
-- The node map implementation covers common node, named graph, reverse,
-  included, list, duplicate suppression, type merging, and blank node relabeling
-  cases, but some edge-case validation from the full JSON-LD 1.1 algorithms is
-  still partial.
-
-**Framing:**
-
-- `frame/3` implements portable JSON-LD framing for common expanded and
-  compacted inputs, including nested embedding, reverse properties, lists,
-  defaults, and cycle prevention.
-- Full JSON-LD 1.1 framing edge-case semantics are not yet implemented,
-  including all `@embed` modes beyond boolean behavior, all default object
-  shapes, graph map framing details, `@included` framing details, and all
-  validation/error cases from the Recommendation.
-
-**Not currently supported:**
-
-- Remote context fetching (contexts referenced by URL)
-- Full JSON-LD 1.1 compaction algorithm
-- RDF conversion, normalization, or dataset processing
+- Node map generation with named graphs and deterministic blank node relabeling
+- Flattening with optional compaction
+- Framing with `@id`, `@type`, property, value, and list patterns, nested
+  frames, `@included` frames, defaults, `@reverse`, `@embed`, `@explicit`,
+  `@requireAll`, `@omitDefault`, merged graphs, named graphs, and blank node
+  pruning
 
 
 Representation
@@ -280,3 +294,34 @@ are represented as atoms in the parsed terms. For example:
 
 As with the `json` library, objects can be represented using curly terms
 (default) or list terms, and pairs can use dash, equal, or colon notation.
+String values can be represented as atoms (default), lists of characters, or
+lists of codes.
+
+
+Implementation
+--------------
+
+The `json_ld` objects convert the terms given by the application to a
+canonical representation (that doesn't depend on the parameters) used by the
+internal objects that implement the algorithms, and convert the results back.
+The internal objects (`json_ld_utils`, `json_ld_contexts`, `json_ld_expansion`,
+`json_ld_node_maps`, `json_ld_compaction`, `json_ld_framing`, `json_ld_terms`,
+and `json_ld_loader`) are not part of the public API.
+
+
+Limitations
+-----------
+
+- The `<script>` elements of HTML documents are not supported (HTML documents
+  are only supported when an alternate `application/ld+json` document is linked
+  using an HTTP `Link` header). Documents loaded using `curl` are not cached.
+- IRI validation and resolution use the `iri` library. Relative IRI
+  references that cannot be resolved are kept as they are.
+- The expansion, compaction, flattening, and framing predicates take JSON-LD
+  documents. In particular, the expanded form of a document where a keyword-like
+  IRI is mapped to a `null` `@id` (as generated by the expansion algorithm) is
+  not a valid JSON-LD document and cannot be expanded again.
+- Normalization (canonicalization) is not implemented by this library. See the
+  `json_ld_rdf` library for the use of the `rdf_canonicalization` library to
+  canonicalize the RDF dataset obtained from a JSON-LD document.
+- Language tags are normalized to lowercase.

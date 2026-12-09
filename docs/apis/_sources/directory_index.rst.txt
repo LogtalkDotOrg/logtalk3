@@ -3265,14 +3265,32 @@ To load an entity, always load the library that includes it using the goal ``log
       json_ld <json_ld_0>
       json_ld(StringRepresentation) <json_ld_1>
       json_ld(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_3>
+      json_ld_compaction <json_ld_compaction_0>
+      json_ld_contexts <json_ld_contexts_0>
+      json_ld_expansion <json_ld_expansion_0>
+      json_ld_framing <json_ld_framing_0>
+      json_ld_http_headers <json_ld_http_headers_0>
+      json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_loader_3>
+      json_ld_node_maps <json_ld_node_maps_0>
       json_ld_protocol <json_ld_protocol_0>
+      json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_terms_3>
+      json_ld_utils <json_ld_utils_0>
 
 .. only:: latex
 
    * :doc:`json_ld <json_ld_0>`
    * :doc:`json_ld(StringRepresentation) <json_ld_1>`
    * :doc:`json_ld(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_3>`
+   * :doc:`json_ld_compaction <json_ld_compaction_0>`
+   * :doc:`json_ld_contexts <json_ld_contexts_0>`
+   * :doc:`json_ld_expansion <json_ld_expansion_0>`
+   * :doc:`json_ld_framing <json_ld_framing_0>`
+   * :doc:`json_ld_http_headers <json_ld_http_headers_0>`
+   * :doc:`json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_loader_3>`
+   * :doc:`json_ld_node_maps <json_ld_node_maps_0>`
    * :doc:`json_ld_protocol <json_ld_protocol_0>`
+   * :doc:`json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_terms_3>`
+   * :doc:`json_ld_utils <json_ld_utils_0>`
 
 ``library/json_lines/``
 -----------------------

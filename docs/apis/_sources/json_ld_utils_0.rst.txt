@@ -1,0 +1,644 @@
+.. index:: single: json_ld_utils
+.. _json_ld_utils/0:
+
+.. rst-class:: right
+
+**object**
+
+``json_ld_utils``
+=================
+
+Internal utility predicates shared by the JSON-LD processing algorithms. JSON values use a canonical representation: ``json_object(Pairs)`` for JSON objects (a list of ``Key-Value`` pairs with atom keys), lists for arrays, atoms for strings, numbers for numbers, and ``json_literal(null)``, ``json_literal(true)``, and ``json_literal(false)`` for the JSON literals. Not part of the public API of the ``json_ld`` library.
+
+| **Availability:** 
+|    ``logtalk_load(json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-08
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: throw_json_ld_error/2
+.. _json_ld_utils/0::throw_json_ld_error/2:
+
+``throw_json_ld_error/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Throws a ``domain_error(json_ld_Code, Culprit)`` error.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``throw_json_ld_error(Code,Culprit)``
+| **Mode and number of proofs:**
+|    ``throw_json_ld_error(+atom,@term)`` - ``error``
+
+
+------------
+
+.. index:: is_keyword/1
+.. _json_ld_utils/0::is_keyword/1:
+
+``is_keyword/1``
+^^^^^^^^^^^^^^^^
+
+True iff the argument is a JSON-LD keyword.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_keyword(Atom)``
+| **Mode and number of proofs:**
+|    ``is_keyword(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: has_keyword_form/1
+.. _json_ld_utils/0::has_keyword_form/1:
+
+``has_keyword_form/1``
+^^^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument has the form of a keyword (an ``@`` followed by one or more ASCII letters).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``has_keyword_form(Atom)``
+| **Mode and number of proofs:**
+|    ``has_keyword_form(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_framing_keyword/1
+.. _json_ld_utils/0::is_framing_keyword/1:
+
+``is_framing_keyword/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument is a JSON-LD framing keyword.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_framing_keyword(Atom)``
+| **Mode and number of proofs:**
+|    ``is_framing_keyword(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_array/1
+.. _json_ld_utils/0::is_array/1:
+
+``is_array/1``
+^^^^^^^^^^^^^^
+
+True iff the argument is a JSON array.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_array(Value)``
+| **Mode and number of proofs:**
+|    ``is_array(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_object/1
+.. _json_ld_utils/0::is_object/1:
+
+``is_object/1``
+^^^^^^^^^^^^^^^
+
+True iff the argument is a JSON object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_object(Value)``
+| **Mode and number of proofs:**
+|    ``is_object(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_string/1
+.. _json_ld_utils/0::is_string/1:
+
+``is_string/1``
+^^^^^^^^^^^^^^^
+
+True iff the argument is a JSON string.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_string(Value)``
+| **Mode and number of proofs:**
+|    ``is_string(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_scalar/1
+.. _json_ld_utils/0::is_scalar/1:
+
+``is_scalar/1``
+^^^^^^^^^^^^^^^
+
+True iff the argument is a JSON string, number, boolean, or null.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_scalar(Value)``
+| **Mode and number of proofs:**
+|    ``is_scalar(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_null/1
+.. _json_ld_utils/0::is_null/1:
+
+``is_null/1``
+^^^^^^^^^^^^^
+
+True iff the argument is the JSON null.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_null(Value)``
+| **Mode and number of proofs:**
+|    ``is_null(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_boolean/1
+.. _json_ld_utils/0::is_boolean/1:
+
+``is_boolean/1``
+^^^^^^^^^^^^^^^^
+
+True iff the argument is a JSON boolean.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_boolean(Value)``
+| **Mode and number of proofs:**
+|    ``is_boolean(@term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: ensure_array/2
+.. _json_ld_utils/0::ensure_array/2:
+
+``ensure_array/2``
+^^^^^^^^^^^^^^^^^^
+
+Wraps a non-array value in an array.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``ensure_array(Value,Array)``
+| **Mode and number of proofs:**
+|    ``ensure_array(+term,-list)`` - ``one``
+
+
+------------
+
+.. index:: lookup_pair_value/3
+.. _json_ld_utils/0::lookup_pair_value/3:
+
+``lookup_pair_value/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Gets the value of a key in a list of pairs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lookup_pair_value(Key,Pairs,Value)``
+| **Mode and number of proofs:**
+|    ``lookup_pair_value(+atom,+list,-term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: set_pair_value/4
+.. _json_ld_utils/0::set_pair_value/4:
+
+``set_pair_value/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Sets the value of a key in a list of pairs, replacing the existing value in place or appending a new pair.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``set_pair_value(Key,Value,Pairs0,Pairs)``
+| **Mode and number of proofs:**
+|    ``set_pair_value(+atom,+term,+list,-list)`` - ``one``
+
+
+------------
+
+.. index:: delete_pair/3
+.. _json_ld_utils/0::delete_pair/3:
+
+``delete_pair/3``
+^^^^^^^^^^^^^^^^^
+
+Removes a key from a list of pairs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``delete_pair(Key,Pairs0,Pairs)``
+| **Mode and number of proofs:**
+|    ``delete_pair(+atom,+list,-list)`` - ``one``
+
+
+------------
+
+.. index:: lookup_object_value/3
+.. _json_ld_utils/0::lookup_object_value/3:
+
+``lookup_object_value/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Gets the value of a key of an object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lookup_object_value(Key,Object,Value)``
+| **Mode and number of proofs:**
+|    ``lookup_object_value(+atom,+term,-term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: set_object_value/4
+.. _json_ld_utils/0::set_object_value/4:
+
+``set_object_value/4``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Sets the value of a key of an object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``set_object_value(Key,Value,Object0,Object)``
+| **Mode and number of proofs:**
+|    ``set_object_value(+atom,+term,+term,-term)`` - ``one``
+
+
+------------
+
+.. index:: delete_object_entry/3
+.. _json_ld_utils/0::delete_object_entry/3:
+
+``delete_object_entry/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Removes a key from an object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``delete_object_entry(Key,Object0,Object)``
+| **Mode and number of proofs:**
+|    ``delete_object_entry(+atom,+term,-term)`` - ``one``
+
+
+------------
+
+.. index:: object_keys/2
+.. _json_ld_utils/0::object_keys/2:
+
+``object_keys/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the keys of an object in order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``object_keys(Object,Keys)``
+| **Mode and number of proofs:**
+|    ``object_keys(+term,-list(atom))`` - ``one``
+
+
+------------
+
+.. index:: sort_pairs_by_key/2
+.. _json_ld_utils/0::sort_pairs_by_key/2:
+
+``sort_pairs_by_key/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Sorts a list of pairs by key keeping the relative order of repeated keys.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``sort_pairs_by_key(Pairs0,Pairs)``
+| **Mode and number of proofs:**
+|    ``sort_pairs_by_key(+list,-list)`` - ``one``
+
+
+------------
+
+.. index:: append_missing_values/3
+.. _json_ld_utils/0::append_missing_values/3:
+
+``append_missing_values/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Appends to the first list the elements of the second list that are not already in it (using JSON equality).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``append_missing_values(List0,Elements,List)``
+| **Mode and number of proofs:**
+|    ``append_missing_values(+list,+list,-list)`` - ``one``
+
+
+------------
+
+.. index:: json_member/2
+.. _json_ld_utils/0::json_member/2:
+
+``json_member/2``
+^^^^^^^^^^^^^^^^^
+
+True iff the element is a member of the list using JSON equality (the order of the pairs of objects is not relevant).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_member(Element,List)``
+| **Mode and number of proofs:**
+|    ``json_member(+term,+list)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: json_equal/2
+.. _json_ld_utils/0::json_equal/2:
+
+``json_equal/2``
+^^^^^^^^^^^^^^^^
+
+True iff the two JSON values are equal (the order of the pairs of objects is not relevant).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_equal(Value1,Value2)``
+| **Mode and number of proofs:**
+|    ``json_equal(+term,+term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: canonical_form/2
+.. _json_ld_utils/0::canonical_form/2:
+
+``canonical_form/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Converts a JSON value to a form where the pairs of all objects are sorted by key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``canonical_form(Value,Canonical)``
+| **Mode and number of proofs:**
+|    ``canonical_form(+term,-term)`` - ``one``
+
+
+------------
+
+.. index:: is_blank_node_identifier/1
+.. _json_ld_utils/0::is_blank_node_identifier/1:
+
+``is_blank_node_identifier/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument is a blank node identifier.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_blank_node_identifier(Atom)``
+| **Mode and number of proofs:**
+|    ``is_blank_node_identifier(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_absolute_iri/1
+.. _json_ld_utils/0::is_absolute_iri/1:
+
+``is_absolute_iri/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+True iff the argument has an IRI scheme.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_absolute_iri(Atom)``
+| **Mode and number of proofs:**
+|    ``is_absolute_iri(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: split_compact_iri/3
+.. _json_ld_utils/0::split_compact_iri/3:
+
+``split_compact_iri/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Splits an atom at the first colon provided it is not its first character.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``split_compact_iri(Atom,Prefix,Suffix)``
+| **Mode and number of proofs:**
+|    ``split_compact_iri(+atom,-atom,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: resolve_iri/3
+.. _json_ld_utils/0::resolve_iri/3:
+
+``resolve_iri/3``
+^^^^^^^^^^^^^^^^^
+
+Resolves a reference against a base IRI (``none`` when there is no base IRI). Returns the reference when it cannot be resolved.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``resolve_iri(Base,Reference,Resolved)``
+| **Mode and number of proofs:**
+|    ``resolve_iri(+term,+atom,-atom)`` - ``one``
+
+
+------------
+
+.. index:: relativize_iri/3
+.. _json_ld_utils/0::relativize_iri/3:
+
+``relativize_iri/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Computes a relative reference for an IRI against a base IRI. Fails if the IRI cannot be made relative.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``relativize_iri(Base,IRI,Relative)``
+| **Mode and number of proofs:**
+|    ``relativize_iri(+atom,+atom,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: ends_with_general_delimiter/1
+.. _json_ld_utils/0::ends_with_general_delimiter/1:
+
+``ends_with_general_delimiter/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+True iff the atom ends with one of the general delimiter characters (``:/?#[]@``) defined in RFC 3986 (section 2.2, where they are called gen-delims).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``ends_with_general_delimiter(Atom)``
+| **Mode and number of proofs:**
+|    ``ends_with_general_delimiter(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: lowercase_ascii/2
+.. _json_ld_utils/0::lowercase_ascii/2:
+
+``lowercase_ascii/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Converts the ASCII letters of an atom to lowercase.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lowercase_ascii(Atom,Lowercase)``
+| **Mode and number of proofs:**
+|    ``lowercase_ascii(+atom,-atom)`` - ``one``
+
+
+------------
+
+.. index:: is_atom_prefix/2
+.. _json_ld_utils/0::is_atom_prefix/2:
+
+``is_atom_prefix/2``
+^^^^^^^^^^^^^^^^^^^^
+
+True iff the first atom is a prefix of the second.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_atom_prefix(Prefix,Atom)``
+| **Mode and number of proofs:**
+|    ``is_atom_prefix(+atom,+atom)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -1057,6 +1057,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``append_missing_values/3``
+   ---------------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::append_missing_values/3>`
+
+.. only:: latex
+
+   * ``append_missing_values/3`` - :ref:`json_ld_utils <json_ld_utils/0::append_missing_values/3>`
+
+.. only:: not latex
+
    ``apply/2``
    -----------
 
@@ -3165,11 +3176,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``canonical_form/2``
    --------------------
 
+   * :ref:`json_ld_utils <json_ld_utils/0::canonical_form/2>`
    * :ref:`rdf_canonicalization <rdf_canonicalization/0::canonical_form/2>`
 
 .. only:: latex
 
-   * ``canonical_form/2`` - :ref:`rdf_canonicalization <rdf_canonicalization/0::canonical_form/2>`
+   * ``canonical_form/2`` - :ref:`json_ld_utils <json_ld_utils/0::canonical_form/2>`, :ref:`rdf_canonicalization <rdf_canonicalization/0::canonical_form/2>`
 
 .. only:: not latex
 
@@ -5087,11 +5099,56 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``compact/4``
    -------------
 
+   * :ref:`json_ld_protocol <json_ld_protocol/0::compact/4>`
    * :ref:`jwt_compact <jwt_compact/0::compact/4>`
 
 .. only:: latex
 
-   * ``compact/4`` - :ref:`jwt_compact <jwt_compact/0::compact/4>`
+   * ``compact/4`` - :ref:`json_ld_protocol <json_ld_protocol/0::compact/4>`, :ref:`jwt_compact <jwt_compact/0::compact/4>`
+
+.. only:: not latex
+
+   ``compact_document/5``
+   ----------------------
+
+   * :ref:`json_ld_compaction <json_ld_compaction/0::compact_document/5>`
+
+.. only:: latex
+
+   * ``compact_document/5`` - :ref:`json_ld_compaction <json_ld_compaction/0::compact_document/5>`
+
+.. only:: not latex
+
+   ``compact_element/5``
+   ---------------------
+
+   * :ref:`json_ld_compaction <json_ld_compaction/0::compact_element/5>`
+
+.. only:: latex
+
+   * ``compact_element/5`` - :ref:`json_ld_compaction <json_ld_compaction/0::compact_element/5>`
+
+.. only:: not latex
+
+   ``compact_iri/7``
+   -----------------
+
+   * :ref:`json_ld_compaction <json_ld_compaction/0::compact_iri/7>`
+
+.. only:: latex
+
+   * ``compact_iri/7`` - :ref:`json_ld_compaction <json_ld_compaction/0::compact_iri/7>`
+
+.. only:: not latex
+
+   ``compact_value/5``
+   -------------------
+
+   * :ref:`json_ld_compaction <json_ld_compaction/0::compact_value/5>`
+
+.. only:: latex
+
+   * ``compact_value/5`` - :ref:`json_ld_compaction <json_ld_compaction/0::compact_value/5>`
 
 .. only:: not latex
 
@@ -5528,6 +5585,72 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``contains/2`` - :ref:`interval_protocol <interval_protocol/0::contains/2>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::contains/2>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0::contains/2>`
+
+.. only:: not latex
+
+   ``context_base/2``
+   ------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::context_base/2>`
+
+.. only:: latex
+
+   * ``context_base/2`` - :ref:`json_ld_contexts <json_ld_contexts/0::context_base/2>`
+
+.. only:: not latex
+
+   ``context_default_direction/2``
+   -------------------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::context_default_direction/2>`
+
+.. only:: latex
+
+   * ``context_default_direction/2`` - :ref:`json_ld_contexts <json_ld_contexts/0::context_default_direction/2>`
+
+.. only:: not latex
+
+   ``context_default_language/2``
+   ------------------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::context_default_language/2>`
+
+.. only:: latex
+
+   * ``context_default_language/2`` - :ref:`json_ld_contexts <json_ld_contexts/0::context_default_language/2>`
+
+.. only:: not latex
+
+   ``context_previous/2``
+   ----------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::context_previous/2>`
+
+.. only:: latex
+
+   * ``context_previous/2`` - :ref:`json_ld_contexts <json_ld_contexts/0::context_previous/2>`
+
+.. only:: not latex
+
+   ``context_term_definitions/2``
+   ------------------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::context_term_definitions/2>`
+
+.. only:: latex
+
+   * ``context_term_definitions/2`` - :ref:`json_ld_contexts <json_ld_contexts/0::context_term_definitions/2>`
+
+.. only:: not latex
+
+   ``context_vocabulary/2``
+   ------------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::context_vocabulary/2>`
+
+.. only:: latex
+
+   * ``context_vocabulary/2`` - :ref:`json_ld_contexts <json_ld_contexts/0::context_vocabulary/2>`
 
 .. only:: not latex
 
@@ -7757,6 +7880,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``delete_object/5`` - :ref:`s3_session(HTTPTransport) <s3_session/1::delete_object/5>`
+
+.. only:: not latex
+
+   ``delete_object_entry/3``
+   -------------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::delete_object_entry/3>`
+
+.. only:: latex
+
+   * ``delete_object_entry/3`` - :ref:`json_ld_utils <json_ld_utils/0::delete_object_entry/3>`
+
+.. only:: not latex
+
+   ``delete_pair/3``
+   -----------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::delete_pair/3>`
+
+.. only:: latex
+
+   * ``delete_pair/3`` - :ref:`json_ld_utils <json_ld_utils/0::delete_pair/3>`
 
 .. only:: not latex
 
@@ -10278,6 +10423,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``ends_with_general_delimiter/1``
+   ---------------------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::ends_with_general_delimiter/1>`
+
+.. only:: latex
+
+   * ``ends_with_general_delimiter/1`` - :ref:`json_ld_utils <json_ld_utils/0::ends_with_general_delimiter/1>`
+
+.. only:: not latex
+
    ``ensure/2``
    ------------
 
@@ -10286,6 +10442,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``ensure/2`` - :ref:`http_server_core_session <http_server_core_session/0::ensure/2>`
+
+.. only:: not latex
+
+   ``ensure_array/2``
+   ------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::ensure_array/2>`
+
+.. only:: latex
+
+   * ``ensure_array/2`` - :ref:`json_ld_utils <json_ld_utils/0::ensure_array/2>`
 
 .. only:: not latex
 
@@ -11123,11 +11290,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``expand/3``
    ------------
 
+   * :ref:`json_ld_protocol <json_ld_protocol/0::expand/3>`
    * :ref:`uri_template(Representation) <uri_template/1::expand/3>`
 
 .. only:: latex
 
-   * ``expand/3`` - :ref:`uri_template(Representation) <uri_template/1::expand/3>`
+   * ``expand/3`` - :ref:`json_ld_protocol <json_ld_protocol/0::expand/3>`, :ref:`uri_template(Representation) <uri_template/1::expand/3>`
 
 .. only:: not latex
 
@@ -11142,6 +11310,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``expand_document/4``
+   ---------------------
+
+   * :ref:`json_ld_expansion <json_ld_expansion/0::expand_document/4>`
+
+.. only:: latex
+
+   * ``expand_document/4`` - :ref:`json_ld_expansion <json_ld_expansion/0::expand_document/4>`
+
+.. only:: not latex
+
+   ``expand_element/7``
+   --------------------
+
+   * :ref:`json_ld_expansion <json_ld_expansion/0::expand_element/7>`
+
+.. only:: latex
+
+   * ``expand_element/7`` - :ref:`json_ld_expansion <json_ld_expansion/0::expand_element/7>`
+
+.. only:: not latex
+
    ``expand_int/3``
    ----------------
 
@@ -11150,6 +11340,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``expand_int/3`` - :ref:`geohash_protocol <geohash_protocol/0::expand_int/3>`
+
+.. only:: not latex
+
+   ``expand_iri/5``
+   ----------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::expand_iri/5>`
+
+.. only:: latex
+
+   * ``expand_iri/5`` - :ref:`json_ld_contexts <json_ld_contexts/0::expand_iri/5>`
 
 .. only:: not latex
 
@@ -12438,6 +12639,50 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``flatten/3``
+   -------------
+
+   * :ref:`json_ld_protocol <json_ld_protocol/0::flatten/3>`
+
+.. only:: latex
+
+   * ``flatten/3`` - :ref:`json_ld_protocol <json_ld_protocol/0::flatten/3>`
+
+.. only:: not latex
+
+   ``flatten/4``
+   -------------
+
+   * :ref:`json_ld_protocol <json_ld_protocol/0::flatten/4>`
+
+.. only:: latex
+
+   * ``flatten/4`` - :ref:`json_ld_protocol <json_ld_protocol/0::flatten/4>`
+
+.. only:: not latex
+
+   ``flatten_expanded/2``
+   ----------------------
+
+   * :ref:`json_ld_node_maps <json_ld_node_maps/0::flatten_expanded/2>`
+
+.. only:: latex
+
+   * ``flatten_expanded/2`` - :ref:`json_ld_node_maps <json_ld_node_maps/0::flatten_expanded/2>`
+
+.. only:: not latex
+
+   ``flatten_node_map/2``
+   ----------------------
+
+   * :ref:`json_ld_node_maps <json_ld_node_maps/0::flatten_node_map/2>`
+
+.. only:: latex
+
+   * ``flatten_node_map/2`` - :ref:`json_ld_node_maps <json_ld_node_maps/0::flatten_node_map/2>`
+
+.. only:: not latex
+
    ``float//1``
    ------------
 
@@ -12992,6 +13237,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``frame/4``
+   -----------
+
+   * :ref:`json_ld_protocol <json_ld_protocol/0::frame/4>`
+
+.. only:: latex
+
+   * ``frame/4`` - :ref:`json_ld_protocol <json_ld_protocol/0::frame/4>`
+
+.. only:: not latex
+
    ``frame/5``
    -----------
 
@@ -13022,6 +13278,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``frame_command/2`` - :ref:`stomp <stomp/0::frame_command/2>`
+
+.. only:: not latex
+
+   ``frame_document/5``
+   --------------------
+
+   * :ref:`json_ld_framing <json_ld_framing/0::frame_document/5>`
+
+.. only:: latex
+
+   * ``frame_document/5`` - :ref:`json_ld_framing <json_ld_framing/0::frame_document/5>`
 
 .. only:: not latex
 
@@ -13100,6 +13367,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``frobenius_norm/2`` - :ref:`linear_algebra_protocol <linear_algebra_protocol/0::frobenius_norm/2>`
+
+.. only:: not latex
+
+   ``from_canonical_form/2``
+   -------------------------
+
+   * :ref:`json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_terms/3::from_canonical_form/2>`
+
+.. only:: latex
+
+   * ``from_canonical_form/2`` - :ref:`json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_terms/3::from_canonical_form/2>`
 
 .. only:: not latex
 
@@ -13737,6 +14015,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``generate_node_map/2``
+   -----------------------
+
+   * :ref:`json_ld_node_maps <json_ld_node_maps/0::generate_node_map/2>`
+
+.. only:: latex
+
+   * ``generate_node_map/2`` - :ref:`json_ld_node_maps <json_ld_node_maps/0::generate_node_map/2>`
+
+.. only:: not latex
+
    ``generate_relative/2``
    -----------------------
 
@@ -14145,11 +14434,23 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``graph_names/2``
    -----------------
 
+   * :ref:`json_ld_node_maps <json_ld_node_maps/0::graph_names/2>`
    * :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::graph_names/2>`
 
 .. only:: latex
 
-   * ``graph_names/2`` - :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::graph_names/2>`
+   * ``graph_names/2`` - :ref:`json_ld_node_maps <json_ld_node_maps/0::graph_names/2>`, :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::graph_names/2>`
+
+.. only:: not latex
+
+   ``graph_nodes/3``
+   -----------------
+
+   * :ref:`json_ld_node_maps <json_ld_node_maps/0::graph_nodes/3>`
+
+.. only:: latex
+
+   * ``graph_nodes/3`` - :ref:`json_ld_node_maps <json_ld_node_maps/0::graph_nodes/3>`
 
 .. only:: not latex
 
@@ -14561,6 +14862,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``has_graph/2`` - :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::has_graph/2>`
+
+.. only:: not latex
+
+   ``has_keyword_form/1``
+   ----------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::has_keyword_form/1>`
+
+.. only:: latex
+
+   * ``has_keyword_form/1`` - :ref:`json_ld_utils <json_ld_utils/0::has_keyword_form/1>`
 
 .. only:: not latex
 
@@ -15546,6 +15858,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``initial_context/2``
+   ---------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::initial_context/2>`
+
+.. only:: latex
+
+   * ``initial_context/2`` - :ref:`json_ld_contexts <json_ld_contexts/0::initial_context/2>`
+
+.. only:: not latex
+
    ``initial_point/1``
    -------------------
 
@@ -16360,6 +16683,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``is_absolute_iri/1``
+   ---------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_absolute_iri/1>`
+
+.. only:: latex
+
+   * ``is_absolute_iri/1`` - :ref:`json_ld_utils <json_ld_utils/0::is_absolute_iri/1>`
+
+.. only:: not latex
+
    ``is_acyclic/1``
    ----------------
 
@@ -16393,6 +16727,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``is_array/1``
+   --------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_array/1>`
+
+.. only:: latex
+
+   * ``is_array/1`` - :ref:`json_ld_utils <json_ld_utils/0::is_array/1>`
+
+.. only:: not latex
+
    ``is_ascii/1``
    --------------
 
@@ -16401,6 +16746,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``is_ascii/1`` - :ref:`characterp <characterp/0::is_ascii/1>`
+
+.. only:: not latex
+
+   ``is_atom_prefix/2``
+   --------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_atom_prefix/2>`
+
+.. only:: latex
+
+   * ``is_atom_prefix/2`` - :ref:`json_ld_utils <json_ld_utils/0::is_atom_prefix/2>`
 
 .. only:: not latex
 
@@ -16437,6 +16793,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``is_blank_node_identifier/1``
+   ------------------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_blank_node_identifier/1>`
+
+.. only:: latex
+
+   * ``is_blank_node_identifier/1`` - :ref:`json_ld_utils <json_ld_utils/0::is_blank_node_identifier/1>`
+
+.. only:: not latex
+
    ``is_bnode/1``
    --------------
 
@@ -16456,6 +16823,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``is_body/1`` - :ref:`http_multipart <http_multipart/0::is_body/1>`
+
+.. only:: not latex
+
+   ``is_boolean/1``
+   ----------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_boolean/1>`
+
+.. only:: latex
+
+   * ``is_boolean/1`` - :ref:`json_ld_utils <json_ld_utils/0::is_boolean/1>`
 
 .. only:: not latex
 
@@ -16613,6 +16991,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``is_framing_keyword/1``
+   ------------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_framing_keyword/1>`
+
+.. only:: latex
+
+   * ``is_framing_keyword/1`` - :ref:`json_ld_utils <json_ld_utils/0::is_framing_keyword/1>`
+
+.. only:: not latex
+
    ``is_hex_digit/1``
    ------------------
 
@@ -16665,6 +17054,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``is_iri/1`` - :ref:`rdf_term_protocol <rdf_term_protocol/0::is_iri/1>`
+
+.. only:: not latex
+
+   ``is_keyword/1``
+   ----------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_keyword/1>`
+
+.. only:: latex
+
+   * ``is_keyword/1`` - :ref:`json_ld_utils <json_ld_utils/0::is_keyword/1>`
 
 .. only:: not latex
 
@@ -16749,10 +17149,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------
 
    * :ref:`java_utils_protocol <java_utils_protocol/0::is_null/1>`
+   * :ref:`json_ld_utils <json_ld_utils/0::is_null/1>`
 
 .. only:: latex
 
-   * ``is_null/1`` - :ref:`java_utils_protocol <java_utils_protocol/0::is_null/1>`
+   * ``is_null/1`` - :ref:`java_utils_protocol <java_utils_protocol/0::is_null/1>`, :ref:`json_ld_utils <json_ld_utils/0::is_null/1>`
 
 .. only:: not latex
 
@@ -16760,10 +17161,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ---------------
 
    * :ref:`java_utils_protocol <java_utils_protocol/0::is_object/1>`
+   * :ref:`json_ld_utils <json_ld_utils/0::is_object/1>`
 
 .. only:: latex
 
-   * ``is_object/1`` - :ref:`java_utils_protocol <java_utils_protocol/0::is_object/1>`
+   * ``is_object/1`` - :ref:`java_utils_protocol <java_utils_protocol/0::is_object/1>`, :ref:`json_ld_utils <json_ld_utils/0::is_object/1>`
 
 .. only:: not latex
 
@@ -16879,6 +17281,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``is_scalar/1``
+   ---------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_scalar/1>`
+
+.. only:: latex
+
+   * ``is_scalar/1`` - :ref:`json_ld_utils <json_ld_utils/0::is_scalar/1>`
+
+.. only:: not latex
+
    ``is_sparse/1``
    ---------------
 
@@ -16909,6 +17322,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``is_stop_word/1`` - :ref:`stop_words_protocol <stop_words_protocol/0::is_stop_word/1>`
+
+.. only:: not latex
+
+   ``is_string/1``
+   ---------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::is_string/1>`
+
+.. only:: latex
+
+   * ``is_string/1`` - :ref:`json_ld_utils <json_ld_utils/0::is_string/1>`
 
 .. only:: not latex
 
@@ -17295,6 +17719,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``json_equal/2``
+   ----------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::json_equal/2>`
+
+.. only:: latex
+
+   * ``json_equal/2`` - :ref:`json_ld_utils <json_ld_utils/0::json_equal/2>`
+
+.. only:: not latex
+
    ``json_media_descriptor/2``
    ---------------------------
 
@@ -17314,6 +17749,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``json_media_descriptor/3`` - :ref:`open_api <open_api/0::json_media_descriptor/3>`
+
+.. only:: not latex
+
+   ``json_member/2``
+   -----------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::json_member/2>`
+
+.. only:: latex
+
+   * ``json_member/2`` - :ref:`json_ld_utils <json_ld_utils/0::json_member/2>`
 
 .. only:: not latex
 
@@ -18686,6 +19132,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``load/4``
+   ----------
+
+   * :ref:`json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_loader/3::load/4>`
+
+.. only:: latex
+
+   * ``load/4`` - :ref:`json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_loader/3::load/4>`
+
+.. only:: not latex
+
    ``load_config/1``
    -----------------
 
@@ -18705,6 +19162,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``load_coverage_config/1`` - :ref:`subprocess_coverage_hook <subprocess_coverage_hook/0::load_coverage_config/1>`
+
+.. only:: not latex
+
+   ``load_document/4``
+   -------------------
+
+   * :ref:`json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_loader/3::load_document/4>`
+
+.. only:: latex
+
+   * ``load_document/4`` - :ref:`json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_loader/3::load_document/4>`
 
 .. only:: not latex
 
@@ -19738,6 +20206,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``lookup_object_value/3``
+   -------------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::lookup_object_value/3>`
+
+.. only:: latex
+
+   * ``lookup_object_value/3`` - :ref:`json_ld_utils <json_ld_utils/0::lookup_object_value/3>`
+
+.. only:: not latex
+
+   ``lookup_pair_value/3``
+   -----------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::lookup_pair_value/3>`
+
+.. only:: latex
+
+   * ``lookup_pair_value/3`` - :ref:`json_ld_utils <json_ld_utils/0::lookup_pair_value/3>`
+
+.. only:: not latex
+
    ``lookup_prefix/4``
    -------------------
 
@@ -19746,6 +20236,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``lookup_prefix/4`` - :ref:`trie(Representation) <trie/1::lookup_prefix/4>`
+
+.. only:: not latex
+
+   ``lookup_term_definition/3``
+   ----------------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::lookup_term_definition/3>`
+
+.. only:: latex
+
+   * ``lookup_term_definition/3`` - :ref:`json_ld_contexts <json_ld_contexts/0::lookup_term_definition/3>`
 
 .. only:: not latex
 
@@ -19790,6 +20291,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``lower_upper/2`` - :ref:`characterp <characterp/0::lower_upper/2>`
+
+.. only:: not latex
+
+   ``lowercase_ascii/2``
+   ---------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::lowercase_ascii/2>`
+
+.. only:: latex
+
+   * ``lowercase_ascii/2`` - :ref:`json_ld_utils <json_ld_utils/0::lowercase_ascii/2>`
 
 .. only:: not latex
 
@@ -19900,6 +20412,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``mahalanobis_distance/5`` - :ref:`multivariate_distributions_protocol <multivariate_distributions_protocol/0::mahalanobis_distance/5>`
+
+.. only:: not latex
+
+   ``make_compaction_context/2``
+   -----------------------------
+
+   * :ref:`json_ld_compaction <json_ld_compaction/0::make_compaction_context/2>`
+
+.. only:: latex
+
+   * ``make_compaction_context/2`` - :ref:`json_ld_compaction <json_ld_compaction/0::make_compaction_context/2>`
 
 .. only:: not latex
 
@@ -23755,6 +24278,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``object_keys/2``
+   -----------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::object_keys/2>`
+
+.. only:: latex
+
+   * ``object_keys/2`` - :ref:`json_ld_utils <json_ld_utils/0::object_keys/2>`
+
+.. only:: not latex
+
    ``objective/2``
    ---------------
 
@@ -25469,6 +26003,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``parse_response/2`` - :ref:`http_core <http_core/0::parse_response/2>`
+
+.. only:: not latex
+
+   ``parse_response_headers/3``
+   ----------------------------
+
+   * :ref:`json_ld_http_headers <json_ld_http_headers/0::parse_response_headers/3>`
+
+.. only:: latex
+
+   * ``parse_response_headers/3`` - :ref:`json_ld_http_headers <json_ld_http_headers/0::parse_response_headers/3>`
 
 .. only:: not latex
 
@@ -27545,6 +28090,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``problog_statement/2`` - :ref:`problog_problem_protocol <problog_problem_protocol/0::problog_statement/2>`
+
+.. only:: not latex
+
+   ``process_context/9``
+   ---------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::process_context/9>`
+
+.. only:: latex
+
+   * ``process_context/9`` - :ref:`json_ld_contexts <json_ld_contexts/0::process_context/9>`
 
 .. only:: not latex
 
@@ -30116,6 +30672,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``relativize_iri/3``
+   --------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::relativize_iri/3>`
+
+.. only:: latex
+
+   * ``relativize_iri/3`` - :ref:`json_ld_utils <json_ld_utils/0::relativize_iri/3>`
+
+.. only:: not latex
+
    ``release/1``
    -------------
 
@@ -30973,6 +31540,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``resolve_contradictions/3`` - :ref:`jtms_protocol <jtms_protocol/0::resolve_contradictions/3>`
+
+.. only:: not latex
+
+   ``resolve_iri/3``
+   -----------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::resolve_iri/3>`
+
+.. only:: latex
+
+   * ``resolve_iri/3`` - :ref:`json_ld_utils <json_ld_utils/0::resolve_iri/3>`
 
 .. only:: not latex
 
@@ -32639,6 +33217,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``select_document/4``
+   ---------------------
+
+   * :ref:`json_ld_http_headers <json_ld_http_headers/0::select_document/4>`
+
+.. only:: latex
+
+   * ``select_document/4`` - :ref:`json_ld_http_headers <json_ld_http_headers/0::select_document/4>`
+
+.. only:: not latex
+
    ``select_key/3``
    ----------------
 
@@ -33468,6 +34057,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``set_context_previous/3``
+   --------------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::set_context_previous/3>`
+
+.. only:: latex
+
+   * ``set_context_previous/3`` - :ref:`json_ld_contexts <json_ld_contexts/0::set_context_previous/3>`
+
+.. only:: not latex
+
    ``set_element/2``
    -----------------
 
@@ -33520,6 +34120,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``set_monitor/4`` - :ref:`event_registryp <event_registryp/0::set_monitor/4>`
+
+.. only:: not latex
+
+   ``set_object_value/4``
+   ----------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::set_object_value/4>`
+
+.. only:: latex
+
+   * ``set_object_value/4`` - :ref:`json_ld_utils <json_ld_utils/0::set_object_value/4>`
+
+.. only:: not latex
+
+   ``set_pair_value/4``
+   --------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::set_pair_value/4>`
+
+.. only:: latex
+
+   * ``set_pair_value/4`` - :ref:`json_ld_utils <json_ld_utils/0::set_pair_value/4>`
 
 .. only:: not latex
 
@@ -34271,6 +34893,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``sort_pairs_by_key/2``
+   -----------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::sort_pairs_by_key/2>`
+
+.. only:: latex
+
+   * ``sort_pairs_by_key/2`` - :ref:`json_ld_utils <json_ld_utils/0::sort_pairs_by_key/2>`
+
+.. only:: not latex
+
    ``souffle_statement/2``
    -----------------------
 
@@ -34402,6 +35035,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``split_aos_packet_zone/3`` - :ref:`ccsds_packet_services <ccsds_packet_services/0::split_aos_packet_zone/3>`
+
+.. only:: not latex
+
+   ``split_compact_iri/3``
+   -----------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::split_compact_iri/3>`
+
+.. only:: latex
+
+   * ``split_compact_iri/3`` - :ref:`json_ld_utils <json_ld_utils/0::split_compact_iri/3>`
 
 .. only:: not latex
 
@@ -36557,6 +37201,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``term_definition_field/3``
+   ---------------------------
+
+   * :ref:`json_ld_contexts <json_ld_contexts/0::term_definition_field/3>`
+
+.. only:: latex
+
+   * ``term_definition_field/3`` - :ref:`json_ld_contexts <json_ld_contexts/0::term_definition_field/3>`
+
+.. only:: not latex
+
    ``term_expansion/2``
    --------------------
 
@@ -36631,6 +37286,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``text_body/2`` - :ref:`rest <rest/0::text_body/2>`
+
+.. only:: not latex
+
+   ``throw_json_ld_error/2``
+   -------------------------
+
+   * :ref:`json_ld_utils <json_ld_utils/0::throw_json_ld_error/2>`
+
+.. only:: latex
+
+   * ``throw_json_ld_error/2`` - :ref:`json_ld_utils <json_ld_utils/0::throw_json_ld_error/2>`
 
 .. only:: not latex
 
@@ -36752,6 +37418,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``title_case/2`` - :ref:`text_normalizer_protocol <text_normalizer_protocol/0::title_case/2>`
+
+.. only:: not latex
+
+   ``to_canonical_form/2``
+   -----------------------
+
+   * :ref:`json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_terms/3::to_canonical_form/2>`
+
+.. only:: latex
+
+   * ``to_canonical_form/2`` - :ref:`json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_terms/3::to_canonical_form/2>`
 
 .. only:: not latex
 

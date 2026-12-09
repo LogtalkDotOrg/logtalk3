@@ -22,8 +22,29 @@
 :- initialization((
 	set_logtalk_flag(report, warnings),
 	logtalk_load(basic_types(loader)),
+	logtalk_load(options(loader)),
 	logtalk_load(json(loader)),
-	logtalk_load([json_ld_protocol, json_ld], [source_data(on), debug(on)]),
+	logtalk_load(iri(loader)),
+	logtalk_load(dictionaries(loader)),
+	logtalk_load(os(loader)),
+	logtalk_load(reader(loader)),
+	logtalk_load([
+		json_ld_protocol,
+		json_ld_utils,
+		json_ld_contexts,
+		json_ld_expansion,
+		json_ld_node_maps,
+		json_ld_compaction,
+		json_ld_framing,
+		json_ld_terms,
+		json_ld_http_headers,
+		json_ld_loader,
+		json_ld,
+		test_objects
+	], [
+		source_data(on),
+		debug(on)
+	]),
 	logtalk_load(lgtunit(loader)),
 	logtalk_load(tests, [hook(lgtunit)]),
 	tests::run

@@ -1,0 +1,97 @@
+.. index:: single: json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)
+.. _json_ld_terms/3:
+
+.. rst-class:: right
+
+**object**
+
+``json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)``
+===============================================================================
+
+* ``ObjectRepresentation`` - Object representation. Possible values are ``curly`` and ``list``.
+* ``PairRepresentation`` - Pair representation. Possible values are ``dash``, ``equal``, and ``colon``.
+* ``StringRepresentation`` - Text representation. Possible values are ``atom``, ``chars``, and ``codes``.
+
+
+Internal conversion between the term representations of the ``json`` library (selected by the parameters) and the canonical representation used by the JSON-LD processing algorithms. Not part of the public API of the ``json_ld`` library.
+
+| **Availability:** 
+|    ``logtalk_load(json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-08
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: to_canonical_form/2
+.. _json_ld_terms/3::to_canonical_form/2:
+
+``to_canonical_form/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts a term in the selected representation to the canonical representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``to_canonical_form(Term,Canonical)``
+| **Mode and number of proofs:**
+|    ``to_canonical_form(+term,-term)`` - ``one_or_error``
+
+
+------------
+
+.. index:: from_canonical_form/2
+.. _json_ld_terms/3::from_canonical_form/2:
+
+``from_canonical_form/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts a term in the canonical representation to the selected representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``from_canonical_form(Canonical,Term)``
+| **Mode and number of proofs:**
+|    ``from_canonical_form(+term,-term)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -1,0 +1,151 @@
+.. index:: single: json_ld_node_maps
+.. _json_ld_node_maps/0:
+
+.. rst-class:: right
+
+**object**
+
+``json_ld_node_maps``
+=====================
+
+Internal JSON-LD 1.1 node map generation and flattening algorithms. Node maps are AVL trees of graph names to AVL trees of node identifiers to node pairs. Not part of the public API of the ``json_ld`` library.
+
+| **Availability:** 
+|    ``logtalk_load(json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-08
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`json_ld_utils <json_ld_utils/0>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: generate_node_map/2
+.. _json_ld_node_maps/0::generate_node_map/2:
+
+``generate_node_map/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Generates a node map from an expanded document.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_node_map(Expanded,NodeMap)``
+| **Mode and number of proofs:**
+|    ``generate_node_map(+list,-compound)`` - ``one_or_error``
+
+
+------------
+
+.. index:: flatten_node_map/2
+.. _json_ld_node_maps/0::flatten_node_map/2:
+
+``flatten_node_map/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Flattens a node map into a list of node objects (named graphs are embedded in the nodes with their names as identifiers).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``flatten_node_map(NodeMap,Flattened)``
+| **Mode and number of proofs:**
+|    ``flatten_node_map(+compound,-list)`` - ``one``
+
+
+------------
+
+.. index:: flatten_expanded/2
+.. _json_ld_node_maps/0::flatten_expanded/2:
+
+``flatten_expanded/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Flattens an expanded document.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``flatten_expanded(Expanded,Flattened)``
+| **Mode and number of proofs:**
+|    ``flatten_expanded(+list,-list)`` - ``one_or_error``
+
+
+------------
+
+.. index:: graph_nodes/3
+.. _json_ld_node_maps/0::graph_nodes/3:
+
+``graph_nodes/3``
+^^^^^^^^^^^^^^^^^
+
+Returns the sorted list of ``Id-Pairs`` nodes of a graph in a node map (empty if the graph does not exist).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``graph_nodes(Graph,NodeMap,Nodes)``
+| **Mode and number of proofs:**
+|    ``graph_nodes(+atom,+compound,-list)`` - ``one``
+
+
+------------
+
+.. index:: graph_names/2
+.. _json_ld_node_maps/0::graph_names/2:
+
+``graph_names/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the sorted list of the graph names in a node map.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``graph_names(NodeMap,Names)``
+| **Mode and number of proofs:**
+|    ``graph_names(+compound,-list(atom))`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

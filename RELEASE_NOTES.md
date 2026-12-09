@@ -233,6 +233,8 @@ advertised by `tools/list` responses.
 * IMPROVED: The error-checking of the `asp`, `minizinc`, `omt`,  `otp`,
 `problog`, `sat`, `smt`, and `souffle` libraries.
 
+* UPDATED: The `json_ld` library to fully implement JSON-LD 1.1.
+
 * FIXED: The `dictionaries` library `two3tree` object `insert/4` predicate
 failing when the key already exists (instead of updating its value) and
 `delete/4` predicate returning invalid trees after deleting keys.

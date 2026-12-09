@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="json_lines" href="json_lines_0.html" />
-    <link rel="prev" title="json_ld(ObjectRepresentation,PairRepresentation,StringRepresentation)" href="json_ld_3.html" />
+    <link rel="next" title="json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)" href="json_ld_terms_3.html" />
+    <link rel="prev" title="json_ld_node_maps" href="json_ld_node_maps_0.html" />
    
 </head>
 
@@ -243,7 +243,16 @@
 <li class="toctree-l3"><a class="reference internal" href="json_ld_0.html">json_ld</a></li>
 <li class="toctree-l3"><a class="reference internal" href="json_ld_1.html">json_ld(StringRepresentation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="json_ld_3.html">json_ld(ObjectRepresentation,PairRepresentation,StringRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_compaction_0.html">json_ld_compaction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_contexts_0.html">json_ld_contexts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_expansion_0.html">json_ld_expansion</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_framing_0.html">json_ld_framing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_http_headers_0.html">json_ld_http_headers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_loader_3.html">json_ld_loader(ObjectRepresentation,PairRepresentation,StringRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_node_maps_0.html">json_ld_node_maps</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">json_ld_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_terms_3.html">json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="json_ld_utils_0.html">json_ld_utils</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#json-lines"><span class="xref std std-ref">json_lines</span></a></li>
@@ -515,8 +524,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-07-08</div>
+<div class="line"><strong>Version:</strong> 2:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-09</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -532,10 +541,12 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
-<div class="line-block">
-<div class="line">(none)</div>
 </div>
-</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Documents: Documents, contexts, and frames are terms as returned by the <code class="docutils literal notranslate"><span class="pre">parse/2</span></code> predicate (in the representation selected by the parameters of the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> object). The documents processed by the <code class="docutils literal notranslate"><span class="pre">expand/2-3</span></code>, <code class="docutils literal notranslate"><span class="pre">compact/3-4</span></code>, <code class="docutils literal notranslate"><span class="pre">flatten/2-4</span></code>, and <code class="docutils literal notranslate"><span class="pre">frame/3-4</span></code> predicates must be JSON-LD documents (e.g. not the expanded form of a document with a keyword-like IRI mapped to a <code class="docutils literal notranslate"><span class="pre">null</span></code> <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>, as that is not valid JSON-LD). A document, context, or frame can also be given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>, in which case it is loaded using the document loader. When a document is loaded this way, its (final) URL is used as the base IRI unless the <code class="docutils literal notranslate"><span class="pre">base/1</span></code> option is given, and a context linked using an HTTP <code class="docutils literal notranslate"><span class="pre">Link</span></code> header with the <code class="docutils literal notranslate"><span class="pre">http://www.w3.org/ns/json-ld#context</span></code> relation is applied.</p></li>
+</ul>
+</div></blockquote>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
@@ -549,14 +560,19 @@
 <li><p><a class="reference internal" href="#parse-2" id="id2"><code class="docutils literal notranslate"><span class="pre">parse/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#generate-2" id="id3"><code class="docutils literal notranslate"><span class="pre">generate/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#expand-2" id="id4"><code class="docutils literal notranslate"><span class="pre">expand/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#compact-3" id="id5"><code class="docutils literal notranslate"><span class="pre">compact/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#flatten-2" id="id6"><code class="docutils literal notranslate"><span class="pre">flatten/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#frame-3" id="id7"><code class="docutils literal notranslate"><span class="pre">frame/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#expand-3" id="id5"><code class="docutils literal notranslate"><span class="pre">expand/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#compact-3" id="id6"><code class="docutils literal notranslate"><span class="pre">compact/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#compact-4" id="id7"><code class="docutils literal notranslate"><span class="pre">compact/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#flatten-2" id="id8"><code class="docutils literal notranslate"><span class="pre">flatten/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#flatten-3" id="id9"><code class="docutils literal notranslate"><span class="pre">flatten/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#flatten-4" id="id10"><code class="docutils literal notranslate"><span class="pre">flatten/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#frame-3" id="id11"><code class="docutils literal notranslate"><span class="pre">frame/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#frame-4" id="id12"><code class="docutils literal notranslate"><span class="pre">frame/4</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id8">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id9">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id10">Operators</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id13">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id14">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id15">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -631,7 +647,7 @@
 </section>
 <section id="expand-2">
 <span id="json-ld-protocol-0-expand-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">expand/2</span></code></a><a class="headerlink" href="#expand-2" title="Link to this heading"></a></h3>
-<p>Expands a parsed JSON-LD document. Expansion removes the context and represents all properties and types as full IRIs. The result is a list of node objects in expanded document form.</p>
+<p>Expands a parsed JSON-LD document using default options. Expansion removes the context and represents all properties and types as full IRIs. The result is a list of node objects in expanded document form.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -659,9 +675,71 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="expand-3">
+<span id="json-ld-protocol-0-expand-3"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">expand/3</span></code></a><a class="headerlink" href="#expand-3" title="Link to this heading"></a></h3>
+<p>Expands a parsed JSON-LD document using the given options.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">expand(Document,Expanded,Options)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">expand(+term,--list,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Document</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Remarks:</strong></div>
+</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Option base(IRI): Base IRI used to resolve relative IRIs. The default is no base IRI (or the URL of the document when it is given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>).</p></li>
+<li><p>Option processing_mode(Mode): Processing mode. Valid values are <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> (default) and <code class="docutils literal notranslate"><span class="pre">'1.0'</span></code>.</p></li>
+<li><p>Option expand_context(Context): Context applied before the context found in the document.</p></li>
+<li><p>Option document_loader(Loader): Used to load remote contexts and the documents, contexts, and frames given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">default</span></code>: <code class="docutils literal notranslate"><span class="pre">file:</span></code> URLs and plain paths are read from the file system and <code class="docutils literal notranslate"><span class="pre">http:</span></code> and <code class="docutils literal notranslate"><span class="pre">https:</span></code> URLs are fetched using the <code class="docutils literal notranslate"><span class="pre">curl</span></code> command-line tool (which must be in the path). Responses with the <code class="docutils literal notranslate"><span class="pre">application/json</span></code> media type (or any media type with the <code class="docutils literal notranslate"><span class="pre">+json</span></code> suffix) can link a context using a <code class="docutils literal notranslate"><span class="pre">Link</span></code> header; responses with other media types can link an alternate <code class="docutils literal notranslate"><span class="pre">application/ld+json</span></code> document using a <code class="docutils literal notranslate"><span class="pre">Link</span></code> header with the <code class="docutils literal notranslate"><span class="pre">alternate</span></code> relation. Applications can also pass an object implementing a <code class="docutils literal notranslate"><span class="pre">load/3</span></code> predicate (<code class="docutils literal notranslate"><span class="pre">load(URL,</span> <span class="pre">Document,</span> <span class="pre">Metadata)</span></code>) that takes a URL and returns the parsed document and a list of metadata terms (<code class="docutils literal notranslate"><span class="pre">document_url(URL)</span></code> for the final URL after redirects, <code class="docutils literal notranslate"><span class="pre">content_type(MediaType)</span></code>, and <code class="docutils literal notranslate"><span class="pre">context_url(URL)</span></code> for a context linked by the document), or a <code class="docutils literal notranslate"><span class="pre">load/2</span></code> predicate (<code class="docutils literal notranslate"><span class="pre">load(URL,</span> <span class="pre">Document)</span></code>) when no metadata is needed.</p></li>
+<li><p>Option ordered(Boolean): If true, orders the keys of the objects lexicographically. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+</ul>
+</div></blockquote>
+<hr class="docutils" />
+</section>
 <section id="compact-3">
-<span id="json-ld-protocol-0-compact-3"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compact/3</span></code></a><a class="headerlink" href="#compact-3" title="Link to this heading"></a></h3>
-<p>Compacts an expanded JSON-LD document using the given context. Compaction applies the context to shorten IRIs to terms or compact IRIs.</p>
+<span id="json-ld-protocol-0-compact-3"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compact/3</span></code></a><a class="headerlink" href="#compact-3" title="Link to this heading"></a></h3>
+<p>Compacts a JSON-LD document using the given context and default options. The document is expanded first. Compaction applies the context to shorten IRIs to terms or compact IRIs.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -693,9 +771,77 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="compact-4">
+<span id="json-ld-protocol-0-compact-4"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compact/4</span></code></a><a class="headerlink" href="#compact-4" title="Link to this heading"></a></h3>
+<p>Compacts a JSON-LD document using the given context and options. The document is expanded first. The context can be a context or an object with a <code class="docutils literal notranslate"><span class="pre">&#64;context</span></code> entry. The result includes the context unless it is empty.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">compact(Document,Context,Compacted,Options)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">compact(+term,+term,--term,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Document</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Context</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Remarks:</strong></div>
+</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Option base(IRI): Base IRI used to resolve relative IRIs. The default is no base IRI (or the URL of the document when it is given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>).</p></li>
+<li><p>Option processing_mode(Mode): Processing mode. Valid values are <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> (default) and <code class="docutils literal notranslate"><span class="pre">'1.0'</span></code>.</p></li>
+<li><p>Option expand_context(Context): Context applied before the context found in the document.</p></li>
+<li><p>Option document_loader(Loader): Used to load remote contexts and the documents, contexts, and frames given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">default</span></code>. See the <code class="docutils literal notranslate"><span class="pre">expand/3</span></code> predicate for details.</p></li>
+<li><p>Option ordered(Boolean): If true, orders the keys of the objects lexicographically. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+<li><p>Option compact_arrays(Boolean): If true (default), single-element arrays are compacted to their element.</p></li>
+<li><p>Option compact_to_relative(Boolean): If true (default), compacts IRIs to relative IRIs against the base IRI.</p></li>
+</ul>
+</div></blockquote>
+<hr class="docutils" />
+</section>
 <section id="flatten-2">
-<span id="json-ld-protocol-0-flatten-2"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">flatten/2</span></code></a><a class="headerlink" href="#flatten-2" title="Link to this heading"></a></h3>
-<p>Flattens an expanded JSON-LD document. Flattening collects all node objects into a flat <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code> array, with nested nodes replaced by references. Blank node identifiers are generated for nodes without <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>.</p>
+<span id="json-ld-protocol-0-flatten-2"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">flatten/2</span></code></a><a class="headerlink" href="#flatten-2" title="Link to this heading"></a></h3>
+<p>Flattens a JSON-LD document using default options. Flattening collects all node objects into a flat array (named graphs are node objects with a <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code> entry), with nested nodes replaced by references. Blank node identifiers are generated for nodes without <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> and the existing ones are relabeled.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -723,9 +869,111 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="flatten-3">
+<span id="json-ld-protocol-0-flatten-3"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">flatten/3</span></code></a><a class="headerlink" href="#flatten-3" title="Link to this heading"></a></h3>
+<p>Flattens a JSON-LD document and compacts the result using the given context (<code class="docutils literal notranslate"><span class="pre">&#64;null</span></code> for no context, which is the same as <code class="docutils literal notranslate"><span class="pre">flatten/2</span></code>) and default options. The compacted result is an object with a <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code> entry.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">flatten(Document,Context,Flattened)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">flatten(+term,+term,--term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Document</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Context</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="flatten-4">
+<span id="json-ld-protocol-0-flatten-4"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">flatten/4</span></code></a><a class="headerlink" href="#flatten-4" title="Link to this heading"></a></h3>
+<p>Flattens a JSON-LD document using the given options and compacts the result using the given context (<code class="docutils literal notranslate"><span class="pre">&#64;null</span></code> for no context).</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">flatten(Document,Context,Flattened,Options)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">flatten(+term,+term,--term,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Document</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Context</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Remarks:</strong></div>
+</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Option base(IRI): Base IRI used to resolve relative IRIs. The default is no base IRI (or the URL of the document when it is given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>).</p></li>
+<li><p>Option processing_mode(Mode): Processing mode. Valid values are <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> (default) and <code class="docutils literal notranslate"><span class="pre">'1.0'</span></code>.</p></li>
+<li><p>Option expand_context(Context): Context applied before the context found in the document.</p></li>
+<li><p>Option document_loader(Loader): Used to load remote contexts and the documents, contexts, and frames given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">default</span></code>. See the <code class="docutils literal notranslate"><span class="pre">expand/3</span></code> predicate for details.</p></li>
+<li><p>Option ordered(Boolean): If true, orders the keys of the objects lexicographically. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+<li><p>Option compact_arrays(Boolean): If true (default), single-element arrays are compacted to their element.</p></li>
+<li><p>Option compact_to_relative(Boolean): If true (default), compacts IRIs to relative IRIs against the base IRI.</p></li>
+</ul>
+</div></blockquote>
+<hr class="docutils" />
+</section>
 <section id="frame-3">
-<span id="json-ld-protocol-0-frame-3"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">frame/3</span></code></a><a class="headerlink" href="#frame-3" title="Link to this heading"></a></h3>
-<p>Frames a JSON-LD document using the given frame. The result is an expanded framed document unless the frame provides a context, in which case the result is compacted with that context.</p>
+<span id="json-ld-protocol-0-frame-3"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">frame/3</span></code></a><a class="headerlink" href="#frame-3" title="Link to this heading"></a></h3>
+<p>Frames a JSON-LD document using the given frame and default options. The result is compacted using the context of the frame, if any, and, by default, contained in a <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code> entry.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -755,6 +1003,80 @@
 </div>
 </div>
 </div>
+<hr class="docutils" />
+</section>
+<section id="frame-4">
+<span id="json-ld-protocol-0-frame-4"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">frame/4</span></code></a><a class="headerlink" href="#frame-4" title="Link to this heading"></a></h3>
+<p>Frames a JSON-LD document using the given frame and options.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">frame(Document,Frame,Framed,Options)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">frame(+term,+term,--term,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Document</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Frame</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">An element of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Remarks:</strong></div>
+</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Option base(IRI): Base IRI used to resolve relative IRIs. The default is no base IRI (or the URL of the document when it is given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>).</p></li>
+<li><p>Option processing_mode(Mode): Processing mode. Valid values are <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> (default) and <code class="docutils literal notranslate"><span class="pre">'1.0'</span></code>.</p></li>
+<li><p>Option expand_context(Context): Context applied before the context found in the document.</p></li>
+<li><p>Option document_loader(Loader): Used to load remote contexts and the documents, contexts, and frames given as <code class="docutils literal notranslate"><span class="pre">url(URL)</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">default</span></code>. See the <code class="docutils literal notranslate"><span class="pre">expand/3</span></code> predicate for details.</p></li>
+<li><p>Option ordered(Boolean): If true, orders the keys of the objects lexicographically. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
+<li><p>Option compact_arrays(Boolean): If true (default), single-element arrays are compacted to their element.</p></li>
+<li><p>Option compact_to_relative(Boolean): If true (default), compacts IRIs to relative IRIs against the base IRI.</p></li>
+<li><p>Option embed(Embed): Default embed mode of the frame. Valid values are <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">'&#64;always'</span></code>, <code class="docutils literal notranslate"><span class="pre">'&#64;once'</span></code> (default), <code class="docutils literal notranslate"><span class="pre">'&#64;never'</span></code>, and <code class="docutils literal notranslate"><span class="pre">'&#64;last'</span></code> (the same as <code class="docutils literal notranslate"><span class="pre">'&#64;once'</span></code>). Overridden by the <code class="docutils literal notranslate"><span class="pre">&#64;embed</span></code> frame keyword.</p></li>
+<li><p>Option explicit(Boolean): Default explicit inclusion flag. If true, only the properties in the frame are included in the output. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>. Overridden by the <code class="docutils literal notranslate"><span class="pre">&#64;explicit</span></code> frame keyword.</p></li>
+<li><p>Option require_all(Boolean): Default require all flag. If true, all properties in the frame must match for a node to be selected. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>. Overridden by the <code class="docutils literal notranslate"><span class="pre">&#64;requireAll</span></code> frame keyword.</p></li>
+<li><p>Option omit_default(Boolean): Default omit default flag. If true, properties with default values that are not in the matched node are omitted from the output. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>. Overridden by the <code class="docutils literal notranslate"><span class="pre">&#64;omitDefault</span></code> frame keyword.</p></li>
+<li><p>Option omit_graph(Boolean): If true (default), the <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code> entry is omitted from the output when there is a single matching node.</p></li>
+<li><p>Option prune_blank_node_identifiers(Boolean): If true (default), blank node identifiers that are referenced only once are removed from the output.</p></li>
+</ul>
+</div></blockquote>
 </section>
 </section>
 <hr class="docutils" />
@@ -776,8 +1098,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="json_ld_3.html" class="btn btn-neutral float-left" title="json_ld(ObjectRepresentation,PairRepresentation,StringRepresentation)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="json_lines_0.html" class="btn btn-neutral float-right" title="json_lines" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="json_ld_node_maps_0.html" class="btn btn-neutral float-left" title="json_ld_node_maps" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="json_ld_terms_3.html" class="btn btn-neutral float-right" title="json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

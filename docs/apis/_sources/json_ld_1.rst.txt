@@ -31,7 +31,7 @@ JSON-LD 1.1 parser, generator, and processor. Uses curly terms for parsed JSON o
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`json_ld_protocol/0::compact/3`  :ref:`json_ld_protocol/0::expand/2`  :ref:`json_ld_protocol/0::flatten/2`  :ref:`json_ld_protocol/0::frame/3`  :ref:`json_ld_protocol/0::generate/2`  :ref:`json_ld_protocol/0::parse/2`  
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`json_ld_protocol/0::compact/3`  :ref:`json_ld_protocol/0::compact/4`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`json_ld_protocol/0::expand/2`  :ref:`json_ld_protocol/0::expand/3`  :ref:`json_ld_protocol/0::flatten/2`  :ref:`json_ld_protocol/0::flatten/3`  :ref:`json_ld_protocol/0::flatten/4`  :ref:`json_ld_protocol/0::frame/3`  :ref:`json_ld_protocol/0::frame/4`  :ref:`json_ld_protocol/0::generate/2`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`json_ld_protocol/0::parse/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:
