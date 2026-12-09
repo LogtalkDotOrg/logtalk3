@@ -148,6 +148,7 @@
 <li class="toctree-l2"><a class="reference internal" href="edcg.html"><code class="docutils literal notranslate"><span class="pre">edcg</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="elastic_net_regression.html"><code class="docutils literal notranslate"><span class="pre">elastic_net_regression</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="elo_ranker.html"><code class="docutils literal notranslate"><span class="pre">elo_ranker</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="emeans_clusterer.html"><code class="docutils literal notranslate"><span class="pre">emeans_clusterer</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="events.html"><code class="docutils literal notranslate"><span class="pre">events</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="ewma_anomaly_detector.html"><code class="docutils literal notranslate"><span class="pre">ewma_anomaly_detector</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="expand_library_alias_paths.html"><code class="docutils literal notranslate"><span class="pre">expand_library_alias_paths</span></code></a></li>
@@ -342,6 +343,7 @@
 <li class="toctree-l2"><a class="reference internal" href="rdf_dataset.html"><code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_graph.html"><code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_isomorphism.html"><code class="docutils literal notranslate"><span class="pre">rdf_isomorphism</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_json_ld.html"><code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_protocols.html"><code class="docutils literal notranslate"><span class="pre">rdf_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_store.html"><code class="docutils literal notranslate"><span class="pre">rdf_store</span></code></a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">rdf_syntax</span></code></a><ul>
@@ -481,9 +483,9 @@
   <section id="rdf-syntax">
 <span id="library-rdf-syntax"></span><h1><code class="docutils literal notranslate"><span class="pre">rdf_syntax</span></code><a class="headerlink" href="#rdf-syntax" title="Link to this heading"></a></h1>
 <p>This library provides the common code of the RDF syntax parsers and
-serializers (the <code class="docutils literal notranslate"><span class="pre">n_triples</span></code>, <code class="docutils literal notranslate"><span class="pre">n_quads</span></code>, <code class="docutils literal notranslate"><span class="pre">turtle</span></code>, <code class="docutils literal notranslate"><span class="pre">trig</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">rdf_xml</span></code> libraries). It is not meant to be used directly by
-applications. The library defines:</p>
+serializers (the <code class="docutils literal notranslate"><span class="pre">n_triples</span></code>, <code class="docutils literal notranslate"><span class="pre">n_quads</span></code>, <code class="docutils literal notranslate"><span class="pre">turtle</span></code>, <code class="docutils literal notranslate"><span class="pre">trig</span></code>,
+<code class="docutils literal notranslate"><span class="pre">rdf_xml</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code> libraries). It is not meant to be used
+directly by applications. The library defines:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_lexical</span></code> - object with the lexical grammar rules shared by the
 syntaxes (escape sequences, IRI references, string literals, blank
@@ -514,7 +516,11 @@ as UTF-8.</p></li>
 </ul>
 <p>The categories are imported by the objects that implement a syntax,
 which only need to define the syntax-specific predicates (a document
-grammar for parsers and a document writer for serializers).</p>
+grammar for parsers and a document writer for serializers). Parsers that
+support options besides the ones in the parser configuration (e.g., the
+<code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code> library) can define the <code class="docutils literal notranslate"><span class="pre">parse_document/5</span></code> predicate,
+which also receives the list of merged options, instead of the
+<code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code> predicate.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the

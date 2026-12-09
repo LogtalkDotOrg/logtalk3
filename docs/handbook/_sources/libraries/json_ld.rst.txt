@@ -20,7 +20,7 @@ text strings (``atom``, ``chars``, or ``codes``) and JSON pairs
 (``dash``, ``equal``, or ``colon``).
 
 The conversion between JSON-LD and RDF is provided by the
-``json_ld_rdf`` library, which implements the RDF parser and serializer
+``rdf_json_ld`` library, which implements the RDF parser and serializer
 protocols using this library.
 
 API documentation
@@ -227,10 +227,10 @@ The library implements the JSON-LD 1.1 context processing, expansion,
 node map generation, flattening, compaction, and framing algorithms. The
 implementation passes the W3C expansion, compaction, flattening, and
 framing test suites for the JSON-LD 1.1 processing mode (and the
-``json_ld_rdf`` library passes the ``toRdf`` and ``fromRdf`` test
+``rdf_json_ld`` library passes the ``toRdf`` and ``fromRdf`` test
 suites). The tests for the JSON-LD 1.0 processing mode and the HTML
 tests are not applicable to this library, and the RDF conversion tests
-are applicable to the ``json_ld_rdf`` library. In particular:
+are applicable to the ``rdf_json_ld`` library. In particular:
 
 **Context processing:**
 
@@ -341,7 +341,7 @@ Limitations
   by the expansion algorithm) is not a valid JSON-LD document and cannot
   be expanded again.
 - Normalization (canonicalization) is not implemented by this library.
-  See the ``json_ld_rdf`` library for the use of the
+  See the ``rdf_json_ld`` library for the use of the
   ``rdf_canonicalization`` library to canonicalize the RDF dataset
   obtained from a JSON-LD document.
 - Language tags are normalized to lowercase.

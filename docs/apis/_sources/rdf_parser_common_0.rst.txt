@@ -14,8 +14,8 @@ Common code for RDF syntax parsers: source handling, option processing, term con
 |    ``logtalk_load(rdf_syntax(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-07
+| **Version:** 1:1:0
+| **Date:** 2026-12-08
 
 | **Compilation flags:**
 |    ``static``
@@ -71,6 +71,25 @@ Parses a document, given as a list of code points, sending the statements and ev
 |    ``parse_document(Codes,Config,Out0,Out)``
 | **Mode and number of proofs:**
 |    ``parse_document(+list(integer),+compound,+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: parse_document/5
+.. _rdf_parser_common/0::parse_document/5:
+
+``parse_document/5``
+^^^^^^^^^^^^^^^^^^^^
+
+Parses a document, given as a list of code points, sending the statements and events to the output state. The additional argument is the list of merged options (user options plus the defaults), allowing parsers that support options besides the ones in the parser configuration to access them. By default, calls the ``parse_document/4`` predicate.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_document(Codes,Config,Options,Out0,Out)``
+| **Mode and number of proofs:**
+|    ``parse_document(+list(integer),+compound,+list(compound),+compound,-compound)`` - ``one``
 
 
 ------------

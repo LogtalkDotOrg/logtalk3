@@ -149,6 +149,11 @@ RDF 1.2 RDF/XML syntax (including triple terms, annotations, directional
 language-tagged strings, and version announcements) using a namespace-aware
 reader for the subset of XML required by RDF/XML.
 
+* ADDED: New `rdf_json_ld` library implementing the JSON-LD 1.1 "Deserialize
+JSON-LD to RDF" and "Serialize RDF as JSON-LD" algorithms as a parser and a
+serializer for RDF statements (triples and quads) on top of the `json_ld`
+library.
+
 * ADDED: Support for generating canonical JSON as specified in RFC 8785 (JSON
 Canonicalization Scheme) to the `json` library with the new `generate_canonical/2`
 predicate.

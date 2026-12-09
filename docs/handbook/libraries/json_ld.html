@@ -148,6 +148,7 @@
 <li class="toctree-l2"><a class="reference internal" href="edcg.html"><code class="docutils literal notranslate"><span class="pre">edcg</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="elastic_net_regression.html"><code class="docutils literal notranslate"><span class="pre">elastic_net_regression</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="elo_ranker.html"><code class="docutils literal notranslate"><span class="pre">elo_ranker</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="emeans_clusterer.html"><code class="docutils literal notranslate"><span class="pre">emeans_clusterer</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="events.html"><code class="docutils literal notranslate"><span class="pre">events</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="ewma_anomaly_detector.html"><code class="docutils literal notranslate"><span class="pre">ewma_anomaly_detector</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="expand_library_alias_paths.html"><code class="docutils literal notranslate"><span class="pre">expand_library_alias_paths</span></code></a></li>
@@ -358,6 +359,7 @@
 <li class="toctree-l2"><a class="reference internal" href="rdf_dataset.html"><code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_graph.html"><code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_isomorphism.html"><code class="docutils literal notranslate"><span class="pre">rdf_isomorphism</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="rdf_json_ld.html"><code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_protocols.html"><code class="docutils literal notranslate"><span class="pre">rdf_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_store.html"><code class="docutils literal notranslate"><span class="pre">rdf_store</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="rdf_syntax.html"><code class="docutils literal notranslate"><span class="pre">rdf_syntax</span></code></a></li>
@@ -503,7 +505,7 @@ representation for parsed JSON objects (<code class="docutils literal notranslat
 text strings (<code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>) and JSON pairs
 (<code class="docutils literal notranslate"><span class="pre">dash</span></code>, <code class="docutils literal notranslate"><span class="pre">equal</span></code>, or <code class="docutils literal notranslate"><span class="pre">colon</span></code>).</p>
 <p>The conversion between JSON-LD and RDF is provided by the
-<code class="docutils literal notranslate"><span class="pre">json_ld_rdf</span></code> library, which implements the RDF parser and serializer
+<code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code> library, which implements the RDF parser and serializer
 protocols using this library.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
@@ -678,10 +680,10 @@ for avoiding network access. For example:</p>
 node map generation, flattening, compaction, and framing algorithms. The
 implementation passes the W3C expansion, compaction, flattening, and
 framing test suites for the JSON-LD 1.1 processing mode (and the
-<code class="docutils literal notranslate"><span class="pre">json_ld_rdf</span></code> library passes the <code class="docutils literal notranslate"><span class="pre">toRdf</span></code> and <code class="docutils literal notranslate"><span class="pre">fromRdf</span></code> test
+<code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code> library passes the <code class="docutils literal notranslate"><span class="pre">toRdf</span></code> and <code class="docutils literal notranslate"><span class="pre">fromRdf</span></code> test
 suites). The tests for the JSON-LD 1.0 processing mode and the HTML
 tests are not applicable to this library, and the RDF conversion tests
-are applicable to the <code class="docutils literal notranslate"><span class="pre">json_ld_rdf</span></code> library. In particular:</p>
+are applicable to the <code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code> library. In particular:</p>
 <p><strong>Context processing:</strong></p>
 <ul class="simple">
 <li><p>Local contexts, context arrays, <code class="docutils literal notranslate"><span class="pre">null</span></code> contexts, remote contexts,
@@ -799,7 +801,7 @@ where a keyword-like IRI is mapped to a <code class="docutils literal notranslat
 by the expansion algorithm) is not a valid JSON-LD document and cannot
 be expanded again.</p></li>
 <li><p>Normalization (canonicalization) is not implemented by this library.
-See the <code class="docutils literal notranslate"><span class="pre">json_ld_rdf</span></code> library for the use of the
+See the <code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code> library for the use of the
 <code class="docutils literal notranslate"><span class="pre">rdf_canonicalization</span></code> library to canonicalize the RDF dataset
 obtained from a JSON-LD document.</p></li>
 <li><p>Language tags are normalized to lowercase.</p></li>

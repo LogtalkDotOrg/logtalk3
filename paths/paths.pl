@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default library paths
-%  Last updated on December 8, 2026
+%  Last updated on December 9, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -380,6 +380,7 @@ logtalk_library_path(rdf_canonicalization, library('rdf_canonicalization/')).
 logtalk_library_path(rdf_dataset, library('rdf_dataset/')).
 logtalk_library_path(rdf_graph, library('rdf_graph/')).
 logtalk_library_path(rdf_isomorphism, library('rdf_isomorphism/')).
+logtalk_library_path(rdf_json_ld, library('rdf_json_ld/')).
 logtalk_library_path(rdf_protocols, library('rdf_protocols/')).
 logtalk_library_path(rdf_store, library('rdf_store/')).
 logtalk_library_path(rdf_syntax, library('rdf_syntax/')).

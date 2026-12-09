@@ -357,6 +357,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-dataset"><span class="xref std std-ref">rdf_dataset</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-graph"><span class="xref std std-ref">rdf_graph</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-isomorphism"><span class="xref std std-ref">rdf_isomorphism</span></a></li>
+<li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-json-ld"><span class="xref std std-ref">rdf_json_ld</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-protocols"><span class="xref std std-ref">rdf_protocols</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-store"><span class="xref std std-ref">rdf_store</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#rdf-syntax"><span class="xref std std-ref">rdf_syntax</span></a><ul class="current">
@@ -516,8 +517,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-07</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-08</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -568,27 +569,28 @@
 <li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p>
 <ul>
 <li><p><a class="reference internal" href="#parse-document-4" id="id3"><code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#line-oriented-0" id="id4"><code class="docutils literal notranslate"><span class="pre">line_oriented/0</span></code></a></p></li>
-<li><p><a class="reference internal" href="#lines-start-3" id="id5"><code class="docutils literal notranslate"><span class="pre">lines_start/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#lines-chunk-4" id="id6"><code class="docutils literal notranslate"><span class="pre">lines_chunk/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#lines-end-2" id="id7"><code class="docutils literal notranslate"><span class="pre">lines_end/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#emit-statement-3" id="id8"><code class="docutils literal notranslate"><span class="pre">emit_statement/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#emit-version-3" id="id9"><code class="docutils literal notranslate"><span class="pre">emit_version/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#emit-base-3" id="id10"><code class="docutils literal notranslate"><span class="pre">emit_base/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#emit-prefix-4" id="id11"><code class="docutils literal notranslate"><span class="pre">emit_prefix/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-iri-5" id="id12"><code class="docutils literal notranslate"><span class="pre">make_iri/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-literal-6" id="id13"><code class="docutils literal notranslate"><span class="pre">make_literal/6</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-lang-literal-6" id="id14"><code class="docutils literal notranslate"><span class="pre">make_lang_literal/6</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-dir-lang-literal-7" id="id15"><code class="docutils literal notranslate"><span class="pre">make_dir_lang_literal/7</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-triple-term-6" id="id16"><code class="docutils literal notranslate"><span class="pre">make_triple_term/6</span></code></a></p></li>
-<li><p><a class="reference internal" href="#labeled-bnode-5" id="id17"><code class="docutils literal notranslate"><span class="pre">labeled_bnode/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#fresh-bnode-4" id="id18"><code class="docutils literal notranslate"><span class="pre">fresh_bnode/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#token-1" id="id19"><code class="docutils literal notranslate"><span class="pre">token//1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#new-bnode-state-1" id="id20"><code class="docutils literal notranslate"><span class="pre">new_bnode_state/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#parse-document-5" id="id4"><code class="docutils literal notranslate"><span class="pre">parse_document/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#line-oriented-0" id="id5"><code class="docutils literal notranslate"><span class="pre">line_oriented/0</span></code></a></p></li>
+<li><p><a class="reference internal" href="#lines-start-3" id="id6"><code class="docutils literal notranslate"><span class="pre">lines_start/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#lines-chunk-4" id="id7"><code class="docutils literal notranslate"><span class="pre">lines_chunk/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#lines-end-2" id="id8"><code class="docutils literal notranslate"><span class="pre">lines_end/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#emit-statement-3" id="id9"><code class="docutils literal notranslate"><span class="pre">emit_statement/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#emit-version-3" id="id10"><code class="docutils literal notranslate"><span class="pre">emit_version/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#emit-base-3" id="id11"><code class="docutils literal notranslate"><span class="pre">emit_base/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#emit-prefix-4" id="id12"><code class="docutils literal notranslate"><span class="pre">emit_prefix/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#make-iri-5" id="id13"><code class="docutils literal notranslate"><span class="pre">make_iri/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#make-literal-6" id="id14"><code class="docutils literal notranslate"><span class="pre">make_literal/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#make-lang-literal-6" id="id15"><code class="docutils literal notranslate"><span class="pre">make_lang_literal/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#make-dir-lang-literal-7" id="id16"><code class="docutils literal notranslate"><span class="pre">make_dir_lang_literal/7</span></code></a></p></li>
+<li><p><a class="reference internal" href="#make-triple-term-6" id="id17"><code class="docutils literal notranslate"><span class="pre">make_triple_term/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#labeled-bnode-5" id="id18"><code class="docutils literal notranslate"><span class="pre">labeled_bnode/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#fresh-bnode-4" id="id19"><code class="docutils literal notranslate"><span class="pre">fresh_bnode/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#token-1" id="id20"><code class="docutils literal notranslate"><span class="pre">token//1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#new-bnode-state-1" id="id21"><code class="docutils literal notranslate"><span class="pre">new_bnode_state/1</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#private-predicates" id="id21">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id22">Operators</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id22">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id23">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -618,8 +620,29 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="parse-document-5">
+<span id="rdf-parser-common-0-parse-document-5"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">parse_document/5</span></code></a><a class="headerlink" href="#parse-document-5" title="Link to this heading"></a></h3>
+<p>Parses a document, given as a list of code points, sending the statements and events to the output state. The additional argument is the list of merged options (user options plus the defaults), allowing parsers that support options besides the ones in the parser configuration to access them. By default, calls the <code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code> predicate.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">parse_document(Codes,Config,Options,Out0,Out)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">parse_document(+list(integer),+compound,+list(compound),+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="line-oriented-0">
-<span id="rdf-parser-common-0-line-oriented-0"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">line_oriented/0</span></code></a><a class="headerlink" href="#line-oriented-0" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-line-oriented-0"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">line_oriented/0</span></code></a><a class="headerlink" href="#line-oriented-0" title="Link to this heading"></a></h3>
 <p>True iff the syntax is line-oriented: statements never span lines, which allows parsing documents read from files and streams one line at a time (in bounded memory) using the <code class="docutils literal notranslate"><span class="pre">lines_start/3</span></code>, <code class="docutils literal notranslate"><span class="pre">lines_chunk/4</span></code>, and <code class="docutils literal notranslate"><span class="pre">lines_end/2</span></code> predicates instead of the <code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code> predicate.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -636,7 +659,7 @@
 <hr class="docutils" />
 </section>
 <section id="lines-start-3">
-<span id="rdf-parser-common-0-lines-start-3"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_start/3</span></code></a><a class="headerlink" href="#lines-start-3" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-lines-start-3"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_start/3</span></code></a><a class="headerlink" href="#lines-start-3" title="Link to this heading"></a></h3>
 <p>Creates the initial parser state for parsing a line-oriented document one line at a time using the given parser configuration and output state.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -657,7 +680,7 @@
 <hr class="docutils" />
 </section>
 <section id="lines-chunk-4">
-<span id="rdf-parser-common-0-lines-chunk-4"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_chunk/4</span></code></a><a class="headerlink" href="#lines-chunk-4" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-lines-chunk-4"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_chunk/4</span></code></a><a class="headerlink" href="#lines-chunk-4" title="Link to this heading"></a></h3>
 <p>Parses a line of a line-oriented document (a list of code points including the line terminator, if any) updating the parser state. Throws an internal syntax error when the line is not valid.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -678,7 +701,7 @@
 <hr class="docutils" />
 </section>
 <section id="lines-end-2">
-<span id="rdf-parser-common-0-lines-end-2"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_end/2</span></code></a><a class="headerlink" href="#lines-end-2" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-lines-end-2"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_end/2</span></code></a><a class="headerlink" href="#lines-end-2" title="Link to this heading"></a></h3>
 <p>Returns the output state from the parser state at the end of a line-oriented document.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -699,7 +722,7 @@
 <hr class="docutils" />
 </section>
 <section id="emit-statement-3">
-<span id="rdf-parser-common-0-emit-statement-3"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_statement/3</span></code></a><a class="headerlink" href="#emit-statement-3" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-emit-statement-3"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_statement/3</span></code></a><a class="headerlink" href="#emit-statement-3" title="Link to this heading"></a></h3>
 <p>Collects a statement or sends it to the handler object (depending on the output state).</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -720,7 +743,7 @@
 <hr class="docutils" />
 </section>
 <section id="emit-version-3">
-<span id="rdf-parser-common-0-emit-version-3"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_version/3</span></code></a><a class="headerlink" href="#emit-version-3" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-emit-version-3"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_version/3</span></code></a><a class="headerlink" href="#emit-version-3" title="Link to this heading"></a></h3>
 <p>Sends a declared version event to the handler object, if any.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -741,7 +764,7 @@
 <hr class="docutils" />
 </section>
 <section id="emit-base-3">
-<span id="rdf-parser-common-0-emit-base-3"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_base/3</span></code></a><a class="headerlink" href="#emit-base-3" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-emit-base-3"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_base/3</span></code></a><a class="headerlink" href="#emit-base-3" title="Link to this heading"></a></h3>
 <p>Sends a base IRI declaration event to the handler object, if any.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -762,7 +785,7 @@
 <hr class="docutils" />
 </section>
 <section id="emit-prefix-4">
-<span id="rdf-parser-common-0-emit-prefix-4"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_prefix/4</span></code></a><a class="headerlink" href="#emit-prefix-4" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-emit-prefix-4"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_prefix/4</span></code></a><a class="headerlink" href="#emit-prefix-4" title="Link to this heading"></a></h3>
 <p>Sends a prefix declaration event to the handler object, if any.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -783,7 +806,7 @@
 <hr class="docutils" />
 </section>
 <section id="make-iri-5">
-<span id="rdf-parser-common-0-make-iri-5"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_iri/5</span></code></a><a class="headerlink" href="#make-iri-5" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-make-iri-5"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_iri/5</span></code></a><a class="headerlink" href="#make-iri-5" title="Link to this heading"></a></h3>
 <p>Constructs an IRI term (validating it unless disabled by the parser configuration). Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the IRI is invalid.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -804,7 +827,7 @@
 <hr class="docutils" />
 </section>
 <section id="make-literal-6">
-<span id="rdf-parser-common-0-make-literal-6"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_literal/6</span></code></a><a class="headerlink" href="#make-literal-6" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-make-literal-6"></span><span id="index-12"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_literal/6</span></code></a><a class="headerlink" href="#make-literal-6" title="Link to this heading"></a></h3>
 <p>Constructs a typed literal term (checking it is well-typed if enabled by the parser configuration). Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the literal is invalid.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -825,7 +848,7 @@
 <hr class="docutils" />
 </section>
 <section id="make-lang-literal-6">
-<span id="rdf-parser-common-0-make-lang-literal-6"></span><span id="index-12"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_lang_literal/6</span></code></a><a class="headerlink" href="#make-lang-literal-6" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-make-lang-literal-6"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_lang_literal/6</span></code></a><a class="headerlink" href="#make-lang-literal-6" title="Link to this heading"></a></h3>
 <p>Constructs a language-tagged literal term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the language tag is invalid.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -846,7 +869,7 @@
 <hr class="docutils" />
 </section>
 <section id="make-dir-lang-literal-7">
-<span id="rdf-parser-common-0-make-dir-lang-literal-7"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_dir_lang_literal/7</span></code></a><a class="headerlink" href="#make-dir-lang-literal-7" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-make-dir-lang-literal-7"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_dir_lang_literal/7</span></code></a><a class="headerlink" href="#make-dir-lang-literal-7" title="Link to this heading"></a></h3>
 <p>Constructs a directional language-tagged literal term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the language tag or the direction is invalid.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -867,7 +890,7 @@
 <hr class="docutils" />
 </section>
 <section id="make-triple-term-6">
-<span id="rdf-parser-common-0-make-triple-term-6"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_triple_term/6</span></code></a><a class="headerlink" href="#make-triple-term-6" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-make-triple-term-6"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_triple_term/6</span></code></a><a class="headerlink" href="#make-triple-term-6" title="Link to this heading"></a></h3>
 <p>Constructs a triple term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the triple is not well-formed.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -888,7 +911,7 @@
 <hr class="docutils" />
 </section>
 <section id="labeled-bnode-5">
-<span id="rdf-parser-common-0-labeled-bnode-5"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">labeled_bnode/5</span></code></a><a class="headerlink" href="#labeled-bnode-5" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-labeled-bnode-5"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">labeled_bnode/5</span></code></a><a class="headerlink" href="#labeled-bnode-5" title="Link to this heading"></a></h3>
 <p>Maps a blank node label in the document to a blank node term, updating the blank node scope state.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -909,7 +932,7 @@
 <hr class="docutils" />
 </section>
 <section id="fresh-bnode-4">
-<span id="rdf-parser-common-0-fresh-bnode-4"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">fresh_bnode/4</span></code></a><a class="headerlink" href="#fresh-bnode-4" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-fresh-bnode-4"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">fresh_bnode/4</span></code></a><a class="headerlink" href="#fresh-bnode-4" title="Link to this heading"></a></h3>
 <p>Generates a fresh blank node term, updating the blank node scope state.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -930,7 +953,7 @@
 <hr class="docutils" />
 </section>
 <section id="token-1">
-<span id="rdf-parser-common-0-token-1"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">token//1</span></code></a><a class="headerlink" href="#token-1" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-token-1"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">token//1</span></code></a><a class="headerlink" href="#token-1" title="Link to this heading"></a></h3>
 <p>Parses a token. A syntax error thrown while parsing the token is reported at the start of the token.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -955,7 +978,7 @@
 <hr class="docutils" />
 </section>
 <section id="new-bnode-state-1">
-<span id="rdf-parser-common-0-new-bnode-state-1"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">new_bnode_state/1</span></code></a><a class="headerlink" href="#new-bnode-state-1" title="Link to this heading"></a></h3>
+<span id="rdf-parser-common-0-new-bnode-state-1"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">new_bnode_state/1</span></code></a><a class="headerlink" href="#new-bnode-state-1" title="Link to this heading"></a></h3>
 <p>Creates a new blank node scope state.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>

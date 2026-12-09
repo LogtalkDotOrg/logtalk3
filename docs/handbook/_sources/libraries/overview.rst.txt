@@ -58,8 +58,8 @@ Library groups
 - Semantic Web and linked data: ``iri``, ``xsd_datatypes``, ``rdf``,
   ``rdf_protocols``, ``rdf_syntax``, ``rdf_graph``, ``rdf_dataset``,
   ``rdf_store``, ``rdf_isomorphism``, ``rdf_canonicalization``,
-  ``n_triples``, ``n_quads``, ``turtle``, ``trig``, ``rdf_xml``, and
-  ``rdf_tests``.
+  ``n_triples``, ``n_quads``, ``turtle``, ``trig``, ``rdf_xml``,
+  ``rdf_json_ld``, and ``rdf_tests``.
 - Identifiers: ``cuid2``, ``genint``, ``gensym``, ``ids``, ``ksuid``,
   ``nanoid``, ``snowflakeid``, ``sqids``, ``typeid``, ``ulid``, and
   ``uuid``.

@@ -5380,6 +5380,20 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`rdf_isomorphism <rdf_isomorphism_0>`
 
+``library/rdf_json_ld/``
+------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      rdf_json_ld <rdf_json_ld_0>
+
+.. only:: latex
+
+   * :doc:`rdf_json_ld <rdf_json_ld_0>`
+
 ``library/rdf_protocols/``
 --------------------------
 

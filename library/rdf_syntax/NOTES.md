@@ -22,8 +22,8 @@ ________________________________________________________________________
 ============
 
 This library provides the common code of the RDF syntax parsers and
-serializers (the `n_triples`, `n_quads`, `turtle`, `trig`, and `rdf_xml`
-libraries).
+serializers (the `n_triples`, `n_quads`, `turtle`, `trig`, `rdf_xml`, and
+`rdf_json_ld` libraries).
 It is not meant to be used directly by applications. The library defines:
 
 - `rdf_lexical` - object with the lexical grammar rules shared by the
@@ -51,7 +51,10 @@ It is not meant to be used directly by applications. The library defines:
 
 The categories are imported by the objects that implement a syntax, which
 only need to define the syntax-specific predicates (a document grammar for
-parsers and a document writer for serializers).
+parsers and a document writer for serializers). Parsers that support options
+besides the ones in the parser configuration (e.g., the `rdf_json_ld` library)
+can define the `parse_document/5` predicate, which also receives the list of
+merged options, instead of the `parse_document/4` predicate.
 
 
 API documentation

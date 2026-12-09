@@ -1,21 +1,13 @@
-.. _library_json_ld_rdf:
+.. _library_rdf_json_ld:
 
-.. _library_json_ld_rdf:
-
-.. _library_json_ld_rdf:
-
-.. _library_json_ld_rdf:
-
-.. _library_json_ld_rdf:
-
-``json_ld_rdf``
+``rdf_json_ld``
 ===============
 
 This library implements a JSON-LD 1.1 parser and serializer for RDF
 statements: the "Deserialize JSON-LD to RDF" (toRDF) and "Serialize RDF
 as JSON-LD" (fromRDF) algorithms of the `JSON-LD 1.1 Processing
 Algorithms and API <https://www.w3.org/TR/json-ld11-api/>`__
-specification. The ``json_ld_rdf`` object implements the
+specification. The ``rdf_json_ld`` object implements the
 ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.
 Statements are quads ``q(Subject, Predicate, Object, Graph)`` as defined
 by the ``rdf`` library, where the graph is ``default`` for the
@@ -41,7 +33,7 @@ API documentation
 -----------------
 
 Open the
-`../../apis/library_index.html#json-ld-rdf <../../apis/library_index.html#json-ld-rdf>`__
+`../../apis/library_index.html#rdf-json-ld <../../apis/library_index.html#rdf-json-ld>`__
 link in a web browser.
 
 Loading
@@ -51,7 +43,7 @@ To load this library, load its ``loader.lgt`` file:
 
 ::
 
-   | ?- logtalk_load(json_ld_rdf(loader)).
+   | ?- logtalk_load(rdf_json_ld(loader)).
 
 The library also loads the ``json_ld`` and ``rdf_syntax`` libraries.
 
@@ -62,7 +54,7 @@ To test this library, load its ``tester.lgt`` file:
 
 ::
 
-   | ?- logtalk_load(json_ld_rdf(tester)).
+   | ?- logtalk_load(rdf_json_ld(tester)).
 
 Usage
 -----
@@ -76,7 +68,7 @@ errors are the ones defined by the ``rdf_parser_protocol`` protocol:
 
 ::
 
-   | ?- json_ld_rdf::parse(atom('{"@context":{"@vocab":"http://example.org/"},"@id":"http://example.org/alice","@type":"Person","name":"Alice","knows":{"@id":"http://example.org/bob"}}'), Quads).
+   | ?- rdf_json_ld::parse(atom('{"@context":{"@vocab":"http://example.org/"},"@id":"http://example.org/alice","@type":"Person","name":"Alice","knows":{"@id":"http://example.org/bob"}}'), Quads).
    Quads = [
        q(iri('http://example.org/alice'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Person'), default),
        q(iri('http://example.org/alice'), iri('http://example.org/name'), literal('Alice', 'http://www.w3.org/2001/XMLSchema#string'), default),
@@ -172,7 +164,7 @@ the ``rdf_serializer_protocol`` protocol:
 ::
 
    | ?- trig::parse(atom('@prefix ex: <http://example.org/> . ex:alice a ex:Person ; ex:name "Alice" ; ex:age 42 ; ex:knows ex:bob .'), Quads),
-        json_ld_rdf::serialize(atom(Atom), Quads, [use_native_types(true), context({'@vocab'-'http://example.org/'})]).
+        rdf_json_ld::serialize(atom(Atom), Quads, [use_native_types(true), context({'@vocab'-'http://example.org/'})]).
    Atom = '{"@context":{"@vocab":"http://example.org/"},"@id":"http://example.org/alice","@type":"http://example.org/Person","age":42,"knows":{"@id":"http://example.org/bob"},"name":"Alice"}'.
 
 Statements are converted to an expanded JSON-LD document (a list of node
@@ -219,15 +211,15 @@ predicate and written as ``@type: @json`` values.
 Using other RDF libraries
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``json_ld_rdf`` object can be combined with the other RDF syntax
+The ``rdf_json_ld`` object can be combined with the other RDF syntax
 libraries (``turtle``, ``trig``, ``n_quads``, ``n_triples``, and
 ``rdf_xml``) as parsers and serializers use the same statements:
 
 ::
 
-   | ?- trig::parse(file('data.trig'), Quads), json_ld_rdf::serialize(file('data.jsonld'), Quads).
+   | ?- trig::parse(file('data.trig'), Quads), rdf_json_ld::serialize(file('data.jsonld'), Quads).
 
-   | ?- json_ld_rdf::parse(file('data.jsonld'), Quads), trig::serialize(file('data.trig'), Quads).
+   | ?- rdf_json_ld::parse(file('data.jsonld'), Quads), trig::serialize(file('data.trig'), Quads).
 
 Lists of quads can also be loaded into datasets (see the ``rdf_dataset``
 library) or graphs (see the ``rdf_graph`` library) and datasets can be
@@ -235,11 +227,11 @@ serialized again:
 
 ::
 
-   | ?- json_ld_rdf::parse(file('data.jsonld'), Quads), rdf_dataset::new(Quads, Dataset).
+   | ?- rdf_json_ld::parse(file('data.jsonld'), Quads), rdf_dataset::new(Quads, Dataset).
 
-   | ?- rdf_dataset::quads(Dataset, Quads), json_ld_rdf::serialize(file('out.jsonld'), Quads).
+   | ?- rdf_dataset::quads(Dataset, Quads), rdf_json_ld::serialize(file('out.jsonld'), Quads).
 
-   | ?- json_ld_rdf::parse(file('data.jsonld'), Quads), rdf_graph::new(Quads, Graph).
+   | ?- rdf_json_ld::parse(file('data.jsonld'), Quads), rdf_graph::new(Quads, Graph).
 
 Use the ``rdf_isomorphism`` library to compare the statements of
 documents with generated blank node labels.
@@ -255,7 +247,7 @@ which can be done by combining this library with the
 
 ::
 
-   | ?- json_ld_rdf::parse(atom('{"@context":{"@vocab":"http://e/"},"@id":"http://e/s","q":{"@id":"_:x","p":"v"}}'), Quads),
+   | ?- rdf_json_ld::parse(atom('{"@context":{"@vocab":"http://e/"},"@id":"http://e/s","q":{"@id":"_:x","p":"v"}}'), Quads),
         rdf_canonicalization::canonical_form(Quads, Text).
    Text = '<http://e/s> <http://e/q> _:c14n0 .\n_:c14n0 <http://e/p> "v" .\n'.
 

@@ -311,6 +311,7 @@
 		n_quads(loader),
 		turtle(loader),
 		trig(loader),
+		rdf_json_ld(loader),
 		rdf_tests(loader),
 		uri_template(loader),
 		url(loader),

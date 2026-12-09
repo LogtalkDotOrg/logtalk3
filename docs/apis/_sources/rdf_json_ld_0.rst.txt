@@ -1,0 +1,85 @@
+.. index:: single: rdf_json_ld
+.. _rdf_json_ld/0:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_json_ld``
+===============
+
+JSON-LD 1.1 to RDF parser and RDF to JSON-LD serializer implementing the "Deserialize JSON-LD to RDF" (toRDF) and "Serialize RDF as JSON-LD" (fromRDF) algorithms of the JSON-LD 1.1 API specification on top of the ``json_ld`` library. Statements are quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_json_ld(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-09
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`rdf_parser_common <rdf_parser_common/0>`
+|    ``public`` :ref:`rdf_serializer_common <rdf_serializer_common/0>`
+| **Uses:**
+|    :ref:`avltree <avltree/0>`
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`json <json/0>`
+|    :ref:`json_ld <json_ld/0>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf <rdf/0>`
+|    :ref:`type <type/0>`
+|    :ref:`xsd_datatypes(Representation) <xsd_datatypes/1>`
+
+| **Remarks:**
+
+   - Protocols: Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.
+   - Parser: The JSON-LD document is parsed using the ``json_ld::parse/2`` predicate and expanded and flattened using the ``json_ld::flatten/4`` predicate. The statements are generated from the node objects of the flattened document. The ``base/1``, ``processing_mode/1``, ``document_loader/1``, and ``expand_context/1`` options are passed to the ``json_ld`` library, which resolves relative IRIs and remote contexts. Statements with IRIs that are still relative are dropped. Named graphs are reported to handlers using the ``graph/1`` event.
+   - Serializer: The statements are converted into an expanded JSON-LD document that is written using the ``json_ld`` library. Triple terms cannot be represented in JSON-LD and are rejected. Lists are detected as in the specification: well-formed ``rdf:first`` and ``rdf:rest`` chains of blank nodes referenced once and ending in ``rdf:nil``. All the ``rdf:nil`` objects are converted to empty lists or to the list they terminate. The ``base/1`` serializer option is passed to ``json_ld::compact/4`` (used only when the ``context/1`` option is given) and the ``prefixes/1``, ``pretty/1``, and ``directive_style/1`` options are ignored.
+   - Option rdf_direction(Direction): Parsing and serializing of the base direction of strings. Valid values are ``none`` (default; as specified by the JSON-LD 1.1 API, the direction of a value object is ignored when parsing; when serializing, ``dir_lang_literal/3`` terms are converted to value objects with ``@language`` and ``@direction``), ``rdf_1_2`` (when parsing, a value object with both ``@language`` and ``@direction`` is converted to a ``dir_lang_literal/3`` term; the direction of a value object with no language is ignored as there is no RDF 1.2 representation for it), ``i18n_datatype`` (typed literals with a datatype IRI ``https://www.w3.org/ns/i18n#Language_Direction``), and ``compound_literal`` (blank nodes with ``rdf:value``, ``rdf:language``, and ``rdf:direction`` properties).
+   - Option processing_mode(Mode): Parsing and serializing option. Valid values are ``'1.1'`` (default) and ``'1.0'``. Passed to the ``json_ld`` library.
+   - Option document_loader(Loader): Parsing and serializing option. Used by the ``json_ld`` library to load remote contexts: ``default`` (default) or an object implementing a ``load(URL, Document)`` or ``load(URL, Document, Metadata)`` predicate. Passed to the ``json_ld`` library.
+   - Option expand_context(Context): Parsing option. Context applied before the context of the document being parsed. Passed to the ``json_ld`` library.
+   - Option produce_generalized_rdf(Boolean): Parsing option. When ``false`` (default), statements with blank node predicates are dropped. When ``true``, they are returned as they are, although not well-formed RDF.
+   - Option use_native_types(Boolean): Serializing option. When ``true``, ``xsd:boolean``, ``xsd:integer``, and ``xsd:double`` literals with a valid lexical form are converted into JSON native values. The default is ``false``.
+   - Option use_rdf_type(Boolean): Serializing option. When ``true``, ``rdf:type`` triples are converted into ordinary properties instead of ``@type`` entries. The default is ``false``.
+   - Option context(Context): Serializing option. The JSON-LD context (a term as returned by ``json_ld::parse/2``, with or without the ``@context`` key) used to compact the generated expanded document with the ``json_ld::compact/4`` predicate (which adds the ``@context`` entry and handles ``@graph``); the context can also be a remote context IRI. By default, the expanded document is written.
+   - Option ordered(Boolean): Serializing option. When ``true`` (default), the node objects, the properties, and the types are sorted by IRI or blank node label. Otherwise, they are in order of first occurrence in the statements.
+   - Numbers: Prolog integers are converted to ``xsd:integer`` literals and Prolog floats to ``xsd:double`` literals in canonical form (e.g. ``1.0E0``). Integers with an absolute value greater than or equal to 10^21 are also converted to ``xsd:double`` literals. This differs from JavaScript-based processors, where ``1.0`` and ``1`` are the same number.
+   - JSON literals: The lexical form of ``@json`` values is generated using the ``json::generate_canonical/2`` predicate, which implements the JSON Canonicalization Scheme (RFC 8785).
+   - JSON-LD terms: JSON-LD terms use the default representation of the ``json_ld`` object: curly terms for objects, ``Key-Value`` pairs, and atoms for strings.
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`rdf_parser_protocol/0::parse/2`  :ref:`rdf_parser_protocol/0::parse/3`  :ref:`rdf_parser_protocol/0::parse_to/3`  :ref:`rdf_serializer_protocol/0::serialize/2`  :ref:`rdf_serializer_protocol/0::serialize/3`  :ref:`rdf_parser_protocol/0::syntax/1`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`json_ld <json_ld/0>`, :ref:`json <json/0>`, :ref:`rdf_canonicalization <rdf_canonicalization/0>`, :ref:`n_quads <n_quads/0>`, :ref:`trig <trig/0>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0>`, :ref:`rdf_serializer_protocol <rdf_serializer_protocol/0>`
+

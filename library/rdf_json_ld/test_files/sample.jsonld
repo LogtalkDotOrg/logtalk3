@@ -1,0 +1,20 @@
+{
+	"@context": {
+		"@vocab": "http://example.org/",
+		"knows": {"@type": "@id"}
+	},
+	"@graph": [
+		{
+			"@id": "http://example.org/alice",
+			"@type": "Person",
+			"name": "Alice",
+			"knows": "http://example.org/bob"
+		},
+		{
+			"@id": "http://example.org/bob",
+			"@type": "Person",
+			"name": {"@value": "Bob", "@language": "en"},
+			"age": 42
+		}
+	]
+}

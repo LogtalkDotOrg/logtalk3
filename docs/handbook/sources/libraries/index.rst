@@ -106,6 +106,7 @@ directory in the ``NOTES.md`` file.
    edcg
    elastic_net_regression
    elo_ranker
+   emeans_clusterer
    events
    ewma_anomaly_detector
    expand_library_alias_paths
@@ -300,6 +301,7 @@ directory in the ``NOTES.md`` file.
    rdf_dataset
    rdf_graph
    rdf_isomorphism
+   rdf_json_ld
    rdf_protocols
    rdf_store
    rdf_syntax

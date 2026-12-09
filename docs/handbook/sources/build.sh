@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 8, 2026
+##   Last updated on December 9, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -351,6 +351,7 @@ sed '1,19d' ../../../library/rdf_canonicalization/NOTES.md | pandoc -f gfm -t rs
 sed '1,19d' ../../../library/rdf_dataset/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_dataset.rst
 sed '1,19d' ../../../library/rdf_graph/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_graph.rst
 sed '1,19d' ../../../library/rdf_isomorphism/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_isomorphism.rst
+sed '1,19d' ../../../library/rdf_json_ld/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_json_ld.rst
 sed '1,19d' ../../../library/rdf_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_protocols.rst
 sed '1,19d' ../../../library/rdf_store/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_store.rst
 sed '1,19d' ../../../library/rdf_syntax/NOTES.md | pandoc -f gfm -t rst -o libraries/rdf_syntax.rst

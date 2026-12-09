@@ -24,9 +24,9 @@
 	extends(rdf_options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-08,
 		comment is 'Common code for RDF syntax parsers: source handling, option processing, term construction, blank node scoping, handler events, and conversion of syntax errors. Parsers import this category and define the ``syntax/1`` and ``parse_document/4`` predicates.',
 		remarks is [
 			'Parsing predicate' - 'The ``parse_document(Codes, Config, Out0, Out)`` predicate defined by the parsers receives the list of code points of the document (without a leading byte order mark), the parser configuration (``config(Version, Base, BNodePrefix, BNodeLabels, ValidateIRIs, ValidateDatatypes)``), and the output state, which must be updated using the ``emit_*`` predicates. Syntax errors are reported by throwing ``rdf_syntax_error(Message, Rest)`` exceptions where ``Rest`` is the list of code points where the error was detected.',
@@ -40,6 +40,13 @@
 	:- info(parse_document/4, [
 		comment is 'Parses a document, given as a list of code points, sending the statements and events to the output state.',
 		argnames is ['Codes', 'Config', 'Out0', 'Out']
+	]).
+
+	:- protected(parse_document/5).
+	:- mode(parse_document(+list(integer), +compound, +list(compound), +compound, -compound), one).
+	:- info(parse_document/5, [
+		comment is 'Parses a document, given as a list of code points, sending the statements and events to the output state. The additional argument is the list of merged options (user options plus the defaults), allowing parsers that support options besides the ones in the parser configuration to access them. By default, calls the ``parse_document/4`` predicate.',
+		argnames is ['Codes', 'Config', 'Options', 'Out0', 'Out']
 	]).
 
 	:- protected(line_oriented/0).
@@ -205,6 +212,9 @@
 		),
 		run(Source, Handler, _, Options).
 
+	parse_document(Codes, Config, _, Out0, Out) :-
+		::parse_document(Codes, Config, Out0, Out).
+
 	run(Source, Handler, Out, Options) :-
 		^^merge_options(Options, Merged),
 		^^option(version(Version), Merged),
@@ -217,10 +227,10 @@
 		(	::line_oriented,
 			line_source(Source, Stream, Opened) ->
 			run_lines(Stream, Opened, Config, Handler, Out)
-		;	run_document(Source, Config, Handler, Out)
+		;	run_document(Source, Config, Merged, Handler, Out)
 		).
 
-	run_document(Source, Config, Handler, Out) :-
+	run_document(Source, Config, Merged, Handler, Out) :-
 		source_codes(Source, Codes0),
 		(	Codes0 = [0xFEFF| Codes] ->
 			true
@@ -231,7 +241,7 @@
 		;	Handler::begin
 		),
 		catch(
-			::parse_document(Codes, Config, out(Handler, []), Out),
+			::parse_document(Codes, Config, Merged, out(Handler, []), Out),
 			Ball,
 			(	syntax_ball(Ball, Message, Rest) ->
 				error_position(Codes, Rest, Line, Column),
