@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-1130 3087,-1130 3087,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object souffle_process</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;08, 13:55</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 11:02</text>
 <g id="clust1" class="cluster">
 <title>cluster_souffle_process_object</title>
 <g id="a_clust1"><a xlink:title="souffle_process">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 3063,-46 3063,-46 3069,-46 3075,-52 3075,-58 3075,-58 3075,-1106 3075,-1106 3075,-1112 3069,-1118 3063,-1118 3063,-1118 20,-1118 20,-1118 14,-1118 8,-1112 8,-1106 8,-1106 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-1102.46" font-family="monospace" font-size="10.00" fill="dimgray">souffle_process</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Runs the CLI using an owned directory and separate UTF&#45;8 capture files, materializing EDB facts and reading back requested ``.output`` relation files before cleanup, returning only after cleanup.">
 <polygon fill="springgreen" stroke="black" points="643.2,-1082 576.8,-1082 576.8,-1046 643.2,-1046 643.2,-1082"/>
 <text xml:space="preserve" text-anchor="start" x="584.8" y="-1066.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L35">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="590.2" y="-1065.71" font-family="monospace" font-size="11.00">run/10</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>check_program_source/1</title>
 <polygon fill="cornsilk" stroke="black" points="604.01,-965 431.99,-965 431.99,-929 604.01,-929 604.01,-965"/>
 <text xml:space="preserve" text-anchor="start" x="439.99" y="-949.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L109">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L109">
 <text xml:space="preserve" text-anchor="start" x="445.39" y="-948.71" font-family="monospace" font-size="11.00">check_program_source/1</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- run/10&#45;&gt;check_program_source/1 -->
 <g id="edge1" class="edge">
 <title>run/10&#45;&gt;check_program_source/1</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M593.03,-1045.88C583.29,-1035.76 571.04,-1022.51 561,-1010 551.99,-998.78 542.8,-985.78 535.24,-974.58"/>
 <polygon fill="black" stroke="black" points="538.35,-972.95 529.9,-966.56 532.53,-976.83 538.35,-972.95"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="561" y="-1003.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -73,7 +73,7 @@
 <title>check_facts_spec/1</title>
 <polygon fill="cornsilk" stroke="black" points="226.81,-965 81.19,-965 81.19,-929 226.81,-929 226.81,-965"/>
 <text xml:space="preserve" text-anchor="start" x="89.19" y="-949.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L121">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L121">
 <text xml:space="preserve" text-anchor="start" x="94.59" y="-948.71" font-family="monospace" font-size="11.00">check_facts_spec/1</text>
 </a>
 </g>
@@ -85,12 +85,12 @@
 <!-- run/10&#45;&gt;check_facts_spec/1 -->
 <g id="edge2" class="edge">
 <title>run/10&#45;&gt;check_facts_spec/1</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M576.56,-1059.2C521.07,-1052.4 406.78,-1036.38 313,-1010 275.24,-999.38 234.01,-983.16 203,-969.98"/>
 <polygon fill="black" stroke="black" points="204.44,-966.79 193.87,-966.05 201.67,-973.22 204.44,-966.79"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="313" y="-1003.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -100,7 +100,7 @@
 <title>owns_facts/2</title>
 <polygon fill="cornsilk" stroke="black" points="351.01,-965 244.99,-965 244.99,-929 351.01,-929 351.01,-965"/>
 <text xml:space="preserve" text-anchor="start" x="252.99" y="-949.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L135" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L135">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L135" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L135">
 <text xml:space="preserve" text-anchor="start" x="258.39" y="-948.71" font-family="monospace" font-size="11.00">owns_facts/2</text>
 </a>
 </g>
@@ -112,12 +112,12 @@
 <!-- run/10&#45;&gt;owns_facts/2 -->
 <g id="edge3" class="edge">
 <title>run/10&#45;&gt;owns_facts/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M576.34,-1062.46C525.26,-1060.27 426.57,-1050.62 355,-1010 339.54,-1001.23 325.92,-986.82 315.87,-974.1"/>
 <polygon fill="black" stroke="black" points="318.93,-972.33 310.12,-966.44 313.33,-976.54 318.93,-972.33"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="355" y="-1003.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -127,7 +127,7 @@
 <title>platform/1</title>
 <polygon fill="cornsilk" stroke="black" points="395.41,-893 302.59,-893 302.59,-857 395.41,-857 395.41,-893"/>
 <text xml:space="preserve" text-anchor="start" x="310.59" y="-877.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L139" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L139">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L139" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L139">
 <text xml:space="preserve" text-anchor="start" x="315.99" y="-876.71" font-family="monospace" font-size="11.00">platform/1</text>
 </a>
 </g>
@@ -139,12 +139,12 @@
 <!-- run/10&#45;&gt;platform/1 -->
 <g id="edge4" class="edge">
 <title>run/10&#45;&gt;platform/1</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M610.1,-1045.62C610.21,-1033.19 610.46,-1016.06 611,-1001 611.57,-984.99 612.55,-981.02 613,-965 613.44,-949.01 623.33,-941.22 613,-929 583.93,-894.63 463.37,-903.34 406.81,-894.36"/>
 <polygon fill="black" stroke="black" points="407.75,-890.98 397.26,-892.45 406.38,-897.85 407.75,-890.98"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="611" y="-1003.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -154,7 +154,7 @@
 <title>create_workspace/2</title>
 <polygon fill="cornsilk" stroke="black" points="984.81,-965 839.19,-965 839.19,-929 984.81,-929 984.81,-965"/>
 <text xml:space="preserve" text-anchor="start" x="847.19" y="-949.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="852.59" y="-948.71" font-family="monospace" font-size="11.00">create_workspace/2</text>
 </a>
 </g>
@@ -166,12 +166,12 @@
 <!-- run/10&#45;&gt;create_workspace/2 -->
 <g id="edge5" class="edge">
 <title>run/10&#45;&gt;create_workspace/2</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M643.47,-1050.25C694.72,-1030.74 793.23,-993.23 855.63,-969.47"/>
 <polygon fill="black" stroke="black" points="856.56,-972.85 864.66,-966.03 854.07,-966.31 856.56,-972.85"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="770.06" y="-1003.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -181,7 +181,7 @@
 <title>run_in_workspace/12</title>
 <polygon fill="cornsilk" stroke="black" points="1938.11,-965 1785.89,-965 1785.89,-929 1938.11,-929 1938.11,-965"/>
 <text xml:space="preserve" text-anchor="start" x="1793.89" y="-949.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_node8_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1799.29" y="-948.71" font-family="monospace" font-size="11.00">run_in_workspace/12</text>
 </a>
 </g>
@@ -193,12 +193,12 @@
 <!-- run/10&#45;&gt;run_in_workspace/12 -->
 <g id="edge6" class="edge">
 <title>run/10&#45;&gt;run_in_workspace/12</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M643.49,-1059.92C806.93,-1044.91 1523.13,-979.13 1774.45,-956.04"/>
 <polygon fill="black" stroke="black" points="1774.56,-959.55 1784.2,-955.15 1773.92,-952.58 1774.56,-959.55"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="1273.54" y="-1003.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -208,7 +208,7 @@
 <title>remove_workspace/2</title>
 <polygon fill="cornsilk" stroke="black" points="2729.81,-965 2584.19,-965 2584.19,-929 2729.81,-929 2729.81,-965"/>
 <text xml:space="preserve" text-anchor="start" x="2592.19" y="-949.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415">
+<g id="a_node31_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415">
 <text xml:space="preserve" text-anchor="start" x="2597.59" y="-948.71" font-family="monospace" font-size="11.00">remove_workspace/2</text>
 </a>
 </g>
@@ -220,12 +220,12 @@
 <!-- run/10&#45;&gt;remove_workspace/2 -->
 <g id="edge7" class="edge">
 <title>run/10&#45;&gt;remove_workspace/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M643.4,-1061.12C873.06,-1048.22 2219.79,-972.56 2572.48,-952.75"/>
 <polygon fill="black" stroke="black" points="2572.57,-956.25 2582.35,-952.19 2572.17,-949.26 2572.57,-956.25"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="1694.88" y="-1003.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -235,7 +235,7 @@
 <title>transport_error/3</title>
 <polygon fill="cornsilk" stroke="black" points="177.51,-677 38.49,-677 38.49,-641 177.51,-641 177.51,-677"/>
 <text xml:space="preserve" text-anchor="start" x="46.49" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node34_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L434" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L434">
+<g id="a_node34_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L434" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L434">
 <text xml:space="preserve" text-anchor="start" x="51.89" y="-660.71" font-family="monospace" font-size="11.00">transport_error/3</text>
 </a>
 </g>
@@ -247,12 +247,12 @@
 <!-- run/10&#45;&gt;transport_error/3 -->
 <g id="edge8" class="edge">
 <title>run/10&#45;&gt;transport_error/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M621.89,-1045.72C628.01,-1035.76 634.84,-1022.73 638,-1010 645.17,-981.06 654.19,-961.46 620,-929 559.57,-871.62 510.55,-930.22 436,-893 414.6,-882.32 414.82,-871.75 396,-857 373.59,-839.43 364.35,-839.84 343,-821 295.07,-778.7 300.56,-749.39 248,-713 228.9,-699.77 206.07,-689.32 184.44,-681.32"/>
 <polygon fill="black" stroke="black" points="185.62,-678.03 175.03,-677.98 183.28,-684.62 185.62,-678.03"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="436" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -274,12 +274,12 @@
 <!-- run/10&#45;&gt;type::check/3 -->
 <g id="edge48" class="edge">
 <title>run/10&#45;&gt;type::check/3</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M576.54,-1051.9C532.71,-1036.45 454.55,-1005.7 396,-965 377.42,-952.09 379.25,-940.9 360,-929 316.96,-902.4 287.29,-929.26 252,-893 236.33,-876.9 229.72,-852.01 226.95,-832.65"/>
 <polygon fill="black" stroke="black" points="230.45,-832.47 225.84,-822.93 223.5,-833.26 230.45,-832.47"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="396" y="-944.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -301,12 +301,12 @@
 <!-- run/10&#45;&gt;process::quote/3 -->
 <g id="edge49" class="edge">
 <title>run/10&#45;&gt;process::quote/3</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M576.42,-1062.61C465.38,-1060.53 113.25,-1047.43 45,-965 13.03,-926.39 42.67,-865.72 64.85,-830.93"/>
 <polygon fill="black" stroke="black" points="67.7,-832.97 70.3,-822.69 61.86,-829.1 67.7,-832.97"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="45" y="-944.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -328,12 +328,12 @@
 <!-- run/10&#45;&gt;list::member/2 -->
 <g id="edge50" class="edge">
 <title>run/10&#45;&gt;list::member/2</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M643.29,-1062.34C936.27,-1056.46 3064,-1011.54 3064,-948 3064,-948 3064,-948 3064,-730 3064,-620.28 3038,-594.22 3038,-484.5 3038,-484.5 3038,-484.5 3038,-190 3038,-132.81 2636.35,-94.02 2469.92,-80.4"/>
 <polygon fill="black" stroke="black" points="2470.59,-76.94 2460.34,-79.62 2470.02,-83.92 2470.59,-76.94"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L84">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="3042.56" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -341,12 +341,12 @@
 <!-- check_program_source/1&#45;&gt;type::check/3 -->
 <g id="edge51" class="edge">
 <title>check_program_source/1&#45;&gt;type::check/3</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L109" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L109" xlink:title="calls">
 <path fill="none" stroke="black" d="M431.7,-929.66C361.74,-916.12 273.67,-898.27 267,-893 265.65,-891.94 249.56,-857.39 237.69,-831.65"/>
 <polygon fill="black" stroke="black" points="240.92,-830.28 233.56,-822.66 234.56,-833.21 240.92,-830.28"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L109">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L109">
 <text xml:space="preserve" text-anchor="start" x="267" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -354,12 +354,12 @@
 <!-- check_program_source/1&#45;&gt;process::quote/3 -->
 <g id="edge52" class="edge">
 <title>check_program_source/1&#45;&gt;process::quote/3</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L109" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L109" xlink:title="calls">
 <path fill="none" stroke="black" d="M431.58,-931.11C426.99,-930.38 422.44,-929.68 418,-929 358.59,-919.96 200.33,-925.83 150,-893 134.29,-882.76 138.9,-872.25 128,-857 121.46,-847.86 113.79,-838.28 106.71,-829.82"/>
 <polygon fill="black" stroke="black" points="109.45,-827.65 100.3,-822.31 104.13,-832.19 109.45,-827.65"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L109">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L109">
 <text xml:space="preserve" text-anchor="start" x="150" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -367,12 +367,12 @@
 <!-- check_facts_spec/1&#45;&gt;type::check/3 -->
 <g id="edge53" class="edge">
 <title>check_facts_spec/1&#45;&gt;type::check/3</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L123" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L123" xlink:title="calls">
 <path fill="none" stroke="black" d="M162.71,-928.59C174.85,-904.29 197.01,-859.97 211.36,-831.27"/>
 <polygon fill="black" stroke="black" points="214.43,-832.97 215.77,-822.46 208.17,-829.84 214.43,-832.97"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L123">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="197.95" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -380,12 +380,12 @@
 <!-- check_facts_spec/1&#45;&gt;process::quote/3 -->
 <g id="edge54" class="edge">
 <title>check_facts_spec/1&#45;&gt;process::quote/3</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L123" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L123" xlink:title="calls">
 <path fill="none" stroke="black" d="M131.2,-928.7C120.41,-919.31 108.3,-906.8 101,-893 91.14,-874.39 86.94,-850.9 85.18,-832.73"/>
 <polygon fill="black" stroke="black" points="88.68,-832.61 84.44,-822.9 81.7,-833.13 88.68,-832.61"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L123">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="101" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -407,12 +407,12 @@
 <!-- platform/1&#45;&gt;os::operating_system_type/1 -->
 <g id="edge55" class="edge">
 <title>platform/1&#45;&gt;os::operating_system_type/1</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L139" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L139" xlink:title="calls">
 <path fill="none" stroke="black" d="M337.88,-856.66C321.7,-831.53 293.26,-787.68 290,-785 193.09,-705.2 98.76,-781.37 29,-677 3.16,-638.34 48.7,-593.93 84.44,-567.19"/>
 <polygon fill="black" stroke="black" points="86.45,-570.05 92.5,-561.35 82.35,-564.39 86.45,-570.05"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L139" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L139">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L139" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L139">
 <text xml:space="preserve" text-anchor="start" x="216.86" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -422,7 +422,7 @@
 <title>allocation_command/4</title>
 <polygon fill="cornsilk" stroke="black" points="991.41,-821 832.59,-821 832.59,-785 991.41,-785 991.41,-821"/>
 <text xml:space="preserve" text-anchor="start" x="840.59" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L164">
+<g id="a_node7_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="845.99" y="-804.71" font-family="monospace" font-size="11.00">allocation_command/4</text>
 </a>
 </g>
@@ -434,12 +434,12 @@
 <!-- create_workspace/2&#45;&gt;allocation_command/4 -->
 <g id="edge9" class="edge">
 <title>create_workspace/2&#45;&gt;allocation_command/4</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M912,-928.59C912,-904.61 912,-861.14 912,-832.42"/>
 <polygon fill="black" stroke="black" points="915.5,-832.62 912,-822.62 908.5,-832.62 915.5,-832.62"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="912" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -449,7 +449,7 @@
 <title>control_process/6</title>
 <polygon fill="cornsilk" stroke="black" points="814.51,-821 675.49,-821 675.49,-785 814.51,-785 814.51,-821"/>
 <text xml:space="preserve" text-anchor="start" x="683.49" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282">
+<g id="a_node20_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="688.89" y="-804.71" font-family="monospace" font-size="11.00">control_process/6</text>
 </a>
 </g>
@@ -461,12 +461,12 @@
 <!-- create_workspace/2&#45;&gt;control_process/6 -->
 <g id="edge10" class="edge">
 <title>create_workspace/2&#45;&gt;control_process/6</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M891.52,-928.59C862.02,-903.5 807.42,-857.08 773.85,-828.53"/>
 <polygon fill="black" stroke="black" points="776.42,-826.12 766.54,-822.31 771.89,-831.46 776.42,-826.12"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="848.37" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -476,7 +476,7 @@
 <title>utf8_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="2153.01,-560 2046.99,-560 2046.99,-524 2153.01,-524 2153.01,-560"/>
 <text xml:space="preserve" text-anchor="start" x="2054.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L394" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L394">
+<g id="a_node28_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L394" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L394">
 <text xml:space="preserve" text-anchor="start" x="2060.39" y="-543.71" font-family="monospace" font-size="11.00">utf8_codes/2</text>
 </a>
 </g>
@@ -488,12 +488,12 @@
 <!-- create_workspace/2&#45;&gt;utf8_codes/2 -->
 <g id="edge11" class="edge">
 <title>create_workspace/2&#45;&gt;utf8_codes/2</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M985.07,-945.31C1154.24,-943.04 1561.92,-933.39 1608,-893 1694.06,-817.55 1584.55,-726.18 1661,-641 1710.24,-586.13 1925.67,-558.89 2035.34,-548.37"/>
 <polygon fill="black" stroke="black" points="2035.44,-551.88 2045.07,-547.46 2034.79,-544.91 2035.44,-551.88"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1634.65" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -503,7 +503,7 @@
 <title>path_line/2</title>
 <polygon fill="cornsilk" stroke="black" points="1626.71,-749 1527.29,-749 1527.29,-713 1626.71,-713 1626.71,-749"/>
 <text xml:space="preserve" text-anchor="start" x="1535.29" y="-733.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L400" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L400">
+<g id="a_node29_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L400" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L400">
 <text xml:space="preserve" text-anchor="start" x="1540.69" y="-732.71" font-family="monospace" font-size="11.00">path_line/2</text>
 </a>
 </g>
@@ -515,12 +515,12 @@
 <!-- create_workspace/2&#45;&gt;path_line/2 -->
 <g id="edge12" class="edge">
 <title>create_workspace/2&#45;&gt;path_line/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M985.15,-944.97C1144.73,-942.02 1513.14,-931.12 1554,-893 1589.89,-859.51 1587.64,-797.26 1582.5,-760.75"/>
 <polygon fill="black" stroke="black" points="1585.97,-760.26 1580.94,-750.93 1579.05,-761.36 1585.97,-760.26"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1576.69" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -528,12 +528,12 @@
 <!-- create_workspace/2&#45;&gt;transport_error/3 -->
 <g id="edge13" class="edge">
 <title>create_workspace/2&#45;&gt;transport_error/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M838.72,-933.27C698.14,-908.26 401.32,-852.44 366,-821 327.65,-786.86 363.47,-747 325,-713 304.69,-695.05 241.84,-680.9 188.98,-671.75"/>
 <polygon fill="black" stroke="black" points="189.8,-668.34 179.36,-670.13 188.64,-675.24 189.8,-668.34"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="366" y="-800.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -555,12 +555,12 @@
 <!-- create_workspace/2&#45;&gt;os::temporary_directory/1 -->
 <g id="edge56" class="edge">
 <title>create_workspace/2&#45;&gt;os::temporary_directory/1</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M861.24,-928.59C785.09,-902.47 641.51,-853.22 559.51,-825.1"/>
 <polygon fill="black" stroke="black" points="560.88,-821.87 550.29,-821.93 558.61,-828.49 560.88,-821.87"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="754.26" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -582,12 +582,12 @@
 <!-- create_workspace/2&#45;&gt;os::absolute_file_name/2 -->
 <g id="edge57" class="edge">
 <title>create_workspace/2&#45;&gt;os::absolute_file_name/2</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M929.4,-928.54C977.91,-879.86 1114.83,-742.46 1171.72,-685.37"/>
 <polygon fill="black" stroke="black" points="1174.18,-687.86 1178.76,-678.3 1169.22,-682.92 1174.18,-687.86"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1068.73" y="-800.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -609,12 +609,12 @@
 <!-- create_workspace/2&#45;&gt;os::directory_exists/1 -->
 <g id="edge58" class="edge">
 <title>create_workspace/2&#45;&gt;os::directory_exists/1</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M985.18,-943.94C1146.89,-938.89 1530.26,-923.94 1656,-893 1733.69,-873.88 1749.49,-856.89 1821,-821 1910.47,-776.1 2011.49,-716.04 2064.99,-683.44"/>
 <polygon fill="black" stroke="black" points="2066.73,-686.48 2073.44,-678.28 2063.08,-680.51 2066.73,-686.48"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L146">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1886.68" y="-800.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -624,7 +624,7 @@
 <title>powershell_command/4</title>
 <polygon fill="cornsilk" stroke="black" points="1086.41,-677 927.59,-677 927.59,-641 1086.41,-641 1086.41,-677"/>
 <text xml:space="preserve" text-anchor="start" x="935.59" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L277">
+<g id="a_node19_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L277">
 <text xml:space="preserve" text-anchor="start" x="940.99" y="-660.71" font-family="monospace" font-size="11.00">powershell_command/4</text>
 </a>
 </g>
@@ -636,12 +636,12 @@
 <!-- allocation_command/4&#45;&gt;powershell_command/4 -->
 <g id="edge16" class="edge">
 <title>allocation_command/4&#45;&gt;powershell_command/4</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L168" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L168" xlink:title="calls">
 <path fill="none" stroke="black" d="M915.65,-784.71C920.23,-765.82 929.44,-735.3 945,-713 952.38,-702.42 962.36,-692.66 972.16,-684.47"/>
 <polygon fill="black" stroke="black" points="974.19,-687.32 979.84,-678.36 969.83,-681.85 974.19,-687.32"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L168">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L168">
 <text xml:space="preserve" text-anchor="start" x="945" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -651,7 +651,7 @@
 <title>script_path/2</title>
 <polygon fill="cornsilk" stroke="black" points="1269.31,-560 1156.69,-560 1156.69,-524 1269.31,-524 1269.31,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1164.69" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L364" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L364">
+<g id="a_node24_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L364" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L364">
 <text xml:space="preserve" text-anchor="start" x="1170.09" y="-543.71" font-family="monospace" font-size="11.00">script_path/2</text>
 </a>
 </g>
@@ -663,12 +663,12 @@
 <!-- allocation_command/4&#45;&gt;script_path/2 -->
 <g id="edge15" class="edge">
 <title>allocation_command/4&#45;&gt;script_path/2</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L164" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M902.72,-784.75C887.02,-752.94 859.9,-684.35 892,-641 899.75,-630.52 1053.56,-586.8 1145.41,-561.43"/>
 <polygon fill="black" stroke="black" points="1146.12,-564.87 1154.83,-558.83 1144.26,-558.12 1146.12,-564.87"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L164">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="892" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -678,7 +678,7 @@
 <title>resolve_command/2</title>
 <polygon fill="cornsilk" stroke="black" points="1138.51,-560 999.49,-560 999.49,-524 1138.51,-524 1138.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1007.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L368" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L368">
+<g id="a_node25_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L368" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L368">
 <text xml:space="preserve" text-anchor="start" x="1012.89" y="-543.71" font-family="monospace" font-size="11.00">resolve_command/2</text>
 </a>
 </g>
@@ -690,12 +690,12 @@
 <!-- allocation_command/4&#45;&gt;resolve_command/2 -->
 <g id="edge14" class="edge">
 <title>allocation_command/4&#45;&gt;resolve_command/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L164" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M851.32,-784.52C774.97,-761.09 650.9,-717.71 627,-677 618.9,-663.2 616.98,-653.48 627,-641 628.42,-639.22 860.83,-588.35 988.02,-560.62"/>
 <polygon fill="black" stroke="black" points="988.74,-564.05 997.76,-558.5 987.25,-557.21 988.74,-564.05"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L164">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="627" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -705,7 +705,7 @@
 <title>program_path/3</title>
 <polygon fill="cornsilk" stroke="black" points="1385.61,-821 1266.39,-821 1266.39,-785 1385.61,-785 1385.61,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1274.39" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L190">
+<g id="a_node9_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L190">
 <text xml:space="preserve" text-anchor="start" x="1279.79" y="-804.71" font-family="monospace" font-size="11.00">program_path/3</text>
 </a>
 </g>
@@ -717,12 +717,12 @@
 <!-- run_in_workspace/12&#45;&gt;program_path/3 -->
 <g id="edge17" class="edge">
 <title>run_in_workspace/12&#45;&gt;program_path/3</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1785.58,-939.61C1716.86,-932.54 1613.69,-918.58 1527,-893 1470.04,-876.2 1408.07,-846.94 1368.22,-826.58"/>
 <polygon fill="black" stroke="black" points="1369.92,-823.52 1359.43,-822.04 1366.71,-829.74 1369.92,-823.52"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1527" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -732,7 +732,7 @@
 <title>facts_directory/3</title>
 <polygon fill="cornsilk" stroke="black" points="1811.51,-821 1672.49,-821 1672.49,-785 1811.51,-785 1811.51,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1680.49" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L196">
+<g id="a_node10_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1685.89" y="-804.71" font-family="monospace" font-size="11.00">facts_directory/3</text>
 </a>
 </g>
@@ -744,12 +744,12 @@
 <!-- run_in_workspace/12&#45;&gt;facts_directory/3 -->
 <g id="edge18" class="edge">
 <title>run_in_workspace/12&#45;&gt;facts_directory/3</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1868.08,-928.68C1873.66,-909.5 1879.11,-878.44 1865,-857 1854.84,-841.56 1839.13,-830.6 1822.29,-822.82"/>
 <polygon fill="black" stroke="black" points="1823.67,-819.6 1813.1,-818.96 1820.97,-826.06 1823.67,-819.6"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1873.95" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -759,7 +759,7 @@
 <title>read_relation_files/3</title>
 <polygon fill="cornsilk" stroke="black" points="2664.71,-821 2499.29,-821 2499.29,-785 2664.71,-785 2664.71,-821"/>
 <text xml:space="preserve" text-anchor="start" x="2507.29" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L255" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L255">
+<g id="a_node17_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L255" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L255">
 <text xml:space="preserve" text-anchor="start" x="2512.69" y="-804.71" font-family="monospace" font-size="11.00">read_relation_files/3</text>
 </a>
 </g>
@@ -771,12 +771,12 @@
 <!-- run_in_workspace/12&#45;&gt;read_relation_files/3 -->
 <g id="edge22" class="edge">
 <title>run_in_workspace/12&#45;&gt;read_relation_files/3</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1938.55,-944.25C2077.53,-940.24 2365.61,-927.88 2459,-893 2496.66,-878.93 2533.1,-850.04 2556.41,-828.98"/>
 <polygon fill="black" stroke="black" points="2558.6,-831.72 2563.57,-822.36 2553.85,-826.58 2558.6,-831.72"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="2520.07" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -786,7 +786,7 @@
 <title>execution_command/7</title>
 <polygon fill="cornsilk" stroke="black" points="1556.11,-821 1403.89,-821 1403.89,-785 1556.11,-785 1556.11,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1411.89" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L266" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L266">
+<g id="a_node18_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L266" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L266">
 <text xml:space="preserve" text-anchor="start" x="1417.29" y="-804.71" font-family="monospace" font-size="11.00">execution_command/7</text>
 </a>
 </g>
@@ -798,12 +798,12 @@
 <!-- run_in_workspace/12&#45;&gt;execution_command/7 -->
 <g id="edge19" class="edge">
 <title>run_in_workspace/12&#45;&gt;execution_command/7</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1815.16,-928.59C1745.18,-902.58 1613.49,-853.62 1537.69,-825.44"/>
 <polygon fill="black" stroke="black" points="1538.94,-822.17 1528.34,-821.97 1536.5,-828.74 1538.94,-822.17"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1716.45" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -811,12 +811,12 @@
 <!-- run_in_workspace/12&#45;&gt;control_process/6 -->
 <g id="edge20" class="edge">
 <title>run_in_workspace/12&#45;&gt;control_process/6</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1785.46,-939.3C1614.83,-923.83 1190.31,-882.32 826.02,-821.26"/>
 <polygon fill="black" stroke="black" points="826.66,-817.82 816.21,-819.61 825.49,-824.72 826.66,-817.82"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1333.39" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -826,7 +826,7 @@
 <title>read_utf8/2</title>
 <polygon fill="cornsilk" stroke="black" points="2602.71,-677 2503.29,-677 2503.29,-641 2602.71,-641 2602.71,-677"/>
 <text xml:space="preserve" text-anchor="start" x="2511.29" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L390" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L390">
+<g id="a_node27_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L390" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L390">
 <text xml:space="preserve" text-anchor="start" x="2516.69" y="-660.71" font-family="monospace" font-size="11.00">read_utf8/2</text>
 </a>
 </g>
@@ -838,12 +838,12 @@
 <!-- run_in_workspace/12&#45;&gt;read_utf8/2 -->
 <g id="edge21" class="edge">
 <title>run_in_workspace/12&#45;&gt;read_utf8/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1938.58,-936.34C2073.88,-918.1 2348.33,-875.48 2427,-821 2453.82,-802.43 2507.1,-727.5 2535,-686.74"/>
 <polygon fill="black" stroke="black" points="2537.77,-688.89 2540.51,-678.65 2531.99,-684.95 2537.77,-688.89"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="2461.54" y="-800.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -851,12 +851,12 @@
 <!-- run_in_workspace/12&#45;&gt;transport_error/3 -->
 <g id="edge23" class="edge">
 <title>run_in_workspace/12&#45;&gt;transport_error/3</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1785.44,-945.88C1644.07,-944.55 1332.93,-936.41 1075,-893 1015.03,-882.91 1002.69,-868.61 943,-857 809.44,-831.03 761.41,-880.38 639,-821 618.64,-811.12 623.23,-795.14 603,-785 503.03,-734.91 441.52,-818.59 354,-749 340.56,-738.32 352.99,-724.22 340,-713 317.46,-693.54 246.75,-679.19 189.27,-670.37"/>
 <polygon fill="black" stroke="black" points="189.87,-666.92 179.46,-668.9 188.83,-673.84 189.87,-666.92"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="639" y="-800.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -878,12 +878,12 @@
 <!-- run_in_workspace/12&#45;&gt;os::make_directory/1 -->
 <g id="edge59" class="edge">
 <title>run_in_workspace/12&#45;&gt;os::make_directory/1</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1880.68,-928.7C1889.72,-919.13 1899.73,-906.46 1905,-893 1932.13,-823.67 1928.05,-733.89 1923.58,-688.69"/>
 <polygon fill="black" stroke="black" points="1927.08,-688.5 1922.53,-678.94 1920.12,-689.26 1927.08,-688.5"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1925.9" y="-800.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -905,12 +905,12 @@
 <!-- run_in_workspace/12&#45;&gt;list::append/3 -->
 <g id="edge60" class="edge">
 <title>run_in_workspace/12&#45;&gt;list::append/3</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1924.1,-928.53C2002,-903.04 2132.87,-847.6 2195,-749 2230.08,-693.32 2208,-667.31 2208,-601.5 2208,-601.5 2208,-601.5 2208,-307 2208,-224.47 2096.79,-200.72 2020.12,-194.15"/>
 <polygon fill="black" stroke="black" points="2020.82,-190.7 2010.58,-193.42 2020.28,-197.68 2020.82,-190.7"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L172">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="2208" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -920,7 +920,7 @@
 <title>write_codes_file/2</title>
 <polygon fill="cornsilk" stroke="black" points="1437.81,-560 1292.19,-560 1292.19,-524 1437.81,-524 1437.81,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1300.19" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L374" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L374">
+<g id="a_node26_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L374" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L374">
 <text xml:space="preserve" text-anchor="start" x="1305.59" y="-543.71" font-family="monospace" font-size="11.00">write_codes_file/2</text>
 </a>
 </g>
@@ -932,12 +932,12 @@
 <!-- program_path/3&#45;&gt;write_codes_file/2 -->
 <g id="edge24" class="edge">
 <title>program_path/3&#45;&gt;write_codes_file/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L192" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L192" xlink:title="calls">
 <path fill="none" stroke="black" d="M1326.57,-784.96C1327.75,-755.45 1331.16,-693 1340,-641 1344.06,-617.09 1351.01,-590.45 1356.56,-570.99"/>
 <polygon fill="black" stroke="black" points="1359.85,-572.2 1359.29,-561.62 1353.13,-570.24 1359.85,-572.2"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L192" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L192">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L192" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L192">
 <text xml:space="preserve" text-anchor="start" x="1340" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -945,12 +945,12 @@
 <!-- program_path/3&#45;&gt;os::absolute_file_name/2 -->
 <g id="edge61" class="edge">
 <title>program_path/3&#45;&gt;os::absolute_file_name/2</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L190" xlink:title="calls">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L190" xlink:title="calls">
 <path fill="none" stroke="black" d="M1310.18,-784.59C1287.62,-759.76 1246.07,-714.01 1220.07,-685.4"/>
 <polygon fill="black" stroke="black" points="1222.88,-683.28 1213.56,-678.23 1217.7,-687.99 1222.88,-683.28"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L190">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L190">
 <text xml:space="preserve" text-anchor="start" x="1276.85" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -960,7 +960,7 @@
 <title>write_facts_files/2</title>
 <polygon fill="cornsilk" stroke="black" points="1822.11,-677 1669.89,-677 1669.89,-641 1822.11,-641 1822.11,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1677.89" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L207" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L207">
+<g id="a_node11_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L207" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L207">
 <text xml:space="preserve" text-anchor="start" x="1683.29" y="-660.71" font-family="monospace" font-size="11.00">write_facts_files/2</text>
 </a>
 </g>
@@ -972,12 +972,12 @@
 <!-- facts_directory/3&#45;&gt;write_facts_files/2 -->
 <g id="edge25" class="edge">
 <title>facts_directory/3&#45;&gt;write_facts_files/2</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L202" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L202" xlink:title="calls">
 <path fill="none" stroke="black" d="M1742.49,-784.59C1743.17,-760.61 1744.39,-717.14 1745.2,-688.42"/>
 <polygon fill="black" stroke="black" points="1748.69,-688.72 1745.48,-678.62 1741.7,-688.52 1748.69,-688.72"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L202">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L202">
 <text xml:space="preserve" text-anchor="start" x="1744.48" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -985,12 +985,12 @@
 <!-- facts_directory/3&#45;&gt;os::make_directory/1 -->
 <g id="edge62" class="edge">
 <title>facts_directory/3&#45;&gt;os::make_directory/1</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L196" xlink:title="calls">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1753.11,-784.8C1766.28,-765.44 1789.78,-733.95 1816,-713 1831.01,-701 1849.17,-690.62 1866.08,-682.31"/>
 <polygon fill="black" stroke="black" points="1867.52,-685.5 1875.05,-678.05 1864.51,-679.18 1867.52,-685.5"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L196">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1816" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1000,7 +1000,7 @@
 <title>rows_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1920.01,-560 1813.99,-560 1813.99,-524 1920.01,-524 1920.01,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1821.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L214" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L214">
+<g id="a_node12_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L214" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L214">
 <text xml:space="preserve" text-anchor="start" x="1827.39" y="-543.71" font-family="monospace" font-size="11.00">rows_codes/2</text>
 </a>
 </g>
@@ -1012,12 +1012,12 @@
 <!-- write_facts_files/2&#45;&gt;rows_codes/2 -->
 <g id="edge26" class="edge">
 <title>write_facts_files/2&#45;&gt;rows_codes/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M1764.38,-640.53C1784.66,-621.26 1817.48,-590.06 1840.54,-568.15"/>
 <polygon fill="black" stroke="black" points="1842.91,-570.72 1847.75,-561.3 1838.09,-565.65 1842.91,-570.72"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="1810.13" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1025,12 +1025,12 @@
 <!-- write_facts_files/2&#45;&gt;write_codes_file/2 -->
 <g id="edge27" class="edge">
 <title>write_facts_files/2&#45;&gt;write_codes_file/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M1688.13,-640.53C1619.82,-619.91 1506.34,-585.66 1433.65,-563.72"/>
 <polygon fill="black" stroke="black" points="1434.82,-560.42 1424.23,-560.88 1432.8,-567.12 1434.82,-560.42"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="1566.92" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1049,12 +1049,12 @@
 <!-- write_facts_files/2&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge63" class="edge">
 <title>write_facts_files/2&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208" xlink:title="calls">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M1822.35,-642.37C1825.6,-641.88 1828.83,-641.41 1832,-641 2076.22,-609.05 2140.78,-636.92 2385,-605 2463.1,-594.79 2550.97,-576.88 2613.85,-562.93"/>
 <polygon fill="black" stroke="black" points="2614.43,-566.38 2623.43,-560.79 2612.9,-559.55 2614.43,-566.38"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L208">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="2436.8" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1064,7 +1064,7 @@
 <title>row_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1916.71,-443 1817.29,-443 1817.29,-407 1916.71,-407 1916.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1825.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220">
+<g id="a_node13_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="1830.69" y="-426.71" font-family="monospace" font-size="11.00">row_codes/2</text>
 </a>
 </g>
@@ -1076,12 +1076,12 @@
 <!-- rows_codes/2&#45;&gt;row_codes/2 -->
 <g id="edge28" class="edge">
 <title>rows_codes/2&#45;&gt;row_codes/2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L215" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L215" xlink:title="calls">
 <path fill="none" stroke="black" d="M1867,-523.53C1867,-505.28 1867,-476.33 1867,-454.7"/>
 <polygon fill="black" stroke="black" points="1870.5,-454.77 1867,-444.77 1863.5,-454.77 1870.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L215">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L215">
 <text xml:space="preserve" text-anchor="start" x="1867" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1089,12 +1089,12 @@
 <!-- rows_codes/2&#45;&gt;list::append/3 -->
 <g id="edge64" class="edge">
 <title>rows_codes/2&#45;&gt;list::append/3</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L215" xlink:title="calls">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L215" xlink:title="calls">
 <path fill="none" stroke="black" d="M1879.1,-523.59C1891.99,-504.48 1912.37,-472.58 1926,-443 1948.94,-393.22 1956.22,-380.11 1965,-326 1970.88,-289.74 1963.56,-247.63 1957,-220.44"/>
 <polygon fill="black" stroke="black" points="1960.42,-219.7 1954.55,-210.88 1953.64,-221.43 1960.42,-219.7"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L215">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L215">
 <text xml:space="preserve" text-anchor="start" x="1957.9" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1104,7 +1104,7 @@
 <title>column_codes_list/2</title>
 <polygon fill="cornsilk" stroke="black" points="1802.11,-326 1649.89,-326 1649.89,-290 1802.11,-290 1802.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1657.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L225" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L225">
+<g id="a_node14_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L225" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L225">
 <text xml:space="preserve" text-anchor="start" x="1663.29" y="-309.71" font-family="monospace" font-size="11.00">column_codes_list/2</text>
 </a>
 </g>
@@ -1116,12 +1116,12 @@
 <!-- row_codes/2&#45;&gt;column_codes_list/2 -->
 <g id="edge29" class="edge">
 <title>row_codes/2&#45;&gt;column_codes_list/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M1845.59,-406.53C1821.64,-387 1782.69,-355.23 1755.78,-333.29"/>
 <polygon fill="black" stroke="black" points="1758.29,-330.82 1748.33,-327.21 1753.86,-336.24 1758.29,-330.82"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="1800.73" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1131,7 +1131,7 @@
 <title>join_tab/2</title>
 <polygon fill="cornsilk" stroke="black" points="1913.41,-326 1820.59,-326 1820.59,-290 1913.41,-290 1913.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1828.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L230" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L230">
+<g id="a_node15_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L230" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L230">
 <text xml:space="preserve" text-anchor="start" x="1833.99" y="-309.71" font-family="monospace" font-size="11.00">join_tab/2</text>
 </a>
 </g>
@@ -1143,12 +1143,12 @@
 <!-- row_codes/2&#45;&gt;join_tab/2 -->
 <g id="edge30" class="edge">
 <title>row_codes/2&#45;&gt;join_tab/2</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M1867,-406.53C1867,-388.28 1867,-359.33 1867,-337.7"/>
 <polygon fill="black" stroke="black" points="1870.5,-337.77 1867,-327.77 1863.5,-337.77 1870.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="1867" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1156,12 +1156,12 @@
 <!-- row_codes/2&#45;&gt;list::append/3 -->
 <g id="edge65" class="edge">
 <title>row_codes/2&#45;&gt;list::append/3</title>
-<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220" xlink:title="calls">
+<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220" xlink:title="calls">
 <path fill="none" stroke="black" d="M1877.22,-406.91C1883.35,-396.58 1891.24,-383.1 1898,-371 1909.06,-351.21 1913.72,-347.1 1922,-326 1934.09,-295.19 1934.65,-286.48 1941,-254 1943.12,-243.17 1944.82,-231.15 1946.09,-220.61"/>
 <polygon fill="black" stroke="black" points="1949.54,-221.3 1947.19,-210.97 1942.58,-220.51 1949.54,-221.3"/>
 </a>
 </g>
-<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L220">
+<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="1933.65" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1171,7 +1171,7 @@
 <title>column_value_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1774.41,-209 1615.59,-209 1615.59,-173 1774.41,-173 1774.41,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1623.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L236">
+<g id="a_node16_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L236">
 <text xml:space="preserve" text-anchor="start" x="1628.99" y="-192.71" font-family="monospace" font-size="11.00">column_value_codes/2</text>
 </a>
 </g>
@@ -1183,12 +1183,12 @@
 <!-- column_codes_list/2&#45;&gt;column_value_codes/2 -->
 <g id="edge31" class="edge">
 <title>column_codes_list/2&#45;&gt;column_value_codes/2</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L226" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L226" xlink:title="calls">
 <path fill="none" stroke="black" d="M1721.29,-289.53C1716.32,-271.11 1708.42,-241.79 1702.57,-220.1"/>
 <polygon fill="black" stroke="black" points="1706.03,-219.46 1700.04,-210.71 1699.27,-221.28 1706.03,-219.46"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L226" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L226">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L226" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L226">
 <text xml:space="preserve" text-anchor="start" x="1711.43" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1196,12 +1196,12 @@
 <!-- join_tab/2&#45;&gt;list::append/3 -->
 <g id="edge66" class="edge">
 <title>join_tab/2&#45;&gt;list::append/3</title>
-<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L232" xlink:title="calls">
+<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L232" xlink:title="calls">
 <path fill="none" stroke="black" d="M1879.45,-289.53C1892.9,-270.68 1914.47,-240.43 1930.02,-218.61"/>
 <polygon fill="black" stroke="black" points="1932.86,-220.66 1935.82,-210.49 1927.16,-216.6 1932.86,-220.66"/>
 </a>
 </g>
-<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L232">
+<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L232" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L232">
 <text xml:space="preserve" text-anchor="start" x="1910.46" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1209,12 +1209,12 @@
 <!-- column_value_codes/2&#45;&gt;list::member/2 -->
 <g id="edge67" class="edge">
 <title>column_value_codes/2&#45;&gt;list::member/2</title>
-<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L244" xlink:title="calls">
+<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L244" xlink:title="calls">
 <path fill="none" stroke="black" d="M1774.73,-176.98C1913.25,-154.35 2196.15,-108.14 2328.19,-86.57"/>
 <polygon fill="black" stroke="black" points="2328.54,-90.06 2337.85,-84.99 2327.41,-83.15 2328.54,-90.06"/>
 </a>
 </g>
-<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L244">
+<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L244">
 <text xml:space="preserve" text-anchor="start" x="2068.11" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1222,12 +1222,12 @@
 <!-- read_relation_files/3&#45;&gt;read_utf8/2 -->
 <g id="edge32" class="edge">
 <title>read_relation_files/3&#45;&gt;read_utf8/2</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256" xlink:title="calls">
 <path fill="none" stroke="black" d="M2578.44,-784.59C2573.53,-760.5 2564.59,-716.75 2558.73,-688.03"/>
 <polygon fill="black" stroke="black" points="2562.23,-687.69 2556.8,-678.59 2555.37,-689.09 2562.23,-687.69"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256">
 <text xml:space="preserve" text-anchor="start" x="2570.95" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1235,12 +1235,12 @@
 <!-- read_relation_files/3&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge68" class="edge">
 <title>read_relation_files/3&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256" xlink:title="calls">
+<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256" xlink:title="calls">
 <path fill="none" stroke="black" d="M2588.44,-784.86C2599.7,-755.2 2624.09,-692.52 2648,-641 2659.23,-616.78 2673.33,-589.92 2683.86,-570.45"/>
 <polygon fill="black" stroke="black" points="2686.87,-572.25 2688.57,-561.79 2680.72,-568.9 2686.87,-572.25"/>
 </a>
 </g>
-<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256">
+<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256">
 <text xml:space="preserve" text-anchor="start" x="2648" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1262,12 +1262,12 @@
 <!-- read_relation_files/3&#45;&gt;os::file_exists/1 -->
 <g id="edge69" class="edge">
 <title>read_relation_files/3&#45;&gt;os::file_exists/1</title>
-<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256" xlink:title="calls">
+<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256" xlink:title="calls">
 <path fill="none" stroke="black" d="M2603.09,-784.59C2633.48,-759.5 2689.71,-713.08 2724.29,-684.53"/>
 <polygon fill="black" stroke="black" points="2726.36,-687.36 2731.84,-678.3 2721.9,-681.96 2726.36,-687.36"/>
 </a>
 </g>
-<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L256">
+<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L256">
 <text xml:space="preserve" text-anchor="start" x="2688.46" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1275,12 +1275,12 @@
 <!-- execution_command/7&#45;&gt;powershell_command/4 -->
 <g id="edge34" class="edge">
 <title>execution_command/7&#45;&gt;powershell_command/4</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L272" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L272" xlink:title="calls">
 <path fill="none" stroke="black" d="M1403.54,-786.71C1400.66,-786.13 1397.8,-785.56 1395,-785 1315,-769 1292.92,-773.18 1215,-749 1157.02,-731.01 1093.24,-702.31 1051.79,-682.38"/>
 <polygon fill="black" stroke="black" points="1053.38,-679.26 1042.86,-678.05 1050.33,-685.56 1053.38,-679.26"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L272" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L272">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L272" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L272">
 <text xml:space="preserve" text-anchor="start" x="1215" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1288,12 +1288,12 @@
 <!-- execution_command/7&#45;&gt;script_path/2 -->
 <g id="edge33" class="edge">
 <title>execution_command/7&#45;&gt;script_path/2</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L266" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L266" xlink:title="calls">
 <path fill="none" stroke="black" d="M1468.99,-784.55C1445.67,-747.9 1391.44,-664.36 1367,-641 1334.65,-610.08 1291.13,-583.45 1258.6,-565.79"/>
 <polygon fill="black" stroke="black" points="1260.26,-562.71 1249.79,-561.09 1256.97,-568.88 1260.26,-562.71"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L266" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L266">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L266" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L266">
 <text xml:space="preserve" text-anchor="start" x="1395.59" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1315,12 +1315,12 @@
 <!-- execution_command/7&#45;&gt;os::working_directory/1 -->
 <g id="edge70" class="edge">
 <title>execution_command/7&#45;&gt;os::working_directory/1</title>
-<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L272" xlink:title="calls">
+<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L272" xlink:title="calls">
 <path fill="none" stroke="black" d="M1480.01,-784.79C1480.51,-766.51 1482.7,-736.98 1491,-713 1494.11,-704 1498.9,-694.88 1503.84,-686.81"/>
 <polygon fill="black" stroke="black" points="1506.72,-688.78 1509.23,-678.49 1500.85,-684.98 1506.72,-688.78"/>
 </a>
 </g>
-<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L272" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L272">
+<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L272" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L272">
 <text xml:space="preserve" text-anchor="start" x="1491" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1328,12 +1328,12 @@
 <!-- powershell_command/4&#45;&gt;script_path/2 -->
 <g id="edge36" class="edge">
 <title>powershell_command/4&#45;&gt;script_path/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L277" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L277" xlink:title="calls">
 <path fill="none" stroke="black" d="M1038.29,-640.53C1074.01,-620.59 1132.58,-587.9 1171.94,-565.92"/>
 <polygon fill="black" stroke="black" points="1173.41,-569.11 1180.44,-561.18 1170,-563 1173.41,-569.11"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L277">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L277">
 <text xml:space="preserve" text-anchor="start" x="1116.18" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1341,12 +1341,12 @@
 <!-- powershell_command/4&#45;&gt;resolve_command/2 -->
 <g id="edge35" class="edge">
 <title>powershell_command/4&#45;&gt;resolve_command/2</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L277" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L277" xlink:title="calls">
 <path fill="none" stroke="black" d="M1016.42,-640.53C1026.49,-621.85 1042.6,-591.97 1054.33,-570.2"/>
 <polygon fill="black" stroke="black" points="1057.31,-572.05 1058.98,-561.59 1051.15,-568.73 1057.31,-572.05"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L277">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L277">
 <text xml:space="preserve" text-anchor="start" x="1039.86" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1356,7 +1356,7 @@
 <title>terminate_owned_process/1</title>
 <polygon fill="cornsilk" stroke="black" points="513.91,-677 322.09,-677 322.09,-641 513.91,-641 513.91,-677"/>
 <text xml:space="preserve" text-anchor="start" x="330.09" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307">
+<g id="a_node21_40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="335.49" y="-660.71" font-family="monospace" font-size="11.00">terminate_owned_process/1</text>
 </a>
 </g>
@@ -1368,12 +1368,12 @@
 <!-- control_process/6&#45;&gt;terminate_owned_process/1 -->
 <g id="edge40" class="edge">
 <title>control_process/6&#45;&gt;terminate_owned_process/1</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
 <path fill="none" stroke="black" d="M675.15,-787.51C613.76,-774.47 532.05,-756.29 518,-749 487.44,-733.16 458.78,-705.86 440.04,-685.67"/>
 <polygon fill="black" stroke="black" points="442.72,-683.41 433.41,-678.35 437.53,-688.11 442.72,-683.41"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="518" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1383,7 +1383,7 @@
 <title>control_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="366.91,-560 241.09,-560 241.09,-524 366.91,-524 366.91,-560"/>
 <text xml:space="preserve" text-anchor="start" x="249.09" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334">
+<g id="a_node22_41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334">
 <text xml:space="preserve" text-anchor="start" x="254.49" y="-543.71" font-family="monospace" font-size="11.00">control_bytes/2</text>
 </a>
 </g>
@@ -1395,12 +1395,12 @@
 <!-- control_process/6&#45;&gt;control_bytes/2 -->
 <g id="edge39" class="edge">
 <title>control_process/6&#45;&gt;control_bytes/2</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
 <path fill="none" stroke="black" d="M675.39,-787.6C670.52,-786.69 665.69,-785.81 661,-785 605.69,-775.43 453.14,-786.07 411,-749 398.53,-738.03 412.99,-724.49 401,-713 349.93,-664.07 289.99,-732.38 246,-677 219.7,-643.9 252.27,-597.07 278.18,-568.44"/>
 <polygon fill="black" stroke="black" points="280.61,-570.96 284.9,-561.27 275.5,-566.17 280.61,-570.96"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="246" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1410,7 +1410,7 @@
 <title>process_arguments/4</title>
 <polygon fill="cornsilk" stroke="black" points="981.11,-560 828.89,-560 828.89,-524 981.11,-524 981.11,-560"/>
 <text xml:space="preserve" text-anchor="start" x="836.89" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L361" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L361">
+<g id="a_node23_42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L361" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L361">
 <text xml:space="preserve" text-anchor="start" x="842.29" y="-543.71" font-family="monospace" font-size="11.00">process_arguments/4</text>
 </a>
 </g>
@@ -1422,12 +1422,12 @@
 <!-- control_process/6&#45;&gt;process_arguments/4 -->
 <g id="edge37" class="edge">
 <title>control_process/6&#45;&gt;process_arguments/4</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
 <path fill="none" stroke="black" d="M728.94,-784.89C702.13,-754.2 654.13,-688.54 685,-641 702.65,-613.8 779.67,-583.59 837.64,-564"/>
 <polygon fill="black" stroke="black" points="838.41,-567.43 846.78,-560.95 836.19,-560.79 838.41,-567.43"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="685" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1435,12 +1435,12 @@
 <!-- control_process/6&#45;&gt;transport_error/3 -->
 <g id="edge38" class="edge">
 <title>control_process/6&#45;&gt;transport_error/3</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
 <path fill="none" stroke="black" d="M675.4,-787.5C670.54,-786.61 665.7,-785.77 661,-785 597.57,-774.62 428.33,-783.34 374,-749 357.95,-738.86 366.58,-723.85 351,-713 347.55,-710.59 258.17,-691.46 188.81,-676.87"/>
 <polygon fill="black" stroke="black" points="189.85,-673.51 179.35,-674.88 188.41,-680.36 189.85,-673.51"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="374" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1462,12 +1462,12 @@
 <!-- control_process/6&#45;&gt;process::create/3 -->
 <g id="edge71" class="edge">
 <title>control_process/6&#45;&gt;process::create/3</title>
-<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
+<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
 <path fill="none" stroke="black" d="M675.35,-787.81C670.49,-786.85 665.67,-785.9 661,-785 574.47,-768.26 548.2,-780.79 466,-749 437.7,-738.06 435.69,-725.4 408,-713 356.41,-689.88 319.85,-722.28 286,-677 249.78,-628.55 326.81,-587.73 388.18,-564.3"/>
 <polygon fill="black" stroke="black" points="389.08,-567.7 397.23,-560.94 386.64,-561.14 389.08,-567.7"/>
 </a>
 </g>
-<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282">
+<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="286" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1489,12 +1489,12 @@
 <!-- control_process/6&#45;&gt;process::wait/2 -->
 <g id="edge72" class="edge">
 <title>control_process/6&#45;&gt;process::wait/2</title>
-<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
+<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
 <path fill="none" stroke="black" d="M675.13,-784.78C652.01,-776.66 627.28,-765.1 608,-749 552.87,-702.97 512.49,-653.14 556,-596 559.81,-591 621.23,-574.58 673.59,-561.33"/>
 <polygon fill="black" stroke="black" points="674.3,-564.76 683.14,-558.92 672.59,-557.97 674.3,-564.76"/>
 </a>
 </g>
-<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282">
+<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="545.01" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1516,12 +1516,12 @@
 <!-- control_process/6&#45;&gt;process::wait/3 -->
 <g id="edge73" class="edge">
 <title>control_process/6&#45;&gt;process::wait/3</title>
-<g id="a_edge73"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
+<g id="a_edge73"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="calls">
 <path fill="none" stroke="black" d="M749.78,-784.59C756.4,-760.5 768.41,-716.75 776.3,-688.03"/>
 <polygon fill="black" stroke="black" points="779.63,-689.14 778.9,-678.57 772.88,-687.29 779.63,-689.14"/>
 </a>
 </g>
-<g id="a_edge73&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L282">
+<g id="a_edge73&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="769.14" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1529,12 +1529,12 @@
 <!-- terminate_owned_process/1&#45;&gt;control_bytes/2 -->
 <g id="edge43" class="edge">
 <title>terminate_owned_process/1&#45;&gt;control_bytes/2</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
 <path fill="none" stroke="black" d="M381.75,-640.54C365.92,-631.58 348.04,-619.48 335,-605 326.09,-595.11 319.09,-582.18 314.01,-570.7"/>
 <polygon fill="black" stroke="black" points="317.35,-569.6 310.31,-561.67 310.87,-572.25 317.35,-569.6"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="335" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1542,12 +1542,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process_arguments/4 -->
 <g id="edge42" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process_arguments/4</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
 <path fill="none" stroke="black" d="M456.75,-640.56C489.3,-626.57 537.36,-607.44 581,-596 681.45,-569.65 712.16,-577.93 817.46,-560.37"/>
 <polygon fill="black" stroke="black" points="817.82,-563.86 827.08,-558.72 816.64,-556.96 817.82,-563.86"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="581" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1555,12 +1555,12 @@
 <!-- terminate_owned_process/1&#45;&gt;resolve_command/2 -->
 <g id="edge41" class="edge">
 <title>terminate_owned_process/1&#45;&gt;resolve_command/2</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
 <path fill="none" stroke="black" d="M440.31,-640.69C460.63,-625.98 492.1,-605.73 523,-596 718.06,-534.55 781.76,-588.02 988.09,-560.11"/>
 <polygon fill="black" stroke="black" points="988.39,-563.6 997.81,-558.74 987.42,-556.67 988.39,-563.6"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="523" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1568,12 +1568,12 @@
 <!-- terminate_owned_process/1&#45;&gt;os::operating_system_type/1 -->
 <g id="edge74" class="edge">
 <title>terminate_owned_process/1&#45;&gt;os::operating_system_type/1</title>
-<g id="a_edge74"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
+<g id="a_edge74"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
 <path fill="none" stroke="black" d="M372.89,-640.53C320.3,-620.17 233.35,-586.5 176.62,-564.54"/>
 <polygon fill="black" stroke="black" points="178.05,-561.34 167.46,-560.99 175.52,-567.86 178.05,-561.34"/>
 </a>
 </g>
-<g id="a_edge74&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307">
+<g id="a_edge74&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="278.41" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1581,12 +1581,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::create/3 -->
 <g id="edge75" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::create/3</title>
-<g id="a_edge75"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
+<g id="a_edge75"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
 <path fill="none" stroke="black" d="M389.82,-640.66C374.34,-628.79 359.94,-612.32 369,-596 375.85,-583.64 386.93,-573.79 398.84,-566.09"/>
 <polygon fill="black" stroke="black" points="400.38,-569.25 407.22,-561.15 396.82,-563.22 400.38,-569.25"/>
 </a>
 </g>
-<g id="a_edge75&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307">
+<g id="a_edge75&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="369" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1594,12 +1594,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::wait/2 -->
 <g id="edge77" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::wait/2</title>
-<g id="a_edge77"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
+<g id="a_edge77"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
 <path fill="none" stroke="black" d="M427.52,-640.61C436.34,-626.26 450.81,-606.59 469,-596 546.62,-550.8 581.8,-576.58 673.65,-560.28"/>
 <polygon fill="black" stroke="black" points="674.18,-563.74 683.34,-558.42 672.86,-556.87 674.18,-563.74"/>
 </a>
 </g>
-<g id="a_edge77&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307">
+<g id="a_edge77&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="469" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1621,12 +1621,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::kill/1 -->
 <g id="edge76" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::kill/1</title>
-<g id="a_edge76"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
+<g id="a_edge76"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="calls">
 <path fill="none" stroke="black" d="M413.15,-640.68C410.47,-627.14 409.37,-608.56 419,-596 422.63,-591.26 479.93,-575.28 529.81,-562.09"/>
 <polygon fill="black" stroke="black" points="530.41,-565.55 539.19,-559.62 528.62,-558.78 530.41,-565.55"/>
 </a>
 </g>
-<g id="a_edge76&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L307">
+<g id="a_edge76&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L307">
 <text xml:space="preserve" text-anchor="start" x="419" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1648,12 +1648,12 @@
 <!-- control_bytes/2&#45;&gt;reader::stream_to_bytes/2 -->
 <g id="edge78" class="edge">
 <title>control_bytes/2&#45;&gt;reader::stream_to_bytes/2</title>
-<g id="a_edge78"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334" xlink:title="calls">
+<g id="a_edge78"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334" xlink:title="calls">
 <path fill="none" stroke="black" d="M321.47,-523.53C340.74,-504.26 371.94,-473.06 393.85,-451.15"/>
 <polygon fill="black" stroke="black" points="396.08,-453.87 400.68,-444.32 391.13,-448.92 396.08,-453.87"/>
 </a>
 </g>
-<g id="a_edge78&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334">
+<g id="a_edge78&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334">
 <text xml:space="preserve" text-anchor="start" x="364.95" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1675,12 +1675,12 @@
 <!-- control_bytes/2&#45;&gt;reader::stream_to_codes/2 -->
 <g id="edge79" class="edge">
 <title>control_bytes/2&#45;&gt;reader::stream_to_codes/2</title>
-<g id="a_edge79"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334" xlink:title="calls">
+<g id="a_edge79"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334" xlink:title="calls">
 <path fill="none" stroke="black" d="M289.57,-523.53C273.86,-504.51 248.56,-473.88 230.5,-452.02"/>
 <polygon fill="black" stroke="black" points="233.28,-449.9 224.22,-444.42 227.89,-454.36 233.28,-449.9"/>
 </a>
 </g>
-<g id="a_edge79&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334">
+<g id="a_edge79&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334">
 <text xml:space="preserve" text-anchor="start" x="259.35" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1702,12 +1702,12 @@
 <!-- control_bytes/2&#45;&gt;utf_8::codes_to_bytes/2 -->
 <g id="edge80" class="edge">
 <title>control_bytes/2&#45;&gt;utf_8::codes_to_bytes/2</title>
-<g id="a_edge80"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334" xlink:title="calls">
+<g id="a_edge80"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334" xlink:title="calls">
 <path fill="none" stroke="black" d="M367.4,-525.4C369.96,-524.9 372.5,-524.43 375,-524 698.18,-467.9 786.5,-488.61 1114.91,-443.24"/>
 <polygon fill="black" stroke="black" points="1115.27,-446.72 1124.7,-441.88 1114.31,-439.79 1115.27,-446.72"/>
 </a>
 </g>
-<g id="a_edge80&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L334">
+<g id="a_edge80&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L334">
 <text xml:space="preserve" text-anchor="start" x="745.37" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1729,12 +1729,12 @@
 <!-- resolve_command/2&#45;&gt;os::resolve_command_path/2 -->
 <g id="edge81" class="edge">
 <title>resolve_command/2&#45;&gt;os::resolve_command_path/2</title>
-<g id="a_edge81"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L368" xlink:title="calls">
+<g id="a_edge81"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L368" xlink:title="calls">
 <path fill="none" stroke="black" d="M1059.89,-523.53C1050.14,-504.85 1034.55,-474.97 1023.19,-453.2"/>
 <polygon fill="black" stroke="black" points="1026.43,-451.84 1018.7,-444.6 1020.22,-455.08 1026.43,-451.84"/>
 </a>
 </g>
-<g id="a_edge81&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L368" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L368">
+<g id="a_edge81&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L368" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L368">
 <text xml:space="preserve" text-anchor="start" x="1040.8" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1744,7 +1744,7 @@
 <title>write_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1436.31,-443 1323.69,-443 1323.69,-407 1436.31,-407 1436.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1331.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L408" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L408">
+<g id="a_node30_51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L408" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L408">
 <text xml:space="preserve" text-anchor="start" x="1337.09" y="-426.71" font-family="monospace" font-size="11.00">write_bytes/2</text>
 </a>
 </g>
@@ -1756,12 +1756,12 @@
 <!-- write_codes_file/2&#45;&gt;write_bytes/2 -->
 <g id="edge44" class="edge">
 <title>write_codes_file/2&#45;&gt;write_bytes/2</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L374" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L374" xlink:title="calls">
 <path fill="none" stroke="black" d="M1367.28,-523.53C1369.67,-505.19 1373.47,-476.06 1376.3,-454.4"/>
 <polygon fill="black" stroke="black" points="1379.73,-455.12 1377.55,-444.75 1372.79,-454.22 1379.73,-455.12"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L374" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L374">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L374" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L374">
 <text xml:space="preserve" text-anchor="start" x="1372.95" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1769,12 +1769,12 @@
 <!-- write_codes_file/2&#45;&gt;utf_8::codes_to_bytes/2 -->
 <g id="edge82" class="edge">
 <title>write_codes_file/2&#45;&gt;utf_8::codes_to_bytes/2</title>
-<g id="a_edge82"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L374" xlink:title="calls">
+<g id="a_edge82"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L374" xlink:title="calls">
 <path fill="none" stroke="black" d="M1342.37,-523.53C1317.06,-504 1275.9,-472.23 1247.47,-450.29"/>
 <polygon fill="black" stroke="black" points="1249.61,-447.52 1239.55,-444.18 1245.33,-453.06 1249.61,-447.52"/>
 </a>
 </g>
-<g id="a_edge82&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L374" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L374">
+<g id="a_edge82&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L374" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L374">
 <text xml:space="preserve" text-anchor="start" x="1294.97" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1782,12 +1782,12 @@
 <!-- read_utf8/2&#45;&gt;utf8_codes/2 -->
 <g id="edge45" class="edge">
 <title>read_utf8/2&#45;&gt;utf8_codes/2</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L390" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L390" xlink:title="calls">
 <path fill="none" stroke="black" d="M2502.82,-643.41C2499.84,-642.58 2496.88,-641.77 2494,-641 2378.34,-609.96 2242.66,-576.96 2164.48,-558.27"/>
 <polygon fill="black" stroke="black" points="2165.38,-554.89 2154.84,-555.97 2163.76,-561.69 2165.38,-554.89"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L390" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L390">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L390" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L390">
 <text xml:space="preserve" text-anchor="start" x="2353.51" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1809,12 +1809,12 @@
 <!-- read_utf8/2&#45;&gt;reader::file_to_bytes/2 -->
 <g id="edge83" class="edge">
 <title>read_utf8/2&#45;&gt;reader::file_to_bytes/2</title>
-<g id="a_edge83"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L390" xlink:title="calls">
+<g id="a_edge83"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L390" xlink:title="calls">
 <path fill="none" stroke="black" d="M2543.74,-640.53C2533.83,-621.85 2517.98,-591.97 2506.43,-570.2"/>
 <polygon fill="black" stroke="black" points="2509.64,-568.78 2501.86,-561.59 2503.46,-572.06 2509.64,-568.78"/>
 </a>
 </g>
-<g id="a_edge83&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L390" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L390">
+<g id="a_edge83&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L390" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L390">
 <text xml:space="preserve" text-anchor="start" x="2524.33" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1836,12 +1836,12 @@
 <!-- utf8_codes/2&#45;&gt;utf_8::bytes_to_codes/2 -->
 <g id="edge84" class="edge">
 <title>utf8_codes/2&#45;&gt;utf_8::bytes_to_codes/2</title>
-<g id="a_edge84"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L394" xlink:title="calls">
+<g id="a_edge84"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L394" xlink:title="calls">
 <path fill="none" stroke="black" d="M2100,-523.53C2100,-505.28 2100,-476.33 2100,-454.7"/>
 <polygon fill="black" stroke="black" points="2103.5,-454.77 2100,-444.77 2096.5,-454.77 2103.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge84&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L394" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L394">
+<g id="a_edge84&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L394" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L394">
 <text xml:space="preserve" text-anchor="start" x="2100" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1849,12 +1849,12 @@
 <!-- path_line/2&#45;&gt;list::append/3 -->
 <g id="edge85" class="edge">
 <title>path_line/2&#45;&gt;list::append/3</title>
-<g id="a_edge85"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L400" xlink:title="calls">
+<g id="a_edge85"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L400" xlink:title="calls">
 <path fill="none" stroke="black" d="M1595.74,-712.63C1604.89,-703.03 1615.15,-690.37 1621,-677 1634.56,-645.99 1631,-635.35 1631,-601.5 1631,-601.5 1631,-601.5 1631,-307 1631,-254.82 1784.35,-219.65 1878.07,-203.03"/>
 <polygon fill="black" stroke="black" points="1878.44,-206.52 1887.7,-201.36 1877.24,-199.62 1878.44,-206.52"/>
 </a>
 </g>
-<g id="a_edge85&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L400" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L400">
+<g id="a_edge85&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L400" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L400">
 <text xml:space="preserve" text-anchor="start" x="1631" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1864,7 +1864,7 @@
 <title>remove_capture_files/2</title>
 <polygon fill="cornsilk" stroke="black" points="3045.01,-821 2872.99,-821 2872.99,-785 3045.01,-785 3045.01,-821"/>
 <text xml:space="preserve" text-anchor="start" x="2880.99" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node32_54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L424" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L424">
+<g id="a_node32_54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L424" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L424">
 <text xml:space="preserve" text-anchor="start" x="2886.39" y="-804.71" font-family="monospace" font-size="11.00">remove_capture_files/2</text>
 </a>
 </g>
@@ -1876,12 +1876,12 @@
 <!-- remove_workspace/2&#45;&gt;remove_capture_files/2 -->
 <g id="edge46" class="edge">
 <title>remove_workspace/2&#45;&gt;remove_capture_files/2</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415" xlink:title="calls">
 <path fill="none" stroke="black" d="M2694.03,-928.59C2748.86,-902.81 2851.61,-854.49 2911.78,-826.2"/>
 <polygon fill="black" stroke="black" points="2913.21,-829.4 2920.77,-821.98 2910.23,-823.06 2913.21,-829.4"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415">
 <text xml:space="preserve" text-anchor="start" x="2843.93" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1891,7 +1891,7 @@
 <title>remove_owned_subdirectory/2</title>
 <polygon fill="cornsilk" stroke="black" points="2417.52,-821 2212.48,-821 2212.48,-785 2417.52,-785 2417.52,-821"/>
 <text xml:space="preserve" text-anchor="start" x="2220.48" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node33_55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L430" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L430">
+<g id="a_node33_55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L430" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L430">
 <text xml:space="preserve" text-anchor="start" x="2225.89" y="-804.71" font-family="monospace" font-size="11.00">remove_owned_subdirectory/2</text>
 </a>
 </g>
@@ -1903,12 +1903,12 @@
 <!-- remove_workspace/2&#45;&gt;remove_owned_subdirectory/2 -->
 <g id="edge47" class="edge">
 <title>remove_workspace/2&#45;&gt;remove_owned_subdirectory/2</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415" xlink:title="calls">
 <path fill="none" stroke="black" d="M2643.38,-928.66C2626.36,-908.23 2595.27,-874.84 2561,-857 2537.62,-844.83 2481.62,-832.36 2428.96,-822.57"/>
 <polygon fill="black" stroke="black" points="2429.74,-819.16 2419.27,-820.8 2428.47,-826.04 2429.74,-819.16"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415">
 <text xml:space="preserve" text-anchor="start" x="2609.68" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1930,12 +1930,12 @@
 <!-- remove_workspace/2&#45;&gt;os::delete_directory/1 -->
 <g id="edge86" class="edge">
 <title>remove_workspace/2&#45;&gt;os::delete_directory/1</title>
-<g id="a_edge86"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415" xlink:title="calls">
+<g id="a_edge86"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415" xlink:title="calls">
 <path fill="none" stroke="black" d="M2670.73,-928.59C2690.15,-903.97 2725.78,-858.8 2748.38,-830.14"/>
 <polygon fill="black" stroke="black" points="2751.12,-832.32 2754.57,-822.3 2745.63,-827.98 2751.12,-832.32"/>
 </a>
 </g>
-<g id="a_edge86&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L415">
+<g id="a_edge86&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L415">
 <text xml:space="preserve" text-anchor="start" x="2726.33" y="-872.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1943,12 +1943,12 @@
 <!-- remove_capture_files/2&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge87" class="edge">
 <title>remove_capture_files/2&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge87"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425" xlink:title="calls">
+<g id="a_edge87"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425" xlink:title="calls">
 <path fill="none" stroke="black" d="M2947.86,-784.77C2927.39,-753.87 2881.46,-687.9 2833,-641 2803.36,-612.31 2764.98,-585.07 2736.89,-566.62"/>
 <polygon fill="black" stroke="black" points="2738.98,-563.81 2728.69,-561.3 2735.17,-569.68 2738.98,-563.81"/>
 </a>
 </g>
-<g id="a_edge87&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425">
+<g id="a_edge87&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425">
 <text xml:space="preserve" text-anchor="start" x="2865" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1956,12 +1956,12 @@
 <!-- remove_capture_files/2&#45;&gt;os::file_exists/1 -->
 <g id="edge88" class="edge">
 <title>remove_capture_files/2&#45;&gt;os::file_exists/1</title>
-<g id="a_edge88"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425" xlink:title="calls">
+<g id="a_edge88"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425" xlink:title="calls">
 <path fill="none" stroke="black" d="M2898.41,-784.53C2875.07,-776.06 2849,-764.34 2828,-749 2804.78,-732.04 2784.4,-706.25 2770.94,-686.78"/>
 <polygon fill="black" stroke="black" points="2773.88,-684.87 2765.4,-678.52 2768.06,-688.77 2773.88,-684.87"/>
 </a>
 </g>
-<g id="a_edge88&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425">
+<g id="a_edge88&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425">
 <text xml:space="preserve" text-anchor="start" x="2828" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1983,12 +1983,12 @@
 <!-- remove_capture_files/2&#45;&gt;os::delete_file/1 -->
 <g id="edge89" class="edge">
 <title>remove_capture_files/2&#45;&gt;os::delete_file/1</title>
-<g id="a_edge89"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425" xlink:title="calls">
+<g id="a_edge89"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425" xlink:title="calls">
 <path fill="none" stroke="black" d="M2960.96,-784.59C2963.66,-760.61 2968.56,-717.14 2971.8,-688.42"/>
 <polygon fill="black" stroke="black" points="2975.26,-688.94 2972.9,-678.61 2968.3,-688.16 2975.26,-688.94"/>
 </a>
 </g>
-<g id="a_edge89&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L425">
+<g id="a_edge89&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L425">
 <text xml:space="preserve" text-anchor="start" x="2968.9" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1996,12 +1996,12 @@
 <!-- remove_owned_subdirectory/2&#45;&gt;os::directory_exists/1 -->
 <g id="edge90" class="edge">
 <title>remove_owned_subdirectory/2&#45;&gt;os::directory_exists/1</title>
-<g id="a_edge90"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L430" xlink:title="calls">
+<g id="a_edge90"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L430" xlink:title="calls">
 <path fill="none" stroke="black" d="M2289,-784.59C2251.15,-759.24 2180.76,-712.09 2138.27,-683.62"/>
 <polygon fill="black" stroke="black" points="2140.39,-680.83 2130.13,-678.17 2136.49,-686.65 2140.39,-680.83"/>
 </a>
 </g>
-<g id="a_edge90&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L430" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L430">
+<g id="a_edge90&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L430" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L430">
 <text xml:space="preserve" text-anchor="start" x="2234.22" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -2023,12 +2023,12 @@
 <!-- remove_owned_subdirectory/2&#45;&gt;os::delete_directory_and_contents/1 -->
 <g id="edge91" class="edge">
 <title>remove_owned_subdirectory/2&#45;&gt;os::delete_directory_and_contents/1</title>
-<g id="a_edge91"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L430" xlink:title="calls">
+<g id="a_edge91"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L430" xlink:title="calls">
 <path fill="none" stroke="black" d="M2320.03,-784.59C2326.98,-760.5 2339.61,-716.75 2347.91,-688.03"/>
 <polygon fill="black" stroke="black" points="2351.23,-689.14 2350.64,-678.57 2344.5,-687.2 2351.23,-689.14"/>
 </a>
 </g>
-<g id="a_edge91&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L430" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/a89ab331bc39ebb3b075c3f44c54775615c04e87/library/souffle/souffle_process.lgt#L430">
+<g id="a_edge91&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L430" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/souffle/souffle_process.lgt#L430">
 <text xml:space="preserve" text-anchor="start" x="2340.38" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
