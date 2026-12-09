@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-1103 2318,-1103 2318,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object kemeny_young_ranker</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 12:54</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 16:03</text>
 <g id="clust1" class="cluster">
 <title>cluster_kemeny_young_ranker_object</title>
 <g id="a_clust1"><a xlink:title="kemeny_young_ranker">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2294,-46 2294,-46 2300,-46 2306,-52 2306,-58 2306,-58 2306,-1079 2306,-1079 2306,-1085 2300,-1091 2294,-1091 2294,-1091 20,-1091 20,-1091 14,-1091 8,-1085 8,-1079 8,-1079 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-1075.46" font-family="monospace" font-size="10.00" fill="dimgray">kemeny_young_ranker</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Returns the learned full&#45;item consensus ranking selected by the Kemeny&#45;Young optimization.">
 <polygon fill="springgreen" stroke="black" points="170.11,-704 17.89,-704 17.89,-668 170.11,-668 170.11,-704"/>
 <text xml:space="preserve" text-anchor="start" x="25.89" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L33">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="31.29" y="-687.71" font-family="monospace" font-size="11.00">consensus_ranking/2</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- consensus_ranking/2&#45;&gt;list::memberchk/2 -->
 <g id="edge44" class="edge">
 <title>consensus_ranking/2&#45;&gt;list::memberchk/2</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M127.64,-667.7C146.12,-657.84 169.23,-644.9 189,-632 206.7,-620.45 225.57,-606.32 240.74,-594.47"/>
 <polygon fill="black" stroke="black" points="242.8,-597.3 248.48,-588.36 238.46,-591.81 242.8,-597.3"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="200.59" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -82,12 +82,12 @@
 <!-- consensus_ranking/2&#45;&gt;^^score_ranker_data/4 -->
 <g id="edge35" class="edge">
 <title>consensus_ranking/2&#45;&gt;^^score_ranker_data/4</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M95.06,-667.53C96.17,-649.28 97.94,-620.33 99.25,-598.7"/>
 <polygon fill="black" stroke="black" points="102.74,-598.96 99.86,-588.76 95.76,-598.53 102.74,-598.96"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="97.71" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node2"><a xlink:title="Returns the maximum total pairwise agreement score of the learned consensus ranking.">
 <polygon fill="springgreen" stroke="black" points="327.51,-704 188.49,-704 188.49,-668 327.51,-668 327.51,-704"/>
 <text xml:space="preserve" text-anchor="start" x="196.49" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L40">
+<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L40">
 <text xml:space="preserve" text-anchor="start" x="201.89" y="-687.71" font-family="monospace" font-size="11.00">consensus_score/2</text>
 </a>
 </g>
@@ -112,12 +112,12 @@
 <!-- consensus_score/2&#45;&gt;list::memberchk/2 -->
 <g id="edge45" class="edge">
 <title>consensus_score/2&#45;&gt;list::memberchk/2</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91" xlink:title="calls">
 <path fill="none" stroke="black" d="M259.97,-667.53C262.05,-649.19 265.34,-620.06 267.79,-598.4"/>
 <polygon fill="black" stroke="black" points="271.23,-599.09 268.88,-588.76 264.28,-598.3 271.23,-599.09"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91">
 <text xml:space="preserve" text-anchor="start" x="264.89" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -125,12 +125,12 @@
 <!-- consensus_score/2&#45;&gt;^^score_ranker_data/4 -->
 <g id="edge36" class="edge">
 <title>consensus_score/2&#45;&gt;^^score_ranker_data/4</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91" xlink:title="calls">
 <path fill="none" stroke="black" d="M220.91,-667.71C202.43,-658.32 180.2,-645.81 162,-632 147.96,-621.35 134.05,-607.53 123.06,-595.64"/>
 <polygon fill="black" stroke="black" points="125.93,-593.6 116.63,-588.52 120.74,-598.29 125.93,-593.6"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L91">
 <text xml:space="preserve" text-anchor="start" x="162" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -140,7 +140,7 @@
 <title>learn/2</title>
 <polygon fill="cornsilk" stroke="black" points="1163.5,-1055 1090.5,-1055 1090.5,-1019 1163.5,-1019 1163.5,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="1098.5" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56">
+<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56">
 <text xml:space="preserve" text-anchor="start" x="1103.9" y="-1038.71" font-family="monospace" font-size="11.00">learn/2</text>
 </a>
 </g>
@@ -154,7 +154,7 @@
 <title>learn/3</title>
 <polygon fill="cornsilk" stroke="black" points="1163.5,-938 1090.5,-938 1090.5,-902 1163.5,-902 1163.5,-938"/>
 <text xml:space="preserve" text-anchor="start" x="1098.5" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1103.9" y="-921.71" font-family="monospace" font-size="11.00">learn/3</text>
 </a>
 </g>
@@ -166,12 +166,12 @@
 <!-- learn/2&#45;&gt;learn/3 -->
 <g id="edge1" class="edge">
 <title>learn/2&#45;&gt;learn/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56" xlink:title="calls">
 <path fill="none" stroke="black" d="M1127,-1018.53C1127,-1000.28 1127,-971.33 1127,-949.7"/>
 <polygon fill="black" stroke="black" points="1130.5,-949.77 1127,-939.77 1123.5,-949.77 1130.5,-949.77"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L56">
 <text xml:space="preserve" text-anchor="start" x="1127" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -181,7 +181,7 @@
 <title>singleton_ranker/4</title>
 <polygon fill="cornsilk" stroke="black" points="163.81,-821 18.19,-821 18.19,-785 163.81,-785 163.81,-821"/>
 <text xml:space="preserve" text-anchor="start" x="26.19" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L108">
+<g id="a_node8_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="31.59" y="-804.71" font-family="monospace" font-size="11.00">singleton_ranker/4</text>
 </a>
 </g>
@@ -193,12 +193,12 @@
 <!-- learn/3&#45;&gt;singleton_ranker/4 -->
 <g id="edge2" class="edge">
 <title>learn/3&#45;&gt;singleton_ranker/4</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1090.26,-917.18C988.43,-911.92 694.12,-895.16 451,-866 330.24,-851.52 297.89,-844.13 175.24,-821.39"/>
 <polygon fill="black" stroke="black" points="176.24,-818.01 165.77,-819.64 174.97,-824.9 176.24,-818.01"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="451" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -208,7 +208,7 @@
 <title>build_preference_matrix/4</title>
 <polygon fill="cornsilk" stroke="black" points="373.91,-821 182.09,-821 182.09,-785 373.91,-785 373.91,-821"/>
 <text xml:space="preserve" text-anchor="start" x="190.09" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116">
+<g id="a_node9_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116">
 <text xml:space="preserve" text-anchor="start" x="195.49" y="-804.71" font-family="monospace" font-size="11.00">build_preference_matrix/4</text>
 </a>
 </g>
@@ -220,12 +220,12 @@
 <!-- learn/3&#45;&gt;build_preference_matrix/4 -->
 <g id="edge3" class="edge">
 <title>learn/3&#45;&gt;build_preference_matrix/4</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1090.32,-917.83C995.72,-914.37 736.02,-902.06 523,-866 462.8,-855.81 395.65,-838.38 346.9,-824.59"/>
 <polygon fill="black" stroke="black" points="347.88,-821.23 337.31,-821.85 345.96,-827.96 347.88,-821.23"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="523" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -235,7 +235,7 @@
 <title>best_consensus_ranking/6</title>
 <polygon fill="cornsilk" stroke="black" points="836.61,-821 651.39,-821 651.39,-785 836.61,-785 836.61,-821"/>
 <text xml:space="preserve" text-anchor="start" x="659.39" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128">
+<g id="a_node11_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128">
 <text xml:space="preserve" text-anchor="start" x="664.79" y="-804.71" font-family="monospace" font-size="11.00">best_consensus_ranking/6</text>
 </a>
 </g>
@@ -247,12 +247,12 @@
 <!-- learn/3&#45;&gt;best_consensus_ranking/6 -->
 <g id="edge4" class="edge">
 <title>learn/3&#45;&gt;best_consensus_ranking/6</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1090.28,-907.97C1026.4,-888.79 893.89,-849.01 812.58,-824.59"/>
 <polygon fill="black" stroke="black" points="813.98,-821.36 803.4,-821.84 811.97,-828.06 813.98,-821.36"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="946.98" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -262,7 +262,7 @@
 <title>scores_from_consensus/3</title>
 <polygon fill="cornsilk" stroke="black" points="570.31,-821 391.69,-821 391.69,-785 570.31,-785 570.31,-821"/>
 <text xml:space="preserve" text-anchor="start" x="399.69" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
+<g id="a_node25_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="405.09" y="-804.71" font-family="monospace" font-size="11.00">scores_from_consensus/3</text>
 </a>
 </g>
@@ -274,12 +274,12 @@
 <!-- learn/3&#45;&gt;scores_from_consensus/3 -->
 <g id="edge5" class="edge">
 <title>learn/3&#45;&gt;scores_from_consensus/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1090.25,-917.81C982.63,-913.96 669.75,-900.06 574,-866 550.33,-857.58 526.82,-841.83 509.36,-828.31"/>
 <polygon fill="black" stroke="black" points="512,-825.93 502,-822.43 507.63,-831.4 512,-825.93"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="574" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -301,12 +301,12 @@
 <!-- learn/3&#45;&gt;list::length/2 -->
 <g id="edge42" class="edge">
 <title>learn/3&#45;&gt;list::length/2</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1090.36,-917.79C983.48,-913.4 675.76,-894.5 615,-821 604.8,-808.67 604.4,-796.99 615,-785 710.16,-677.38 1108.1,-728.35 1268.86,-704.28"/>
 <polygon fill="black" stroke="black" points="1269.24,-707.77 1278.52,-702.67 1268.08,-700.87 1269.24,-707.77"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="615" y="-800.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -328,12 +328,12 @@
 <!-- learn/3&#45;&gt;avltree::as_dictionary/2 -->
 <g id="edge43" class="edge">
 <title>learn/3&#45;&gt;avltree::as_dictionary/2</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1099.66,-901.53C1068.78,-881.8 1018.36,-849.59 983.98,-827.62"/>
 <polygon fill="black" stroke="black" points="985.89,-824.69 975.58,-822.26 982.12,-830.59 985.89,-824.69"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1042.4" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -352,12 +352,12 @@
 <!-- learn/3&#45;&gt;^^check_options/1 -->
 <g id="edge26" class="edge">
 <title>learn/3&#45;&gt;^^check_options/1</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1127,-901.53C1127,-883.28 1127,-854.33 1127,-832.7"/>
 <polygon fill="black" stroke="black" points="1130.5,-832.77 1127,-822.77 1123.5,-832.77 1130.5,-832.77"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1127" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -376,12 +376,12 @@
 <!-- learn/3&#45;&gt;^^merge_options/2 -->
 <g id="edge27" class="edge">
 <title>learn/3&#45;&gt;^^merge_options/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1150.84,-901.53C1177.55,-881.97 1221.01,-850.14 1250.97,-828.19"/>
 <polygon fill="black" stroke="black" points="1252.97,-831.07 1258.97,-822.34 1248.83,-825.42 1252.97,-831.07"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1210.21" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -400,12 +400,12 @@
 <!-- learn/3&#45;&gt;^^validate_pairwise_dataset/2 -->
 <g id="edge28" class="edge">
 <title>learn/3&#45;&gt;^^validate_pairwise_dataset/2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1163.88,-907.02C1223.72,-887.58 1342.68,-848.93 1416.68,-824.89"/>
 <polygon fill="black" stroke="black" points="1417.39,-828.34 1425.82,-821.93 1415.23,-821.69 1417.39,-828.34"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1314.61" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -424,12 +424,12 @@
 <!-- learn/3&#45;&gt;^^pairwise_dataset_items/2 -->
 <g id="edge29" class="edge">
 <title>learn/3&#45;&gt;^^pairwise_dataset_items/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1163.72,-911.72C1251.61,-894.29 1476.51,-849.7 1607.75,-823.68"/>
 <polygon fill="black" stroke="black" points="1608.37,-827.12 1617.5,-821.75 1607.01,-820.26 1608.37,-827.12"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1434.39" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -448,12 +448,12 @@
 <!-- learn/3&#45;&gt;^^pairwise_dataset_matchups/2 -->
 <g id="edge30" class="edge">
 <title>learn/3&#45;&gt;^^pairwise_dataset_matchups/2</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1163.92,-913.76C1265.43,-899.36 1557.56,-857.87 1812.07,-821.42"/>
 <polygon fill="black" stroke="black" points="1812.49,-824.89 1821.9,-820.01 1811.5,-817.96 1812.49,-824.89"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1550.25" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -472,12 +472,12 @@
 <!-- learn/3&#45;&gt;^^index_items/3 -->
 <g id="edge31" class="edge">
 <title>learn/3&#45;&gt;^^index_items/3</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1163.76,-916.77C1287.43,-908.94 1699.71,-879.96 2048.54,-821.3"/>
 <polygon fill="black" stroke="black" points="2049.11,-824.75 2058.38,-819.63 2047.94,-817.85 2049.11,-824.75"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1798.58" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -496,12 +496,12 @@
 <!-- learn/3&#45;&gt;^^option/2 -->
 <g id="edge32" class="edge">
 <title>learn/3&#45;&gt;^^option/2</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="calls">
 <path fill="none" stroke="black" d="M1163.65,-916.85C1267.97,-910.61 1575.45,-891.27 1830,-866 1989,-850.21 2033.21,-855.04 2192.2,-821.42"/>
 <polygon fill="black" stroke="black" points="2192.81,-824.86 2201.86,-819.35 2191.35,-818.02 2192.81,-824.86"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="1929.63" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -511,7 +511,7 @@
 <title>rank/3</title>
 <polygon fill="cornsilk" stroke="black" points="412.2,-704 345.8,-704 345.8,-668 412.2,-668 412.2,-704"/>
 <text xml:space="preserve" text-anchor="start" x="353.8" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83">
+<g id="a_node5_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="359.2" y="-687.71" font-family="monospace" font-size="11.00">rank/3</text>
 </a>
 </g>
@@ -523,12 +523,12 @@
 <!-- rank/3&#45;&gt;^^score_ranker_data/4 -->
 <g id="edge33" class="edge">
 <title>rank/3&#45;&gt;^^score_ranker_data/4</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M360.25,-667.71C344.26,-653.82 320.09,-634.74 296,-623 264.55,-607.67 228.01,-596.24 195.12,-588"/>
 <polygon fill="black" stroke="black" points="196.13,-584.65 185.59,-585.69 194.48,-591.45 196.13,-584.65"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="310.84" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -547,12 +547,12 @@
 <!-- rank/3&#45;&gt;^^rank_by_scores/3 -->
 <g id="edge34" class="edge">
 <title>rank/3&#45;&gt;^^rank_by_scores/3</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M386.9,-667.53C395.31,-648.94 408.73,-619.24 418.56,-597.5"/>
 <polygon fill="black" stroke="black" points="421.64,-599.19 422.57,-588.63 415.27,-596.3 421.64,-599.19"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="406.56" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -562,7 +562,7 @@
 <title>valid_score_ranker_diagnostics/3</title>
 <polygon fill="cornsilk" stroke="black" points="1656.02,-704 1417.98,-704 1417.98,-668 1656.02,-668 1656.02,-704"/>
 <text xml:space="preserve" text-anchor="start" x="1425.98" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95">
+<g id="a_node6_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1431.38" y="-687.71" font-family="monospace" font-size="11.00">valid_score_ranker_diagnostics/3</text>
 </a>
 </g>
@@ -576,7 +576,7 @@
 <title>valid_item_permutation/2</title>
 <polygon fill="cornsilk" stroke="black" points="1489.61,-587 1304.39,-587 1304.39,-551 1489.61,-551 1489.61,-587"/>
 <text xml:space="preserve" text-anchor="start" x="1312.39" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L103" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L103">
+<g id="a_node7_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L103" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L103">
 <text xml:space="preserve" text-anchor="start" x="1317.79" y="-570.71" font-family="monospace" font-size="11.00">valid_item_permutation/2</text>
 </a>
 </g>
@@ -588,12 +588,12 @@
 <!-- valid_score_ranker_diagnostics/3&#45;&gt;valid_item_permutation/2 -->
 <g id="edge6" class="edge">
 <title>valid_score_ranker_diagnostics/3&#45;&gt;valid_item_permutation/2</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="calls">
 <path fill="none" stroke="black" d="M1515.74,-667.53C1491.96,-648 1453.28,-616.23 1426.57,-594.29"/>
 <polygon fill="black" stroke="black" points="1429.12,-591.86 1419.17,-588.21 1424.68,-597.27 1429.12,-591.86"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1471.2" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -601,12 +601,12 @@
 <!-- valid_score_ranker_diagnostics/3&#45;&gt;list::memberchk/2 -->
 <g id="edge46" class="edge">
 <title>valid_score_ranker_diagnostics/3&#45;&gt;list::memberchk/2</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="calls">
 <path fill="none" stroke="black" d="M1417.78,-669.01C1414.83,-668.66 1411.9,-668.33 1409,-668 1192.56,-643.66 1138.16,-639.84 921,-623 670.76,-603.59 603.25,-621.68 351.98,-587.3"/>
 <polygon fill="black" stroke="black" points="352.53,-583.84 342.15,-585.94 351.57,-590.77 352.53,-583.84"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1034.36" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -625,12 +625,12 @@
 <!-- valid_score_ranker_diagnostics/3&#45;&gt;^^valid_ranker_metadata/2 -->
 <g id="edge37" class="edge">
 <title>valid_score_ranker_diagnostics/3&#45;&gt;^^valid_ranker_metadata/2</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="calls">
 <path fill="none" stroke="black" d="M1484.3,-667.53C1422.34,-647 1319.57,-612.94 1253.34,-590.99"/>
 <polygon fill="black" stroke="black" points="1254.66,-587.74 1244.06,-587.92 1252.46,-594.39 1254.66,-587.74"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1373.9" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -640,7 +640,7 @@
 <title>select_ordered/3</title>
 <polygon fill="cornsilk" stroke="black" points="1475.21,-470 1342.79,-470 1342.79,-434 1475.21,-434 1475.21,-470"/>
 <text xml:space="preserve" text-anchor="start" x="1350.79" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L172">
+<g id="a_node17_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1356.19" y="-453.71" font-family="monospace" font-size="11.00">select_ordered/3</text>
 </a>
 </g>
@@ -652,12 +652,12 @@
 <!-- valid_item_permutation/2&#45;&gt;select_ordered/3 -->
 <g id="edge7" class="edge">
 <title>valid_item_permutation/2&#45;&gt;select_ordered/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L104" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L104" xlink:title="calls">
 <path fill="none" stroke="black" d="M1398.16,-550.61C1399.05,-538.17 1400.4,-521.03 1402,-506 1402.84,-498.03 1403.91,-489.41 1404.96,-481.48"/>
 <polygon fill="black" stroke="black" points="1408.42,-482.04 1406.3,-471.66 1401.48,-481.1 1408.42,-482.04"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L104">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="1402" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -667,7 +667,7 @@
 <title>accumulate_preference_matrix/4</title>
 <polygon fill="cornsilk" stroke="black" points="655.42,-704 430.58,-704 430.58,-668 655.42,-668 655.42,-704"/>
 <text xml:space="preserve" text-anchor="start" x="438.58" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L120">
+<g id="a_node10_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L120">
 <text xml:space="preserve" text-anchor="start" x="443.98" y="-687.71" font-family="monospace" font-size="11.00">accumulate_preference_matrix/4</text>
 </a>
 </g>
@@ -679,12 +679,12 @@
 <!-- build_preference_matrix/4&#45;&gt;accumulate_preference_matrix/4 -->
 <g id="edge8" class="edge">
 <title>build_preference_matrix/4&#45;&gt;accumulate_preference_matrix/4</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="calls">
 <path fill="none" stroke="black" d="M285.1,-784.61C291.78,-770.46 303.12,-751.08 319,-740 337.05,-727.4 381.04,-715.83 425.31,-706.74"/>
 <polygon fill="black" stroke="black" points="425.96,-710.18 435.07,-704.78 424.58,-703.31 425.96,-710.18"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116">
 <text xml:space="preserve" text-anchor="start" x="319" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -703,12 +703,12 @@
 <!-- build_preference_matrix/4&#45;&gt;^^zero_matrix/2 -->
 <g id="edge38" class="edge">
 <title>build_preference_matrix/4&#45;&gt;^^zero_matrix/2</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="calls">
 <path fill="none" stroke="black" d="M304.71,-784.63C328.09,-770.3 363.47,-750.64 397,-740 507.68,-704.89 544.06,-724.51 661.61,-704.29"/>
 <polygon fill="black" stroke="black" points="662.14,-707.75 671.37,-702.54 660.91,-700.86 662.14,-707.75"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L116">
 <text xml:space="preserve" text-anchor="start" x="397" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -730,12 +730,12 @@
 <!-- accumulate_preference_matrix/4&#45;&gt;avltree::lookup/3 -->
 <g id="edge47" class="edge">
 <title>accumulate_preference_matrix/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121" xlink:title="calls">
 <path fill="none" stroke="black" d="M543,-667.85C543,-645.38 543,-604.74 543,-570 543,-570 543,-570 543,-190 543,-116.43 634.88,-89.85 705.88,-80.29"/>
 <polygon fill="black" stroke="black" points="706.09,-83.79 715.58,-79.08 705.22,-76.84 706.09,-83.79"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121">
 <text xml:space="preserve" text-anchor="start" x="543" y="-377.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -754,12 +754,12 @@
 <!-- accumulate_preference_matrix/4&#45;&gt;^^set_matrix_entry/5 -->
 <g id="edge39" class="edge">
 <title>accumulate_preference_matrix/4&#45;&gt;^^set_matrix_entry/5</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121" xlink:title="calls">
 <path fill="none" stroke="black" d="M557.88,-667.53C574.17,-648.43 600.43,-617.61 619.07,-595.73"/>
 <polygon fill="black" stroke="black" points="621.49,-598.29 625.32,-588.41 616.17,-593.75 621.49,-598.29"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L121">
 <text xml:space="preserve" text-anchor="start" x="594.94" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -769,7 +769,7 @@
 <title>ordered_items/3</title>
 <polygon fill="cornsilk" stroke="black" points="2034.91,-704 1909.09,-704 1909.09,-668 2034.91,-668 2034.91,-704"/>
 <text xml:space="preserve" text-anchor="start" x="1917.09" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L132" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L132">
+<g id="a_node12_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L132" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L132">
 <text xml:space="preserve" text-anchor="start" x="1922.49" y="-687.71" font-family="monospace" font-size="11.00">ordered_items/3</text>
 </a>
 </g>
@@ -781,12 +781,12 @@
 <!-- best_consensus_ranking/6&#45;&gt;ordered_items/3 -->
 <g id="edge9" class="edge">
 <title>best_consensus_ranking/6&#45;&gt;ordered_items/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="calls">
 <path fill="none" stroke="black" d="M836.96,-786.01C839.67,-785.66 842.35,-785.32 845,-785 1064.45,-758.63 1120.67,-766.53 1341,-749 1572.24,-730.6 1630.67,-731.57 1861,-704 1872.86,-702.58 1885.39,-700.87 1897.61,-699.08"/>
 <polygon fill="black" stroke="black" points="1897.83,-702.59 1907.21,-697.65 1896.8,-695.66 1897.83,-702.59"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128">
 <text xml:space="preserve" text-anchor="start" x="1451.08" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -796,7 +796,7 @@
 <title>search_best_consensus/9</title>
 <polygon fill="cornsilk" stroke="black" points="1852.31,-704 1673.69,-704 1673.69,-668 1852.31,-668 1852.31,-704"/>
 <text xml:space="preserve" text-anchor="start" x="1681.69" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148">
+<g id="a_node15_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="1687.09" y="-687.71" font-family="monospace" font-size="11.00">search_best_consensus/9</text>
 </a>
 </g>
@@ -808,12 +808,12 @@
 <!-- best_consensus_ranking/6&#45;&gt;search_best_consensus/9 -->
 <g id="edge10" class="edge">
 <title>best_consensus_ranking/6&#45;&gt;search_best_consensus/9</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="calls">
 <path fill="none" stroke="black" d="M836.97,-786.11C839.68,-785.72 842.36,-785.35 845,-785 1204.28,-737.08 1300.16,-752.99 1661.99,-704.36"/>
 <polygon fill="black" stroke="black" points="1662.38,-707.84 1671.82,-703.03 1661.44,-700.9 1662.38,-707.84"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L128">
 <text xml:space="preserve" text-anchor="start" x="1310.17" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -823,7 +823,7 @@
 <title>term_sorted_items/2</title>
 <polygon fill="cornsilk" stroke="black" points="2183.11,-587 2030.89,-587 2030.89,-551 2183.11,-551 2183.11,-587"/>
 <text xml:space="preserve" text-anchor="start" x="2038.89" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L136">
+<g id="a_node13_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L136" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L136">
 <text xml:space="preserve" text-anchor="start" x="2044.29" y="-570.71" font-family="monospace" font-size="11.00">term_sorted_items/2</text>
 </a>
 </g>
@@ -835,12 +835,12 @@
 <!-- ordered_items/3&#45;&gt;term_sorted_items/2 -->
 <g id="edge11" class="edge">
 <title>ordered_items/3&#45;&gt;term_sorted_items/2</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L133" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L133" xlink:title="calls">
 <path fill="none" stroke="black" d="M1992.5,-667.53C2015.33,-648.09 2052.4,-616.51 2078.15,-594.57"/>
 <polygon fill="black" stroke="black" points="2080.25,-597.38 2085.59,-588.24 2075.71,-592.06 2080.25,-597.38"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L133">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="2043.55" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -850,7 +850,7 @@
 <title>insert_term_sorted/3</title>
 <polygon fill="cornsilk" stroke="black" points="2186.41,-470 2027.59,-470 2027.59,-434 2186.41,-434 2186.41,-470"/>
 <text xml:space="preserve" text-anchor="start" x="2035.59" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L141">
+<g id="a_node14_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L141">
 <text xml:space="preserve" text-anchor="start" x="2040.99" y="-453.71" font-family="monospace" font-size="11.00">insert_term_sorted/3</text>
 </a>
 </g>
@@ -862,12 +862,12 @@
 <!-- term_sorted_items/2&#45;&gt;insert_term_sorted/3 -->
 <g id="edge12" class="edge">
 <title>term_sorted_items/2&#45;&gt;insert_term_sorted/3</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L137" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L137" xlink:title="calls">
 <path fill="none" stroke="black" d="M2107,-550.53C2107,-532.28 2107,-503.33 2107,-481.7"/>
 <polygon fill="black" stroke="black" points="2110.5,-481.77 2107,-471.77 2103.5,-481.77 2110.5,-481.77"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L137">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L137" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L137">
 <text xml:space="preserve" text-anchor="start" x="2107" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -877,7 +877,7 @@
 <title>explore_consensus_candidates/10</title>
 <polygon fill="cornsilk" stroke="black" points="1738.72,-587 1507.28,-587 1507.28,-551 1738.72,-551 1738.72,-587"/>
 <text xml:space="preserve" text-anchor="start" x="1515.28" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L164">
+<g id="a_node16_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1520.68" y="-570.71" font-family="monospace" font-size="11.00">explore_consensus_candidates/10</text>
 </a>
 </g>
@@ -889,12 +889,12 @@
 <!-- search_best_consensus/9&#45;&gt;explore_consensus_candidates/10 -->
 <g id="edge14" class="edge">
 <title>search_best_consensus/9&#45;&gt;explore_consensus_candidates/10</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="calls">
 <path fill="none" stroke="black" d="M1741.74,-667.53C1717.96,-648 1679.28,-616.23 1652.57,-594.29"/>
 <polygon fill="black" stroke="black" points="1655.12,-591.86 1645.17,-588.21 1650.68,-597.27 1655.12,-591.86"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="1697.2" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -904,7 +904,7 @@
 <title>upper_bound/6</title>
 <polygon fill="cornsilk" stroke="black" points="1869.31,-587 1756.69,-587 1756.69,-551 1869.31,-551 1869.31,-587"/>
 <text xml:space="preserve" text-anchor="start" x="1764.69" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177">
+<g id="a_node18_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="1770.09" y="-570.71" font-family="monospace" font-size="11.00">upper_bound/6</text>
 </a>
 </g>
@@ -916,12 +916,12 @@
 <!-- search_best_consensus/9&#45;&gt;upper_bound/6 -->
 <g id="edge13" class="edge">
 <title>search_best_consensus/9&#45;&gt;upper_bound/6</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="calls">
 <path fill="none" stroke="black" d="M1770.59,-667.53C1778.64,-649.02 1791.47,-619.52 1800.91,-597.8"/>
 <polygon fill="black" stroke="black" points="1804.12,-599.21 1804.89,-588.64 1797.7,-596.42 1804.12,-599.21"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="1789.5" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -943,12 +943,12 @@
 <!-- search_best_consensus/9&#45;&gt;list::reverse/2 -->
 <g id="edge48" class="edge">
 <title>search_best_consensus/9&#45;&gt;list::reverse/2</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="calls">
 <path fill="none" stroke="black" d="M1791.4,-667.53C1823.62,-647.72 1876.32,-615.31 1912.04,-593.34"/>
 <polygon fill="black" stroke="black" points="1913.66,-596.45 1920.35,-588.23 1910,-590.49 1913.66,-596.45"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="1862.11" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -956,12 +956,12 @@
 <!-- explore_consensus_candidates/10&#45;&gt;search_best_consensus/9 -->
 <g id="edge17" class="edge">
 <title>explore_consensus_candidates/10&#45;&gt;search_best_consensus/9</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="calls">
 <path fill="none" stroke="black" d="M1629.48,-587.32C1635.26,-600.87 1644.85,-619.45 1658,-632 1671.21,-644.61 1688,-654.88 1704.27,-662.9"/>
 <polygon fill="black" stroke="black" points="1702.38,-665.88 1712.92,-666.97 1705.35,-659.55 1702.38,-665.88"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165">
 <text xml:space="preserve" text-anchor="start" x="1658" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -969,12 +969,12 @@
 <!-- explore_consensus_candidates/10&#45;&gt;select_ordered/3 -->
 <g id="edge15" class="edge">
 <title>explore_consensus_candidates/10&#45;&gt;select_ordered/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="calls">
 <path fill="none" stroke="black" d="M1548.73,-550.53C1521.99,-542.24 1492.42,-530.65 1468,-515 1453.1,-505.45 1439.29,-491.37 1428.79,-479.04"/>
 <polygon fill="black" stroke="black" points="1431.76,-477.14 1422.71,-471.63 1426.35,-481.58 1431.76,-477.14"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165">
 <text xml:space="preserve" text-anchor="start" x="1468" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -984,7 +984,7 @@
 <title>prefix_contribution/6</title>
 <polygon fill="cornsilk" stroke="black" points="1594.71,-398 1429.29,-398 1429.29,-362 1594.71,-362 1594.71,-398"/>
 <text xml:space="preserve" text-anchor="start" x="1437.29" y="-382.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L207" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L207">
+<g id="a_node23_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L207" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L207">
 <text xml:space="preserve" text-anchor="start" x="1442.69" y="-381.71" font-family="monospace" font-size="11.00">prefix_contribution/6</text>
 </a>
 </g>
@@ -996,12 +996,12 @@
 <!-- explore_consensus_candidates/10&#45;&gt;prefix_contribution/6 -->
 <g id="edge16" class="edge">
 <title>explore_consensus_candidates/10&#45;&gt;prefix_contribution/6</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="calls">
 <path fill="none" stroke="black" d="M1602.45,-550.59C1582.34,-532.46 1552.29,-502.24 1535,-470 1524.9,-451.17 1519.07,-427.69 1515.81,-409.58"/>
 <polygon fill="black" stroke="black" points="1519.28,-409.09 1514.23,-399.78 1512.37,-410.21 1519.28,-409.09"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L165">
 <text xml:space="preserve" text-anchor="start" x="1566.21" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1011,7 +1011,7 @@
 <title>prefix_remaining_contribution/6</title>
 <polygon fill="cornsilk" stroke="black" points="1775.72,-470 1544.28,-470 1544.28,-434 1775.72,-434 1775.72,-470"/>
 <text xml:space="preserve" text-anchor="start" x="1552.28" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L182" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L182">
+<g id="a_node19_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L182" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L182">
 <text xml:space="preserve" text-anchor="start" x="1557.68" y="-453.71" font-family="monospace" font-size="11.00">prefix_remaining_contribution/6</text>
 </a>
 </g>
@@ -1023,12 +1023,12 @@
 <!-- upper_bound/6&#45;&gt;prefix_remaining_contribution/6 -->
 <g id="edge18" class="edge">
 <title>upper_bound/6&#45;&gt;prefix_remaining_contribution/6</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M1789.76,-550.53C1763.66,-530.92 1721.14,-498.96 1691.93,-477"/>
 <polygon fill="black" stroke="black" points="1694.26,-474.37 1684.16,-471.16 1690.06,-479.97 1694.26,-474.37"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="1741.09" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1038,7 +1038,7 @@
 <title>remaining_pair_upper_bound/5</title>
 <polygon fill="cornsilk" stroke="black" points="2005.82,-470 1794.18,-470 1794.18,-434 2005.82,-434 2005.82,-470"/>
 <text xml:space="preserve" text-anchor="start" x="1802.18" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L194" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L194">
+<g id="a_node21_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L194" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L194">
 <text xml:space="preserve" text-anchor="start" x="1807.58" y="-453.71" font-family="monospace" font-size="11.00">remaining_pair_upper_bound/5</text>
 </a>
 </g>
@@ -1050,12 +1050,12 @@
 <!-- upper_bound/6&#45;&gt;remaining_pair_upper_bound/5 -->
 <g id="edge19" class="edge">
 <title>upper_bound/6&#45;&gt;remaining_pair_upper_bound/5</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M1826.21,-550.53C1840.54,-531.6 1863.57,-501.16 1880.09,-479.32"/>
 <polygon fill="black" stroke="black" points="1882.79,-481.55 1886.03,-471.46 1877.21,-477.32 1882.79,-481.55"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="1859.11" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1065,7 +1065,7 @@
 <title>item_remaining_contribution/6</title>
 <polygon fill="cornsilk" stroke="black" points="1773.12,-326 1554.88,-326 1554.88,-290 1773.12,-290 1773.12,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1562.88" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L188">
+<g id="a_node20_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="1568.28" y="-309.71" font-family="monospace" font-size="11.00">item_remaining_contribution/6</text>
 </a>
 </g>
@@ -1077,12 +1077,12 @@
 <!-- prefix_remaining_contribution/6&#45;&gt;item_remaining_contribution/6 -->
 <g id="edge20" class="edge">
 <title>prefix_remaining_contribution/6&#45;&gt;item_remaining_contribution/6</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L183" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L183" xlink:title="calls">
 <path fill="none" stroke="black" d="M1660.49,-433.59C1661.17,-409.61 1662.39,-366.14 1663.2,-337.42"/>
 <polygon fill="black" stroke="black" points="1666.69,-337.72 1663.48,-327.62 1659.7,-337.52 1666.69,-337.72"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L183">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L183">
 <text xml:space="preserve" text-anchor="start" x="1662.48" y="-377.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1092,7 +1092,7 @@
 <title>preference_weight/5</title>
 <polygon fill="cornsilk" stroke="black" points="1631.11,-209 1478.89,-209 1478.89,-173 1631.11,-173 1631.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1486.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213">
+<g id="a_node24_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213">
 <text xml:space="preserve" text-anchor="start" x="1492.29" y="-192.71" font-family="monospace" font-size="11.00">preference_weight/5</text>
 </a>
 </g>
@@ -1104,12 +1104,12 @@
 <!-- item_remaining_contribution/6&#45;&gt;preference_weight/5 -->
 <g id="edge21" class="edge">
 <title>item_remaining_contribution/6&#45;&gt;preference_weight/5</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L189" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L189" xlink:title="calls">
 <path fill="none" stroke="black" d="M1647.45,-289.53C1629.25,-270.34 1599.87,-239.33 1579.11,-217.44"/>
 <polygon fill="black" stroke="black" points="1581.81,-215.2 1572.39,-210.35 1576.73,-220.02 1581.81,-215.2"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L189">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="1612.77" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1119,7 +1119,7 @@
 <title>item_pair_upper_bound/6</title>
 <polygon fill="cornsilk" stroke="black" points="1981.31,-326 1802.69,-326 1802.69,-290 1981.31,-290 1981.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1810.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L200">
+<g id="a_node22_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L200" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L200">
 <text xml:space="preserve" text-anchor="start" x="1816.09" y="-309.71" font-family="monospace" font-size="11.00">item_pair_upper_bound/6</text>
 </a>
 </g>
@@ -1131,12 +1131,12 @@
 <!-- remaining_pair_upper_bound/5&#45;&gt;item_pair_upper_bound/6 -->
 <g id="edge22" class="edge">
 <title>remaining_pair_upper_bound/5&#45;&gt;item_pair_upper_bound/6</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L195" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L195" xlink:title="calls">
 <path fill="none" stroke="black" d="M1899.02,-433.59C1897.67,-409.61 1895.22,-366.14 1893.6,-337.42"/>
 <polygon fill="black" stroke="black" points="1897.11,-337.41 1893.05,-327.62 1890.12,-337.8 1897.11,-337.41"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L195">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L195">
 <text xml:space="preserve" text-anchor="start" x="1896.95" y="-377.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1144,12 +1144,12 @@
 <!-- item_pair_upper_bound/6&#45;&gt;preference_weight/5 -->
 <g id="edge23" class="edge">
 <title>item_pair_upper_bound/6&#45;&gt;preference_weight/5</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L201" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L201" xlink:title="calls">
 <path fill="none" stroke="black" d="M1840.82,-289.53C1780.77,-269.04 1681.25,-235.08 1616.91,-213.13"/>
 <polygon fill="black" stroke="black" points="1618.14,-209.85 1607.54,-209.93 1615.88,-216.47 1618.14,-209.85"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L201">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L201">
 <text xml:space="preserve" text-anchor="start" x="1733.6" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1157,12 +1157,12 @@
 <!-- prefix_contribution/6&#45;&gt;preference_weight/5 -->
 <g id="edge24" class="edge">
 <title>prefix_contribution/6&#45;&gt;preference_weight/5</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L208" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L208" xlink:title="calls">
 <path fill="none" stroke="black" d="M1511.97,-361.73C1512.26,-343.65 1513.63,-314.53 1519,-290 1524.34,-265.58 1534.37,-239.02 1542.5,-219.72"/>
 <polygon fill="black" stroke="black" points="1545.66,-221.23 1546.41,-210.66 1539.23,-218.45 1545.66,-221.23"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L208">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="1519" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1170,12 +1170,12 @@
 <!-- preference_weight/5&#45;&gt;avltree::lookup/3 -->
 <g id="edge49" class="edge">
 <title>preference_weight/5&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="calls">
 <path fill="none" stroke="black" d="M1478.55,-178.55C1333.05,-156.76 1017.52,-109.52 868.31,-87.18"/>
 <polygon fill="black" stroke="black" points="868.9,-83.72 858.49,-85.7 867.86,-90.65 868.9,-83.72"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213">
 <text xml:space="preserve" text-anchor="start" x="1194.03" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1194,12 +1194,12 @@
 <!-- preference_weight/5&#45;&gt;^^matrix_entry/4 -->
 <g id="edge40" class="edge">
 <title>preference_weight/5&#45;&gt;^^matrix_entry/4</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="calls">
 <path fill="none" stroke="black" d="M1555,-172.53C1555,-154.28 1555,-125.33 1555,-103.7"/>
 <polygon fill="black" stroke="black" points="1558.5,-103.77 1555,-93.77 1551.5,-103.77 1558.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L213">
 <text xml:space="preserve" text-anchor="start" x="1555" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1209,7 +1209,7 @@
 <title>score_dictionary/4</title>
 <polygon fill="cornsilk" stroke="black" points="962.81,-704 817.19,-704 817.19,-668 962.81,-668 962.81,-704"/>
 <text xml:space="preserve" text-anchor="start" x="825.19" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L225" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L225">
+<g id="a_node26_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L225" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L225">
 <text xml:space="preserve" text-anchor="start" x="830.59" y="-687.71" font-family="monospace" font-size="11.00">score_dictionary/4</text>
 </a>
 </g>
@@ -1221,12 +1221,12 @@
 <!-- scores_from_consensus/3&#45;&gt;score_dictionary/4 -->
 <g id="edge25" class="edge">
 <title>scores_from_consensus/3&#45;&gt;score_dictionary/4</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M452.71,-784.64C435.4,-771.92 418.89,-754.42 432,-740 458.57,-710.76 731.56,-710.22 805.39,-703.86"/>
 <polygon fill="black" stroke="black" points="805.7,-707.35 815.25,-702.76 804.92,-700.39 805.7,-707.35"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="432" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1234,12 +1234,12 @@
 <!-- scores_from_consensus/3&#45;&gt;list::length/2 -->
 <g id="edge50" class="edge">
 <title>scores_from_consensus/3&#45;&gt;list::length/2</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M502.29,-784.5C521.73,-769.66 551.94,-749.34 582,-740 725.33,-695.45 1102.68,-725.31 1268.94,-704.19"/>
 <polygon fill="black" stroke="black" points="1269.13,-707.7 1278.56,-702.86 1268.17,-700.76 1269.13,-707.7"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="582" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1261,12 +1261,12 @@
 <!-- scores_from_consensus/3&#45;&gt;avltree::new/1 -->
 <g id="edge51" class="edge">
 <title>scores_from_consensus/3&#45;&gt;avltree::new/1</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M475.6,-784.67C472.45,-770.75 470.98,-751.66 482,-740 517.65,-702.25 880.03,-711.57 968.64,-703.9"/>
 <polygon fill="black" stroke="black" points="969.01,-707.39 978.54,-702.76 968.21,-700.43 969.01,-707.39"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="482" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1285,12 +1285,12 @@
 <!-- scores_from_consensus/3&#45;&gt;^^ordered_scores/3 -->
 <g id="edge41" class="edge">
 <title>scores_from_consensus/3&#45;&gt;^^ordered_scores/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M489.9,-784.68C498.5,-769.95 513.01,-749.7 532,-740 643.38,-683.08 964.16,-719.21 1105.69,-704.2"/>
 <polygon fill="black" stroke="black" points="1105.78,-707.71 1115.29,-703.04 1104.94,-700.76 1105.78,-707.71"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="532" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1312,12 +1312,12 @@
 <!-- score_dictionary/4&#45;&gt;avltree::insert/4 -->
 <g id="edge52" class="edge">
 <title>score_dictionary/4&#45;&gt;avltree::insert/4</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L226" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L226" xlink:title="calls">
 <path fill="none" stroke="black" d="M890,-667.53C890,-649.28 890,-620.33 890,-598.7"/>
 <polygon fill="black" stroke="black" points="893.5,-598.77 890,-588.77 886.5,-598.77 893.5,-598.77"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L226" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L226">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L226" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L226">
 <text xml:space="preserve" text-anchor="start" x="890" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1327,7 +1327,7 @@
 <title>score_ranker_model/1</title>
 <polygon fill="cornsilk" stroke="black" points="1435.41,-1055 1276.59,-1055 1276.59,-1019 1435.41,-1019 1435.41,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="1284.59" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L231">
+<g id="a_node27_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L231">
 <text xml:space="preserve" text-anchor="start" x="1289.99" y="-1038.71" font-family="monospace" font-size="11.00">score_ranker_model/1</text>
 </a>
 </g>
@@ -1341,7 +1341,7 @@
 <title>score_ranker_label/1</title>
 <polygon fill="cornsilk" stroke="black" points="1659.41,-1055 1500.59,-1055 1500.59,-1019 1659.41,-1019 1659.41,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="1508.59" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L233">
+<g id="a_node28_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="1513.99" y="-1038.71" font-family="monospace" font-size="11.00">score_ranker_label/1</text>
 </a>
 </g>
@@ -1355,7 +1355,7 @@
 <title>score_ranker_term/4</title>
 <polygon fill="cornsilk" stroke="black" points="1854.11,-1055 1701.89,-1055 1701.89,-1019 1854.11,-1019 1854.11,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="1709.89" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L235">
+<g id="a_node29_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L235">
 <text xml:space="preserve" text-anchor="start" x="1715.29" y="-1038.71" font-family="monospace" font-size="11.00">score_ranker_term/4</text>
 </a>
 </g>
@@ -1369,7 +1369,7 @@
 <title>valid_score/1</title>
 <polygon fill="cornsilk" stroke="black" points="1996.31,-1055 1883.69,-1055 1883.69,-1019 1996.31,-1019 1996.31,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="1891.69" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L237">
+<g id="a_node30_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L237">
 <text xml:space="preserve" text-anchor="start" x="1897.09" y="-1038.71" font-family="monospace" font-size="11.00">valid_score/1</text>
 </a>
 </g>
@@ -1383,7 +1383,7 @@
 <title>valid_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="2139.61,-1055 2020.39,-1055 2020.39,-1019 2139.61,-1019 2139.61,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="2028.39" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L241">
+<g id="a_node31_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L241">
 <text xml:space="preserve" text-anchor="start" x="2033.79" y="-1038.71" font-family="monospace" font-size="11.00">valid_option/1</text>
 </a>
 </g>
@@ -1397,7 +1397,7 @@
 <title>default_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="2293.21,-1055 2160.79,-1055 2160.79,-1019 2293.21,-1019 2293.21,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="2168.79" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node32_39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L244">
+<g id="a_node32_39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/kemeny_young_ranker/kemeny_young_ranker.lgt#L244">
 <text xml:space="preserve" text-anchor="start" x="2174.19" y="-1038.71" font-family="monospace" font-size="11.00">default_option/1</text>
 </a>
 </g>

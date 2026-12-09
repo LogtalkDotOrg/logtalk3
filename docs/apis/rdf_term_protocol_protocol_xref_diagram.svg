@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 3728,-140 3728,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol rdf_term_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 12:54</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 16:03</text>
 <g id="clust1" class="cluster">
 <title>cluster_rdf_term_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="rdf_term_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 3704,-46 3704,-46 3710,-46 3716,-52 3716,-58 3716,-58 3716,-116 3716,-116 3716,-122 3710,-128 3704,-128 3704,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">rdf_term_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Constructs an IRI term from an atom. The atom must be a valid IRI.">
 <polygon fill="springgreen" stroke="black" points="104.11,-92 17.89,-92 17.89,-56 104.11,-56 104.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="25.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.3" y="-75.71" font-family="monospace" font-size="11.00">new_iri/2</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Constructs a blank node term from a label. The label must be valid in both the N&#45;Triples and Turtle syntaxes.">
 <polygon fill="springgreen" stroke="black" points="221.71,-92 122.29,-92 122.29,-56 221.71,-56 221.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="130.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L44" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L44">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L44" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L44">
 <text xml:space="preserve" text-anchor="start" x="135.69" y="-75.71" font-family="monospace" font-size="11.00">new_bnode/2</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Constructs a simple literal term, i.e. a literal with the ``xsd:string`` datatype, from a lexical form.">
 <polygon fill="springgreen" stroke="black" points="352.31,-92 239.69,-92 239.69,-56 352.31,-56 352.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="247.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L56">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L56">
 <text xml:space="preserve" text-anchor="start" x="253.09" y="-75.71" font-family="monospace" font-size="11.00">new_literal/2</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Constructs a typed literal term from a lexical form and a datatype IRI. The datatype cannot be ``rdf:langString`` or ``rdf:dirLangString``. Lexical forms are not checked against the datatype lexical space. Use the ``well_typed_literal/1`` predicate to check literals.">
 <polygon fill="springgreen" stroke="black" points="483.31,-92 370.69,-92 370.69,-56 483.31,-56 483.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="378.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L67">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L67">
 <text xml:space="preserve" text-anchor="start" x="384.09" y="-75.71" font-family="monospace" font-size="11.00">new_literal/3</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Constructs a language&#45;tagged string literal term from a lexical form and a language tag. The language tag must be syntactically well&#45;formed and is converted to lowercase.">
 <polygon fill="springgreen" stroke="black" points="646.81,-92 501.19,-92 501.19,-56 646.81,-56 646.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="509.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L82" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L82">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L82" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L82">
 <text xml:space="preserve" text-anchor="start" x="514.59" y="-75.71" font-family="monospace" font-size="11.00">new_lang_literal/3</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Constructs a directional language&#45;tagged string literal term (RDF 1.2) from a lexical form, a language tag, and a base direction (``ltr`` or ``rtl``). The language tag must be syntactically well&#45;formed and is converted to lowercase.">
 <polygon fill="springgreen" stroke="black" points="837.01,-92 664.99,-92 664.99,-56 837.01,-56 837.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="672.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L96" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L96">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L96" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L96">
 <text xml:space="preserve" text-anchor="start" x="678.39" y="-75.71" font-family="monospace" font-size="11.00">new_dir_lang_literal/4</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Constructs a triple term (RDF 1.2) from a subject, a predicate, and an object. The arguments must form a well&#45;formed triple.">
 <polygon fill="springgreen" stroke="black" points="994.51,-92 855.49,-92 855.49,-56 994.51,-56 994.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="863.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L113" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L113">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L113" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L113">
 <text xml:space="preserve" text-anchor="start" x="868.89" y="-75.71" font-family="monospace" font-size="11.00">new_triple_term/4</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="True iff the argument is a well&#45;formed RDF term (a nested triple term must be a well&#45;formed triple). Only the term structure is checked; the lexical validity of IRIs, blank node labels, and language tags is checked by the constructors.">
 <polygon fill="springgreen" stroke="black" points="1099.11,-92 1012.89,-92 1012.89,-56 1099.11,-56 1099.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1020.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L126" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L126">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L126" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L126">
 <text xml:space="preserve" text-anchor="start" x="1026.3" y="-75.71" font-family="monospace" font-size="11.00">is_term/1</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="True iff the argument is a well&#45;formed IRI term, i.e. ``iri(IRI)`` where ``IRI`` is an atom. The atom is not checked for lexical validity.">
 <polygon fill="springgreen" stroke="black" points="1196.81,-92 1117.19,-92 1117.19,-56 1196.81,-56 1196.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1125.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L133">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="1130.6" y="-75.71" font-family="monospace" font-size="11.00">is_iri/1</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="True iff the argument is a well&#45;formed blank node term, i.e. ``bnode(Label)`` where ``Label`` is an atom. The atom is not checked for lexical validity.">
 <polygon fill="springgreen" stroke="black" points="1307.41,-92 1214.59,-92 1214.59,-56 1307.41,-56 1307.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1222.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L140">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L140">
 <text xml:space="preserve" text-anchor="start" x="1227.99" y="-75.71" font-family="monospace" font-size="11.00">is_bnode/1</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="True iff the argument is a well&#45;formed literal term (of any kind). A ``literal/2`` term cannot have ``rdf:langString`` or ``rdf:dirLangString`` as its datatype.">
 <polygon fill="springgreen" stroke="black" points="1431.01,-92 1324.99,-92 1324.99,-56 1431.01,-56 1431.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1332.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L147">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L147">
 <text xml:space="preserve" text-anchor="start" x="1338.39" y="-75.71" font-family="monospace" font-size="11.00">is_literal/1</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="True iff the argument is a well&#45;formed triple term (RDF 1.2).">
 <polygon fill="springgreen" stroke="black" points="1581.21,-92 1448.79,-92 1448.79,-56 1581.21,-56 1581.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1456.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L154">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L154">
 <text xml:space="preserve" text-anchor="start" x="1462.19" y="-75.71" font-family="monospace" font-size="11.00">is_triple_term/1</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="True iff the argument is a literal term that is not ill&#45;typed. Language&#45;tagged strings and literals with datatypes not recognized by the implementation are well&#45;typed. Literals with recognized datatypes are well&#45;typed iff their lexical form is in the lexical space of the datatype.">
 <polygon fill="springgreen" stroke="black" points="1758.41,-92 1599.59,-92 1599.59,-56 1758.41,-56 1758.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1607.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L161">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L161">
 <text xml:space="preserve" text-anchor="start" x="1612.99" y="-75.71" font-family="monospace" font-size="11.00">well_typed_literal/1</text>
 </a>
 </g>
@@ -251,7 +251,7 @@
 <g id="a_node14"><a xlink:title="True iff the two literal terms denote the same value. Typed literals with datatypes recognized by the implementation and well&#45;typed denote the same value iff their values are equal in the value space of their datatypes (e.g. ``&quot;1&quot;^^xsd:integer`` and ``&quot;01&quot;^^xsd:decimal``, which are equal when compared using the numeric promotion rules). All other literal terms (literals with unrecognized datatypes, ill&#45;typed literals, language&#45;tagged strings, and directional language&#45;tagged strings) denote the same value iff they are the same term. Fails if any of the arguments is not a literal term.">
 <polygon fill="springgreen" stroke="black" points="1882.01,-92 1775.99,-92 1775.99,-56 1882.01,-56 1882.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1783.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L168">
+<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L168">
 <text xml:space="preserve" text-anchor="start" x="1789.39" y="-75.71" font-family="monospace" font-size="11.00">same_value/2</text>
 </a>
 </g>
@@ -268,7 +268,7 @@
 <g id="a_node15"><a xlink:title="Maps a typed literal term with a recognized datatype to the equivalent literal term with the canonical lexical form of the corresponding value (e.g. ``&quot;01&quot;^^xsd:integer`` to ``&quot;1&quot;^^xsd:integer``). Fails if the argument is not a typed literal term, if the datatype is not recognized by the implementation, or if the literal is ill&#45;typed.">
 <polygon fill="springgreen" stroke="black" points="2052.11,-92 1899.89,-92 1899.89,-56 2052.11,-56 2052.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1907.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L175" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L175">
+<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L175" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L175">
 <text xml:space="preserve" text-anchor="start" x="1913.29" y="-75.71" font-family="monospace" font-size="11.00">canonical_literal/2</text>
 </a>
 </g>
@@ -285,7 +285,7 @@
 <g id="a_node16"><a xlink:title="True iff the argument is a well&#45;formed triple ``t(Subject, Predicate, Object)``: the subject is an IRI or a blank node, the predicate is an IRI, and the object is an IRI, a blank node, a literal, or a triple term.">
 <polygon fill="springgreen" stroke="black" points="2229.41,-92 2070.59,-92 2070.59,-56 2229.41,-56 2229.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2078.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L182" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L182">
+<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L182" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L182">
 <text xml:space="preserve" text-anchor="start" x="2083.99" y="-75.71" font-family="monospace" font-size="11.00">well_formed_triple/1</text>
 </a>
 </g>
@@ -302,7 +302,7 @@
 <g id="a_node17"><a xlink:title="True iff the argument is a well&#45;formed quad ``q(Subject, Predicate, Object, Graph)``: the subject, predicate, and object form a well&#45;formed triple and the graph is ``default``, an IRI, or a blank node.">
 <polygon fill="springgreen" stroke="black" points="2392.81,-92 2247.19,-92 2247.19,-56 2392.81,-56 2392.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2255.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L189">
+<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="2260.59" y="-75.71" font-family="monospace" font-size="11.00">well_formed_quad/1</text>
 </a>
 </g>
@@ -319,7 +319,7 @@
 <g id="a_node18"><a xlink:title="True iff the argument is a well&#45;formed term whose components are also lexically valid: IRIs are valid as per RFC 3987, blank node labels are valid, language tags are well&#45;formed and in lowercase, typed literals are well&#45;typed (see the ``well_typed_literal/1`` predicate) and have valid datatype IRIs, and triple terms are valid triples. Fails instead of throwing exceptions.">
 <polygon fill="springgreen" stroke="black" points="2517.01,-92 2410.99,-92 2410.99,-56 2517.01,-56 2517.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2418.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L196">
+<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="2424.39" y="-75.71" font-family="monospace" font-size="11.00">valid_term/1</text>
 </a>
 </g>
@@ -336,7 +336,7 @@
 <g id="a_node19"><a xlink:title="True iff the argument is a well&#45;formed triple whose terms are all valid (see the ``valid_term/1`` predicate).">
 <polygon fill="springgreen" stroke="black" points="2654.61,-92 2535.39,-92 2535.39,-56 2654.61,-56 2654.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2543.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L203">
+<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L203">
 <text xml:space="preserve" text-anchor="start" x="2548.79" y="-75.71" font-family="monospace" font-size="11.00">valid_triple/1</text>
 </a>
 </g>
@@ -353,7 +353,7 @@
 <g id="a_node20"><a xlink:title="True iff the argument is a well&#45;formed quad whose terms and graph name are all valid (see the ``valid_term/1`` predicate).">
 <polygon fill="springgreen" stroke="black" points="2779.01,-92 2672.99,-92 2672.99,-56 2779.01,-56 2779.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2680.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L210">
+<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="2686.39" y="-75.71" font-family="monospace" font-size="11.00">valid_quad/1</text>
 </a>
 </g>
@@ -370,7 +370,7 @@
 <g id="a_node21"><a xlink:title="Classifies a well&#45;formed term as one of ``iri``, ``bnode``, ``literal``, or ``triple_term``.">
 <polygon fill="springgreen" stroke="black" points="2896.71,-92 2797.29,-92 2797.29,-56 2896.71,-56 2896.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2805.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L217" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L217">
+<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L217" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L217">
 <text xml:space="preserve" text-anchor="start" x="2810.69" y="-75.71" font-family="monospace" font-size="11.00">term_type/2</text>
 </a>
 </g>
@@ -387,7 +387,7 @@
 <g id="a_node22"><a xlink:title="Returns the lexical form of a literal term. Fails if the term is not a literal.">
 <polygon fill="springgreen" stroke="black" points="3033.61,-92 2914.39,-92 2914.39,-56 3033.61,-56 3033.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2922.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L224">
+<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L224" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L224">
 <text xml:space="preserve" text-anchor="start" x="2927.79" y="-75.71" font-family="monospace" font-size="11.00">lexical_form/2</text>
 </a>
 </g>
@@ -404,7 +404,7 @@
 <g id="a_node23"><a xlink:title="Returns the datatype IRI of a literal term. The datatype of a language&#45;tagged string is ``rdf:langString`` and the datatype of a directional language&#45;tagged string is ``rdf:dirLangString``. Fails if the term is not a literal.">
 <polygon fill="springgreen" stroke="black" points="3144.41,-92 3051.59,-92 3051.59,-56 3144.41,-56 3144.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3059.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L231">
+<g id="a_node23_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L231">
 <text xml:space="preserve" text-anchor="start" x="3064.99" y="-75.71" font-family="monospace" font-size="11.00">datatype/2</text>
 </a>
 </g>
@@ -421,7 +421,7 @@
 <g id="a_node24"><a xlink:title="Returns the (lowercase) language tag of a language&#45;tagged string literal. Fails if the term is not a language&#45;tagged string.">
 <polygon fill="springgreen" stroke="black" points="3281.61,-92 3162.39,-92 3162.39,-56 3281.61,-56 3281.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3170.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L238">
+<g id="a_node24_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L238">
 <text xml:space="preserve" text-anchor="start" x="3175.79" y="-75.71" font-family="monospace" font-size="11.00">language_tag/2</text>
 </a>
 </g>
@@ -438,7 +438,7 @@
 <g id="a_node25"><a xlink:title="Returns the base direction (``ltr`` or ``rtl``) of a directional language&#45;tagged string literal. Fails if the term is not a directional language&#45;tagged string.">
 <polygon fill="springgreen" stroke="black" points="3432.21,-92 3299.79,-92 3299.79,-56 3432.21,-56 3432.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3307.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L245">
+<g id="a_node25_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L245">
 <text xml:space="preserve" text-anchor="start" x="3313.19" y="-75.71" font-family="monospace" font-size="11.00">base_direction/2</text>
 </a>
 </g>
@@ -455,7 +455,7 @@
 <g id="a_node26"><a xlink:title="Compares two well&#45;formed terms using a total order that is independent of the term representation: blank nodes, then IRIs, then literals, then triple terms; blank nodes and IRIs are ordered by their atoms, literals by their lexical form, datatype or language tag, and direction, and triple terms by their subjects, predicates, and objects. The order is ``&lt;``, ``=``, or ``&gt;``.">
 <polygon fill="springgreen" stroke="black" points="3575.91,-92 3450.09,-92 3450.09,-56 3575.91,-56 3575.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3458.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L252">
+<g id="a_node26_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="3463.49" y="-75.71" font-family="monospace" font-size="11.00">compare_terms/3</text>
 </a>
 </g>
@@ -472,7 +472,7 @@
 <g id="a_node27"><a xlink:title="Returns the minimum RDF version (``&#39;1.1&#39;`` or ``&#39;1.2&#39;``) required by a term, triple, or quad. The result is ``&#39;1.2&#39;`` iff it contains a triple term or a directional language&#45;tagged string.">
 <polygon fill="springgreen" stroke="black" points="3706.31,-92 3593.69,-92 3593.69,-56 3706.31,-56 3706.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3601.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_term_protocol.lgt#L259">
+<g id="a_node27_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L259" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_term_protocol.lgt#L259">
 <text xml:space="preserve" text-anchor="start" x="3607.09" y="-75.71" font-family="monospace" font-size="11.00">rdf_version/2</text>
 </a>
 </g>

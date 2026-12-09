@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 389,-140 389,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol rdf_facts_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 12:54</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 16:03</text>
 <g id="clust1" class="cluster">
 <title>cluster_rdf_facts_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="rdf_facts_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 365,-46 365,-46 371,-46 377,-52 377,-58 377,-58 377,-116 377,-116 377,-122 371,-128 365,-128 365,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_facts_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_facts_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_facts_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_facts_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">rdf_facts_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Converts a list of statements (triples and quads, and optionally ``graph(Name)`` elements for empty named graphs) to a sorted list of facts using the given options.">
 <polygon fill="springgreen" stroke="black" points="183.71,-92 18.29,-92 18.29,-56 183.71,-56 183.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_facts_protocol.lgt#L41" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_facts_protocol.lgt#L41">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_facts_protocol.lgt#L41" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_facts_protocol.lgt#L41">
 <text xml:space="preserve" text-anchor="start" x="31.69" y="-75.71" font-family="monospace" font-size="11.00">statements_to_facts/3</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Converts a list of facts to a sorted list of statements (and ``graph(Name)`` elements when the ``graph_facts(true)`` option is used) using the given options. The facts are checked after being decoded: the resulting statements must be well&#45;formed.">
 <polygon fill="springgreen" stroke="black" points="366.71,-92 201.29,-92 201.29,-56 366.71,-56 366.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="209.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_facts_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_facts_protocol.lgt#L60">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_facts_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_facts_protocol.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="214.69" y="-75.71" font-family="monospace" font-size="11.00">facts_to_statements/3</text>
 </a>
 </g>

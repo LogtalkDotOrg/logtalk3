@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-1040 1258,-1040 1258,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category plackett_luce_common</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 12:54</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 16:03</text>
 <g id="clust1" class="cluster">
 <title>cluster_plackett_luce_common_category</title>
 <g id="a_clust1"><a xlink:title="plackett_luce_common">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1234,-46 1234,-46 1240,-46 1246,-52 1246,-58 1246,-58 1246,-1016 1246,-1016 1246,-1022 1240,-1028 1234,-1028 1234,-1028 20,-1028 20,-1028 14,-1028 8,-1022 8,-1016 8,-1016 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-1012.46" font-family="monospace" font-size="10.00" fill="dimgray">plackett_luce_common</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Builds ``Item&#45;Index`` pairs for the ordered training items.">
 <polygon fill="yellow" stroke="black" points="503.31,-992 390.69,-992 390.69,-956 503.31,-956 503.31,-992"/>
 <text xml:space="preserve" text-anchor="start" x="398.69" y="-976.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L40">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L40">
 <text xml:space="preserve" text-anchor="start" x="404.09" y="-975.71" font-family="monospace" font-size="11.00">index_items/3</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Builds per&#45;group choice steps, selection counts, and forward and reverse adjacency dictionaries from grouped rankings under the selected traversal order.">
 <polygon fill="yellow" stroke="black" points="1052.41,-992 893.59,-992 893.59,-956 1052.41,-956 1052.41,-992"/>
 <text xml:space="preserve" text-anchor="start" x="901.59" y="-976.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L47">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="906.99" y="-975.71" font-family="monospace" font-size="11.00">preprocess_groups/10</text>
 </a>
 </g>
@@ -63,7 +63,7 @@
 <title>preprocess_groups/13</title>
 <polygon fill="cornsilk" stroke="black" points="646.41,-875 487.59,-875 487.59,-839 646.41,-839 646.41,-875"/>
 <text xml:space="preserve" text-anchor="start" x="495.59" y="-859.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L80">
+<g id="a_node5_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="500.99" y="-858.71" font-family="monospace" font-size="11.00">preprocess_groups/13</text>
 </a>
 </g>
@@ -75,12 +75,12 @@
 <!-- preprocess_groups/10&#45;&gt;preprocess_groups/13 -->
 <g id="edge1" class="edge">
 <title>preprocess_groups/10&#45;&gt;preprocess_groups/13</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="calls">
 <path fill="none" stroke="black" d="M911.34,-955.53C838.24,-934.83 716.62,-900.38 639.2,-878.45"/>
 <polygon fill="black" stroke="black" points="640.61,-875.21 630.03,-875.85 638.7,-881.95 640.61,-875.21"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="782.17" y="-913.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -90,7 +90,7 @@
 <title>count_vector/4</title>
 <polygon fill="cornsilk" stroke="black" points="1235.61,-686 1116.39,-686 1116.39,-650 1235.61,-650 1235.61,-686"/>
 <text xml:space="preserve" text-anchor="start" x="1124.39" y="-670.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L147">
+<g id="a_node16_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L147">
 <text xml:space="preserve" text-anchor="start" x="1129.79" y="-669.71" font-family="monospace" font-size="11.00">count_vector/4</text>
 </a>
 </g>
@@ -102,12 +102,12 @@
 <!-- preprocess_groups/10&#45;&gt;count_vector/4 -->
 <g id="edge2" class="edge">
 <title>preprocess_groups/10&#45;&gt;count_vector/4</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="calls">
 <path fill="none" stroke="black" d="M1052.64,-958.16C1075.57,-950.3 1098.75,-938.3 1115,-920 1171.52,-856.33 1177.76,-749.06 1177.21,-697.87"/>
 <polygon fill="black" stroke="black" points="1180.71,-697.84 1176.99,-687.92 1173.71,-697.99 1180.71,-697.84"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="1158.17" y="-854.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -129,12 +129,12 @@
 <!-- preprocess_groups/10&#45;&gt;avltree::new/1 -->
 <g id="edge26" class="edge">
 <title>preprocess_groups/10&#45;&gt;avltree::new/1</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="calls">
 <path fill="none" stroke="black" d="M986.66,-955.52C1013.34,-920.36 1072.22,-837.61 1100,-758 1115.97,-712.25 1096.21,-694.67 1115,-650 1119.06,-640.34 1125.35,-630.91 1131.78,-622.76"/>
 <polygon fill="black" stroke="black" points="1134.29,-625.21 1138.03,-615.3 1128.92,-620.71 1134.29,-625.21"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L73">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="1085.41" y="-796.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -145,7 +145,7 @@
 <g id="a_node3"><a xlink:title="Computes the per&#45;item exposure counts implied by the grouped choice steps and the current value dictionary.">
 <polygon fill="yellow" stroke="black" points="1090.71,-758 925.29,-758 925.29,-722 1090.71,-722 1090.71,-758"/>
 <text xml:space="preserve" text-anchor="start" x="933.29" y="-742.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L54">
+<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L54">
 <text xml:space="preserve" text-anchor="start" x="938.69" y="-741.71" font-family="monospace" font-size="11.00">selection_exposures/4</text>
 </a>
 </g>
@@ -161,7 +161,7 @@
 <title>accumulate_selection_exposures/4</title>
 <polygon fill="cornsilk" stroke="black" points="1058.02,-614 819.98,-614 819.98,-578 1058.02,-578 1058.02,-614"/>
 <text xml:space="preserve" text-anchor="start" x="827.98" y="-598.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L163" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L163">
+<g id="a_node17_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L163" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L163">
 <text xml:space="preserve" text-anchor="start" x="833.38" y="-597.71" font-family="monospace" font-size="11.00">accumulate_selection_exposures/4</text>
 </a>
 </g>
@@ -173,12 +173,12 @@
 <!-- selection_exposures/4&#45;&gt;accumulate_selection_exposures/4 -->
 <g id="edge13" class="edge">
 <title>selection_exposures/4&#45;&gt;accumulate_selection_exposures/4</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="calls">
 <path fill="none" stroke="black" d="M997.54,-721.58C991.55,-711.35 984.05,-698.1 978,-686 967.91,-665.86 957.74,-642.51 950.31,-624.79"/>
 <polygon fill="black" stroke="black" points="953.61,-623.6 946.54,-615.7 947.14,-626.28 953.61,-623.6"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158">
 <text xml:space="preserve" text-anchor="start" x="978" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -188,7 +188,7 @@
 <title>exposure_vector/4</title>
 <polygon fill="cornsilk" stroke="black" points="1122.51,-542 983.49,-542 983.49,-506 1122.51,-506 1122.51,-542"/>
 <text xml:space="preserve" text-anchor="start" x="991.49" y="-526.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L220">
+<g id="a_node26_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="996.89" y="-525.71" font-family="monospace" font-size="11.00">exposure_vector/4</text>
 </a>
 </g>
@@ -200,12 +200,12 @@
 <!-- selection_exposures/4&#45;&gt;exposure_vector/4 -->
 <g id="edge14" class="edge">
 <title>selection_exposures/4&#45;&gt;exposure_vector/4</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="calls">
 <path fill="none" stroke="black" d="M1007.7,-721.75C1008.11,-702.9 1010.99,-672.4 1024,-650 1036.51,-628.44 1056.45,-636.58 1067,-614 1075.95,-594.84 1071.54,-571.1 1065.39,-552.96"/>
 <polygon fill="black" stroke="black" points="1068.67,-551.75 1061.87,-543.63 1062.13,-554.22 1068.67,-551.75"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158">
 <text xml:space="preserve" text-anchor="start" x="1024" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -213,12 +213,12 @@
 <!-- selection_exposures/4&#45;&gt;avltree::new/1 -->
 <g id="edge37" class="edge">
 <title>selection_exposures/4&#45;&gt;avltree::new/1</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="calls">
 <path fill="none" stroke="black" d="M1024.38,-721.92C1033.76,-711.81 1045.51,-698.56 1055,-686 1066.44,-670.85 1064.76,-663.61 1078,-650 1088.82,-638.87 1102.32,-628.71 1115.04,-620.33"/>
 <polygon fill="black" stroke="black" points="1116.72,-623.42 1123.28,-615.1 1112.96,-617.51 1116.72,-623.42"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L158">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L158">
 <text xml:space="preserve" text-anchor="start" x="1078" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -229,7 +229,7 @@
 <g id="a_node4"><a xlink:title="Normalizes raw strength values to sum to one while tracking the maximum absolute change from the current strengths.">
 <polygon fill="yellow" stroke="black" points="1235.71,-992 1070.29,-992 1070.29,-956 1235.71,-956 1235.71,-992"/>
 <text xml:space="preserve" text-anchor="start" x="1078.29" y="-976.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L61">
+<g id="a_node4_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="1083.69" y="-975.71" font-family="monospace" font-size="11.00">normalize_strengths/6</text>
 </a>
 </g>
@@ -245,7 +245,7 @@
 <title>ordered_tie_blocks/3</title>
 <polygon fill="cornsilk" stroke="black" points="895.41,-758 736.59,-758 736.59,-722 895.41,-722 895.41,-758"/>
 <text xml:space="preserve" text-anchor="start" x="744.59" y="-742.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L89" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L89">
+<g id="a_node6_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L89" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L89">
 <text xml:space="preserve" text-anchor="start" x="749.99" y="-741.71" font-family="monospace" font-size="11.00">ordered_tie_blocks/3</text>
 </a>
 </g>
@@ -257,12 +257,12 @@
 <!-- preprocess_groups/13&#45;&gt;ordered_tie_blocks/3 -->
 <g id="edge3" class="edge">
 <title>preprocess_groups/13&#45;&gt;ordered_tie_blocks/3</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M604.82,-838.53C648.45,-818.38 720.29,-785.2 767.88,-763.23"/>
 <polygon fill="black" stroke="black" points="769.25,-766.45 776.86,-759.08 766.31,-760.09 769.25,-766.45"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="698.97" y="-796.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -272,7 +272,7 @@
 <title>tie_block_indices/3</title>
 <polygon fill="cornsilk" stroke="black" points="718.11,-758 565.89,-758 565.89,-722 718.11,-722 718.11,-758"/>
 <text xml:space="preserve" text-anchor="start" x="573.89" y="-742.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L93" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L93">
+<g id="a_node7_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L93" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L93">
 <text xml:space="preserve" text-anchor="start" x="579.29" y="-741.71" font-family="monospace" font-size="11.00">tie_block_indices/3</text>
 </a>
 </g>
@@ -284,12 +284,12 @@
 <!-- preprocess_groups/13&#45;&gt;tie_block_indices/3 -->
 <g id="edge4" class="edge">
 <title>preprocess_groups/13&#45;&gt;tie_block_indices/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M578.39,-838.53C590.69,-819.68 610.42,-789.43 624.64,-767.61"/>
 <polygon fill="black" stroke="black" points="627.39,-769.81 629.92,-759.52 621.53,-765.99 627.39,-769.81"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="606.75" y="-796.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -299,7 +299,7 @@
 <title>blocks_indices/2</title>
 <polygon fill="cornsilk" stroke="black" points="164.21,-758 31.79,-758 31.79,-722 164.21,-722 164.21,-758"/>
 <text xml:space="preserve" text-anchor="start" x="39.79" y="-742.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L103" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L103">
+<g id="a_node9_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L103" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L103">
 <text xml:space="preserve" text-anchor="start" x="45.19" y="-741.71" font-family="monospace" font-size="11.00">blocks_indices/2</text>
 </a>
 </g>
@@ -311,12 +311,12 @@
 <!-- preprocess_groups/13&#45;&gt;blocks_indices/2 -->
 <g id="edge5" class="edge">
 <title>preprocess_groups/13&#45;&gt;blocks_indices/2</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M495.77,-838.53C409.51,-817.38 264.75,-781.89 175.69,-760.05"/>
 <polygon fill="black" stroke="black" points="176.59,-756.67 166.05,-757.69 174.93,-763.47 176.59,-756.67"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="346.56" y="-796.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -326,7 +326,7 @@
 <title>group_steps/10</title>
 <polygon fill="cornsilk" stroke="black" points="304.61,-758 185.39,-758 185.39,-722 304.61,-722 304.61,-758"/>
 <text xml:space="preserve" text-anchor="start" x="193.39" y="-742.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L108">
+<g id="a_node10_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="198.79" y="-741.71" font-family="monospace" font-size="11.00">group_steps/10</text>
 </a>
 </g>
@@ -338,12 +338,12 @@
 <!-- preprocess_groups/13&#45;&gt;group_steps/10 -->
 <g id="edge6" class="edge">
 <title>preprocess_groups/13&#45;&gt;group_steps/10</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M518.1,-838.53C460.84,-818.08 366.02,-784.22 304.54,-762.26"/>
 <polygon fill="black" stroke="black" points="305.86,-759.02 295.26,-758.95 303.5,-765.61 305.86,-759.02"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="415.65" y="-796.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -362,12 +362,12 @@
 <!-- preprocess_groups/13&#45;&gt;::grouped_dataset_tie_blocks/4 -->
 <g id="edge25" class="edge">
 <title>preprocess_groups/13&#45;&gt;::grouped_dataset_tie_blocks/4</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="calls">
 <path fill="none" stroke="black" d="M546.95,-838.53C524.63,-819.09 488.38,-787.51 463.21,-765.57"/>
 <polygon fill="black" stroke="black" points="465.78,-763.18 455.95,-759.25 461.19,-768.46 465.78,-763.18"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L81">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="504.96" y="-796.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -389,12 +389,12 @@
 <!-- ordered_tie_blocks/3&#45;&gt;list::reverse/2 -->
 <g id="edge27" class="edge">
 <title>ordered_tie_blocks/3&#45;&gt;list::reverse/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L89" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L89" xlink:title="calls">
 <path fill="none" stroke="black" d="M806.56,-721.59C793.32,-697.18 769.14,-652.58 753.58,-623.89"/>
 <polygon fill="black" stroke="black" points="756.84,-622.56 749,-615.44 750.69,-625.9 756.84,-622.56"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L89" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L89">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L89" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L89">
 <text xml:space="preserve" text-anchor="start" x="786.66" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -404,7 +404,7 @@
 <title>block_indices/3</title>
 <polygon fill="cornsilk" stroke="black" points="693.91,-398 568.09,-398 568.09,-362 693.91,-362 693.91,-398"/>
 <text xml:space="preserve" text-anchor="start" x="576.09" y="-382.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L98">
+<g id="a_node8_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L98">
 <text xml:space="preserve" text-anchor="start" x="581.49" y="-381.71" font-family="monospace" font-size="11.00">block_indices/3</text>
 </a>
 </g>
@@ -416,12 +416,12 @@
 <!-- tie_block_indices/3&#45;&gt;block_indices/3 -->
 <g id="edge7" class="edge">
 <title>tie_block_indices/3&#45;&gt;block_indices/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L94" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L94" xlink:title="calls">
 <path fill="none" stroke="black" d="M641.47,-721.73C639.71,-664.43 634.05,-480.18 631.87,-409.22"/>
 <polygon fill="black" stroke="black" points="635.38,-409.49 631.57,-399.61 628.38,-409.71 635.38,-409.49"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L94">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L94">
 <text xml:space="preserve" text-anchor="start" x="638.13" y="-593.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -443,12 +443,12 @@
 <!-- block_indices/3&#45;&gt;avltree::lookup/3 -->
 <g id="edge28" class="edge">
 <title>block_indices/3&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L99" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L99" xlink:title="calls">
 <path fill="none" stroke="black" d="M652.27,-361.7C662.11,-352.31 672.76,-339.8 678,-326 683.68,-311.04 682.45,-305.37 678,-290 670.23,-263.2 652.71,-236.7 638.26,-218.02"/>
 <polygon fill="black" stroke="black" points="641.19,-216.08 632.21,-210.45 635.72,-220.45 641.19,-216.08"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L99">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L99">
 <text xml:space="preserve" text-anchor="start" x="681.81" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -470,12 +470,12 @@
 <!-- blocks_indices/2&#45;&gt;list::append/3 -->
 <g id="edge29" class="edge">
 <title>blocks_indices/2&#45;&gt;list::append/3</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L104" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L104" xlink:title="calls">
 <path fill="none" stroke="black" d="M95.55,-721.59C92.17,-697.61 86.05,-654.14 82,-625.42"/>
 <polygon fill="black" stroke="black" points="85.48,-625.02 80.62,-615.61 78.55,-626 85.48,-625.02"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L104">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="90.38" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -485,7 +485,7 @@
 <title>increment_selection_counts/3</title>
 <polygon fill="cornsilk" stroke="black" points="624.82,-542 413.18,-542 413.18,-506 624.82,-506 624.82,-542"/>
 <text xml:space="preserve" text-anchor="start" x="421.18" y="-526.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L117">
+<g id="a_node11_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L117">
 <text xml:space="preserve" text-anchor="start" x="426.58" y="-525.71" font-family="monospace" font-size="11.00">increment_selection_counts/3</text>
 </a>
 </g>
@@ -497,12 +497,12 @@
 <!-- group_steps/10&#45;&gt;increment_selection_counts/3 -->
 <g id="edge8" class="edge">
 <title>group_steps/10&#45;&gt;increment_selection_counts/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M305.01,-722.91C349.81,-710.7 407.08,-694.58 430,-686 500.76,-659.51 543.44,-677.74 584,-614 592.59,-600.5 590.86,-592.45 584,-578 578.64,-566.72 569.58,-557.05 559.9,-549.18"/>
 <polygon fill="black" stroke="black" points="562.24,-546.56 552.13,-543.37 558.04,-552.16 562.24,-546.56"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="549.98" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -512,7 +512,7 @@
 <title>add_directed_edges/6</title>
 <polygon fill="cornsilk" stroke="black" points="575.41,-614 416.59,-614 416.59,-578 575.41,-578 575.41,-614"/>
 <text xml:space="preserve" text-anchor="start" x="424.59" y="-598.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L122">
+<g id="a_node12_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L122">
 <text xml:space="preserve" text-anchor="start" x="429.99" y="-597.71" font-family="monospace" font-size="11.00">add_directed_edges/6</text>
 </a>
 </g>
@@ -524,12 +524,12 @@
 <!-- group_steps/10&#45;&gt;add_directed_edges/6 -->
 <g id="edge9" class="edge">
 <title>group_steps/10&#45;&gt;add_directed_edges/6</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M275.92,-721.59C294.26,-711.26 317.96,-697.89 339,-686 378.62,-663.6 423.84,-637.96 455.53,-619.97"/>
 <polygon fill="black" stroke="black" points="457.04,-623.14 464.01,-615.16 453.59,-617.05 457.04,-623.14"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="399.44" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -551,12 +551,12 @@
 <!-- group_steps/10&#45;&gt;list::length/2 -->
 <g id="edge30" class="edge">
 <title>group_steps/10&#45;&gt;list::length/2</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M241.32,-721.59C236.23,-697.5 226.99,-653.75 220.92,-625.03"/>
 <polygon fill="black" stroke="black" points="224.42,-624.65 218.93,-615.59 217.57,-626.1 224.42,-624.65"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="233.57" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -578,12 +578,12 @@
 <!-- group_steps/10&#45;&gt;list::drop/3 -->
 <g id="edge31" class="edge">
 <title>group_steps/10&#45;&gt;list::drop/3</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M257.38,-721.59C274.9,-696.97 307.02,-651.8 327.41,-623.14"/>
 <polygon fill="black" stroke="black" points="330.01,-625.52 332.95,-615.34 324.3,-621.46 330.01,-625.52"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L110">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="307.52" y="-665.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -593,7 +593,7 @@
 <title>update_weight_dictionary/4</title>
 <polygon fill="cornsilk" stroke="black" points="669.21,-326 470.79,-326 470.79,-290 669.21,-290 669.21,-326"/>
 <text xml:space="preserve" text-anchor="start" x="478.79" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L140">
+<g id="a_node15_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L140">
 <text xml:space="preserve" text-anchor="start" x="484.19" y="-309.71" font-family="monospace" font-size="11.00">update_weight_dictionary/4</text>
 </a>
 </g>
@@ -605,12 +605,12 @@
 <!-- increment_selection_counts/3&#45;&gt;update_weight_dictionary/4 -->
 <g id="edge10" class="edge">
 <title>increment_selection_counts/3&#45;&gt;update_weight_dictionary/4</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L118" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M523.09,-505.85C531.85,-469.07 552.53,-382.29 563.27,-337.24"/>
 <polygon fill="black" stroke="black" points="566.63,-338.24 565.54,-327.7 559.82,-336.62 566.63,-338.24"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L118">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="540.15" y="-449.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -620,7 +620,7 @@
 <title>add_directed_neighbors/6</title>
 <polygon fill="cornsilk" stroke="black" points="452.61,-470 267.39,-470 267.39,-434 452.61,-434 452.61,-470"/>
 <text xml:space="preserve" text-anchor="start" x="275.39" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L127" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L127">
+<g id="a_node13_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L127" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L127">
 <text xml:space="preserve" text-anchor="start" x="280.79" y="-453.71" font-family="monospace" font-size="11.00">add_directed_neighbors/6</text>
 </a>
 </g>
@@ -632,12 +632,12 @@
 <!-- add_directed_edges/6&#45;&gt;add_directed_neighbors/6 -->
 <g id="edge11" class="edge">
 <title>add_directed_edges/6&#45;&gt;add_directed_neighbors/6</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L123" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L123" xlink:title="calls">
 <path fill="none" stroke="black" d="M427.66,-577.56C408.72,-569.61 389.85,-558.22 377,-542 363.55,-525.03 359.65,-500.58 358.91,-481.6"/>
 <polygon fill="black" stroke="black" points="362.42,-481.81 358.83,-471.84 355.42,-481.87 362.42,-481.81"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L123">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="377" y="-521.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -647,7 +647,7 @@
 <title>update_neighbor_dictionary/4</title>
 <polygon fill="cornsilk" stroke="black" points="452.82,-326 241.18,-326 241.18,-290 452.82,-290 452.82,-326"/>
 <text xml:space="preserve" text-anchor="start" x="249.18" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L133">
+<g id="a_node14_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="254.58" y="-309.71" font-family="monospace" font-size="11.00">update_neighbor_dictionary/4</text>
 </a>
 </g>
@@ -659,12 +659,12 @@
 <!-- add_directed_neighbors/6&#45;&gt;update_neighbor_dictionary/4 -->
 <g id="edge12" class="edge">
 <title>add_directed_neighbors/6&#45;&gt;update_neighbor_dictionary/4</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L128" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L128" xlink:title="calls">
 <path fill="none" stroke="black" d="M358.41,-433.59C356.21,-409.61 352.23,-366.14 349.6,-337.42"/>
 <polygon fill="black" stroke="black" points="353.1,-337.26 348.7,-327.62 346.13,-337.9 353.1,-337.26"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L128">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L128">
 <text xml:space="preserve" text-anchor="start" x="355.05" y="-377.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -672,12 +672,12 @@
 <!-- update_neighbor_dictionary/4&#45;&gt;avltree::lookup/3 -->
 <g id="edge32" class="edge">
 <title>update_neighbor_dictionary/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="calls">
 <path fill="none" stroke="black" d="M373.72,-289.62C395.1,-276.22 426.17,-257.86 455,-245 482.87,-232.56 514.59,-221.5 542.47,-212.75"/>
 <polygon fill="black" stroke="black" points="543.38,-216.13 551.9,-209.83 541.31,-209.44 543.38,-216.13"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L133">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="455" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -699,12 +699,12 @@
 <!-- update_neighbor_dictionary/4&#45;&gt;avltree::insert/4 -->
 <g id="edge33" class="edge">
 <title>update_neighbor_dictionary/4&#45;&gt;avltree::insert/4</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="calls">
 <path fill="none" stroke="black" d="M356.87,-289.53C367.43,-270.85 384.32,-240.97 396.62,-219.2"/>
 <polygon fill="black" stroke="black" points="399.63,-221 401.5,-210.57 393.54,-217.55 399.63,-221"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L133">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="381.45" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -712,12 +712,12 @@
 <!-- update_weight_dictionary/4&#45;&gt;avltree::lookup/3 -->
 <g id="edge34" class="edge">
 <title>update_weight_dictionary/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="calls">
 <path fill="none" stroke="black" d="M576.99,-289.53C584.39,-271.02 596.19,-241.52 604.88,-219.8"/>
 <polygon fill="black" stroke="black" points="608.07,-221.24 608.54,-210.66 601.57,-218.64 608.07,-221.24"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L140">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L140">
 <text xml:space="preserve" text-anchor="start" x="594.38" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -725,12 +725,12 @@
 <!-- update_weight_dictionary/4&#45;&gt;avltree::insert/4 -->
 <g id="edge35" class="edge">
 <title>update_weight_dictionary/4&#45;&gt;avltree::insert/4</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="calls">
 <path fill="none" stroke="black" d="M546,-289.53C519.13,-269.97 475.39,-238.14 445.24,-216.19"/>
 <polygon fill="black" stroke="black" points="447.33,-213.39 437.19,-210.33 443.21,-219.05 447.33,-213.39"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L140">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L140">
 <text xml:space="preserve" text-anchor="start" x="495.74" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -738,12 +738,12 @@
 <!-- count_vector/4&#45;&gt;avltree::lookup/3 -->
 <g id="edge36" class="edge">
 <title>count_vector/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L150" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M1198.41,-649.64C1208.59,-640.31 1219.56,-627.89 1225,-614 1230.83,-599.1 1227.26,-593.84 1225,-578 1210.14,-474 1211.01,-427.65 1129,-362 1098.56,-337.63 1079.44,-350.37 1049,-326 1033.39,-313.5 1038.38,-301.48 1022,-290 902.38,-206.17 844.44,-237.85 697.01,-209.33"/>
 <polygon fill="black" stroke="black" points="697.75,-205.9 687.26,-207.37 696.37,-212.77 697.75,-205.9"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L150">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="1206.52" y="-449.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -753,7 +753,7 @@
 <title>remaining_pairs/3</title>
 <polygon fill="cornsilk" stroke="black" points="837.51,-398 698.49,-398 698.49,-362 837.51,-362 837.51,-398"/>
 <text xml:space="preserve" text-anchor="start" x="706.49" y="-382.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L171">
+<g id="a_node18_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="711.89" y="-381.71" font-family="monospace" font-size="11.00">remaining_pairs/3</text>
 </a>
 </g>
@@ -765,12 +765,12 @@
 <!-- accumulate_selection_exposures/4&#45;&gt;remaining_pairs/3 -->
 <g id="edge15" class="edge">
 <title>accumulate_selection_exposures/4&#45;&gt;remaining_pairs/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M859.92,-577.58C804.63,-560.6 735.59,-528.47 706,-470 698.77,-455.72 699.3,-448.53 706,-434 711.12,-422.89 719.84,-413.24 729.16,-405.33"/>
 <polygon fill="black" stroke="black" points="731.25,-408.14 736.98,-399.23 726.94,-402.63 731.25,-408.14"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="775.4" y="-521.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -780,7 +780,7 @@
 <title>pair_values/2</title>
 <polygon fill="cornsilk" stroke="black" points="827.31,-470 714.69,-470 714.69,-434 827.31,-434 827.31,-470"/>
 <text xml:space="preserve" text-anchor="start" x="722.69" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L176">
+<g id="a_node19_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L176">
 <text xml:space="preserve" text-anchor="start" x="728.09" y="-453.71" font-family="monospace" font-size="11.00">pair_values/2</text>
 </a>
 </g>
@@ -792,12 +792,12 @@
 <!-- accumulate_selection_exposures/4&#45;&gt;pair_values/2 -->
 <g id="edge16" class="edge">
 <title>accumulate_selection_exposures/4&#45;&gt;pair_values/2</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M918.4,-577.59C888.72,-552.5 833.8,-506.08 800.02,-477.53"/>
 <polygon fill="black" stroke="black" points="802.56,-475.09 792.66,-471.31 798.04,-480.44 802.56,-475.09"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="874.99" y="-521.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -807,7 +807,7 @@
 <title>selection_exposures/6</title>
 <polygon fill="cornsilk" stroke="black" points="1010.71,-470 845.29,-470 845.29,-434 1010.71,-434 1010.71,-470"/>
 <text xml:space="preserve" text-anchor="start" x="853.29" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L180" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L180">
+<g id="a_node20_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L180" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L180">
 <text xml:space="preserve" text-anchor="start" x="858.69" y="-453.71" font-family="monospace" font-size="11.00">selection_exposures/6</text>
 </a>
 </g>
@@ -819,12 +819,12 @@
 <!-- accumulate_selection_exposures/4&#45;&gt;selection_exposures/6 -->
 <g id="edge18" class="edge">
 <title>accumulate_selection_exposures/4&#45;&gt;selection_exposures/6</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M937.65,-577.59C935.79,-553.61 932.43,-510.14 930.2,-481.42"/>
 <polygon fill="black" stroke="black" points="933.7,-481.32 929.44,-471.62 926.73,-481.86 933.7,-481.32"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="934.81" y="-521.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -834,7 +834,7 @@
 <title>tie_block_denominator/3</title>
 <polygon fill="cornsilk" stroke="black" points="1236.31,-326 1057.69,-326 1057.69,-290 1236.31,-290 1236.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1065.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L197">
+<g id="a_node22_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L197">
 <text xml:space="preserve" text-anchor="start" x="1071.09" y="-309.71" font-family="monospace" font-size="11.00">tie_block_denominator/3</text>
 </a>
 </g>
@@ -846,12 +846,12 @@
 <!-- accumulate_selection_exposures/4&#45;&gt;tie_block_denominator/3 -->
 <g id="edge17" class="edge">
 <title>accumulate_selection_exposures/4&#45;&gt;tie_block_denominator/3</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1043.42,-577.52C1082.26,-568.79 1119.88,-556.88 1132,-542 1156.87,-511.47 1152.63,-393.06 1149.14,-337.75"/>
 <polygon fill="black" stroke="black" points="1152.64,-337.61 1148.48,-327.87 1145.65,-338.08 1152.64,-337.61"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L164">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1151.62" y="-449.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -859,12 +859,12 @@
 <!-- remaining_pairs/3&#45;&gt;avltree::lookup/3 -->
 <g id="edge38" class="edge">
 <title>remaining_pairs/3&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L172" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M758.75,-361.51C748.6,-342.98 731.31,-313.26 713,-290 691.88,-263.17 664.19,-235.82 643.8,-216.85"/>
 <polygon fill="black" stroke="black" points="646.39,-214.48 636.66,-210.29 641.65,-219.64 646.39,-214.48"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L172">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="737.56" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -872,12 +872,12 @@
 <!-- selection_exposures/6&#45;&gt;update_weight_dictionary/4 -->
 <g id="edge21" class="edge">
 <title>selection_exposures/6&#45;&gt;update_weight_dictionary/4</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M917.45,-433.86C903.84,-413.31 878.17,-379.46 847,-362 832.1,-353.65 751.15,-338.66 680.58,-326.74"/>
 <polygon fill="black" stroke="black" points="681.29,-323.31 670.84,-325.11 680.13,-330.22 681.29,-323.31"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="889.45" y="-377.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -887,7 +887,7 @@
 <title>other_pair_values/3</title>
 <polygon fill="cornsilk" stroke="black" points="1000.11,-326 847.89,-326 847.89,-290 1000.11,-290 1000.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="855.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L189">
+<g id="a_node21_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="861.29" y="-309.71" font-family="monospace" font-size="11.00">other_pair_values/3</text>
 </a>
 </g>
@@ -899,12 +899,12 @@
 <!-- selection_exposures/6&#45;&gt;other_pair_values/3 -->
 <g id="edge19" class="edge">
 <title>selection_exposures/6&#45;&gt;other_pair_values/3</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M927.51,-433.59C926.83,-409.61 925.61,-366.14 924.8,-337.42"/>
 <polygon fill="black" stroke="black" points="928.3,-337.52 924.52,-327.62 921.31,-337.72 928.3,-337.52"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="926.48" y="-377.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -912,12 +912,12 @@
 <!-- selection_exposures/6&#45;&gt;tie_block_denominator/3 -->
 <g id="edge20" class="edge">
 <title>selection_exposures/6&#45;&gt;tie_block_denominator/3</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M982.13,-433.52C1005.55,-424.69 1032.65,-412.71 1055,-398 1081.88,-380.31 1107.79,-354.15 1125.23,-334.77"/>
 <polygon fill="black" stroke="black" points="1127.62,-337.34 1131.61,-327.53 1122.37,-332.71 1127.62,-337.34"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L181">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="1098.33" y="-377.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -927,7 +927,7 @@
 <title>zero_coefficients/2</title>
 <polygon fill="cornsilk" stroke="black" points="1236.11,-209 1083.89,-209 1083.89,-173 1236.11,-173 1236.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1091.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L204">
+<g id="a_node23_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L204" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L204">
 <text xml:space="preserve" text-anchor="start" x="1097.29" y="-192.71" font-family="monospace" font-size="11.00">zero_coefficients/2</text>
 </a>
 </g>
@@ -939,12 +939,12 @@
 <!-- tie_block_denominator/3&#45;&gt;zero_coefficients/2 -->
 <g id="edge22" class="edge">
 <title>tie_block_denominator/3&#45;&gt;zero_coefficients/2</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="calls">
 <path fill="none" stroke="black" d="M1148.97,-289.53C1151.05,-271.19 1154.34,-242.06 1156.79,-220.4"/>
 <polygon fill="black" stroke="black" points="1160.23,-221.09 1157.88,-210.76 1153.28,-220.3 1160.23,-221.09"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199">
 <text xml:space="preserve" text-anchor="start" x="1153.89" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -954,7 +954,7 @@
 <title>update_elementary_coefficients/3</title>
 <polygon fill="cornsilk" stroke="black" points="942.02,-209 703.98,-209 703.98,-173 942.02,-173 942.02,-209"/>
 <text xml:space="preserve" text-anchor="start" x="711.98" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L210">
+<g id="a_node24_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="717.38" y="-192.71" font-family="monospace" font-size="11.00">update_elementary_coefficients/3</text>
 </a>
 </g>
@@ -966,12 +966,12 @@
 <!-- tie_block_denominator/3&#45;&gt;update_elementary_coefficients/3 -->
 <g id="edge23" class="edge">
 <title>tie_block_denominator/3&#45;&gt;update_elementary_coefficients/3</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="calls">
 <path fill="none" stroke="black" d="M1119.65,-289.78C1093.8,-273.73 1056.72,-251.35 1041,-245 1006.47,-231.05 967.33,-220.13 931.83,-211.92"/>
 <polygon fill="black" stroke="black" points="932.94,-208.58 922.42,-209.79 931.4,-215.41 932.94,-208.58"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199">
 <text xml:space="preserve" text-anchor="start" x="1056.84" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -993,12 +993,12 @@
 <!-- tie_block_denominator/3&#45;&gt;list::nth0/3 -->
 <g id="edge39" class="edge">
 <title>tie_block_denominator/3&#45;&gt;list::nth0/3</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="calls">
 <path fill="none" stroke="black" d="M1133.27,-289.66C1122.5,-276.62 1106.75,-258.72 1091,-245 1078.9,-234.46 1064.63,-224.22 1051.63,-215.6"/>
 <polygon fill="black" stroke="black" points="1053.55,-212.68 1043.26,-210.17 1049.74,-218.55 1053.55,-212.68"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L199">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L199">
 <text xml:space="preserve" text-anchor="start" x="1099.37" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1008,7 +1008,7 @@
 <title>update_coefficients/4</title>
 <polygon fill="cornsilk" stroke="black" points="905.71,-92 740.29,-92 740.29,-56 905.71,-56 905.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="748.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L215">
+<g id="a_node25_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L215">
 <text xml:space="preserve" text-anchor="start" x="753.69" y="-75.71" font-family="monospace" font-size="11.00">update_coefficients/4</text>
 </a>
 </g>
@@ -1020,12 +1020,12 @@
 <!-- update_elementary_coefficients/3&#45;&gt;update_coefficients/4 -->
 <g id="edge24" class="edge">
 <title>update_elementary_coefficients/3&#45;&gt;update_coefficients/4</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L211" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L211" xlink:title="calls">
 <path fill="none" stroke="black" d="M823,-172.53C823,-154.28 823,-125.33 823,-103.7"/>
 <polygon fill="black" stroke="black" points="826.5,-103.77 823,-93.77 819.5,-103.77 826.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L211" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L211">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L211" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L211">
 <text xml:space="preserve" text-anchor="start" x="823" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1033,12 +1033,12 @@
 <!-- exposure_vector/4&#45;&gt;avltree::lookup/3 -->
 <g id="edge40" class="edge">
 <title>exposure_vector/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L221" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L221" xlink:title="calls">
 <path fill="none" stroke="black" d="M1048.47,-505.71C1042.29,-481.69 1031.17,-436.77 1024,-398 1015.18,-350.35 1041.4,-326.04 1009,-290 998.42,-278.23 808.41,-234.56 696.54,-209.67"/>
 <polygon fill="black" stroke="black" points="697.63,-206.33 687.11,-207.58 696.11,-213.16 697.63,-206.33"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L221" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/ranking_protocols/plackett_luce_common.lgt#L221">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L221" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/ranking_protocols/plackett_luce_common.lgt#L221">
 <text xml:space="preserve" text-anchor="start" x="1024" y="-377.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

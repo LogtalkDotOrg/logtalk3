@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 1357,-140 1357,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol rdf_store_backend_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 12:54</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 16:03</text>
 <g id="clust1" class="cluster">
 <title>cluster_rdf_store_backend_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="rdf_store_backend_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1333,-46 1333,-46 1339,-46 1345,-52 1345,-58 1345,-58 1345,-116 1345,-116 1345,-122 1339,-128 1333,-128 1333,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">rdf_store_backend_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Inserts a quad that is not in the store.">
 <polygon fill="yellow" stroke="black" points="137.61,-92 18.39,-92 18.39,-56 137.61,-56 137.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.79" y="-75.71" font-family="monospace" font-size="11.00">store_insert/4</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Deletes a quad that is in the store.">
 <polygon fill="yellow" stroke="black" points="274.61,-92 155.39,-92 155.39,-56 274.61,-56 274.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="163.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L39">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L39">
 <text xml:space="preserve" text-anchor="start" x="168.79" y="-75.71" font-family="monospace" font-size="11.00">store_delete/4</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Enumerates, by backtracking, the quads in the store that unify with a quad pattern where any position can be unbound (including partially instantiated terms). The positions are not necessarily valid terms and must not raise errors. The storage should select the best index from the bound positions. An unbound graph position ranges over the default graph and the named graphs. The logical update view must be preserved.">
 <polygon fill="yellow" stroke="black" points="411.61,-92 292.39,-92 292.39,-56 411.61,-56 411.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="300.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L46">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="305.79" y="-75.71" font-family="monospace" font-size="11.00">store_lookup/4</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Returns the number of quads in the store. Should take constant time.">
 <polygon fill="yellow" stroke="black" points="542.31,-92 429.69,-92 429.69,-56 542.31,-56 542.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="437.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L53">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L53">
 <text xml:space="preserve" text-anchor="start" x="443.09" y="-75.71" font-family="monospace" font-size="11.00">store_count/1</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Records a named graph (an IRI or blank node term) that is not yet recorded. A named graph is recorded when it is explicitly added or when a quad is added to it, and remains recorded until it is explicitly removed.">
 <polygon fill="yellow" stroke="black" points="719.41,-92 560.59,-92 560.59,-56 719.41,-56 719.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="568.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L60">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="573.99" y="-75.71" font-family="monospace" font-size="11.00">store_insert_graph/1</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Forgets a recorded named graph.">
 <polygon fill="yellow" stroke="black" points="896.41,-92 737.59,-92 737.59,-56 896.41,-56 896.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="745.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L67">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L67">
 <text xml:space="preserve" text-anchor="start" x="750.99" y="-75.71" font-family="monospace" font-size="11.00">store_delete_graph/1</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Enumerates, by backtracking, the recorded named graphs. When the argument is bound, it must be efficient and succeed at most once.">
 <polygon fill="yellow" stroke="black" points="1027.31,-92 914.69,-92 914.69,-56 1027.31,-56 1027.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="922.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L74">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="928.09" y="-75.71" font-family="monospace" font-size="11.00">store_graph/1</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="True iff a blank node label occurs in a stored quad (as subject, object, graph name, or inside a triple term) or as a recorded graph name. May also succeed when the label does not occur (blank nodes are then renamed unnecessarily) but must not fail when it does.">
 <polygon fill="yellow" stroke="black" points="1204.41,-92 1045.59,-92 1045.59,-56 1204.41,-56 1204.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1053.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L81">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="1058.99" y="-75.71" font-family="monospace" font-size="11.00">store_bnode_in_use/1</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Removes all quads and all recorded named graphs.">
 <polygon fill="yellow" stroke="black" points="1335.31,-92 1222.69,-92 1222.69,-56 1335.31,-56 1335.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1230.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/rdf_protocols/rdf_store_backend_protocol.lgt#L88">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_store_backend_protocol.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="1236.09" y="-75.71" font-family="monospace" font-size="11.00">store_clear/0</text>
 </a>
 </g>
