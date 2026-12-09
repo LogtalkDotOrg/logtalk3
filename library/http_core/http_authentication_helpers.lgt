@@ -23,9 +23,9 @@
 	extends(http_text_helpers)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-09-01,
+		date is 2026-12-09,
 		comment is 'Internal shared helpers for HTTP authentication scheme and parameter syntax.'
 	]).
 
@@ -42,7 +42,10 @@
 	:- mode(parse_authentication_parameters(+nonvar, +list(integer), -list(pair)), one_or_error).
 	:- info(parse_authentication_parameters/3, [
 		comment is 'Parses comma-separated authentication parameters, using the given domain-error term for invalid syntax and duplicate names.',
-		argnames is ['ErrorDomain', 'Codes', 'Pairs']
+		argnames is ['ErrorDomain', 'Codes', 'Pairs'],
+		exceptions is [
+			'Duplicated name in authentication parameters' - domain_error('ErrorDomain', duplicate('Name'))
+		]
 	]).
 
 	:- protected(authentication_token_codes/1).

@@ -14,8 +14,8 @@ Internal shared helpers for HTTP authentication scheme and parameter syntax.
 |    ``logtalk_load(http_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-09-01
+| **Version:** 1:0:1
+| **Date:** 2026-12-09
 
 | **Compilation flags:**
 |    ``static``
@@ -78,6 +78,10 @@ Parses comma-separated authentication parameters, using the given domain-error t
 |    ``parse_authentication_parameters(ErrorDomain,Codes,Pairs)``
 | **Mode and number of proofs:**
 |    ``parse_authentication_parameters(+nonvar,+list(integer),-list(pair))`` - ``one_or_error``
+
+| **Exceptions:**
+|    Duplicated name in authentication parameters:
+|        ``domain_error(ErrorDomain,duplicate(Name))``
 
 
 ------------
