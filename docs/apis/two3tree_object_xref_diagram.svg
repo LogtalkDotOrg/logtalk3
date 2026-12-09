@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-842 2360,-842 2360,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object two3tree</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 16:02</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 20:01</text>
 <g id="clust1" class="cluster">
 <title>cluster_two3tree_object</title>
 <g id="a_clust1"><a xlink:title="two3tree">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2336,-46 2336,-46 2342,-46 2348,-52 2348,-58 2348,-58 2348,-818 2348,-818 2348,-824 2342,-830 2336,-830 2336,-830 20,-830 20,-830 14,-830 8,-824 8,-818 8,-818 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-814.46" font-family="monospace" font-size="10.00" fill="dimgray">two3tree</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Computes the union of two dictionaries. If a key appears in both, the value from the larger dictionary is kept.">
 <polygon fill="springgreen" stroke="black" points="863.5,-794 790.5,-794 790.5,-758 863.5,-758 863.5,-794"/>
 <text xml:space="preserve" text-anchor="start" x="798.5" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L58">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L58">
 <text xml:space="preserve" text-anchor="start" x="803.9" y="-777.71" font-family="monospace" font-size="11.00">union/3</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Inserts all key&#45;value pairs of the smaller tree into the larger tree to compute the union.">
 <polygon fill="#ff6a6a" stroke="black" points="880.01,-677 773.99,-677 773.99,-641 880.01,-641 880.01,-677"/>
 <text xml:space="preserve" text-anchor="start" x="781.99" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L339" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L339">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L339" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L339">
 <text xml:space="preserve" text-anchor="start" x="787.39" y="-660.71" font-family="monospace" font-size="11.00">union_impl/3</text>
 </a>
 </g>
@@ -61,12 +61,12 @@
 <!-- union/3&#45;&gt;union_impl/3 -->
 <g id="edge3" class="edge">
 <title>union/3&#45;&gt;union_impl/3</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65" xlink:title="calls">
 <path fill="none" stroke="black" d="M827,-757.53C827,-739.28 827,-710.33 827,-688.7"/>
 <polygon fill="black" stroke="black" points="830.5,-688.77 827,-678.77 823.5,-688.77 830.5,-688.77"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65">
 <text xml:space="preserve" text-anchor="start" x="827" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -76,7 +76,7 @@
 <title>intersection/2</title>
 <polygon fill="cornsilk" stroke="black" points="1017.61,-677 898.39,-677 898.39,-641 1017.61,-641 1017.61,-677"/>
 <text xml:space="preserve" text-anchor="start" x="906.39" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node47_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141">
+<g id="a_node47_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141">
 <text xml:space="preserve" text-anchor="start" x="911.79" y="-660.71" font-family="monospace" font-size="11.00">intersection/2</text>
 </a>
 </g>
@@ -88,12 +88,12 @@
 <!-- union/3&#45;&gt;intersection/2 -->
 <g id="edge1" class="edge">
 <title>union/3&#45;&gt;intersection/2</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65" xlink:title="calls">
 <path fill="none" stroke="black" d="M846.9,-757.53C869.05,-738.09 905.02,-706.51 930.01,-684.57"/>
 <polygon fill="black" stroke="black" points="932,-687.48 937.21,-678.25 927.38,-682.22 932,-687.48"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65">
 <text xml:space="preserve" text-anchor="start" x="896.43" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -103,7 +103,7 @@
 <title>size/2</title>
 <polygon fill="cornsilk" stroke="black" points="756.2,-677 689.8,-677 689.8,-641 756.2,-641 756.2,-677"/>
 <text xml:space="preserve" text-anchor="start" x="697.8" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node56_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L197">
+<g id="a_node56_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L197">
 <text xml:space="preserve" text-anchor="start" x="703.2" y="-660.71" font-family="monospace" font-size="11.00">size/2</text>
 </a>
 </g>
@@ -115,12 +115,12 @@
 <!-- union/3&#45;&gt;size/2 -->
 <g id="edge2" class="edge">
 <title>union/3&#45;&gt;size/2</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65" xlink:title="calls">
 <path fill="none" stroke="black" d="M811.2,-757.53C793.92,-738.43 766.06,-707.61 746.27,-685.73"/>
 <polygon fill="black" stroke="black" points="748.92,-683.45 739.62,-678.38 743.73,-688.14 748.92,-683.45"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L65">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L65">
 <text xml:space="preserve" text-anchor="start" x="778.12" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -131,7 +131,7 @@
 <g id="a_node3"><a xlink:title="Inserts a list of key&#45;value pairs into a dictionary one by one.">
 <polygon fill="#ff6a6a" stroke="black" points="682.51,-560 543.49,-560 543.49,-524 682.51,-524 682.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="551.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L350" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L350">
+<g id="a_node3_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L350" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L350">
 <text xml:space="preserve" text-anchor="start" x="556.89" y="-543.71" font-family="monospace" font-size="11.00">union_impl_list/3</text>
 </a>
 </g>
@@ -145,12 +145,12 @@
 <!-- union_impl/3&#45;&gt;union_impl_list/3 -->
 <g id="edge47" class="edge">
 <title>union_impl/3&#45;&gt;union_impl_list/3</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L346" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L346" xlink:title="calls">
 <path fill="none" stroke="black" d="M794.5,-640.53C757.31,-620.55 696.29,-587.76 655.39,-565.78"/>
 <polygon fill="black" stroke="black" points="657.26,-562.81 646.79,-561.16 653.94,-568.97 657.26,-562.81"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L346">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L346">
 <text xml:space="preserve" text-anchor="start" x="726.42" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -160,7 +160,7 @@
 <title>as_list/2</title>
 <polygon fill="cornsilk" stroke="black" points="1145.11,-326 1058.89,-326 1058.89,-290 1145.11,-290 1145.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1066.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node39_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L94">
+<g id="a_node39_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L94">
 <text xml:space="preserve" text-anchor="start" x="1072.3" y="-309.71" font-family="monospace" font-size="11.00">as_list/2</text>
 </a>
 </g>
@@ -172,12 +172,12 @@
 <!-- union_impl/3&#45;&gt;as_list/2 -->
 <g id="edge46" class="edge">
 <title>union_impl/3&#45;&gt;as_list/2</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L346" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L346" xlink:title="calls">
 <path fill="none" stroke="black" d="M822.46,-640.58C814.37,-605.17 801.93,-524.31 843,-479 900.72,-415.32 966.26,-497.15 1033,-443 1046.46,-432.08 1040.47,-422.61 1048,-407 1059.8,-382.53 1074.82,-355.54 1086.03,-336.1"/>
 <polygon fill="black" stroke="black" points="1088.9,-338.12 1090.9,-327.71 1082.85,-334.6 1088.9,-338.12"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L346">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L346" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L346">
 <text xml:space="preserve" text-anchor="start" x="843" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -187,7 +187,7 @@
 <title>insert/4</title>
 <polygon fill="cornsilk" stroke="black" points="635.81,-443 556.19,-443 556.19,-407 635.81,-407 635.81,-443"/>
 <text xml:space="preserve" text-anchor="start" x="564.19" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node46_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130">
+<g id="a_node46_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="569.6" y="-426.71" font-family="monospace" font-size="11.00">insert/4</text>
 </a>
 </g>
@@ -199,12 +199,12 @@
 <!-- union_impl_list/3&#45;&gt;insert/4 -->
 <g id="edge48" class="edge">
 <title>union_impl_list/3&#45;&gt;insert/4</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L358" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L358" xlink:title="calls">
 <path fill="none" stroke="black" d="M610.42,-523.53C607.71,-505.19 603.4,-476.06 600.2,-454.4"/>
 <polygon fill="black" stroke="black" points="603.7,-454.13 598.77,-444.75 596.77,-455.16 603.7,-454.13"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L358" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L358">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L358" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L358">
 <text xml:space="preserve" text-anchor="start" x="605.01" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -215,7 +215,7 @@
 <g id="a_node4"><a xlink:title="Recursively clones a tree, leaving all values unbound and collecting the pairs of the clone.">
 <polygon fill="#ff6a6a" stroke="black" points="291.01,-677 184.99,-677 184.99,-641 291.01,-641 291.01,-677"/>
 <text xml:space="preserve" text-anchor="start" x="192.99" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L362" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L362">
+<g id="a_node4_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L362" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L362">
 <text xml:space="preserve" text-anchor="start" x="198.39" y="-660.71" font-family="monospace" font-size="11.00">clone_impl/3</text>
 </a>
 </g>
@@ -243,12 +243,12 @@
 <!-- clone_impl/3&#45;&gt;list::append/3 -->
 <g id="edge70" class="edge">
 <title>clone_impl/3&#45;&gt;list::append/3</title>
-<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L373" xlink:title="calls">
+<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L373" xlink:title="calls">
 <path fill="none" stroke="black" d="M229.8,-640.53C221.07,-621.94 207.12,-592.24 196.91,-570.5"/>
 <polygon fill="black" stroke="black" points="200.16,-569.19 192.75,-561.62 193.83,-572.16 200.16,-569.19"/>
 </a>
 </g>
-<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L373" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L373">
+<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L373" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L373">
 <text xml:space="preserve" text-anchor="start" x="212.62" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -259,7 +259,7 @@
 <g id="a_node5"><a xlink:title="Recursively clones a tree, returning both the original pairs and the clone pairs.">
 <polygon fill="#ff6a6a" stroke="black" points="167.31,-677 54.69,-677 54.69,-641 167.31,-641 167.31,-677"/>
 <text xml:space="preserve" text-anchor="start" x="62.69" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L389" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L389">
+<g id="a_node5_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L389" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L389">
 <text xml:space="preserve" text-anchor="start" x="68.09" y="-660.71" font-family="monospace" font-size="11.00">clone_impl2/4</text>
 </a>
 </g>
@@ -273,12 +273,12 @@
 <!-- clone_impl2/4&#45;&gt;list::append/3 -->
 <g id="edge71" class="edge">
 <title>clone_impl2/4&#45;&gt;list::append/3</title>
-<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L400" xlink:title="calls">
+<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L400" xlink:title="calls">
 <path fill="none" stroke="black" d="M122.09,-640.53C134,-621.77 153.09,-591.7 166.92,-569.91"/>
 <polygon fill="black" stroke="black" points="169.83,-571.85 172.24,-561.53 163.92,-568.1 169.83,-571.85"/>
 </a>
 </g>
-<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L400" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L400">
+<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L400" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L400">
 <text xml:space="preserve" text-anchor="start" x="149.69" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -289,7 +289,7 @@
 <g id="a_node6"><a xlink:title="After a deletion, if the root has become a 2&#45;node with a single child, replace it by that child; otherwise keep the root.">
 <polygon fill="#ff6a6a" stroke="black" points="2179.31,-326 2000.69,-326 2000.69,-290 2179.31,-290 2179.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="2008.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L420" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L420">
+<g id="a_node6_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L420" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L420">
 <text xml:space="preserve" text-anchor="start" x="2014.09" y="-309.71" font-family="monospace" font-size="11.00">handle_root_underflow/2</text>
 </a>
 </g>
@@ -306,7 +306,7 @@
 <g id="a_node7"><a xlink:title="Recursive deletion that returns the resulting tree and a flag indicating whether an underflow has occurred at the current node.">
 <polygon fill="#ff6a6a" stroke="black" points="1839.31,-326 1726.69,-326 1726.69,-290 1839.31,-290 1839.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1734.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L435" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L435">
+<g id="a_node7_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L435" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L435">
 <text xml:space="preserve" text-anchor="start" x="1740.09" y="-309.71" font-family="monospace" font-size="11.00">delete_impl/5</text>
 </a>
 </g>
@@ -323,7 +323,7 @@
 <g id="a_node8"><a xlink:title="Repairs an underflow after a deletion in the left subtree of a node2.">
 <polygon fill="#ff6a6a" stroke="black" points="1590.21,-209 1391.79,-209 1391.79,-173 1590.21,-173 1590.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1399.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L530" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L530">
+<g id="a_node8_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L530" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L530">
 <text xml:space="preserve" text-anchor="start" x="1405.19" y="-192.71" font-family="monospace" font-size="11.00">fix_node2_left_underflow/6</text>
 </a>
 </g>
@@ -337,12 +337,12 @@
 <!-- delete_impl/5&#45;&gt;fix_node2_left_underflow/6 -->
 <g id="edge50" class="edge">
 <title>delete_impl/5&#45;&gt;fix_node2_left_underflow/6</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L452" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L452" xlink:title="calls">
 <path fill="none" stroke="black" d="M1738.65,-289.53C1686.94,-269.17 1601.46,-235.5 1545.68,-213.54"/>
 <polygon fill="black" stroke="black" points="1547.28,-210.4 1536.69,-210 1544.72,-216.92 1547.28,-210.4"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L452" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L452">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L452" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L452">
 <text xml:space="preserve" text-anchor="start" x="1645.76" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -353,7 +353,7 @@
 <g id="a_node9"><a xlink:title="Repairs an underflow after a deletion in the right subtree of a node2.">
 <polygon fill="#ff6a6a" stroke="black" points="1813.52,-209 1608.48,-209 1608.48,-173 1813.52,-173 1813.52,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1616.48" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L560" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L560">
+<g id="a_node9_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L560" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L560">
 <text xml:space="preserve" text-anchor="start" x="1621.89" y="-192.71" font-family="monospace" font-size="11.00">fix_node2_right_underflow/6</text>
 </a>
 </g>
@@ -367,12 +367,12 @@
 <!-- delete_impl/5&#45;&gt;fix_node2_right_underflow/6 -->
 <g id="edge51" class="edge">
 <title>delete_impl/5&#45;&gt;fix_node2_right_underflow/6</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L472" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L472" xlink:title="calls">
 <path fill="none" stroke="black" d="M1772.06,-289.53C1760.31,-270.77 1741.49,-240.7 1727.85,-218.91"/>
 <polygon fill="black" stroke="black" points="1730.88,-217.15 1722.61,-210.54 1724.95,-220.87 1730.88,-217.15"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L472" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L472">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L472" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L472">
 <text xml:space="preserve" text-anchor="start" x="1749.16" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -383,7 +383,7 @@
 <g id="a_node10"><a xlink:title="Repairs an underflow after a deletion in the left subtree of a node3.">
 <polygon fill="#ff6a6a" stroke="black" points="2030.21,-209 1831.79,-209 1831.79,-173 2030.21,-173 2030.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1839.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L590" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L590">
+<g id="a_node10_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L590" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L590">
 <text xml:space="preserve" text-anchor="start" x="1845.19" y="-192.71" font-family="monospace" font-size="11.00">fix_node3_left_underflow/9</text>
 </a>
 </g>
@@ -397,12 +397,12 @@
 <!-- delete_impl/5&#45;&gt;fix_node3_left_underflow/9 -->
 <g id="edge52" class="edge">
 <title>delete_impl/5&#45;&gt;fix_node3_left_underflow/9</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L481" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L481" xlink:title="calls">
 <path fill="none" stroke="black" d="M1805.48,-289.53C1830.62,-270 1871.5,-238.23 1899.74,-216.29"/>
 <polygon fill="black" stroke="black" points="1901.85,-219.08 1907.6,-210.18 1897.56,-213.55 1901.85,-219.08"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L481" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L481">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L481" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L481">
 <text xml:space="preserve" text-anchor="start" x="1861.44" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -413,7 +413,7 @@
 <g id="a_node11"><a xlink:title="Repairs an underflow after a deletion in the middle subtree of a node3.">
 <polygon fill="#ff6a6a" stroke="black" points="2259.82,-209 2048.18,-209 2048.18,-173 2259.82,-173 2259.82,-209"/>
 <text xml:space="preserve" text-anchor="start" x="2056.18" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L625" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L625">
+<g id="a_node11_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L625" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L625">
 <text xml:space="preserve" text-anchor="start" x="2061.58" y="-192.71" font-family="monospace" font-size="11.00">fix_node3_middle_underflow/9</text>
 </a>
 </g>
@@ -427,12 +427,12 @@
 <!-- delete_impl/5&#45;&gt;fix_node3_middle_underflow/9 -->
 <g id="edge53" class="edge">
 <title>delete_impl/5&#45;&gt;fix_node3_middle_underflow/9</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L492" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L492" xlink:title="calls">
 <path fill="none" stroke="black" d="M1839.35,-289.53C1905.87,-268.91 2016.37,-234.66 2087.16,-212.72"/>
 <polygon fill="black" stroke="black" points="2087.77,-216.19 2096.29,-209.89 2085.7,-209.51 2087.77,-216.19"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L492" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L492">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L492" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L492">
 <text xml:space="preserve" text-anchor="start" x="1979.62" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -443,7 +443,7 @@
 <g id="a_node12"><a xlink:title="Repairs an underflow after a deletion in the right subtree of a node3.">
 <polygon fill="#ff6a6a" stroke="black" points="1373.52,-209 1168.48,-209 1168.48,-173 1373.52,-173 1373.52,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1176.48" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L676" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L676">
+<g id="a_node12_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L676" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L676">
 <text xml:space="preserve" text-anchor="start" x="1181.89" y="-192.71" font-family="monospace" font-size="11.00">fix_node3_right_underflow/9</text>
 </a>
 </g>
@@ -457,12 +457,12 @@
 <!-- delete_impl/5&#45;&gt;fix_node3_right_underflow/9 -->
 <g id="edge54" class="edge">
 <title>delete_impl/5&#45;&gt;fix_node3_right_underflow/9</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L521" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L521" xlink:title="calls">
 <path fill="none" stroke="black" d="M1726.25,-294.25C1637.48,-274.32 1465.07,-235.59 1359.77,-211.94"/>
 <polygon fill="black" stroke="black" points="1360.85,-208.59 1350.33,-209.82 1359.32,-215.42 1360.85,-208.59"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L521" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L521">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L521" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L521">
 <text xml:space="preserve" text-anchor="start" x="1542.35" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -472,7 +472,7 @@
 <title>max/3</title>
 <polygon fill="cornsilk" stroke="black" points="2337.9,-209 2278.1,-209 2278.1,-173 2337.9,-173 2337.9,-209"/>
 <text xml:space="preserve" text-anchor="start" x="2286.1" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node52_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L175" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L175">
+<g id="a_node52_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L175" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L175">
 <text xml:space="preserve" text-anchor="start" x="2291.5" y="-192.71" font-family="monospace" font-size="11.00">max/3</text>
 </a>
 </g>
@@ -484,12 +484,12 @@
 <!-- delete_impl/5&#45;&gt;max/3 -->
 <g id="edge49" class="edge">
 <title>delete_impl/5&#45;&gt;max/3</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L452" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L452" xlink:title="calls">
 <path fill="none" stroke="black" d="M1839.67,-291.95C1842.48,-291.27 1845.27,-290.62 1848,-290 2030.29,-248.67 2084.93,-264.77 2267.25,-209.17"/>
 <polygon fill="black" stroke="black" points="2268.05,-212.59 2276.57,-206.3 2265.98,-205.9 2268.05,-212.59"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L452" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L452">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L452" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L452">
 <text xml:space="preserve" text-anchor="start" x="2117.76" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -500,7 +500,7 @@
 <g id="a_node13"><a xlink:title="Builds a curly&#45;bracketed term from a list of key&#45;value pairs.">
 <polygon fill="#ff6a6a" stroke="black" points="1040.91,-326 849.09,-326 849.09,-290 1040.91,-290 1040.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="857.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L711" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L711">
+<g id="a_node13_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L711" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L711">
 <text xml:space="preserve" text-anchor="start" x="862.49" y="-309.71" font-family="monospace" font-size="11.00">as_curly_bracketed_impl/2</text>
 </a>
 </g>
@@ -517,7 +517,7 @@
 <g id="a_node14"><a xlink:title="Helper that accumulates a comma&#45;separated list inside curly braces.">
 <polygon fill="#ff6a6a" stroke="black" points="1045.91,-209 854.09,-209 854.09,-173 1045.91,-173 1045.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="862.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L722" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L722">
+<g id="a_node14_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L722" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L722">
 <text xml:space="preserve" text-anchor="start" x="867.49" y="-192.71" font-family="monospace" font-size="11.00">as_curly_bracketed_impl/3</text>
 </a>
 </g>
@@ -531,12 +531,12 @@
 <!-- as_curly_bracketed_impl/2&#45;&gt;as_curly_bracketed_impl/3 -->
 <g id="edge55" class="edge">
 <title>as_curly_bracketed_impl/2&#45;&gt;as_curly_bracketed_impl/3</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L719" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L719" xlink:title="calls">
 <path fill="none" stroke="black" d="M945.76,-289.53C946.55,-271.28 947.81,-242.33 948.75,-220.7"/>
 <polygon fill="black" stroke="black" points="952.25,-220.91 949.18,-210.77 945.25,-220.6 952.25,-220.91"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L719" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L719">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L719" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L719">
 <text xml:space="preserve" text-anchor="start" x="947.65" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -547,7 +547,7 @@
 <g id="a_node15"><a xlink:title="Recursive insertion that may return a node4 on the way up.">
 <polygon fill="#ff6a6a" stroke="black" points="646.31,-326 533.69,-326 533.69,-290 646.31,-290 646.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="541.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L733" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L733">
+<g id="a_node15_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L733" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L733">
 <text xml:space="preserve" text-anchor="start" x="547.09" y="-309.71" font-family="monospace" font-size="11.00">insert_impl/4</text>
 </a>
 </g>
@@ -564,7 +564,7 @@
 <g id="a_node16"><a xlink:title="Inserts into an empty tree.">
 <polygon fill="#ff6a6a" stroke="black" points="437.61,-209 318.39,-209 318.39,-173 437.61,-173 437.61,-209"/>
 <text xml:space="preserve" text-anchor="start" x="326.39" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L755" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L755">
+<g id="a_node16_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L755" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L755">
 <text xml:space="preserve" text-anchor="start" x="331.79" y="-192.71" font-family="monospace" font-size="11.00">insert_empty/4</text>
 </a>
 </g>
@@ -578,12 +578,12 @@
 <!-- insert_impl/4&#45;&gt;insert_empty/4 -->
 <g id="edge56" class="edge">
 <title>insert_impl/4&#45;&gt;insert_empty/4</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
 <path fill="none" stroke="black" d="M556.21,-289.55C536.54,-279.32 511.28,-266.07 489,-254 465.48,-241.26 439.36,-226.69 418.36,-214.88"/>
 <polygon fill="black" stroke="black" points="420.25,-211.93 409.82,-210.06 416.81,-218.02 420.25,-211.93"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740">
 <text xml:space="preserve" text-anchor="start" x="489" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -594,7 +594,7 @@
 <g id="a_node17"><a xlink:title="Inserts a key&#45;value pair into a leaf 2&#45;node, creating a leaf 3&#45;node.">
 <polygon fill="#ff6a6a" stroke="black" points="150.21,-209 17.79,-209 17.79,-173 150.21,-173 150.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="25.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L764" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L764">
+<g id="a_node17_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L764" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L764">
 <text xml:space="preserve" text-anchor="start" x="31.19" y="-192.71" font-family="monospace" font-size="11.00">insert_node2_2/4</text>
 </a>
 </g>
@@ -608,12 +608,12 @@
 <!-- insert_impl/4&#45;&gt;insert_node2_2/4 -->
 <g id="edge57" class="edge">
 <title>insert_impl/4&#45;&gt;insert_node2_2/4</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
 <path fill="none" stroke="black" d="M533.51,-292.31C530.29,-291.52 527.11,-290.74 524,-290 365.88,-252.1 322.97,-245.64 161.46,-209.55"/>
 <polygon fill="black" stroke="black" points="162.65,-206.22 152.13,-207.46 161.12,-213.06 162.65,-206.22"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740">
 <text xml:space="preserve" text-anchor="start" x="366.2" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -624,7 +624,7 @@
 <g id="a_node18"><a xlink:title="Inserts into a non&#45;leaf 2&#45;node, possibly splitting a child 4&#45;node.">
 <polygon fill="#ff6a6a" stroke="black" points="738.21,-209 605.79,-209 605.79,-173 738.21,-173 738.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="613.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L777" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L777">
+<g id="a_node18_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L777" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L777">
 <text xml:space="preserve" text-anchor="start" x="619.19" y="-192.71" font-family="monospace" font-size="11.00">insert_node2_4/4</text>
 </a>
 </g>
@@ -638,12 +638,12 @@
 <!-- insert_impl/4&#45;&gt;insert_node2_4/4 -->
 <g id="edge58" class="edge">
 <title>insert_impl/4&#45;&gt;insert_node2_4/4</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
 <path fill="none" stroke="black" d="M614.9,-289.72C626.9,-280.33 640.66,-267.82 650,-254 656.83,-243.89 661.8,-231.41 665.26,-220.31"/>
 <polygon fill="black" stroke="black" points="668.58,-221.42 667.93,-210.85 661.84,-219.52 668.58,-221.42"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740">
 <text xml:space="preserve" text-anchor="start" x="654.59" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -654,7 +654,7 @@
 <g id="a_node19"><a xlink:title="Inserts a key&#45;value pair into a leaf 3&#45;node, creating a leaf 4&#45;node.">
 <polygon fill="#ff6a6a" stroke="black" points="300.21,-209 167.79,-209 167.79,-173 300.21,-173 300.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="175.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L811" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L811">
+<g id="a_node19_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L811" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L811">
 <text xml:space="preserve" text-anchor="start" x="181.19" y="-192.71" font-family="monospace" font-size="11.00">insert_node3_4/4</text>
 </a>
 </g>
@@ -668,12 +668,12 @@
 <!-- insert_impl/4&#45;&gt;insert_node3_4/4 -->
 <g id="edge59" class="edge">
 <title>insert_impl/4&#45;&gt;insert_node3_4/4</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
 <path fill="none" stroke="black" d="M535.93,-289.53C472.23,-268.96 366.5,-234.8 298.56,-212.86"/>
 <polygon fill="black" stroke="black" points="300.03,-209.65 289.43,-209.91 297.87,-216.31 300.03,-209.65"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740">
 <text xml:space="preserve" text-anchor="start" x="422.67" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -684,7 +684,7 @@
 <g id="a_node20"><a xlink:title="Inserts into a non&#45;leaf 3&#45;node, possibly splitting a child 4&#45;node.">
 <polygon fill="#ff6a6a" stroke="black" points="588.21,-209 455.79,-209 455.79,-173 588.21,-173 588.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="463.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L827" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L827">
+<g id="a_node20_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L827" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L827">
 <text xml:space="preserve" text-anchor="start" x="469.19" y="-192.71" font-family="monospace" font-size="11.00">insert_node3_7/4</text>
 </a>
 </g>
@@ -698,12 +698,12 @@
 <!-- insert_impl/4&#45;&gt;insert_node3_7/4 -->
 <g id="edge60" class="edge">
 <title>insert_impl/4&#45;&gt;insert_node3_7/4</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="calls">
 <path fill="none" stroke="black" d="M557.23,-289.69C544.1,-280.9 530.35,-268.89 523,-254 517.95,-243.79 516.91,-231.44 517.42,-220.45"/>
 <polygon fill="black" stroke="black" points="520.88,-221.03 518.32,-210.74 513.91,-220.38 520.88,-221.03"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L740">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L740">
 <text xml:space="preserve" text-anchor="start" x="523" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -711,12 +711,12 @@
 <!-- insert_node2_4/4&#45;&gt;insert_impl/4 -->
 <g id="edge61" class="edge">
 <title>insert_node2_4/4&#45;&gt;insert_impl/4</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L784" xlink:title="calls">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L784" xlink:title="calls">
 <path fill="none" stroke="black" d="M651.39,-209.44C640.78,-219.15 628.18,-231.89 619,-245 611.68,-255.44 605.4,-268.01 600.58,-279.1"/>
 <polygon fill="black" stroke="black" points="597.42,-277.58 596.84,-288.16 603.89,-280.25 597.42,-277.58"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L784" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L784">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L784" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L784">
 <text xml:space="preserve" text-anchor="start" x="619" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -724,12 +724,12 @@
 <!-- insert_node3_7/4&#45;&gt;insert_impl/4 -->
 <g id="edge62" class="edge">
 <title>insert_node3_7/4&#45;&gt;insert_impl/4</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L834" xlink:title="calls">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L834" xlink:title="calls">
 <path fill="none" stroke="black" d="M532.2,-209.25C543.25,-227.94 561.02,-257.99 573.94,-279.84"/>
 <polygon fill="black" stroke="black" points="570.8,-281.4 578.9,-288.23 576.82,-277.84 570.8,-281.4"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L834" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L834">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L834" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L834">
 <text xml:space="preserve" text-anchor="start" x="558.04" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -740,7 +740,7 @@
 <g id="a_node21"><a xlink:title="Computes the intersection of a list of key&#45;value pairs with a tree, inserting common pairs into an accumulator.">
 <polygon fill="#ff6a6a" stroke="black" points="1034.11,-560 881.89,-560 881.89,-524 1034.11,-524 1034.11,-560"/>
 <text xml:space="preserve" text-anchor="start" x="889.89" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L874" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L874">
+<g id="a_node21_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L874" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L874">
 <text xml:space="preserve" text-anchor="start" x="895.29" y="-543.71" font-family="monospace" font-size="11.00">intersection_impl/4</text>
 </a>
 </g>
@@ -754,12 +754,12 @@
 <!-- intersection_impl/4&#45;&gt;insert/4 -->
 <g id="edge64" class="edge">
 <title>intersection_impl/4&#45;&gt;insert/4</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L882" xlink:title="calls">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L882" xlink:title="calls">
 <path fill="none" stroke="black" d="M950.18,-523.51C942.76,-509.09 930.19,-489.38 913,-479 817.28,-421.2 773.71,-464.59 664,-443 658.47,-441.91 652.72,-440.66 647,-439.34"/>
 <polygon fill="black" stroke="black" points="648.13,-436.01 637.59,-437.1 646.51,-442.82 648.13,-436.01"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L882" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L882">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L882" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L882">
 <text xml:space="preserve" text-anchor="start" x="924.45" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -769,7 +769,7 @@
 <title>lookup/3</title>
 <polygon fill="cornsilk" stroke="black" points="1320.81,-443 1241.19,-443 1241.19,-407 1320.81,-407 1320.81,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1249.19" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node50_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159">
+<g id="a_node50_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159">
 <text xml:space="preserve" text-anchor="start" x="1254.6" y="-426.71" font-family="monospace" font-size="11.00">lookup/3</text>
 </a>
 </g>
@@ -781,12 +781,12 @@
 <!-- intersection_impl/4&#45;&gt;lookup/3 -->
 <g id="edge63" class="edge">
 <title>intersection_impl/4&#45;&gt;lookup/3</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L882" xlink:title="calls">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L882" xlink:title="calls">
 <path fill="none" stroke="black" d="M1006.15,-523.52C1040.61,-511.04 1088.13,-493.89 1130,-479 1163.3,-467.15 1200.81,-453.99 1230.11,-443.74"/>
 <polygon fill="black" stroke="black" points="1231.19,-447.07 1239.48,-440.47 1228.88,-440.46 1231.19,-447.07"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L882" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L882">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L882" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L882">
 <text xml:space="preserve" text-anchor="start" x="1130" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -797,7 +797,7 @@
 <g id="a_node22"><a xlink:title="True if the term is a 4&#45;node (temporary representation).">
 <polygon fill="#ff6a6a" stroke="black" points="515.41,-326 422.59,-326 422.59,-290 515.41,-290 515.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="430.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L889" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L889">
+<g id="a_node22_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L889" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L889">
 <text xml:space="preserve" text-anchor="start" x="435.99" y="-309.71" font-family="monospace" font-size="11.00">is_node4/1</text>
 </a>
 </g>
@@ -814,7 +814,7 @@
 <g id="a_node23"><a xlink:title="Traverses the tree and applies a closure to each key&#45;value pair.">
 <polygon fill="#ff6a6a" stroke="black" points="1543.41,-677 1450.59,-677 1450.59,-641 1543.41,-641 1543.41,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1458.59" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L899" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L899">
+<g id="a_node23_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L899" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L899">
 <text xml:space="preserve" text-anchor="start" x="1463.99" y="-660.71" font-family="monospace" font-size="11.00">map_impl/2</text>
 </a>
 </g>
@@ -831,7 +831,7 @@
 <g id="a_node24"><a xlink:title="Traverses the tree, applies a closure to each key&#45;value pair, and builds a new tree with the results.">
 <polygon fill="#ff6a6a" stroke="black" points="1432.41,-677 1339.59,-677 1339.59,-641 1432.41,-641 1432.41,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1347.59" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L924" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L924">
+<g id="a_node24_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L924" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L924">
 <text xml:space="preserve" text-anchor="start" x="1352.99" y="-660.71" font-family="monospace" font-size="11.00">map_impl/3</text>
 </a>
 </g>
@@ -848,7 +848,7 @@
 <g id="a_node25"><a xlink:title="Recursively finds the next key&#45;value pair after a given key.">
 <polygon fill="#ff6a6a" stroke="black" points="1688.71,-560 1589.29,-560 1589.29,-524 1688.71,-524 1688.71,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1597.29" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L953" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L953">
+<g id="a_node25_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L953" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L953">
 <text xml:space="preserve" text-anchor="start" x="1602.69" y="-543.71" font-family="monospace" font-size="11.00">next_impl/5</text>
 </a>
 </g>
@@ -864,7 +864,7 @@
 <title>min/3</title>
 <polygon fill="cornsilk" stroke="black" points="1683.9,-443 1624.1,-443 1624.1,-407 1683.9,-407 1683.9,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1632.1" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node53_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L182" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L182">
+<g id="a_node53_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L182" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L182">
 <text xml:space="preserve" text-anchor="start" x="1637.5" y="-426.71" font-family="monospace" font-size="11.00">min/3</text>
 </a>
 </g>
@@ -876,12 +876,12 @@
 <!-- next_impl/5&#45;&gt;min/3 -->
 <g id="edge65" class="edge">
 <title>next_impl/5&#45;&gt;min/3</title>
-<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L962" xlink:title="calls">
+<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L962" xlink:title="calls">
 <path fill="none" stroke="black" d="M1641.28,-523.53C1643.67,-505.19 1647.47,-476.06 1650.3,-454.4"/>
 <polygon fill="black" stroke="black" points="1653.73,-455.12 1651.55,-444.75 1646.79,-454.22 1653.73,-455.12"/>
 </a>
 </g>
-<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L962" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L962">
+<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L962" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L962">
 <text xml:space="preserve" text-anchor="start" x="1646.95" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -892,7 +892,7 @@
 <g id="a_node26"><a xlink:title="Recursively finds the previous key&#45;value pair before a given key.">
 <polygon fill="#ff6a6a" stroke="black" points="1982.91,-326 1857.09,-326 1857.09,-290 1982.91,-290 1982.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1865.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1026" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1026">
+<g id="a_node26_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1026" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1026">
 <text xml:space="preserve" text-anchor="start" x="1870.49" y="-309.71" font-family="monospace" font-size="11.00">previous_impl/5</text>
 </a>
 </g>
@@ -906,12 +906,12 @@
 <!-- previous_impl/5&#45;&gt;max/3 -->
 <g id="edge66" class="edge">
 <title>previous_impl/5&#45;&gt;max/3</title>
-<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1035" xlink:title="calls">
+<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1035" xlink:title="calls">
 <path fill="none" stroke="black" d="M1983.2,-292C1986.17,-291.32 1989.12,-290.65 1992,-290 2066.5,-273.23 2087.08,-276.66 2160,-254 2206.82,-239.45 2219.21,-230.66 2267.32,-209.74"/>
 <polygon fill="black" stroke="black" points="2268.6,-213 2276.4,-205.83 2265.83,-206.57 2268.6,-213"/>
 </a>
 </g>
-<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1035" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1035">
+<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1035" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1035">
 <text xml:space="preserve" text-anchor="start" x="2185.92" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -922,7 +922,7 @@
 <g id="a_node27"><a xlink:title="Converts a 4&#45;node (temporary) into a balanced 2&#45;node with two 2&#45;node children.">
 <polygon fill="#ff6a6a" stroke="black" points="404.81,-326 259.19,-326 259.19,-290 404.81,-290 404.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="267.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1100">
+<g id="a_node27_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1100">
 <text xml:space="preserve" text-anchor="start" x="272.59" y="-309.71" font-family="monospace" font-size="11.00">node2_from_node4/2</text>
 </a>
 </g>
@@ -939,7 +939,7 @@
 <g id="a_node28"><a xlink:title="Updates a dictionary with a list of key&#45;value pairs sequentially.">
 <polygon fill="#ff6a6a" stroke="black" points="785.31,-443 672.69,-443 672.69,-407 785.31,-407 785.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="680.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1110">
+<g id="a_node28_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1110">
 <text xml:space="preserve" text-anchor="start" x="686.09" y="-426.71" font-family="monospace" font-size="11.00">update_impl/3</text>
 </a>
 </g>
@@ -955,7 +955,7 @@
 <title>update/4</title>
 <polygon fill="cornsilk" stroke="black" points="824.81,-326 745.19,-326 745.19,-290 824.81,-290 824.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="753.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node57_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L213">
+<g id="a_node57_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L213">
 <text xml:space="preserve" text-anchor="start" x="758.6" y="-309.71" font-family="monospace" font-size="11.00">update/4</text>
 </a>
 </g>
@@ -967,12 +967,12 @@
 <!-- update_impl/3&#45;&gt;update/4 -->
 <g id="edge67" class="edge">
 <title>update_impl/3&#45;&gt;update/4</title>
-<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1117" xlink:title="calls">
+<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1117" xlink:title="calls">
 <path fill="none" stroke="black" d="M737.51,-406.53C746.56,-387.94 761.02,-358.24 771.61,-336.5"/>
 <polygon fill="black" stroke="black" points="774.7,-338.14 775.94,-327.61 768.41,-335.07 774.7,-338.14"/>
 </a>
 </g>
-<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1117">
+<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1117">
 <text xml:space="preserve" text-anchor="start" x="758.68" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -983,7 +983,7 @@
 <g id="a_node29"><a xlink:title="In&#45;order traversal accumulating selected projections of nodes.">
 <polygon fill="#ff6a6a" stroke="black" points="1150.11,-209 1063.89,-209 1063.89,-173 1150.11,-173 1150.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1071.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1122">
+<g id="a_node29_38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1122" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1122">
 <text xml:space="preserve" text-anchor="start" x="1077.3" y="-192.71" font-family="monospace" font-size="11.00">collect/4</text>
 </a>
 </g>
@@ -1000,7 +1000,7 @@
 <g id="a_node30"><a xlink:title="Projects a key&#45;value pair according to the selector.">
 <polygon fill="#ff6a6a" stroke="black" points="1146.81,-92 1067.19,-92 1067.19,-56 1146.81,-56 1146.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1075.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1148">
+<g id="a_node30_39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1148">
 <text xml:space="preserve" text-anchor="start" x="1080.6" y="-75.71" font-family="monospace" font-size="11.00">select/4</text>
 </a>
 </g>
@@ -1014,12 +1014,12 @@
 <!-- collect/4&#45;&gt;select/4 -->
 <g id="edge68" class="edge">
 <title>collect/4&#45;&gt;select/4</title>
-<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1130" xlink:title="calls">
+<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1130" xlink:title="calls">
 <path fill="none" stroke="black" d="M1107,-172.53C1107,-154.28 1107,-125.33 1107,-103.7"/>
 <polygon fill="black" stroke="black" points="1110.5,-103.77 1107,-93.77 1103.5,-103.77 1110.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L1130">
+<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L1130">
 <text xml:space="preserve" text-anchor="start" x="1107" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1029,7 +1029,7 @@
 <title>values/2</title>
 <polygon fill="cornsilk" stroke="black" points="1524.81,-326 1445.19,-326 1445.19,-290 1524.81,-290 1524.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1453.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L265">
+<g id="a_node31_40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L265">
 <text xml:space="preserve" text-anchor="start" x="1458.6" y="-309.71" font-family="monospace" font-size="11.00">values/2</text>
 </a>
 </g>
@@ -1041,12 +1041,12 @@
 <!-- values/2&#45;&gt;collect/4 -->
 <g id="edge42" class="edge">
 <title>values/2&#45;&gt;collect/4</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L265" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L265" xlink:title="calls">
 <path fill="none" stroke="black" d="M1444.72,-292.71C1441.78,-291.76 1438.85,-290.85 1436,-290 1372.77,-271.17 1355.32,-272.5 1292,-254 1247.46,-240.99 1197.62,-224.15 1160.9,-211.31"/>
 <polygon fill="black" stroke="black" points="1162.45,-208.14 1151.86,-208.13 1160.13,-214.75 1162.45,-208.14"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L265">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L265">
 <text xml:space="preserve" text-anchor="start" x="1292" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1056,7 +1056,7 @@
 <title>update/3</title>
 <polygon fill="cornsilk" stroke="black" points="779.81,-560 700.19,-560 700.19,-524 779.81,-524 779.81,-560"/>
 <text xml:space="preserve" text-anchor="start" x="708.19" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node32_41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L210">
+<g id="a_node32_41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="713.6" y="-543.71" font-family="monospace" font-size="11.00">update/3</text>
 </a>
 </g>
@@ -1068,12 +1068,12 @@
 <!-- update/3&#45;&gt;update_impl/3 -->
 <g id="edge40" class="edge">
 <title>update/3&#45;&gt;update_impl/3</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L210" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L210" xlink:title="calls">
 <path fill="none" stroke="black" d="M738.33,-523.53C736.58,-505.28 733.81,-476.33 731.75,-454.7"/>
 <polygon fill="black" stroke="black" points="735.23,-454.38 730.79,-444.76 728.26,-455.05 735.23,-454.38"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L210">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L210" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L210">
 <text xml:space="preserve" text-anchor="start" x="734.83" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1083,7 +1083,7 @@
 <title>map/3</title>
 <polygon fill="cornsilk" stroke="black" points="1415.9,-794 1356.1,-794 1356.1,-758 1415.9,-758 1415.9,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1364.1" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node33_42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L172">
+<g id="a_node33_42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1369.5" y="-777.71" font-family="monospace" font-size="11.00">map/3</text>
 </a>
 </g>
@@ -1095,12 +1095,12 @@
 <!-- map/3&#45;&gt;map_impl/3 -->
 <g id="edge35" class="edge">
 <title>map/3&#45;&gt;map_impl/3</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L172" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L172" xlink:title="calls">
 <path fill="none" stroke="black" d="M1386,-757.53C1386,-739.28 1386,-710.33 1386,-688.7"/>
 <polygon fill="black" stroke="black" points="1389.5,-688.77 1386,-678.77 1382.5,-688.77 1389.5,-688.77"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L172">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="1386" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1110,7 +1110,7 @@
 <title>map/2</title>
 <polygon fill="cornsilk" stroke="black" points="1526.9,-794 1467.1,-794 1467.1,-758 1526.9,-758 1526.9,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1475.1" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node34_43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L169">
+<g id="a_node34_43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="1480.5" y="-777.71" font-family="monospace" font-size="11.00">map/2</text>
 </a>
 </g>
@@ -1122,12 +1122,12 @@
 <!-- map/2&#45;&gt;map_impl/2 -->
 <g id="edge34" class="edge">
 <title>map/2&#45;&gt;map_impl/2</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L169" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L169" xlink:title="calls">
 <path fill="none" stroke="black" d="M1497,-757.53C1497,-739.28 1497,-710.33 1497,-688.7"/>
 <polygon fill="black" stroke="black" points="1500.5,-688.77 1497,-678.77 1493.5,-688.77 1500.5,-688.77"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L169">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="1497" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1137,7 +1137,7 @@
 <title>keys/2</title>
 <polygon fill="cornsilk" stroke="black" points="1609.2,-326 1542.8,-326 1542.8,-290 1609.2,-290 1609.2,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1550.8" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node35_44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L151" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L151">
+<g id="a_node35_44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L151" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L151">
 <text xml:space="preserve" text-anchor="start" x="1556.2" y="-309.71" font-family="monospace" font-size="11.00">keys/2</text>
 </a>
 </g>
@@ -1149,12 +1149,12 @@
 <!-- keys/2&#45;&gt;collect/4 -->
 <g id="edge29" class="edge">
 <title>keys/2&#45;&gt;collect/4</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L151" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L151" xlink:title="calls">
 <path fill="none" stroke="black" d="M1542.74,-292.86C1539.81,-291.82 1536.87,-290.85 1534,-290 1453.69,-266.18 1430.32,-274.06 1349,-254 1335.48,-250.67 1332.46,-248.53 1319,-245 1251.8,-227.38 1231.19,-228.22 1161.28,-209.5"/>
 <polygon fill="black" stroke="black" points="1162.63,-206.23 1152.06,-206.98 1160.79,-212.99 1162.63,-206.23"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L151" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L151">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L151" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L151">
 <text xml:space="preserve" text-anchor="start" x="1349" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1164,7 +1164,7 @@
 <title>empty/1</title>
 <polygon fill="cornsilk" stroke="black" points="1102.5,-794 1029.5,-794 1029.5,-758 1102.5,-758 1102.5,-794"/>
 <text xml:space="preserve" text-anchor="start" x="1037.5" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node36_45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L127" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L127">
+<g id="a_node36_45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L127" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L127">
 <text xml:space="preserve" text-anchor="start" x="1042.9" y="-777.71" font-family="monospace" font-size="11.00">empty/1</text>
 </a>
 </g>
@@ -1178,7 +1178,7 @@
 <title>clone/4</title>
 <polygon fill="cornsilk" stroke="black" points="147.5,-794 74.5,-794 74.5,-758 147.5,-758 147.5,-794"/>
 <text xml:space="preserve" text-anchor="start" x="82.5" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node37_46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L100">
+<g id="a_node37_46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L100">
 <text xml:space="preserve" text-anchor="start" x="87.9" y="-777.71" font-family="monospace" font-size="11.00">clone/4</text>
 </a>
 </g>
@@ -1190,12 +1190,12 @@
 <!-- clone/4&#45;&gt;clone_impl2/4 -->
 <g id="edge11" class="edge">
 <title>clone/4&#45;&gt;clone_impl2/4</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L100" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L100" xlink:title="calls">
 <path fill="none" stroke="black" d="M111,-757.53C111,-739.28 111,-710.33 111,-688.7"/>
 <polygon fill="black" stroke="black" points="114.5,-688.77 111,-678.77 107.5,-688.77 114.5,-688.77"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L100">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L100">
 <text xml:space="preserve" text-anchor="start" x="111" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1205,7 +1205,7 @@
 <title>clone/3</title>
 <polygon fill="cornsilk" stroke="black" points="274.5,-794 201.5,-794 201.5,-758 274.5,-758 274.5,-794"/>
 <text xml:space="preserve" text-anchor="start" x="209.5" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node38_47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L97">
+<g id="a_node38_47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="214.9" y="-777.71" font-family="monospace" font-size="11.00">clone/3</text>
 </a>
 </g>
@@ -1217,12 +1217,12 @@
 <!-- clone/3&#45;&gt;clone_impl/3 -->
 <g id="edge10" class="edge">
 <title>clone/3&#45;&gt;clone_impl/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L97" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L97" xlink:title="calls">
 <path fill="none" stroke="black" d="M238,-757.53C238,-739.28 238,-710.33 238,-688.7"/>
 <polygon fill="black" stroke="black" points="241.5,-688.77 238,-678.77 234.5,-688.77 241.5,-688.77"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L97">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="238" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1230,12 +1230,12 @@
 <!-- as_list/2&#45;&gt;collect/4 -->
 <g id="edge9" class="edge">
 <title>as_list/2&#45;&gt;collect/4</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L94" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L94" xlink:title="calls">
 <path fill="none" stroke="black" d="M1102.76,-289.53C1103.55,-271.28 1104.81,-242.33 1105.75,-220.7"/>
 <polygon fill="black" stroke="black" points="1109.25,-220.91 1106.18,-210.77 1102.25,-220.6 1109.25,-220.91"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L94">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L94">
 <text xml:space="preserve" text-anchor="start" x="1104.65" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1245,7 +1245,7 @@
 <title>apply/4</title>
 <polygon fill="cornsilk" stroke="black" points="1125.5,-560 1052.5,-560 1052.5,-524 1125.5,-524 1125.5,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1060.5" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node40_48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L80">
+<g id="a_node40_48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="1065.9" y="-543.71" font-family="monospace" font-size="11.00">apply/4</text>
 </a>
 </g>
@@ -1257,12 +1257,12 @@
 <!-- apply/4&#45;&gt;lookup/3 -->
 <g id="edge4" class="edge">
 <title>apply/4&#45;&gt;lookup/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L80" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M1110.36,-523.56C1126.9,-510.48 1150.69,-492.55 1173,-479 1191.28,-467.89 1212.23,-457.18 1230.79,-448.33"/>
 <polygon fill="black" stroke="black" points="1232.17,-451.55 1239.73,-444.13 1229.19,-445.21 1232.17,-451.55"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L80">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="1173" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1270,12 +1270,12 @@
 <!-- apply/4&#45;&gt;update/4 -->
 <g id="edge5" class="edge">
 <title>apply/4&#45;&gt;update/4</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L80" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M1072.59,-523.5C1058.24,-509.28 1036.12,-489.86 1013,-479 937.98,-443.75 892.29,-497.69 830,-443 799.55,-416.27 789.66,-368.29 786.48,-337.58"/>
 <polygon fill="black" stroke="black" points="789.98,-337.54 785.66,-327.87 783.01,-338.12 789.98,-337.54"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L80">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="830" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1285,7 +1285,7 @@
 <title>as_curly_bracketed/2</title>
 <polygon fill="cornsilk" stroke="black" points="1024.41,-443 865.59,-443 865.59,-407 1024.41,-407 1024.41,-443"/>
 <text xml:space="preserve" text-anchor="start" x="873.59" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node41_49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L85">
+<g id="a_node41_49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="878.99" y="-426.71" font-family="monospace" font-size="11.00">as_curly_bracketed/2</text>
 </a>
 </g>
@@ -1297,12 +1297,12 @@
 <!-- as_curly_bracketed/2&#45;&gt;as_curly_bracketed_impl/2 -->
 <g id="edge7" class="edge">
 <title>as_curly_bracketed/2&#45;&gt;as_curly_bracketed_impl/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L85" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M945,-406.53C945,-388.28 945,-359.33 945,-337.7"/>
 <polygon fill="black" stroke="black" points="948.5,-337.77 945,-327.77 941.5,-337.77 948.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L85">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="945" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1310,12 +1310,12 @@
 <!-- as_curly_bracketed/2&#45;&gt;as_list/2 -->
 <g id="edge6" class="edge">
 <title>as_curly_bracketed/2&#45;&gt;as_list/2</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L85" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M961.42,-406.55C974.24,-393.46 992.85,-375.53 1011,-362 1025.66,-351.06 1042.77,-340.58 1058.17,-331.86"/>
 <polygon fill="black" stroke="black" points="1059.63,-335.05 1066.68,-327.14 1056.23,-328.93 1059.63,-335.05"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L85">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="1011" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1325,7 +1325,7 @@
 <title>as_dictionary/2</title>
 <polygon fill="cornsilk" stroke="black" points="525.91,-560 400.09,-560 400.09,-524 525.91,-524 525.91,-560"/>
 <text xml:space="preserve" text-anchor="start" x="408.09" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node42_50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L89" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L89">
+<g id="a_node42_50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L89" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L89">
 <text xml:space="preserve" text-anchor="start" x="413.49" y="-543.71" font-family="monospace" font-size="11.00">as_dictionary/2</text>
 </a>
 </g>
@@ -1337,12 +1337,12 @@
 <!-- as_dictionary/2&#45;&gt;insert/4 -->
 <g id="edge8" class="edge">
 <title>as_dictionary/2&#45;&gt;insert/4</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L90" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L90" xlink:title="calls">
 <path fill="none" stroke="black" d="M483.2,-523.53C505.69,-504.09 542.21,-472.51 567.58,-450.57"/>
 <polygon fill="black" stroke="black" points="569.63,-453.43 574.9,-444.24 565.05,-448.14 569.63,-453.43"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L90">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="533.49" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1352,7 +1352,7 @@
 <title>delete/4</title>
 <polygon fill="cornsilk" stroke="black" points="1912.81,-443 1833.19,-443 1833.19,-407 1912.81,-407 1912.81,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1841.19" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node43_51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L103" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L103">
+<g id="a_node43_51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L103" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L103">
 <text xml:space="preserve" text-anchor="start" x="1846.6" y="-426.71" font-family="monospace" font-size="11.00">delete/4</text>
 </a>
 </g>
@@ -1364,12 +1364,12 @@
 <!-- delete/4&#45;&gt;handle_root_underflow/2 -->
 <g id="edge13" class="edge">
 <title>delete/4&#45;&gt;handle_root_underflow/2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L111" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L111" xlink:title="calls">
 <path fill="none" stroke="black" d="M1905.96,-406.53C1943.67,-386.55 2005.54,-353.76 2047.01,-331.78"/>
 <polygon fill="black" stroke="black" points="2048.55,-334.93 2055.75,-327.15 2045.28,-328.74 2048.55,-334.93"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L111">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L111">
 <text xml:space="preserve" text-anchor="start" x="1988.01" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1377,12 +1377,12 @@
 <!-- delete/4&#45;&gt;delete_impl/5 -->
 <g id="edge12" class="edge">
 <title>delete/4&#45;&gt;delete_impl/5</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L111" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L111" xlink:title="calls">
 <path fill="none" stroke="black" d="M1859.33,-406.53C1844.51,-387.6 1820.69,-357.16 1803.6,-335.32"/>
 <polygon fill="black" stroke="black" points="1806.36,-333.16 1797.44,-327.45 1800.84,-337.48 1806.36,-333.16"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L111">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L111">
 <text xml:space="preserve" text-anchor="start" x="1830.7" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1392,7 +1392,7 @@
 <title>delete_max/4</title>
 <polygon fill="cornsilk" stroke="black" points="1970.01,-560 1863.99,-560 1863.99,-524 1970.01,-524 1970.01,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1871.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node44_52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L119">
+<g id="a_node44_52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="1877.39" y="-543.71" font-family="monospace" font-size="11.00">delete_max/4</text>
 </a>
 </g>
@@ -1404,12 +1404,12 @@
 <!-- delete_max/4&#45;&gt;delete/4 -->
 <g id="edge15" class="edge">
 <title>delete_max/4&#45;&gt;delete/4</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L119" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M1910.32,-523.53C1903.23,-505.02 1891.94,-475.52 1883.64,-453.8"/>
 <polygon fill="black" stroke="black" points="1886.98,-452.76 1880.14,-444.67 1880.45,-455.26 1886.98,-452.76"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L119">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="1896.32" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1417,12 +1417,12 @@
 <!-- delete_max/4&#45;&gt;max/3 -->
 <g id="edge14" class="edge">
 <title>delete_max/4&#45;&gt;max/3</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L119" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M1941.68,-523.61C1990.72,-488.59 2102.98,-406.1 2188,-326 2225.17,-290.99 2263.81,-246.03 2286.88,-218.12"/>
 <polygon fill="black" stroke="black" points="2289.49,-220.47 2293.13,-210.52 2284.08,-216.03 2289.49,-220.47"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L119">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="2147.69" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1432,7 +1432,7 @@
 <title>delete_min/4</title>
 <polygon fill="cornsilk" stroke="black" points="1835.01,-560 1728.99,-560 1728.99,-524 1835.01,-524 1835.01,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1736.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node45_53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L123">
+<g id="a_node45_53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="1742.39" y="-543.71" font-family="monospace" font-size="11.00">delete_min/4</text>
 </a>
 </g>
@@ -1444,12 +1444,12 @@
 <!-- delete_min/4&#45;&gt;delete/4 -->
 <g id="edge17" class="edge">
 <title>delete_min/4&#45;&gt;delete/4</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L123" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L123" xlink:title="calls">
 <path fill="none" stroke="black" d="M1795.82,-523.53C1810.87,-504.51 1835.11,-473.88 1852.41,-452.02"/>
 <polygon fill="black" stroke="black" points="1854.95,-454.45 1858.41,-444.44 1849.46,-450.11 1854.95,-454.45"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L123">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="1830.23" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1457,12 +1457,12 @@
 <!-- delete_min/4&#45;&gt;min/3 -->
 <g id="edge16" class="edge">
 <title>delete_min/4&#45;&gt;min/3</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L123" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L123" xlink:title="calls">
 <path fill="none" stroke="black" d="M1762.56,-523.53C1741.01,-504.17 1706.07,-472.79 1681.67,-450.86"/>
 <polygon fill="black" stroke="black" points="1684.11,-448.34 1674.33,-444.27 1679.43,-453.55 1684.11,-448.34"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L123">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="1721.84" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1470,12 +1470,12 @@
 <!-- insert/4&#45;&gt;insert_impl/4 -->
 <g id="edge20" class="edge">
 <title>insert/4&#45;&gt;insert_impl/4</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M595.09,-406.53C594.14,-388.28 592.63,-359.33 591.5,-337.7"/>
 <polygon fill="black" stroke="black" points="595,-337.57 590.98,-327.77 588,-337.93 595,-337.57"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="593.18" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1483,12 +1483,12 @@
 <!-- insert/4&#45;&gt;is_node4/1 -->
 <g id="edge21" class="edge">
 <title>insert/4&#45;&gt;is_node4/1</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M576.71,-406.53C555.33,-387.17 520.67,-355.79 496.46,-333.86"/>
 <polygon fill="black" stroke="black" points="498.94,-331.39 489.18,-327.27 494.24,-336.58 498.94,-331.39"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="536.31" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1496,12 +1496,12 @@
 <!-- insert/4&#45;&gt;node2_from_node4/2 -->
 <g id="edge22" class="edge">
 <title>insert/4&#45;&gt;node2_from_node4/2</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M555.9,-406.53C509.44,-386.3 432.83,-352.92 382.39,-330.95"/>
 <polygon fill="black" stroke="black" points="383.99,-327.83 373.43,-327.05 381.2,-334.25 383.99,-327.83"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="471.92" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1509,12 +1509,12 @@
 <!-- insert/4&#45;&gt;update/4 -->
 <g id="edge19" class="edge">
 <title>insert/4&#45;&gt;update/4</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M606.06,-406.61C614.8,-392.84 628.61,-373.99 645,-362 671.47,-342.62 705.88,-329.46 733.96,-321.11"/>
 <polygon fill="black" stroke="black" points="734.66,-324.55 743.32,-318.44 732.74,-317.82 734.66,-324.55"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="645" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1524,7 +1524,7 @@
 <title>lookup_nonvar/3</title>
 <polygon fill="cornsilk" stroke="black" points="1426.91,-326 1301.09,-326 1301.09,-290 1426.91,-290 1426.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1309.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node63_54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L308" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L308">
+<g id="a_node63_54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L308" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L308">
 <text xml:space="preserve" text-anchor="start" x="1314.49" y="-309.71" font-family="monospace" font-size="11.00">lookup_nonvar/3</text>
 </a>
 </g>
@@ -1536,12 +1536,12 @@
 <!-- insert/4&#45;&gt;lookup_nonvar/3 -->
 <g id="edge18" class="edge">
 <title>insert/4&#45;&gt;lookup_nonvar/3</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="calls">
 <path fill="none" stroke="black" d="M623.74,-406.63C648.88,-391.88 687.46,-371.61 724,-362 965.05,-298.6 1039.62,-361.3 1289.63,-326.17"/>
 <polygon fill="black" stroke="black" points="1290.01,-329.65 1299.4,-324.75 1289,-322.72 1290.01,-329.65"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L130">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L130">
 <text xml:space="preserve" text-anchor="start" x="724" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1549,12 +1549,12 @@
 <!-- intersection/2&#45;&gt;intersection_impl/4 -->
 <g id="edge25" class="edge">
 <title>intersection/2&#45;&gt;intersection_impl/4</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141" xlink:title="calls">
 <path fill="none" stroke="black" d="M958,-640.53C958,-622.28 958,-593.33 958,-571.7"/>
 <polygon fill="black" stroke="black" points="961.5,-571.77 958,-561.77 954.5,-571.77 961.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141">
 <text xml:space="preserve" text-anchor="start" x="958" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1562,12 +1562,12 @@
 <!-- intersection/2&#45;&gt;as_list/2 -->
 <g id="edge24" class="edge">
 <title>intersection/2&#45;&gt;as_list/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141" xlink:title="calls">
 <path fill="none" stroke="black" d="M935.64,-640.57C914.91,-622.85 885.44,-593.34 873,-560 860.33,-526.07 856.59,-504.82 882,-479 934.94,-425.19 990.29,-491.67 1048,-443 1079.65,-416.3 1092.94,-368.32 1098.38,-337.6"/>
 <polygon fill="black" stroke="black" points="1101.82,-338.29 1099.92,-327.86 1094.9,-337.19 1101.82,-338.29"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141">
 <text xml:space="preserve" text-anchor="start" x="882" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1577,7 +1577,7 @@
 <title>new/1</title>
 <polygon fill="cornsilk" stroke="black" points="1202.9,-560 1143.1,-560 1143.1,-524 1202.9,-524 1202.9,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1151.1" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node60_55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L282">
+<g id="a_node60_55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L282" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L282">
 <text xml:space="preserve" text-anchor="start" x="1156.5" y="-543.71" font-family="monospace" font-size="11.00">new/1</text>
 </a>
 </g>
@@ -1589,12 +1589,12 @@
 <!-- intersection/2&#45;&gt;new/1 -->
 <g id="edge23" class="edge">
 <title>intersection/2&#45;&gt;new/1</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141" xlink:title="calls">
 <path fill="none" stroke="black" d="M983.5,-640.73C1003.18,-627.73 1031.29,-609.85 1057,-596 1064.21,-592.11 1101.88,-575 1132.36,-561.25"/>
 <polygon fill="black" stroke="black" points="1133.72,-564.48 1141.4,-557.18 1130.85,-558.1 1133.72,-564.48"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L141">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L141">
 <text xml:space="preserve" text-anchor="start" x="1057" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1604,7 +1604,7 @@
 <title>intersection/3</title>
 <polygon fill="cornsilk" stroke="black" points="1232.61,-677 1113.39,-677 1113.39,-641 1232.61,-641 1232.61,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1121.39" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node48_56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146">
+<g id="a_node48_56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1126.79" y="-660.71" font-family="monospace" font-size="11.00">intersection/3</text>
 </a>
 </g>
@@ -1616,12 +1616,12 @@
 <!-- intersection/3&#45;&gt;intersection_impl/4 -->
 <g id="edge28" class="edge">
 <title>intersection/3&#45;&gt;intersection_impl/4</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M1150.8,-640.57C1133.29,-627.31 1107.92,-609.17 1084,-596 1062.75,-584.3 1038.38,-573.49 1016.77,-564.73"/>
 <polygon fill="black" stroke="black" points="1018.07,-561.48 1007.48,-561.03 1015.48,-567.98 1018.07,-561.48"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1099.31" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1629,12 +1629,12 @@
 <!-- intersection/3&#45;&gt;as_list/2 -->
 <g id="edge27" class="edge">
 <title>intersection/3&#45;&gt;as_list/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M1185.27,-640.63C1191.78,-630.64 1199.36,-617.61 1204,-605 1216.49,-571.05 1216.7,-559.87 1212,-524 1202.23,-449.46 1152.18,-373.86 1123.07,-335.26"/>
 <polygon fill="black" stroke="black" points="1125.95,-333.26 1117.08,-327.46 1120.4,-337.52 1125.95,-333.26"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1204.17" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1642,12 +1642,12 @@
 <!-- intersection/3&#45;&gt;new/1 -->
 <g id="edge26" class="edge">
 <title>intersection/3&#45;&gt;new/1</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M1173,-640.53C1173,-622.28 1173,-593.33 1173,-571.7"/>
 <polygon fill="black" stroke="black" points="1176.5,-571.77 1173,-561.77 1169.5,-571.77 1176.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L146">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1173" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1657,7 +1657,7 @@
 <title>lookup/2</title>
 <polygon fill="cornsilk" stroke="black" points="1320.81,-560 1241.19,-560 1241.19,-524 1320.81,-524 1320.81,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1249.19" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node49_57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L154">
+<g id="a_node49_57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L154">
 <text xml:space="preserve" text-anchor="start" x="1254.6" y="-543.71" font-family="monospace" font-size="11.00">lookup/2</text>
 </a>
 </g>
@@ -1669,12 +1669,12 @@
 <!-- lookup/2&#45;&gt;lookup/3 -->
 <g id="edge30" class="edge">
 <title>lookup/2&#45;&gt;lookup/3</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L154" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L154" xlink:title="calls">
 <path fill="none" stroke="black" d="M1281,-523.53C1281,-505.28 1281,-476.33 1281,-454.7"/>
 <polygon fill="black" stroke="black" points="1284.5,-454.77 1281,-444.77 1277.5,-454.77 1284.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L154">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L154">
 <text xml:space="preserve" text-anchor="start" x="1281" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1682,12 +1682,12 @@
 <!-- lookup/3&#45;&gt;as_list/2 -->
 <g id="edge32" class="edge">
 <title>lookup/3&#45;&gt;as_list/2</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159" xlink:title="calls">
 <path fill="none" stroke="black" d="M1268.32,-406.63C1257.71,-393.06 1241.51,-374.46 1224,-362 1203.47,-347.38 1178.27,-335.6 1156.11,-326.88"/>
 <polygon fill="black" stroke="black" points="1157.52,-323.68 1146.93,-323.39 1155.03,-330.22 1157.52,-323.68"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159">
 <text xml:space="preserve" text-anchor="start" x="1234.77" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1695,12 +1695,12 @@
 <!-- lookup/3&#45;&gt;lookup_nonvar/3 -->
 <g id="edge31" class="edge">
 <title>lookup/3&#45;&gt;lookup_nonvar/3</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159" xlink:title="calls">
 <path fill="none" stroke="black" d="M1293.61,-406.53C1307.27,-387.6 1329.24,-357.16 1345.01,-335.32"/>
 <polygon fill="black" stroke="black" points="1347.65,-337.64 1350.66,-327.48 1341.97,-333.54 1347.65,-337.64"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159">
 <text xml:space="preserve" text-anchor="start" x="1324.99" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1722,12 +1722,12 @@
 <!-- lookup/3&#45;&gt;list::member/2 -->
 <g id="edge69" class="edge">
 <title>lookup/3&#45;&gt;list::member/2</title>
-<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159" xlink:title="calls">
+<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159" xlink:title="calls">
 <path fill="none" stroke="black" d="M1281.96,-406.62C1282,-393.72 1280.59,-376.02 1274,-362 1269.2,-351.79 1261.65,-342.32 1253.8,-334.29"/>
 <polygon fill="black" stroke="black" points="1256.37,-331.9 1246.73,-327.52 1251.53,-336.96 1256.37,-331.9"/>
 </a>
 </g>
-<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L159">
+<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L159">
 <text xml:space="preserve" text-anchor="start" x="1277.06" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1737,7 +1737,7 @@
 <title>lookup/4</title>
 <polygon fill="cornsilk" stroke="black" points="1418.81,-560 1339.19,-560 1339.19,-524 1418.81,-524 1418.81,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1347.19" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node51_59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L166">
+<g id="a_node51_59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1352.6" y="-543.71" font-family="monospace" font-size="11.00">lookup/4</text>
 </a>
 </g>
@@ -1749,12 +1749,12 @@
 <!-- lookup/4&#45;&gt;lookup/3 -->
 <g id="edge33" class="edge">
 <title>lookup/4&#45;&gt;lookup/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L166" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1364.12,-523.53C1347.83,-504.43 1321.57,-473.61 1302.93,-451.73"/>
 <polygon fill="black" stroke="black" points="1305.83,-449.75 1296.68,-444.41 1300.51,-454.29 1305.83,-449.75"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L166">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1332.94" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1764,7 +1764,7 @@
 <title>next/4</title>
 <polygon fill="cornsilk" stroke="black" points="1628.2,-677 1561.8,-677 1561.8,-641 1628.2,-641 1628.2,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1569.8" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node54_60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L189">
+<g id="a_node54_60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="1575.2" y="-660.71" font-family="monospace" font-size="11.00">next/4</text>
 </a>
 </g>
@@ -1776,12 +1776,12 @@
 <!-- next/4&#45;&gt;next_impl/5 -->
 <g id="edge37" class="edge">
 <title>next/4&#45;&gt;next_impl/5</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L189" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L189" xlink:title="calls">
 <path fill="none" stroke="black" d="M1601.68,-640.53C1608.77,-622.02 1620.06,-592.52 1628.36,-570.8"/>
 <polygon fill="black" stroke="black" points="1631.55,-572.26 1631.86,-561.67 1625.02,-569.76 1631.55,-572.26"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L189">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="1618.32" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1789,12 +1789,12 @@
 <!-- next/4&#45;&gt;lookup_nonvar/3 -->
 <g id="edge36" class="edge">
 <title>next/4&#45;&gt;lookup_nonvar/3</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L189" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L189" xlink:title="calls">
 <path fill="none" stroke="black" d="M1583.54,-640.69C1546.06,-584.06 1426.88,-404 1381.64,-335.66"/>
 <polygon fill="black" stroke="black" points="1384.8,-334.08 1376.36,-327.67 1378.96,-337.94 1384.8,-334.08"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L189">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="1482.17" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1804,7 +1804,7 @@
 <title>previous/4</title>
 <polygon fill="cornsilk" stroke="black" points="1808.41,-443 1715.59,-443 1715.59,-407 1808.41,-407 1808.41,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1723.59" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node55_61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L193">
+<g id="a_node55_61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="1728.99" y="-426.71" font-family="monospace" font-size="11.00">previous/4</text>
 </a>
 </g>
@@ -1816,12 +1816,12 @@
 <!-- previous/4&#45;&gt;previous_impl/5 -->
 <g id="edge39" class="edge">
 <title>previous/4&#45;&gt;previous_impl/5</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L193" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M1767.25,-406.7C1772.2,-392.99 1780.83,-374.17 1794,-362 1808.78,-348.33 1827.6,-337.9 1846.15,-330.07"/>
 <polygon fill="black" stroke="black" points="1847.31,-333.37 1855.31,-326.42 1844.72,-326.87 1847.31,-333.37"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L193">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="1794" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1829,12 +1829,12 @@
 <!-- previous/4&#45;&gt;lookup_nonvar/3 -->
 <g id="edge38" class="edge">
 <title>previous/4&#45;&gt;lookup_nonvar/3</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L193" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M1715.17,-410.47C1645.95,-390.47 1515.79,-352.86 1434.85,-329.47"/>
 <polygon fill="black" stroke="black" points="1436.29,-326.25 1425.71,-326.83 1434.35,-332.97 1436.29,-326.25"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L193">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="1574.93" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1844,7 +1844,7 @@
 <title>update/5</title>
 <polygon fill="cornsilk" stroke="black" points="835.81,-209 756.19,-209 756.19,-173 835.81,-173 835.81,-209"/>
 <text xml:space="preserve" text-anchor="start" x="764.19" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node58_62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L216">
+<g id="a_node58_62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L216">
 <text xml:space="preserve" text-anchor="start" x="769.6" y="-192.71" font-family="monospace" font-size="11.00">update/5</text>
 </a>
 </g>
@@ -1856,12 +1856,12 @@
 <!-- update/4&#45;&gt;update/5 -->
 <g id="edge41" class="edge">
 <title>update/4&#45;&gt;update/5</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L213" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L213" xlink:title="calls">
 <path fill="none" stroke="black" d="M786.67,-289.53C788.42,-271.28 791.19,-242.33 793.25,-220.7"/>
 <polygon fill="black" stroke="black" points="796.74,-221.05 794.21,-210.76 789.77,-220.38 796.74,-221.05"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L213">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L213">
 <text xml:space="preserve" text-anchor="start" x="790.83" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1871,7 +1871,7 @@
 <title>depth/2</title>
 <polygon fill="cornsilk" stroke="black" points="2186.5,-560 2113.5,-560 2113.5,-524 2186.5,-524 2186.5,-560"/>
 <text xml:space="preserve" text-anchor="start" x="2121.5" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node59_63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L272" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L272">
+<g id="a_node59_63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L272" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L272">
 <text xml:space="preserve" text-anchor="start" x="2126.9" y="-543.71" font-family="monospace" font-size="11.00">depth/2</text>
 </a>
 </g>
@@ -1885,7 +1885,7 @@
 <title>valid/1</title>
 <polygon fill="cornsilk" stroke="black" points="2186.5,-794 2113.5,-794 2113.5,-758 2186.5,-758 2186.5,-794"/>
 <text xml:space="preserve" text-anchor="start" x="2121.5" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node61_64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L284">
+<g id="a_node61_64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="2126.9" y="-777.71" font-family="monospace" font-size="11.00">valid/1</text>
 </a>
 </g>
@@ -1899,7 +1899,7 @@
 <title>valid_/1</title>
 <polygon fill="cornsilk" stroke="black" points="2189.81,-677 2110.19,-677 2110.19,-641 2189.81,-641 2189.81,-677"/>
 <text xml:space="preserve" text-anchor="start" x="2118.19" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node62_65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L288">
+<g id="a_node62_65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="2123.6" y="-660.71" font-family="monospace" font-size="11.00">valid_/1</text>
 </a>
 </g>
@@ -1911,12 +1911,12 @@
 <!-- valid/1&#45;&gt;valid_/1 -->
 <g id="edge43" class="edge">
 <title>valid/1&#45;&gt;valid_/1</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L284" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L284" xlink:title="calls">
 <path fill="none" stroke="black" d="M2151.55,-757.64C2152.49,-745.21 2153.43,-728.08 2153,-713 2152.78,-705.05 2152.36,-696.43 2151.91,-688.5"/>
 <polygon fill="black" stroke="black" points="2155.41,-688.45 2151.31,-678.69 2148.43,-688.88 2155.41,-688.45"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L284">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L284" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L284">
 <text xml:space="preserve" text-anchor="start" x="2153.11" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1924,12 +1924,12 @@
 <!-- valid_/1&#45;&gt;depth/2 -->
 <g id="edge45" class="edge">
 <title>valid_/1&#45;&gt;depth/2</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L291" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L291" xlink:title="calls">
 <path fill="none" stroke="black" d="M2150,-640.53C2150,-622.28 2150,-593.33 2150,-571.7"/>
 <polygon fill="black" stroke="black" points="2153.5,-571.77 2150,-561.77 2146.5,-571.77 2153.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L291" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L291">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L291" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L291">
 <text xml:space="preserve" text-anchor="start" x="2150" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1937,12 +1937,12 @@
 <!-- valid_/1&#45;&gt;valid/1 -->
 <g id="edge44" class="edge">
 <title>valid_/1&#45;&gt;valid/1</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L291" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L291" xlink:title="calls">
 <path fill="none" stroke="black" d="M2135.14,-677.29C2126.52,-689.4 2118.07,-706.18 2122,-722 2124.19,-730.85 2128.16,-739.85 2132.44,-747.86"/>
 <polygon fill="black" stroke="black" points="2129.34,-749.49 2137.36,-756.41 2135.41,-746 2129.34,-749.49"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L291" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/dictionaries/two3tree.lgt#L291">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L291" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dictionaries/two3tree.lgt#L291">
 <text xml:space="preserve" text-anchor="start" x="2122" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

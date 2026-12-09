@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 686,-140 686,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol rdf_handler_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 16:03</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 20:02</text>
 <g id="clust1" class="cluster">
 <title>cluster_rdf_handler_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="rdf_handler_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 662,-46 662,-46 668,-46 674,-52 674,-58 674,-58 674,-116 674,-116 674,-122 668,-128 662,-128 662,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">rdf_handler_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Called once before any other event.">
 <polygon fill="springgreen" stroke="black" points="91.5,-92 18.5,-92 18.5,-56 91.5,-56 91.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.9" y="-75.71" font-family="monospace" font-size="11.00">begin/0</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Called for each statement (a well&#45;formed triple or quad) in the order found in the document. Blank nodes in different documents must be assumed to be different blank nodes even if they have the same label.">
 <polygon fill="springgreen" stroke="black" points="208.71,-92 109.29,-92 109.29,-56 208.71,-56 208.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="117.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L38" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L38">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L38" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L38">
 <text xml:space="preserve" text-anchor="start" x="122.69" y="-75.71" font-family="monospace" font-size="11.00">statement/1</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Called by the parsers of syntaxes with named graphs when a named graph block is found (including blocks with no statements, which allows empty named graphs to be represented), before the statements in the block. The graph name is an IRI or blank node term. Parsers of syntaxes without named graph blocks never call this predicate.">
 <polygon fill="springgreen" stroke="black" points="299.5,-92 226.5,-92 226.5,-56 299.5,-56 299.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="234.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L45">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L45">
 <text xml:space="preserve" text-anchor="start" x="239.9" y="-75.71" font-family="monospace" font-size="11.00">graph/1</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Called when the RDF version of the document (``&#39;1.1&#39;`` or ``&#39;1.2&#39;``) is declared by the document or selected using a parser option.">
 <polygon fill="springgreen" stroke="black" points="404.11,-92 317.89,-92 317.89,-56 404.11,-56 404.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="325.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L52">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="331.3" y="-75.71" font-family="monospace" font-size="11.00">version/1</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Called when a base IRI is declared (resolved against the previous base IRI, if any).">
 <polygon fill="springgreen" stroke="black" points="488.2,-92 421.8,-92 421.8,-56 488.2,-56 488.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="429.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L59">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L59" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L59">
 <text xml:space="preserve" text-anchor="start" x="435.2" y="-75.71" font-family="monospace" font-size="11.00">base/1</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Called when a namespace prefix is declared in syntaxes that support prefixes. The namespace IRI is resolved against the base IRI. The prefix does not include the colon.">
 <polygon fill="springgreen" stroke="black" points="585.81,-92 506.19,-92 506.19,-56 585.81,-56 585.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="514.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L66">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="519.6" y="-75.71" font-family="monospace" font-size="11.00">prefix/2</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Called once after the last event when the document is successfully parsed.">
 <polygon fill="springgreen" stroke="black" points="663.9,-92 604.1,-92 604.1,-56 663.9,-56 663.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="612.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_handler_protocol.lgt#L73">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_handler_protocol.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="617.5" y="-75.71" font-family="monospace" font-size="11.00">end/0</text>
 </a>
 </g>

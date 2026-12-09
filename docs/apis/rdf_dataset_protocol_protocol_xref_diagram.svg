@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 2257,-140 2257,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol rdf_dataset_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 16:03</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 20:02</text>
 <g id="clust1" class="cluster">
 <title>cluster_rdf_dataset_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="rdf_dataset_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2233,-46 2233,-46 2239,-46 2245,-52 2245,-58 2245,-58 2245,-116 2245,-116 2245,-122 2239,-128 2233,-128 2233,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">rdf_dataset_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Creates a new empty dataset.">
 <polygon fill="springgreen" stroke="black" points="77.9,-92 18.1,-92 18.1,-56 77.9,-56 77.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.5" y="-75.71" font-family="monospace" font-size="11.00">new/1</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Creates a new dataset from a list of quads. Duplicated quads are discarded.">
 <polygon fill="springgreen" stroke="black" points="155.9,-92 96.1,-92 96.1,-56 155.9,-56 155.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="104.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L39">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L39">
 <text xml:space="preserve" text-anchor="start" x="109.5" y="-75.71" font-family="monospace" font-size="11.00">new/2</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="True iff the dataset has no quads.">
 <polygon fill="springgreen" stroke="black" points="246.5,-92 173.5,-92 173.5,-56 246.5,-56 246.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="181.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L51">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L51" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L51">
 <text xml:space="preserve" text-anchor="start" x="186.9" y="-75.71" font-family="monospace" font-size="11.00">empty/1</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Adds a quad to a dataset. Succeeds, returning the same dataset, if the quad is already in the dataset.">
 <polygon fill="springgreen" stroke="black" points="323.9,-92 264.1,-92 264.1,-56 323.9,-56 323.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="272.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L58">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L58" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L58">
 <text xml:space="preserve" text-anchor="start" x="277.5" y="-75.71" font-family="monospace" font-size="11.00">add/3</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Adds a list of quads to a dataset.">
 <polygon fill="springgreen" stroke="black" points="428.11,-92 341.89,-92 341.89,-56 428.11,-56 428.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="349.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L69" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L69">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L69" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L69">
 <text xml:space="preserve" text-anchor="start" x="355.3" y="-75.71" font-family="monospace" font-size="11.00">add_all/3</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Removes a quad from a dataset. Succeeds, returning the same dataset, if the quad is not in the dataset.">
 <polygon fill="springgreen" stroke="black" points="525.81,-92 446.19,-92 446.19,-56 525.81,-56 525.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="454.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L81">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="459.6" y="-75.71" font-family="monospace" font-size="11.00">remove/3</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Removes a list of quads from a dataset.">
 <polygon fill="springgreen" stroke="black" points="650.01,-92 543.99,-92 543.99,-56 650.01,-56 650.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="551.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L88">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="557.39" y="-75.71" font-family="monospace" font-size="11.00">remove_all/3</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Adds a named graph, possibly empty, to a dataset. The dataset is unchanged if it already has a graph with that name.">
 <polygon fill="springgreen" stroke="black" points="767.71,-92 668.29,-92 668.29,-56 767.71,-56 767.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="676.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L95">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="681.69" y="-75.71" font-family="monospace" font-size="11.00">add_graph/3</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="True iff the dataset has a named graph with the given name, even if the graph is empty. The default graph is always present: the predicate is also true for ``default``.">
 <polygon fill="springgreen" stroke="black" points="884.71,-92 785.29,-92 785.29,-56 884.71,-56 884.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="793.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L106">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="798.69" y="-75.71" font-family="monospace" font-size="11.00">has_graph/2</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Removes a named graph and all its quads from a dataset. For the default graph, removes all its quads (the default graph is always present).">
 <polygon fill="springgreen" stroke="black" points="1021.61,-92 902.39,-92 902.39,-56 1021.61,-56 1021.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="910.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L113" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L113">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L113" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L113">
 <text xml:space="preserve" text-anchor="start" x="915.79" y="-75.71" font-family="monospace" font-size="11.00">remove_graph/3</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="True iff the (ground) quad is in the dataset.">
 <polygon fill="springgreen" stroke="black" points="1132.41,-92 1039.59,-92 1039.59,-56 1132.41,-56 1132.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1047.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L120">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L120">
 <text xml:space="preserve" text-anchor="start" x="1052.99" y="-75.71" font-family="monospace" font-size="11.00">contains/2</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Enumerates, by backtracking, the quads in a dataset that unify with a quad pattern ``q(Subject, Predicate, Object, Graph)`` where any position can be unbound. An unbound graph position ranges over the default graph (``default``) and all the named graphs. Quads are enumerated in an unspecified order.">
 <polygon fill="springgreen" stroke="black" points="1223.5,-92 1150.5,-92 1150.5,-56 1223.5,-56 1223.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1158.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L127" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L127">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L127" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L127">
 <text xml:space="preserve" text-anchor="start" x="1163.9" y="-75.71" font-family="monospace" font-size="11.00">match/2</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="Returns the list of all quads in a dataset sorted by the standard order of terms.">
 <polygon fill="springgreen" stroke="black" points="1314.5,-92 1241.5,-92 1241.5,-56 1314.5,-56 1314.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1249.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L134">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L134">
 <text xml:space="preserve" text-anchor="start" x="1254.9" y="-75.71" font-family="monospace" font-size="11.00">quads/2</text>
 </a>
 </g>
@@ -251,7 +251,7 @@
 <g id="a_node14"><a xlink:title="Returns the sorted list of triples of a graph of a dataset (``default`` or a graph name). The list is empty when the graph is not in the dataset.">
 <polygon fill="springgreen" stroke="black" points="1419.11,-92 1332.89,-92 1332.89,-56 1419.11,-56 1419.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1340.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L141">
+<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L141">
 <text xml:space="preserve" text-anchor="start" x="1346.3" y="-75.71" font-family="monospace" font-size="11.00">triples/3</text>
 </a>
 </g>
@@ -268,7 +268,7 @@
 <g id="a_node15"><a xlink:title="Returns the sorted list of the names of the named graphs in a dataset, including the empty named graphs (the default graph is not included).">
 <polygon fill="springgreen" stroke="black" points="1549.31,-92 1436.69,-92 1436.69,-56 1549.31,-56 1549.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1444.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L148">
+<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="1450.09" y="-75.71" font-family="monospace" font-size="11.00">graph_names/2</text>
 </a>
 </g>
@@ -285,7 +285,7 @@
 <g id="a_node16"><a xlink:title="Returns the total number of quads in a dataset.">
 <polygon fill="springgreen" stroke="black" points="1634.2,-92 1567.8,-92 1567.8,-56 1634.2,-56 1634.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1575.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L155" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L155">
+<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L155" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L155">
 <text xml:space="preserve" text-anchor="start" x="1581.2" y="-75.71" font-family="monospace" font-size="11.00">size/2</text>
 </a>
 </g>
@@ -302,7 +302,7 @@
 <g id="a_node17"><a xlink:title="Returns the minimum RDF version (``&#39;1.1&#39;`` or ``&#39;1.2&#39;``) required by a dataset. The result is ``&#39;1.2&#39;`` iff the dataset contains a triple term or a directional language&#45;tagged string.">
 <polygon fill="springgreen" stroke="black" points="1765.31,-92 1652.69,-92 1652.69,-56 1765.31,-56 1765.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1660.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L162" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L162">
+<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L162" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L162">
 <text xml:space="preserve" text-anchor="start" x="1666.09" y="-75.71" font-family="monospace" font-size="11.00">rdf_version/2</text>
 </a>
 </g>
@@ -319,7 +319,7 @@
 <g id="a_node18"><a xlink:title="Converts a dataset to a sorted list of facts using the default options. Same as calling ``as_facts/3`` with an empty list of options.">
 <polygon fill="springgreen" stroke="black" points="1876.41,-92 1783.59,-92 1783.59,-56 1876.41,-56 1876.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1791.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L169">
+<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="1796.99" y="-75.71" font-family="monospace" font-size="11.00">as_facts/2</text>
 </a>
 </g>
@@ -336,7 +336,7 @@
 <g id="a_node19"><a xlink:title="Converts a dataset to a sorted list of facts using the given options (see the ``rdf_facts_protocol`` protocol). By default, the facts are ``quad(Subject, Predicate, Object, Graph)`` facts for all the graphs. With the ``shape(triple)`` option, the facts are the triples of the graph selected by the ``graph(Graph)`` option (the default graph by default). With the ``graph_facts(true)`` option, ``graph(Name)`` facts are also generated for all the named graphs, including the empty ones. The facts are not asserted.">
 <polygon fill="springgreen" stroke="black" points="1987.41,-92 1894.59,-92 1894.59,-56 1987.41,-56 1987.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1902.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L176">
+<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L176">
 <text xml:space="preserve" text-anchor="start" x="1907.99" y="-75.71" font-family="monospace" font-size="11.00">as_facts/3</text>
 </a>
 </g>
@@ -353,7 +353,7 @@
 <g id="a_node20"><a xlink:title="Creates a dataset from a list of facts using the default options. Same as calling ``from_facts/3`` with an empty list of options.">
 <polygon fill="springgreen" stroke="black" points="2111.01,-92 2004.99,-92 2004.99,-56 2111.01,-56 2111.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2012.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L190">
+<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L190">
 <text xml:space="preserve" text-anchor="start" x="2018.39" y="-75.71" font-family="monospace" font-size="11.00">from_facts/2</text>
 </a>
 </g>
@@ -370,7 +370,7 @@
 <g id="a_node21"><a xlink:title="Creates a dataset from a list of facts using the given options (see the ``rdf_facts_protocol`` protocol). By default, the facts are ``quad(Subject, Predicate, Object, Graph)`` facts. With the ``shape(triple)`` option, the triples are added to the graph selected by the ``graph(Graph)`` option (the default graph by default). With the ``graph_facts(true)`` option, ``graph(Name)`` facts add (possibly empty) named graphs. Blank nodes are not renamed.">
 <polygon fill="springgreen" stroke="black" points="2235.01,-92 2128.99,-92 2128.99,-56 2235.01,-56 2235.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2136.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5cab6e4ec445a6e01893542342ccaae7532843de/library/rdf_protocols/rdf_dataset_protocol.lgt#L202">
+<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_dataset_protocol.lgt#L202">
 <text xml:space="preserve" text-anchor="start" x="2142.39" y="-75.71" font-family="monospace" font-size="11.00">from_facts/3</text>
 </a>
 </g>
