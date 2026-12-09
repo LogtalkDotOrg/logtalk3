@@ -519,8 +519,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-11-15</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-09</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -588,7 +588,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> is not a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Statements)</span></code></div>
 </div>
@@ -636,13 +636,21 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> or <code class="docutils literal notranslate"><span class="pre">Origins</span></code> is a partial list or contains a variable:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> is a partial list or a list with an element which is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> or <code class="docutils literal notranslate"><span class="pre">Origins</span></code> is not a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Statements</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Statements)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Origins</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Origins</span></code> is neither a partial list nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Origins)</span></code></div>
 </div>
 <div class="line">An invalid statement or origin is supplied, or the list lengths differ:</div>
 <div class="line-block">

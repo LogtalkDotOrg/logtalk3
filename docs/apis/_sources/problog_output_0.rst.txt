@@ -14,8 +14,8 @@ Strict data-only decoding of ProbLog --format prolog query probabilities.
 |    ``logtalk_load(problog(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-12
+| **Version:** 1:0:1
+| **Date:** 2026-12-09
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -54,6 +54,32 @@ Decodes a complete output document and process metadata. Nonzero status and malf
 |    ``decode(Codes,Diagnostics,RawStatus,NormalizedStatus,SourceMap,Result)``
 | **Mode and number of proofs:**
 |    ``decode(+list(integer),+list(integer),+term,+compound,+list(compound),-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Codes`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Codes`` is ground but not a list of character codes:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the list ``Codes`` is ground but not an integer:
+|        ``type_error(integer,Code)``
+|    An element ``Code`` of the list ``Codes`` is an integer but not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Diagnostics`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Diagnostics`` is ground but not a list of character codes:
+|        ``type_error(codes,Diagnostics)``
+|    An element ``Code`` of the list ``Diagnostics`` is ground but not an integer:
+|        ``type_error(integer,Code)``
+|    An element ``Code`` of the list ``Diagnostics`` is an integer but not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``RawStatus`` is not a ground term:
+|        ``instantiation_error``
+|    ``NormalizedStatus`` is not a ground term:
+|        ``instantiation_error``
+|    ``SourceMap`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``SourceMap`` is neither a variable nor a list:
+|        ``type_error(list,SourceMap)``
 
 
 ------------

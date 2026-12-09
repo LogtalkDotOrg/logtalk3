@@ -22,9 +22,9 @@
 :- object(problog_program).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-15,
+		date is 2026-12-09,
 		comment is 'Canonical ground ProbLog statement validation and source generation.'
 	]).
 
@@ -35,7 +35,7 @@
 		argnames is ['Statements', 'Codes'],
 		exceptions is [
 			'``Statements`` is a partial list or contains a variable' - instantiation_error,
-			'``Statements`` is not a list' - type_error(list, 'Statements'),
+			'``Statements`` is neither a partial list nor a list' - type_error(list, 'Statements'),
 			'A statement or one of its terms is outside the documented ProbLog AST' - domain_error(problog_statement, 'Statement')
 		],
 		remarks is [
@@ -55,8 +55,10 @@
 		comment is 'Serializes statements with origins and returns generated ``line(Start, End, Origin)`` source-map entries.',
 		argnames is ['Statements', 'Origins', 'Codes', 'SourceMap'],
 		exceptions is [
-			'``Statements`` or ``Origins`` is a partial list or contains a variable' - instantiation_error,
-			'``Statements`` or ``Origins`` is not a list' - type_error(list, 'Statements'),
+			'``Statements`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Statements`` is neither a partial list nor a list' - type_error(list, 'Statements'),
+			'``Origins`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Origins`` is neither a partial list nor a list' - type_error(list, 'Origins'),
 			'An invalid statement or origin is supplied, or the list lengths differ' - domain_error(problog_origins, 'Origins')
 		]
 	]).

@@ -14,8 +14,8 @@ Canonical ground ProbLog statement validation and source generation.
 |    ``logtalk_load(problog(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-11-15
+| **Version:** 1:0:1
+| **Date:** 2026-12-09
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -57,7 +57,7 @@ Serializes a list of fully ground canonical ProbLog statements to character code
 | **Exceptions:**
 |    ``Statements`` is a partial list or contains a variable:
 |        ``instantiation_error``
-|    ``Statements`` is not a list:
+|    ``Statements`` is neither a partial list nor a list:
 |        ``type_error(list,Statements)``
 |    A statement or one of its terms is outside the documented ProbLog AST:
 |        ``domain_error(problog_statement,Statement)``
@@ -92,10 +92,14 @@ Serializes statements with origins and returns generated ``line(Start, End, Orig
 |    ``serialize(+list,+list,-list(integer),-list(compound))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Statements`` or ``Origins`` is a partial list or contains a variable:
+|    ``Statements`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
-|    ``Statements`` or ``Origins`` is not a list:
+|    ``Statements`` is neither a partial list nor a list:
 |        ``type_error(list,Statements)``
+|    ``Origins`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Origins`` is neither a partial list nor a list:
+|        ``type_error(list,Origins)``
 |    An invalid statement or origin is supplied, or the list lengths differ:
 |        ``domain_error(problog_origins,Origins)``
 

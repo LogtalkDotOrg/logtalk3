@@ -22,9 +22,9 @@
 :- object(problog_output).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-12,
+		date is 2026-12-09,
 		comment is 'Strict data-only decoding of ProbLog --format prolog query probabilities.'
 	]).
 
@@ -32,7 +32,21 @@
 	:- mode(decode(+list(integer), +list(integer), +term, +compound, +list(compound), -compound), one_or_error).
 	:- info(decode/6, [
 		comment is 'Decodes a complete output document and process metadata. Nonzero status and malformed output raise problog_solver_error/4 retaining both output streams.',
-		argnames is ['Codes', 'Diagnostics', 'RawStatus', 'NormalizedStatus', 'SourceMap', 'Result']
+		argnames is ['Codes', 'Diagnostics', 'RawStatus', 'NormalizedStatus', 'SourceMap', 'Result'],
+		exceptions is [
+			'``Codes`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Codes`` is ground but not a list of character codes' - type_error(codes, 'Codes'),
+			'An element ``Code`` of the list ``Codes`` is ground but not an integer' - type_error(integer, 'Code'),
+			'An element ``Code`` of the list ``Codes`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
+			'``Diagnostics`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Diagnostics`` is ground but not a list of character codes' - type_error(codes, 'Diagnostics'),
+			'An element ``Code`` of the list ``Diagnostics`` is ground but not an integer' - type_error(integer, 'Code'),
+			'An element ``Code`` of the list ``Diagnostics`` is an integer but not a valid character code' - domain_error(character_code, 'Code'),
+			'``RawStatus`` is not a ground term' - instantiation_error,
+			'``NormalizedStatus`` is not a ground term' - instantiation_error,
+			'``SourceMap`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``SourceMap`` is neither a variable nor a list' - type_error(list, 'SourceMap')
+		]
 	]).
 
 	:- public(valid_result/1).
