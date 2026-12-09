@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-752 2711,-752 2711,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object asp_process</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 11:01</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 12:53</text>
 <g id="clust1" class="cluster">
 <title>cluster_asp_process_object</title>
 <g id="a_clust1"><a xlink:title="asp_process">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2687,-46 2687,-46 2693,-46 2699,-52 2699,-58 2699,-58 2699,-728 2699,-728 2699,-734 2693,-740 2687,-740 2687,-740 20,-740 20,-740 14,-740 8,-734 8,-728 8,-728 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-724.46" font-family="monospace" font-size="10.00" fill="dimgray">asp_process</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Runs the CLI using an owned directory and separate UTF&#45;8 output files, returning only after cleanup.">
 <polygon fill="springgreen" stroke="black" points="2069.9,-704 2010.1,-704 2010.1,-668 2069.9,-668 2069.9,-704"/>
 <text xml:space="preserve" text-anchor="start" x="2018.1" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L34">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L34">
 <text xml:space="preserve" text-anchor="start" x="2023.5" y="-687.71" font-family="monospace" font-size="11.00">run/7</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>check_source/1</title>
 <polygon fill="cornsilk" stroke="black" points="2204.61,-587 2085.39,-587 2085.39,-551 2204.61,-551 2204.61,-587"/>
 <text xml:space="preserve" text-anchor="start" x="2093.39" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L105">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L105">
 <text xml:space="preserve" text-anchor="start" x="2098.79" y="-570.71" font-family="monospace" font-size="11.00">check_source/1</text>
 </a>
 </g>
@@ -58,12 +58,12 @@
 <!-- run/7&#45;&gt;check_source/1 -->
 <g id="edge1" class="edge">
 <title>run/7&#45;&gt;check_source/1</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2055.95,-667.53C2073.39,-648.43 2101.53,-617.61 2121.51,-595.73"/>
 <polygon fill="black" stroke="black" points="2124.07,-598.12 2128.23,-588.37 2118.9,-593.4 2124.07,-598.12"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="2095.65" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -73,7 +73,7 @@
 <title>platform/1</title>
 <polygon fill="cornsilk" stroke="black" points="2034.41,-515 1941.59,-515 1941.59,-479 2034.41,-479 2034.41,-515"/>
 <text xml:space="preserve" text-anchor="start" x="1949.59" y="-499.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L117">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L117">
 <text xml:space="preserve" text-anchor="start" x="1954.99" y="-498.71" font-family="monospace" font-size="11.00">platform/1</text>
 </a>
 </g>
@@ -85,12 +85,12 @@
 <!-- run/7&#45;&gt;platform/1 -->
 <g id="edge2" class="edge">
 <title>run/7&#45;&gt;platform/1</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2027.17,-667.74C2020.41,-657.78 2012.58,-644.74 2008,-632 1995.43,-597.11 1990.76,-554.37 1989.02,-526.68"/>
 <polygon fill="black" stroke="black" points="1992.53,-526.76 1988.51,-516.96 1985.54,-527.13 1992.53,-526.76"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="2008" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -100,7 +100,7 @@
 <title>create_workspace/2</title>
 <polygon fill="cornsilk" stroke="black" points="1097.81,-587 952.19,-587 952.19,-551 1097.81,-551 1097.81,-587"/>
 <text xml:space="preserve" text-anchor="start" x="960.19" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="965.59" y="-570.71" font-family="monospace" font-size="11.00">create_workspace/2</text>
 </a>
 </g>
@@ -112,12 +112,12 @@
 <!-- run/7&#45;&gt;create_workspace/2 -->
 <g id="edge3" class="edge">
 <title>run/7&#45;&gt;create_workspace/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2009.62,-681.56C1874.16,-666.21 1322.49,-603.71 1109.48,-579.57"/>
 <polygon fill="black" stroke="black" points="1109.9,-576.1 1099.57,-578.45 1109.12,-583.05 1109.9,-576.1"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="1562.93" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -127,7 +127,7 @@
 <title>run_in_workspace/9</title>
 <polygon fill="cornsilk" stroke="black" points="1490.81,-587 1345.19,-587 1345.19,-551 1490.81,-551 1490.81,-587"/>
 <text xml:space="preserve" text-anchor="start" x="1353.19" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150">
+<g id="a_node6_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="1358.59" y="-570.71" font-family="monospace" font-size="11.00">run_in_workspace/9</text>
 </a>
 </g>
@@ -139,12 +139,12 @@
 <!-- run/7&#45;&gt;run_in_workspace/9 -->
 <g id="edge4" class="edge">
 <title>run/7&#45;&gt;run_in_workspace/9</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2010,-679.45C1918.86,-662.6 1642.88,-611.58 1502.28,-585.58"/>
 <polygon fill="black" stroke="black" points="1503.12,-582.18 1492.65,-583.8 1501.84,-589.06 1503.12,-582.18"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="1747.65" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -154,7 +154,7 @@
 <title>remove_workspace/1</title>
 <polygon fill="cornsilk" stroke="black" points="2457.81,-587 2312.19,-587 2312.19,-551 2457.81,-551 2457.81,-587"/>
 <text xml:space="preserve" text-anchor="start" x="2320.19" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L309" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L309">
+<g id="a_node20_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L309" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L309">
 <text xml:space="preserve" text-anchor="start" x="2325.59" y="-570.71" font-family="monospace" font-size="11.00">remove_workspace/1</text>
 </a>
 </g>
@@ -166,12 +166,12 @@
 <!-- run/7&#45;&gt;remove_workspace/1 -->
 <g id="edge5" class="edge">
 <title>run/7&#45;&gt;remove_workspace/1</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2070.15,-678.91C2110.7,-670.34 2184.81,-653.35 2246,-632 2278.16,-620.78 2313.17,-605.14 2340.01,-592.38"/>
 <polygon fill="black" stroke="black" points="2341.38,-595.6 2348.87,-588.12 2338.35,-589.29 2341.38,-595.6"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="2269.33" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -181,7 +181,7 @@
 <title>transport_error/3</title>
 <polygon fill="cornsilk" stroke="black" points="459.51,-326 320.49,-326 320.49,-290 459.51,-290 459.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="328.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L322" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L322">
+<g id="a_node22_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L322" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L322">
 <text xml:space="preserve" text-anchor="start" x="333.89" y="-309.71" font-family="monospace" font-size="11.00">transport_error/3</text>
 </a>
 </g>
@@ -193,12 +193,12 @@
 <!-- run/7&#45;&gt;transport_error/3 -->
 <g id="edge6" class="edge">
 <title>run/7&#45;&gt;transport_error/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2009.87,-684.48C1785.38,-680.28 378.63,-648.72 253,-515 220.12,-480 227.82,-449.59 250,-407 268.05,-372.33 304.6,-347.39 335.83,-331.35"/>
 <polygon fill="black" stroke="black" points="336.97,-334.69 344.39,-327.12 333.87,-328.41 336.97,-334.69"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="253" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -220,12 +220,12 @@
 <!-- run/7&#45;&gt;type::check/3 -->
 <g id="edge34" class="edge">
 <title>run/7&#45;&gt;type::check/3</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2039.91,-667.92C2040.05,-642.31 2041.39,-592.51 2049,-551 2055.23,-516.95 2067.54,-479.07 2076.46,-454.03"/>
 <polygon fill="black" stroke="black" points="2079.65,-455.5 2079.78,-444.91 2073.07,-453.11 2079.65,-455.5"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="2049" y="-566.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -247,12 +247,12 @@
 <!-- run/7&#45;&gt;process::quote/3 -->
 <g id="edge35" class="edge">
 <title>run/7&#45;&gt;process::quote/3</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2070.33,-676.73C2110.04,-664.24 2178.73,-636.58 2214,-587 2241.78,-547.94 2238.72,-489.3 2233.6,-454.62"/>
 <polygon fill="black" stroke="black" points="2237.08,-454.21 2232,-444.91 2230.18,-455.35 2237.08,-454.21"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="2230.18" y="-566.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -274,12 +274,12 @@
 <!-- run/7&#45;&gt;list::member/2 -->
 <g id="edge36" class="edge">
 <title>run/7&#45;&gt;list::member/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="calls">
 <path fill="none" stroke="black" d="M2070.15,-679.43C2118.72,-670.33 2217.23,-651.34 2300,-632 2355.54,-619.02 2417.94,-602.47 2464.47,-589.73"/>
 <polygon fill="black" stroke="black" points="2465.17,-593.17 2473.89,-587.14 2463.32,-586.42 2465.17,-593.17"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L83">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="2332.14" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -287,12 +287,12 @@
 <!-- check_source/1&#45;&gt;type::check/3 -->
 <g id="edge37" class="edge">
 <title>check_source/1&#45;&gt;type::check/3</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L105" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L105" xlink:title="calls">
 <path fill="none" stroke="black" d="M2137.89,-550.59C2128.01,-526.4 2110.02,-482.36 2098.29,-453.65"/>
 <polygon fill="black" stroke="black" points="2101.58,-452.45 2094.56,-444.51 2095.1,-455.09 2101.58,-452.45"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L105">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L105">
 <text xml:space="preserve" text-anchor="start" x="2122.9" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -300,12 +300,12 @@
 <!-- check_source/1&#45;&gt;process::quote/3 -->
 <g id="edge38" class="edge">
 <title>check_source/1&#45;&gt;process::quote/3</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L105" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L105" xlink:title="calls">
 <path fill="none" stroke="black" d="M2155.18,-550.59C2169.44,-526.18 2195.51,-481.58 2212.28,-452.89"/>
 <polygon fill="black" stroke="black" points="2215.21,-454.82 2217.23,-444.42 2209.17,-451.28 2215.21,-454.82"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L105">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L105">
 <text xml:space="preserve" text-anchor="start" x="2196.38" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -327,12 +327,12 @@
 <!-- platform/1&#45;&gt;os::operating_system_type/1 -->
 <g id="edge39" class="edge">
 <title>platform/1&#45;&gt;os::operating_system_type/1</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L117" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L117" xlink:title="calls">
 <path fill="none" stroke="black" d="M1991.68,-478.57C1996.34,-459.57 2005.77,-428.94 2022,-407 2063.38,-351.07 2170.56,-343.43 2126,-290 2119.2,-281.84 1858.44,-237.03 1702.84,-210.91"/>
 <polygon fill="black" stroke="black" points="1703.76,-207.52 1693.32,-209.32 1702.6,-214.42 1703.76,-207.52"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L117">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L117" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L117">
 <text xml:space="preserve" text-anchor="start" x="2079.47" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -342,7 +342,7 @@
 <title>allocation_command/4</title>
 <polygon fill="cornsilk" stroke="black" points="200.41,-443 41.59,-443 41.59,-407 200.41,-407 200.41,-443"/>
 <text xml:space="preserve" text-anchor="start" x="49.59" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L142">
+<g id="a_node5_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="54.99" y="-426.71" font-family="monospace" font-size="11.00">allocation_command/4</text>
 </a>
 </g>
@@ -354,12 +354,12 @@
 <!-- create_workspace/2&#45;&gt;allocation_command/4 -->
 <g id="edge7" class="edge">
 <title>create_workspace/2&#45;&gt;allocation_command/4</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M951.78,-566.06C838.58,-562.03 614.64,-550 428,-515 340.53,-498.6 242.17,-467.82 180.89,-447.11"/>
 <polygon fill="black" stroke="black" points="182.29,-443.89 171.7,-443.98 180.04,-450.52 182.29,-443.89"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="428" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -369,7 +369,7 @@
 <title>control_process/6</title>
 <polygon fill="cornsilk" stroke="black" points="1094.51,-443 955.49,-443 955.49,-407 1094.51,-407 1094.51,-443"/>
 <text xml:space="preserve" text-anchor="start" x="963.49" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193">
+<g id="a_node10_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="968.89" y="-426.71" font-family="monospace" font-size="11.00">control_process/6</text>
 </a>
 </g>
@@ -381,12 +381,12 @@
 <!-- create_workspace/2&#45;&gt;control_process/6 -->
 <g id="edge8" class="edge">
 <title>create_workspace/2&#45;&gt;control_process/6</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M1025,-550.59C1025,-526.61 1025,-483.14 1025,-454.42"/>
 <polygon fill="black" stroke="black" points="1028.5,-454.62 1025,-444.62 1021.5,-454.62 1028.5,-454.62"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="1025" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -396,7 +396,7 @@
 <title>utf8_codes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1587.01,-326 1480.99,-326 1480.99,-290 1587.01,-290 1587.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1488.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L289" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L289">
+<g id="a_node17_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L289" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L289">
 <text xml:space="preserve" text-anchor="start" x="1494.39" y="-309.71" font-family="monospace" font-size="11.00">utf8_codes/2</text>
 </a>
 </g>
@@ -408,12 +408,12 @@
 <!-- create_workspace/2&#45;&gt;utf8_codes/2 -->
 <g id="edge9" class="edge">
 <title>create_workspace/2&#45;&gt;utf8_codes/2</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M1090.53,-550.52C1121.06,-541.44 1157.52,-529.26 1189,-515 1251.48,-486.69 1421.58,-380.3 1497.07,-332.5"/>
 <polygon fill="black" stroke="black" points="1498.79,-335.55 1505.36,-327.24 1495.04,-329.64 1498.79,-335.55"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="1376.66" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -423,7 +423,7 @@
 <title>path_line/2</title>
 <polygon fill="cornsilk" stroke="black" points="1264.71,-443 1165.29,-443 1165.29,-407 1264.71,-407 1264.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1173.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L295" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L295">
+<g id="a_node18_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L295" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L295">
 <text xml:space="preserve" text-anchor="start" x="1178.69" y="-426.71" font-family="monospace" font-size="11.00">path_line/2</text>
 </a>
 </g>
@@ -435,12 +435,12 @@
 <!-- create_workspace/2&#45;&gt;path_line/2 -->
 <g id="edge10" class="edge">
 <title>create_workspace/2&#45;&gt;path_line/2</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M1058.04,-550.58C1075.49,-540.88 1096.97,-528.14 1115,-515 1142,-495.33 1170.2,-469.69 1189.75,-450.99"/>
 <polygon fill="black" stroke="black" points="1191.98,-453.7 1196.74,-444.23 1187.11,-448.67 1191.98,-453.7"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="1157.81" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -448,12 +448,12 @@
 <!-- create_workspace/2&#45;&gt;transport_error/3 -->
 <g id="edge11" class="edge">
 <title>create_workspace/2&#45;&gt;transport_error/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M951.8,-560.58C878.2,-552.08 770.67,-536.5 735,-515 682.68,-483.47 699.28,-443.1 650,-407 618.62,-384.01 523.59,-351.1 457.56,-329.88"/>
 <polygon fill="black" stroke="black" points="458.85,-326.62 448.26,-326.91 456.73,-333.29 458.85,-326.62"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="681.63" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -475,12 +475,12 @@
 <!-- create_workspace/2&#45;&gt;os::temporary_directory/1 -->
 <g id="edge40" class="edge">
 <title>create_workspace/2&#45;&gt;os::temporary_directory/1</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M952.05,-562.88C857.41,-555.38 698.13,-539.56 645,-515 613.57,-500.48 584.86,-472.72 566.35,-452.05"/>
 <polygon fill="black" stroke="black" points="569.02,-449.79 559.81,-444.55 563.74,-454.39 569.02,-449.79"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="645" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -502,12 +502,12 @@
 <!-- create_workspace/2&#45;&gt;os::absolute_file_name/2 -->
 <g id="edge41" class="edge">
 <title>create_workspace/2&#45;&gt;os::absolute_file_name/2</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M1098.27,-563.74C1216.55,-556.27 1444.09,-539.26 1521,-515 1656.61,-472.23 1798.86,-377.55 1861.33,-333.03"/>
 <polygon fill="black" stroke="black" points="1863.35,-335.89 1869.43,-327.21 1859.26,-330.2 1863.35,-335.89"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="1745.82" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -529,12 +529,12 @@
 <!-- create_workspace/2&#45;&gt;os::directory_exists/1 -->
 <g id="edge42" class="edge">
 <title>create_workspace/2&#45;&gt;os::directory_exists/1</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M951.87,-565.76C859.83,-561.55 697.51,-549.48 563,-515 500.62,-499.01 432.48,-469.01 389.27,-448.28"/>
 <polygon fill="black" stroke="black" points="391,-445.23 380.48,-444.02 387.95,-451.53 391,-445.23"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L124">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="563" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -544,7 +544,7 @@
 <title>powershell_command/4</title>
 <polygon fill="cornsilk" stroke="black" points="302.41,-326 143.59,-326 143.59,-290 302.41,-290 302.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="151.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L188">
+<g id="a_node9_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="156.99" y="-309.71" font-family="monospace" font-size="11.00">powershell_command/4</text>
 </a>
 </g>
@@ -556,12 +556,12 @@
 <!-- allocation_command/4&#45;&gt;powershell_command/4 -->
 <g id="edge14" class="edge">
 <title>allocation_command/4&#45;&gt;powershell_command/4</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L146" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M129.27,-406.63C135.97,-393.57 146.2,-375.66 158,-362 166.98,-351.6 178.17,-341.67 188.72,-333.27"/>
 <polygon fill="black" stroke="black" points="190.77,-336.11 196.56,-327.23 186.5,-330.56 190.77,-336.11"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L146">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="158" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -571,7 +571,7 @@
 <title>script_path/2</title>
 <polygon fill="cornsilk" stroke="black" points="347.31,-209 234.69,-209 234.69,-173 347.31,-173 347.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="242.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L275">
+<g id="a_node14_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L275">
 <text xml:space="preserve" text-anchor="start" x="248.09" y="-192.71" font-family="monospace" font-size="11.00">script_path/2</text>
 </a>
 </g>
@@ -583,12 +583,12 @@
 <!-- allocation_command/4&#45;&gt;script_path/2 -->
 <g id="edge13" class="edge">
 <title>allocation_command/4&#45;&gt;script_path/2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L142" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L142" xlink:title="calls">
 <path fill="none" stroke="black" d="M113.4,-406.67C102.88,-379.85 87.38,-327.48 108,-290 121.59,-265.29 186.97,-234.16 235.73,-213.7"/>
 <polygon fill="black" stroke="black" points="236.87,-217.02 244.77,-209.96 234.19,-210.55 236.87,-217.02"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L142">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="108" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -598,7 +598,7 @@
 <title>resolve_command/2</title>
 <polygon fill="cornsilk" stroke="black" points="216.51,-209 77.49,-209 77.49,-173 216.51,-173 216.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="85.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L279">
+<g id="a_node15_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="90.89" y="-192.71" font-family="monospace" font-size="11.00">resolve_command/2</text>
 </a>
 </g>
@@ -610,12 +610,12 @@
 <!-- allocation_command/4&#45;&gt;resolve_command/2 -->
 <g id="edge12" class="edge">
 <title>allocation_command/4&#45;&gt;resolve_command/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L142" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L142" xlink:title="calls">
 <path fill="none" stroke="black" d="M100.76,-406.77C74.01,-381.77 32.2,-333.64 50,-290 62.39,-259.61 89.33,-233.66 111.68,-216.11"/>
 <polygon fill="black" stroke="black" points="113.55,-219.09 119.41,-210.26 109.32,-213.51 113.55,-219.09"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L142">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="50" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -625,7 +625,7 @@
 <title>input_path/3</title>
 <polygon fill="cornsilk" stroke="black" points="1988.01,-443 1881.99,-443 1881.99,-407 1988.01,-407 1988.01,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1889.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L164">
+<g id="a_node7_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1895.39" y="-426.71" font-family="monospace" font-size="11.00">input_path/3</text>
 </a>
 </g>
@@ -637,12 +637,12 @@
 <!-- run_in_workspace/9&#45;&gt;input_path/3 -->
 <g id="edge15" class="edge">
 <title>run_in_workspace/9&#45;&gt;input_path/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M1491.17,-556.83C1546.12,-547.69 1622.93,-533.29 1689,-515 1757.1,-496.14 1833.29,-467.33 1882.58,-447.63"/>
 <polygon fill="black" stroke="black" points="1883.6,-450.99 1891.58,-444.02 1880.99,-444.5 1883.6,-450.99"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="1798.19" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -652,7 +652,7 @@
 <title>execution_command/7</title>
 <polygon fill="cornsilk" stroke="black" points="937.11,-443 784.89,-443 784.89,-407 937.11,-407 937.11,-443"/>
 <text xml:space="preserve" text-anchor="start" x="792.89" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L177">
+<g id="a_node8_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="798.29" y="-426.71" font-family="monospace" font-size="11.00">execution_command/7</text>
 </a>
 </g>
@@ -664,12 +664,12 @@
 <!-- run_in_workspace/9&#45;&gt;execution_command/7 -->
 <g id="edge16" class="edge">
 <title>run_in_workspace/9&#45;&gt;execution_command/7</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M1344.79,-562.67C1260.15,-555.43 1126.96,-540.38 1084,-515 1066.54,-504.69 1072.87,-490.24 1056,-479 1037.9,-466.95 991.61,-454.14 948.67,-444.13"/>
 <polygon fill="black" stroke="black" points="949.56,-440.75 939.03,-441.93 948,-447.57 949.56,-440.75"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="1084" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -677,12 +677,12 @@
 <!-- run_in_workspace/9&#45;&gt;control_process/6 -->
 <g id="edge17" class="edge">
 <title>run_in_workspace/9&#45;&gt;control_process/6</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M1375.23,-550.52C1329.43,-532.01 1254.51,-502.29 1189,-479 1157.49,-467.8 1122.23,-456.27 1092.5,-446.84"/>
 <polygon fill="black" stroke="black" points="1093.85,-443.6 1083.26,-443.92 1091.74,-450.27 1093.85,-443.6"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="1283.84" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -692,7 +692,7 @@
 <title>read_utf8/2</title>
 <polygon fill="cornsilk" stroke="black" points="1583.71,-443 1484.29,-443 1484.29,-407 1583.71,-407 1583.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1492.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L285" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L285">
+<g id="a_node16_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L285" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L285">
 <text xml:space="preserve" text-anchor="start" x="1497.69" y="-426.71" font-family="monospace" font-size="11.00">read_utf8/2</text>
 </a>
 </g>
@@ -704,12 +704,12 @@
 <!-- run_in_workspace/9&#45;&gt;read_utf8/2 -->
 <g id="edge18" class="edge">
 <title>run_in_workspace/9&#45;&gt;read_utf8/2</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M1432.22,-550.59C1452.42,-525.86 1489.56,-480.41 1512.95,-451.77"/>
 <polygon fill="black" stroke="black" points="1515.45,-454.24 1519.06,-444.28 1510.03,-449.81 1515.45,-454.24"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="1489.8" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -717,12 +717,12 @@
 <!-- run_in_workspace/9&#45;&gt;transport_error/3 -->
 <g id="edge19" class="edge">
 <title>run_in_workspace/9&#45;&gt;transport_error/3</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M1344.74,-561.02C1264.73,-552.74 1133.03,-537.21 1021,-515 898.33,-490.68 857.39,-505.37 749,-443 729.38,-431.72 732.38,-418.68 713,-407 654.84,-371.96 631.97,-381.74 567,-362 531.57,-351.23 492.09,-339.4 459.43,-329.65"/>
 <polygon fill="black" stroke="black" points="460.67,-326.37 450.08,-326.86 458.67,-333.07 460.67,-326.37"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="749" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -744,12 +744,12 @@
 <!-- run_in_workspace/9&#45;&gt;list::append/3 -->
 <g id="edge43" class="edge">
 <title>run_in_workspace/9&#45;&gt;list::append/3</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M1416.99,-550.6C1414.46,-506.83 1407.79,-391.77 1404.67,-337.77"/>
 <polygon fill="black" stroke="black" points="1408.16,-337.61 1404.09,-327.83 1401.17,-338.02 1408.16,-337.61"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L150">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="1410.75" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -759,7 +759,7 @@
 <title>write_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="2117.31,-326 2004.69,-326 2004.69,-290 2117.31,-290 2117.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="2012.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L303" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L303">
+<g id="a_node19_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L303" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L303">
 <text xml:space="preserve" text-anchor="start" x="2018.09" y="-309.71" font-family="monospace" font-size="11.00">write_bytes/2</text>
 </a>
 </g>
@@ -771,12 +771,12 @@
 <!-- input_path/3&#45;&gt;write_bytes/2 -->
 <g id="edge20" class="edge">
 <title>input_path/3&#45;&gt;write_bytes/2</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L166" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1954.14,-406.53C1975.35,-387.17 2009.74,-355.79 2033.76,-333.86"/>
 <polygon fill="black" stroke="black" points="2035.95,-336.6 2040.98,-327.27 2031.23,-331.43 2035.95,-336.6"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L166">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="2001.78" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -784,12 +784,12 @@
 <!-- input_path/3&#45;&gt;os::absolute_file_name/2 -->
 <g id="edge44" class="edge">
 <title>input_path/3&#45;&gt;os::absolute_file_name/2</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L164" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L164" xlink:title="calls">
 <path fill="none" stroke="black" d="M1919.81,-406.64C1912.17,-396.85 1903.58,-384.01 1899,-371 1895.3,-360.49 1893.77,-348.38 1893.26,-337.67"/>
 <polygon fill="black" stroke="black" points="1896.76,-337.78 1893.09,-327.84 1889.76,-337.9 1896.76,-337.78"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L164">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L164" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L164">
 <text xml:space="preserve" text-anchor="start" x="1899" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -811,12 +811,12 @@
 <!-- input_path/3&#45;&gt;utf_8::codes_to_bytes/2 -->
 <g id="edge45" class="edge">
 <title>input_path/3&#45;&gt;utf_8::codes_to_bytes/2</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L166" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1988.22,-413.4C2032.96,-403.52 2092.37,-387.81 2110,-371 2136.56,-345.68 2141.75,-323.14 2126,-290 2081.41,-196.19 1973.65,-129.87 1910.45,-97.49"/>
 <polygon fill="black" stroke="black" points="1912.19,-94.45 1901.68,-93.08 1909.04,-100.7 1912.19,-94.45"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L166">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="2104.85" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -824,12 +824,12 @@
 <!-- execution_command/7&#45;&gt;powershell_command/4 -->
 <g id="edge22" class="edge">
 <title>execution_command/7&#45;&gt;powershell_command/4</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L183" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L183" xlink:title="calls">
 <path fill="none" stroke="black" d="M784.42,-409.47C779.88,-408.63 775.38,-407.8 771,-407 570.37,-370.39 517,-363.91 313.67,-326.48"/>
 <polygon fill="black" stroke="black" points="314.57,-323.09 304.1,-324.72 313.3,-329.97 314.57,-323.09"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L183">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L183">
 <text xml:space="preserve" text-anchor="start" x="564.06" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -837,12 +837,12 @@
 <!-- execution_command/7&#45;&gt;script_path/2 -->
 <g id="edge21" class="edge">
 <title>execution_command/7&#45;&gt;script_path/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L177" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M827.93,-406.62C810.47,-396.94 788.99,-384.19 771,-371 766.18,-367.47 766.42,-364.53 761,-362 656.86,-313.45 607.82,-377.28 505,-326 484.75,-315.9 487.09,-303.59 469,-290 428.27,-259.4 376.84,-232.13 339.75,-214.18"/>
 <polygon fill="black" stroke="black" points="341.59,-211.18 331.06,-210.02 338.57,-217.49 341.59,-211.18"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L177">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="505" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -864,12 +864,12 @@
 <!-- execution_command/7&#45;&gt;os::working_directory/1 -->
 <g id="edge46" class="edge">
 <title>execution_command/7&#45;&gt;os::working_directory/1</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L183" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L183" xlink:title="calls">
 <path fill="none" stroke="black" d="M839.03,-406.6C821.37,-393.19 795.55,-374.83 771,-362 747.58,-349.77 720.69,-338.94 696.71,-330.3"/>
 <polygon fill="black" stroke="black" points="697.94,-327.03 687.35,-327 695.61,-333.63 697.94,-327.03"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L183">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L183">
 <text xml:space="preserve" text-anchor="start" x="786.58" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -877,12 +877,12 @@
 <!-- powershell_command/4&#45;&gt;script_path/2 -->
 <g id="edge24" class="edge">
 <title>powershell_command/4&#45;&gt;script_path/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L188" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L188" xlink:title="calls">
 <path fill="none" stroke="black" d="M233.33,-289.53C244.43,-270.77 262.2,-240.7 275.09,-218.91"/>
 <polygon fill="black" stroke="black" points="277.95,-220.95 280.03,-210.56 271.92,-217.38 277.95,-220.95"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L188">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="259.04" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -890,12 +890,12 @@
 <!-- powershell_command/4&#45;&gt;resolve_command/2 -->
 <g id="edge23" class="edge">
 <title>powershell_command/4&#45;&gt;resolve_command/2</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L188" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L188" xlink:title="calls">
 <path fill="none" stroke="black" d="M211.46,-289.53C199,-270.68 179.01,-240.43 164.59,-218.61"/>
 <polygon fill="black" stroke="black" points="167.67,-216.93 159.24,-210.52 161.83,-220.79 167.67,-216.93"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L188">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="187.28" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -905,7 +905,7 @@
 <title>terminate_owned_process/1</title>
 <polygon fill="cornsilk" stroke="black" points="1261.91,-326 1070.09,-326 1070.09,-290 1261.91,-290 1261.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1078.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218">
+<g id="a_node11_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="1083.49" y="-309.71" font-family="monospace" font-size="11.00">terminate_owned_process/1</text>
 </a>
 </g>
@@ -917,12 +917,12 @@
 <!-- control_process/6&#45;&gt;terminate_owned_process/1 -->
 <g id="edge28" class="edge">
 <title>control_process/6&#45;&gt;terminate_owned_process/1</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M1046.41,-406.53C1070.36,-387 1109.31,-355.23 1136.22,-333.29"/>
 <polygon fill="black" stroke="black" points="1138.14,-336.24 1143.67,-327.21 1133.71,-330.82 1138.14,-336.24"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="1099.73" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -932,7 +932,7 @@
 <title>control_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="1024.91,-209 899.09,-209 899.09,-173 1024.91,-173 1024.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="907.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245">
+<g id="a_node12_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245">
 <text xml:space="preserve" text-anchor="start" x="912.49" y="-192.71" font-family="monospace" font-size="11.00">control_bytes/2</text>
 </a>
 </g>
@@ -944,12 +944,12 @@
 <!-- control_process/6&#45;&gt;control_bytes/2 -->
 <g id="edge27" class="edge">
 <title>control_process/6&#45;&gt;control_bytes/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M1013.95,-406.73C1002.39,-387.74 984.73,-355.95 976,-326 965.67,-290.6 962.75,-247.97 962.04,-220.45"/>
 <polygon fill="black" stroke="black" points="965.54,-220.75 961.87,-210.81 958.54,-220.87 965.54,-220.75"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="976" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -959,7 +959,7 @@
 <title>process_arguments/4</title>
 <polygon fill="cornsilk" stroke="black" points="881.11,-209 728.89,-209 728.89,-173 881.11,-173 881.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="736.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L272" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L272">
+<g id="a_node13_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L272" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L272">
 <text xml:space="preserve" text-anchor="start" x="742.29" y="-192.71" font-family="monospace" font-size="11.00">process_arguments/4</text>
 </a>
 </g>
@@ -971,12 +971,12 @@
 <!-- control_process/6&#45;&gt;process_arguments/4 -->
 <g id="edge25" class="edge">
 <title>control_process/6&#45;&gt;process_arguments/4</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M1008.46,-406.56C969.99,-365.99 874.32,-265.1 829.23,-217.55"/>
 <polygon fill="black" stroke="black" points="831.89,-215.27 822.47,-210.42 826.81,-220.09 831.89,-215.27"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="929.63" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -984,12 +984,12 @@
 <!-- control_process/6&#45;&gt;transport_error/3 -->
 <g id="edge26" class="edge">
 <title>control_process/6&#45;&gt;transport_error/3</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M955.24,-408.83C952.12,-408.2 949.03,-407.59 946,-407 854.77,-389.22 830.34,-392.82 740,-371 726.88,-367.83 724.15,-365.02 711,-362 607.16,-338.14 578.91,-344.57 474,-326 472.97,-325.82 471.94,-325.63 470.9,-325.45"/>
 <polygon fill="black" stroke="black" points="471.58,-322.01 461.11,-323.64 470.31,-328.9 471.58,-322.01"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="740" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1011,12 +1011,12 @@
 <!-- control_process/6&#45;&gt;process::create/3 -->
 <g id="edge47" class="edge">
 <title>control_process/6&#45;&gt;process::create/3</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M1022.87,-406.76C1020.33,-380.5 1018.22,-329.39 1034,-290 1041.74,-270.66 1050.95,-270.24 1064,-254 1073.39,-242.31 1083.59,-229.2 1092.16,-218.06"/>
 <polygon fill="black" stroke="black" points="1094.69,-220.5 1098,-210.44 1089.14,-216.24 1094.69,-220.5"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="1034" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1038,12 +1038,12 @@
 <!-- control_process/6&#45;&gt;process::wait/2 -->
 <g id="edge48" class="edge">
 <title>control_process/6&#45;&gt;process::wait/2</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M1088.54,-406.53C1140.34,-390.51 1213.98,-363.54 1271,-326 1289.9,-313.56 1290.96,-305.96 1307,-290 1331.9,-265.22 1360.41,-237.01 1380.43,-217.24"/>
 <polygon fill="black" stroke="black" points="1382.71,-219.9 1387.37,-210.38 1377.8,-214.92 1382.71,-219.9"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="1307" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1065,12 +1065,12 @@
 <!-- control_process/6&#45;&gt;process::wait/3 -->
 <g id="edge49" class="edge">
 <title>control_process/6&#45;&gt;process::wait/3</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="calls">
 <path fill="none" stroke="black" d="M955.37,-407.55C926.79,-399.08 894.12,-387.08 867,-371 850.6,-361.28 834.83,-347.01 822.71,-334.61"/>
 <polygon fill="black" stroke="black" points="825.4,-332.36 815.98,-327.51 820.31,-337.17 825.4,-332.36"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L193">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L193">
 <text xml:space="preserve" text-anchor="start" x="867" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1078,12 +1078,12 @@
 <!-- terminate_owned_process/1&#45;&gt;control_bytes/2 -->
 <g id="edge31" class="edge">
 <title>terminate_owned_process/1&#45;&gt;control_bytes/2</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M1135.02,-289.53C1099.72,-269.63 1041.89,-237.04 1002.91,-215.06"/>
 <polygon fill="black" stroke="black" points="1004.69,-212.05 994.26,-210.18 1001.25,-218.14 1004.69,-212.05"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="1070.12" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1091,12 +1091,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process_arguments/4 -->
 <g id="edge30" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process_arguments/4</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M1111.17,-289.53C1046.58,-268.96 939.36,-234.8 870.47,-212.86"/>
 <polygon fill="black" stroke="black" points="871.78,-209.6 861.19,-209.9 869.66,-216.27 871.78,-209.6"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="996.32" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1104,12 +1104,12 @@
 <!-- terminate_owned_process/1&#45;&gt;resolve_command/2 -->
 <g id="edge29" class="edge">
 <title>terminate_owned_process/1&#45;&gt;resolve_command/2</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M1069.76,-291.81C1065.11,-291.17 1060.51,-290.57 1056,-290 691.95,-244.14 594.17,-265.64 227.9,-209.19"/>
 <polygon fill="black" stroke="black" points="228.62,-205.76 218.2,-207.69 227.55,-212.68 228.62,-205.76"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="640.43" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1117,12 +1117,12 @@
 <!-- terminate_owned_process/1&#45;&gt;os::operating_system_type/1 -->
 <g id="edge50" class="edge">
 <title>terminate_owned_process/1&#45;&gt;os::operating_system_type/1</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M1230.24,-289.53C1306.4,-268.83 1433.12,-234.38 1513.78,-212.45"/>
 <polygon fill="black" stroke="black" points="1514.65,-215.84 1523.38,-209.84 1512.82,-209.08 1514.65,-215.84"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="1390.18" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1130,12 +1130,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::create/3 -->
 <g id="edge51" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::create/3</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M1143.52,-289.57C1133.23,-280.23 1122,-267.8 1116,-254 1111.53,-243.72 1110.03,-231.58 1109.82,-220.77"/>
 <polygon fill="black" stroke="black" points="1113.32,-220.89 1110.02,-210.82 1106.32,-220.75 1113.32,-220.89"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="1116" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1143,12 +1143,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::wait/2 -->
 <g id="edge53" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::wait/2</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M1175.71,-289.78C1184.48,-275.73 1198.67,-256.4 1216,-245 1226.1,-238.35 1282.95,-222.89 1331.85,-210.38"/>
 <polygon fill="black" stroke="black" points="1332.49,-213.82 1341.32,-207.97 1330.76,-207.04 1332.49,-213.82"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="1216" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1170,12 +1170,12 @@
 <!-- terminate_owned_process/1&#45;&gt;process::kill/1 -->
 <g id="edge52" class="edge">
 <title>terminate_owned_process/1&#45;&gt;process::kill/1</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M1161.52,-289.72C1159.12,-276.55 1158.06,-258.44 1166,-245 1173.51,-232.26 1185.31,-222.37 1198.1,-214.78"/>
 <polygon fill="black" stroke="black" points="1199.56,-217.97 1206.68,-210.13 1196.22,-211.81 1199.56,-217.97"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L218">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="1166" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1183,12 +1183,12 @@
 <!-- control_bytes/2&#45;&gt;utf_8::codes_to_bytes/2 -->
 <g id="edge56" class="edge">
 <title>control_bytes/2&#45;&gt;utf_8::codes_to_bytes/2</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245" xlink:title="calls">
 <path fill="none" stroke="black" d="M1025.4,-174.43C1027.97,-173.92 1030.5,-173.44 1033,-173 1293.73,-126.54 1604.64,-96.47 1761.24,-83.07"/>
 <polygon fill="black" stroke="black" points="1761.07,-86.6 1770.74,-82.26 1760.48,-79.62 1761.07,-86.6"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245">
 <text xml:space="preserve" text-anchor="start" x="1327.99" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1210,12 +1210,12 @@
 <!-- control_bytes/2&#45;&gt;reader::stream_to_bytes/2 -->
 <g id="edge54" class="edge">
 <title>control_bytes/2&#45;&gt;reader::stream_to_bytes/2</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245" xlink:title="calls">
 <path fill="none" stroke="black" d="M946.05,-172.53C928.61,-153.43 900.47,-122.61 880.49,-100.73"/>
 <polygon fill="black" stroke="black" points="883.1,-98.4 873.77,-93.37 877.93,-103.12 883.1,-98.4"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245">
 <text xml:space="preserve" text-anchor="start" x="912.65" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1237,12 +1237,12 @@
 <!-- control_bytes/2&#45;&gt;reader::stream_to_codes/2 -->
 <g id="edge55" class="edge">
 <title>control_bytes/2&#45;&gt;reader::stream_to_codes/2</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245" xlink:title="calls">
 <path fill="none" stroke="black" d="M977.95,-172.53C995.39,-153.43 1023.53,-122.61 1043.51,-100.73"/>
 <polygon fill="black" stroke="black" points="1046.07,-103.12 1050.23,-93.37 1040.9,-98.4 1046.07,-103.12"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L245">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L245">
 <text xml:space="preserve" text-anchor="start" x="1017.65" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1264,12 +1264,12 @@
 <!-- resolve_command/2&#45;&gt;os::resolve_command_path/2 -->
 <g id="edge57" class="edge">
 <title>resolve_command/2&#45;&gt;os::resolve_command_path/2</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L279" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L279" xlink:title="calls">
 <path fill="none" stroke="black" d="M147,-172.53C147,-154.28 147,-125.33 147,-103.7"/>
 <polygon fill="black" stroke="black" points="150.5,-103.77 147,-93.77 143.5,-103.77 150.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L279">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L279" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L279">
 <text xml:space="preserve" text-anchor="start" x="147" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1277,12 +1277,12 @@
 <!-- read_utf8/2&#45;&gt;utf8_codes/2 -->
 <g id="edge32" class="edge">
 <title>read_utf8/2&#45;&gt;utf8_codes/2</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L285" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L285" xlink:title="calls">
 <path fill="none" stroke="black" d="M1534,-406.53C1534,-388.28 1534,-359.33 1534,-337.7"/>
 <polygon fill="black" stroke="black" points="1537.5,-337.77 1534,-327.77 1530.5,-337.77 1537.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L285" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L285">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L285" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L285">
 <text xml:space="preserve" text-anchor="start" x="1534" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1304,12 +1304,12 @@
 <!-- read_utf8/2&#45;&gt;reader::file_to_bytes/2 -->
 <g id="edge58" class="edge">
 <title>read_utf8/2&#45;&gt;reader::file_to_bytes/2</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L285" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L285" xlink:title="calls">
 <path fill="none" stroke="black" d="M1558.3,-406.53C1585.63,-386.89 1630.19,-354.87 1660.74,-332.91"/>
 <polygon fill="black" stroke="black" points="1662.43,-336 1668.5,-327.32 1658.34,-330.32 1662.43,-336"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L285" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L285">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L285" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L285">
 <text xml:space="preserve" text-anchor="start" x="1618.8" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1331,12 +1331,12 @@
 <!-- utf8_codes/2&#45;&gt;utf_8::bytes_to_codes/2 -->
 <g id="edge59" class="edge">
 <title>utf8_codes/2&#45;&gt;utf_8::bytes_to_codes/2</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L289" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L289" xlink:title="calls">
 <path fill="none" stroke="black" d="M1574.25,-289.53C1620.88,-269.3 1697.79,-235.92 1748.42,-213.95"/>
 <polygon fill="black" stroke="black" points="1749.64,-217.24 1757.42,-210.04 1746.85,-210.81 1749.64,-217.24"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L289" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L289">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L289" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L289">
 <text xml:space="preserve" text-anchor="start" x="1674.45" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1344,12 +1344,12 @@
 <!-- path_line/2&#45;&gt;list::append/3 -->
 <g id="edge60" class="edge">
 <title>path_line/2&#45;&gt;list::append/3</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L295" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L295" xlink:title="calls">
 <path fill="none" stroke="black" d="M1243.55,-406.53C1275.95,-386.72 1328.92,-354.31 1364.84,-332.34"/>
 <polygon fill="black" stroke="black" points="1366.49,-335.44 1373.2,-327.23 1362.84,-329.46 1366.49,-335.44"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L295" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L295">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L295" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L295">
 <text xml:space="preserve" text-anchor="start" x="1314.64" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1359,7 +1359,7 @@
 <title>remove_capture_files/2</title>
 <polygon fill="cornsilk" stroke="black" points="2674.01,-443 2501.99,-443 2501.99,-407 2674.01,-407 2674.01,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2509.99" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L313">
+<g id="a_node21_41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L313" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L313">
 <text xml:space="preserve" text-anchor="start" x="2515.39" y="-426.71" font-family="monospace" font-size="11.00">remove_capture_files/2</text>
 </a>
 </g>
@@ -1371,12 +1371,12 @@
 <!-- remove_workspace/1&#45;&gt;remove_capture_files/2 -->
 <g id="edge33" class="edge">
 <title>remove_workspace/1&#45;&gt;remove_capture_files/2</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L309" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L309" xlink:title="calls">
 <path fill="none" stroke="black" d="M2409.89,-550.59C2446.06,-525.29 2513.25,-478.29 2553.97,-449.8"/>
 <polygon fill="black" stroke="black" points="2555.79,-452.8 2561.98,-444.2 2551.78,-447.06 2555.79,-452.8"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L309" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L309">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L309" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L309">
 <text xml:space="preserve" text-anchor="start" x="2510.65" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1398,12 +1398,12 @@
 <!-- remove_workspace/1&#45;&gt;os::delete_directory/1 -->
 <g id="edge61" class="edge">
 <title>remove_workspace/1&#45;&gt;os::delete_directory/1</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L309" xlink:title="calls">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L309" xlink:title="calls">
 <path fill="none" stroke="black" d="M2386.59,-550.59C2388.79,-526.61 2392.77,-483.14 2395.4,-454.42"/>
 <polygon fill="black" stroke="black" points="2398.87,-454.9 2396.3,-444.62 2391.9,-454.26 2398.87,-454.9"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L309" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L309">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L309" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L309">
 <text xml:space="preserve" text-anchor="start" x="2393.05" y="-494.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1422,12 +1422,12 @@
 <!-- remove_capture_files/2&#45;&gt;user::atomic_list_concat/2 -->
 <g id="edge62" class="edge">
 <title>remove_capture_files/2&#45;&gt;user::atomic_list_concat/2</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314" xlink:title="calls">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314" xlink:title="calls">
 <path fill="none" stroke="black" d="M2564.31,-406.53C2537.77,-386.97 2494.59,-355.14 2464.82,-333.19"/>
 <polygon fill="black" stroke="black" points="2467,-330.46 2456.88,-327.34 2462.85,-336.09 2467,-330.46"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314">
 <text xml:space="preserve" text-anchor="start" x="2514.68" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1449,12 +1449,12 @@
 <!-- remove_capture_files/2&#45;&gt;os::file_exists/1 -->
 <g id="edge63" class="edge">
 <title>remove_capture_files/2&#45;&gt;os::file_exists/1</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314" xlink:title="calls">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314" xlink:title="calls">
 <path fill="none" stroke="black" d="M2592.71,-406.53C2597.68,-388.11 2605.58,-358.79 2611.43,-337.1"/>
 <polygon fill="black" stroke="black" points="2614.73,-338.28 2613.96,-327.71 2607.97,-336.46 2614.73,-338.28"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314">
 <text xml:space="preserve" text-anchor="start" x="2604.43" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1476,12 +1476,12 @@
 <!-- remove_capture_files/2&#45;&gt;os::delete_file/1 -->
 <g id="edge64" class="edge">
 <title>remove_capture_files/2&#45;&gt;os::delete_file/1</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314" xlink:title="calls">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314" xlink:title="calls">
 <path fill="none" stroke="black" d="M2535.91,-406.53C2474.66,-386 2373.08,-351.94 2307.61,-329.99"/>
 <polygon fill="black" stroke="black" points="2309.05,-326.78 2298.46,-326.92 2306.83,-333.42 2309.05,-326.78"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/asp/asp_process.lgt#L314">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/asp/asp_process.lgt#L314">
 <text xml:space="preserve" text-anchor="start" x="2426.78" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

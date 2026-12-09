@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 7828,-140 7828,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol multivariate_distributions_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 11:01</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 12:54</text>
 <g id="clust1" class="cluster">
 <title>cluster_multivariate_distributions_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="multivariate_distributions_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 7804,-46 7804,-46 7810,-46 7816,-52 7816,-58 7816,-58 7816,-116 7816,-116 7816,-122 7810,-128 7804,-128 7804,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">multivariate_distributions_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Returns a multivariate normally distributed random vector using the default numerical tolerance of 1.0e&#45;12. Singular positive&#45;semidefinite covariance matrices are supported.">
 <polygon fill="springgreen" stroke="black" points="183.71,-92 18.29,-92 18.29,-56 183.71,-56 183.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L36" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L36">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L36" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L36">
 <text xml:space="preserve" text-anchor="start" x="31.69" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal/3</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Returns a multivariate normally distributed random vector using the given non&#45;negative numerical tolerance. Singular positive&#45;semidefinite covariance matrices are supported.">
 <polygon fill="springgreen" stroke="black" points="366.71,-92 201.29,-92 201.29,-56 366.71,-56 366.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="209.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L52">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="214.69" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal/4</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Returns the requested number of multivariate normally distributed random row vectors using the default numerical tolerance of 1.0e&#45;12.">
 <polygon fill="springgreen" stroke="black" points="603.12,-92 384.88,-92 384.88,-56 603.12,-56 603.12,-92"/>
 <text xml:space="preserve" text-anchor="start" x="392.88" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L75">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="398.28" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_samples/4</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Returns the requested number of multivariate normally distributed random row vectors using the given non&#45;negative numerical tolerance.">
 <polygon fill="springgreen" stroke="black" points="839.12,-92 620.88,-92 620.88,-56 839.12,-56 839.12,-92"/>
 <text xml:space="preserve" text-anchor="start" x="628.88" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L97">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="634.28" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_samples/5</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Computes the multivariate normal density at a point using the default numerical tolerance of 1.0e&#45;12. For a singular covariance matrix, computes the density on its affine support and returns zero outside it.">
 <polygon fill="springgreen" stroke="black" points="1075.12,-92 856.88,-92 856.88,-56 1075.12,-56 1075.12,-92"/>
 <text xml:space="preserve" text-anchor="start" x="864.88" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L118">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="870.28" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_density/4</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Computes the multivariate normal density at a point using the given non&#45;negative numerical tolerance. For a singular covariance matrix, computes the density on its affine support and returns zero outside it.">
 <polygon fill="springgreen" stroke="black" points="1311.12,-92 1092.88,-92 1092.88,-56 1311.12,-56 1311.12,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1100.88" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L141">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L141" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L141">
 <text xml:space="preserve" text-anchor="start" x="1106.28" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_density/5</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Computes the multivariate normal log&#45;density at a point using the default numerical tolerance of 1.0e&#45;12. Returns the atom ``negative_infinity`` outside the affine support of a singular covariance matrix.">
 <polygon fill="springgreen" stroke="black" points="1573.32,-92 1328.68,-92 1328.68,-56 1573.32,-56 1573.32,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1336.68" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L167" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L167">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L167" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L167">
 <text xml:space="preserve" text-anchor="start" x="1342.08" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_log_density/4</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Computes the multivariate normal log&#45;density at a point using the given non&#45;negative numerical tolerance. Returns the atom ``negative_infinity`` outside the affine support of a singular covariance matrix.">
 <polygon fill="springgreen" stroke="black" points="1836.32,-92 1591.68,-92 1591.68,-56 1836.32,-56 1836.32,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1599.68" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L190">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L190" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L190">
 <text xml:space="preserve" text-anchor="start" x="1605.08" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_log_density/5</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Computes an opaque factorization of a covariance matrix using the default numerical tolerance of 1.0e&#45;12. The factorization can be reused with the ``multivariate_normal_from_factorization/3`` and ``multivariate_normal_log_density_from_factorization/4`` predicates to avoid repeating the cubic&#45;time decomposition when sampling from or evaluating the same distribution many times.">
 <polygon fill="springgreen" stroke="black" points="2111.92,-92 1854.08,-92 1854.08,-56 2111.92,-56 2111.92,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1862.08" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L217" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L217">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L217" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L217">
 <text xml:space="preserve" text-anchor="start" x="1867.48" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_factorization/2</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Computes an opaque factorization of a covariance matrix using the given non&#45;negative numerical tolerance. See also the ``multivariate_normal_factorization/2`` predicate.">
 <polygon fill="springgreen" stroke="black" points="2387.92,-92 2130.08,-92 2130.08,-56 2387.92,-56 2387.92,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2138.08" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L233">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L233" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L233">
 <text xml:space="preserve" text-anchor="start" x="2143.48" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_factorization/3</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Returns a multivariate normally distributed random vector given its mean and a covariance factorization computed using the ``multivariate_normal_factorization/2&#45;3`` predicates. Equivalent to calling the ``multivariate_normal/3&#45;4`` predicates with the covariance matrix used to compute the factorization.">
 <polygon fill="springgreen" stroke="black" points="2696.42,-92 2405.58,-92 2405.58,-56 2696.42,-56 2696.42,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2413.58" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L252">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L252" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L252">
 <text xml:space="preserve" text-anchor="start" x="2418.98" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_from_factorization/3</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Computes the multivariate normal log&#45;density at a point given its mean and a covariance factorization computed using the ``multivariate_normal_factorization/2&#45;3`` predicates. Equivalent to calling the ``multivariate_normal_log_density/4&#45;5`` predicates with the covariance matrix used to compute the factorization. Returns the atom ``negative_infinity`` outside the affine support of a singular covariance matrix.">
 <polygon fill="springgreen" stroke="black" points="3084.03,-92 2713.97,-92 2713.97,-56 3084.03,-56 3084.03,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2721.97" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L267">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="2727.37" y="-75.71" font-family="monospace" font-size="11.00">multivariate_normal_log_density_from_factorization/4</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="Computes the squared Mahalanobis distance using the default numerical tolerance of 1.0e&#45;12.">
 <polygon fill="springgreen" stroke="black" points="3326.42,-92 3101.58,-92 3101.58,-56 3326.42,-56 3326.42,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3109.58" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L290" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L290">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L290" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L290">
 <text xml:space="preserve" text-anchor="start" x="3114.98" y="-75.71" font-family="monospace" font-size="11.00">squared_mahalanobis_distance/4</text>
 </a>
 </g>
@@ -251,7 +251,7 @@
 <g id="a_node14"><a xlink:title="Computes the squared Mahalanobis distance using the given non&#45;negative numerical tolerance.">
 <polygon fill="springgreen" stroke="black" points="3569.42,-92 3344.58,-92 3344.58,-56 3569.42,-56 3569.42,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3352.58" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L309" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L309">
+<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L309" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L309">
 <text xml:space="preserve" text-anchor="start" x="3357.98" y="-75.71" font-family="monospace" font-size="11.00">squared_mahalanobis_distance/5</text>
 </a>
 </g>
@@ -268,7 +268,7 @@
 <g id="a_node15"><a xlink:title="Computes the Mahalanobis distance using the default numerical tolerance of 1.0e&#45;12.">
 <polygon fill="springgreen" stroke="black" points="3759.01,-92 3586.99,-92 3586.99,-56 3759.01,-56 3759.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3594.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L331" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L331">
+<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L331" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L331">
 <text xml:space="preserve" text-anchor="start" x="3600.39" y="-75.71" font-family="monospace" font-size="11.00">mahalanobis_distance/4</text>
 </a>
 </g>
@@ -285,7 +285,7 @@
 <g id="a_node16"><a xlink:title="Computes the Mahalanobis distance using the given non&#45;negative numerical tolerance.">
 <polygon fill="springgreen" stroke="black" points="3949.01,-92 3776.99,-92 3776.99,-56 3949.01,-56 3949.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3784.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L351" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L351">
+<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L351" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L351">
 <text xml:space="preserve" text-anchor="start" x="3790.39" y="-75.71" font-family="monospace" font-size="11.00">mahalanobis_distance/5</text>
 </a>
 </g>
@@ -302,7 +302,7 @@
 <g id="a_node17"><a xlink:title="Returns a multivariate Student&#39;s t distributed random vector using the default numerical tolerance of 1.0e&#45;12.">
 <polygon fill="springgreen" stroke="black" points="4099.21,-92 3966.79,-92 3966.79,-56 4099.21,-56 4099.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3974.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L378">
+<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L378">
 <text xml:space="preserve" text-anchor="start" x="3980.19" y="-75.71" font-family="monospace" font-size="11.00">multivariate_t/4</text>
 </a>
 </g>
@@ -319,7 +319,7 @@
 <g id="a_node18"><a xlink:title="Returns a multivariate Student&#39;s t distributed random vector using the given non&#45;negative numerical tolerance.">
 <polygon fill="springgreen" stroke="black" points="4249.21,-92 4116.79,-92 4116.79,-56 4249.21,-56 4249.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4124.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L394" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L394">
+<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L394" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L394">
 <text xml:space="preserve" text-anchor="start" x="4130.19" y="-75.71" font-family="monospace" font-size="11.00">multivariate_t/5</text>
 </a>
 </g>
@@ -336,7 +336,7 @@
 <g id="a_node19"><a xlink:title="Returns the requested number of multivariate Student&#39;s t distributed random row vectors using the default numerical tolerance of 1.0e&#45;12.">
 <polygon fill="springgreen" stroke="black" points="4452.61,-92 4267.39,-92 4267.39,-56 4452.61,-56 4452.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4275.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L414" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L414">
+<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L414" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L414">
 <text xml:space="preserve" text-anchor="start" x="4280.79" y="-75.71" font-family="monospace" font-size="11.00">multivariate_t_samples/5</text>
 </a>
 </g>
@@ -353,7 +353,7 @@
 <g id="a_node20"><a xlink:title="Returns the requested number of multivariate Student&#39;s t distributed random row vectors using the given non&#45;negative numerical tolerance.">
 <polygon fill="springgreen" stroke="black" points="4655.61,-92 4470.39,-92 4470.39,-56 4655.61,-56 4655.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4478.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L433" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L433">
+<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L433" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L433">
 <text xml:space="preserve" text-anchor="start" x="4483.79" y="-75.71" font-family="monospace" font-size="11.00">multivariate_t_samples/6</text>
 </a>
 </g>
@@ -370,7 +370,7 @@
 <g id="a_node21"><a xlink:title="Computes the multivariate Student&#39;s t density using the default numerical tolerance of 1.0e&#45;12. Returns zero outside the affine support of a singular scale matrix.">
 <polygon fill="springgreen" stroke="black" points="4858.61,-92 4673.39,-92 4673.39,-56 4858.61,-56 4858.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4681.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L456" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L456">
+<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L456" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L456">
 <text xml:space="preserve" text-anchor="start" x="4686.79" y="-75.71" font-family="monospace" font-size="11.00">multivariate_t_density/5</text>
 </a>
 </g>
@@ -387,7 +387,7 @@
 <g id="a_node22"><a xlink:title="Computes the multivariate Student&#39;s t density using the given non&#45;negative numerical tolerance. Returns zero outside the affine support of a singular scale matrix.">
 <polygon fill="springgreen" stroke="black" points="5061.61,-92 4876.39,-92 4876.39,-56 5061.61,-56 5061.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4884.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L476" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L476">
+<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L476" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L476">
 <text xml:space="preserve" text-anchor="start" x="4889.79" y="-75.71" font-family="monospace" font-size="11.00">multivariate_t_density/6</text>
 </a>
 </g>
@@ -404,7 +404,7 @@
 <g id="a_node23"><a xlink:title="Computes the multivariate Student&#39;s t log&#45;density using the default numerical tolerance of 1.0e&#45;12. Returns ``negative_infinity`` outside singular affine support.">
 <polygon fill="springgreen" stroke="black" points="5290.82,-92 5079.18,-92 5079.18,-56 5290.82,-56 5290.82,-92"/>
 <text xml:space="preserve" text-anchor="start" x="5087.18" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L499" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L499">
+<g id="a_node23_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L499" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L499">
 <text xml:space="preserve" text-anchor="start" x="5092.58" y="-75.71" font-family="monospace" font-size="11.00">multivariate_t_log_density/5</text>
 </a>
 </g>
@@ -421,7 +421,7 @@
 <g id="a_node24"><a xlink:title="Computes the multivariate Student&#39;s t log&#45;density using the given non&#45;negative numerical tolerance. Returns ``negative_infinity`` outside singular affine support.">
 <polygon fill="springgreen" stroke="black" points="5520.82,-92 5309.18,-92 5309.18,-56 5520.82,-56 5520.82,-92"/>
 <text xml:space="preserve" text-anchor="start" x="5317.18" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L519" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L519">
+<g id="a_node24_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L519" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L519">
 <text xml:space="preserve" text-anchor="start" x="5322.58" y="-75.71" font-family="monospace" font-size="11.00">multivariate_t_log_density/6</text>
 </a>
 </g>
@@ -438,7 +438,7 @@
 <g id="a_node25"><a xlink:title="Returns an additive&#45;log&#45;ratio logistic&#45;normal random vector using the default numerical tolerance of 1.0e&#45;12. A latent vector of length d maps to a simplex vector of length d+1 using the final component as reference.">
 <polygon fill="springgreen" stroke="black" points="5677.51,-92 5538.49,-92 5538.49,-56 5677.51,-56 5677.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="5546.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L546" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L546">
+<g id="a_node25_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L546" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L546">
 <text xml:space="preserve" text-anchor="start" x="5551.89" y="-75.71" font-family="monospace" font-size="11.00">logistic_normal/3</text>
 </a>
 </g>
@@ -455,7 +455,7 @@
 <g id="a_node26"><a xlink:title="Returns an additive&#45;log&#45;ratio logistic&#45;normal random vector using the given non&#45;negative numerical tolerance.">
 <polygon fill="springgreen" stroke="black" points="5834.51,-92 5695.49,-92 5695.49,-56 5834.51,-56 5834.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="5703.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L565" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L565">
+<g id="a_node26_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L565" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L565">
 <text xml:space="preserve" text-anchor="start" x="5708.89" y="-75.71" font-family="monospace" font-size="11.00">logistic_normal/4</text>
 </a>
 </g>
@@ -472,7 +472,7 @@
 <g id="a_node27"><a xlink:title="Returns the requested number of additive&#45;log&#45;ratio logistic&#45;normal random row vectors using the default numerical tolerance of 1.0e&#45;12.">
 <polygon fill="springgreen" stroke="black" points="6043.91,-92 5852.09,-92 5852.09,-56 6043.91,-56 6043.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="5860.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L587" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L587">
+<g id="a_node27_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L587" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L587">
 <text xml:space="preserve" text-anchor="start" x="5865.49" y="-75.71" font-family="monospace" font-size="11.00">logistic_normal_samples/4</text>
 </a>
 </g>
@@ -489,7 +489,7 @@
 <g id="a_node28"><a xlink:title="Returns the requested number of additive&#45;log&#45;ratio logistic&#45;normal random row vectors using the given non&#45;negative numerical tolerance.">
 <polygon fill="springgreen" stroke="black" points="6253.91,-92 6062.09,-92 6062.09,-56 6253.91,-56 6253.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="6070.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L609" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L609">
+<g id="a_node28_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L609" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L609">
 <text xml:space="preserve" text-anchor="start" x="6075.49" y="-75.71" font-family="monospace" font-size="11.00">logistic_normal_samples/5</text>
 </a>
 </g>
@@ -506,7 +506,7 @@
 <g id="a_node29"><a xlink:title="Returns a Dirichlet distributed random vector on the simplex.">
 <polygon fill="springgreen" stroke="black" points="6371.71,-92 6272.29,-92 6272.29,-56 6371.71,-56 6371.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="6280.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L638" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L638">
+<g id="a_node29_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L638" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L638">
 <text xml:space="preserve" text-anchor="start" x="6285.69" y="-75.71" font-family="monospace" font-size="11.00">dirichlet/2</text>
 </a>
 </g>
@@ -523,7 +523,7 @@
 <g id="a_node30"><a xlink:title="Returns the requested number of Dirichlet distributed random vectors.">
 <polygon fill="springgreen" stroke="black" points="6542.11,-92 6389.89,-92 6389.89,-56 6542.11,-56 6542.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="6397.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L652" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L652">
+<g id="a_node30_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L652" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L652">
 <text xml:space="preserve" text-anchor="start" x="6403.29" y="-75.71" font-family="monospace" font-size="11.00">dirichlet_samples/3</text>
 </a>
 </g>
@@ -540,7 +540,7 @@
 <g id="a_node31"><a xlink:title="Computes the Dirichlet density at a point on the simplex. At a boundary, returns the atom ``positive_infinity`` when all non&#45;unit alphas corresponding to zero components are smaller than one, zero when they are all greater than one, or ``undefined`` when both cases occur.">
 <polygon fill="springgreen" stroke="black" points="6712.11,-92 6559.89,-92 6559.89,-56 6712.11,-56 6712.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="6567.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L669" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L669">
+<g id="a_node31_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L669" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L669">
 <text xml:space="preserve" text-anchor="start" x="6573.29" y="-75.71" font-family="monospace" font-size="11.00">dirichlet_density/3</text>
 </a>
 </g>
@@ -557,7 +557,7 @@
 <g id="a_node32"><a xlink:title="Computes the Dirichlet log&#45;density at a point on the simplex. At a boundary, returns the atom ``positive_infinity`` when all non&#45;unit alphas corresponding to zero components are smaller than one, ``negative_infinity`` when they are all greater than one, or ``undefined`` when both cases occur.">
 <polygon fill="springgreen" stroke="black" points="6908.31,-92 6729.69,-92 6729.69,-56 6908.31,-56 6908.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="6737.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node32_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L687" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L687">
+<g id="a_node32_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L687" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L687">
 <text xml:space="preserve" text-anchor="start" x="6743.09" y="-75.71" font-family="monospace" font-size="11.00">dirichlet_log_density/3</text>
 </a>
 </g>
@@ -574,7 +574,7 @@
 <g id="a_node33"><a xlink:title="Returns a multinomial distributed random count vector.">
 <polygon fill="springgreen" stroke="black" points="7039.31,-92 6926.69,-92 6926.69,-56 7039.31,-56 7039.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="6934.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node33_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L709" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L709">
+<g id="a_node33_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L709" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L709">
 <text xml:space="preserve" text-anchor="start" x="6940.09" y="-75.71" font-family="monospace" font-size="11.00">multinomial/3</text>
 </a>
 </g>
@@ -591,7 +591,7 @@
 <g id="a_node34"><a xlink:title="Returns the requested number of multinomial distributed random count vectors.">
 <polygon fill="springgreen" stroke="black" points="7222.71,-92 7057.29,-92 7057.29,-56 7222.71,-56 7222.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="7065.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node34_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L727" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L727">
+<g id="a_node34_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L727" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L727">
 <text xml:space="preserve" text-anchor="start" x="7070.69" y="-75.71" font-family="monospace" font-size="11.00">multinomial_samples/4</text>
 </a>
 </g>
@@ -608,7 +608,7 @@
 <g id="a_node35"><a xlink:title="Computes the multinomial probability mass at the given count vector.">
 <polygon fill="springgreen" stroke="black" points="7405.71,-92 7240.29,-92 7240.29,-56 7405.71,-56 7405.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="7248.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node35_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L748" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L748">
+<g id="a_node35_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L748" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L748">
 <text xml:space="preserve" text-anchor="start" x="7253.69" y="-75.71" font-family="monospace" font-size="11.00">multinomial_density/4</text>
 </a>
 </g>
@@ -625,7 +625,7 @@
 <g id="a_node36"><a xlink:title="Computes the multinomial log&#45;probability mass at the given count vector. Returns the atom ``negative_infinity`` for an impossible count vector.">
 <polygon fill="springgreen" stroke="black" points="7615.91,-92 7424.09,-92 7424.09,-56 7615.91,-56 7615.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="7432.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node36_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L771" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L771">
+<g id="a_node36_36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L771" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L771">
 <text xml:space="preserve" text-anchor="start" x="7437.49" y="-75.71" font-family="monospace" font-size="11.00">multinomial_log_density/4</text>
 </a>
 </g>
@@ -642,7 +642,7 @@
 <g id="a_node37"><a xlink:title="Computes a multinomial quantile (count vector) for a probability strictly between zero and one. Count vectors are ordered by decreasing probability mass and then by increasing lexicographic order for log&#45;probabilities equal within a relative tolerance of 1.0e&#45;12. The returned vector is the first whose cumulative probability mass is at least the requested probability. The exact computation is limited to 100000 count vectors.">
 <polygon fill="springgreen" stroke="black" points="7806.01,-92 7633.99,-92 7633.99,-56 7806.01,-56 7806.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="7641.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node37_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L794" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3e6cbfb7afb340f3d7453a718e0d51a438f84ac1/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L794">
+<g id="a_node37_37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L794" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/71ed5369b635eb0493438295b932f393776ccb71/library/multivariate_distributions/multivariate_distributions_protocol.lgt#L794">
 <text xml:space="preserve" text-anchor="start" x="7647.39" y="-75.71" font-family="monospace" font-size="11.00">multinomial_quantile/4</text>
 </a>
 </g>
