@@ -23,6 +23,7 @@
 
 	:- initialization((
 		set_logtalk_flag(report, warnings),
+		logtalk_load(basic_types(loader)),
 		logtalk_load(reader(loader)),
 		logtalk_load([json_protocol, json], [source_data(on), debug(on)]),
 		logtalk_load(lgtunit(loader)),
@@ -37,6 +38,7 @@
 
 	:- initialization((
 		set_logtalk_flag(report, warnings),
+		logtalk_load(basic_types(loader)),
 		logtalk_load(reader(loader)),
 		logtalk_load([json_protocol, json], [source_data(on), debug(on)]),
 		logtalk_load(lgtunit(loader)),

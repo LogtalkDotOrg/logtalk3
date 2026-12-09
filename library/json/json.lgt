@@ -35,6 +35,10 @@
 		]
 	]).
 
+	:- uses(list, [
+		append/3, length/2
+	]).
+
 	:- uses(reader, [
 		file_to_codes/2, line_to_codes/2, stream_to_codes/2
 	]).
@@ -777,7 +781,7 @@
 			Fraction = [0'0]
 		;	Fraction = Digits
 		),
-		append_codes([Digit, 0'.| Fraction], [0'e| ExponentCodes], Codes),
+		append([Digit, 0'.| Fraction], [0'e| ExponentCodes], Codes),
 		catch(number_codes(Candidate, Codes), _, fail),
 		Candidate =:= Magnitude.
 
@@ -816,10 +820,6 @@
 			[]
 		;	[0'0], {Count1 is Count - 1}, zeros(Count1)
 		).
-
-	append_codes([], Codes, Codes).
-	append_codes([Code| Codes0], Codes1, [Code| Codes]) :-
-		append_codes(Codes0, Codes1, Codes).
 
 	lowercase_hex_digit(Value, Code) :-
 		( 	Value < 10 ->

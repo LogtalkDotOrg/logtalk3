@@ -34,10 +34,6 @@
 		parse/2, generate/2, generate_canonical/2
 	]).
 
-	:- uses(os, [
-		directory_files/3, path_concat/3, shell/2
-	]).
-
 	:- uses(lgtunit, [
 		assertion/1, assertion/2
 	]).
@@ -50,6 +46,10 @@
 		member/2
 	]).
 
+	:- uses(os, [
+		directory_files/3
+	]).
+
 	cover(json(_)).
 
 	setup :-
@@ -58,9 +58,6 @@
 	cleanup :-
 		setup,
 		^^clean_text_input.
-
-	collection('test_files/json_org').
-	collection('test_files/simple').
 
 	test(parse_codes, true) :-
 		parse(codes([0'[, 0'1, 0']]), _Term).
