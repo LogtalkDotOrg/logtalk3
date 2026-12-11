@@ -1,7 +1,7 @@
 #############################################################################
 ## 
 ##   Logtalk Dockerfile
-##   Last updated on December 8, 2026
+##   Last updated on December 11, 2026
 ## 
 ##   This file is part of Logtalk <https://logtalk.org/>  
 ##   SPDX-FileCopyrightText: 2017-2026 Paulo Moura <pmoura@logtalk.org>
@@ -32,7 +32,7 @@ VOLUME ["/source"]
 
 # Logtalk
 ARG LOGTALK_VERSION=master
-ARG LOGTALK_TEXINFO_VERSION=3.104.0
+ARG LOGTALK_TEXINFO_VERSION=3.105.0
 # Backends
 ARG B_VERSION=81
 ARG CIAO_VERSION=v1.26.0
