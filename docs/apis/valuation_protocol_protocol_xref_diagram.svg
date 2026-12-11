@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 2307,-140 2307,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol valuation_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 20:01</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;11, 23:50</text>
 <g id="clust1" class="cluster">
 <title>cluster_valuation_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="valuation_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2283,-46 2283,-46 2289,-46 2295,-52 2295,-58 2295,-58 2295,-116 2295,-116 2295,-122 2289,-128 2283,-128 2283,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">valuation_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Constructs a valuation from a scope, variable domains, and ``Constraint&#45;Mass`` focal pairs using default options.">
 <polygon fill="springgreen" stroke="black" points="143.91,-92 18.09,-92 18.09,-56 143.91,-56 143.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L20">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L20" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L20">
 <text xml:space="preserve" text-anchor="start" x="31.49" y="-75.71" font-family="monospace" font-size="11.00">valuation_new/4</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Constructs a valuation using the given options.">
 <polygon fill="springgreen" stroke="black" points="287.91,-92 162.09,-92 162.09,-56 287.91,-56 287.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="170.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L33">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="175.49" y="-75.71" font-family="monospace" font-size="11.00">valuation_new/5</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Checks a valuation and throws an exception when it is malformed.">
 <polygon fill="springgreen" stroke="black" points="444.51,-92 305.49,-92 305.49,-56 444.51,-56 444.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="313.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L49">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L49">
 <text xml:space="preserve" text-anchor="start" x="318.89" y="-75.71" font-family="monospace" font-size="11.00">check_valuation/1</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Checks a valuation using the given options.">
 <polygon fill="springgreen" stroke="black" points="601.51,-92 462.49,-92 462.49,-56 601.51,-56 601.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="470.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L60">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="475.89" y="-75.71" font-family="monospace" font-size="11.00">check_valuation/2</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="True when a term is a valid valuation.">
 <polygon fill="springgreen" stroke="black" points="758.51,-92 619.49,-92 619.49,-56 758.51,-56 758.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="627.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L74">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="632.89" y="-75.71" font-family="monospace" font-size="11.00">valid_valuation/1</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="True when a term is valid under the given options.">
 <polygon fill="springgreen" stroke="black" points="915.51,-92 776.49,-92 776.49,-56 915.51,-56 915.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="784.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L81">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="789.89" y="-75.71" font-family="monospace" font-size="11.00">valid_valuation/2</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Returns the canonical valuation scope.">
 <polygon fill="springgreen" stroke="black" points="1006.5,-92 933.5,-92 933.5,-56 1006.5,-56 1006.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="941.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L88">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="946.9" y="-75.71" font-family="monospace" font-size="11.00">scope/2</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Returns the canonical variable&#45;domain pairs.">
 <polygon fill="springgreen" stroke="black" points="1111.11,-92 1024.89,-92 1024.89,-56 1111.11,-56 1111.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1032.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L99">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L99">
 <text xml:space="preserve" text-anchor="start" x="1038.3" y="-75.71" font-family="monospace" font-size="11.00">domains/2</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="Returns the canonical ``Constraint&#45;Mass`` pairs without expanding their Cartesian assignments.">
 <polygon fill="springgreen" stroke="black" points="1281.11,-92 1128.89,-92 1128.89,-56 1281.11,-56 1281.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1136.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L110">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="1142.29" y="-75.71" font-family="monospace" font-size="11.00">focal_constraints/2</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Returns the mass of a canonical product constraint, or zero when it is not focal.">
 <polygon fill="springgreen" stroke="black" points="1365.2,-92 1298.8,-92 1298.8,-56 1365.2,-56 1365.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1306.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L121">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L121">
 <text xml:space="preserve" text-anchor="start" x="1312.2" y="-75.71" font-family="monospace" font-size="11.00">mass/3</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Expands a bounded local valuation into an ordinary mass function using ground assignment hypotheses.">
 <polygon fill="springgreen" stroke="black" points="1594.82,-92 1383.18,-92 1383.18,-56 1594.82,-56 1594.82,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1391.18" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L133">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="1396.58" y="-75.71" font-family="monospace" font-size="11.00">valuation_to_mass_function/2</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Expands a bounded valuation using the given options.">
 <polygon fill="springgreen" stroke="black" points="1824.82,-92 1613.18,-92 1613.18,-56 1824.82,-56 1824.82,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1621.18" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L145">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="1626.58" y="-75.71" font-family="monospace" font-size="11.00">valuation_to_mass_function/3</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="Imports an ordinary assignment&#45;frame mass function into a valuation with the supplied scope and domains.">
 <polygon fill="springgreen" stroke="black" points="2054.82,-92 1843.18,-92 1843.18,-56 2054.82,-56 2054.82,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1851.18" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L158">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L158">
 <text xml:space="preserve" text-anchor="start" x="1856.58" y="-75.71" font-family="monospace" font-size="11.00">mass_function_to_valuation/4</text>
 </a>
 </g>
@@ -251,7 +251,7 @@
 <g id="a_node14"><a xlink:title="Imports an ordinary mass function using the given options.">
 <polygon fill="springgreen" stroke="black" points="2284.82,-92 2073.18,-92 2073.18,-56 2284.82,-56 2284.82,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2081.18" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L172">
+<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L172" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_valuation_networks/valuation_protocol.lgt#L172">
 <text xml:space="preserve" text-anchor="start" x="2086.58" y="-75.71" font-family="monospace" font-size="11.00">mass_function_to_valuation/5</text>
 </a>
 </g>

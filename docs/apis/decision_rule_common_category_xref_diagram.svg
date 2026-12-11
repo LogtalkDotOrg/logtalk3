@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-257 1370,-257 1370,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category decision_rule_common</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 20:01</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;11, 23:50</text>
 <g id="clust1" class="cluster">
 <title>cluster_decision_rule_common_category</title>
 <g id="a_clust1"><a xlink:title="decision_rule_common">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1346,-46 1346,-46 1352,-46 1358,-52 1358,-58 1358,-58 1358,-233 1358,-233 1358,-239 1352,-245 1346,-245 1346,-245 20,-245 20,-245 14,-245 8,-239 8,-233 8,-233 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-229.46" font-family="monospace" font-size="10.00" fill="dimgray">decision_rule_common</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Returns one score for every hypothesis in canonical frame order.">
 <polygon fill="yellow" stroke="black" points="261.11,-209 108.89,-209 108.89,-173 261.11,-173 261.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="116.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L21" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L21">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L21" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L21">
 <text xml:space="preserve" text-anchor="start" x="122.29" y="-192.71" font-family="monospace" font-size="11.00">hypothesis_scores/3</text>
 </a>
 </g>
@@ -46,7 +46,7 @@
 <title>rank/3</title>
 <polygon fill="cornsilk" stroke="black" points="520.2,-209 453.8,-209 453.8,-173 520.2,-173 520.2,-209"/>
 <text xml:space="preserve" text-anchor="start" x="461.8" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="467.2" y="-192.71" font-family="monospace" font-size="11.00">rank/3</text>
 </a>
 </g>
@@ -60,7 +60,7 @@
 <title>apply_ranking_options/2</title>
 <polygon fill="cornsilk" stroke="black" points="354.31,-92 175.69,-92 175.69,-56 354.31,-56 354.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="183.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L62">
+<g id="a_node4_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L62" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L62">
 <text xml:space="preserve" text-anchor="start" x="189.09" y="-75.71" font-family="monospace" font-size="11.00">apply_ranking_options/2</text>
 </a>
 </g>
@@ -72,12 +72,12 @@
 <!-- rank/3&#45;&gt;apply_ranking_options/2 -->
 <g id="edge3" class="edge">
 <title>rank/3&#45;&gt;apply_ranking_options/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
 <path fill="none" stroke="black" d="M453.76,-172.78C415.1,-152.75 351.14,-119.62 308.54,-97.55"/>
 <polygon fill="black" stroke="black" points="310.3,-94.52 299.81,-93.03 307.08,-100.74 310.3,-94.52"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="382.66" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -87,7 +87,7 @@
 <title>score_keys/2</title>
 <polygon fill="cornsilk" stroke="black" points="478.01,-92 371.99,-92 371.99,-56 478.01,-56 478.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="379.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L64" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L64">
+<g id="a_node5_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L64" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L64">
 <text xml:space="preserve" text-anchor="start" x="385.39" y="-75.71" font-family="monospace" font-size="11.00">score_keys/2</text>
 </a>
 </g>
@@ -99,12 +99,12 @@
 <!-- rank/3&#45;&gt;score_keys/2 -->
 <g id="edge1" class="edge">
 <title>rank/3&#45;&gt;score_keys/2</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
 <path fill="none" stroke="black" d="M477.58,-172.53C467.51,-153.85 451.4,-123.97 439.67,-102.2"/>
 <polygon fill="black" stroke="black" points="442.85,-100.73 435.02,-93.59 436.69,-104.05 442.85,-100.73"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="457.86" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -114,7 +114,7 @@
 <title>ranking_from_keys/2</title>
 <polygon fill="cornsilk" stroke="black" points="648.11,-92 495.89,-92 495.89,-56 648.11,-56 648.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="503.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L69" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L69">
+<g id="a_node6_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L69" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L69">
 <text xml:space="preserve" text-anchor="start" x="509.29" y="-75.71" font-family="monospace" font-size="11.00">ranking_from_keys/2</text>
 </a>
 </g>
@@ -126,12 +126,12 @@
 <!-- rank/3&#45;&gt;ranking_from_keys/2 -->
 <g id="edge2" class="edge">
 <title>rank/3&#45;&gt;ranking_from_keys/2</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
 <path fill="none" stroke="black" d="M499.91,-172.53C513.91,-153.6 536.41,-123.16 552.55,-101.32"/>
 <polygon fill="black" stroke="black" points="555.22,-103.59 558.35,-93.47 549.59,-99.43 555.22,-103.59"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="532.05" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -150,12 +150,12 @@
 <!-- rank/3&#45;&gt;::hypothesis_scores/3 -->
 <g id="edge5" class="edge">
 <title>rank/3&#45;&gt;::hypothesis_scores/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
 <path fill="none" stroke="black" d="M520.45,-175.32C565.62,-155.49 646.49,-119.99 698.93,-96.98"/>
 <polygon fill="black" stroke="black" points="700.2,-100.24 707.95,-93.02 697.39,-93.83 700.2,-100.24"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="625.86" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -174,12 +174,12 @@
 <!-- rank/3&#45;&gt;^^check_options/1 -->
 <g id="edge7" class="edge">
 <title>rank/3&#45;&gt;^^check_options/1</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
 <path fill="none" stroke="black" d="M453.33,-180.29C388.73,-161.68 246.17,-120.59 159.47,-95.6"/>
 <polygon fill="black" stroke="black" points="160.69,-92.31 150.11,-92.9 158.75,-99.03 160.69,-92.31"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="299.46" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -198,12 +198,12 @@
 <!-- rank/3&#45;&gt;^^merge_options/2 -->
 <g id="edge8" class="edge">
 <title>rank/3&#45;&gt;^^merge_options/2</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="calls">
 <path fill="none" stroke="black" d="M520.54,-181.07C589.19,-162.8 747.25,-120.72 842.37,-95.4"/>
 <polygon fill="black" stroke="black" points="843.14,-98.82 851.9,-92.86 841.34,-92.05 843.14,-98.82"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="715.95" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -213,7 +213,7 @@
 <title>decide/3</title>
 <polygon fill="cornsilk" stroke="black" points="1060.81,-209 981.19,-209 981.19,-173 1060.81,-173 1060.81,-209"/>
 <text xml:space="preserve" text-anchor="start" x="989.19" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
+<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
 <text xml:space="preserve" text-anchor="start" x="994.6" y="-192.71" font-family="monospace" font-size="11.00">decide/3</text>
 </a>
 </g>
@@ -227,7 +227,7 @@
 <title>top_hypotheses/4</title>
 <polygon fill="cornsilk" stroke="black" points="1250.21,-92 1117.79,-92 1117.79,-56 1250.21,-56 1250.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1125.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L74">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="1131.19" y="-75.71" font-family="monospace" font-size="11.00">top_hypotheses/4</text>
 </a>
 </g>
@@ -239,12 +239,12 @@
 <!-- decide/3&#45;&gt;top_hypotheses/4 -->
 <g id="edge4" class="edge">
 <title>decide/3&#45;&gt;top_hypotheses/4</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="calls">
 <path fill="none" stroke="black" d="M1045.76,-172.53C1073.6,-152.89 1118.99,-120.87 1150.11,-98.91"/>
 <polygon fill="black" stroke="black" points="1151.89,-101.94 1158.04,-93.31 1147.85,-96.22 1151.89,-101.94"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
 <text xml:space="preserve" text-anchor="start" x="1107.39" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -263,12 +263,12 @@
 <!-- decide/3&#45;&gt;::rank/3 -->
 <g id="edge6" class="edge">
 <title>decide/3&#45;&gt;::rank/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="calls">
 <path fill="none" stroke="black" d="M1061.21,-173.89C1112.66,-153.27 1201.79,-117.56 1257.69,-95.16"/>
 <polygon fill="black" stroke="black" points="1258.68,-98.53 1266.66,-91.57 1256.07,-92.04 1258.68,-98.53"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
 <text xml:space="preserve" text-anchor="start" x="1173.11" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -276,12 +276,12 @@
 <!-- decide/3&#45;&gt;^^merge_options/2 -->
 <g id="edge9" class="edge">
 <title>decide/3&#45;&gt;^^merge_options/2</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="calls">
 <path fill="none" stroke="black" d="M1005.51,-172.53C988.56,-153.43 961.23,-122.61 941.82,-100.73"/>
 <polygon fill="black" stroke="black" points="944.56,-98.54 935.31,-93.39 939.32,-103.19 944.56,-98.54"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
 <text xml:space="preserve" text-anchor="start" x="973.06" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -300,12 +300,12 @@
 <!-- decide/3&#45;&gt;^^option/2 -->
 <g id="edge10" class="edge">
 <title>decide/3&#45;&gt;^^option/2</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="calls">
 <path fill="none" stroke="black" d="M1025.86,-172.53C1030.99,-154.11 1039.15,-124.79 1045.18,-103.1"/>
 <polygon fill="black" stroke="black" points="1048.48,-104.28 1047.79,-93.71 1041.74,-102.41 1048.48,-104.28"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L42">
 <text xml:space="preserve" text-anchor="start" x="1037.96" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -315,7 +315,7 @@
 <title>valid_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="1197.61,-209 1078.39,-209 1078.39,-173 1197.61,-173 1197.61,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1086.39" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L83">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="1091.79" y="-192.71" font-family="monospace" font-size="11.00">valid_option/1</text>
 </a>
 </g>
@@ -329,7 +329,7 @@
 <title>default_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="1348.21,-209 1215.79,-209 1215.79,-173 1348.21,-173 1348.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1223.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L93" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer_protocols/decision_rule_common.lgt#L93">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L93" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer_protocols/decision_rule_common.lgt#L93">
 <text xml:space="preserve" text-anchor="start" x="1229.19" y="-192.71" font-family="monospace" font-size="11.00">default_option/1</text>
 </a>
 </g>

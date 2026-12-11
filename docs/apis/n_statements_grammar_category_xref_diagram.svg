@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-1454 2609,-1454 2609,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category n_statements_grammar</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 20:02</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;11, 23:51</text>
 <g id="clust1" class="cluster">
 <title>cluster_n_statements_grammar_category</title>
 <g id="a_clust1"><a xlink:title="n_statements_grammar">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2585,-46 2585,-46 2591,-46 2597,-52 2597,-58 2597,-58 2597,-1430 2597,-1430 2597,-1436 2591,-1442 2585,-1442 2585,-1442 20,-1442 20,-1442 14,-1442 8,-1436 8,-1430 8,-1430 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-1426.46" font-family="monospace" font-size="10.00" fill="dimgray">n_statements_grammar</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="True if statements can have a graph label (N&#45;Quads).">
 <polygon fill="yellow" stroke="black" points="120.5,-1406 47.5,-1406 47.5,-1370 120.5,-1370 120.5,-1406"/>
 <text xml:space="preserve" text-anchor="start" x="55.5" y="-1390.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L34">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L34">
 <text xml:space="preserve" text-anchor="start" x="60.9" y="-1389.71" font-family="monospace" font-size="11.00">quads/0</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Parses the statements of a document using the given parser configuration and output state.">
 <polygon fill="yellow" stroke="black" points="352.81,-1406 207.19,-1406 207.19,-1370 352.81,-1370 352.81,-1406"/>
 <text xml:space="preserve" text-anchor="start" x="215.19" y="-1390.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L40">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L40" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L40">
 <text xml:space="preserve" text-anchor="start" x="220.59" y="-1389.71" font-family="monospace" font-size="11.00">parse_statements/4</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Creates the initial parser state for parsing the lines of a document one at a time using the given parser configuration and output state.">
 <polygon fill="yellow" stroke="black" points="352.81,-1289 207.19,-1289 207.19,-1253 352.81,-1253 352.81,-1289"/>
 <text xml:space="preserve" text-anchor="start" x="215.19" y="-1273.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L47">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="220.59" y="-1272.71" font-family="monospace" font-size="11.00">statements_start/3</text>
 </a>
 </g>
@@ -78,12 +78,12 @@
 <!-- parse_statements/4&#45;&gt;statements_start/3 -->
 <g id="edge1" class="edge">
 <title>parse_statements/4&#45;&gt;statements_start/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="calls">
 <path fill="none" stroke="black" d="M280,-1369.53C280,-1351.28 280,-1322.33 280,-1300.7"/>
 <polygon fill="black" stroke="black" points="283.5,-1300.77 280,-1290.77 276.5,-1300.77 283.5,-1300.77"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105">
 <text xml:space="preserve" text-anchor="start" x="280" y="-1327.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -94,7 +94,7 @@
 <g id="a_node4"><a xlink:title="Parses a chunk of a document with complete lines (a statement, a comment, or a version directive never spans lines) updating the parser state. Throws an internal syntax error when the chunk is not valid.">
 <polygon fill="yellow" stroke="black" points="528.51,-1289 389.49,-1289 389.49,-1253 528.51,-1253 528.51,-1289"/>
 <text xml:space="preserve" text-anchor="start" x="397.49" y="-1273.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L54">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L54">
 <text xml:space="preserve" text-anchor="start" x="402.89" y="-1272.71" font-family="monospace" font-size="11.00">statements_line/4</text>
 </a>
 </g>
@@ -108,12 +108,12 @@
 <!-- parse_statements/4&#45;&gt;statements_line/4 -->
 <g id="edge2" class="edge">
 <title>parse_statements/4&#45;&gt;statements_line/4</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="calls">
 <path fill="none" stroke="black" d="M307.19,-1369.53C337.9,-1349.8 388.04,-1317.59 422.23,-1295.62"/>
 <polygon fill="black" stroke="black" points="424.06,-1298.61 430.58,-1290.26 420.27,-1292.72 424.06,-1298.61"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105">
 <text xml:space="preserve" text-anchor="start" x="374.87" y="-1327.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -124,7 +124,7 @@
 <g id="a_node5"><a xlink:title="Returns the output state from the parser state at the end of a document parsed one line at a time.">
 <polygon fill="yellow" stroke="black" points="189.21,-1289 56.79,-1289 56.79,-1253 189.21,-1253 189.21,-1289"/>
 <text xml:space="preserve" text-anchor="start" x="64.79" y="-1273.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L61">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L61" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L61">
 <text xml:space="preserve" text-anchor="start" x="70.19" y="-1272.71" font-family="monospace" font-size="11.00">statements_end/2</text>
 </a>
 </g>
@@ -138,12 +138,12 @@
 <!-- parse_statements/4&#45;&gt;statements_end/2 -->
 <g id="edge3" class="edge">
 <title>parse_statements/4&#45;&gt;statements_end/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="calls">
 <path fill="none" stroke="black" d="M256.16,-1369.53C229.45,-1349.97 185.99,-1318.14 156.03,-1296.19"/>
 <polygon fill="black" stroke="black" points="158.17,-1293.42 148.03,-1290.34 154.03,-1299.07 158.17,-1293.42"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L105">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L105">
 <text xml:space="preserve" text-anchor="start" x="206.21" y="-1327.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -162,12 +162,12 @@
 <!-- statements_start/3&#45;&gt;::new_bnode_state/1 -->
 <g id="edge32" class="edge">
 <title>statements_start/3&#45;&gt;::new_bnode_state/1</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L110" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M280,-1252.53C280,-1234.28 280,-1205.33 280,-1183.7"/>
 <polygon fill="black" stroke="black" points="283.5,-1183.77 280,-1173.77 276.5,-1183.77 283.5,-1183.77"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L110">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="280" y="-1210.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -186,12 +186,12 @@
 <!-- statements_start/3&#45;&gt;::emit_version/3 -->
 <g id="edge33" class="edge">
 <title>statements_start/3&#45;&gt;::emit_version/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L110" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M227.65,-1252.66C186.12,-1235.22 135,-1203.84 135,-1155 135,-1155 135,-1155 135,-568 135,-535.61 117.89,-502.16 103.49,-479.74"/>
 <polygon fill="black" stroke="black" points="106.45,-477.88 97.98,-471.52 100.64,-481.78 106.45,-477.88"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L110">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="135" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -201,7 +201,7 @@
 <title>lines//3</title>
 <polygon fill="cornsilk" stroke="black" points="698.81,-1172 619.19,-1172 619.19,-1136 698.81,-1136 698.81,-1172"/>
 <text xml:space="preserve" text-anchor="start" x="627.19" y="-1156.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L128">
+<g id="a_node10_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L128">
 <text xml:space="preserve" text-anchor="start" x="632.6" y="-1155.71" font-family="monospace" font-size="11.00">lines//3</text>
 </a>
 </g>
@@ -213,12 +213,12 @@
 <!-- statements_line/4&#45;&gt;lines//3 -->
 <g id="edge4" class="edge">
 <title>statements_line/4&#45;&gt;lines//3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L118" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M489.38,-1252.53C523.98,-1232.63 580.68,-1200.04 618.89,-1178.06"/>
 <polygon fill="black" stroke="black" points="620.43,-1181.22 627.35,-1173.2 616.94,-1175.15 620.43,-1181.22"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L118">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="565" y="-1210.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -229,7 +229,7 @@
 <g id="a_node6"><a xlink:title="Returns the next code point without consuming it. Fails at the end of the document.">
 <polygon fill="#ff6a6a" stroke="black" points="2081.5,-209 2008.5,-209 2008.5,-173 2081.5,-173 2081.5,-209"/>
 <text xml:space="preserve" text-anchor="start" x="2016.5" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L77" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L77">
+<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L77" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L77">
 <text xml:space="preserve" text-anchor="start" x="2021.9" y="-192.71" font-family="monospace" font-size="11.00">peek//1</text>
 </a>
 </g>
@@ -245,7 +245,7 @@
 <title>lookahead/3</title>
 <polygon fill="cornsilk" stroke="black" points="2191.71,-92 2092.29,-92 2092.29,-56 2191.71,-56 2191.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2100.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L157">
+<g id="a_node12_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L157">
 <text xml:space="preserve" text-anchor="start" x="2105.69" y="-75.71" font-family="monospace" font-size="11.00">lookahead/3</text>
 </a>
 </g>
@@ -257,12 +257,12 @@
 <!-- peek//1&#45;&gt;lookahead/3 -->
 <g id="edge9" class="edge">
 <title>peek//1&#45;&gt;lookahead/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L154" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L154" xlink:title="calls">
 <path fill="none" stroke="black" d="M2059.73,-172.53C2075.78,-153.51 2101.61,-122.88 2120.05,-101.02"/>
 <polygon fill="black" stroke="black" points="2122.7,-103.31 2126.47,-93.41 2117.35,-98.8 2122.7,-103.31"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L154">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L154">
 <text xml:space="preserve" text-anchor="start" x="2096.41" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -273,7 +273,7 @@
 <g id="a_node7"><a xlink:title="Parses an IRI reference and constructs an IRI term.">
 <polygon fill="#ff6a6a" stroke="black" points="2263.71,-470 2164.29,-470 2164.29,-434 2263.71,-434 2263.71,-470"/>
 <text xml:space="preserve" text-anchor="start" x="2172.29" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L84">
+<g id="a_node7_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="2177.69" y="-453.71" font-family="monospace" font-size="11.00">iri_node//2</text>
 </a>
 </g>
@@ -301,12 +301,12 @@
 <!-- iri_node//2&#45;&gt;rdf_lexical::iriref/3 -->
 <g id="edge70" class="edge">
 <title>iri_node//2&#45;&gt;rdf_lexical::iriref/3</title>
-<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L302" xlink:title="calls">
+<g id="a_edge70"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L302" xlink:title="calls">
 <path fill="none" stroke="black" d="M2207.77,-433.53C2201.17,-415.02 2190.65,-385.52 2182.91,-363.8"/>
 <polygon fill="black" stroke="black" points="2186.31,-362.92 2179.66,-354.68 2179.72,-365.27 2186.31,-362.92"/>
 </a>
 </g>
-<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L302">
+<g id="a_edge70&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="2194.73" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -325,12 +325,12 @@
 <!-- iri_node//2&#45;&gt;::make_iri/5 -->
 <g id="edge43" class="edge">
 <title>iri_node//2&#45;&gt;::make_iri/5</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L302" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L302" xlink:title="calls">
 <path fill="none" stroke="black" d="M2231.16,-433.53C2250.02,-414.34 2280.49,-383.33 2302,-361.44"/>
 <polygon fill="black" stroke="black" points="2304.47,-363.92 2308.99,-354.33 2299.48,-359.01 2304.47,-363.92"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L302">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L302" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L302">
 <text xml:space="preserve" text-anchor="start" x="2273.89" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -341,7 +341,7 @@
 <g id="a_node8"><a xlink:title="Parses a blank node label and constructs a blank node term, updating the blank node scope state.">
 <polygon fill="#ff6a6a" stroke="black" points="1599.31,-1406 1486.69,-1406 1486.69,-1370 1599.31,-1370 1599.31,-1406"/>
 <text xml:space="preserve" text-anchor="start" x="1494.69" y="-1390.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L91">
+<g id="a_node8_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L91">
 <text xml:space="preserve" text-anchor="start" x="1500.09" y="-1389.71" font-family="monospace" font-size="11.00">bnode_node//4</text>
 </a>
 </g>
@@ -369,12 +369,12 @@
 <!-- bnode_node//4&#45;&gt;rdf_lexical::blank_node_label/3 -->
 <g id="edge71" class="edge">
 <title>bnode_node//4&#45;&gt;rdf_lexical::blank_node_label/3</title>
-<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L306" xlink:title="calls">
+<g id="a_edge71"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M1558.49,-1369.53C1575.44,-1350.43 1602.77,-1319.61 1622.18,-1297.73"/>
 <polygon fill="black" stroke="black" points="1624.68,-1300.19 1628.69,-1290.39 1619.44,-1295.54 1624.68,-1300.19"/>
 </a>
 </g>
-<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L306">
+<g id="a_edge71&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="1597.06" y="-1327.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -393,12 +393,12 @@
 <!-- bnode_node//4&#45;&gt;::labeled_bnode/5 -->
 <g id="edge44" class="edge">
 <title>bnode_node//4&#45;&gt;::labeled_bnode/5</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L306" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M1527.66,-1369.53C1510.88,-1350.43 1483.81,-1319.61 1464.6,-1297.73"/>
 <polygon fill="black" stroke="black" points="1467.38,-1295.59 1458.15,-1290.39 1462.12,-1300.21 1467.38,-1295.59"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L306">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="1495.53" y="-1327.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -409,7 +409,7 @@
 <g id="a_node9"><a xlink:title="Parses a literal and constructs a literal term.">
 <polygon fill="#ff6a6a" stroke="black" points="1095.41,-587 1002.59,-587 1002.59,-551 1095.41,-551 1095.41,-587"/>
 <text xml:space="preserve" text-anchor="start" x="1010.59" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L98">
+<g id="a_node9_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L98">
 <text xml:space="preserve" text-anchor="start" x="1015.99" y="-570.71" font-family="monospace" font-size="11.00">literal//3</text>
 </a>
 </g>
@@ -425,7 +425,7 @@
 <title>literal_suffix//4</title>
 <polygon fill="cornsilk" stroke="black" points="1734.51,-470 1595.49,-470 1595.49,-434 1734.51,-434 1734.51,-470"/>
 <text xml:space="preserve" text-anchor="start" x="1603.49" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315">
+<g id="a_node27_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315">
 <text xml:space="preserve" text-anchor="start" x="1608.89" y="-453.71" font-family="monospace" font-size="11.00">literal_suffix//4</text>
 </a>
 </g>
@@ -437,12 +437,12 @@
 <!-- literal//3&#45;&gt;literal_suffix//4 -->
 <g id="edge30" class="edge">
 <title>literal//3&#45;&gt;literal_suffix//4</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L310" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L310" xlink:title="calls">
 <path fill="none" stroke="black" d="M1095.86,-558.7C1158.18,-546.39 1271.78,-524.12 1369,-506 1441.68,-492.45 1524.54,-477.67 1584.06,-467.17"/>
 <polygon fill="black" stroke="black" points="1584.54,-470.64 1593.78,-465.46 1583.33,-463.75 1584.54,-470.64"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L310">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L310">
 <text xml:space="preserve" text-anchor="start" x="1369" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -464,12 +464,12 @@
 <!-- literal//3&#45;&gt;rdf_lexical::string_literal/4 -->
 <g id="edge72" class="edge">
 <title>literal//3&#45;&gt;rdf_lexical::string_literal/4</title>
-<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L310" xlink:title="calls">
+<g id="a_edge72"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L310" xlink:title="calls">
 <path fill="none" stroke="black" d="M1025.16,-550.53C998.45,-530.97 954.99,-499.14 925.03,-477.19"/>
 <polygon fill="black" stroke="black" points="927.17,-474.42 917.03,-471.34 923.03,-480.07 927.17,-474.42"/>
 </a>
 </g>
-<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L310">
+<g id="a_edge72&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L310" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L310">
 <text xml:space="preserve" text-anchor="start" x="975.21" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -479,7 +479,7 @@
 <title>lines_//3</title>
 <polygon fill="cornsilk" stroke="black" points="702.11,-1055 615.89,-1055 615.89,-1019 702.11,-1019 702.11,-1055"/>
 <text xml:space="preserve" text-anchor="start" x="623.89" y="-1039.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L132" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L132">
+<g id="a_node11_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L132" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L132">
 <text xml:space="preserve" text-anchor="start" x="629.3" y="-1038.71" font-family="monospace" font-size="11.00">lines_//3</text>
 </a>
 </g>
@@ -491,12 +491,12 @@
 <!-- lines//3&#45;&gt;lines_//3 -->
 <g id="edge5" class="edge">
 <title>lines//3&#45;&gt;lines_//3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="calls">
 <path fill="none" stroke="black" d="M646.26,-1135.55C638.87,-1123.37 631.63,-1106.57 635,-1091 636.84,-1082.45 640.19,-1073.61 643.81,-1065.67"/>
 <polygon fill="black" stroke="black" points="646.87,-1067.38 648.13,-1056.86 640.58,-1064.29 646.87,-1067.38"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L128">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L128">
 <text xml:space="preserve" text-anchor="start" x="635" y="-1093.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -518,12 +518,12 @@
 <!-- lines//3&#45;&gt;rdf_lexical::hspaces/2 -->
 <g id="edge49" class="edge">
 <title>lines//3&#45;&gt;rdf_lexical::hspaces/2</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="calls">
 <path fill="none" stroke="black" d="M699.16,-1151.14C855,-1143.4 1411,-1110.68 1411,-1038 1411,-1038 1411,-1038 1411,-860.5 1411,-760.03 1306.56,-523.54 1261,-434 1249.99,-412.35 1249.95,-402.85 1230,-389 1219.68,-381.84 1163.1,-367.8 1111.13,-355.98"/>
 <polygon fill="black" stroke="black" points="1112.13,-352.62 1101.61,-353.83 1110.59,-359.44 1112.13,-352.62"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L128">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L128" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L128">
 <text xml:space="preserve" text-anchor="start" x="1389.44" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -531,12 +531,12 @@
 <!-- lines_//3&#45;&gt;lines//3 -->
 <g id="edge6" class="edge">
 <title>lines_//3&#45;&gt;lines//3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L135" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L135" xlink:title="calls">
 <path fill="none" stroke="black" d="M660.22,-1055.18C660.89,-1065.54 661.66,-1079.02 662,-1091 662.31,-1101.84 661.91,-1113.74 661.31,-1124.19"/>
 <polygon fill="black" stroke="black" points="657.82,-1123.92 660.65,-1134.13 664.81,-1124.38 657.82,-1123.92"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L135" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L135">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L135" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L135">
 <text xml:space="preserve" text-anchor="start" x="662.11" y="-1093.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -546,7 +546,7 @@
 <title>version_directive//3</title>
 <polygon fill="cornsilk" stroke="black" points="438.41,-587 279.59,-587 279.59,-551 438.41,-551 438.41,-587"/>
 <text xml:space="preserve" text-anchor="start" x="287.59" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160">
+<g id="a_node13_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="292.99" y="-570.71" font-family="monospace" font-size="11.00">version_directive//3</text>
 </a>
 </g>
@@ -558,12 +558,12 @@
 <!-- lines_//3&#45;&gt;version_directive//3 -->
 <g id="edge7" class="edge">
 <title>lines_//3&#45;&gt;version_directive//3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L145" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L145" xlink:title="calls">
 <path fill="none" stroke="black" d="M615.58,-1036.59C538.32,-1035.13 385,-1019.79 385,-921 385,-921 385,-921 385,-685 385,-654.71 376.31,-621 368.98,-597.96"/>
 <polygon fill="black" stroke="black" points="372.38,-597.08 365.9,-588.7 365.73,-599.29 372.38,-597.08"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L145">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L145" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L145">
 <text xml:space="preserve" text-anchor="start" x="385" y="-800.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -573,7 +573,7 @@
 <title>statement//3</title>
 <polygon fill="cornsilk" stroke="black" points="1250.01,-938 1143.99,-938 1143.99,-902 1250.01,-902 1250.01,-938"/>
 <text xml:space="preserve" text-anchor="start" x="1151.99" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_node16_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1157.39" y="-921.71" font-family="monospace" font-size="11.00">statement//3</text>
 </a>
 </g>
@@ -585,12 +585,12 @@
 <!-- lines_//3&#45;&gt;statement//3 -->
 <g id="edge8" class="edge">
 <title>lines_//3&#45;&gt;statement//3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L150" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M702.57,-1026.69C797.13,-1006.47 1021.58,-958.5 1132.57,-934.77"/>
 <polygon fill="black" stroke="black" points="1133.07,-938.24 1142.12,-932.73 1131.61,-931.4 1133.07,-938.24"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L150">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="944.13" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -612,12 +612,12 @@
 <!-- lines_//3&#45;&gt;rdf_lexical::skip_to_eol/2 -->
 <g id="edge50" class="edge">
 <title>lines_//3&#45;&gt;rdf_lexical::skip_to_eol/2</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L140" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L140" xlink:title="calls">
 <path fill="none" stroke="black" d="M659,-1018.53C659,-1000.28 659,-971.33 659,-949.7"/>
 <polygon fill="black" stroke="black" points="662.5,-949.77 659,-939.77 655.5,-949.77 662.5,-949.77"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L140">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L140" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L140">
 <text xml:space="preserve" text-anchor="start" x="659" y="-976.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -627,7 +627,7 @@
 <title>declared_version//4</title>
 <polygon fill="cornsilk" stroke="black" points="320.11,-470 167.89,-470 167.89,-434 320.11,-434 320.11,-470"/>
 <text xml:space="preserve" text-anchor="start" x="175.89" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L171">
+<g id="a_node14_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="181.29" y="-453.71" font-family="monospace" font-size="11.00">declared_version//4</text>
 </a>
 </g>
@@ -639,12 +639,12 @@
 <!-- version_directive//3&#45;&gt;declared_version//4 -->
 <g id="edge10" class="edge">
 <title>version_directive//3&#45;&gt;declared_version//4</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
 <path fill="none" stroke="black" d="M341.53,-550.53C322.26,-531.26 291.06,-500.06 269.15,-478.15"/>
 <polygon fill="black" stroke="black" points="271.87,-475.92 262.32,-471.32 266.92,-480.87 271.87,-475.92"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="304.95" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -654,7 +654,7 @@
 <title>end_of_line//0</title>
 <polygon fill="cornsilk" stroke="black" points="477.61,-470 358.39,-470 358.39,-434 477.61,-434 477.61,-470"/>
 <text xml:space="preserve" text-anchor="start" x="366.39" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L181">
+<g id="a_node15_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="371.79" y="-453.71" font-family="monospace" font-size="11.00">end_of_line//0</text>
 </a>
 </g>
@@ -666,12 +666,12 @@
 <!-- version_directive//3&#45;&gt;end_of_line//0 -->
 <g id="edge11" class="edge">
 <title>version_directive//3&#45;&gt;end_of_line//0</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
 <path fill="none" stroke="black" d="M367.96,-550.53C377.55,-531.85 392.87,-501.97 404.04,-480.2"/>
 <polygon fill="black" stroke="black" points="407.01,-482.1 408.46,-471.6 400.78,-478.9 407.01,-482.1"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="390.27" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -679,12 +679,12 @@
 <!-- version_directive//3&#45;&gt;rdf_lexical::hspaces/2 -->
 <g id="edge51" class="edge">
 <title>version_directive//3&#45;&gt;rdf_lexical::hspaces/2</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
 <path fill="none" stroke="black" d="M438.55,-553.42C516.05,-539.63 637.29,-519.15 743,-506 833.98,-494.69 1080.01,-524.14 1154,-470 1184.98,-447.33 1206.62,-420.02 1184,-389 1174.76,-376.33 1145.7,-365.2 1114.49,-356.44"/>
 <polygon fill="black" stroke="black" points="1115.42,-353.07 1104.85,-353.84 1113.59,-359.82 1115.42,-353.07"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="1188.2" y="-449.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -692,12 +692,12 @@
 <!-- version_directive//3&#45;&gt;rdf_lexical::string_literal/4 -->
 <g id="edge52" class="edge">
 <title>version_directive//3&#45;&gt;rdf_lexical::string_literal/4</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
 <path fill="none" stroke="black" d="M399.23,-550.55C433.01,-536.56 482.86,-517.43 528,-506 531.02,-505.23 666.46,-485.59 771.24,-470.43"/>
 <polygon fill="black" stroke="black" points="771.67,-473.91 781.07,-469.01 770.67,-466.98 771.67,-473.91"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="528" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -719,12 +719,12 @@
 <!-- version_directive//3&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge53" class="edge">
 <title>version_directive//3&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L168" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L168" xlink:title="calls">
 <path fill="none" stroke="black" d="M358.57,-550.64C357.18,-523.78 351.52,-471.36 329,-434 300.35,-386.48 257.25,-403.38 234,-353 227.29,-338.47 228.94,-332.18 234,-317 274.44,-195.67 333.25,-177.93 451,-128 476.2,-117.31 504.34,-106.01 528.21,-96.6"/>
 <polygon fill="black" stroke="black" points="529.42,-99.89 537.45,-92.98 526.86,-93.37 529.42,-99.89"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L168">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L168">
 <text xml:space="preserve" text-anchor="start" x="234" y="-332.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -732,12 +732,12 @@
 <!-- version_directive//3&#45;&gt;::emit_version/3 -->
 <g id="edge34" class="edge">
 <title>version_directive//3&#45;&gt;::emit_version/3</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="calls">
 <path fill="none" stroke="black" d="M317.23,-550.53C268.74,-530.25 188.7,-496.78 136.16,-474.81"/>
 <polygon fill="black" stroke="black" points="137.68,-471.65 127.1,-471.03 134.98,-478.11 137.68,-471.65"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L160">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="229.75" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -745,12 +745,12 @@
 <!-- declared_version//4&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge55" class="edge">
 <title>declared_version//4&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L178" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L178" xlink:title="calls">
 <path fill="none" stroke="black" d="M232.45,-433.77C220.33,-414.82 201.72,-383.05 192,-353 161.13,-257.59 135.09,-195.78 209,-128 250.19,-90.22 402.07,-79.25 499.45,-76.13"/>
 <polygon fill="black" stroke="black" points="499.34,-79.64 509.24,-75.85 499.14,-72.64 499.34,-79.64"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L178">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L178" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L178">
 <text xml:space="preserve" text-anchor="start" x="169.48" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -772,12 +772,12 @@
 <!-- declared_version//4&#45;&gt;list::memberchk/2 -->
 <g id="edge54" class="edge">
 <title>declared_version//4&#45;&gt;list::memberchk/2</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L171" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L171" xlink:title="calls">
 <path fill="none" stroke="black" d="M204.56,-433.69C185.63,-424.46 163.18,-412.1 145,-398 131.55,-387.58 118.56,-373.82 108.38,-361.92"/>
 <polygon fill="black" stroke="black" points="111.23,-359.88 102.15,-354.42 105.85,-364.35 111.23,-359.88"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L171">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L171" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L171">
 <text xml:space="preserve" text-anchor="start" x="145" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -785,12 +785,12 @@
 <!-- end_of_line//0&#45;&gt;rdf_lexical::hspaces/2 -->
 <g id="edge56" class="edge">
 <title>end_of_line//0&#45;&gt;rdf_lexical::hspaces/2</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M477.73,-437.05C482.55,-436 487.35,-434.97 492,-434 641.23,-403 815.22,-371.55 921.21,-352.92"/>
 <polygon fill="black" stroke="black" points="921.78,-356.37 931.03,-351.2 920.57,-349.48 921.78,-356.37"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L181">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="708.7" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -798,12 +798,12 @@
 <!-- end_of_line//0&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge58" class="edge">
 <title>end_of_line//0&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L191" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L191" xlink:title="calls">
 <path fill="none" stroke="black" d="M370.15,-433.65C317.96,-411.66 244.95,-370.15 270,-317 322.68,-205.21 455.93,-131.19 530.82,-96.95"/>
 <polygon fill="black" stroke="black" points="531.91,-100.29 539.6,-93 529.04,-93.9 531.91,-100.29"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L191">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L191">
 <text xml:space="preserve" text-anchor="start" x="317.52" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -825,12 +825,12 @@
 <!-- end_of_line//0&#45;&gt;rdf_lexical::skip_comment/2 -->
 <g id="edge57" class="edge">
 <title>end_of_line//0&#45;&gt;rdf_lexical::skip_comment/2</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="calls">
 <path fill="none" stroke="black" d="M412.53,-433.53C406.76,-415.11 397.59,-385.79 390.8,-364.1"/>
 <polygon fill="black" stroke="black" points="394.18,-363.2 387.85,-354.7 387.5,-365.29 394.18,-363.2"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L181">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="401.08" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -838,12 +838,12 @@
 <!-- statement//3&#45;&gt;end_of_line//0 -->
 <g id="edge16" class="edge">
 <title>statement//3&#45;&gt;end_of_line//0</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1143.78,-916.35C974.11,-907.18 457,-873.56 457,-804 457,-804 457,-804 457,-568 457,-536.84 444,-503.32 433.01,-480.56"/>
 <polygon fill="black" stroke="black" points="436.15,-479.01 428.52,-471.66 429.9,-482.16 436.15,-479.01"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="457" y="-683.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -853,7 +853,7 @@
 <title>graph_label//4</title>
 <polygon fill="cornsilk" stroke="black" points="2495.61,-470 2376.39,-470 2376.39,-434 2495.61,-434 2495.61,-470"/>
 <text xml:space="preserve" text-anchor="start" x="2384.39" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216">
+<g id="a_node17_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216">
 <text xml:space="preserve" text-anchor="start" x="2389.79" y="-453.71" font-family="monospace" font-size="11.00">graph_label//4</text>
 </a>
 </g>
@@ -865,12 +865,12 @@
 <!-- statement//3&#45;&gt;graph_label//4 -->
 <g id="edge15" class="edge">
 <title>statement//3&#45;&gt;graph_label//4</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1250.29,-906.62C1290.66,-896.8 1347.29,-882.1 1396,-866 1785.1,-737.42 2239.07,-540.33 2386.84,-474.93"/>
 <polygon fill="black" stroke="black" points="2387.84,-478.32 2395.56,-471.07 2385,-471.92 2387.84,-478.32"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1926.61" y="-683.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -880,7 +880,7 @@
 <title>subject//4</title>
 <polygon fill="cornsilk" stroke="black" points="895.41,-353 802.59,-353 802.59,-317 895.41,-317 895.41,-353"/>
 <text xml:space="preserve" text-anchor="start" x="810.59" y="-337.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L231">
+<g id="a_node19_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L231">
 <text xml:space="preserve" text-anchor="start" x="815.99" y="-336.71" font-family="monospace" font-size="11.00">subject//4</text>
 </a>
 </g>
@@ -892,12 +892,12 @@
 <!-- statement//3&#45;&gt;subject//4 -->
 <g id="edge12" class="edge">
 <title>statement//3&#45;&gt;subject//4</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1188.67,-901.52C1178.9,-879.36 1164,-839.73 1164,-804 1164,-804 1164,-804 1164,-509.5 1164,-475.65 1172.23,-462.52 1154,-434 1133.88,-402.52 1117.63,-403.01 1083,-389 1009.79,-359.38 985.71,-371.78 909,-353 908.19,-352.8 907.38,-352.6 906.56,-352.4"/>
 <polygon fill="black" stroke="black" points="907.78,-349.1 897.22,-349.98 906.02,-355.87 907.78,-349.1"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1164" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -907,7 +907,7 @@
 <title>predicate//2</title>
 <polygon fill="cornsilk" stroke="black" points="1269.01,-353 1162.99,-353 1162.99,-317 1269.01,-317 1269.01,-353"/>
 <text xml:space="preserve" text-anchor="start" x="1170.99" y="-337.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L247">
+<g id="a_node21_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L247">
 <text xml:space="preserve" text-anchor="start" x="1176.39" y="-336.71" font-family="monospace" font-size="11.00">predicate//2</text>
 </a>
 </g>
@@ -919,12 +919,12 @@
 <!-- statement//3&#45;&gt;predicate//2 -->
 <g id="edge13" class="edge">
 <title>statement//3&#45;&gt;predicate//2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1250.27,-906.71C1293.91,-893.53 1352.87,-867.86 1381,-821 1389.24,-807.28 1382.04,-800.97 1381,-785 1380.28,-773.93 1335.55,-397.96 1329,-389 1321.73,-379.06 1298.63,-367.5 1275.2,-357.71"/>
 <polygon fill="black" stroke="black" points="1276.81,-354.59 1266.23,-354.06 1274.18,-361.07 1276.81,-354.59"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1362.62" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -934,7 +934,7 @@
 <title>object//5</title>
 <polygon fill="cornsilk" stroke="black" points="1145.11,-821 1058.89,-821 1058.89,-785 1145.11,-785 1145.11,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1066.89" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L254">
+<g id="a_node22_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="1072.3" y="-804.71" font-family="monospace" font-size="11.00">object//5</text>
 </a>
 </g>
@@ -946,12 +946,12 @@
 <!-- statement//3&#45;&gt;object//5 -->
 <g id="edge14" class="edge">
 <title>statement//3&#45;&gt;object//5</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1170.63,-901.63C1157.79,-892.21 1142.83,-879.71 1132,-866 1123.99,-855.87 1117.4,-843.25 1112.46,-832.05"/>
 <polygon fill="black" stroke="black" points="1115.71,-830.76 1108.65,-822.86 1109.24,-833.44 1115.71,-830.76"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1132" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -959,12 +959,12 @@
 <!-- statement//3&#45;&gt;rdf_lexical::hspaces/2 -->
 <g id="edge59" class="edge">
 <title>statement//3&#45;&gt;rdf_lexical::hspaces/2</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1199.57,-901.65C1203.37,-876.11 1210.7,-826.87 1217,-785 1240.34,-629.97 1290.89,-585.87 1252,-434 1246.57,-412.8 1248.76,-403.07 1232,-389 1222.45,-380.98 1166.94,-367.3 1114.99,-355.85"/>
 <polygon fill="black" stroke="black" points="1115.98,-352.48 1105.46,-353.76 1114.48,-359.32 1115.98,-352.48"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1254.24" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -972,12 +972,12 @@
 <!-- statement//3&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge60" class="edge">
 <title>statement//3&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1197.96,-901.61C1202.67,-816.26 1222.87,-445.29 1219,-434 1210.78,-410.03 1205.94,-401.67 1184,-389 1082.98,-330.66 1005.37,-436.59 924,-353 895.93,-324.16 925.43,-207.07 904,-173 883.91,-141.06 866.98,-142.16 832,-128 779.56,-106.78 717.28,-93.51 668.26,-85.55"/>
 <polygon fill="black" stroke="black" points="668.97,-82.12 658.55,-84.02 667.88,-89.04 668.97,-82.12"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1217.74" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -996,12 +996,12 @@
 <!-- statement//3&#45;&gt;::quads/0 -->
 <g id="edge35" class="edge">
 <title>statement//3&#45;&gt;::quads/0</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1250.43,-917.34C1502.43,-909.18 2560,-870.94 2560,-804 2560,-804 2560,-804 2560,-451 2560,-421.3 2554.7,-387.7 2550.2,-364.52"/>
 <polygon fill="black" stroke="black" points="2553.67,-364.02 2548.26,-354.91 2546.81,-365.41 2553.67,-364.02"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="2560" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1020,12 +1020,12 @@
 <!-- statement//3&#45;&gt;::emit_statement/3 -->
 <g id="edge36" class="edge">
 <title>statement//3&#45;&gt;::emit_statement/3</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M1212.49,-901.53C1229.44,-882.43 1256.77,-851.61 1276.18,-829.73"/>
 <polygon fill="black" stroke="black" points="1278.68,-832.19 1282.69,-822.39 1273.44,-827.54 1278.68,-832.19"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L196">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="1251.06" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1033,12 +1033,12 @@
 <!-- graph_label//4&#45;&gt;peek//1 -->
 <g id="edge17" class="edge">
 <title>graph_label//4&#45;&gt;peek//1</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="calls">
 <path fill="none" stroke="black" d="M2435.9,-433.78C2435.25,-389.04 2430.96,-270.88 2404,-245 2355.25,-198.21 2173.87,-223.77 2093.08,-209.92"/>
 <polygon fill="black" stroke="black" points="2093.91,-206.52 2083.4,-207.89 2092.47,-213.37 2093.91,-206.52"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216">
 <text xml:space="preserve" text-anchor="start" x="2431.71" y="-332.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1048,7 +1048,7 @@
 <title>graph_name//5</title>
 <polygon fill="cornsilk" stroke="black" points="2554.31,-281 2441.69,-281 2441.69,-245 2554.31,-245 2554.31,-281"/>
 <text xml:space="preserve" text-anchor="start" x="2449.69" y="-265.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L226" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L226">
+<g id="a_node18_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L226" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L226">
 <text xml:space="preserve" text-anchor="start" x="2455.09" y="-264.71" font-family="monospace" font-size="11.00">graph_name//5</text>
 </a>
 </g>
@@ -1060,12 +1060,12 @@
 <!-- graph_label//4&#45;&gt;graph_name//5 -->
 <g id="edge18" class="edge">
 <title>graph_label//4&#45;&gt;graph_name//5</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="calls">
 <path fill="none" stroke="black" d="M2441.72,-433.74C2452.42,-401.47 2475.55,-331.7 2488.58,-292.4"/>
 <polygon fill="black" stroke="black" points="2491.9,-293.52 2491.73,-282.92 2485.26,-291.31 2491.9,-293.52"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216">
 <text xml:space="preserve" text-anchor="start" x="2455.31" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1073,12 +1073,12 @@
 <!-- graph_label//4&#45;&gt;rdf_lexical::hspaces/2 -->
 <g id="edge61" class="edge">
 <title>graph_label//4&#45;&gt;rdf_lexical::hspaces/2</title>
-<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="calls">
+<g id="a_edge61"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="calls">
 <path fill="none" stroke="black" d="M2376.06,-444.12C2345.29,-440.75 2307.17,-436.82 2273,-434 2009.85,-412.3 1940.16,-443.09 1680,-398 1665.86,-395.55 1663.12,-391.53 1649,-389 1431.89,-350.03 1373.5,-374.79 1154,-353 1141.82,-351.79 1129.04,-350.37 1116.4,-348.88"/>
 <polygon fill="black" stroke="black" points="1117.19,-345.46 1106.85,-347.74 1116.36,-352.41 1117.19,-345.46"/>
 </a>
 </g>
-<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216">
+<g id="a_edge61&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216">
 <text xml:space="preserve" text-anchor="start" x="1680" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1086,12 +1086,12 @@
 <!-- graph_label//4&#45;&gt;::quads/0 -->
 <g id="edge37" class="edge">
 <title>graph_label//4&#45;&gt;::quads/0</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="calls">
 <path fill="none" stroke="black" d="M2463.06,-433.6C2476.61,-424.09 2492.69,-411.51 2505,-398 2514.44,-387.63 2522.98,-374.7 2529.65,-363.33"/>
 <polygon fill="black" stroke="black" points="2532.62,-365.19 2534.47,-354.76 2526.52,-361.76 2532.62,-365.19"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L216">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L216">
 <text xml:space="preserve" text-anchor="start" x="2511.42" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1110,12 +1110,12 @@
 <!-- graph_name//5&#45;&gt;::token/3 -->
 <g id="edge38" class="edge">
 <title>graph_name//5&#45;&gt;::token/3</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L226" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L226" xlink:title="calls">
 <path fill="none" stroke="black" d="M2441.5,-245.87C2440.32,-245.57 2439.16,-245.28 2438,-245 2285.02,-207.51 2246.6,-197.43 2091,-173 1767.05,-122.15 1374.31,-89.79 1231.9,-79"/>
 <polygon fill="black" stroke="black" points="1232.23,-75.52 1222,-78.26 1231.71,-82.5 1232.23,-75.52"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L226" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L226">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L226" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L226">
 <text xml:space="preserve" text-anchor="start" x="2286.2" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1123,12 +1123,12 @@
 <!-- subject//4&#45;&gt;peek//1 -->
 <g id="edge19" class="edge">
 <title>subject//4&#45;&gt;peek//1</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="calls">
 <path fill="none" stroke="black" d="M895.69,-322.79C905.03,-320.72 914.81,-318.69 924,-317 1335.57,-241.49 1841.09,-204.95 1996.97,-194.93"/>
 <polygon fill="black" stroke="black" points="1997.17,-198.42 2006.93,-194.29 1996.72,-191.44 1997.17,-198.42"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L231">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L231">
 <text xml:space="preserve" text-anchor="start" x="1413.79" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1138,7 +1138,7 @@
 <title>subject//5</title>
 <polygon fill="cornsilk" stroke="black" points="895.41,-209 802.59,-209 802.59,-173 895.41,-173 895.41,-209"/>
 <text xml:space="preserve" text-anchor="start" x="810.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L238">
+<g id="a_node20_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L238">
 <text xml:space="preserve" text-anchor="start" x="815.99" y="-192.71" font-family="monospace" font-size="11.00">subject//5</text>
 </a>
 </g>
@@ -1150,12 +1150,12 @@
 <!-- subject//4&#45;&gt;subject//5 -->
 <g id="edge20" class="edge">
 <title>subject//4&#45;&gt;subject//5</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="calls">
 <path fill="none" stroke="black" d="M841.93,-316.67C838.16,-306.47 833.91,-293.22 832,-281 829.52,-265.19 829.52,-260.81 832,-245 833.28,-236.79 835.62,-228.11 838.16,-220.21"/>
 <polygon fill="black" stroke="black" points="841.47,-221.36 841.44,-210.76 834.86,-219.07 841.47,-221.36"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L231">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L231" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L231">
 <text xml:space="preserve" text-anchor="start" x="832" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1163,12 +1163,12 @@
 <!-- subject//4&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge62" class="edge">
 <title>subject//4&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L235" xlink:title="calls">
+<g id="a_edge62"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L235" xlink:title="calls">
 <path fill="none" stroke="black" d="M831.2,-316.6C785.38,-271.82 663.2,-152.4 609.7,-100.11"/>
 <polygon fill="black" stroke="black" points="612.4,-97.86 602.8,-93.38 607.51,-102.87 612.4,-97.86"/>
 </a>
 </g>
-<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L235">
+<g id="a_edge62&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L235">
 <text xml:space="preserve" text-anchor="start" x="720.92" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1176,12 +1176,12 @@
 <!-- subject//5&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge63" class="edge">
 <title>subject//5&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L244" xlink:title="calls">
+<g id="a_edge63"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L244" xlink:title="calls">
 <path fill="none" stroke="black" d="M836.64,-172.73C825.68,-158.65 808.42,-139.31 789,-128 752.28,-106.61 706.93,-93.74 668.22,-86.04"/>
 <polygon fill="black" stroke="black" points="668.93,-82.61 658.46,-84.19 667.63,-89.49 668.93,-82.61"/>
 </a>
 </g>
-<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L244">
+<g id="a_edge63&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L244" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L244">
 <text xml:space="preserve" text-anchor="start" x="800.62" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1189,12 +1189,12 @@
 <!-- subject//5&#45;&gt;::token/3 -->
 <g id="edge39" class="edge">
 <title>subject//5&#45;&gt;::token/3</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L238" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L238" xlink:title="calls">
 <path fill="none" stroke="black" d="M895.65,-173.65C955.67,-152.6 1059.73,-116.12 1123.08,-93.9"/>
 <polygon fill="black" stroke="black" points="1123.95,-97.31 1132.22,-90.7 1121.63,-90.7 1123.95,-97.31"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L238">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L238" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L238">
 <text xml:space="preserve" text-anchor="start" x="1022.83" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1202,12 +1202,12 @@
 <!-- predicate//2&#45;&gt;peek//1 -->
 <g id="edge21" class="edge">
 <title>predicate//2&#45;&gt;peek//1</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="calls">
 <path fill="none" stroke="black" d="M1269.35,-318.99C1272.27,-318.29 1275.16,-317.62 1278,-317 1547.45,-258.28 1875.6,-213.64 1996.93,-198.03"/>
 <polygon fill="black" stroke="black" points="1997.04,-201.54 2006.52,-196.8 1996.15,-194.6 1997.04,-201.54"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L247">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L247">
 <text xml:space="preserve" text-anchor="start" x="1653.92" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1215,12 +1215,12 @@
 <!-- predicate//2&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge64" class="edge">
 <title>predicate//2&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L251" xlink:title="calls">
+<g id="a_edge64"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L251" xlink:title="calls">
 <path fill="none" stroke="black" d="M1198.41,-316.57C1188.22,-306.35 1175.22,-293.1 1164,-281 1102.54,-214.71 1109.97,-170.13 1030,-128 969.06,-95.89 779.79,-82.86 668.36,-77.86"/>
 <polygon fill="black" stroke="black" points="668.82,-74.38 658.68,-77.44 668.52,-81.37 668.82,-74.38"/>
 </a>
 </g>
-<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L251" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L251">
+<g id="a_edge64&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L251" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L251">
 <text xml:space="preserve" text-anchor="start" x="1112.27" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1228,12 +1228,12 @@
 <!-- predicate//2&#45;&gt;::token/3 -->
 <g id="edge40" class="edge">
 <title>predicate//2&#45;&gt;::token/3</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="calls">
 <path fill="none" stroke="black" d="M1213.78,-316.59C1211.45,-298.63 1207.65,-269.84 1204,-245 1196.69,-195.23 1187.32,-137.41 1181.76,-103.65"/>
 <polygon fill="black" stroke="black" points="1185.22,-103.14 1180.14,-93.85 1178.32,-104.29 1185.22,-103.14"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L247">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L247" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L247">
 <text xml:space="preserve" text-anchor="start" x="1198.55" y="-188.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1241,12 +1241,12 @@
 <!-- object//5&#45;&gt;peek//1 -->
 <g id="edge22" class="edge">
 <title>object//5&#45;&gt;peek//1</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1145.56,-792.77C1332.95,-752.6 2070.18,-589.65 2273,-470 2336.07,-432.79 2361.12,-420.71 2389,-353 2455.97,-190.33 2283.32,-278.04 2092.18,-210.8"/>
 <polygon fill="black" stroke="black" points="2093.63,-207.6 2083.04,-207.44 2091.22,-214.17 2093.63,-207.6"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L254">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="2198.59" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1256,7 +1256,7 @@
 <title>object//6</title>
 <polygon fill="cornsilk" stroke="black" points="978.11,-704 891.89,-704 891.89,-668 978.11,-668 978.11,-704"/>
 <text xml:space="preserve" text-anchor="start" x="899.89" y="-688.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L261">
+<g id="a_node23_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L261">
 <text xml:space="preserve" text-anchor="start" x="905.3" y="-687.71" font-family="monospace" font-size="11.00">object//6</text>
 </a>
 </g>
@@ -1268,12 +1268,12 @@
 <!-- object//5&#45;&gt;object//6 -->
 <g id="edge23" class="edge">
 <title>object//5&#45;&gt;object//6</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M1076.64,-784.53C1048.11,-764.89 1001.61,-732.87 969.72,-710.91"/>
 <polygon fill="black" stroke="black" points="971.8,-708.09 961.57,-705.3 967.83,-713.85 971.8,-708.09"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L254">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="1023.51" y="-742.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1281,12 +1281,12 @@
 <!-- object//5&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge65" class="edge">
 <title>object//5&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L258" xlink:title="calls">
+<g id="a_edge65"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L258" xlink:title="calls">
 <path fill="none" stroke="black" d="M1058.76,-802.72C922.97,-803.85 514,-798.04 514,-687 514,-687 514,-687 514,-509.5 514,-338.82 509.94,-291.77 558,-128 560.57,-119.25 564.49,-110.17 568.52,-102.06"/>
 <polygon fill="black" stroke="black" points="571.52,-103.88 573.07,-93.4 565.32,-100.63 571.52,-103.88"/>
 </a>
 </g>
-<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L258" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L258">
+<g id="a_edge65&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L258" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L258">
 <text xml:space="preserve" text-anchor="start" x="513.95" y="-449.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1296,7 +1296,7 @@
 <title>triple_term//5</title>
 <polygon fill="cornsilk" stroke="black" points="880.61,-587 761.39,-587 761.39,-551 880.61,-551 880.61,-587"/>
 <text xml:space="preserve" text-anchor="start" x="769.39" y="-571.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L277">
+<g id="a_node24_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L277">
 <text xml:space="preserve" text-anchor="start" x="774.79" y="-570.71" font-family="monospace" font-size="11.00">triple_term//5</text>
 </a>
 </g>
@@ -1308,12 +1308,12 @@
 <!-- object//6&#45;&gt;triple_term//5 -->
 <g id="edge24" class="edge">
 <title>object//6&#45;&gt;triple_term//5</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L261" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L261" xlink:title="calls">
 <path fill="none" stroke="black" d="M917.69,-667.53C898.58,-648.26 867.65,-617.06 845.93,-595.15"/>
 <polygon fill="black" stroke="black" points="848.69,-592.97 839.17,-588.33 843.72,-597.89 848.69,-592.97"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L261">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L261">
 <text xml:space="preserve" text-anchor="start" x="881.42" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1321,12 +1321,12 @@
 <!-- object//6&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge66" class="edge">
 <title>object//6&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L274" xlink:title="calls">
+<g id="a_edge66"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L274" xlink:title="calls">
 <path fill="none" stroke="black" d="M891.47,-674.45C811.55,-652.4 643.85,-592.92 581,-470 520.76,-352.18 551.38,-305.05 560,-173 561.31,-152.96 559.53,-147.57 564,-128 565.91,-119.66 568.83,-110.87 571.85,-102.89"/>
 <polygon fill="black" stroke="black" points="575.06,-104.28 575.54,-93.7 568.57,-101.68 575.06,-104.28"/>
 </a>
 </g>
-<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L274">
+<g id="a_edge66&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L274">
 <text xml:space="preserve" text-anchor="start" x="552.24" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1334,12 +1334,12 @@
 <!-- object//6&#45;&gt;::token/3 -->
 <g id="edge41" class="edge">
 <title>object//6&#45;&gt;::token/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L265" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L265" xlink:title="calls">
 <path fill="none" stroke="black" d="M938.07,-667.66C943.95,-639.38 959.43,-583.26 994,-551 1071.71,-478.49 1157.89,-556.95 1219,-470 1228.2,-456.91 1223.27,-449.42 1219,-434 1212.77,-411.52 1206.6,-407.19 1192,-389 1177.44,-370.86 1163.19,-374.37 1154,-353 1117.35,-267.8 1148.41,-154.49 1166.38,-102.81"/>
 <polygon fill="black" stroke="black" points="1169.6,-104.2 1169.69,-93.61 1163.01,-101.84 1169.6,-104.2"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L265">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L265" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L265">
 <text xml:space="preserve" text-anchor="start" x="1199.32" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1349,7 +1349,7 @@
 <title>triple_term_message/2</title>
 <polygon fill="cornsilk" stroke="black" points="764.71,-470 599.29,-470 599.29,-434 764.71,-434 764.71,-470"/>
 <text xml:space="preserve" text-anchor="start" x="607.29" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L285" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L285">
+<g id="a_node25_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L285" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L285">
 <text xml:space="preserve" text-anchor="start" x="612.69" y="-453.71" font-family="monospace" font-size="11.00">triple_term_message/2</text>
 </a>
 </g>
@@ -1361,12 +1361,12 @@
 <!-- triple_term//5&#45;&gt;triple_term_message/2 -->
 <g id="edge26" class="edge">
 <title>triple_term//5&#45;&gt;triple_term_message/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L281" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L281" xlink:title="calls">
 <path fill="none" stroke="black" d="M799.89,-550.53C776.38,-531.09 738.22,-499.51 711.7,-477.57"/>
 <polygon fill="black" stroke="black" points="713.96,-474.9 704.02,-471.22 709.49,-480.29 713.96,-474.9"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L281" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L281">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L281" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L281">
 <text xml:space="preserve" text-anchor="start" x="755.67" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1376,7 +1376,7 @@
 <title>triple_term_//4</title>
 <polygon fill="cornsilk" stroke="black" points="1144.91,-470 1019.09,-470 1019.09,-434 1144.91,-434 1144.91,-470"/>
 <text xml:space="preserve" text-anchor="start" x="1027.09" y="-454.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288">
+<g id="a_node26_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="1032.49" y="-453.71" font-family="monospace" font-size="11.00">triple_term_//4</text>
 </a>
 </g>
@@ -1388,12 +1388,12 @@
 <!-- triple_term//5&#45;&gt;triple_term_//4 -->
 <g id="edge25" class="edge">
 <title>triple_term//5&#45;&gt;triple_term_//4</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L277" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L277" xlink:title="calls">
 <path fill="none" stroke="black" d="M849.9,-550.69C872.58,-537.5 905.2,-519.38 935,-506 961.2,-494.23 990.87,-483.13 1016.66,-474.16"/>
 <polygon fill="black" stroke="black" points="1017.71,-477.51 1026.03,-470.94 1015.43,-470.89 1017.71,-477.51"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L277">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L277" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L277">
 <text xml:space="preserve" text-anchor="start" x="935" y="-508.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1401,12 +1401,12 @@
 <!-- triple_term//5&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge67" class="edge">
 <title>triple_term//5&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L281" xlink:title="calls">
+<g id="a_edge67"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L281" xlink:title="calls">
 <path fill="none" stroke="black" d="M761.02,-560.95C706.08,-550.97 627.76,-527.03 590,-470 581.17,-456.66 587.44,-449.79 590,-434 593.32,-413.57 610.42,-407.91 602,-389 592.27,-367.15 571.73,-374.85 562,-353 558.13,-344.31 556.3,-378.51 566,-173 566.95,-152.98 565.59,-147.75 569,-128 570.4,-119.9 572.55,-111.26 574.79,-103.35"/>
 <polygon fill="black" stroke="black" points="578.11,-104.49 577.63,-93.9 571.4,-102.48 578.11,-104.49"/>
 </a>
 </g>
-<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L281" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L281">
+<g id="a_edge67&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L281" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L281">
 <text xml:space="preserve" text-anchor="start" x="562" y="-332.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1414,12 +1414,12 @@
 <!-- triple_term_//4&#45;&gt;subject//4 -->
 <g id="edge27" class="edge">
 <title>triple_term_//4&#45;&gt;subject//4</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
 <path fill="none" stroke="black" d="M1046.61,-433.53C1005.95,-413.47 939.12,-380.48 894.59,-358.5"/>
 <polygon fill="black" stroke="black" points="896.21,-355.4 885.7,-354.11 893.11,-361.68 896.21,-355.4"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="972.49" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1427,12 +1427,12 @@
 <!-- triple_term_//4&#45;&gt;predicate//2 -->
 <g id="edge28" class="edge">
 <title>triple_term_//4&#45;&gt;predicate//2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
 <path fill="none" stroke="black" d="M1102.35,-433.53C1125.01,-414.09 1161.81,-382.51 1187.37,-360.57"/>
 <polygon fill="black" stroke="black" points="1189.44,-363.41 1194.75,-354.24 1184.88,-358.1 1189.44,-363.41"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="1153.02" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1440,12 +1440,12 @@
 <!-- triple_term_//4&#45;&gt;object//5 -->
 <g id="edge29" class="edge">
 <title>triple_term_//4&#45;&gt;object//5</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
 <path fill="none" stroke="black" d="M1087.06,-470.15C1092.51,-489.57 1100.81,-522.23 1104,-551 1112.88,-631.12 1107.88,-726.5 1104.43,-773.26"/>
 <polygon fill="black" stroke="black" points="1100.95,-772.83 1103.67,-783.07 1107.93,-773.37 1100.95,-772.83"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="1108.77" y="-625.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1453,12 +1453,12 @@
 <!-- triple_term_//4&#45;&gt;rdf_lexical::hspaces/2 -->
 <g id="edge68" class="edge">
 <title>triple_term_//4&#45;&gt;rdf_lexical::hspaces/2</title>
-<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
+<g id="a_edge68"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
 <path fill="none" stroke="black" d="M1072.43,-433.53C1062.2,-414.85 1045.83,-384.97 1033.9,-363.2"/>
 <polygon fill="black" stroke="black" points="1037.05,-361.67 1029.18,-354.58 1030.91,-365.03 1037.05,-361.67"/>
 </a>
 </g>
-<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288">
+<g id="a_edge68&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="1052.39" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1466,12 +1466,12 @@
 <!-- triple_term_//4&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge69" class="edge">
 <title>triple_term_//4&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
+<g id="a_edge69"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
 <path fill="none" stroke="black" d="M1018.81,-435.97C1015.83,-435.3 1012.88,-434.64 1010,-434 835.87,-395.51 737.63,-484.35 617,-353 553.14,-283.46 567.19,-159.4 577.69,-103.59"/>
 <polygon fill="black" stroke="black" points="581.09,-104.43 579.61,-93.94 574.22,-103.06 581.09,-104.43"/>
 </a>
 </g>
-<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288">
+<g id="a_edge69&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="578.81" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1490,12 +1490,12 @@
 <!-- triple_term_//4&#45;&gt;::make_triple_term/6 -->
 <g id="edge42" class="edge">
 <title>triple_term_//4&#45;&gt;::make_triple_term/6</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="calls">
 <path fill="none" stroke="black" d="M1024.74,-433.53C957.15,-412.91 844.85,-378.66 772.92,-356.72"/>
 <polygon fill="black" stroke="black" points="774.21,-353.45 763.63,-353.88 772.17,-360.15 774.21,-353.45"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L288">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="904.8" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1503,12 +1503,12 @@
 <!-- literal_suffix//4&#45;&gt;peek//1 -->
 <g id="edge31" class="edge">
 <title>literal_suffix//4&#45;&gt;peek//1</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
 <path fill="none" stroke="black" d="M1734.73,-440.65C1826.44,-425.58 1980.39,-394.77 2018,-353 2050.8,-316.57 2051.6,-255.88 2048.68,-220.34"/>
 <polygon fill="black" stroke="black" points="2052.2,-220.43 2047.73,-210.83 2045.24,-221.12 2052.2,-220.43"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315">
 <text xml:space="preserve" text-anchor="start" x="2038.63" y="-332.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1516,12 +1516,12 @@
 <!-- literal_suffix//4&#45;&gt;rdf_lexical::hspaces/2 -->
 <g id="edge73" class="edge">
 <title>literal_suffix//4&#45;&gt;rdf_lexical::hspaces/2</title>
-<g id="a_edge73"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
+<g id="a_edge73"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
 <path fill="none" stroke="black" d="M1595.1,-440.46C1533.67,-430.79 1442.02,-415.36 1363,-398 1347.73,-394.65 1344.27,-392.32 1329,-389 1326.34,-388.42 1206.16,-367.9 1116.24,-352.57"/>
 <polygon fill="black" stroke="black" points="1117.1,-349.17 1106.65,-350.94 1115.92,-356.07 1117.1,-349.17"/>
 </a>
 </g>
-<g id="a_edge73&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315">
+<g id="a_edge73&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315">
 <text xml:space="preserve" text-anchor="start" x="1363" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1529,12 +1529,12 @@
 <!-- literal_suffix//4&#45;&gt;rdf_lexical::bad/3 -->
 <g id="edge75" class="edge">
 <title>literal_suffix//4&#45;&gt;rdf_lexical::bad/3</title>
-<g id="a_edge75"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
+<g id="a_edge75"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
 <path fill="none" stroke="black" d="M1595.2,-433.84C1539.79,-420.56 1460.21,-402.25 1390,-389 1285.74,-369.32 1249.9,-398.39 1154,-353 1132.38,-342.77 1134.65,-329.07 1114,-317 984.43,-241.23 924.48,-283.2 794,-209 772.63,-196.85 772.03,-187.25 752,-173 711.68,-144.32 662.48,-116.36 627.77,-97.7"/>
 <polygon fill="black" stroke="black" points="629.74,-94.78 619.27,-93.16 626.44,-100.96 629.74,-94.78"/>
 </a>
 </g>
-<g id="a_edge75&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315">
+<g id="a_edge75&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315">
 <text xml:space="preserve" text-anchor="start" x="1033.7" y="-260.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1542,12 +1542,12 @@
 <!-- literal_suffix//4&#45;&gt;rdf_lexical::iriref/3 -->
 <g id="edge76" class="edge">
 <title>literal_suffix//4&#45;&gt;rdf_lexical::iriref/3</title>
-<g id="a_edge76"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="calls">
+<g id="a_edge76"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="calls">
 <path fill="none" stroke="black" d="M1735,-448.28C1813.32,-443.66 1943.22,-431.25 2050,-398 2080.03,-388.65 2111.68,-372.54 2135.34,-359.08"/>
 <polygon fill="black" stroke="black" points="2137.09,-362.12 2143.99,-354.08 2133.58,-356.06 2137.09,-362.12"/>
 </a>
 </g>
-<g id="a_edge76&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326">
+<g id="a_edge76&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326">
 <text xml:space="preserve" text-anchor="start" x="2074.71" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1569,12 +1569,12 @@
 <!-- literal_suffix//4&#45;&gt;rdf_lexical::lang_dir/4 -->
 <g id="edge74" class="edge">
 <title>literal_suffix//4&#45;&gt;rdf_lexical::lang_dir/4</title>
-<g id="a_edge74"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
+<g id="a_edge74"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
 <path fill="none" stroke="black" d="M1621.11,-433.53C1570.04,-413.21 1485.68,-379.64 1430.47,-357.67"/>
 <polygon fill="black" stroke="black" points="1431.82,-354.45 1421.24,-354 1429.24,-360.95 1431.82,-354.45"/>
 </a>
 </g>
-<g id="a_edge74&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315">
+<g id="a_edge74&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315">
 <text xml:space="preserve" text-anchor="start" x="1529.17" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1582,12 +1582,12 @@
 <!-- literal_suffix//4&#45;&gt;::make_iri/5 -->
 <g id="edge47" class="edge">
 <title>literal_suffix//4&#45;&gt;::make_iri/5</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="calls">
 <path fill="none" stroke="black" d="M1734.7,-445.86C1821.72,-438.68 1974.85,-423.6 2104,-398 2158.32,-387.23 2218.79,-370.09 2263.04,-356.56"/>
 <polygon fill="black" stroke="black" points="2263.95,-359.94 2272.48,-353.64 2261.89,-353.25 2263.95,-359.94"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326">
 <text xml:space="preserve" text-anchor="start" x="2140.99" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1606,12 +1606,12 @@
 <!-- literal_suffix//4&#45;&gt;::make_lang_literal/6 -->
 <g id="edge45" class="edge">
 <title>literal_suffix//4&#45;&gt;::make_lang_literal/6</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
 <path fill="none" stroke="black" d="M1649.96,-433.53C1633.51,-414.43 1606.99,-383.61 1588.15,-361.73"/>
 <polygon fill="black" stroke="black" points="1591.02,-359.7 1581.84,-354.4 1585.71,-364.26 1591.02,-359.7"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315">
 <text xml:space="preserve" text-anchor="start" x="1618.47" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1630,12 +1630,12 @@
 <!-- literal_suffix//4&#45;&gt;::make_dir_lang_literal/7 -->
 <g id="edge46" class="edge">
 <title>literal_suffix//4&#45;&gt;::make_dir_lang_literal/7</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="calls">
 <path fill="none" stroke="black" d="M1679.88,-433.53C1696.17,-414.43 1722.43,-383.61 1741.07,-361.73"/>
 <polygon fill="black" stroke="black" points="1743.49,-364.29 1747.32,-354.41 1738.17,-359.75 1743.49,-364.29"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L315">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L315">
 <text xml:space="preserve" text-anchor="start" x="1716.94" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1654,12 +1654,12 @@
 <!-- literal_suffix//4&#45;&gt;::make_literal/6 -->
 <g id="edge48" class="edge">
 <title>literal_suffix//4&#45;&gt;::make_literal/6</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="calls">
 <path fill="none" stroke="black" d="M1707.22,-433.53C1756.25,-413.25 1837.16,-379.78 1890.27,-357.81"/>
 <polygon fill="black" stroke="black" points="1891.54,-361.08 1899.44,-354.02 1888.86,-354.61 1891.54,-361.08"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/n_triples/n_statements_grammar.lgt#L326">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/n_triples/n_statements_grammar.lgt#L326">
 <text xml:space="preserve" text-anchor="start" x="1812.34" y="-391.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

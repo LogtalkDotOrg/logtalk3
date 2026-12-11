@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 2766,-140 2766,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol rdf_store_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 20:02</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;11, 23:51</text>
 <g id="clust1" class="cluster">
 <title>cluster_rdf_store_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="rdf_store_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 2742,-46 2742,-46 2748,-46 2754,-52 2754,-58 2754,-58 2754,-116 2754,-116 2754,-122 2748,-128 2742,-128 2742,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">rdf_store_protocol</text>
 </a>
 </g>
@@ -30,7 +30,7 @@
 <g id="a_node1"><a xlink:title="Adds a triple (to the default graph) or a quad to the store, creating the named graph if necessary. Succeeds if the statement is already in the store. Blank nodes are not renamed: the same label denotes the same blank node.">
 <polygon fill="springgreen" stroke="black" points="77.9,-92 18.1,-92 18.1,-56 77.9,-56 77.9,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.1" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L36" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L36">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L36" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L36">
 <text xml:space="preserve" text-anchor="start" x="31.5" y="-75.71" font-family="monospace" font-size="11.00">add/1</text>
 </a>
 </g>
@@ -47,7 +47,7 @@
 <g id="a_node2"><a xlink:title="Adds a list of triples and quads to the store. The list is checked before any statement is added: the store is unchanged if an exception is thrown.">
 <polygon fill="springgreen" stroke="black" points="182.11,-92 95.89,-92 95.89,-56 182.11,-56 182.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="103.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L49">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L49" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L49">
 <text xml:space="preserve" text-anchor="start" x="109.3" y="-75.71" font-family="monospace" font-size="11.00">add_all/1</text>
 </a>
 </g>
@@ -64,7 +64,7 @@
 <g id="a_node3"><a xlink:title="Removes a triple (from the default graph) or a quad from the store. Succeeds if the statement is not in the store. The named graph of a removed quad remains in the store even if it becomes empty.">
 <polygon fill="springgreen" stroke="black" points="279.81,-92 200.19,-92 200.19,-56 279.81,-56 279.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="208.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L63">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="213.6" y="-75.71" font-family="monospace" font-size="11.00">remove/1</text>
 </a>
 </g>
@@ -81,7 +81,7 @@
 <g id="a_node4"><a xlink:title="Removes a list of triples and quads from the store. Statements that are not in the store are ignored.">
 <polygon fill="springgreen" stroke="black" points="404.01,-92 297.99,-92 297.99,-56 404.01,-56 404.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="305.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L70">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L70" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L70">
 <text xml:space="preserve" text-anchor="start" x="311.39" y="-75.71" font-family="monospace" font-size="11.00">remove_all/1</text>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <g id="a_node5"><a xlink:title="Removes all the statements that unify with a triple or quad pattern where any position can be unbound. The patterns follow the ``match/1`` predicate. The removal is atomic.">
 <polygon fill="springgreen" stroke="black" points="561.51,-92 422.49,-92 422.49,-56 561.51,-56 561.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="430.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L81">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="435.89" y="-75.71" font-family="monospace" font-size="11.00">remove_matching/1</text>
 </a>
 </g>
@@ -115,7 +115,7 @@
 <g id="a_node6"><a xlink:title="Adds a named graph, possibly empty, to the store. Succeeds if the store already has a graph with that name.">
 <polygon fill="springgreen" stroke="black" points="678.71,-92 579.29,-92 579.29,-56 678.71,-56 678.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="587.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L93" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L93">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L93" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L93">
 <text xml:space="preserve" text-anchor="start" x="592.69" y="-75.71" font-family="monospace" font-size="11.00">add_graph/1</text>
 </a>
 </g>
@@ -132,7 +132,7 @@
 <g id="a_node7"><a xlink:title="Removes a named graph and all its quads from the store. For the default graph, removes all its quads (the default graph is always present).">
 <polygon fill="springgreen" stroke="black" points="815.61,-92 696.39,-92 696.39,-56 815.61,-56 815.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="704.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L104">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="709.79" y="-75.71" font-family="monospace" font-size="11.00">remove_graph/1</text>
 </a>
 </g>
@@ -149,7 +149,7 @@
 <g id="a_node8"><a xlink:title="Removes all the quads and all the named graphs from the store.">
 <polygon fill="springgreen" stroke="black" points="906.5,-92 833.5,-92 833.5,-56 906.5,-56 906.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="841.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L114">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L114" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L114">
 <text xml:space="preserve" text-anchor="start" x="846.9" y="-75.71" font-family="monospace" font-size="11.00">clear/0</text>
 </a>
 </g>
@@ -166,7 +166,7 @@
 <g id="a_node9"><a xlink:title="True iff the (ground) triple or quad is in the store.">
 <polygon fill="springgreen" stroke="black" points="1017.41,-92 924.59,-92 924.59,-56 1017.41,-56 1017.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="932.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L120">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L120">
 <text xml:space="preserve" text-anchor="start" x="937.99" y="-75.71" font-family="monospace" font-size="11.00">contains/1</text>
 </a>
 </g>
@@ -183,7 +183,7 @@
 <g id="a_node10"><a xlink:title="Enumerates, by backtracking, the statements in the store that unify with a triple or quad pattern where any position can be unbound. A ``t/3`` pattern only matches the default graph. For a ``q/4`` pattern, an unbound graph position ranges over the default graph (``default``) and all the named graphs. Statements are enumerated in an unspecified order.">
 <polygon fill="springgreen" stroke="black" points="1108.5,-92 1035.5,-92 1035.5,-56 1108.5,-56 1108.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1043.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L127" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L127">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L127" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L127">
 <text xml:space="preserve" text-anchor="start" x="1048.9" y="-75.71" font-family="monospace" font-size="11.00">match/1</text>
 </a>
 </g>
@@ -200,7 +200,7 @@
 <g id="a_node11"><a xlink:title="Returns the list of all quads in the store sorted by the standard order of terms.">
 <polygon fill="springgreen" stroke="black" points="1199.5,-92 1126.5,-92 1126.5,-56 1199.5,-56 1199.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1134.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L139" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L139">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L139" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L139">
 <text xml:space="preserve" text-anchor="start" x="1139.9" y="-75.71" font-family="monospace" font-size="11.00">quads/1</text>
 </a>
 </g>
@@ -217,7 +217,7 @@
 <g id="a_node12"><a xlink:title="Returns the sorted list of triples of a graph (``default`` or a graph name). The list is empty when the graph is not in the store.">
 <polygon fill="springgreen" stroke="black" points="1304.11,-92 1217.89,-92 1217.89,-56 1304.11,-56 1304.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1225.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L146">
+<g id="a_node12_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1231.3" y="-75.71" font-family="monospace" font-size="11.00">triples/2</text>
 </a>
 </g>
@@ -234,7 +234,7 @@
 <g id="a_node13"><a xlink:title="Returns the sorted list of the names of the named graphs in the store, including the empty named graphs (the default graph is not included).">
 <polygon fill="springgreen" stroke="black" points="1434.31,-92 1321.69,-92 1321.69,-56 1434.31,-56 1434.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1329.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L153">
+<g id="a_node13_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L153">
 <text xml:space="preserve" text-anchor="start" x="1335.09" y="-75.71" font-family="monospace" font-size="11.00">graph_names/1</text>
 </a>
 </g>
@@ -251,7 +251,7 @@
 <g id="a_node14"><a xlink:title="True iff the store has a named graph with the given name, even if the graph is empty. The default graph is always present: the predicate is also true for ``default``.">
 <polygon fill="springgreen" stroke="black" points="1551.71,-92 1452.29,-92 1452.29,-56 1551.71,-56 1551.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1460.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L160">
+<g id="a_node14_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L160" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L160">
 <text xml:space="preserve" text-anchor="start" x="1465.69" y="-75.71" font-family="monospace" font-size="11.00">has_graph/1</text>
 </a>
 </g>
@@ -268,7 +268,7 @@
 <g id="a_node15"><a xlink:title="Returns the total number of quads in the store.">
 <polygon fill="springgreen" stroke="black" points="1636.2,-92 1569.8,-92 1569.8,-56 1636.2,-56 1636.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1577.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L167" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L167">
+<g id="a_node15_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L167" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L167">
 <text xml:space="preserve" text-anchor="start" x="1583.2" y="-75.71" font-family="monospace" font-size="11.00">size/1</text>
 </a>
 </g>
@@ -285,7 +285,7 @@
 <g id="a_node16"><a xlink:title="Returns the number of quads in a graph (``default`` or a graph name). The size is zero when the graph is not in the store.">
 <polygon fill="springgreen" stroke="black" points="1720.2,-92 1653.8,-92 1653.8,-56 1720.2,-56 1720.2,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1661.8" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L174">
+<g id="a_node16_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L174" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L174">
 <text xml:space="preserve" text-anchor="start" x="1667.2" y="-75.71" font-family="monospace" font-size="11.00">size/2</text>
 </a>
 </g>
@@ -302,7 +302,7 @@
 <g id="a_node17"><a xlink:title="Returns the sorted list of distinct subjects of the quads in the store.">
 <polygon fill="springgreen" stroke="black" points="1831.41,-92 1738.59,-92 1738.59,-56 1831.41,-56 1831.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1746.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L181">
+<g id="a_node17_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="1751.99" y="-75.71" font-family="monospace" font-size="11.00">subjects/1</text>
 </a>
 </g>
@@ -319,7 +319,7 @@
 <g id="a_node18"><a xlink:title="Returns the sorted list of distinct predicates of the quads in the store.">
 <polygon fill="springgreen" stroke="black" points="1955.01,-92 1848.99,-92 1848.99,-56 1955.01,-56 1955.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1856.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L188">
+<g id="a_node18_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="1862.39" y="-75.71" font-family="monospace" font-size="11.00">predicates/1</text>
 </a>
 </g>
@@ -336,7 +336,7 @@
 <g id="a_node19"><a xlink:title="Returns the sorted list of distinct objects of the quads in the store.">
 <polygon fill="springgreen" stroke="black" points="2059.11,-92 1972.89,-92 1972.89,-56 2059.11,-56 2059.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1980.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L195">
+<g id="a_node19_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L195" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L195">
 <text xml:space="preserve" text-anchor="start" x="1986.3" y="-75.71" font-family="monospace" font-size="11.00">objects/1</text>
 </a>
 </g>
@@ -353,7 +353,7 @@
 <g id="a_node20"><a xlink:title="Returns the sorted list of distinct blank nodes occurring in the quads in the store (including in triple terms and as graph names) and as names of empty named graphs.">
 <polygon fill="springgreen" stroke="black" points="2156.81,-92 2077.19,-92 2077.19,-56 2156.81,-56 2156.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2085.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L202">
+<g id="a_node20_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L202" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L202">
 <text xml:space="preserve" text-anchor="start" x="2090.6" y="-75.71" font-family="monospace" font-size="11.00">bnodes/1</text>
 </a>
 </g>
@@ -370,7 +370,7 @@
 <g id="a_node21"><a xlink:title="Returns the minimum RDF version (``&#39;1.1&#39;`` or ``&#39;1.2&#39;``) required by the quads in the store. The result is ``&#39;1.2&#39;`` iff the store contains a triple term or a directional language&#45;tagged string.">
 <polygon fill="springgreen" stroke="black" points="2287.31,-92 2174.69,-92 2174.69,-56 2287.31,-56 2287.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2182.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L209" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L209">
+<g id="a_node21_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L209" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L209">
 <text xml:space="preserve" text-anchor="start" x="2188.09" y="-75.71" font-family="monospace" font-size="11.00">rdf_version/1</text>
 </a>
 </g>
@@ -387,7 +387,7 @@
 <g id="a_node22"><a xlink:title="Converts the store to a sorted list of facts using the default options. Same as calling ``as_facts/2`` with an empty list of options.">
 <polygon fill="springgreen" stroke="black" points="2398.41,-92 2305.59,-92 2305.59,-56 2398.41,-56 2398.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2313.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L216">
+<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L216" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L216">
 <text xml:space="preserve" text-anchor="start" x="2318.99" y="-75.71" font-family="monospace" font-size="11.00">as_facts/1</text>
 </a>
 </g>
@@ -404,7 +404,7 @@
 <g id="a_node23"><a xlink:title="Converts the store to a sorted list of facts using the given options (see the ``rdf_facts_protocol`` protocol). By default, the facts are ``quad(Subject, Predicate, Object, Graph)`` facts for all the graphs. With the ``shape(triple)`` option, the facts are the triples of the graph selected by the ``graph(Graph)`` option (the default graph by default). With the ``graph_facts(true)`` option, ``graph(Name)`` facts are also generated for all the named graphs, including the empty ones. The facts are not asserted.">
 <polygon fill="springgreen" stroke="black" points="2509.41,-92 2416.59,-92 2416.59,-56 2509.41,-56 2509.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2424.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L223" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L223">
+<g id="a_node23_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L223" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L223">
 <text xml:space="preserve" text-anchor="start" x="2429.99" y="-75.71" font-family="monospace" font-size="11.00">as_facts/2</text>
 </a>
 </g>
@@ -421,7 +421,7 @@
 <g id="a_node24"><a xlink:title="Adds a list of facts to the store using the default options. Same as calling ``add_facts/2`` with an empty list of options.">
 <polygon fill="springgreen" stroke="black" points="2626.71,-92 2527.29,-92 2527.29,-56 2626.71,-56 2626.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2535.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L237">
+<g id="a_node24_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L237" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L237">
 <text xml:space="preserve" text-anchor="start" x="2540.69" y="-75.71" font-family="monospace" font-size="11.00">add_facts/1</text>
 </a>
 </g>
@@ -438,7 +438,7 @@
 <g id="a_node25"><a xlink:title="Adds a list of facts to the store using the given options (see the ``rdf_facts_protocol`` protocol). By default, the facts are ``quad(Subject, Predicate, Object, Graph)`` facts. With the ``shape(triple)`` option, the triples are added to the graph selected by the ``graph(Graph)`` option (the default graph by default). With the ``graph_facts(true)`` option, ``graph(Name)`` facts add (possibly empty) named graphs. The facts are converted and checked before any statement is added: the store is unchanged if an exception is thrown. As with the ``add_all/1`` predicate, blank nodes are not renamed.">
 <polygon fill="springgreen" stroke="black" points="2743.71,-92 2644.29,-92 2644.29,-56 2743.71,-56 2743.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2652.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/rdf_protocols/rdf_store_protocol.lgt#L249">
+<g id="a_node25_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L249" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/rdf_protocols/rdf_store_protocol.lgt#L249">
 <text xml:space="preserve" text-anchor="start" x="2657.69" y="-75.71" font-family="monospace" font-size="11.00">add_facts/2</text>
 </a>
 </g>

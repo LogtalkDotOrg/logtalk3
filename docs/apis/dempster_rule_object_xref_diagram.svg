@@ -12,12 +12,12 @@
 <polygon fill="white" stroke="none" points="-4,4 -4,-725 1573,-725 1573,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object dempster_rule</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;09, 20:01</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;11, 23:50</text>
 <g id="clust1" class="cluster">
 <title>cluster_dempster_rule_object</title>
 <g id="a_clust1"><a xlink:title="dempster_rule">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1549,-46 1549,-46 1555,-46 1561,-52 1561,-58 1561,-58 1561,-701 1561,-701 1561,-707 1555,-713 1549,-713 1549,-713 20,-713 20,-713 14,-713 8,-707 8,-701 8,-701 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L10">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L10" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L10">
 <text xml:space="preserve" text-anchor="start" x="20" y="-697.46" font-family="monospace" font-size="10.00" fill="dimgray">dempster_rule</text>
 </a>
 </g>
@@ -29,7 +29,7 @@
 <title>conflict/4</title>
 <polygon fill="cornsilk" stroke="black" points="384.41,-677 291.59,-677 291.59,-641 384.41,-641 384.41,-677"/>
 <text xml:space="preserve" text-anchor="start" x="299.59" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L54">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L54">
 <text xml:space="preserve" text-anchor="start" x="304.99" y="-660.71" font-family="monospace" font-size="11.00">conflict/4</text>
 </a>
 </g>
@@ -43,7 +43,7 @@
 <title>rule_conflict/4</title>
 <polygon fill="cornsilk" stroke="black" points="400.91,-560 275.09,-560 275.09,-524 400.91,-524 400.91,-560"/>
 <text xml:space="preserve" text-anchor="start" x="283.09" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57">
+<g id="a_node4_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57">
 <text xml:space="preserve" text-anchor="start" x="288.49" y="-543.71" font-family="monospace" font-size="11.00">rule_conflict/4</text>
 </a>
 </g>
@@ -55,12 +55,12 @@
 <!-- conflict/4&#45;&gt;rule_conflict/4 -->
 <g id="edge5" class="edge">
 <title>conflict/4&#45;&gt;rule_conflict/4</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L54" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L54" xlink:title="calls">
 <path fill="none" stroke="black" d="M338,-640.53C338,-622.28 338,-593.33 338,-571.7"/>
 <polygon fill="black" stroke="black" points="341.5,-571.77 338,-561.77 334.5,-571.77 341.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L54">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L54" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L54">
 <text xml:space="preserve" text-anchor="start" x="338" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -70,7 +70,7 @@
 <title>combine/4</title>
 <polygon fill="cornsilk" stroke="black" points="1044.11,-677 957.89,-677 957.89,-641 1044.11,-641 1044.11,-677"/>
 <text xml:space="preserve" text-anchor="start" x="965.89" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L32">
+<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="971.3" y="-660.71" font-family="monospace" font-size="11.00">combine/4</text>
 </a>
 </g>
@@ -84,7 +84,7 @@
 <title>combine_rule/4</title>
 <polygon fill="cornsilk" stroke="black" points="1060.61,-560 941.39,-560 941.39,-524 1060.61,-524 1060.61,-560"/>
 <text xml:space="preserve" text-anchor="start" x="949.39" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="954.79" y="-543.71" font-family="monospace" font-size="11.00">combine_rule/4</text>
 </a>
 </g>
@@ -96,12 +96,12 @@
 <!-- combine/4&#45;&gt;combine_rule/4 -->
 <g id="edge1" class="edge">
 <title>combine/4&#45;&gt;combine_rule/4</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L32" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L32" xlink:title="calls">
 <path fill="none" stroke="black" d="M1001,-640.53C1001,-622.28 1001,-593.33 1001,-571.7"/>
 <polygon fill="black" stroke="black" points="1004.5,-571.77 1001,-561.77 997.5,-571.77 1004.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L32">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="1001" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -111,7 +111,7 @@
 <title>rule_inputs/6</title>
 <polygon fill="cornsilk" stroke="black" points="607.31,-443 494.69,-443 494.69,-407 607.31,-407 607.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="502.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="508.09" y="-426.71" font-family="monospace" font-size="11.00">rule_inputs/6</text>
 </a>
 </g>
@@ -123,12 +123,12 @@
 <!-- combine_rule/4&#45;&gt;rule_inputs/6 -->
 <g id="edge2" class="edge">
 <title>combine_rule/4&#45;&gt;rule_inputs/6</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
 <path fill="none" stroke="black" d="M940.95,-525.84C867.4,-507.25 738.69,-474.62 618.57,-443.66"/>
 <polygon fill="black" stroke="black" points="619.74,-440.34 609.18,-441.23 617.99,-447.12 619.74,-440.34"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="784.93" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -138,7 +138,7 @@
 <title>accumulate_product_pairs/4</title>
 <polygon fill="cornsilk" stroke="black" points="1229.21,-443 1030.79,-443 1030.79,-407 1229.21,-407 1229.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1038.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L79" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L79">
+<g id="a_node7_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L79" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L79">
 <text xml:space="preserve" text-anchor="start" x="1044.19" y="-426.71" font-family="monospace" font-size="11.00">accumulate_product_pairs/4</text>
 </a>
 </g>
@@ -150,12 +150,12 @@
 <!-- combine_rule/4&#45;&gt;accumulate_product_pairs/4 -->
 <g id="edge3" class="edge">
 <title>combine_rule/4&#45;&gt;accumulate_product_pairs/4</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
 <path fill="none" stroke="black" d="M1020.59,-523.53C1042.31,-504.17 1077.52,-472.79 1102.11,-450.86"/>
 <polygon fill="black" stroke="black" points="1104.38,-453.53 1109.52,-444.26 1099.72,-448.3 1104.38,-453.53"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="1069.37" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -165,7 +165,7 @@
 <title>normalize_nonconflicting/4</title>
 <polygon fill="cornsilk" stroke="black" points="1013.21,-443 814.79,-443 814.79,-407 1013.21,-407 1013.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="822.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L91">
+<g id="a_node9_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L91" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L91">
 <text xml:space="preserve" text-anchor="start" x="828.19" y="-426.71" font-family="monospace" font-size="11.00">normalize_nonconflicting/4</text>
 </a>
 </g>
@@ -177,12 +177,12 @@
 <!-- combine_rule/4&#45;&gt;normalize_nonconflicting/4 -->
 <g id="edge4" class="edge">
 <title>combine_rule/4&#45;&gt;normalize_nonconflicting/4</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
 <path fill="none" stroke="black" d="M987.79,-523.53C973.46,-504.6 950.43,-474.16 933.91,-452.32"/>
 <polygon fill="black" stroke="black" points="936.79,-450.32 927.97,-444.46 931.21,-454.55 936.79,-450.32"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="960.11" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -204,12 +204,12 @@
 <!-- combine_rule/4&#45;&gt;dempster_shafer::operation_tolerance/4 -->
 <g id="edge11" class="edge">
 <title>combine_rule/4&#45;&gt;dempster_shafer::operation_tolerance/4</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
 <path fill="none" stroke="black" d="M940.99,-538.86C815.45,-533.82 529.1,-519.2 437,-488 412.13,-479.58 387.11,-463.82 368.43,-450.3"/>
 <polygon fill="black" stroke="black" points="370.61,-447.56 360.5,-444.39 366.43,-453.17 370.61,-447.56"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="437" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -231,12 +231,12 @@
 <!-- combine_rule/4&#45;&gt;avltree::new/1 -->
 <g id="edge12" class="edge">
 <title>combine_rule/4&#45;&gt;avltree::new/1</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
 <path fill="none" stroke="black" d="M1047.47,-523.53C1101.78,-503.13 1191.62,-469.36 1250.06,-447.4"/>
 <polygon fill="black" stroke="black" points="1251.04,-450.77 1259.17,-443.97 1248.58,-444.22 1251.04,-450.77"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="1163.18" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -258,12 +258,12 @@
 <!-- combine_rule/4&#45;&gt;avltree::lookup/3 -->
 <g id="edge13" class="edge">
 <title>combine_rule/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
 <path fill="none" stroke="black" d="M1060.73,-535.63C1168.87,-524.25 1386,-493.06 1386,-426 1386,-426 1386,-426 1386,-190 1386,-160.43 1382.03,-126.81 1378.65,-103.59"/>
 <polygon fill="black" stroke="black" points="1382.15,-103.33 1377.19,-93.97 1375.23,-104.38 1382.15,-103.33"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="1386" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -285,12 +285,12 @@
 <!-- combine_rule/4&#45;&gt;avltree::as_list/2 -->
 <g id="edge14" class="edge">
 <title>combine_rule/4&#45;&gt;avltree::as_list/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
 <path fill="none" stroke="black" d="M1061.05,-541.65C1139.61,-540.56 1280.3,-531.84 1391,-488 1413.12,-479.24 1434.91,-463.7 1451.15,-450.37"/>
 <polygon fill="black" stroke="black" points="1453.04,-453.35 1458.41,-444.22 1448.52,-448.01 1453.04,-453.35"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="1409.35" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -312,12 +312,12 @@
 <!-- combine_rule/4&#45;&gt;dempster_shafer::new/4 -->
 <g id="edge15" class="edge">
 <title>combine_rule/4&#45;&gt;dempster_shafer::new/4</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="calls">
 <path fill="none" stroke="black" d="M956.96,-523.53C905.71,-503.21 821.06,-469.64 765.65,-447.67"/>
 <polygon fill="black" stroke="black" points="766.98,-444.43 756.39,-444 764.4,-450.94 766.98,-444.43"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L35">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="864.7" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -325,12 +325,12 @@
 <!-- rule_conflict/4&#45;&gt;rule_inputs/6 -->
 <g id="edge6" class="edge">
 <title>rule_conflict/4&#45;&gt;rule_inputs/6</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="calls">
 <path fill="none" stroke="black" d="M389.4,-523.5C413.89,-514.31 443.17,-502.03 468,-488 487.11,-477.2 506.86,-462.61 522.3,-450.29"/>
 <polygon fill="black" stroke="black" points="524.12,-453.32 529.68,-444.3 519.71,-447.89 524.12,-453.32"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57">
 <text xml:space="preserve" text-anchor="start" x="482.47" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -340,7 +340,7 @@
 <title>conflict_/4</title>
 <polygon fill="cornsilk" stroke="black" points="180.71,-443 81.29,-443 81.29,-407 180.71,-407 180.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="89.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L104">
+<g id="a_node10_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L104" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L104">
 <text xml:space="preserve" text-anchor="start" x="94.69" y="-426.71" font-family="monospace" font-size="11.00">conflict_/4</text>
 </a>
 </g>
@@ -352,12 +352,12 @@
 <!-- rule_conflict/4&#45;&gt;conflict_/4 -->
 <g id="edge7" class="edge">
 <title>rule_conflict/4&#45;&gt;conflict_/4</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="calls">
 <path fill="none" stroke="black" d="M306.56,-523.53C270.67,-503.59 211.81,-470.9 172.26,-448.92"/>
 <polygon fill="black" stroke="black" points="174.16,-445.97 163.72,-444.18 170.76,-452.09 174.16,-445.97"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57">
 <text xml:space="preserve" text-anchor="start" x="240.71" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -365,12 +365,12 @@
 <!-- rule_conflict/4&#45;&gt;dempster_shafer::operation_tolerance/4 -->
 <g id="edge16" class="edge">
 <title>rule_conflict/4&#45;&gt;dempster_shafer::operation_tolerance/4</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="calls">
 <path fill="none" stroke="black" d="M338,-523.53C338,-505.28 338,-476.33 338,-454.7"/>
 <polygon fill="black" stroke="black" points="341.5,-454.77 338,-444.77 334.5,-454.77 341.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L57">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L57">
 <text xml:space="preserve" text-anchor="start" x="338" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -392,12 +392,12 @@
 <!-- rule_inputs/6&#45;&gt;dempster_shafer::check_mass_function/2 -->
 <g id="edge17" class="edge">
 <title>rule_inputs/6&#45;&gt;dempster_shafer::check_mass_function/2</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="calls">
 <path fill="none" stroke="black" d="M494.37,-408.75C491.55,-408.13 488.75,-407.54 486,-407 367.21,-383.64 323.86,-425.98 216,-371 199.8,-362.75 185.62,-348.23 175.22,-335.31"/>
 <polygon fill="black" stroke="black" points="178.11,-333.33 169.26,-327.51 172.54,-337.58 178.11,-333.33"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="216" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -419,12 +419,12 @@
 <!-- rule_inputs/6&#45;&gt;dempster_shafer::frame/2 -->
 <g id="edge18" class="edge">
 <title>rule_inputs/6&#45;&gt;dempster_shafer::frame/2</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="calls">
 <path fill="none" stroke="black" d="M590.79,-406.53C636.9,-386.3 712.93,-352.92 763,-330.95"/>
 <polygon fill="black" stroke="black" points="764.13,-334.27 771.88,-327.05 761.31,-327.86 764.13,-334.27"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="689.86" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -446,12 +446,12 @@
 <!-- rule_inputs/6&#45;&gt;dempster_shafer::focal_elements/2 -->
 <g id="edge19" class="edge">
 <title>rule_inputs/6&#45;&gt;dempster_shafer::focal_elements/2</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="calls">
 <path fill="none" stroke="black" d="M555.4,-406.53C560.03,-388.19 567.38,-359.06 572.84,-337.4"/>
 <polygon fill="black" stroke="black" points="576.23,-338.27 575.28,-327.72 569.44,-336.56 576.23,-338.27"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L63">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="566.37" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -461,7 +461,7 @@
 <title>check_combination_input/2</title>
 <polygon fill="cornsilk" stroke="black" points="233.91,-560 42.09,-560 42.09,-524 233.91,-524 233.91,-560"/>
 <text xml:space="preserve" text-anchor="start" x="50.09" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L75">
+<g id="a_node6_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="55.49" y="-543.71" font-family="monospace" font-size="11.00">check_combination_input/2</text>
 </a>
 </g>
@@ -473,12 +473,12 @@
 <!-- check_combination_input/2&#45;&gt;dempster_shafer::operation_tolerance/4 -->
 <g id="edge20" class="edge">
 <title>check_combination_input/2&#45;&gt;dempster_shafer::operation_tolerance/4</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="calls">
 <path fill="none" stroke="black" d="M148.56,-523.53C157.71,-509.72 172.11,-490.85 189,-479 208.31,-465.44 231.44,-455.01 253.66,-447.14"/>
 <polygon fill="black" stroke="black" points="254.69,-450.49 263.04,-443.97 252.45,-443.86 254.69,-450.49"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L75">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="189" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -486,12 +486,12 @@
 <!-- check_combination_input/2&#45;&gt;dempster_shafer::check_mass_function/2 -->
 <g id="edge21" class="edge">
 <title>check_combination_input/2&#45;&gt;dempster_shafer::check_mass_function/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="calls">
 <path fill="none" stroke="black" d="M110.98,-523.63C76.67,-499.23 24.28,-452.64 45,-407 59.48,-375.08 90.07,-349.47 115.63,-332.44"/>
 <polygon fill="black" stroke="black" points="117.33,-335.51 123.86,-327.16 113.55,-329.62 117.33,-335.51"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L75">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L75" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L75">
 <text xml:space="preserve" text-anchor="start" x="45" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -501,7 +501,7 @@
 <title>accumulate_product_pairs_with/5</title>
 <polygon fill="cornsilk" stroke="black" points="1245.72,-326 1014.28,-326 1014.28,-290 1245.72,-290 1245.72,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1022.28" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L84">
+<g id="a_node8_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="1027.68" y="-309.71" font-family="monospace" font-size="11.00">accumulate_product_pairs_with/5</text>
 </a>
 </g>
@@ -513,12 +513,12 @@
 <!-- accumulate_product_pairs/4&#45;&gt;accumulate_product_pairs_with/5 -->
 <g id="edge8" class="edge">
 <title>accumulate_product_pairs/4&#45;&gt;accumulate_product_pairs_with/5</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L80" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L80" xlink:title="calls">
 <path fill="none" stroke="black" d="M1130,-406.53C1130,-388.28 1130,-359.33 1130,-337.7"/>
 <polygon fill="black" stroke="black" points="1133.5,-337.77 1130,-327.77 1126.5,-337.77 1133.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L80">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L80" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L80">
 <text xml:space="preserve" text-anchor="start" x="1130" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -528,7 +528,7 @@
 <title>accumulate_mass/4</title>
 <polygon fill="cornsilk" stroke="black" points="1206.51,-209 1067.49,-209 1067.49,-173 1206.51,-173 1206.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1075.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118">
+<g id="a_node12_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="1080.89" y="-192.71" font-family="monospace" font-size="11.00">accumulate_mass/4</text>
 </a>
 </g>
@@ -540,12 +540,12 @@
 <!-- accumulate_product_pairs_with/5&#45;&gt;accumulate_mass/4 -->
 <g id="edge9" class="edge">
 <title>accumulate_product_pairs_with/5&#45;&gt;accumulate_mass/4</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L85" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M1131.06,-289.53C1132.17,-271.28 1133.94,-242.33 1135.25,-220.7"/>
 <polygon fill="black" stroke="black" points="1138.74,-220.96 1135.86,-210.76 1131.76,-220.53 1138.74,-220.96"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L85">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="1133.71" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -567,12 +567,12 @@
 <!-- accumulate_product_pairs_with/5&#45;&gt;set::intersection/3 -->
 <g id="edge22" class="edge">
 <title>accumulate_product_pairs_with/5&#45;&gt;set::intersection/3</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L85" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L85" xlink:title="calls">
 <path fill="none" stroke="black" d="M1058.77,-289.53C973.99,-268.75 832.68,-234.1 743.31,-212.18"/>
 <polygon fill="black" stroke="black" points="744.15,-208.78 733.6,-209.8 742.48,-215.58 744.15,-208.78"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L85">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="909.56" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -582,7 +582,7 @@
 <title>conflict_with/5</title>
 <polygon fill="cornsilk" stroke="black" points="439.91,-326 314.09,-326 314.09,-290 439.91,-290 439.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="322.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L109">
+<g id="a_node11_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L109">
 <text xml:space="preserve" text-anchor="start" x="327.49" y="-309.71" font-family="monospace" font-size="11.00">conflict_with/5</text>
 </a>
 </g>
@@ -594,12 +594,12 @@
 <!-- conflict_/4&#45;&gt;conflict_with/5 -->
 <g id="edge10" class="edge">
 <title>conflict_/4&#45;&gt;conflict_with/5</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L105" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L105" xlink:title="calls">
 <path fill="none" stroke="black" d="M168.36,-406.53C211.47,-386.38 282.45,-353.2 329.46,-331.23"/>
 <polygon fill="black" stroke="black" points="330.74,-334.49 338.32,-327.08 327.78,-328.15 330.74,-334.49"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L105">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L105" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L105">
 <text xml:space="preserve" text-anchor="start" x="261.38" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -607,12 +607,12 @@
 <!-- conflict_with/5&#45;&gt;set::intersection/3 -->
 <g id="edge23" class="edge">
 <title>conflict_with/5&#45;&gt;set::intersection/3</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L110" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M420.13,-289.53C470.32,-269.21 553.22,-235.64 607.48,-213.67"/>
 <polygon fill="black" stroke="black" points="608.57,-217.01 616.52,-210.01 605.94,-210.52 608.57,-217.01"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L110">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="527.52" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -620,12 +620,12 @@
 <!-- accumulate_mass/4&#45;&gt;avltree::lookup/3 -->
 <g id="edge24" class="edge">
 <title>accumulate_mass/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M1173,-172.53C1214.44,-152.42 1282.62,-119.34 1327.91,-97.36"/>
 <polygon fill="black" stroke="black" points="1329.22,-100.62 1336.69,-93.1 1326.17,-94.32 1329.22,-100.62"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="1262.61" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -647,12 +647,12 @@
 <!-- accumulate_mass/4&#45;&gt;avltree::update/4 -->
 <g id="edge25" class="edge">
 <title>accumulate_mass/4&#45;&gt;avltree::update/4</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M1121.51,-172.53C1104.56,-153.43 1077.23,-122.61 1057.82,-100.73"/>
 <polygon fill="black" stroke="black" points="1060.56,-98.54 1051.31,-93.39 1055.32,-103.19 1060.56,-98.54"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="1089.06" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -674,12 +674,12 @@
 <!-- accumulate_mass/4&#45;&gt;avltree::insert/4 -->
 <g id="edge26" class="edge">
 <title>accumulate_mass/4&#45;&gt;avltree::insert/4</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="calls">
 <path fill="none" stroke="black" d="M1145.35,-172.53C1154.25,-153.94 1168.45,-124.24 1178.85,-102.5"/>
 <polygon fill="black" stroke="black" points="1181.94,-104.15 1183.1,-93.62 1175.62,-101.13 1181.94,-104.15"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/587039c7cd293c2ffda271d8c9ac74df433310bd/library/dempster_shafer/dempster_rule.lgt#L118">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/0fabcabb9f7744687d2f6b905acf8e2b8f718fd9/library/dempster_shafer/dempster_rule.lgt#L118">
 <text xml:space="preserve" text-anchor="start" x="1166.15" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
