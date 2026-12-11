@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 9, 2026
+##   Last updated on December 11, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -365,6 +365,7 @@ sed '1,19d' ../../../library/relief_feature_selector/NOTES.md | pandoc -f gfm -t
 sed '1,19d' ../../../library/relieff_feature_selector/NOTES.md | pandoc -f gfm -t rst -o libraries/relieff_feature_selector.rst
 sed '1,19d' ../../../library/regression_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/regression_protocols.rst
 sed '1,19d' ../../../library/regression_tree/NOTES.md | pandoc -f gfm -t rst -o libraries/regression_tree.rst
+sed '1,19d' ../../../library/regular_expressions/NOTES.md | pandoc -f gfm -t rst -o libraries/regular_expressions.rst
 sed '1,19d' ../../../library/regularized_bradley_terry_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/regularized_bradley_terry_ranker.rst
 sed '1,19d' ../../../library/rest/NOTES.md | pandoc -f gfm -t rst -o libraries/rest.rst
 sed '1,19d' ../../../library/ridge_regression/NOTES.md | pandoc -f gfm -t rst -o libraries/ridge_regression.rst

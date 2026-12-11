@@ -313,6 +313,7 @@ directory in the ``NOTES.md`` file.
    redis
    regression_protocols
    regression_tree
+   regular_expressions
    regularized_bradley_terry_ranker
    relieff_feature_selector
    relief_feature_selector

@@ -1,0 +1,63 @@
+.. index:: single: regular_expression(Representation)
+.. _regular_expression/1:
+
+.. rst-class:: right
+
+**object**
+
+``regular_expression(Representation)``
+======================================
+
+* ``Representation`` - ``atom``, ``chars``, or ``codes``; applies to patterns, subjects, and returned text.
+
+
+Portable regular expression interpreter.
+
+| **Availability:** 
+|    ``logtalk_load(regular_expressions(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-11
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`regular_expression_protocol <regular_expression_protocol/0>`
+| **Imports:**
+|    ``private`` :ref:`options <options/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`regular_expression_protocol/0::find_all/3`  :ref:`regular_expression_protocol/0::find_all/4`  :ref:`regular_expression_protocol/0::find_all_named/3`  :ref:`regular_expression_protocol/0::find_all_named/4`  :ref:`regular_expression_protocol/0::matches/2`  :ref:`regular_expression_protocol/0::matches/3`  :ref:`regular_expression_protocol/0::replace/4`  :ref:`regular_expression_protocol/0::replace/5`  :ref:`regular_expression_protocol/0::search/5`  :ref:`regular_expression_protocol/0::search/6`  :ref:`regular_expression_protocol/0::search_named/6`  :ref:`regular_expression_protocol/0::search_named/7`  :ref:`regular_expression_protocol/0::split/3`  :ref:`regular_expression_protocol/0::split/4`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

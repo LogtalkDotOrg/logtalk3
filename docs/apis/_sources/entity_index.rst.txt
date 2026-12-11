@@ -1063,6 +1063,7 @@ Objects
       regression_dataset_adapter(Dataset) <regression_dataset_adapter_1>
       regression_examples_adapter(Declarations,Examples) <regression_examples_adapter_2>
       regression_tree <regression_tree_0>
+      regular_expression(Representation) <regular_expression_1>
       regularized_bradley_terry_ranker <regularized_bradley_terry_ranker_0>
       relational_operator_inversion(Entity,Predicate,ClauseIndex,Occurrence,PrintMutation) <relational_operator_inversion_5>
       relational_operator_replacement(Entity,Predicate,ClauseIndex,Occurrence,PrintMutation) <relational_operator_replacement_5>
@@ -2101,6 +2102,7 @@ Objects
    * :doc:`regression_dataset_adapter(Dataset) <regression_dataset_adapter_1>`
    * :doc:`regression_examples_adapter(Declarations,Examples) <regression_examples_adapter_2>`
    * :doc:`regression_tree <regression_tree_0>`
+   * :doc:`regular_expression(Representation) <regular_expression_1>`
    * :doc:`regularized_bradley_terry_ranker <regularized_bradley_terry_ranker_0>`
    * :doc:`relational_operator_inversion(Entity,Predicate,ClauseIndex,Occurrence,PrintMutation) <relational_operator_inversion_5>`
    * :doc:`relational_operator_replacement(Entity,Predicate,ClauseIndex,Occurrence,PrintMutation) <relational_operator_replacement_5>`
@@ -2626,6 +2628,7 @@ Protocols
       registry_protocol <registry_protocol_0>
       regression_dataset_protocol <regression_dataset_protocol_0>
       regressor_protocol <regressor_protocol_0>
+      regular_expression_protocol <regular_expression_protocol_0>
       ripple_down_rules_common_protocol <ripple_down_rules_common_protocol_0>
       ripple_down_rules_protocol <ripple_down_rules_protocol_0>
       root_finder_protocol <root_finder_protocol_0>
@@ -2902,6 +2905,7 @@ Protocols
    * :doc:`registry_protocol <registry_protocol_0>`
    * :doc:`regression_dataset_protocol <regression_dataset_protocol_0>`
    * :doc:`regressor_protocol <regressor_protocol_0>`
+   * :doc:`regular_expression_protocol <regular_expression_protocol_0>`
    * :doc:`ripple_down_rules_common_protocol <ripple_down_rules_common_protocol_0>`
    * :doc:`ripple_down_rules_protocol <ripple_down_rules_protocol_0>`
    * :doc:`root_finder_protocol <root_finder_protocol_0>`

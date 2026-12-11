@@ -12266,6 +12266,50 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``find_all/3``
+   --------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::find_all/3>`
+
+.. only:: latex
+
+   * ``find_all/3`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::find_all/3>`
+
+.. only:: not latex
+
+   ``find_all/4``
+   --------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::find_all/4>`
+
+.. only:: latex
+
+   * ``find_all/4`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::find_all/4>`
+
+.. only:: not latex
+
+   ``find_all_named/3``
+   --------------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::find_all_named/3>`
+
+.. only:: latex
+
+   * ``find_all_named/3`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::find_all_named/3>`
+
+.. only:: not latex
+
+   ``find_all_named/4``
+   --------------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::find_all_named/4>`
+
+.. only:: latex
+
+   * ``find_all_named/4`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::find_all_named/4>`
+
+.. only:: not latex
+
    ``find_root/2``
    ---------------
 
@@ -20828,6 +20872,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``match/2`` - :ref:`rdf_dataset_protocol <rdf_dataset_protocol/0::match/2>`, :ref:`rdf_graph_protocol <rdf_graph_protocol/0::match/2>`
+
+.. only:: not latex
+
+   ``matches/2``
+   -------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/2>`
+
+.. only:: latex
+
+   * ``matches/2`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/2>`
+
+.. only:: not latex
+
+   ``matches/3``
+   -------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/3>`
+
+.. only:: latex
+
+   * ``matches/3`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/3>`
 
 .. only:: not latex
 
@@ -30943,14 +31009,26 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``replace/4``
+   -------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/4>`
+
+.. only:: latex
+
+   * ``replace/4`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/4>`
+
+.. only:: not latex
+
    ``replace/5``
    -------------
 
    * :ref:`memcached <memcached/0::replace/5>`
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/5>`
 
 .. only:: latex
 
-   * ``replace/5`` - :ref:`memcached <memcached/0::replace/5>`
+   * ``replace/5`` - :ref:`memcached <memcached/0::replace/5>`, :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/5>`
 
 .. only:: not latex
 
@@ -33044,6 +33122,50 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``search/5``
+   ------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::search/5>`
+
+.. only:: latex
+
+   * ``search/5`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::search/5>`
+
+.. only:: not latex
+
+   ``search/6``
+   ------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::search/6>`
+
+.. only:: latex
+
+   * ``search/6`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::search/6>`
+
+.. only:: not latex
+
+   ``search_named/6``
+   ------------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::search_named/6>`
+
+.. only:: latex
+
+   * ``search_named/6`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::search_named/6>`
+
+.. only:: not latex
+
+   ``search_named/7``
+   ------------------
+
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::search_named/7>`
+
+.. only:: latex
+
+   * ``search_named/7`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::search_named/7>`
+
+.. only:: not latex
+
    ``secondary_header/2``
    ----------------------
 
@@ -35009,10 +35131,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------
 
    * :ref:`atom <atom/0::split/3>`
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::split/3>`
 
 .. only:: latex
 
-   * ``split/3`` - :ref:`atom <atom/0::split/3>`
+   * ``split/3`` - :ref:`atom <atom/0::split/3>`, :ref:`regular_expression_protocol <regular_expression_protocol/0::split/3>`
 
 .. only:: not latex
 
@@ -35020,10 +35143,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------
 
    * :ref:`listp <listp/0::split/4>`
+   * :ref:`regular_expression_protocol <regular_expression_protocol/0::split/4>`
 
 .. only:: latex
 
-   * ``split/4`` - :ref:`listp <listp/0::split/4>`
+   * ``split/4`` - :ref:`listp <listp/0::split/4>`, :ref:`regular_expression_protocol <regular_expression_protocol/0::split/4>`
 
 .. only:: not latex
 

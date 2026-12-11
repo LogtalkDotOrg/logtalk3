@@ -5610,6 +5610,22 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`regression_tree <regression_tree_0>`
 
+``library/regular_expressions/``
+--------------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      regular_expression(Representation) <regular_expression_1>
+      regular_expression_protocol <regular_expression_protocol_0>
+
+.. only:: latex
+
+   * :doc:`regular_expression(Representation) <regular_expression_1>`
+   * :doc:`regular_expression_protocol <regular_expression_protocol_0>`
+
 ``library/regularized_bradley_terry_ranker/``
 ---------------------------------------------
 

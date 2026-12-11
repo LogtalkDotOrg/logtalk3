@@ -22,6 +22,16 @@ RELEASE NOTES
 =============
 
 
+3.105.0 - December ??, 2026
+===========================
+
+Library
+-------
+
+* ADDED: New `regular_expressions` library providing a portable implementation
+of regular expressions based on PCRE features and semantics.
+
+
 3.104.0 - December 9, 2026
 ==========================
 

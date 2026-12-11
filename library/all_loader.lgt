@@ -24,6 +24,7 @@
 		application(loader),
 		types(loader),
 		arbitrary(loader),
+		regular_expressions(loader),
 		strings(loader),
 		string_distance(loader),
 		n_grams(loader),

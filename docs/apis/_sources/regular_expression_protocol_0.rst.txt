@@ -1,0 +1,674 @@
+.. index:: single: regular_expression_protocol
+.. _regular_expression_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``regular_expression_protocol``
+===============================
+
+Portable regular expression matching protocol.
+
+| **Availability:** 
+|    ``logtalk_load(regular_expressions(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-11
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: matches/2
+.. _regular_expression_protocol/0::matches/2:
+
+``matches/2``
+^^^^^^^^^^^^^
+
+True when the entire text matches the pattern using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``matches(Pattern,Text)``
+| **Mode and number of proofs:**
+|    ``matches(+text,+text)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+
+------------
+
+.. index:: matches/3
+.. _regular_expression_protocol/0::matches/3:
+
+``matches/3``
+^^^^^^^^^^^^^
+
+True when the entire text matches the pattern using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``matches(Pattern,Text,Options)``
+| **Mode and number of proofs:**
+|    ``matches(+text,+text,+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the ``Options`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the ``Options`` list is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+| **Remarks:**
+
+    - Options: Boolean options ``case_insensitive``, ``dotall``, and ``multiline`` default to ``false``. The ``newline`` option accepts ``lf`` (the default), ``cr``, ``crlf``, ``anycrlf``, ``any``, or ``nul``. The ``bsr`` option accepts ``unicode`` (the default) or ``anycrlf`` and controls ``\R``. The first occurrence takes precedence. Newline and BSR settings at the start of the pattern override their respective options. Scoped modifiers override Boolean settings within their scope.
+
+
+------------
+
+.. index:: search/5
+.. _regular_expression_protocol/0::search/5:
+
+``search/5``
+^^^^^^^^^^^^
+
+Returns the first leftmost match, its zero-based character offset and length, and its captures in opening-parenthesis order using default options. Each capture is ``capture(Start, Length, Text)`` or ``unmatched``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``search(Pattern,Text,Start,Length,Captures)``
+| **Mode and number of proofs:**
+|    ``search(+text,+text,-integer,-integer,-list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+
+------------
+
+.. index:: search/6
+.. _regular_expression_protocol/0::search/6:
+
+``search/6``
+^^^^^^^^^^^^
+
+Returns the first leftmost match, its zero-based character offset and length, and its captures in opening-parenthesis order using the given options. Each capture is ``capture(Start, Length, Text)`` or ``unmatched``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``search(Pattern,Text,Start,Length,Captures,Options)``
+| **Mode and number of proofs:**
+|    ``search(+text,+text,-integer,-integer,-list(compound),+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the ``Options`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the ``Options`` list is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+| **Remarks:**
+
+    - Options: Boolean options ``case_insensitive``, ``dotall``, and ``multiline`` default to ``false``. The ``newline`` option accepts ``lf`` (the default), ``cr``, ``crlf``, ``anycrlf``, ``any``, or ``nul``. The ``bsr`` option accepts ``unicode`` (the default) or ``anycrlf`` and controls ``\R``. The first occurrence takes precedence. Newline and BSR settings at the start of the pattern override their respective options. Scoped modifiers override Boolean settings within their scope.
+
+
+------------
+
+.. index:: find_all/3
+.. _regular_expression_protocol/0::find_all/3:
+
+``find_all/3``
+^^^^^^^^^^^^^^
+
+Returns non-overlapping matches as ``match(Start, Length, Text, Captures)`` terms using default options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``find_all(Pattern,Text,Matches)``
+| **Mode and number of proofs:**
+|    ``find_all(+text,+text,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+
+------------
+
+.. index:: find_all/4
+.. _regular_expression_protocol/0::find_all/4:
+
+``find_all/4``
+^^^^^^^^^^^^^^
+
+Returns non-overlapping matches as match(Start, Length, Text, Captures) terms using the given options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``find_all(Pattern,Text,Matches,Options)``
+| **Mode and number of proofs:**
+|    ``find_all(+text,+text,-list(compound),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the ``Options`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the ``Options`` list is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+| **Remarks:**
+
+    - Options: Boolean options ``case_insensitive``, ``dotall``, and ``multiline`` default to ``false``. The ``newline`` option accepts ``lf`` (the default), ``cr``, ``crlf``, ``anycrlf``, ``any``, or ``nul``. The ``bsr`` option accepts ``unicode`` (the default) or ``anycrlf`` and controls ``\R``. The first occurrence takes precedence. Newline and BSR settings at the start of the pattern override their respective options. Scoped modifiers override Boolean settings within their scope.
+
+
+------------
+
+.. index:: split/3
+.. _regular_expression_protocol/0::split/3:
+
+``split/3``
+^^^^^^^^^^^
+
+Splits text at non-overlapping pattern matches, preserving empty fields, and using default options. Captured groups are not included. Zero-length matches follow the same advancement rule as ``find_all/3``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``split(Pattern,Text,Parts)``
+| **Mode and number of proofs:**
+|    ``split(+text,+text,-list(text))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+
+------------
+
+.. index:: split/4
+.. _regular_expression_protocol/0::split/4:
+
+``split/4``
+^^^^^^^^^^^
+
+Splits text at non-overlapping pattern matches, preserving empty fields, and using the given options. Captured groups are not included. Zero-length matches follow the same advancement rule as ``find_all/3``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``split(Pattern,Text,Parts,Options)``
+| **Mode and number of proofs:**
+|    ``split(+text,+text,-list(text),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the ``Options`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the ``Options`` list is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+| **Remarks:**
+
+    - Options: Boolean options ``case_insensitive``, ``dotall``, and ``multiline`` default to ``false``. The ``newline`` option accepts ``lf`` (the default), ``cr``, ``crlf``, ``anycrlf``, ``any``, or ``nul``. The ``bsr`` option accepts ``unicode`` (the default) or ``anycrlf`` and controls ``\R``. The first occurrence takes precedence. Newline and BSR settings at the start of the pattern override their respective options. Scoped modifiers override Boolean settings within their scope.
+
+
+------------
+
+.. index:: replace/4
+.. _regular_expression_protocol/0::replace/4:
+
+``replace/4``
+^^^^^^^^^^^^^
+
+Replaces every non-overlapping match using default options. Zero-length matches follow the same advancement rule as ``find_all/3``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``replace(Pattern,Text,Replacement,Result)``
+| **Mode and number of proofs:**
+|    ``replace(+text,+text,+text,-text)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern``, ``Text``, or ``Replacement`` is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern``, ``Text``, or ``Replacement`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern``, ``Text``, or ``Replacement`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+|    ``Replacement`` has invalid substitution syntax:
+|        ``domain_error(replacement,Replacement)``
+|    The referenced capture group ``Group`` did not participate in a match:
+|        ``domain_error(matched_capture,Group)``
+|    The referenced capture group ``Group`` does not exist:
+|        ``existence_error(capture_group,Group)``
+
+| **Remarks:**
+
+    - Replacement: ``$name``, ``${name}``, and ``$<name>`` insert named captures; ``$n`` and ``${n}`` insert numbered captures; ``$0``, ``${0}``, and ``$&`` insert the whole match; ``$$`` inserts a dollar sign. A replacement is processed only if a match is found.
+
+
+------------
+
+.. index:: replace/5
+.. _regular_expression_protocol/0::replace/5:
+
+``replace/5``
+^^^^^^^^^^^^^
+
+Replaces every non-overlapping match using the given options. Zero-length matches follow the same advancement rule as ``find_all/3``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``replace(Pattern,Text,Replacement,Result,Options)``
+| **Mode and number of proofs:**
+|    ``replace(+text,+text,+text,-text,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern``, ``Text``, or ``Replacement`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern``, ``Text``, or ``Replacement`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern``, ``Text``, or ``Replacement`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the ``Options`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the ``Options`` list is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+|    ``Replacement`` has invalid substitution syntax:
+|        ``domain_error(replacement,Replacement)``
+|    The referenced capture group ``Group`` did not participate in a match:
+|        ``domain_error(matched_capture,Group)``
+|    The referenced capture group ``Group`` does not exist:
+|        ``existence_error(capture_group,Group)``
+
+| **Remarks:**
+
+    - Options: Boolean options ``case_insensitive``, ``dotall``, and ``multiline`` default to ``false``. The ``newline`` option accepts ``lf`` (the default), ``cr``, ``crlf``, ``anycrlf``, ``any``, or ``nul``. The ``bsr`` option accepts ``unicode`` (the default) or ``anycrlf`` and controls ``\R``. The first occurrence takes precedence. Newline and BSR settings at the start of the pattern override their respective options. Scoped modifiers override Boolean settings within their scope.
+    - Replacement: ``$name``, ``${name}``, and ``$<name>`` insert named captures; ``$n`` and ``${n}`` insert numbered captures; ``$0``, ``${0}``, and ``$&`` insert the whole match; ``$$`` inserts a dollar sign. A replacement is processed only if a match is found.
+
+
+------------
+
+.. index:: search_named/6
+.. _regular_expression_protocol/0::search_named/6:
+
+``search_named/6``
+^^^^^^^^^^^^^^^^^^
+
+Returns the first leftmost match with numbered captures and named captures as ``Name-Capture`` pairs in opening-parenthesis order. Each capture is ``capture(Start, Length, Text)`` or ``unmatched``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``search_named(Pattern,Text,Start,Length,Captures,NamedCaptures)``
+| **Mode and number of proofs:**
+|    ``search_named(+text,+text,-integer,-integer,-list(compound),-list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+
+------------
+
+.. index:: search_named/7
+.. _regular_expression_protocol/0::search_named/7:
+
+``search_named/7``
+^^^^^^^^^^^^^^^^^^
+
+Returns the first leftmost match with numbered captures and named captures as ``Name-Capture`` pairs in opening-parenthesis order. Each capture is ``capture(Start, Length, Text)`` or ``unmatched``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``search_named(Pattern,Text,Start,Length,Captures,NamedCaptures,Options)``
+| **Mode and number of proofs:**
+|    ``search_named(+text,+text,-integer,-integer,-list(compound),-list(compound),+list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the ``Options`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the ``Options`` list is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+| **Remarks:**
+
+    - Options: Boolean options ``case_insensitive``, ``dotall``, and ``multiline`` default to ``false``. The ``newline`` option accepts ``lf`` (the default), ``cr``, ``crlf``, ``anycrlf``, ``any``, or ``nul``. The ``bsr`` option accepts ``unicode`` (the default) or ``anycrlf`` and controls ``\R``. The first occurrence takes precedence. Newline and BSR settings at the start of the pattern override their respective options. Scoped modifiers override Boolean settings within their scope.
+
+
+------------
+
+.. index:: find_all_named/3
+.. _regular_expression_protocol/0::find_all_named/3:
+
+``find_all_named/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Returns non-overlapping ``match(Start, Length, Text, Captures, NamedCaptures)`` terms; named captures are ``Name-Capture`` pairs in opening-parenthesis order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``find_all_named(Pattern,Text,NamedMatches)``
+| **Mode and number of proofs:**
+|    ``find_all_named(+text,+text,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+
+------------
+
+.. index:: find_all_named/4
+.. _regular_expression_protocol/0::find_all_named/4:
+
+``find_all_named/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Returns non-overlapping ``match(Start, Length, Text, Captures, NamedCaptures)`` terms; named captures are ``Name-Capture`` pairs in opening-parenthesis order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``find_all_named(Pattern,Text,NamedMatches,Options)``
+| **Mode and number of proofs:**
+|    ``find_all_named(+text,+text,-list(compound),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Pattern`` or ``Text`` is a variable:
+|        ``instantiation_error``
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    An element of ``Pattern`` or ``Text`` is a variable when converted or evaluated:
+|        ``instantiation_error``
+|    An element ``Character`` of ``Pattern`` or ``Text`` is neither a variable nor a character when using the ``chars`` representation:
+|        ``type_error(character,Character)``
+|    A code in ``Pattern`` or ``Text`` is evaluated as an arithmetic expression ``Expression`` that is not evaluable:
+|        ``type_error(evaluable,Expression)``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the ``Options`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the ``Options`` list is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Pattern`` is not a valid regular expression:
+|        ``domain_error(regular_expression,Pattern)``
+|    Unicode category matching is needed but not supported by the backend:
+|        ``resource_error(unicode_regex_categories)``
+
+| **Remarks:**
+
+    - Options: Boolean options ``case_insensitive``, ``dotall``, and ``multiline`` default to ``false``. The ``newline`` option accepts ``lf`` (the default), ``cr``, ``crlf``, ``anycrlf``, ``any``, or ``nul``. The ``bsr`` option accepts ``unicode`` (the default) or ``anycrlf`` and controls ``\R``. The first occurrence takes precedence. Newline and BSR settings at the start of the pattern override their respective options. Scoped modifiers override Boolean settings within their scope.
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+
