@@ -508,7 +508,7 @@
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Representation</span></code> - Lexical forms representation. Valid values are <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">codes</span></code>, and <code class="docutils literal notranslate"><span class="pre">chars</span></code>. The representation does not affect the datatype names (always atoms) nor the values (except for string-based datatypes, whose values are text using the same representation).</p></li>
 </ul>
-<p>XML Schema Definition Language (XSD) 1.1 Part 2 datatypes lexical validation, lexical-to-value mapping, and canonical mapping for the datatypes most commonly used with RDF: strings, XML names, booleans, decimals, integers, floating-point numbers, durations, dates and times, binary data, and URIs.</p>
+<p>XML Schema Definition Language (XSD) 1.1 Part 2 datatypes commonly used with RDF, including lexical and value mappings, comparison, numeric promotion, decimal arithmetic, and dateTime timezone adjustment.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -517,8 +517,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-06</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-12</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -553,16 +553,29 @@
 <li><p><a class="reference internal" href="#datatype-iri-2" id="id3"><code class="docutils literal notranslate"><span class="pre">datatype_iri/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#base-type-2" id="id4"><code class="docutils literal notranslate"><span class="pre">base_type/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#valid-2" id="id5"><code class="docutils literal notranslate"><span class="pre">valid/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#value-3" id="id6"><code class="docutils literal notranslate"><span class="pre">value/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#lexical-3" id="id7"><code class="docutils literal notranslate"><span class="pre">lexical/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#compare-5" id="id8"><code class="docutils literal notranslate"><span class="pre">compare/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#equal-4" id="id9"><code class="docutils literal notranslate"><span class="pre">equal/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#canonical-3" id="id10"><code class="docutils literal notranslate"><span class="pre">canonical/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#subtype-2" id="id6"><code class="docutils literal notranslate"><span class="pre">subtype/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#numeric-promotion-3" id="id7"><code class="docutils literal notranslate"><span class="pre">numeric_promotion/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#promote-numeric-4" id="id8"><code class="docutils literal notranslate"><span class="pre">promote_numeric/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#numeric-negate-4" id="id9"><code class="docutils literal notranslate"><span class="pre">numeric_negate/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#numeric-add-6" id="id10"><code class="docutils literal notranslate"><span class="pre">numeric_add/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#numeric-subtract-6" id="id11"><code class="docutils literal notranslate"><span class="pre">numeric_subtract/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#numeric-multiply-6" id="id12"><code class="docutils literal notranslate"><span class="pre">numeric_multiply/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#numeric-divide-7" id="id13"><code class="docutils literal notranslate"><span class="pre">numeric_divide/7</span></code></a></p></li>
+<li><p><a class="reference internal" href="#decimal-add-3" id="id14"><code class="docutils literal notranslate"><span class="pre">decimal_add/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#decimal-subtract-3" id="id15"><code class="docutils literal notranslate"><span class="pre">decimal_subtract/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#decimal-multiply-3" id="id16"><code class="docutils literal notranslate"><span class="pre">decimal_multiply/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#decimal-divide-4" id="id17"><code class="docutils literal notranslate"><span class="pre">decimal_divide/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#adjust-datetime-timezone-3" id="id18"><code class="docutils literal notranslate"><span class="pre">adjust_datetime_timezone/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#value-3" id="id19"><code class="docutils literal notranslate"><span class="pre">value/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#lexical-3" id="id20"><code class="docutils literal notranslate"><span class="pre">lexical/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#compare-5" id="id21"><code class="docutils literal notranslate"><span class="pre">compare/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#equal-4" id="id22"><code class="docutils literal notranslate"><span class="pre">equal/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#canonical-3" id="id23"><code class="docutils literal notranslate"><span class="pre">canonical/3</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id11">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id12">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id13">Operators</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id24">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id25">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id26">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -625,7 +638,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">base_type(+atom,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">base_type(+atom,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -659,7 +672,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">valid(+atom,++text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">valid(+atom,++text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -677,8 +690,281 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="subtype-2">
+<span id="xsd-datatypes-1-subtype-2"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">subtype/2</span></code></a><a class="headerlink" href="#subtype-2" title="Link to this heading"></a></h3>
+<p>True when the first supported datatype is the same as, or derived from, the second datatype. The second datatype may also be <code class="docutils literal notranslate"><span class="pre">anyAtomicType</span></code>. Datatypes may be given by local name or IRI.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">subtype(Datatype,Supertype)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">subtype(+atom,+atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="numeric-promotion-3">
+<span id="xsd-datatypes-1-numeric-promotion-3"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">numeric_promotion/3</span></code></a><a class="headerlink" href="#numeric-promotion-3" title="Link to this heading"></a></h3>
+<p>Returns the common primitive numeric datatype for XPath and SPARQL arithmetic promotion: <code class="docutils literal notranslate"><span class="pre">integer</span></code>, <code class="docutils literal notranslate"><span class="pre">decimal</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>, or <code class="docutils literal notranslate"><span class="pre">double</span></code>. Fails if either supported datatype is not numeric. Datatypes may be given by local name or IRI.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_promotion(Datatype1,Datatype2,PromotedDatatype)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_promotion(+atom,+atom,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="promote-numeric-4">
+<span id="xsd-datatypes-1-promote-numeric-4"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">promote_numeric/4</span></code></a><a class="headerlink" href="#promote-numeric-4" title="Link to this heading"></a></h3>
+<p>Promotes a normalized numeric value to the specified numeric datatype. Only the identity conversion and promotions from integer to decimal, float, or double, from decimal to float or double, and from float to double are supported. Fails if the value or conversion is invalid.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">promote_numeric(Datatype,Value,TargetDatatype,PromotedValue)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">promote_numeric(+atom,&#64;term,+atom,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="numeric-negate-4">
+<span id="xsd-datatypes-1-numeric-negate-4"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">numeric_negate/4</span></code></a><a class="headerlink" href="#numeric-negate-4" title="Link to this heading"></a></h3>
+<p>Negates a normalized numeric value. Integer subtypes yield an integer result; signed zero, infinities, and NaN are preserved according to IEEE 754.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_negate(Datatype,Value,ResultDatatype,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_negate(+atom,&#64;term,-atom,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="numeric-add-6">
+<span id="xsd-datatypes-1-numeric-add-6"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">numeric_add/6</span></code></a><a class="headerlink" href="#numeric-add-6" title="Link to this heading"></a></h3>
+<p>Adds normalized numeric values after numeric promotion.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_add(Datatype1,Value1,Datatype2,Value2,ResultDatatype,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_add(+atom,&#64;term,+atom,&#64;term,-atom,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="numeric-subtract-6">
+<span id="xsd-datatypes-1-numeric-subtract-6"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">numeric_subtract/6</span></code></a><a class="headerlink" href="#numeric-subtract-6" title="Link to this heading"></a></h3>
+<p>Subtracts normalized numeric values after numeric promotion.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_subtract(Datatype1,Value1,Datatype2,Value2,ResultDatatype,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_subtract(+atom,&#64;term,+atom,&#64;term,-atom,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="numeric-multiply-6">
+<span id="xsd-datatypes-1-numeric-multiply-6"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">numeric_multiply/6</span></code></a><a class="headerlink" href="#numeric-multiply-6" title="Link to this heading"></a></h3>
+<p>Multiplies normalized numeric values after numeric promotion.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_multiply(Datatype1,Value1,Datatype2,Value2,ResultDatatype,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_multiply(+atom,&#64;term,+atom,&#64;term,-atom,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="numeric-divide-7">
+<span id="xsd-datatypes-1-numeric-divide-7"></span><span id="index-12"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">numeric_divide/7</span></code></a><a class="headerlink" href="#numeric-divide-7" title="Link to this heading"></a></h3>
+<p>Divides normalized numeric values after promotion. Integer division returns decimal. FractionalDigits specifies the decimal result scale and round-half-to-even; it does not affect float or double results. Decimal and integer division by zero fails.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_divide(Datatype1,Value1,Datatype2,Value2,FractionalDigits,ResultDatatype,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">numeric_divide(+atom,&#64;term,+atom,&#64;term,+integer,-atom,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="decimal-add-3">
+<span id="xsd-datatypes-1-decimal-add-3"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">decimal_add/3</span></code></a><a class="headerlink" href="#decimal-add-3" title="Link to this heading"></a></h3>
+<p>Adds two decimal(Unscaled, Scale) values and returns a normalized decimal value.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">decimal_add(Decimal1,Decimal2,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">decimal_add(+compound,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="decimal-subtract-3">
+<span id="xsd-datatypes-1-decimal-subtract-3"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">decimal_subtract/3</span></code></a><a class="headerlink" href="#decimal-subtract-3" title="Link to this heading"></a></h3>
+<p>Subtracts the second decimal(Unscaled, Scale) value from the first and returns a normalized decimal value.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">decimal_subtract(Decimal1,Decimal2,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">decimal_subtract(+compound,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="decimal-multiply-3">
+<span id="xsd-datatypes-1-decimal-multiply-3"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">decimal_multiply/3</span></code></a><a class="headerlink" href="#decimal-multiply-3" title="Link to this heading"></a></h3>
+<p>Multiplies two decimal(Unscaled, Scale) values and returns a normalized decimal value.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">decimal_multiply(Decimal1,Decimal2,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">decimal_multiply(+compound,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="decimal-divide-4">
+<span id="xsd-datatypes-1-decimal-divide-4"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">decimal_divide/4</span></code></a><a class="headerlink" href="#decimal-divide-4" title="Link to this heading"></a></h3>
+<p>Divides two decimal(Unscaled, Scale) values, rounding to the specified number of fractional digits using round-half-to-even. Fails for a zero divisor or invalid arguments.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">decimal_divide(Decimal1,Decimal2,FractionalDigits,Result)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">decimal_divide(+compound,+compound,+integer,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="adjust-datetime-timezone-3">
+<span id="xsd-datatypes-1-adjust-datetime-timezone-3"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">adjust_datetime_timezone/3</span></code></a><a class="headerlink" href="#adjust-datetime-timezone-3" title="Link to this heading"></a></h3>
+<p>Changes the timezone of a normalized dateTime value. Timezones are offsets in minutes from -840 to 840, or <code class="docutils literal notranslate"><span class="pre">none</span></code>. Removing a timezone preserves local fields; adding one to a value without a timezone attaches it without changing the fields.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">adjust_datetime_timezone(DateTime,Timezone,AdjustedDateTime)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">adjust_datetime_timezone(+compound,+term,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="value-3">
-<span id="xsd-datatypes-1-value-3"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">value/3</span></code></a><a class="headerlink" href="#value-3" title="Link to this heading"></a></h3>
+<span id="xsd-datatypes-1-value-3"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">value/3</span></code></a><a class="headerlink" href="#value-3" title="Link to this heading"></a></h3>
 <p>Maps a lexical form to its value in the value space of the datatype. Fails if the lexical form is not in the lexical space of the datatype. The value representation depends on the datatype: <code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code> for <code class="docutils literal notranslate"><span class="pre">boolean</span></code>; text for the string-based datatypes and <code class="docutils literal notranslate"><span class="pre">anyURI</span></code>; integers for the integer datatypes; <code class="docutils literal notranslate"><span class="pre">decimal(Unscaled,</span> <span class="pre">Scale)</span></code> for <code class="docutils literal notranslate"><span class="pre">decimal</span></code> (with the scale normalized to have no trailing zeros); floats or the atoms <code class="docutils literal notranslate"><span class="pre">positive_infinity</span></code>, <code class="docutils literal notranslate"><span class="pre">negative_infinity</span></code>, <code class="docutils literal notranslate"><span class="pre">negative_zero</span></code> and <code class="docutils literal notranslate"><span class="pre">nan</span></code> for <code class="docutils literal notranslate"><span class="pre">float</span></code> and <code class="docutils literal notranslate"><span class="pre">double</span></code>; <code class="docutils literal notranslate"><span class="pre">duration(Months,</span> <span class="pre">Seconds)</span></code> for <code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">yearMonthDuration</span></code>, and <code class="docutils literal notranslate"><span class="pre">dayTimeDuration</span></code>; <code class="docutils literal notranslate"><span class="pre">dateTime(Year,</span> <span class="pre">Month,</span> <span class="pre">Day,</span> <span class="pre">Hour,</span> <span class="pre">Minute,</span> <span class="pre">Second,</span> <span class="pre">Timezone)</span></code>, <code class="docutils literal notranslate"><span class="pre">date(Year,</span> <span class="pre">Month,</span> <span class="pre">Day,</span> <span class="pre">Timezone)</span></code>, <code class="docutils literal notranslate"><span class="pre">time(Hour,</span> <span class="pre">Minute,</span> <span class="pre">Second,</span> <span class="pre">Timezone)</span></code>, <code class="docutils literal notranslate"><span class="pre">g_year_month(Year,</span> <span class="pre">Month,</span> <span class="pre">Timezone)</span></code>, <code class="docutils literal notranslate"><span class="pre">g_year(Year,</span> <span class="pre">Timezone)</span></code>, <code class="docutils literal notranslate"><span class="pre">g_month_day(Month,</span> <span class="pre">Day,</span> <span class="pre">Timezone)</span></code>, <code class="docutils literal notranslate"><span class="pre">g_month(Month,</span> <span class="pre">Timezone)</span></code>, and <code class="docutils literal notranslate"><span class="pre">g_day(Day,</span> <span class="pre">Timezone)</span></code> for the date and time datatypes (with <code class="docutils literal notranslate"><span class="pre">dateTimeStamp</span></code> using <code class="docutils literal notranslate"><span class="pre">dateTime</span></code> values); and lists of octets for <code class="docutils literal notranslate"><span class="pre">hexBinary</span></code> and <code class="docutils literal notranslate"><span class="pre">base64Binary</span></code>. Seconds are integers or <code class="docutils literal notranslate"><span class="pre">decimal(Unscaled,</span> <span class="pre">Scale)</span></code> terms (when with a fractional part). Timezones are <code class="docutils literal notranslate"><span class="pre">none</span></code> or an offset in minutes. The 24:00:00 end-of-day time is mapped to the next day. The datatype can be given using its local name or its IRI.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -693,7 +979,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">value(+atom,++text,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">value(+atom,++text,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -712,7 +998,7 @@
 <hr class="docutils" />
 </section>
 <section id="lexical-3">
-<span id="xsd-datatypes-1-lexical-3"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lexical/3</span></code></a><a class="headerlink" href="#lexical-3" title="Link to this heading"></a></h3>
+<span id="xsd-datatypes-1-lexical-3"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lexical/3</span></code></a><a class="headerlink" href="#lexical-3" title="Link to this heading"></a></h3>
 <p>Maps a value of the datatype (see the <code class="docutils literal notranslate"><span class="pre">value/3</span></code> predicate) to its canonical lexical form. Fails if the argument is not a normalized value of the datatype.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -727,7 +1013,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">lexical(+atom,&#64;term,-text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">lexical(+atom,&#64;term,-text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -746,8 +1032,8 @@
 <hr class="docutils" />
 </section>
 <section id="compare-5">
-<span id="xsd-datatypes-1-compare-5"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compare/5</span></code></a><a class="headerlink" href="#compare-5" title="Link to this heading"></a></h3>
-<p>Compares the values of two lexical forms in the value space. Fails if any of the lexical forms is not in the lexical space of its datatype, if the datatypes have incomparable value spaces, or if the values are incomparable (the <code class="docutils literal notranslate"><span class="pre">nan</span></code> value; date and time values with and without timezone whose order is indeterminate as per the XSD 1.1 rules, i.e. when the order depends on the unspecified timezone offset, which can be at most 14 hours; and <code class="docutils literal notranslate"><span class="pre">duration</span></code> values with different order of their month and second components). The comparable value spaces are: the numeric datatypes (integers and decimals are compared exactly; when comparing with <code class="docutils literal notranslate"><span class="pre">float</span></code> or <code class="docutils literal notranslate"><span class="pre">double</span></code> values, both values are promoted to floating-point numbers; the infinities are the smallest and largest values and negative zero equals zero); the string datatypes (<code class="docutils literal notranslate"><span class="pre">string</span></code>, <code class="docutils literal notranslate"><span class="pre">normalizedString</span></code>, <code class="docutils literal notranslate"><span class="pre">token</span></code>, <code class="docutils literal notranslate"><span class="pre">language</span></code>, <code class="docutils literal notranslate"><span class="pre">Name</span></code>, <code class="docutils literal notranslate"><span class="pre">NCName</span></code>, <code class="docutils literal notranslate"><span class="pre">NMTOKEN</span></code>, <code class="docutils literal notranslate"><span class="pre">ID</span></code>, <code class="docutils literal notranslate"><span class="pre">IDREF</span></code>, and <code class="docutils literal notranslate"><span class="pre">ENTITY</span></code>) and <code class="docutils literal notranslate"><span class="pre">anyURI</span></code> (compared using the code point order, which is not defined by XSD); <code class="docutils literal notranslate"><span class="pre">boolean</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code> is smaller than <code class="docutils literal notranslate"><span class="pre">true</span></code>, which is not defined by XSD); <code class="docutils literal notranslate"><span class="pre">hexBinary</span></code> and <code class="docutils literal notranslate"><span class="pre">base64Binary</span></code> (compared by lexicographic order of their octets, which is not defined by XSD); the duration datatypes (<code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">yearMonthDuration</span></code>, and <code class="docutils literal notranslate"><span class="pre">dayTimeDuration</span></code>, which are partially ordered: the order is determined only when the order of the months and of the seconds is the same); and the date and time datatypes (<code class="docutils literal notranslate"><span class="pre">dateTime</span></code> and <code class="docutils literal notranslate"><span class="pre">dateTimeStamp</span></code>, <code class="docutils literal notranslate"><span class="pre">date</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">gYearMonth</span></code>, <code class="docutils literal notranslate"><span class="pre">gYear</span></code>, <code class="docutils literal notranslate"><span class="pre">gMonthDay</span></code>, <code class="docutils literal notranslate"><span class="pre">gDay</span></code>, and <code class="docutils literal notranslate"><span class="pre">gMonth</span></code>; values of different datatypes, except <code class="docutils literal notranslate"><span class="pre">dateTime</span></code> and <code class="docutils literal notranslate"><span class="pre">dateTimeStamp</span></code>, are incomparable). The datatypes can be given using their local names or their IRIs.</p>
+<span id="xsd-datatypes-1-compare-5"></span><span id="index-20"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compare/5</span></code></a><a class="headerlink" href="#compare-5" title="Link to this heading"></a></h3>
+<p>Compares the values of two lexical forms in the value space. Fails if any of the lexical forms is not in the lexical space of its datatype, if the datatypes have incomparable value spaces, or if the values are incomparable (the <code class="docutils literal notranslate"><span class="pre">nan</span></code> value; date and time values with and without timezone whose order is indeterminate as per the XSD 1.1 rules, i.e. when the order depends on the unspecified timezone offset, which can be at most 14 hours; and <code class="docutils literal notranslate"><span class="pre">duration</span></code> values whose order differs across the four XSD reference dates). The comparable value spaces are: the numeric datatypes (integers and decimals are compared exactly; when comparing with <code class="docutils literal notranslate"><span class="pre">float</span></code> or <code class="docutils literal notranslate"><span class="pre">double</span></code> values, both values are promoted to floating-point numbers; the infinities are the smallest and largest values and negative zero equals zero); the string datatypes (<code class="docutils literal notranslate"><span class="pre">string</span></code>, <code class="docutils literal notranslate"><span class="pre">normalizedString</span></code>, <code class="docutils literal notranslate"><span class="pre">token</span></code>, <code class="docutils literal notranslate"><span class="pre">language</span></code>, <code class="docutils literal notranslate"><span class="pre">Name</span></code>, <code class="docutils literal notranslate"><span class="pre">NCName</span></code>, <code class="docutils literal notranslate"><span class="pre">NMTOKEN</span></code>, <code class="docutils literal notranslate"><span class="pre">ID</span></code>, <code class="docutils literal notranslate"><span class="pre">IDREF</span></code>, and <code class="docutils literal notranslate"><span class="pre">ENTITY</span></code>) and <code class="docutils literal notranslate"><span class="pre">anyURI</span></code> (compared using the code point order, which is not defined by XSD); <code class="docutils literal notranslate"><span class="pre">boolean</span></code> (<code class="docutils literal notranslate"><span class="pre">false</span></code> is smaller than <code class="docutils literal notranslate"><span class="pre">true</span></code>, which is not defined by XSD); <code class="docutils literal notranslate"><span class="pre">hexBinary</span></code> and <code class="docutils literal notranslate"><span class="pre">base64Binary</span></code> (compared by lexicographic order of their octets, which is not defined by XSD); the duration datatypes (<code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">yearMonthDuration</span></code>, and <code class="docutils literal notranslate"><span class="pre">dayTimeDuration</span></code>, which are partially ordered using the four XSD reference dates); and the date and time datatypes (<code class="docutils literal notranslate"><span class="pre">dateTime</span></code> and <code class="docutils literal notranslate"><span class="pre">dateTimeStamp</span></code>, <code class="docutils literal notranslate"><span class="pre">date</span></code>, <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">gYearMonth</span></code>, <code class="docutils literal notranslate"><span class="pre">gYear</span></code>, <code class="docutils literal notranslate"><span class="pre">gMonthDay</span></code>, <code class="docutils literal notranslate"><span class="pre">gDay</span></code>, and <code class="docutils literal notranslate"><span class="pre">gMonth</span></code>; values of different datatypes, except <code class="docutils literal notranslate"><span class="pre">dateTime</span></code> and <code class="docutils literal notranslate"><span class="pre">dateTimeStamp</span></code>, are incomparable). The datatypes can be given using their local names or their IRIs.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -761,7 +1047,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">compare(?atom,+atom,++text,+atom,++text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">compare(?atom,+atom,++text,+atom,++text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -771,16 +1057,20 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Datatype1</span></code> or <code class="docutils literal notranslate"><span class="pre">Datatype2</span></code> is not a supported datatype:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Datatype1</span></code> is not a supported datatype:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(xsd_datatype,Datatype)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(xsd_datatype,Datatype1)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Datatype2</span></code> is not a supported datatype:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(xsd_datatype,Datatype2)</span></code></div>
 </div>
 </div>
 </div>
 <hr class="docutils" />
 </section>
 <section id="equal-4">
-<span id="xsd-datatypes-1-equal-4"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">equal/4</span></code></a><a class="headerlink" href="#equal-4" title="Link to this heading"></a></h3>
+<span id="xsd-datatypes-1-equal-4"></span><span id="index-21"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">equal/4</span></code></a><a class="headerlink" href="#equal-4" title="Link to this heading"></a></h3>
 <p>True iff the values of two lexical forms are equal in the value space. Values are equal when the <code class="docutils literal notranslate"><span class="pre">compare/5</span></code> predicate would return <code class="docutils literal notranslate"><span class="pre">=</span></code> with the exception of the <code class="docutils literal notranslate"><span class="pre">nan</span></code> value, which is equal to itself (as it is a single value). Lexical forms that are not in the lexical space of their datatype, and values of datatypes with different value spaces, are never equal.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -795,7 +1085,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">equal(+atom,++text,+atom,++text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">equal(+atom,++text,+atom,++text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -805,16 +1095,20 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Datatype1</span></code> or <code class="docutils literal notranslate"><span class="pre">Datatype2</span></code> is not a supported datatype:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Datatype1</span></code> is not a supported datatype:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(xsd_datatype,Datatype)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(xsd_datatype,Datatype1)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Datatype2</span></code> is not a supported datatype:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(xsd_datatype,Datatype2)</span></code></div>
 </div>
 </div>
 </div>
 <hr class="docutils" />
 </section>
 <section id="canonical-3">
-<span id="xsd-datatypes-1-canonical-3"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">canonical/3</span></code></a><a class="headerlink" href="#canonical-3" title="Link to this heading"></a></h3>
+<span id="xsd-datatypes-1-canonical-3"></span><span id="index-22"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">canonical/3</span></code></a><a class="headerlink" href="#canonical-3" title="Link to this heading"></a></h3>
 <p>Maps a lexical form to the canonical lexical form of the corresponding value. Fails if the lexical form is not in the lexical space of the datatype.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -829,7 +1123,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">canonical(+atom,++text,-text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">canonical(+atom,++text,-text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">

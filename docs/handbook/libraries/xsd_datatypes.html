@@ -436,6 +436,9 @@
 <li class="toctree-l4"><a class="reference internal" href="#validating-lexical-forms">Validating lexical forms</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#lexical-to-value-mapping">Lexical-to-value mapping</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#canonical-mapping">Canonical mapping</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#decimal-arithmetic">Decimal arithmetic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#numeric-arithmetic">Numeric arithmetic</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#adjusting-a-datetime-timezone">Adjusting a dateTime timezone</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#comparing-values">Comparing values</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#errors">Errors</a></li>
 </ul>
@@ -535,7 +538,12 @@ the <code class="docutils literal notranslate"><span class="pre">anyURI</span></
 The <code class="docutils literal notranslate"><span class="pre">datatype/1</span></code> predicate enumerates the supported local names and
 the <code class="docutils literal notranslate"><span class="pre">datatype_iri/2</span></code> predicate converts between local names and IRIs.
 The <code class="docutils literal notranslate"><span class="pre">base_type/2</span></code> predicate returns the base type as per the XSD type
-derivation hierarchy.</p>
+derivation hierarchy. The <code class="docutils literal notranslate"><span class="pre">subtype/2</span></code> predicate tests the reflexive,
+transitive derivation relationship; its second argument also accepts
+<code class="docutils literal notranslate"><span class="pre">anyAtomicType</span></code>. The <code class="docutils literal notranslate"><span class="pre">numeric_promotion/3</span></code> predicate returns the
+common numeric type for a pair of supported datatypes.
+<code class="docutils literal notranslate"><span class="pre">promote_numeric/4</span></code> converts a normalized numeric value to a permitted
+wider numeric type.</p>
 <ul class="simple">
 <li><p>Strings: <code class="docutils literal notranslate"><span class="pre">string</span></code>, <code class="docutils literal notranslate"><span class="pre">normalizedString</span></code>, <code class="docutils literal notranslate"><span class="pre">token</span></code>, <code class="docutils literal notranslate"><span class="pre">language</span></code>,
 and <code class="docutils literal notranslate"><span class="pre">anyURI</span></code></p></li>
@@ -700,6 +708,48 @@ lexical form of its value:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">lexical/3</span></code> predicate only accepts normalized values (i.e. the
 values returned by <code class="docutils literal notranslate"><span class="pre">value/3</span></code>) and fails otherwise.</p>
 </section>
+<section id="decimal-arithmetic">
+<h3>Decimal arithmetic<a class="headerlink" href="#decimal-arithmetic" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">decimal_add/3</span></code>, <code class="docutils literal notranslate"><span class="pre">decimal_subtract/3</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">decimal_multiply/3</span></code> predicates operate on
+<code class="docutils literal notranslate"><span class="pre">decimal(Unscaled,</span> <span class="pre">Scale)</span></code> values and return normalized values.
+<code class="docutils literal notranslate"><span class="pre">decimal_divide/4</span></code> takes the number of fractional digits and rounds
+half to even. It fails for a zero divisor or invalid arguments.
+Arithmetic is subject to the backend integer range.</p>
+</section>
+<section id="numeric-arithmetic">
+<h3>Numeric arithmetic<a class="headerlink" href="#numeric-arithmetic" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">numeric_negate/4</span></code>, <code class="docutils literal notranslate"><span class="pre">numeric_add/6</span></code>, <code class="docutils literal notranslate"><span class="pre">numeric_subtract/6</span></code>,
+<code class="docutils literal notranslate"><span class="pre">numeric_multiply/6</span></code>, and <code class="docutils literal notranslate"><span class="pre">numeric_divide/7</span></code> operate on normalized
+typed numeric values. Binary operations promote their operands to a
+common type; division of two integers returns a decimal. For decimal
+division, the caller specifies the number of fractional digits and the
+result is rounded half to even. Integer or decimal division by zero
+fails.</p>
+<p>Float and double operations use IEEE special values: <code class="docutils literal notranslate"><span class="pre">nan</span></code>,
+<code class="docutils literal notranslate"><span class="pre">positive_infinity</span></code>, <code class="docutils literal notranslate"><span class="pre">negative_infinity</span></code>, and <code class="docutils literal notranslate"><span class="pre">negative_zero</span></code>.
+Finite results of float operations are rounded to single precision. For
+example:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> xsd_datatypes(atom)<span class="o">::</span>numeric_add(byte, <span class="m">3</span>, decimal, decimal(<span class="m">15</span>, <span class="m">1</span>), <span class="nv">Type</span>, <span class="nv">Result</span>).
+<span class="nv">Type</span> <span class="o">=</span> decimal,
+<span class="nv">Result</span> <span class="o">=</span> decimal(<span class="m">45</span>, <span class="m">1</span>).
+
+| <span class="o">?-</span> xsd_datatypes(atom)<span class="o">::</span>numeric_divide(double, <span class="m">1.0</span>, double, negative_zero, <span class="m">18</span>, <span class="nv">Type</span>, <span class="nv">Result</span>).
+<span class="nv">Type</span> <span class="o">=</span> double,
+<span class="nv">Result</span> <span class="o">=</span> negative_infinity.
+</pre></div>
+</div>
+<p>These operations return values and do not implement SPARQL’s RDF term or
+expression error handling. Integer and decimal computations remain
+subject to the backend integer range.</p>
+</section>
+<section id="adjusting-a-datetime-timezone">
+<h3>Adjusting a dateTime timezone<a class="headerlink" href="#adjusting-a-datetime-timezone" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">adjust_datetime_timezone/3</span></code> adjusts a normalized <code class="docutils literal notranslate"><span class="pre">dateTime</span></code> value
+to an offset in minutes, including date rollovers. The offset <code class="docutils literal notranslate"><span class="pre">none</span></code>
+removes the timezone without changing the local fields. When the input
+has no timezone, an offset is attached without changing those fields.</p>
+</section>
 <section id="comparing-values">
 <h3>Comparing values<a class="headerlink" href="#comparing-values" title="Link to this heading"></a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">compare/5</span></code> and <code class="docutils literal notranslate"><span class="pre">equal/4</span></code> predicates compare the values denoted
@@ -720,7 +770,7 @@ of the datatype, for datatypes with different (incomparable) value
 spaces, and for values that cannot be compared: the <code class="docutils literal notranslate"><span class="pre">nan</span></code> value, date
 and time values with and without timezone whose order depends on the
 unspecified timezone (using the XSD 1.1 14-hour rule), and <code class="docutils literal notranslate"><span class="pre">duration</span></code>
-values whose months and seconds are ordered differently:</p>
+values whose order differs across the four XSD reference dates:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> xsd_datatypes(atom)<span class="o">::</span><span class="k">compare</span>(<span class="nv">Order</span>, dateTime, <span class="s">&#39;2020-01-01T12:00:00&#39;</span>, dateTime, <span class="s">&#39;2020-01-01T12:00:00Z&#39;</span>).
 <span class="k">false</span>.
 
@@ -783,22 +833,17 @@ instead of throwing exceptions (an unsupported datatype is an error).</p></li>
 <section id="limitations">
 <h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Only the lexical space, the lexical-to-value mapping, the canonical
-mapping, and the value comparison predicates (<code class="docutils literal notranslate"><span class="pre">compare/5</span></code> and
-<code class="docutils literal notranslate"><span class="pre">equal/4</span></code>) are implemented. There is no arithmetic, no timezone
-normalization of values, and no type promotion or subtype tests of
-values. The comparison predicates compare the values of datatypes with
-comparable value spaces only (e.g., <code class="docutils literal notranslate"><span class="pre">date</span></code> and <code class="docutils literal notranslate"><span class="pre">dateTime</span></code> values
-are incomparable), compare floating-point numbers with decimals by
-promoting the decimals to floating-point numbers, and approximate the
-partial order of <code class="docutils literal notranslate"><span class="pre">duration</span></code> values by comparing the months and the
-seconds separately (see below).</p></li>
+<li><p>The library provides numeric arithmetic, numeric promotion, and
+dateTime timezone adjustment, but does not provide timezone adjustment
+for the other temporal datatypes. The comparison predicates compare
+the values of datatypes with comparable value spaces only (e.g.,
+<code class="docutils literal notranslate"><span class="pre">date</span></code> and <code class="docutils literal notranslate"><span class="pre">dateTime</span></code> values are incomparable), compare
+floating-point numbers with decimals by promoting the decimals to
+floating-point numbers, and use the XSD partial order for <code class="docutils literal notranslate"><span class="pre">duration</span></code>
+values.</p></li>
 <li><p>Lexical forms that are not in the lexical space are reported by
 failing and not by exceptions that tell where or why the lexical form
 is invalid.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">float</span></code> datatype values are not rounded to single precision:
-only values out of the single precision range are mapped to infinity
-or zero.</p></li>
 <li><p>Support for integers and decimals with a large number of digits
 requires a backend with unbounded integers. On backends with bounded
 integers, the <code class="docutils literal notranslate"><span class="pre">long</span></code> and <code class="docutils literal notranslate"><span class="pre">unsignedLong</span></code> datatypes, and any lexical

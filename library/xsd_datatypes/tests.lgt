@@ -75,6 +75,228 @@
 	test(xsd_datatypes_base_type_2_07, error(domain_error(xsd_datatype, foo))) :-
 		xsd::base_type(foo, _).
 
+	test(xsd_datatypes_subtype_2_01, true) :-
+		xsd::subtype(unsignedByte, decimal).
+
+	test(xsd_datatypes_subtype_2_02, true) :-
+		xsd::subtype('http://www.w3.org/2001/XMLSchema#int', 'http://www.w3.org/2001/XMLSchema#int').
+
+	test(xsd_datatypes_subtype_2_03, true) :-
+		xsd::subtype(dateTimeStamp, 'http://www.w3.org/2001/XMLSchema#anyAtomicType').
+
+	test(xsd_datatypes_subtype_2_04, false) :-
+		xsd::subtype(integer, unsignedInt).
+
+	test(xsd_datatypes_subtype_2_05, false) :-
+		xsd::subtype(float, decimal).
+
+	test(xsd_datatypes_subtype_2_06, error(domain_error(xsd_datatype, foo))) :-
+		xsd::subtype(integer, foo).
+
+	test(xsd_datatypes_subtype_2_07, error(instantiation_error)) :-
+		xsd::subtype(_, decimal).
+
+	test(xsd_datatypes_numeric_promotion_3_01, deterministic(Type == integer)) :-
+		xsd::numeric_promotion(byte, unsignedInt, Type).
+
+	test(xsd_datatypes_numeric_promotion_3_02, deterministic(Type == decimal)) :-
+		xsd::numeric_promotion(integer, decimal, Type).
+
+	test(xsd_datatypes_numeric_promotion_3_03, deterministic(Type == float)) :-
+		xsd::numeric_promotion(decimal, float, Type).
+
+	test(xsd_datatypes_numeric_promotion_3_04, deterministic(Type == double)) :-
+		xsd::numeric_promotion(double, float, Type).
+
+	test(xsd_datatypes_numeric_promotion_3_05, false) :-
+		xsd::numeric_promotion(integer, boolean, _).
+
+	test(xsd_datatypes_numeric_promotion_3_06, error(domain_error(xsd_datatype, foo))) :-
+		xsd::numeric_promotion(foo, float, _).
+
+	test(xsd_datatypes_promote_numeric_4_01, deterministic(Result == decimal(12, 0))) :-
+		xsd::promote_numeric(byte, 12, decimal, Result).
+
+	test(xsd_datatypes_promote_numeric_4_02, deterministic(Result =~= 1.5)) :-
+		xsd::promote_numeric(decimal, decimal(15, 1), double, Result).
+
+	test(xsd_datatypes_promote_numeric_4_03, deterministic(Result == negative_infinity)) :-
+		xsd::promote_numeric(float, negative_infinity, double, Result).
+
+	test(xsd_datatypes_promote_numeric_4_04, false) :-
+		xsd::promote_numeric(double, 1.0, decimal, _).
+
+	test(xsd_datatypes_promote_numeric_4_05, false) :-
+		xsd::promote_numeric(integer, 1000, byte, _).
+
+	test(xsd_datatypes_promote_numeric_4_06, false) :-
+		xsd::promote_numeric(byte, 256, double, _).
+
+	test(xsd_datatypes_numeric_negate_integer, deterministic((Type == integer, Result == -5))) :-
+		xsd::numeric_negate(unsignedByte, 5, Type, Result).
+
+	test(xsd_datatypes_numeric_negate_negative_zero, deterministic) :-
+		xsd::numeric_negate(double, negative_zero, _, Result),
+		Result =< 0.0,
+		Result >= 0.0.
+
+	test(xsd_datatypes_numeric_negate_nan, deterministic(Result == nan)) :-
+		xsd::numeric_negate(float, nan, _, Result).
+
+	test(xsd_datatypes_numeric_add_integer, deterministic((Type == integer, Result == 10))) :-
+		xsd::numeric_add(byte, 3, unsignedInt, 7, Type, Result).
+
+	test(xsd_datatypes_numeric_add_decimal, deterministic((Type == decimal, Result == decimal(25, 1)))) :-
+		xsd::numeric_add(integer, 1, decimal, decimal(15, 1), Type, Result).
+
+	test(xsd_datatypes_numeric_subtract_decimal, deterministic(Result == decimal(-5, 1))) :-
+		xsd::numeric_subtract(integer, 1, decimal, decimal(15, 1), _, Result).
+
+	test(xsd_datatypes_numeric_multiply_integer, deterministic(Result == -12)) :-
+		xsd::numeric_multiply(integer, 3, integer, -4, _, Result).
+
+	test(xsd_datatypes_numeric_divide_integer, deterministic((Type == decimal, Result == decimal(5, 1)))) :-
+		xsd::numeric_divide(integer, 1, integer, 2, 4, Type, Result).
+
+	test(xsd_datatypes_numeric_divide_decimal_zero, false) :-
+		xsd::numeric_divide(integer, 1, integer, 0, 4, _, _).
+
+	test(xsd_datatypes_numeric_infinity_cancel, deterministic(Result == nan)) :-
+		xsd::numeric_subtract(double, positive_infinity, double, positive_infinity, _, Result).
+
+	test(xsd_datatypes_numeric_infinity_zero, deterministic(Result == nan)) :-
+		xsd::numeric_multiply(float, negative_infinity, float, 0.0, _, Result).
+
+	test(xsd_datatypes_numeric_zero_divide_zero, deterministic(Result == nan)) :-
+		xsd::numeric_divide(double, 0.0, double, negative_zero, 4, _, Result).
+
+	test(xsd_datatypes_numeric_finite_divide_zero, deterministic(Result == negative_infinity)) :-
+		xsd::numeric_divide(double, 1.0, double, negative_zero, 4, _, Result).
+
+	test(xsd_datatypes_numeric_zero_divide_finite, deterministic(Result == negative_zero)) :-
+		xsd::numeric_divide(double, negative_zero, double, 2.0, 4, _, Result).
+
+	test(xsd_datatypes_numeric_add_signed_zero, deterministic(Result == negative_zero)) :-
+		xsd::numeric_add(double, negative_zero, double, negative_zero, _, Result).
+
+	test(xsd_datatypes_numeric_float_add_rounding, deterministic) :-
+		xsd::value(float, "0.1", Value1),
+		xsd::value(float, "0.2", Value2),
+		xsd::numeric_add(float, Value1, float, Value2, _, Result),
+		Result > 0.3.
+
+	test(xsd_datatypes_numeric_float_divide_rounding, deterministic) :-
+		xsd::numeric_divide(float, 1.0, float, 3.0, 18, float, Result),
+		Result > 0.3333333333333333.
+
+	test(xsd_datatypes_numeric_divide_invalid_precision, false) :-
+		xsd::numeric_divide(double, 1.0, double, 2.0, -1, _, _).
+
+	test(xsd_datatypes_numeric_mixed_promotion, deterministic) :-
+		xsd::value(float, "0.1", Value),
+		xsd::numeric_add(float, Value, decimal, decimal(2, 1), float, Result),
+		Result > 0.3.
+
+	test(xsd_datatypes_numeric_double_overflow, deterministic(Result == positive_infinity)) :-
+		xsd::numeric_multiply(double, 1.0e308, double, 2.0, _, Result).
+
+	test(xsd_datatypes_numeric_double_underflow, deterministic(Result == negative_zero)) :-
+		xsd::numeric_multiply(double, -1.0e-300, double, 1.0e-300, _, Result).
+
+	test(xsd_datatypes_numeric_nan_propagation, deterministic(Result == nan)) :-
+		xsd::numeric_add(double, nan, double, 1.0, _, Result).
+
+	test(xsd_datatypes_numeric_infinity_divide_infinity, deterministic(Result == nan)) :-
+		xsd::numeric_divide(double, positive_infinity, double, negative_infinity, 4, _, Result).
+
+	test(xsd_datatypes_numeric_finite_divide_infinity, deterministic(Result == negative_zero)) :-
+		xsd::numeric_divide(double, 1.0, double, negative_infinity, 4, _, Result).
+
+	test(xsd_datatypes_numeric_infinity_multiply_finite, deterministic(Result == negative_infinity)) :-
+		xsd::numeric_multiply(double, positive_infinity, double, -2.0, _, Result).
+
+	test(xsd_datatypes_numeric_infinity_add_finite, deterministic(Result == negative_infinity)) :-
+		xsd::numeric_add(double, -2.0, double, negative_infinity, _, Result).
+
+	test(xsd_datatypes_numeric_zero_opposite_signs, deterministic) :-
+		xsd::numeric_add(double, negative_zero, double, 0.0, _, Result),
+		Result >= 0.0,
+		Result =< 0.0.
+
+	test(xsd_datatypes_numeric_zero_multiply_negative, deterministic) :-
+		xsd::numeric_multiply(double, negative_zero, double, -2.0, _, Result),
+		Result >= 0.0,
+		Result =< 0.0.
+
+	test(xsd_datatypes_numeric_subtract_signed_zero, deterministic(Result == negative_zero)) :-
+		xsd::numeric_subtract(double, negative_zero, double, 0.0, _, Result).
+
+	test(xsd_datatypes_numeric_float_overflow, deterministic(Result == positive_infinity)) :-
+		xsd::value(float, "3.4e38", Value),
+		xsd::numeric_multiply(float, Value, float, 2.0, _, Result).
+
+	test(xsd_datatypes_numeric_float_underflow, deterministic(Result == negative_zero)) :-
+		xsd::value(float, "-1.0e-30", Value),
+		xsd::numeric_negate(float, Value, _, Positive),
+		xsd::numeric_multiply(float, Value, float, Positive, _, Result).
+
+	test(xsd_datatypes_decimal_add_3_01, deterministic(Result == decimal(3, 0))) :-
+		xsd::decimal_add(decimal(15, 1), decimal(150, 2), Result).
+
+	test(xsd_datatypes_decimal_subtract_3_01, deterministic(Result == decimal(-25, 2))) :-
+		xsd::decimal_subtract(decimal(1, 0), decimal(125, 2), Result).
+
+	test(xsd_datatypes_decimal_multiply_3_01, deterministic(Result == decimal(-375, 2))) :-
+		xsd::decimal_multiply(decimal(-15, 1), decimal(25, 1), Result).
+
+	test(xsd_datatypes_decimal_divide_4_01, deterministic(Result == decimal(333, 3))) :-
+		xsd::decimal_divide(decimal(1, 0), decimal(3, 0), 3, Result).
+
+	test(xsd_datatypes_decimal_divide_4_02, deterministic(Result == decimal(12, 1))) :-
+		xsd::decimal_divide(decimal(125, 2), decimal(1, 0), 1, Result).
+
+	test(xsd_datatypes_decimal_divide_4_03, deterministic(Result == decimal(14, 1))) :-
+		xsd::decimal_divide(decimal(135, 2), decimal(1, 0), 1, Result).
+
+	test(xsd_datatypes_decimal_divide_4_04, deterministic(Result == decimal(-14, 1))) :-
+		xsd::decimal_divide(decimal(-135, 2), decimal(1, 0), 1, Result).
+
+	test(xsd_datatypes_decimal_divide_4_05, false) :-
+		xsd::decimal_divide(decimal(1, 0), decimal(0, 0), 2, _).
+
+	test(xsd_datatypes_decimal_divide_4_06, false) :-
+		xsd::decimal_divide(decimal(1, -1), decimal(1, 0), 2, _).
+
+	test(xsd_datatypes_decimal_divide_terminating_precision, deterministic(Result == decimal(5, 1))) :-
+		xsd::decimal_divide(decimal(1, 0), decimal(2, 0), 50, Result).
+
+	test(xsd_datatypes_decimal_divide_repeating_precision, deterministic(Result == decimal(666666666666666667, 18))) :-
+		xsd::decimal_divide(decimal(2, 0), decimal(3, 0), 18, Result).
+
+	test(xsd_datatypes_adjust_datetime_timezone_3_01, deterministic(Result == dateTime(2020, 2, 29, 23, 30, 0, 0))) :-
+		xsd::adjust_datetime_timezone(dateTime(2020, 3, 1, 0, 30, 0, 60), 0, Result).
+
+	test(xsd_datatypes_adjust_datetime_timezone_3_02, deterministic(Result == dateTime(2019, 12, 30, 20, 0, 0, -840))) :-
+		xsd::adjust_datetime_timezone(dateTime(2020, 1, 1, 0, 0, 0, 840), -840, Result).
+
+	test(xsd_datatypes_adjust_datetime_timezone_3_03, deterministic(Result == dateTime(2020, 1, 1, 10, 0, 0, 120))) :-
+		xsd::adjust_datetime_timezone(dateTime(2020, 1, 1, 10, 0, 0, none), 120, Result).
+
+	test(xsd_datatypes_adjust_datetime_timezone_3_04, deterministic(Result == dateTime(2020, 1, 1, 10, 0, 0, none))) :-
+		xsd::adjust_datetime_timezone(dateTime(2020, 1, 1, 10, 0, 0, 120), none, Result).
+
+	test(xsd_datatypes_adjust_datetime_timezone_3_05, false) :-
+		xsd::adjust_datetime_timezone(dateTime(2020, 1, 1, 10, 0, 0, none), 841, _).
+
+	test(xsd_datatypes_adjust_datetime_timezone_3_06, deterministic(Result == dateTime(2020, 3, 1, 3, 30, decimal(5, 1), 840))) :-
+		xsd::adjust_datetime_timezone(dateTime(2020, 2, 28, 23, 30, decimal(5, 1), -840), 840, Result).
+
+	test(xsd_datatypes_adjust_datetime_timezone_3_07, false) :-
+		xsd::adjust_datetime_timezone(dateTime(2021, 2, 29, 0, 0, 0, 0), 0, _).
+
+	test(xsd_datatypes_adjust_datetime_timezone_3_08, false) :-
+		xsd::adjust_datetime_timezone(dateTime(2020, 1, 1, 0, 0, 0, 0), _, _).
+
 	% error tests
 
 	test(xsd_datatypes_valid_3_01, error(instantiation_error)) :-
@@ -574,6 +796,29 @@
 
 	test(xsd_datatypes_float_8_40, deterministic(Value =~= 1.5)) :-
 		xsd::value(float, "1.5", Value).
+
+	test(xsd_datatypes_float_round_above_midpoint_portable, deterministic) :-
+		xsd::value(float, "1.00000005960464477539062500000000001", Value),
+		Value > 1.0.
+
+	test(xsd_datatypes_float_round_midpoint_portable, deterministic) :-
+		xsd::value(float, "1.000000059604644775390625", Value),
+		Value < 1.000000059604644775390625.
+
+	test(xsd_datatypes_float_subnormal_midpoint, deterministic) :-
+		xsd::value(float, "7.00649232162408535461864791644958065640130970938257885878534141944895541342930300743319094181060791015625e-46", Value),
+		Value =< 0.0.
+
+	test(xsd_datatypes_float_subnormal_above_midpoint, deterministic) :-
+		xsd::value(float, "7.006492321624085354618647916449580656401309709382578858785341419448955413429303007433190941810607910156250000000001e-46", Value),
+		Value > 0.0.
+
+	test(xsd_datatypes_float_overflow_midpoint, deterministic(Value == positive_infinity)) :-
+		xsd::value(float, "340282356779733661637539395458142568448", Value).
+
+	test(xsd_datatypes_float_below_overflow_midpoint, deterministic) :-
+		xsd::value(float, "340282356779733661637539395458142568447", Value),
+		float(Value).
 
 	test(xsd_datatypes_float_8_41, deterministic(Value == positive_infinity)) :-
 		xsd::value(float, "3.5e38", Value).
@@ -1343,6 +1588,18 @@
 
 	test(xsd_datatypes_compare_14_30, false) :-
 		xsd::compare(_, duration, "P1M", duration, "P30D").
+
+	test(xsd_datatypes_compare_duration_reference_dates_1, deterministic(Order == (<))) :-
+		xsd::compare(Order, duration, "P1M", duration, "P32D").
+
+	test(xsd_datatypes_compare_duration_reference_dates_2, deterministic(Order == (>))) :-
+		xsd::compare(Order, duration, "P1M", duration, "P27D").
+
+	test(xsd_datatypes_compare_duration_reference_dates_3, deterministic(Order == (>))) :-
+		xsd::compare(Order, duration, "-P1M", duration, "-P32D").
+
+	test(xsd_datatypes_compare_duration_reference_dates_4, false) :-
+		xsd::compare(_, duration, "P1M", duration, "P31D").
 
 	test(xsd_datatypes_compare_14_31, deterministic(Order == (>))) :-
 		xsd::compare(Order, duration, "P1Y", yearMonthDuration, "P11M").

@@ -41,6 +41,12 @@ tests for standard vectors, padding boundaries, and incremental hashing.
 test vectors. These algorithms are also available for HMAC on additional
 bounded-integer backends through the hashes library changes.
 
+* IMPROVED: The `xsd_datatypes` library with subtype checks, numeric type
+promotion, integer and decimal arithmetic, floating-point arithmetic
+including infinities, NaN, and signed zero, and dateTime timezone
+adjustment. Also improved single-precision rounding and XSD duration
+comparison, and expanded the tests for numeric and temporal operations.
+
 * FIXED: The `http_core` library to treat `application/n-triples` and
 `application/rdf+xml` message bodies as text when parsing HTTP messages.
 

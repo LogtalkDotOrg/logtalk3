@@ -53,3 +53,19 @@
 
 	test(xsd_datatypes_bigint_integer_11, deterministic(Canonical == "18446744073709551615")) :-
 		xsd::canonical(unsignedLong, "+18446744073709551615", Canonical).
+
+	test(xsd_datatypes_float_round_even, deterministic) :-
+		xsd::value(float, "16777217", Value),
+		Value > 16777215.0,
+		Value < 16777217.0.
+
+	test(xsd_datatypes_float_round_above_midpoint, deterministic) :-
+		xsd::value(float, "1.00000005960464477539062500000000001", Value),
+		Value > 1.0.
+
+	test(xsd_datatypes_float_round_midpoint, deterministic) :-
+		xsd::value(float, "1.000000059604644775390625", Value),
+		Value < 1.000000059604644775390625.
+
+	test(xsd_datatypes_float_canonical_roundtrip, deterministic(Canonical == "1.0E-1")) :-
+		xsd::canonical(float, "0.1", Canonical).

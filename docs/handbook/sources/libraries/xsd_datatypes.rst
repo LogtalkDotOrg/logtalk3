@@ -57,7 +57,12 @@ Datatypes are identified using either their local names or their IRIs
 The ``datatype/1`` predicate enumerates the supported local names and
 the ``datatype_iri/2`` predicate converts between local names and IRIs.
 The ``base_type/2`` predicate returns the base type as per the XSD type
-derivation hierarchy.
+derivation hierarchy. The ``subtype/2`` predicate tests the reflexive,
+transitive derivation relationship; its second argument also accepts
+``anyAtomicType``. The ``numeric_promotion/3`` predicate returns the
+common numeric type for a pair of supported datatypes.
+``promote_numeric/4`` converts a normalized numeric value to a permitted
+wider numeric type.
 
 - Strings: ``string``, ``normalizedString``, ``token``, ``language``,
   and ``anyURI``
@@ -213,6 +218,54 @@ lexical form of its value:
 The ``lexical/3`` predicate only accepts normalized values (i.e. the
 values returned by ``value/3``) and fails otherwise.
 
+Decimal arithmetic
+~~~~~~~~~~~~~~~~~~
+
+The ``decimal_add/3``, ``decimal_subtract/3``, and
+``decimal_multiply/3`` predicates operate on
+``decimal(Unscaled, Scale)`` values and return normalized values.
+``decimal_divide/4`` takes the number of fractional digits and rounds
+half to even. It fails for a zero divisor or invalid arguments.
+Arithmetic is subject to the backend integer range.
+
+Numeric arithmetic
+~~~~~~~~~~~~~~~~~~
+
+``numeric_negate/4``, ``numeric_add/6``, ``numeric_subtract/6``,
+``numeric_multiply/6``, and ``numeric_divide/7`` operate on normalized
+typed numeric values. Binary operations promote their operands to a
+common type; division of two integers returns a decimal. For decimal
+division, the caller specifies the number of fractional digits and the
+result is rounded half to even. Integer or decimal division by zero
+fails.
+
+Float and double operations use IEEE special values: ``nan``,
+``positive_infinity``, ``negative_infinity``, and ``negative_zero``.
+Finite results of float operations are rounded to single precision. For
+example:
+
+::
+
+   | ?- xsd_datatypes(atom)::numeric_add(byte, 3, decimal, decimal(15, 1), Type, Result).
+   Type = decimal,
+   Result = decimal(45, 1).
+
+   | ?- xsd_datatypes(atom)::numeric_divide(double, 1.0, double, negative_zero, 18, Type, Result).
+   Type = double,
+   Result = negative_infinity.
+
+These operations return values and do not implement SPARQL's RDF term or
+expression error handling. Integer and decimal computations remain
+subject to the backend integer range.
+
+Adjusting a dateTime timezone
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``adjust_datetime_timezone/3`` adjusts a normalized ``dateTime`` value
+to an offset in minutes, including date rollovers. The offset ``none``
+removes the timezone without changing the local fields. When the input
+has no timezone, an offset is attached without changing those fields.
+
 Comparing values
 ~~~~~~~~~~~~~~~~
 
@@ -236,7 +289,7 @@ of the datatype, for datatypes with different (incomparable) value
 spaces, and for values that cannot be compared: the ``nan`` value, date
 and time values with and without timezone whose order depends on the
 unspecified timezone (using the XSD 1.1 14-hour rule), and ``duration``
-values whose months and seconds are ordered differently:
+values whose order differs across the four XSD reference dates:
 
 ::
 
@@ -301,22 +354,17 @@ Notes
 Limitations
 -----------
 
-- Only the lexical space, the lexical-to-value mapping, the canonical
-  mapping, and the value comparison predicates (``compare/5`` and
-  ``equal/4``) are implemented. There is no arithmetic, no timezone
-  normalization of values, and no type promotion or subtype tests of
-  values. The comparison predicates compare the values of datatypes with
-  comparable value spaces only (e.g., ``date`` and ``dateTime`` values
-  are incomparable), compare floating-point numbers with decimals by
-  promoting the decimals to floating-point numbers, and approximate the
-  partial order of ``duration`` values by comparing the months and the
-  seconds separately (see below).
+- The library provides numeric arithmetic, numeric promotion, and
+  dateTime timezone adjustment, but does not provide timezone adjustment
+  for the other temporal datatypes. The comparison predicates compare
+  the values of datatypes with comparable value spaces only (e.g.,
+  ``date`` and ``dateTime`` values are incomparable), compare
+  floating-point numbers with decimals by promoting the decimals to
+  floating-point numbers, and use the XSD partial order for ``duration``
+  values.
 - Lexical forms that are not in the lexical space are reported by
   failing and not by exceptions that tell where or why the lexical form
   is invalid.
-- The ``float`` datatype values are not rounded to single precision:
-  only values out of the single precision range are mapped to infinity
-  or zero.
 - Support for integers and decimals with a large number of digits
   requires a backend with unbounded integers. On backends with bounded
   integers, the ``long`` and ``unsignedLong`` datatypes, and any lexical

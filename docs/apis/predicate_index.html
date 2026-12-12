@@ -130,6 +130,7 @@
 <li><a class="reference internal" href="#adjacent-3"><code class="docutils literal notranslate"><span class="pre">adjacent/3</span></code></a></li>
 <li><a class="reference internal" href="#adjacent-bits-4"><code class="docutils literal notranslate"><span class="pre">adjacent_bits/4</span></code></a></li>
 <li><a class="reference internal" href="#adjacent-int-4"><code class="docutils literal notranslate"><span class="pre">adjacent_int/4</span></code></a></li>
+<li><a class="reference internal" href="#adjust-datetime-timezone-3"><code class="docutils literal notranslate"><span class="pre">adjust_datetime_timezone/3</span></code></a></li>
 <li><a class="reference internal" href="#after-2"><code class="docutils literal notranslate"><span class="pre">after/2</span></code></a></li>
 <li><a class="reference internal" href="#after-3"><code class="docutils literal notranslate"><span class="pre">after/3</span></code></a></li>
 <li><a class="reference internal" href="#aggregate-resources-2"><code class="docutils literal notranslate"><span class="pre">aggregate_resources/2</span></code></a></li>
@@ -695,6 +696,10 @@
 <li><a class="reference internal" href="#decide-1"><code class="docutils literal notranslate"><span class="pre">decide/1</span></code></a></li>
 <li><a class="reference internal" href="#decide-2"><code class="docutils literal notranslate"><span class="pre">decide/2</span></code></a></li>
 <li><a class="reference internal" href="#decide-3"><code class="docutils literal notranslate"><span class="pre">decide/3</span></code></a></li>
+<li><a class="reference internal" href="#decimal-add-3"><code class="docutils literal notranslate"><span class="pre">decimal_add/3</span></code></a></li>
+<li><a class="reference internal" href="#decimal-divide-4"><code class="docutils literal notranslate"><span class="pre">decimal_divide/4</span></code></a></li>
+<li><a class="reference internal" href="#decimal-multiply-3"><code class="docutils literal notranslate"><span class="pre">decimal_multiply/3</span></code></a></li>
+<li><a class="reference internal" href="#decimal-subtract-3"><code class="docutils literal notranslate"><span class="pre">decimal_subtract/3</span></code></a></li>
 <li><a class="reference internal" href="#decode-2"><code class="docutils literal notranslate"><span class="pre">decode/2</span></code></a></li>
 <li><a class="reference internal" href="#decode-3"><code class="docutils literal notranslate"><span class="pre">decode/3</span></code></a></li>
 <li><a class="reference internal" href="#decode-5"><code class="docutils literal notranslate"><span class="pre">decode/5</span></code></a></li>
@@ -2217,6 +2222,12 @@
 <li><a class="reference internal" href="#number-string-2"><code class="docutils literal notranslate"><span class="pre">number_string/2</span></code></a></li>
 <li><a class="reference internal" href="#numbervars-1"><code class="docutils literal notranslate"><span class="pre">numbervars/1</span></code></a></li>
 <li><a class="reference internal" href="#numbervars-3"><code class="docutils literal notranslate"><span class="pre">numbervars/3</span></code></a></li>
+<li><a class="reference internal" href="#numeric-add-6"><code class="docutils literal notranslate"><span class="pre">numeric_add/6</span></code></a></li>
+<li><a class="reference internal" href="#numeric-divide-7"><code class="docutils literal notranslate"><span class="pre">numeric_divide/7</span></code></a></li>
+<li><a class="reference internal" href="#numeric-multiply-6"><code class="docutils literal notranslate"><span class="pre">numeric_multiply/6</span></code></a></li>
+<li><a class="reference internal" href="#numeric-negate-4"><code class="docutils literal notranslate"><span class="pre">numeric_negate/4</span></code></a></li>
+<li><a class="reference internal" href="#numeric-promotion-3"><code class="docutils literal notranslate"><span class="pre">numeric_promotion/3</span></code></a></li>
+<li><a class="reference internal" href="#numeric-subtract-6"><code class="docutils literal notranslate"><span class="pre">numeric_subtract/6</span></code></a></li>
 <li><a class="reference internal" href="#nysiis-2"><code class="docutils literal notranslate"><span class="pre">nysiis/2</span></code></a></li>
 <li><a class="reference internal" href="#nysiis-match-2"><code class="docutils literal notranslate"><span class="pre">nysiis_match/2</span></code></a></li>
 <li><a class="reference internal" href="#object-keys-2"><code class="docutils literal notranslate"><span class="pre">object_keys/2</span></code></a></li>
@@ -2565,6 +2576,7 @@
 <li><a class="reference internal" href="#program-3"><code class="docutils literal notranslate"><span class="pre">program/3</span></code></a></li>
 <li><a class="reference internal" href="#program-to-clauses-2"><code class="docutils literal notranslate"><span class="pre">program_to_clauses/2</span></code></a></li>
 <li><a class="reference internal" href="#progress-5"><code class="docutils literal notranslate"><span class="pre">progress/5</span></code></a></li>
+<li><a class="reference internal" href="#promote-numeric-4"><code class="docutils literal notranslate"><span class="pre">promote_numeric/4</span></code></a></li>
 <li><a class="reference internal" href="#prompt-2"><code class="docutils literal notranslate"><span class="pre">prompt/2</span></code></a></li>
 <li><a class="reference internal" href="#prompt-get-3"><code class="docutils literal notranslate"><span class="pre">prompt_get/3</span></code></a></li>
 <li><a class="reference internal" href="#prompt-get-round-4"><code class="docutils literal notranslate"><span class="pre">prompt_get_round/4</span></code></a></li>
@@ -3281,6 +3293,7 @@
 <li><a class="reference internal" href="#subtract-duration-3"><code class="docutils literal notranslate"><span class="pre">subtract_duration/3</span></code></a></li>
 <li><a class="reference internal" href="#subtract-matrices-3"><code class="docutils literal notranslate"><span class="pre">subtract_matrices/3</span></code></a></li>
 <li><a class="reference internal" href="#subtract-vectors-3"><code class="docutils literal notranslate"><span class="pre">subtract_vectors/3</span></code></a></li>
+<li><a class="reference internal" href="#subtype-2"><code class="docutils literal notranslate"><span class="pre">subtype/2</span></code></a></li>
 <li><a class="reference internal" href="#succ-2"><code class="docutils literal notranslate"><span class="pre">succ/2</span></code></a></li>
 <li><a class="reference internal" href="#sufficient-2"><code class="docutils literal notranslate"><span class="pre">sufficient/2</span></code></a></li>
 <li><a class="reference internal" href="#suffix-2"><code class="docutils literal notranslate"><span class="pre">suffix/2</span></code></a></li>
@@ -4166,6 +4179,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">adjacent_int/4</span></code><a class="headerlink" href="#adjacent-int-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="geohash_protocol_0.html#geohash-protocol-0-adjacent-int-4"><span class="std std-ref">geohash_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="adjust-datetime-timezone-3">
+<h2><code class="docutils literal notranslate"><span class="pre">adjust_datetime_timezone/3</span></code><a class="headerlink" href="#adjust-datetime-timezone-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-adjust-datetime-timezone-3"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="after-2">
@@ -7691,6 +7710,30 @@
 <h2><code class="docutils literal notranslate"><span class="pre">decide/3</span></code><a class="headerlink" href="#decide-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="decision_rule_protocol_0.html#decision-rule-protocol-0-decide-3"><span class="std std-ref">decision_rule_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="decimal-add-3">
+<h2><code class="docutils literal notranslate"><span class="pre">decimal_add/3</span></code><a class="headerlink" href="#decimal-add-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-decimal-add-3"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="decimal-divide-4">
+<h2><code class="docutils literal notranslate"><span class="pre">decimal_divide/4</span></code><a class="headerlink" href="#decimal-divide-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-decimal-divide-4"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="decimal-multiply-3">
+<h2><code class="docutils literal notranslate"><span class="pre">decimal_multiply/3</span></code><a class="headerlink" href="#decimal-multiply-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-decimal-multiply-3"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="decimal-subtract-3">
+<h2><code class="docutils literal notranslate"><span class="pre">decimal_subtract/3</span></code><a class="headerlink" href="#decimal-subtract-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-decimal-subtract-3"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="decode-2">
@@ -17330,6 +17373,42 @@
 <li><p><a class="reference internal" href="termp_0.html#termp-0-numbervars-3"><span class="std std-ref">termp</span></a></p></li>
 </ul>
 </section>
+<section id="numeric-add-6">
+<h2><code class="docutils literal notranslate"><span class="pre">numeric_add/6</span></code><a class="headerlink" href="#numeric-add-6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-numeric-add-6"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="numeric-divide-7">
+<h2><code class="docutils literal notranslate"><span class="pre">numeric_divide/7</span></code><a class="headerlink" href="#numeric-divide-7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-numeric-divide-7"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="numeric-multiply-6">
+<h2><code class="docutils literal notranslate"><span class="pre">numeric_multiply/6</span></code><a class="headerlink" href="#numeric-multiply-6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-numeric-multiply-6"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="numeric-negate-4">
+<h2><code class="docutils literal notranslate"><span class="pre">numeric_negate/4</span></code><a class="headerlink" href="#numeric-negate-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-numeric-negate-4"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="numeric-promotion-3">
+<h2><code class="docutils literal notranslate"><span class="pre">numeric_promotion/3</span></code><a class="headerlink" href="#numeric-promotion-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-numeric-promotion-3"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="numeric-subtract-6">
+<h2><code class="docutils literal notranslate"><span class="pre">numeric_subtract/6</span></code><a class="headerlink" href="#numeric-subtract-6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-numeric-subtract-6"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
+</ul>
+</section>
 <section id="nysiis-2">
 <h2><code class="docutils literal notranslate"><span class="pre">nysiis/2</span></code><a class="headerlink" href="#nysiis-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -19594,6 +19673,12 @@
 <li><p><a class="reference internal" href="particle_swarm_optimization_protocol_0.html#particle-swarm-optimization-protocol-0-progress-5"><span class="std std-ref">particle_swarm_optimization_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="simulated_annealing_protocol_0.html#simulated-annealing-protocol-0-progress-5"><span class="std std-ref">simulated_annealing_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="tabu_search_problem_protocol_0.html#tabu-search-problem-protocol-0-progress-5"><span class="std std-ref">tabu_search_problem_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="promote-numeric-4">
+<h2><code class="docutils literal notranslate"><span class="pre">promote_numeric/4</span></code><a class="headerlink" href="#promote-numeric-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-promote-numeric-4"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="prompt-2">
@@ -24165,6 +24250,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">subtract_vectors/3</span></code><a class="headerlink" href="#subtract-vectors-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="linear_algebra_protocol_0.html#linear-algebra-protocol-0-subtract-vectors-3"><span class="std std-ref">linear_algebra_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="subtype-2">
+<h2><code class="docutils literal notranslate"><span class="pre">subtype/2</span></code><a class="headerlink" href="#subtype-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1-subtype-2"><span class="std std-ref">xsd_datatypes(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="succ-2">

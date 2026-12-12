@@ -22,10 +22,10 @@
 :- object(xsd_datatypes(_Representation_)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
-		comment is 'XML Schema Definition Language (XSD) 1.1 Part 2 datatypes lexical validation, lexical-to-value mapping, and canonical mapping for the datatypes most commonly used with RDF: strings, XML names, booleans, decimals, integers, floating-point numbers, durations, dates and times, binary data, and URIs.',
+		date is 2026-12-12,
+		comment is 'XML Schema Definition Language (XSD) 1.1 Part 2 datatypes commonly used with RDF, including lexical and value mappings, comparison, numeric promotion, decimal arithmetic, and dateTime timezone adjustment.',
 		parameters is [
 			'Representation' - 'Lexical forms representation. Valid values are ``atom``, ``codes``, and ``chars``. The representation does not affect the datatype names (always atoms) nor the values (except for string-based datatypes, whose values are text using the same representation).'
 		],
@@ -47,7 +47,7 @@
 	]).
 
 	:- public(base_type/2).
-	:- mode(base_type(+atom, -atom), zero_or_one).
+	:- mode(base_type(+atom, -atom), zero_or_one_or_error).
 	:- info(base_type/2, [
 		comment is 'Returns the name of the base type of a supported datatype as per the XSD type derivation hierarchy. Primitive datatypes have ``anyAtomicType`` as their base type. The datatype can be given using its local name or its IRI.',
 		argnames is ['Datatype', 'BaseType'],
@@ -58,7 +58,7 @@
 	]).
 
 	:- public(valid/2).
-	:- mode(valid(+atom, ++text), zero_or_one).
+	:- mode(valid(+atom, ++text), zero_or_one_or_error).
 	:- info(valid/2, [
 		comment is 'True iff the lexical form is in the lexical space of the datatype. The lexical form is not whitespace-normalized: leading and trailing whitespace is only accepted by the string datatypes (the ``normalizedString`` and ``token`` datatypes do not accept tabs, line feeds, and carriage returns). The datatype can be given using its local name or its IRI.',
 		argnames is ['Datatype', 'Lexical'],
@@ -68,8 +68,99 @@
 		]
 	]).
 
+	:- public(subtype/2).
+	:- mode(subtype(+atom, +atom), zero_or_one).
+	:- info(subtype/2, [
+		comment is 'True when the first supported datatype is the same as, or derived from, the second datatype. The second datatype may also be ``anyAtomicType``. Datatypes may be given by local name or IRI.',
+		argnames is ['Datatype', 'Supertype']
+	]).
+
+	:- public(numeric_promotion/3).
+	:- mode(numeric_promotion(+atom, +atom, -atom), zero_or_one).
+	:- info(numeric_promotion/3, [
+		comment is 'Returns the common primitive numeric datatype for XPath and SPARQL arithmetic promotion: ``integer``, ``decimal``, ``float``, or ``double``. Fails if either supported datatype is not numeric. Datatypes may be given by local name or IRI.',
+		argnames is ['Datatype1', 'Datatype2', 'PromotedDatatype']
+	]).
+
+	:- public(promote_numeric/4).
+	:- mode(promote_numeric(+atom, @term, +atom, -term), zero_or_one).
+	:- info(promote_numeric/4, [
+		comment is 'Promotes a normalized numeric value to the specified numeric datatype. Only the identity conversion and promotions from integer to decimal, float, or double, from decimal to float or double, and from float to double are supported. Fails if the value or conversion is invalid.',
+		argnames is ['Datatype', 'Value', 'TargetDatatype', 'PromotedValue']
+	]).
+
+	:- public(numeric_negate/4).
+	:- mode(numeric_negate(+atom, @term, -atom, -term), zero_or_one).
+	:- info(numeric_negate/4, [
+		comment is 'Negates a normalized numeric value. Integer subtypes yield an integer result; signed zero, infinities, and NaN are preserved according to IEEE 754.',
+		argnames is ['Datatype', 'Value', 'ResultDatatype', 'Result']
+	]).
+
+	:- public(numeric_add/6).
+	:- mode(numeric_add(+atom, @term, +atom, @term, -atom, -term), zero_or_one).
+	:- info(numeric_add/6, [
+		comment is 'Adds normalized numeric values after numeric promotion.',
+		argnames is ['Datatype1', 'Value1', 'Datatype2', 'Value2', 'ResultDatatype', 'Result']
+	]).
+
+	:- public(numeric_subtract/6).
+	:- mode(numeric_subtract(+atom, @term, +atom, @term, -atom, -term), zero_or_one).
+	:- info(numeric_subtract/6, [
+		comment is 'Subtracts normalized numeric values after numeric promotion.',
+		argnames is ['Datatype1', 'Value1', 'Datatype2', 'Value2', 'ResultDatatype', 'Result']
+	]).
+
+	:- public(numeric_multiply/6).
+	:- mode(numeric_multiply(+atom, @term, +atom, @term, -atom, -term), zero_or_one).
+	:- info(numeric_multiply/6, [
+		comment is 'Multiplies normalized numeric values after numeric promotion.',
+		argnames is ['Datatype1', 'Value1', 'Datatype2', 'Value2', 'ResultDatatype', 'Result']
+	]).
+
+	:- public(numeric_divide/7).
+	:- mode(numeric_divide(+atom, @term, +atom, @term, +integer, -atom, -term), zero_or_one).
+	:- info(numeric_divide/7, [
+		comment is 'Divides normalized numeric values after promotion. Integer division returns decimal. FractionalDigits specifies the decimal result scale and round-half-to-even; it does not affect float or double results. Decimal and integer division by zero fails.',
+		argnames is ['Datatype1', 'Value1', 'Datatype2', 'Value2', 'FractionalDigits', 'ResultDatatype', 'Result']
+	]).
+
+	:- public(decimal_add/3).
+	:- mode(decimal_add(+compound, +compound, -compound), zero_or_one).
+	:- info(decimal_add/3, [
+		comment is 'Adds two decimal(Unscaled, Scale) values and returns a normalized decimal value.',
+		argnames is ['Decimal1', 'Decimal2', 'Result']
+	]).
+
+	:- public(decimal_subtract/3).
+	:- mode(decimal_subtract(+compound, +compound, -compound), zero_or_one).
+	:- info(decimal_subtract/3, [
+		comment is 'Subtracts the second decimal(Unscaled, Scale) value from the first and returns a normalized decimal value.',
+		argnames is ['Decimal1', 'Decimal2', 'Result']
+	]).
+
+	:- public(decimal_multiply/3).
+	:- mode(decimal_multiply(+compound, +compound, -compound), zero_or_one).
+	:- info(decimal_multiply/3, [
+		comment is 'Multiplies two decimal(Unscaled, Scale) values and returns a normalized decimal value.',
+		argnames is ['Decimal1', 'Decimal2', 'Result']
+	]).
+
+	:- public(decimal_divide/4).
+	:- mode(decimal_divide(+compound, +compound, +integer, -compound), zero_or_one).
+	:- info(decimal_divide/4, [
+		comment is 'Divides two decimal(Unscaled, Scale) values, rounding to the specified number of fractional digits using round-half-to-even. Fails for a zero divisor or invalid arguments.',
+		argnames is ['Decimal1', 'Decimal2', 'FractionalDigits', 'Result']
+	]).
+
+	:- public(adjust_datetime_timezone/3).
+	:- mode(adjust_datetime_timezone(+compound, +term, -compound), zero_or_one).
+	:- info(adjust_datetime_timezone/3, [
+		comment is 'Changes the timezone of a normalized dateTime value. Timezones are offsets in minutes from -840 to 840, or ``none``. Removing a timezone preserves local fields; adding one to a value without a timezone attaches it without changing the fields.',
+		argnames is ['DateTime', 'Timezone', 'AdjustedDateTime']
+	]).
+
 	:- public(value/3).
-	:- mode(value(+atom, ++text, -term), zero_or_one).
+	:- mode(value(+atom, ++text, -term), zero_or_one_or_error).
 	:- info(value/3, [
 		comment is 'Maps a lexical form to its value in the value space of the datatype. Fails if the lexical form is not in the lexical space of the datatype. The value representation depends on the datatype: ``true`` or ``false`` for ``boolean``; text for the string-based datatypes and ``anyURI``; integers for the integer datatypes; ``decimal(Unscaled, Scale)`` for ``decimal`` (with the scale normalized to have no trailing zeros); floats or the atoms ``positive_infinity``, ``negative_infinity``, ``negative_zero`` and ``nan`` for ``float`` and ``double``; ``duration(Months, Seconds)`` for ``duration``, ``yearMonthDuration``, and ``dayTimeDuration``; ``dateTime(Year, Month, Day, Hour, Minute, Second, Timezone)``, ``date(Year, Month, Day, Timezone)``, ``time(Hour, Minute, Second, Timezone)``, ``g_year_month(Year, Month, Timezone)``, ``g_year(Year, Timezone)``, ``g_month_day(Month, Day, Timezone)``, ``g_month(Month, Timezone)``, and ``g_day(Day, Timezone)`` for the date and time datatypes (with ``dateTimeStamp`` using ``dateTime`` values); and lists of octets for ``hexBinary`` and ``base64Binary``. Seconds are integers or ``decimal(Unscaled, Scale)`` terms (when with a fractional part). Timezones are ``none`` or an offset in minutes. The 24:00:00 end-of-day time is mapped to the next day. The datatype can be given using its local name or its IRI.',
 		argnames is ['Datatype', 'Lexical', 'Value'],
@@ -80,7 +171,7 @@
 	]).
 
 	:- public(lexical/3).
-	:- mode(lexical(+atom, @term, -text), zero_or_one).
+	:- mode(lexical(+atom, @term, -text), zero_or_one_or_error).
 	:- info(lexical/3, [
 		comment is 'Maps a value of the datatype (see the ``value/3`` predicate) to its canonical lexical form. Fails if the argument is not a normalized value of the datatype.',
 		argnames is ['Datatype', 'Value', 'Lexical'],
@@ -91,29 +182,31 @@
 	]).
 
 	:- public(compare/5).
-	:- mode(compare(?atom, +atom, ++text, +atom, ++text), zero_or_one).
+	:- mode(compare(?atom, +atom, ++text, +atom, ++text), zero_or_one_or_error).
 	:- info(compare/5, [
-		comment is 'Compares the values of two lexical forms in the value space. Fails if any of the lexical forms is not in the lexical space of its datatype, if the datatypes have incomparable value spaces, or if the values are incomparable (the ``nan`` value; date and time values with and without timezone whose order is indeterminate as per the XSD 1.1 rules, i.e. when the order depends on the unspecified timezone offset, which can be at most 14 hours; and ``duration`` values with different order of their month and second components). The comparable value spaces are: the numeric datatypes (integers and decimals are compared exactly; when comparing with ``float`` or ``double`` values, both values are promoted to floating-point numbers; the infinities are the smallest and largest values and negative zero equals zero); the string datatypes (``string``, ``normalizedString``, ``token``, ``language``, ``Name``, ``NCName``, ``NMTOKEN``, ``ID``, ``IDREF``, and ``ENTITY``) and ``anyURI`` (compared using the code point order, which is not defined by XSD); ``boolean`` (``false`` is smaller than ``true``, which is not defined by XSD); ``hexBinary`` and ``base64Binary`` (compared by lexicographic order of their octets, which is not defined by XSD); the duration datatypes (``duration``, ``yearMonthDuration``, and ``dayTimeDuration``, which are partially ordered: the order is determined only when the order of the months and of the seconds is the same); and the date and time datatypes (``dateTime`` and ``dateTimeStamp``, ``date``, ``time``, ``gYearMonth``, ``gYear``, ``gMonthDay``, ``gDay``, and ``gMonth``; values of different datatypes, except ``dateTime`` and ``dateTimeStamp``, are incomparable). The datatypes can be given using their local names or their IRIs.',
+		comment is 'Compares the values of two lexical forms in the value space. Fails if any of the lexical forms is not in the lexical space of its datatype, if the datatypes have incomparable value spaces, or if the values are incomparable (the ``nan`` value; date and time values with and without timezone whose order is indeterminate as per the XSD 1.1 rules, i.e. when the order depends on the unspecified timezone offset, which can be at most 14 hours; and ``duration`` values whose order differs across the four XSD reference dates). The comparable value spaces are: the numeric datatypes (integers and decimals are compared exactly; when comparing with ``float`` or ``double`` values, both values are promoted to floating-point numbers; the infinities are the smallest and largest values and negative zero equals zero); the string datatypes (``string``, ``normalizedString``, ``token``, ``language``, ``Name``, ``NCName``, ``NMTOKEN``, ``ID``, ``IDREF``, and ``ENTITY``) and ``anyURI`` (compared using the code point order, which is not defined by XSD); ``boolean`` (``false`` is smaller than ``true``, which is not defined by XSD); ``hexBinary`` and ``base64Binary`` (compared by lexicographic order of their octets, which is not defined by XSD); the duration datatypes (``duration``, ``yearMonthDuration``, and ``dayTimeDuration``, which are partially ordered using the four XSD reference dates); and the date and time datatypes (``dateTime`` and ``dateTimeStamp``, ``date``, ``time``, ``gYearMonth``, ``gYear``, ``gMonthDay``, ``gDay``, and ``gMonth``; values of different datatypes, except ``dateTime`` and ``dateTimeStamp``, are incomparable). The datatypes can be given using their local names or their IRIs.',
 		argnames is ['Order', 'Datatype1', 'Lexical1', 'Datatype2', 'Lexical2'],
 		exceptions is [
 			'``Datatype1`` or ``Datatype2`` is a variable' - instantiation_error,
-			'``Datatype1`` or ``Datatype2`` is not a supported datatype' - domain_error(xsd_datatype, 'Datatype')
+			'``Datatype1`` is not a supported datatype' - domain_error(xsd_datatype, 'Datatype1'),
+			'``Datatype2`` is not a supported datatype' - domain_error(xsd_datatype, 'Datatype2')
 		]
 	]).
 
 	:- public(equal/4).
-	:- mode(equal(+atom, ++text, +atom, ++text), zero_or_one).
+	:- mode(equal(+atom, ++text, +atom, ++text), zero_or_one_or_error).
 	:- info(equal/4, [
 		comment is 'True iff the values of two lexical forms are equal in the value space. Values are equal when the ``compare/5`` predicate would return ``=`` with the exception of the ``nan`` value, which is equal to itself (as it is a single value). Lexical forms that are not in the lexical space of their datatype, and values of datatypes with different value spaces, are never equal.',
 		argnames is ['Datatype1', 'Lexical1', 'Datatype2', 'Lexical2'],
 		exceptions is [
 			'``Datatype1`` or ``Datatype2`` is a variable' - instantiation_error,
-			'``Datatype1`` or ``Datatype2`` is not a supported datatype' - domain_error(xsd_datatype, 'Datatype')
+			'``Datatype1`` is not a supported datatype' - domain_error(xsd_datatype, 'Datatype1'),
+			'``Datatype2`` is not a supported datatype' - domain_error(xsd_datatype, 'Datatype2')
 		]
 	]).
 
 	:- public(canonical/3).
-	:- mode(canonical(+atom, ++text, -text), zero_or_one).
+	:- mode(canonical(+atom, ++text, -text), zero_or_one_or_error).
 	:- info(canonical/3, [
 		comment is 'Maps a lexical form to the canonical lexical form of the corresponding value. Fails if the lexical form is not in the lexical space of the datatype.',
 		argnames is ['Datatype', 'Lexical', 'Canonical'],
@@ -124,7 +217,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, memberchk/2, reverse/2
+		append/3, length/2, member/2, memberchk/2, reverse/2
 	]).
 
 	% public predicates
@@ -188,6 +281,358 @@
 		datatype_name(Datatype, Name),
 		base_type_(Name, BaseType),
 		!.
+
+	subtype(Datatype, Supertype) :-
+		datatype_name(Datatype, Name),
+		supertype_name(Supertype, SupertypeName),
+		subtype_name(Name, SupertypeName),
+		!.
+
+	supertype_name(Supertype, anyAtomicType) :-
+		nonvar(Supertype),
+		(	Supertype == anyAtomicType
+		;	Supertype == 'http://www.w3.org/2001/XMLSchema#anyAtomicType'
+		),
+		!.
+	supertype_name(Supertype, Name) :-
+		datatype_name(Supertype, Name).
+
+	subtype_name(Name, Name).
+	subtype_name(Name, Supertype) :-
+		base_type_(Name, BaseType),
+		BaseType \== anyAtomicType,
+		subtype_name(BaseType, Supertype).
+	subtype_name(Name, anyAtomicType) :-
+		base_type_(Name, _).
+
+	numeric_promotion(Datatype1, Datatype2, PromotedDatatype) :-
+		datatype_name(Datatype1, Name1),
+		datatype_name(Datatype2, Name2),
+		numeric_rank(Name1, Rank1),
+		numeric_rank(Name2, Rank2),
+		Rank is max(Rank1, Rank2),
+		numeric_rank(PromotedDatatype, Rank),
+		!.
+
+	numeric_rank(integer, 0).
+	numeric_rank(decimal, 1).
+	numeric_rank(float, 2).
+	numeric_rank(double, 3).
+	numeric_rank(Name, 0) :-
+		Name \== integer,
+		integer_bounds(Name, _, _).
+
+	promote_numeric(Datatype, Value, TargetDatatype, PromotedValue) :-
+		datatype_name(Datatype, Name),
+		datatype_name(TargetDatatype, TargetName),
+		numeric_rank(Name, SourceRank),
+		numeric_rank(TargetName, TargetRank),
+		TargetRank >= SourceRank,
+		(	TargetRank =:= 0 ->
+			(TargetName == integer; TargetName == Name)
+		;	true
+		),
+		lexical(Name, Value, _),
+		promote_numeric_value(SourceRank, TargetRank, Value, PromotedValue),
+		!.
+
+	promote_numeric_value(Rank, Rank, Value, Value) :-
+		!.
+	promote_numeric_value(0, 1, Integer, decimal(Integer, 0)) :-
+		!.
+	promote_numeric_value(SourceRank, TargetRank, Value, PromotedValue) :-
+		SourceRank =< 1,
+		TargetRank >= 2,
+		!,
+		(	SourceRank =:= 0 ->
+			number_codes(Value, Codes)
+		;	decimal_codes(Value, Codes)
+		),
+		(	TargetRank =:= 2 ->
+			Kind = float
+		;	Kind = double
+		),
+		phrase(float_lexical(Kind, PromotedValue), Codes).
+	promote_numeric_value(2, 3, Value, Value).
+
+	numeric_negate(Datatype, Value, ResultDatatype, Result) :-
+		numeric_promotion(Datatype, Datatype, ResultDatatype),
+		promote_numeric(Datatype, Value, ResultDatatype, Promoted),
+		numeric_negated(ResultDatatype, Promoted, Result),
+		!.
+
+	numeric_negated(integer, Value, Result) :-
+		Result is -Value.
+	numeric_negated(decimal, decimal(Unscaled, Scale), decimal(Result, Scale)) :-
+		Result is -Unscaled.
+	numeric_negated(float, Value, Result) :-
+		floating_negated(Value, Result).
+	numeric_negated(double, Value, Result) :-
+		floating_negated(Value, Result).
+
+	floating_negated(nan, nan) :-
+		!.
+	floating_negated(positive_infinity, negative_infinity) :-
+		!.
+	floating_negated(negative_infinity, positive_infinity) :-
+		!.
+	floating_negated(negative_zero, 0.0) :-
+		!.
+	floating_negated(Value, negative_zero) :-
+		floating_zero(Value),
+		!.
+	floating_negated(Value, Result) :-
+		Result is -Value.
+
+	numeric_add(Datatype1, Value1, Datatype2, Value2, ResultDatatype, Result) :-
+		numeric_binary(add, Datatype1, Value1, Datatype2, Value2, 0, ResultDatatype, Result).
+
+	numeric_subtract(Datatype1, Value1, Datatype2, Value2, ResultDatatype, Result) :-
+		numeric_binary(subtract, Datatype1, Value1, Datatype2, Value2, 0, ResultDatatype, Result).
+
+	numeric_multiply(Datatype1, Value1, Datatype2, Value2, ResultDatatype, Result) :-
+		numeric_binary(multiply, Datatype1, Value1, Datatype2, Value2, 0, ResultDatatype, Result).
+
+	numeric_divide(Datatype1, Value1, Datatype2, Value2, FractionalDigits, ResultDatatype, Result) :-
+		integer(FractionalDigits),
+		FractionalDigits >= 0,
+		numeric_binary(divide, Datatype1, Value1, Datatype2, Value2, FractionalDigits, ResultDatatype, Result).
+
+	numeric_binary(Operation, Datatype1, Value1, Datatype2, Value2, FractionalDigits, ResultDatatype, Result) :-
+		numeric_promotion(Datatype1, Datatype2, CommonDatatype),
+		(	Operation == divide, CommonDatatype == integer ->
+			ResultDatatype = decimal
+		;	ResultDatatype = CommonDatatype
+		),
+		promote_numeric(Datatype1, Value1, ResultDatatype, Promoted1),
+		promote_numeric(Datatype2, Value2, ResultDatatype, Promoted2),
+		numeric_binary_values(Operation, ResultDatatype, Promoted1, Promoted2, FractionalDigits, Result),
+		!.
+
+	numeric_binary_values(add, integer, Value1, Value2, _, Result) :-
+		Result is Value1 + Value2.
+	numeric_binary_values(subtract, integer, Value1, Value2, _, Result) :-
+		Result is Value1 - Value2.
+	numeric_binary_values(multiply, integer, Value1, Value2, _, Result) :-
+		Result is Value1 * Value2.
+	numeric_binary_values(add, decimal, Value1, Value2, _, Result) :-
+		decimal_add(Value1, Value2, Result).
+	numeric_binary_values(subtract, decimal, Value1, Value2, _, Result) :-
+		decimal_subtract(Value1, Value2, Result).
+	numeric_binary_values(multiply, decimal, Value1, Value2, _, Result) :-
+		decimal_multiply(Value1, Value2, Result).
+	numeric_binary_values(divide, decimal, Value1, Value2, FractionalDigits, Result) :-
+		decimal_divide(Value1, Value2, FractionalDigits, Result).
+	numeric_binary_values(Operation, Type, Value1, Value2, _, Result) :-
+		once((Type == float; Type == double)),
+		floating_binary(Operation, Type, Value1, Value2, Result).
+
+	floating_binary(subtract, Type, Value1, Value2, Result) :-
+		!,
+		floating_negated(Value2, Negated),
+		floating_binary(add, Type, Value1, Negated, Result).
+	floating_binary(Operation, Type, Value1, Value2, Result) :-
+		floating_parts(Value1, Kind1, Sign1, Number1),
+		floating_parts(Value2, Kind2, Sign2, Number2),
+		floating_result(Operation, Type, Kind1, Sign1, Number1, Kind2, Sign2, Number2, Result).
+
+	floating_parts(nan, nan, positive, 0.0) :-
+		!.
+	floating_parts(positive_infinity, infinity, positive, 0.0) :-
+		!.
+	floating_parts(negative_infinity, infinity, negative, 0.0) :-
+		!.
+	floating_parts(negative_zero, zero, negative, 0.0) :-
+		!.
+	floating_parts(Value, zero, positive, Value) :-
+		floating_zero(Value),
+		!.
+	floating_parts(Value, finite, Sign, Value) :-
+		(	Value < 0.0 ->
+			Sign = negative
+		;	Sign = positive
+		).
+
+	floating_zero(Value) :-
+		Value >= 0.0,
+		Value =< 0.0.
+
+	floating_result(_, _, nan, _, _, _, _, _, nan) :-
+		!.
+	floating_result(_, _, _, _, _, nan, _, _, nan) :-
+		!.
+	floating_result(add, _, infinity, Sign1, _, infinity, Sign2, _, Result) :-
+		!,
+		(	Sign1 == Sign2 ->
+			signed_infinity(Sign1, Result)
+		;	Result = nan
+		).
+	floating_result(add, _, infinity, Sign, _, _, _, _, Result) :-
+		!,
+		signed_infinity(Sign, Result).
+	floating_result(add, _, _, _, _, infinity, Sign, _, Result) :-
+		!,
+		signed_infinity(Sign, Result).
+	floating_result(add, _, zero, Sign1, _, zero, Sign2, _, Result) :-
+		!,
+		(	Sign1 == negative, Sign2 == negative ->
+			Result = negative_zero
+		;	Result = 0.0
+		).
+	floating_result(add, Type, _, _, Number1, _, _, Number2, Result) :-
+		!,
+		floating_finite(add, Type, Number1, Number2, positive, Result).
+	floating_result(multiply, _, Kind1, Sign1, _, Kind2, Sign2, _, Result) :-
+		(Kind1 == infinity; Kind2 == infinity),
+		!,
+		(	(Kind1 == zero; Kind2 == zero) ->
+			Result = nan
+		;	product_sign(Sign1, Sign2, Sign),
+			signed_infinity(Sign, Result)
+		).
+	floating_result(multiply, _, Kind1, Sign1, _, Kind2, Sign2, _, Result) :-
+		(Kind1 == zero; Kind2 == zero),
+		!,
+		product_sign(Sign1, Sign2, Sign),
+		signed_zero(Sign, Result).
+	floating_result(multiply, Type, finite, Sign1, Number1, finite, Sign2, Number2, Result) :-
+		!,
+		product_sign(Sign1, Sign2, Sign),
+		floating_finite(multiply, Type, Number1, Number2, Sign, Result).
+	floating_result(divide, _, Kind1, _, _, Kind2, _, _, nan) :-
+		(Kind1 == zero, Kind2 == zero; Kind1 == infinity, Kind2 == infinity),
+		!.
+	floating_result(divide, _, Kind1, Sign1, _, Kind2, Sign2, _, Result) :-
+		(Kind1 == infinity; Kind2 == zero),
+		!,
+		product_sign(Sign1, Sign2, Sign),
+		signed_infinity(Sign, Result).
+	floating_result(divide, _, Kind1, Sign1, _, Kind2, Sign2, _, Result) :-
+		(Kind1 == zero; Kind2 == infinity),
+		!,
+		product_sign(Sign1, Sign2, Sign),
+		signed_zero(Sign, Result).
+	floating_result(divide, Type, finite, Sign1, Number1, finite, Sign2, Number2, Result) :-
+		product_sign(Sign1, Sign2, Sign),
+		floating_finite(divide, Type, Number1, Number2, Sign, Result).
+
+	product_sign(Sign, Sign, positive) :-
+		!.
+	product_sign(_, _, negative).
+
+	signed_infinity(positive, positive_infinity).
+	signed_infinity(negative, negative_infinity).
+
+	signed_zero(positive, 0.0).
+	signed_zero(negative, negative_zero).
+
+	floating_finite(Operation, Type, Number1, Number2, ZeroSign, Result) :-
+		catch(
+			floating_calculate(Operation, Number1, Number2, Calculated),
+			Error,
+			floating_calculation_error(Error, Operation, Number1, Number2, ZeroSign, Calculated)
+		),
+		(	Calculated == positive_infinity ->
+			Result = Calculated
+		;	Calculated == negative_infinity ->
+			Result = Calculated
+		;	Calculated == negative_zero ->
+			Result = Calculated
+		;	float_limits(double, Maximum, _),
+			abs(Calculated) > Maximum ->
+			(	Calculated < 0.0 ->
+				Result = negative_infinity
+			;	Result = positive_infinity
+			)
+		;	floating_zero(Calculated) ->
+			signed_zero(ZeroSign, Result)
+		;	Type == float ->
+			round_backend_single(Calculated, Result)
+		;	Result = Calculated
+		).
+
+	floating_calculate(add, Number1, Number2, Result) :-
+		Result is Number1 + Number2.
+	floating_calculate(multiply, Number1, Number2, Result) :-
+		Result is Number1 * Number2.
+	floating_calculate(divide, Number1, Number2, Result) :-
+		Result is Number1 / Number2.
+
+	floating_calculation_error(error(evaluation_error(float_underflow), _), _, _, _, Sign, Result) :-
+		!,
+		signed_zero(Sign, Result).
+	floating_calculation_error(error(evaluation_error(float_overflow), _), add, Number1, _, _, Result) :-
+		!,
+		(	Number1 < 0.0 ->
+			Result = negative_infinity
+		;	Result = positive_infinity
+		).
+	floating_calculation_error(error(evaluation_error(float_overflow), _), _, _, _, Sign, Result) :-
+		!,
+		signed_infinity(Sign, Result).
+	floating_calculation_error(Error, _, _, _, _, _) :-
+		throw(Error).
+
+	% Convert the backend float to its exact binary rational before rounding to
+	% single precision; its printed decimal form may lie across a midpoint.
+	round_backend_single(Value, Result) :-
+		(	Value < 0.0 ->
+			Negative = true,
+			Magnitude is -Value
+		;	Negative = false,
+			Magnitude = Value
+		),
+		(	Magnitude > 3.5e38 ->
+			infinity(Negative, Result)
+		;	Magnitude < 1.0e-46 ->
+			zero(Negative, Result)
+		;	normalize_binary_float(Magnitude, 0, Normalized, Exponent),
+			Significand is floor(Normalized * 4503599627370496.0),
+			Power is Exponent - 52,
+			number_codes(Significand, Digits),
+			(	Power >= 0 ->
+				multiply_digit_codes_power(Digits, 2, Power, DecimalDigits),
+				DecimalExponent = 0
+			;	Count is -Power,
+				multiply_digit_codes_power(Digits, 5, Count, DecimalDigits),
+				DecimalExponent = Power
+			),
+			single_float_value(Negative, DecimalDigits, [], DecimalExponent, Result)
+		).
+
+	normalize_binary_float(Value, Exponent, Normalized, ResultExponent) :-
+		(	Value >= 2.0 ->
+			NextValue is Value / 2.0,
+			NextExponent is Exponent + 1,
+			normalize_binary_float(NextValue, NextExponent, Normalized, ResultExponent)
+		;	Value < 1.0 ->
+			NextValue is Value * 2.0,
+			NextExponent is Exponent - 1,
+			normalize_binary_float(NextValue, NextExponent, Normalized, ResultExponent)
+		;	Normalized = Value,
+			ResultExponent = Exponent
+		).
+
+	multiply_digit_codes_power(Digits, _, 0, Digits) :-
+		!.
+	multiply_digit_codes_power(Digits, Factor, Count, Result) :-
+		reverse(Digits, Reversed),
+		multiply_reversed_digit_codes(Reversed, Factor, 0, ReversedProduct),
+		reverse(ReversedProduct, Product),
+		NextCount is Count - 1,
+		multiply_digit_codes_power(Product, Factor, NextCount, Result).
+
+	multiply_reversed_digit_codes([], _, 0, []) :-
+		!.
+	multiply_reversed_digit_codes([], Factor, Carry, [Code| Codes]) :-
+		Code is 0'0 + Carry mod 10,
+		NextCarry is Carry // 10,
+		multiply_reversed_digit_codes([], Factor, NextCarry, Codes).
+	multiply_reversed_digit_codes([Code| Codes], Factor, Carry, [ProductCode| ProductCodes]) :-
+		Product is (Code - 0'0) * Factor + Carry,
+		ProductCode is 0'0 + Product mod 10,
+		NextCarry is Product // 10,
+		multiply_reversed_digit_codes(Codes, Factor, NextCarry, ProductCodes).
 
 	base_type_(normalizedString, string).
 	base_type_(token, normalizedString).
@@ -269,6 +714,42 @@
 		lexical(Datatype, Value, Canonical),
 		!.
 
+	adjust_datetime_timezone(DateTime, Timezone, AdjustedDateTime) :-
+		nonvar(Timezone),
+		valid_timezone_value(Timezone),
+		lexical(dateTime, DateTime, _),
+		DateTime = dateTime(Year, Month, Day, Hour, Minute, Second, OriginalTimezone),
+		(	Timezone == none ->
+			AdjustedDateTime = dateTime(Year, Month, Day, Hour, Minute, Second, none)
+		;	OriginalTimezone == none ->
+			AdjustedDateTime = dateTime(Year, Month, Day, Hour, Minute, Second, Timezone)
+		;	TotalMinutes is Hour * 60 + Minute + Timezone - OriginalTimezone,
+			MinuteOfDay is TotalMinutes mod 1440,
+			DayOffset is (TotalMinutes - MinuteOfDay) // 1440,
+			AdjustedHour is MinuteOfDay // 60,
+			AdjustedMinute is MinuteOfDay mod 60,
+			shift_date(DayOffset, Year, Month, Day, AdjustedYear, AdjustedMonth, AdjustedDay),
+			AdjustedDateTime = dateTime(AdjustedYear, AdjustedMonth, AdjustedDay, AdjustedHour, AdjustedMinute, Second, Timezone)
+		),
+		!.
+
+	valid_timezone_value(none).
+	valid_timezone_value(Timezone) :-
+		integer(Timezone),
+		Timezone >= -840,
+		Timezone =< 840.
+
+	shift_date(0, Year, Month, Day, Year, Month, Day) :-
+		!.
+	shift_date(Offset, Year, Month, Day, AdjustedYear, AdjustedMonth, AdjustedDay) :-
+		(	Offset > 0 ->
+			next_day(Year, Month, Day, NextYear, NextMonth, NextDay),
+			Remaining is Offset - 1
+		;	previous_day(Year, Month, Day, NextYear, NextMonth, NextDay),
+			Remaining is Offset + 1
+		),
+		shift_date(Remaining, NextYear, NextMonth, NextDay, AdjustedYear, AdjustedMonth, AdjustedDay).
+
 	compare(Order, Datatype1, Lexical1, Datatype2, Lexical2) :-
 		typed_value(Datatype1, Lexical1, Family, Value1),
 		typed_value(Datatype2, Lexical2, Family, Value2),
@@ -296,9 +777,9 @@
 			Family = text
 		;	numeric_datatype(Name) ->
 			Family = numeric
-		;	memberchk(Name, [duration, yearMonthDuration, dayTimeDuration]) ->
+		;	member(Name, [duration, yearMonthDuration, dayTimeDuration]) ->
 			Family = duration
-		;	memberchk(Name, [dateTime, dateTimeStamp]) ->
+		;	member(Name, [dateTime, dateTimeStamp]) ->
 			Family = dateTime
 		;	Family = Name
 		).
@@ -369,6 +850,77 @@
 		!.
 	exact_number(decimal(Unscaled, Scale), decimal(Unscaled, Scale)).
 
+	decimal_add(Decimal1, Decimal2, decimal(Unscaled, Scale)) :-
+		decimal_operands(Decimal1, Decimal2, Unscaled1, Unscaled2, CommonScale),
+		Sum is Unscaled1 + Unscaled2,
+		normalize_decimal(Sum, CommonScale, Unscaled, Scale).
+
+	decimal_subtract(Decimal1, Decimal2, decimal(Unscaled, Scale)) :-
+		decimal_operands(Decimal1, Decimal2, Unscaled1, Unscaled2, CommonScale),
+		Difference is Unscaled1 - Unscaled2,
+		normalize_decimal(Difference, CommonScale, Unscaled, Scale).
+
+	decimal_multiply(decimal(Unscaled1, Scale1), decimal(Unscaled2, Scale2), decimal(Unscaled, Scale)) :-
+		valid_decimal_components(Unscaled1, Scale1),
+		valid_decimal_components(Unscaled2, Scale2),
+		Product is Unscaled1 * Unscaled2,
+		ProductScale is Scale1 + Scale2,
+		normalize_decimal(Product, ProductScale, Unscaled, Scale).
+
+	decimal_divide(decimal(Unscaled1, Scale1), decimal(Unscaled2, Scale2), FractionalDigits, decimal(Unscaled, Scale)) :-
+		valid_decimal_components(Unscaled1, Scale1),
+		valid_decimal_components(Unscaled2, Scale2),
+		integer(FractionalDigits),
+		FractionalDigits >= 0,
+		Unscaled2 =\= 0,
+		ScaleDifference is Scale2 - Scale1,
+		(	ScaleDifference >= 0 ->
+			Numerator is abs(Unscaled1) * 10^ScaleDifference,
+			Denominator is abs(Unscaled2)
+		;	Numerator is abs(Unscaled1),
+			Denominator is abs(Unscaled2) * 10^(-ScaleDifference)
+		),
+		Whole is Numerator // Denominator,
+		InitialRemainder is Numerator mod Denominator,
+		decimal_division_digits(FractionalDigits, Denominator, Whole, InitialRemainder, 0, Quotient, Remainder, ResultScale),
+		Complement is Denominator - Remainder,
+		(	Remainder > Complement ->
+			Rounded is Quotient + 1
+		;	Remainder =:= Complement, Quotient mod 2 =:= 1 ->
+			Rounded is Quotient + 1
+		;	Rounded = Quotient
+		),
+		(	(Unscaled1 < 0, Unscaled2 > 0; Unscaled1 > 0, Unscaled2 < 0) ->
+			Signed is -Rounded
+		;	Signed = Rounded
+		),
+		normalize_decimal(Signed, ResultScale, Unscaled, Scale).
+
+	decimal_division_digits(_, _, Quotient, 0, Scale, Quotient, 0, Scale) :-
+		!.
+	decimal_division_digits(0, _, Quotient, Remainder, Scale, Quotient, Remainder, Scale) :-
+		!.
+	decimal_division_digits(Count, Denominator, Quotient0, Remainder0, Scale0, Quotient, Remainder, Scale) :-
+		Dividend is Remainder0 * 10,
+		Digit is Dividend // Denominator,
+		NextRemainder is Dividend mod Denominator,
+		NextQuotient is Quotient0 * 10 + Digit,
+		NextCount is Count - 1,
+		NextScale is Scale0 + 1,
+		decimal_division_digits(NextCount, Denominator, NextQuotient, NextRemainder, NextScale, Quotient, Remainder, Scale).
+
+	decimal_operands(decimal(Unscaled1, Scale1), decimal(Unscaled2, Scale2), Scaled1, Scaled2, Scale) :-
+		valid_decimal_components(Unscaled1, Scale1),
+		valid_decimal_components(Unscaled2, Scale2),
+		Scale is max(Scale1, Scale2),
+		Scaled1 is Unscaled1 * 10^(Scale - Scale1),
+		Scaled2 is Unscaled2 * 10^(Scale - Scale2).
+
+	valid_decimal_components(Unscaled, Scale) :-
+		integer(Unscaled),
+		integer(Scale),
+		Scale >= 0.
+
 	exact_order(decimal(Unscaled1, Scale1), decimal(Unscaled2, Scale2), Order) :-
 		Scaled1 is Unscaled1 * 10^Scale2,
 		Scaled2 is Unscaled2 * 10^Scale1,
@@ -423,19 +975,25 @@
 		Float is float(Unscaled) / 10.0 ** Scale.
 	promoted_float(Float, Float).
 
-	% partial order: the months and the seconds must not be ordered differently
+	% XSD defines duration ordering by adding both values to four reference dates.
 	duration_order(duration(Months1, Seconds1), duration(Months2, Seconds2), Order) :-
-		compare(MonthsOrder, Months1, Months2),
-		exact_number(Seconds1, Exact1),
-		exact_number(Seconds2, Exact2),
-		exact_order(Exact1, Exact2, SecondsOrder),
-		(	MonthsOrder == SecondsOrder ->
-			Order = MonthsOrder
-		;	MonthsOrder == (=) ->
-			Order = SecondsOrder
-		;	SecondsOrder == (=),
-			Order = MonthsOrder
-		).
+		duration_reference_order(1696, 9, Months1, Seconds1, Months2, Seconds2, Order),
+		duration_reference_order(1697, 2, Months1, Seconds1, Months2, Seconds2, Order),
+		duration_reference_order(1903, 3, Months1, Seconds1, Months2, Seconds2, Order),
+		duration_reference_order(1903, 7, Months1, Seconds1, Months2, Seconds2, Order).
+
+	duration_reference_order(Year, Month, Months1, Seconds1, Months2, Seconds2, Order) :-
+		duration_reference_instant(Year, Month, Months1, Seconds1, Instant1),
+		duration_reference_instant(Year, Month, Months2, Seconds2, Instant2),
+		exact_order(Instant1, Instant2, Order).
+
+	duration_reference_instant(Year, Month, Months, Seconds, decimal(Unscaled, Scale)) :-
+		MonthIndex is Year * 12 + Month - 1 + Months,
+		ResultMonth is MonthIndex mod 12 + 1,
+		ResultYear is (MonthIndex - MonthIndex mod 12) // 12,
+		days_from_civil(ResultYear, ResultMonth, 1, Days),
+		exact_number(Seconds, decimal(SecondsUnscaled, Scale)),
+		Unscaled is Days * 86400 * 10^Scale + SecondsUnscaled.
 
 	temporal_family(dateTime).
 	temporal_family(date).
@@ -904,10 +1462,230 @@
 	exponent(0) -->
 		[].
 
-	% float values are represented using the backend floating-point numbers
-	% (usually double precision); float values out of the single-precision
-	% range are rounded to infinity or zero but are otherwise not rounded
-	% to single precision
+	% On unbounded-integer backends, round the decimal lexical value directly
+	% to binary32, avoiding double rounding through the backend float format.
+	:- if(current_prolog_flag(bounded, false)).
+
+		single_float_value(Negative, Integer, Fraction, Exponent, Value) :-
+			append(Integer, Fraction, Digits),
+			length(Integer, IntegerLength),
+			Position is IntegerLength + Exponent,
+			drop_leading_zeros(Digits, Position, Significant, SignificantPosition),
+			(	Significant == [] ->
+				zero(Negative, Value)
+			;	SignificantPosition > 39 ->
+				infinity(Negative, Value)
+			;	SignificantPosition < -45 ->
+				zero(Negative, Value)
+			;	length(Fraction, FractionLength),
+				Power is Exponent - FractionLength,
+				number_codes(Mantissa, Significant),
+				(	Power >= 0 ->
+					Numerator is Mantissa * 10^Power,
+					Denominator = 1
+				;	Numerator = Mantissa,
+					Denominator is 10^(-Power)
+				),
+				single_rational(Numerator, Denominator, Negative, Value)
+			).
+
+		single_rational(Numerator, Denominator, Negative, Value) :-
+			(	single_power_leq(Numerator, Denominator, -126) ->
+				single_exponent(Numerator, Denominator, -126, 127, Exponent)
+			;	Exponent = -126
+			),
+			Power is Exponent - 23,
+			(	Power < 0 ->
+				ScaledNumerator is Numerator * 2^(-Power),
+				ScaledDenominator = Denominator
+			;	ScaledNumerator = Numerator,
+				ScaledDenominator is Denominator * 2^Power
+			),
+			Quotient is ScaledNumerator // ScaledDenominator,
+			Remainder is ScaledNumerator mod ScaledDenominator,
+			(	Remainder * 2 > ScaledDenominator ->
+				Significand is Quotient + 1
+			;	Remainder * 2 =:= ScaledDenominator, Quotient mod 2 =:= 1 ->
+				Significand is Quotient + 1
+			;	Significand = Quotient
+			),
+			(	Significand =:= 0 ->
+				zero(Negative, Value)
+			;	Exponent =:= 127, Significand >= 16777216 ->
+				infinity(Negative, Value)
+			;	Magnitude is float(Significand) * 2.0 ** Power,
+				(	Negative == true ->
+					Value is -Magnitude
+				;	Value = Magnitude
+				)
+			).
+
+		single_exponent(_, _, Exponent, Exponent, Exponent) :-
+			!.
+		single_exponent(Numerator, Denominator, Lower, Upper, Exponent) :-
+			Middle is Lower + (Upper - Lower + 1) // 2,
+			(	single_power_leq(Numerator, Denominator, Middle) ->
+				single_exponent(Numerator, Denominator, Middle, Upper, Exponent)
+			;	NextUpper is Middle - 1,
+				single_exponent(Numerator, Denominator, Lower, NextUpper, Exponent)
+			).
+
+		single_power_leq(Numerator, Denominator, Exponent) :-
+			(	Exponent >= 0 ->
+				Numerator >= Denominator * 2^Exponent
+			;	Numerator * 2^(-Exponent) >= Denominator
+			).
+
+	:- else.
+
+		% Decimal digit arithmetic avoids large backend integers when converting
+		% to single precision, including values close to rounding midpoints.
+		single_float_value(Negative, Integer, Fraction, Exponent, Value) :-
+			append(Integer, Fraction, Codes),
+			length(Integer, IntegerLength),
+			Position is IntegerLength + Exponent,
+			drop_leading_zeros(Codes, Position, Significant, SignificantPosition),
+			(	Significant == [] ->
+				zero(Negative, Value)
+			;	SignificantPosition > 39 ->
+				infinity(Negative, Value)
+			;	SignificantPosition < -45 ->
+				zero(Negative, Value)
+			;	digit_values(Significant, Digits),
+				length(Fraction, FractionLength),
+				Power is Exponent - FractionLength,
+				(	Power >= 0 ->
+					append_zero_digits(Digits, Power, Numerator),
+					Denominator = [1]
+				;	Numerator = Digits,
+					ZeroCount is -Power,
+					append_zero_digits([1], ZeroCount, Denominator)
+				),
+				bounded_single_rational(Numerator, Denominator, Negative, Value)
+			).
+
+		digit_values([], []).
+		digit_values([Code| Codes], [Digit| Digits]) :-
+			Digit is Code - 0'0,
+			digit_values(Codes, Digits).
+
+		append_zero_digits(Digits, Count, Result) :-
+			length(Zeros, Count),
+			zero_digits(Zeros),
+			append(Digits, Zeros, Result).
+
+		zero_digits([]).
+		zero_digits([0| Digits]) :-
+			zero_digits(Digits).
+
+		bounded_single_rational(Numerator, Denominator, Negative, Value) :-
+			(	bounded_single_power_leq(Numerator, Denominator, -126) ->
+				bounded_single_exponent(Numerator, Denominator, -126, 127, Exponent)
+			;	Exponent = -126
+			),
+			Power is Exponent - 23,
+			(	Power < 0 ->
+				Shift is -Power,
+				big_power_two(Numerator, Shift, ScaledNumerator),
+				ScaledDenominator = Denominator
+			;	ScaledNumerator = Numerator,
+				big_power_two(Denominator, Power, ScaledDenominator)
+			),
+			big_quotient(ScaledNumerator, ScaledDenominator, 0, 16777216, Quotient),
+			big_multiply(ScaledNumerator, 2, TwiceNumerator),
+			MidpointFactor is Quotient * 2 + 1,
+			big_multiply(ScaledDenominator, MidpointFactor, Midpoint),
+			big_compare(TwiceNumerator, Midpoint, RoundingOrder),
+			(	RoundingOrder == (>) ->
+				Significand is Quotient + 1
+			;	RoundingOrder == (=), Quotient mod 2 =:= 1 ->
+				Significand is Quotient + 1
+			;	Significand = Quotient
+			),
+			(	Significand =:= 0 ->
+				zero(Negative, Value)
+			;	Exponent =:= 127, Significand >= 16777216 ->
+				infinity(Negative, Value)
+			;	Magnitude is float(Significand) * 2.0 ** Power,
+				(	Negative == true ->
+					Value is -Magnitude
+				;	Value = Magnitude
+				)
+			).
+
+		bounded_single_exponent(_, _, Exponent, Exponent, Exponent) :-
+			!.
+		bounded_single_exponent(Numerator, Denominator, Lower, Upper, Exponent) :-
+			Middle is Lower + (Upper - Lower + 1) // 2,
+			(	bounded_single_power_leq(Numerator, Denominator, Middle) ->
+				bounded_single_exponent(Numerator, Denominator, Middle, Upper, Exponent)
+			;	NextUpper is Middle - 1,
+				bounded_single_exponent(Numerator, Denominator, Lower, NextUpper, Exponent)
+			).
+
+		bounded_single_power_leq(Numerator, Denominator, Exponent) :-
+			(	Exponent >= 0 ->
+				big_power_two(Denominator, Exponent, ScaledDenominator),
+				big_compare(Numerator, ScaledDenominator, Order)
+			;	Power is -Exponent,
+				big_power_two(Numerator, Power, ScaledNumerator),
+				big_compare(ScaledNumerator, Denominator, Order)
+			),
+			Order \== (<).
+
+		big_power_two(Digits, 0, Digits) :-
+			!.
+		big_power_two(Digits, Power, Result) :-
+			big_multiply(Digits, 2, NextDigits),
+			NextPower is Power - 1,
+			big_power_two(NextDigits, NextPower, Result).
+
+		big_quotient(_, _, Quotient, Quotient, Quotient) :-
+			!.
+		big_quotient(Numerator, Denominator, Lower, Upper, Quotient) :-
+			Middle is Lower + (Upper - Lower + 1) // 2,
+			big_multiply(Denominator, Middle, Product),
+			big_compare(Numerator, Product, Order),
+			(	Order \== (<) ->
+				big_quotient(Numerator, Denominator, Middle, Upper, Quotient)
+			;	NextUpper is Middle - 1,
+				big_quotient(Numerator, Denominator, Lower, NextUpper, Quotient)
+			).
+
+		big_multiply(Digits, Factor, Product) :-
+			reverse(Digits, Reversed),
+			big_multiply_digits(Reversed, Factor, 0, ReversedProduct),
+			reverse(ReversedProduct, Product).
+
+		big_multiply_digits([], _, 0, []) :-
+			!.
+		big_multiply_digits([], Factor, Carry, [Digit| Digits]) :-
+			Digit is Carry mod 10,
+			NextCarry is Carry // 10,
+			big_multiply_digits([], Factor, NextCarry, Digits).
+		big_multiply_digits([Digit| Digits], Factor, Carry, [ProductDigit| ProductDigits]) :-
+			Product is Digit * Factor + Carry,
+			ProductDigit is Product mod 10,
+			NextCarry is Product // 10,
+			big_multiply_digits(Digits, Factor, NextCarry, ProductDigits).
+
+		big_compare(Left, Right, Order) :-
+			length(Left, LeftLength),
+			length(Right, RightLength),
+			(	LeftLength < RightLength ->
+				Order = (<)
+			;	LeftLength > RightLength ->
+				Order = (>)
+			;	compare_codes(Left, Right, Order)
+			).
+
+	:- endif.
+
+	float_value(float, Negative, Integer, Fraction, Exponent, Value) :-
+		!,
+		single_float_value(Negative, Integer, Fraction, Exponent, Value).
+
+	% Double values use the backend float parser.
 	float_value(Kind, Negative, Integer, Fraction, Exponent, Value) :-
 		(	Negative == true ->
 			Sign = [0'-]
@@ -928,8 +1706,15 @@
 		float_limits(Kind, Largest, Smallest),
 		(	catch(float_in_range(Codes, Largest, Smallest, Negative, Value0), _, fail) ->
 			Value = Value0
-		;	% the backend failed to parse the number or to compare it due to an overflow or an underflow
-			(	Exponent < 0 ->
+		;	% Distinguish underflow from overflow using the position of the first
+			% significant digit, not just the explicit exponent.
+			append(IntegerCodes, FractionCodes, Digits),
+			length(IntegerCodes, IntegerLength),
+			PointPosition is IntegerLength + Exponent,
+			drop_leading_zeros(Digits, PointPosition, SignificantDigits, SignificantPosition),
+			(	SignificantDigits == [] ->
+				zero(Negative, Value)
+			;	SignificantPosition =< 0 ->
 				zero(Negative, Value)
 			;	infinity(Negative, Value)
 			)
@@ -946,8 +1731,6 @@
 		;	Value = Float
 		).
 
-	% float values above (2^128 - 2^103) round to infinity and below 2^-150 round to zero
-	float_limits(float, 3.4028235677973366e38, 7.006492321624085e-46).
 	float_limits(double, 1.7976931348623157e308, 0.0).
 
 	infinity(true, negative_infinity).
@@ -1231,6 +2014,20 @@
 			)
 		).
 
+	previous_day(Year0, Month0, Day0, Year, Month, Day) :-
+		(	Day0 > 1 ->
+			Year = Year0,
+			Month = Month0,
+			Day is Day0 - 1
+		;	(	Month0 > 1 ->
+				Year = Year0,
+				Month is Month0 - 1
+			;	Year is Year0 - 1,
+				Month = 12
+			),
+			days_in_month(Year, Month, Day)
+		).
+
 	% binary data
 
 	hex_binary_lexical([Octet| Octets]) -->
@@ -1329,7 +2126,7 @@
 		;	Name == decimal ->
 			decimal_codes(Value, Codes)
 		;	( Name == float; Name == double ) ->
-			float_codes(Value, Codes)
+			float_codes(Name, Value, Codes)
 		;	Name == duration ->
 			duration_codes(duration, Value, Codes)
 		;	Name == yearMonthDuration ->
@@ -1361,10 +2158,8 @@
 			number_codes(Value, Codes)
 		).
 
-	boolean_codes(true, Codes) :-
-		atom_codes(true, Codes).
-	boolean_codes(false, Codes) :-
-		atom_codes(false, Codes).
+	boolean_codes(true,  [0't,0'r,0'u,0'e]).
+	boolean_codes(false, [0'f,0'a,0'l,0's,0'e]).
 
 	decimal_codes(decimal(Unscaled, Scale), Codes) :-
 		integer(Unscaled),
@@ -1390,7 +2185,7 @@
 		append(Sign, IntegerDigits, Codes1),
 		append(Codes1, [0'.| FractionDigits], Codes).
 
-	float_codes(Value, Codes) :-
+	float_codes(Kind, Value, Codes) :-
 		(	Value == positive_infinity ->
 			atom_codes('INF', Codes)
 		;	Value == negative_infinity ->
@@ -1403,14 +2198,14 @@
 			% the printed form of a float is in the XSD float lexical space
 			number_codes(Value, Printed),
 			phrase(float_numeral(Negative, Integer, Fraction, Exponent), Printed),
-			scientific_codes(Value, Negative, Integer, Fraction, Exponent, Codes)
+			scientific_codes(Kind, Value, Negative, Integer, Fraction, Exponent, Codes)
 		).
 
 	% canonical XSD float representation: one digit, a dot, at least another
 	% digit, the letter E, and an exponent; as some backends do not print floats
 	% using the shortest digit sequence that reads back as the same float, the
 	% shortest digit sequence is searched for
-	scientific_codes(Value, Negative, Integer, Fraction, Exponent, Codes) :-
+	scientific_codes(Kind, Value, Negative, Integer, Fraction, Exponent, Codes) :-
 		(	Negative == true ->
 			Sign = [0'-]
 		;	Sign = []
@@ -1423,7 +2218,7 @@
 		(	Digits2 == [] ->
 			Mantissa = [0'0, 0'., 0'0],
 			ExponentValue = 0
-		;	shortest_digits(Digits2, PointPosition1, Sign, Value, Digits, PointPosition),
+		;	shortest_digits(Kind, Digits2, PointPosition1, Sign, Value, Digits, PointPosition),
 			Digits = [First| Rest],
 			(	Rest == [] ->
 				Mantissa = [First, 0'., 0'0]
@@ -1435,23 +2230,23 @@
 		append(Sign, Mantissa, Codes1),
 		append(Codes1, [0'E| ExponentCodes], Codes).
 
-	shortest_digits(Digits0, PointPosition0, Sign, Value, Digits, PointPosition) :-
+	shortest_digits(Kind, Digits0, PointPosition0, Sign, Value, Digits, PointPosition) :-
 		length(Digits0, Length),
-		(	Length < 16 ->
+		(	Kind == double, Length < 16 ->
 			Digits = Digits0,
 			PointPosition = PointPosition0
-		;	shortest_digits(1, Length, Digits0, PointPosition0, Sign, Value, Digits, PointPosition)
+		;	shortest_digits(Kind, 1, Length, Digits0, PointPosition0, Sign, Value, Digits, PointPosition)
 		).
 
-	shortest_digits(N, Length, Digits0, PointPosition0, Sign, Value, Digits, PointPosition) :-
+	shortest_digits(Kind, N, Length, Digits0, PointPosition0, Sign, Value, Digits, PointPosition) :-
 		(	N < Length,
 			round_digits(Digits0, N, PointPosition0, RoundedDigits, RoundedPointPosition),
-			digits_float(Sign, RoundedDigits, RoundedPointPosition, Value) ->
+			digits_float(Kind, Sign, RoundedDigits, RoundedPointPosition, Value) ->
 			Digits = RoundedDigits,
 			PointPosition = RoundedPointPosition
 		;	N < Length ->
 			N1 is N + 1,
-			shortest_digits(N1, Length, Digits0, PointPosition0, Sign, Value, Digits, PointPosition)
+			shortest_digits(Kind, N1, Length, Digits0, PointPosition0, Sign, Value, Digits, PointPosition)
 		;	Digits = Digits0,
 			PointPosition = PointPosition0
 		).
@@ -1485,7 +2280,7 @@
 			Carry = false
 		).
 
-	digits_float(Sign, [First| Rest], PointPosition, Value) :-
+	digits_float(Kind, Sign, [First| Rest], PointPosition, Value) :-
 		(	Rest == [] ->
 			Mantissa = [First, 0'., 0'0]
 		;	Mantissa = [First, 0'.| Rest]
@@ -1494,7 +2289,7 @@
 		number_codes(Exponent, ExponentCodes),
 		append(Sign, Mantissa, Codes1),
 		append(Codes1, [0'e| ExponentCodes], Codes),
-		catch(number_codes(Float, Codes), _, fail),
+		catch(phrase(float_lexical(Kind, Float), Codes), _, fail),
 		Float == Value.
 
 	drop_leading_zeros([0'0| Digits0], PointPosition0, Digits, PointPosition) :-
