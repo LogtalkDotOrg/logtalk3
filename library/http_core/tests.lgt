@@ -23,16 +23,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-11-06,
+		date is 2026-12-12,
 		comment is 'Unit tests for the "http_core" library.'
 	]).
 
 	:- uses(list, [
-		append/3,
-		member/2,
-		memberchk/2
+		append/3, member/2, memberchk/2
 	]).
 
 	:- uses(user, [
@@ -334,6 +332,12 @@
 	test(http_parse_body_4_02, deterministic(Body == content('text/plain', text('hello world')))) :-
 		parse_body(atom('hello world'), 'text/plain', [], Body).
 
+	test(http_parse_body_rdf_xml, deterministic(Body == content('application/rdf+xml', text('<rdf/>')))) :-
+		parse_body(atom('<rdf/>'), 'application/rdf+xml', [], Body).
+
+	test(http_parse_body_n_triples, deterministic(Body == content('application/n-triples', text('<s> <p> <o> .')))) :-
+		parse_body(atom('<s> <p> <o> .'), 'application/n-triples', [], Body).
+
 	test(http_parse_body_4_03, deterministic) :-
 		parse_body(
 			atom('--abc\r\ncontent-type: text/plain\r\n\r\nhello\r\n--abc--\r\n'),
@@ -479,6 +483,14 @@
 		status(Response, status(201, 'Created')),
 		body(Response, content('text/plain', text(created))),
 		property(Response, set_cookies([set_cookie('SID', 'abc', [path-('/'), http_only-true])])),
+		property(Response, decoded_body(true)).
+
+	test(http_parse_response_rdf_xml, deterministic) :-
+		parse_response(
+			atom('HTTP/1.1 200 OK\r\ncontent-type: application/rdf+xml\r\ncontent-length: 4\r\n\r\n<x/>'),
+			Response
+		),
+		body(Response, content('application/rdf+xml', text('<x/>'))),
 		property(Response, decoded_body(true)).
 
 	test(http_parse_response_2_02, deterministic) :-

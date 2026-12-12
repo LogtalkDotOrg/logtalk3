@@ -31,11 +31,14 @@ Library
 * ADDED: New `regular_expressions` library providing a portable implementation
 of regular expressions based on PCRE features and semantics.
 
-IMPROVED: The `hashes` library to support SHA-1, SHA-224, SHA-256, SHA-384,
+* IMPROVED: The `hashes` library to support SHA-1, SHA-224, SHA-256, SHA-384,
 and SHA-512 on bounded-integer backends with sufficient integer range. The
 SHA-384 and SHA-512 implementations use pairs of 32-bit words. Also fixed
 32-bit rotation operations to avoid overflowing intermediate values and added
 tests for standard vectors, padding boundaries, and incremental hashing.
+
+* FIXED: The `http_core` library to treat `application/n-triples` and
+`application/rdf+xml` message bodies as text when parsing HTTP messages.
 
 
 3.104.0 - December 9, 2026
