@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-07-30,
+		date is 2026-12-12,
 		comment is 'Unit tests for the "hmac" library on bounded integer backends.'
 	]).
 
@@ -51,9 +51,20 @@
 		digest(md5, Key, Message, 12, Digest),
 		bytes_hex(Digest, HexDigest).
 
+	test(sha384_rfc4231_case_1_digest, deterministic(HexDigest == 'afd03944d84895626b0825f4ab46907f15f9dadbe4101ec682aa034c7cebc59cfaea9ea9076ede7f4af152e8b2fa9cb6'), [condition(current_object(sha384))]) :-
+		repeat_byte(20, 0x0b, Key),
+		atom_codes('Hi There', Message),
+		digest(sha384, Key, Message, Digest),
+		bytes_hex(Digest, HexDigest).
+
+	test(sha512_rfc4231_case_1_digest, deterministic(HexDigest == '87aa7cdea5ef619d4ff0b4241a1d6cb02379f4e2ce4ec2787ad0b30545e17cdedaa833b7d6b8a702038b274eaea3f4e4be9d914eeb61f1702e696c203a126854'), [condition(current_object(sha512))]) :-
+		repeat_byte(20, 0x0b, Key),
+		atom_codes('Hi There', Message),
+		digest(sha512, Key, Message, Digest),
+		bytes_hex(Digest, HexDigest).
+
 	% Reproducible reference values generated with Python's standard hashlib/hmac
-	% blake2s implementation. Unlike the other non-md5 hash objects, blake2s is
-	% available on bounded integer arithmetic backends too.
+	% blake2s implementation.
 	test(blake2s_python_case_1_digest, deterministic(HexDigest == '65a8b7c5cc9136d424e82c37e2707e74e913c0655b99c75f40edf387453a3260')) :-
 		repeat_byte(20, 0x0b, Key),
 		atom_codes('Hi There', Message),

@@ -37,6 +37,10 @@ SHA-384 and SHA-512 implementations use pairs of 32-bit words. Also fixed
 32-bit rotation operations to avoid overflowing intermediate values and added
 tests for standard vectors, padding boundaries, and incremental hashing.
 
+* IMPROVED: The `hmac` library tests with RFC 4231 SHA-384 and SHA-512
+test vectors. These algorithms are also available for HMAC on additional
+bounded-integer backends through the hashes library changes.
+
 * FIXED: The `http_core` library to treat `application/n-triples` and
 `application/rdf+xml` message bodies as text when parsing HTTP messages.
 
