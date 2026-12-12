@@ -31,6 +31,7 @@
 			hash_common_32,
 			hash_common_64,
 			hash_32,
+			hash_sha_32,
 			hash_64
 		], [
 			optimize(on)
@@ -52,5 +53,9 @@
 			optimize(on)
 		])
 	)).
+
+	:- if((current_prolog_flag(max_integer, Maximum), Maximum >= 0x7FFFFFFFF)).
+		:- initialization(logtalk_load([hash_sha_32, hash_sha_64_bounded], [optimize(on)])).
+	:- endif.
 
 :- endif.

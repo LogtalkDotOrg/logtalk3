@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
-		date is 2026-10-16,
+		date is 2026-12-12,
 		comment is 'Unit tests for the "hashes" library 32-bit algorithms.'
 	]).
 
@@ -62,6 +62,66 @@
 	cover(md5).
 	cover(hash_common_32).
 	cover(blake2_core(_, _)).
+
+	test(sha1_bounded_vector, deterministic(Hash == '2fd4e1c67a2d28fced849ee1bb76e7391b93eb12'), [condition(current_object(sha1))]) :-
+		atom_codes('The quick brown fox jumps over the lazy dog', Bytes),
+		sha1::hash(Bytes, Hash).
+
+	test(sha224_bounded_vector, deterministic(Hash == '23097d223405d8228642a477bda255b32aadbce4bda0b3f7e36c9da7'), [condition(current_object(sha224))]) :-
+		atom_codes(abc, Bytes),
+		sha224::hash(Bytes, Hash).
+
+	test(sha256_bounded_vector, deterministic(Hash == 'd7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592'), [condition(current_object(sha256))]) :-
+		atom_codes('The quick brown fox jumps over the lazy dog', Bytes),
+		sha256::hash(Bytes, Hash).
+
+	test(sha384_bounded_vector, deterministic(Hash == 'cb00753f45a35e8bb5a03d699ac65007272c32ab0eded1631a8b605a43ff5bed8086072ba1e7cc2358baeca134c825a7'), [condition(current_object(sha384))]) :-
+		atom_codes(abc, Bytes),
+		sha384::hash(Bytes, Hash).
+
+	test(sha384_bounded_empty, deterministic(Hash == '38b060a751ac96384cd9327eb1b1e36a21fdb71114be07434c0cc7bf63f6e1da274edebfe76f65fbd51ad2f14898b95b'), [condition(current_object(sha384))]) :-
+		sha384::hash([], Hash).
+
+	test(sha512_bounded_vector, deterministic(Hash == 'ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f'), [condition(current_object(sha512))]) :-
+		atom_codes(abc, Bytes),
+		sha512::hash(Bytes, Hash).
+
+	test(sha512_bounded_empty, deterministic(Hash == 'cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e'), [condition(current_object(sha512))]) :-
+		sha512::hash([], Hash).
+
+	test(sha384_bounded_multiple_blocks, deterministic(Hash == '0691b6e978614b67d60557b2a2cddd53406508522efa21c624dbbfa8ab6e726d5c586b489c7c09f24109a64c10211d48'), [condition(current_object(sha384))]) :-
+		repeated_byte(200, 0'a, Bytes),
+		sha384::hash(Bytes, Hash).
+
+	test(sha512_bounded_incremental_blocks, deterministic(Hash == '4b11459c33f52a22ee8236782714c150a3b2c60994e9acee17fe68947a3e6789f31e7668394592da7bef827cddca88c4e6f86e4df7ed1ae6cba71f3e98faee9f'), [condition(current_object(sha512))]) :-
+		repeated_byte(120, 0'a, First),
+		repeated_byte(80, 0'a, Second),
+		sha512::new_hash_state(State),
+		sha512::update_hash_state(State, First, Intermediate),
+		sha512::update_hash_state(Intermediate, Second, Final),
+		sha512::final_hash_state(Final, Hash).
+
+	test(sha512_bounded_padding_boundaries, true, [condition(current_object(sha512))]) :-
+		repeated_byte(111, 0'a, First),
+		repeated_byte(112, 0'a, Second),
+		repeated_byte(128, 0'a, Third),
+		sha512::hash(First, FirstHash),
+		sha512::hash(Second, SecondHash),
+		sha512::hash(Third, ThirdHash),
+		assertion(FirstHash == 'fa9121c7b32b9e01733d034cfc78cbf67f926c7ed83e82200ef86818196921760b4beff48404df811b953828274461673c68d04e297b0eb7b2b4d60fc6b566a2'),
+		assertion(SecondHash == 'c01d080efd492776a1c43bd23dd99d0a2e626d481e16782e75d54c2503b5dc32bd05f0f1ba33e568b88fd2d970929b719ecbb152f58f130a407c8830604b70ca'),
+		assertion(ThirdHash == 'b73d1929aa615934e61a871596b3f3b33359f42b8175602e89f7e06e5f658a243667807ed300314b95cacdd579f3e33abdfbe351909519a846d465c59582f321').
+
+	test(sha384_and_sha512_bounded_all_byte_values, true, [condition((current_object(sha384), current_object(sha512)))]) :-
+		sequence(0, 255, Bytes),
+		sha384::hash(Bytes, Hash384),
+		sha512::hash(Bytes, Hash512),
+		assertion(Hash384 == 'ffdaebff65ed05cf400f0221c4ccfb4b2104fb6a51f87e40be6c4309386bfdec2892e9179b34632331a59592737db5c5'),
+		assertion(Hash512 == '1e7b80bc8edc552c8feeb2780e111477e5bc70465fac1a77b29b35980c3f0ce4a036a6c9462036824bd56801e62af7e9feba5c22ed8a5af877bf7de117dcac6d').
+
+	test(rotate_32_bounded_intermediates, deterministic((Left == 0x048D159E, Right == 0x091A2B3C))) :-
+		hash_common_32::rol32(0x12345678, 30, Left),
+		hash_common_32::ror32(0x12345678, 1, Right).
 
 	test(djb2_32_empty, deterministic(Hash == '00001505')) :-
 		djb2_32::hash([], Hash).
@@ -615,5 +675,11 @@
 	fold_update([Chunk| Chunks], Object, State0, State) :-
 		Object::update_hash_state(State0, Chunk, State1),
 		fold_update(Chunks, Object, State1, State).
+
+	repeated_byte(0, _, []) :-
+		!.
+	repeated_byte(Count, Byte, [Byte| Bytes]) :-
+		Next is Count - 1,
+		repeated_byte(Next, Byte, Bytes).
 
 :- end_object.

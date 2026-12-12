@@ -597,10 +597,13 @@ allocation, or peak memory usage.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">djb2_64</span></code>, <code class="docutils literal notranslate"><span class="pre">sdbm_64</span></code>, <code class="docutils literal notranslate"><span class="pre">fnv1a_64</span></code>, <code class="docutils literal notranslate"><span class="pre">siphash_2_4</span></code>,
 <code class="docutils literal notranslate"><span class="pre">murmurhash3_x86_128</span></code>, <code class="docutils literal notranslate"><span class="pre">murmurhash3_x64_128</span></code>, <code class="docutils literal notranslate"><span class="pre">blake2b</span></code>,
 <code class="docutils literal notranslate"><span class="pre">blake2b(Key,DigestSize)</span></code>, <code class="docutils literal notranslate"><span class="pre">sha3_224</span></code>, <code class="docutils literal notranslate"><span class="pre">sha3_256</span></code>, <code class="docutils literal notranslate"><span class="pre">sha3_384</span></code>,
-<code class="docutils literal notranslate"><span class="pre">sha3_512</span></code>, <code class="docutils literal notranslate"><span class="pre">shake128(OutputBytes)</span></code>, <code class="docutils literal notranslate"><span class="pre">shake256(OutputBytes)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">sha1</span></code>, <code class="docutils literal notranslate"><span class="pre">sha224</span></code>, <code class="docutils literal notranslate"><span class="pre">sha256</span></code>, <code class="docutils literal notranslate"><span class="pre">sha384</span></code>, <code class="docutils literal notranslate"><span class="pre">sha512</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">sha3_512</span></code>, <code class="docutils literal notranslate"><span class="pre">shake128(OutputBytes)</span></code>, <code class="docutils literal notranslate"><span class="pre">shake256(OutputBytes)</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">sha512_256</span></code> objects are only loaded on backend Prolog compilers
 supporting unbounded integer arithmetic.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sha1</span></code>, <code class="docutils literal notranslate"><span class="pre">sha224</span></code>, <code class="docutils literal notranslate"><span class="pre">sha256</span></code>, <code class="docutils literal notranslate"><span class="pre">sha384</span></code>, and <code class="docutils literal notranslate"><span class="pre">sha512</span></code> also load
+on bounded-integer backends with enough range for their 32-bit word
+arithmetic. The bounded implementations of SHA-384 and SHA-512 use pairs
+of 32-bit words.</p>
 <p>SHA-224 and SHA-384 are based on the same block processing as SHA-256
 and SHA-512, respectively, differing only in their initial hash values
 and in truncating the output to 224 or 384 bits.</p>

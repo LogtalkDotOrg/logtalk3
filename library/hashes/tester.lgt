@@ -32,6 +32,7 @@
 			hash_common_32,
 			hash_common_64,
 			hash_32,
+			hash_sha_32,
 			hash_64
 		], [
 			debug(on),
@@ -61,6 +62,10 @@
 			debug(on),
 			source_data(on)
 		]),
+		(	current_prolog_flag(max_integer, Maximum), Maximum >= 0x7FFFFFFFF ->
+			logtalk_load([hash_sha_32, hash_sha_64_bounded], [debug(on), source_data(on)])
+		;	true
+		),
 		logtalk_load(lgtunit(loader)),
 		logtalk_load(tests_32, [hook(lgtunit)]),
 		tests_32::run

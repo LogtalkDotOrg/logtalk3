@@ -131,10 +131,14 @@ The library implements the following hashing algorithms:
 The ``djb2_64``, ``sdbm_64``, ``fnv1a_64``, ``siphash_2_4``,
 ``murmurhash3_x86_128``, ``murmurhash3_x64_128``, ``blake2b``,
 ``blake2b(Key,DigestSize)``, ``sha3_224``, ``sha3_256``, ``sha3_384``,
-``sha3_512``, ``shake128(OutputBytes)``, ``shake256(OutputBytes)``,
-``sha1``, ``sha224``, ``sha256``, ``sha384``, ``sha512``, and
+``sha3_512``, ``shake128(OutputBytes)``, ``shake256(OutputBytes)``, and
 ``sha512_256`` objects are only loaded on backend Prolog compilers
 supporting unbounded integer arithmetic.
+
+``sha1``, ``sha224``, ``sha256``, ``sha384``, and ``sha512`` also load
+on bounded-integer backends with enough range for their 32-bit word
+arithmetic. The bounded implementations of SHA-384 and SHA-512 use pairs
+of 32-bit words.
 
 SHA-224 and SHA-384 are based on the same block processing as SHA-256
 and SHA-512, respectively, differing only in their initial hash values

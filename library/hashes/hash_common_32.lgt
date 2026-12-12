@@ -22,9 +22,9 @@
 :- object(hash_common_32).
 
 	:- info([
-		version is 1:4:0,
+		version is 1:4:1,
 		author is 'Paulo Moura',
-		date is 2026-08-04,
+		date is 2026-12-12,
 		comment is 'Auxiliary predicates for the hashes library 32-bit algorithms.'
 	]).
 
@@ -155,7 +155,7 @@
 		Count is Shift /\ 31,
 		(	Count =:= 0 ->
 			Rotated is Value /\ Mask
-		;	Rotated is ((Value << Count) \/ (Value >> (32 - Count))) /\ Mask
+		;	Rotated is (((Value /\ (Mask >> Count)) << Count) \/ (Value >> (32 - Count))) /\ Mask
 		).
 
 	ror32(Value, Shift, Rotated) :-
@@ -163,7 +163,7 @@
 		Count is Shift /\ 31,
 		(	Count =:= 0 ->
 			Rotated is Value /\ Mask
-		;	Rotated is ((Value >> Count) \/ (Value << (32 - Count))) /\ Mask
+		;	Rotated is ((Value >> Count) \/ ((Value /\ (Mask >> (32 - Count))) << (32 - Count))) /\ Mask
 		).
 
 	pad_md(little, Bytes, LengthFieldBytes, PaddedBytes) :-
