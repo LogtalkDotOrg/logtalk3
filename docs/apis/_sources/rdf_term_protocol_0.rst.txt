@@ -8,14 +8,14 @@
 ``rdf_term_protocol``
 =====================
 
-RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, lexical forms, datatype IRIs, and language tags represented by atoms: ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.
+RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, datatype IRIs, and language tags represented by atoms. Lexical forms are atoms, or ``codes(Codes)`` containing Unicode scalar values when an atom cannot represent the text: ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.
 
 | **Availability:** 
 |    ``logtalk_load(rdf_protocols(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-06
+| **Version:** 1:1:0
+| **Date:** 2026-12-12
 
 | **Compilation flags:**
 |    ``static``
@@ -106,12 +106,12 @@ Constructs a simple literal term, i.e. a literal with the ``xsd:string`` datatyp
 | **Template:**
 |    ``new_literal(Lexical,Term)``
 | **Mode and number of proofs:**
-|    ``new_literal(+atom,-compound)`` - ``one_or_error``
+|    ``new_literal(+nonvar,-compound)`` - ``one_or_error``
 
 | **Exceptions:**
 |    ``Lexical`` is a variable:
 |        ``instantiation_error``
-|    ``Lexical`` is neither a variable nor an atom:
+|    ``Lexical`` is neither an atom nor a valid codes term:
 |        ``type_error(atom,Lexical)``
 
 
@@ -131,14 +131,14 @@ Constructs a typed literal term from a lexical form and a datatype IRI. The data
 | **Template:**
 |    ``new_literal(Lexical,Datatype,Term)``
 | **Mode and number of proofs:**
-|    ``new_literal(+atom,+atom,-compound)`` - ``one_or_error``
+|    ``new_literal(+nonvar,+atom,-compound)`` - ``one_or_error``
 
 | **Exceptions:**
 |    ``Lexical`` is a variable:
 |        ``instantiation_error``
 |    ``Datatype`` is a variable:
 |        ``instantiation_error``
-|    ``Lexical`` is neither a variable nor an atom:
+|    ``Lexical`` is neither an atom nor a valid codes term:
 |        ``type_error(atom,Lexical)``
 |    ``Datatype`` is neither a variable nor an atom:
 |        ``type_error(atom,Datatype)``
@@ -164,14 +164,14 @@ Constructs a language-tagged string literal term from a lexical form and a langu
 | **Template:**
 |    ``new_lang_literal(Lexical,Tag,Term)``
 | **Mode and number of proofs:**
-|    ``new_lang_literal(+atom,+atom,-compound)`` - ``one_or_error``
+|    ``new_lang_literal(+nonvar,+atom,-compound)`` - ``one_or_error``
 
 | **Exceptions:**
 |    ``Lexical`` is a variable:
 |        ``instantiation_error``
 |    ``Tag`` is a variable:
 |        ``instantiation_error``
-|    ``Lexical`` is neither a variable nor an atom:
+|    ``Lexical`` is neither an atom nor a valid codes term:
 |        ``type_error(atom,Lexical)``
 |    ``Tag`` is neither a variable nor an atom:
 |        ``type_error(atom,Tag)``
@@ -195,7 +195,7 @@ Constructs a directional language-tagged string literal term (RDF 1.2) from a le
 | **Template:**
 |    ``new_dir_lang_literal(Lexical,Tag,Direction,Term)``
 | **Mode and number of proofs:**
-|    ``new_dir_lang_literal(+atom,+atom,+atom,-compound)`` - ``one_or_error``
+|    ``new_dir_lang_literal(+nonvar,+atom,+atom,-compound)`` - ``one_or_error``
 
 | **Exceptions:**
 |    ``Lexical`` is a variable:
@@ -204,7 +204,7 @@ Constructs a directional language-tagged string literal term (RDF 1.2) from a le
 |        ``instantiation_error``
 |    ``Direction`` is a variable:
 |        ``instantiation_error``
-|    ``Lexical`` is neither a variable nor an atom:
+|    ``Lexical`` is neither an atom nor a valid codes term:
 |        ``type_error(atom,Lexical)``
 |    ``Tag`` is neither a variable nor an atom:
 |        ``type_error(atom,Tag)``
@@ -527,7 +527,7 @@ Returns the lexical form of a literal term. Fails if the term is not a literal.
 | **Template:**
 |    ``lexical_form(Literal,Lexical)``
 | **Mode and number of proofs:**
-|    ``lexical_form(+compound,-atom)`` - ``zero_or_one``
+|    ``lexical_form(+compound,-nonvar)`` - ``zero_or_one``
 
 
 ------------

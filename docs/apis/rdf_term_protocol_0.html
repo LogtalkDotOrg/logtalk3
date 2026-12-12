@@ -366,6 +366,7 @@
 <li class="toctree-l3"><a class="reference internal" href="rdf_parser_protocol_0.html">rdf_parser_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_serializer_protocol_0.html">rdf_serializer_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_store_backend_protocol_0.html">rdf_store_backend_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_store_estimate_protocol_0.html">rdf_store_estimate_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_store_protocol_0.html">rdf_store_protocol</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">rdf_term_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_vocabulary_protocol_0.html">rdf_vocabulary_protocol</a></li>
@@ -514,7 +515,7 @@
   <p class="right" id="rdf-term-protocol-0"><span id="index-0"></span><strong>protocol</strong></p>
 <section id="rdf-term-protocol">
 <h1><code class="docutils literal notranslate"><span class="pre">rdf_term_protocol</span></code><a class="headerlink" href="#rdf-term-protocol" title="Link to this heading"></a></h1>
-<p>RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, lexical forms, datatype IRIs, and language tags represented by atoms: <code class="docutils literal notranslate"><span class="pre">iri(IRI)</span></code>, <code class="docutils literal notranslate"><span class="pre">bnode(Label)</span></code>, <code class="docutils literal notranslate"><span class="pre">literal(Lexical,</span> <span class="pre">Datatype)</span></code> (for all literals with a datatype other than <code class="docutils literal notranslate"><span class="pre">rdf:langString</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf:dirLangString</span></code>, including plain <code class="docutils literal notranslate"><span class="pre">xsd:string</span></code> literals), <code class="docutils literal notranslate"><span class="pre">lang_literal(Lexical,</span> <span class="pre">Tag)</span></code> (with the language tag in lowercase), <code class="docutils literal notranslate"><span class="pre">dir_lang_literal(Lexical,</span> <span class="pre">Tag,</span> <span class="pre">Direction)</span></code> (with direction <code class="docutils literal notranslate"><span class="pre">ltr</span></code> or <code class="docutils literal notranslate"><span class="pre">rtl</span></code>; RDF 1.2), and <code class="docutils literal notranslate"><span class="pre">triple_term(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> (RDF 1.2; only allowed in the object position). Statements are triples <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> and quads <code class="docutils literal notranslate"><span class="pre">q(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> where the graph is <code class="docutils literal notranslate"><span class="pre">default</span></code> for the default graph or the IRI or blank node naming a graph.</p>
+<p>RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, datatype IRIs, and language tags represented by atoms. Lexical forms are atoms, or <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code> containing Unicode scalar values when an atom cannot represent the text: <code class="docutils literal notranslate"><span class="pre">iri(IRI)</span></code>, <code class="docutils literal notranslate"><span class="pre">bnode(Label)</span></code>, <code class="docutils literal notranslate"><span class="pre">literal(Lexical,</span> <span class="pre">Datatype)</span></code> (for all literals with a datatype other than <code class="docutils literal notranslate"><span class="pre">rdf:langString</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf:dirLangString</span></code>, including plain <code class="docutils literal notranslate"><span class="pre">xsd:string</span></code> literals), <code class="docutils literal notranslate"><span class="pre">lang_literal(Lexical,</span> <span class="pre">Tag)</span></code> (with the language tag in lowercase), <code class="docutils literal notranslate"><span class="pre">dir_lang_literal(Lexical,</span> <span class="pre">Tag,</span> <span class="pre">Direction)</span></code> (with direction <code class="docutils literal notranslate"><span class="pre">ltr</span></code> or <code class="docutils literal notranslate"><span class="pre">rtl</span></code>; RDF 1.2), and <code class="docutils literal notranslate"><span class="pre">triple_term(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> (RDF 1.2; only allowed in the object position). Statements are triples <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> and quads <code class="docutils literal notranslate"><span class="pre">q(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> where the graph is <code class="docutils literal notranslate"><span class="pre">default</span></code> for the default graph or the IRI or blank node naming a graph.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -523,8 +524,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-06</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-12</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -682,7 +683,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">new_literal(+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">new_literal(+nonvar,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -692,7 +693,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Lexical</span></code> is neither a variable nor an atom:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Lexical</span></code> is neither an atom nor a valid codes term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Lexical)</span></code></div>
 </div>
@@ -716,7 +717,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">new_literal(+atom,+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">new_literal(+nonvar,+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -730,7 +731,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Lexical</span></code> is neither a variable nor an atom:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Lexical</span></code> is neither an atom nor a valid codes term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Lexical)</span></code></div>
 </div>
@@ -766,7 +767,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">new_lang_literal(+atom,+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">new_lang_literal(+nonvar,+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -780,7 +781,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Lexical</span></code> is neither a variable nor an atom:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Lexical</span></code> is neither an atom nor a valid codes term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Lexical)</span></code></div>
 </div>
@@ -812,7 +813,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">new_dir_lang_literal(+atom,+atom,+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">new_dir_lang_literal(+nonvar,+atom,+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -830,7 +831,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Lexical</span></code> is neither a variable nor an atom:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Lexical</span></code> is neither an atom nor a valid codes term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Lexical)</span></code></div>
 </div>
@@ -1206,7 +1207,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">lexical_form(+compound,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">lexical_form(+compound,-nonvar)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
 </div>
 </div>
 <hr class="docutils" />

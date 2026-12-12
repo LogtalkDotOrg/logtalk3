@@ -31,6 +31,11 @@ Library
 * ADDED: New `regular_expressions` library providing a portable implementation
 of regular expressions based on PCRE features and semantics.
 
+* ADDED: New `rdf_store_estimate_protocol` optional protocol to the
+`rdf_protocols` library for estimating triple and quad pattern cardinalities.
+Also updated the `rdf_term_protocol` protocol to document and accept using the
+`codes(Codes)` representation for literal lexical forms.
+
 * IMPROVED: The `hashes` library to support SHA-1, SHA-224, SHA-256, SHA-384,
 and SHA-512 on bounded-integer backends with sufficient integer range. The
 SHA-384 and SHA-512 implementations use pairs of 32-bit words. Also fixed

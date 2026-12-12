@@ -33,6 +33,8 @@ its concrete syntaxes:
   graphs)
 - `rdf_store_protocol` - mutable stores (quads kept in the predicates of an
   object)
+- `rdf_store_estimate_protocol` - optional cardinality estimates for store
+  patterns
 - `rdf_store_backend_protocol` - storage primitives of the mutable stores
 - `rdf_facts_protocol` - conversion of statements to and from plain Prolog
   facts
@@ -72,9 +74,14 @@ To load this library, load its `loader.lgt` file:
 Term representation
 -------------------
 
-Terms are ground compound terms with IRIs, blank node labels, lexical
-forms, datatype IRIs, and language tags always represented by atoms (and
-never by backend-specific string types):
+Terms are ground compound terms with IRIs, blank node labels, datatype IRIs,
+and language tags represented by atoms. Literal lexical forms are atoms when
+the backend can represent the text as an atom. Otherwise they are
+`codes(Codes)`, where `Codes` is the list of Unicode scalar values. In
+particular, GNU Prolog uses this form for text containing U+0000. The
+`rdf_text` object in the `rdf` library converts between this representation
+and Unicode code points. Constructors normalize `codes(Codes)` inputs to the
+canonical representation for the backend:
 
 | Term | Representation |
 |---|---|
@@ -88,8 +95,8 @@ never by backend-specific string types):
 | Quad | `q(Subject, Predicate, Object, Graph)` with graph `default`, an IRI, or a blank node |
 
 Using a distinct functor for each kind of term (instead of overloading atoms)
-makes terms unambiguous, usable as dictionary keys, and independent of the
-backend Prolog compiler. The term protocol specifies a single place for
+makes terms unambiguous and usable as dictionary keys. Literal text has a
+canonical representation for each backend. The term protocol specifies a single place for
 checking the position rules: no literals as subjects or predicates, no blank
 nodes as predicates, and triple terms only as objects. A graph with no triple
 terms and no directional language-tagged strings is an RDF 1.1 graph; the

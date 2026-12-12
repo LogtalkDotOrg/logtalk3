@@ -22,10 +22,10 @@
 :- protocol(rdf_term_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
-		comment is 'RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, lexical forms, datatype IRIs, and language tags represented by atoms: ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.',
+		date is 2026-12-12,
+		comment is 'RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, datatype IRIs, and language tags represented by atoms. Lexical forms are atoms, or ``codes(Codes)`` containing Unicode scalar values when an atom cannot represent the text: ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.',
 		see_also is [rdf_graph_protocol, rdf_dataset_protocol]
 	]).
 
@@ -54,25 +54,25 @@
 	]).
 
 	:- public(new_literal/2).
-	:- mode(new_literal(+atom, -compound), one_or_error).
+	:- mode(new_literal(+nonvar, -compound), one_or_error).
 	:- info(new_literal/2, [
 		comment is 'Constructs a simple literal term, i.e. a literal with the ``xsd:string`` datatype, from a lexical form.',
 		argnames is ['Lexical', 'Term'],
 		exceptions is [
 			'``Lexical`` is a variable' - instantiation_error,
-			'``Lexical`` is neither a variable nor an atom' - type_error(atom, 'Lexical')
+			'``Lexical`` is neither an atom nor a valid codes term' - type_error(atom, 'Lexical')
 		]
 	]).
 
 	:- public(new_literal/3).
-	:- mode(new_literal(+atom, +atom, -compound), one_or_error).
+	:- mode(new_literal(+nonvar, +atom, -compound), one_or_error).
 	:- info(new_literal/3, [
 		comment is 'Constructs a typed literal term from a lexical form and a datatype IRI. The datatype cannot be ``rdf:langString`` or ``rdf:dirLangString``. Lexical forms are not checked against the datatype lexical space. Use the ``well_typed_literal/1`` predicate to check literals.',
 		argnames is ['Lexical', 'Datatype', 'Term'],
 		exceptions is [
 			'``Lexical`` is a variable' - instantiation_error,
 			'``Datatype`` is a variable' - instantiation_error,
-			'``Lexical`` is neither a variable nor an atom' - type_error(atom, 'Lexical'),
+			'``Lexical`` is neither an atom nor a valid codes term' - type_error(atom, 'Lexical'),
 			'``Datatype`` is neither a variable nor an atom' - type_error(atom, 'Datatype'),
 			'``Datatype`` is an atom but not a valid IRI' - domain_error(iri, 'Datatype'),
 			'``Datatype`` is an atom but not a valid literal datatype' - domain_error(literal_datatype, 'Datatype')
@@ -80,21 +80,21 @@
 	]).
 
 	:- public(new_lang_literal/3).
-	:- mode(new_lang_literal(+atom, +atom, -compound), one_or_error).
+	:- mode(new_lang_literal(+nonvar, +atom, -compound), one_or_error).
 	:- info(new_lang_literal/3, [
 		comment is 'Constructs a language-tagged string literal term from a lexical form and a language tag. The language tag must be syntactically well-formed and is converted to lowercase.',
 		argnames is ['Lexical', 'Tag', 'Term'],
 		exceptions is [
 			'``Lexical`` is a variable' - instantiation_error,
 			'``Tag`` is a variable' - instantiation_error,
-			'``Lexical`` is neither a variable nor an atom' - type_error(atom, 'Lexical'),
+			'``Lexical`` is neither an atom nor a valid codes term' - type_error(atom, 'Lexical'),
 			'``Tag`` is neither a variable nor an atom' - type_error(atom, 'Tag'),
 			'``Tag`` is an atom but not a well-formed language tag' - domain_error(language_tag, 'Tag')
 		]
 	]).
 
 	:- public(new_dir_lang_literal/4).
-	:- mode(new_dir_lang_literal(+atom, +atom, +atom, -compound), one_or_error).
+	:- mode(new_dir_lang_literal(+nonvar, +atom, +atom, -compound), one_or_error).
 	:- info(new_dir_lang_literal/4, [
 		comment is 'Constructs a directional language-tagged string literal term (RDF 1.2) from a lexical form, a language tag, and a base direction (``ltr`` or ``rtl``). The language tag must be syntactically well-formed and is converted to lowercase.',
 		argnames is ['Lexical', 'Tag', 'Direction', 'Term'],
@@ -102,7 +102,7 @@
 			'``Lexical`` is a variable' - instantiation_error,
 			'``Tag`` is a variable' - instantiation_error,
 			'``Direction`` is a variable' - instantiation_error,
-			'``Lexical`` is neither a variable nor an atom' - type_error(atom, 'Lexical'),
+			'``Lexical`` is neither an atom nor a valid codes term' - type_error(atom, 'Lexical'),
 			'``Tag`` is neither a variable nor an atom' - type_error(atom, 'Tag'),
 			'``Direction`` is neither a variable nor an atom' - type_error(atom, 'Direction'),
 			'``Tag`` is an atom but not a well-formed language tag' - domain_error(language_tag, 'Tag'),
@@ -222,7 +222,7 @@
 	]).
 
 	:- public(lexical_form/2).
-	:- mode(lexical_form(+compound, -atom), zero_or_one).
+	:- mode(lexical_form(+compound, -nonvar), zero_or_one).
 	:- info(lexical_form/2, [
 		comment is 'Returns the lexical form of a literal term. Fails if the term is not a literal.',
 		argnames is ['Literal', 'Lexical']

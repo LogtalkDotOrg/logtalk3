@@ -27,6 +27,7 @@
 		rdf_graph_protocol,
 		rdf_dataset_protocol,
 		rdf_store_protocol,
+		rdf_store_estimate_protocol,
 		rdf_store_backend_protocol,
 		rdf_handler_protocol,
 		rdf_parser_protocol,

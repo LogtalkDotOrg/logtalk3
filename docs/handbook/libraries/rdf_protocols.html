@@ -492,6 +492,8 @@ common namespace)</p></li>
 named graphs)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_store_protocol</span></code> - mutable stores (quads kept in the predicates
 of an object)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rdf_store_estimate_protocol</span></code> - optional cardinality estimates for
+store patterns</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_store_backend_protocol</span></code> - storage primitives of the mutable
 stores</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">rdf_facts_protocol</span></code> - conversion of statements to and from plain
@@ -527,9 +529,14 @@ link in a web browser.</p>
 </section>
 <section id="term-representation">
 <h2>Term representation<a class="headerlink" href="#term-representation" title="Link to this heading"></a></h2>
-<p>Terms are ground compound terms with IRIs, blank node labels, lexical
-forms, datatype IRIs, and language tags always represented by atoms (and
-never by backend-specific string types):</p>
+<p>Terms are ground compound terms with IRIs, blank node labels, datatype
+IRIs, and language tags represented by atoms. Literal lexical forms are
+atoms when the backend can represent the text as an atom. Otherwise they
+are <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>, where <code class="docutils literal notranslate"><span class="pre">Codes</span></code> is the list of Unicode scalar
+values. In particular, GNU Prolog uses this form for text containing
+U+0000. The <code class="docutils literal notranslate"><span class="pre">rdf_text</span></code> object in the <code class="docutils literal notranslate"><span class="pre">rdf</span></code> library converts between
+this representation and Unicode code points. Constructors normalize
+<code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code> inputs to the canonical representation for the backend:</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Term</p></th>
@@ -572,14 +579,14 @@ graph <code class="docutils literal notranslate"><span class="pre">default</span
 </tbody>
 </table>
 <p>Using a distinct functor for each kind of term (instead of overloading
-atoms) makes terms unambiguous, usable as dictionary keys, and
-independent of the backend Prolog compiler. The term protocol specifies
-a single place for checking the position rules: no literals as subjects
-or predicates, no blank nodes as predicates, and triple terms only as
-objects. A graph with no triple terms and no directional language-tagged
-strings is an RDF 1.1 graph; the <code class="docutils literal notranslate"><span class="pre">rdf_version/2</span></code> predicates specified
-by the protocols return the minimum version required by terms,
-statements, graphs, and datasets.</p>
+atoms) makes terms unambiguous and usable as dictionary keys. Literal
+text has a canonical representation for each backend. The term protocol
+specifies a single place for checking the position rules: no literals as
+subjects or predicates, no blank nodes as predicates, and triple terms
+only as objects. A graph with no triple terms and no directional
+language-tagged strings is an RDF 1.1 graph; the <code class="docutils literal notranslate"><span class="pre">rdf_version/2</span></code>
+predicates specified by the protocols return the minimum version
+required by terms, statements, graphs, and datasets.</p>
 </section>
 <section id="conventions">
 <h2>Conventions<a class="headerlink" href="#conventions" title="Link to this heading"></a></h2>
