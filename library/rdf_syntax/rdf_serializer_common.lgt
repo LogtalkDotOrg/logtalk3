@@ -19,19 +19,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- category(rdf_serializer_common,
+:- category(rdf_serializer_common(_Representation_),
 	implements(rdf_serializer_protocol),
 	extends(rdf_options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'Common code for RDF syntax serializers: sink handling, option processing, statement validation, version selection, ordering, and writing of terms using the N-Triples syntax (also valid in Turtle and N-Quads). Serializers import this category and define the ``syntax/1``, ``normalize_statement/2``, and ``document_codes/3`` predicates.',
 		remarks is [
 			'Version' - 'The effective version is the minimum version required by the statements when the ``version/1`` option is ``auto``. Serializers announce the version of the document (using the syntax version directive) only when the ``version/1`` option explicitly selects ``''1.2''``, which means that the default output of N-Triples and N-Quads serializers is in the canonical form (which must not include a version directive).',
 			'Term syntax' - 'Literal lexical forms are written using the canonical N-Triples escapes. Literals with the ``xsd:string`` datatype are written without the datatype.',
-			'Encoding' - 'Documents written to files are encoded as UTF-8 on the backends that support selecting the encoding when opening a file. On other backends, the default encoding of the backend is used. Documents written to streams are encoded using the encoding of the stream, which is set by the application.'
+			'Encoding' - 'Files use UTF-8 stream encoding when supported. On backends without Unicode support, literal text in character-list and code-list representations is explicitly encoded as UTF-8. Streams use the encoding set by the application.'
 		]
 	]).
 
@@ -103,6 +104,7 @@
 		serialize(Sink, Statements, []).
 
 	serialize(Sink, Statements, Options) :-
+		rdf_text(_Representation_)::check_representation,
 		check_sink(Sink),
 		context(Context),
 		check(list, Statements, Context),
@@ -208,7 +210,7 @@
 		).
 
 	first_statement_requiring_12([Statement| Statements], Required) :-
-		(	rdf::rdf_version(Statement, '1.2') ->
+		(	rdf(_Representation_)::rdf_version(Statement, '1.2') ->
 			Required = Statement
 		;	first_statement_requiring_12(Statements, Required)
 		).
@@ -330,7 +332,7 @@
 
 	nt_literal(Lexical) -->
 		[0'"],
-		{atom_codes(Lexical, Codes)},
+		{rdf_text(_Representation_)::native_codes(Lexical, Codes)},
 		literal_codes(Codes),
 		[0'"].
 
@@ -348,6 +350,10 @@
 	literal_code(0'") --> !, [0'\\, 0'"].
 	literal_code(0'\\) --> !, [0'\\, 0'\\].
 	literal_code(Code) -->
+		{current_logtalk_flag(unicode, bmp), Code > 0xFFFF},
+		!,
+		uchar_long(Code).
+	literal_code(Code) -->
 		{Code < 0x20 ; Code == 0x7F ; Code == 0xFFFE ; Code == 0xFFFF},
 		!,
 		uchar(Code).
@@ -362,6 +368,17 @@
 		hex_digit(Code, 4),
 		hex_digit(Code, 0).
 
+	uchar_long(Code) -->
+		[0'\\, 0'U],
+		hex_digit(Code, 28),
+		hex_digit(Code, 24),
+		hex_digit(Code, 20),
+		hex_digit(Code, 16),
+		hex_digit(Code, 12),
+		hex_digit(Code, 8),
+		hex_digit(Code, 4),
+		hex_digit(Code, 0).
+
 	hex_digit(Code, Shift) -->
 		{	Digit is (Code >> Shift) /\ 0xF,
 			(	Digit < 10 ->
@@ -370,5 +387,18 @@
 			)
 		},
 		[Hex].
+
+:- end_category.
+
+
+:- category(rdf_serializer_common,
+	extends(rdf_serializer_common(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF syntax support using atom lexical forms.'
+	]).
 
 :- end_category.

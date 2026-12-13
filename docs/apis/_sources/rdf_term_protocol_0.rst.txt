@@ -8,14 +8,14 @@
 ``rdf_term_protocol``
 =====================
 
-RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, datatype IRIs, and language tags represented by atoms. Lexical forms are atoms, or ``codes(Codes)`` containing Unicode scalar values when an atom cannot represent the text: ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.
+RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, datatype IRIs, and language tags represented by atoms. Lexical forms use the representation selected by the implementation (atoms, lists of characters, or lists of Unicode scalar values): ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.
 
 | **Availability:** 
 |    ``logtalk_load(rdf_protocols(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-12
+| **Version:** 1:2:0
+| **Date:** 2026-12-13
 
 | **Compilation flags:**
 |    ``static``
@@ -111,8 +111,8 @@ Constructs a simple literal term, i.e. a literal with the ``xsd:string`` datatyp
 | **Exceptions:**
 |    ``Lexical`` is a variable:
 |        ``instantiation_error``
-|    ``Lexical`` is neither an atom nor a valid codes term:
-|        ``type_error(atom,Lexical)``
+|    ``Lexical`` is not valid in the selected representation:
+|        ``type_error(Representation,Lexical)``
 
 
 ------------
@@ -138,8 +138,8 @@ Constructs a typed literal term from a lexical form and a datatype IRI. The data
 |        ``instantiation_error``
 |    ``Datatype`` is a variable:
 |        ``instantiation_error``
-|    ``Lexical`` is neither an atom nor a valid codes term:
-|        ``type_error(atom,Lexical)``
+|    ``Lexical`` is not valid in the selected representation:
+|        ``type_error(Representation,Lexical)``
 |    ``Datatype`` is neither a variable nor an atom:
 |        ``type_error(atom,Datatype)``
 |    ``Datatype`` is an atom but not a valid IRI:
@@ -171,8 +171,8 @@ Constructs a language-tagged string literal term from a lexical form and a langu
 |        ``instantiation_error``
 |    ``Tag`` is a variable:
 |        ``instantiation_error``
-|    ``Lexical`` is neither an atom nor a valid codes term:
-|        ``type_error(atom,Lexical)``
+|    ``Lexical`` is not valid in the selected representation:
+|        ``type_error(Representation,Lexical)``
 |    ``Tag`` is neither a variable nor an atom:
 |        ``type_error(atom,Tag)``
 |    ``Tag`` is an atom but not a well-formed language tag:
@@ -204,8 +204,8 @@ Constructs a directional language-tagged string literal term (RDF 1.2) from a le
 |        ``instantiation_error``
 |    ``Direction`` is a variable:
 |        ``instantiation_error``
-|    ``Lexical`` is neither an atom nor a valid codes term:
-|        ``type_error(atom,Lexical)``
+|    ``Lexical`` is not valid in the selected representation:
+|        ``type_error(Representation,Lexical)``
 |    ``Tag`` is neither a variable nor an atom:
 |        ``type_error(atom,Tag)``
 |    ``Direction`` is neither a variable nor an atom:

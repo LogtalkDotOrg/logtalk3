@@ -8,14 +8,14 @@
 ``json_ld_utils``
 =================
 
-Internal utility predicates shared by the JSON-LD processing algorithms. JSON values use a canonical representation: ``json_object(Pairs)`` for JSON objects (a list of ``Key-Value`` pairs with atom keys), lists for arrays, atoms for strings, numbers for numbers, and ``json_literal(null)``, ``json_literal(true)``, and ``json_literal(false)`` for the JSON literals. Not part of the public API of the ``json_ld`` library.
+Internal utility predicates shared by the JSON-LD processing algorithms. JSON values use a canonical representation: ``json_object(Pairs)`` for JSON objects (a list of ``Key-Value`` pairs with atom keys), lists for arrays, atoms or ``json_text(Codes)`` for strings, numbers for numbers, and ``json_literal(null)``, ``json_literal(true)``, and ``json_literal(false)`` for the JSON literals. Not part of the public API of the ``json_ld`` library.
 
 | **Availability:** 
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-08
+| **Version:** 1:1:0
+| **Date:** 2026-12-13
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``

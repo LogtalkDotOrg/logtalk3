@@ -67,7 +67,7 @@
 
 	:- uses(rdf_lexical, [
 		bad//1, blank_node_label//1, hspaces//0, iriref//1, lang_dir//2, skip_comment//0, skip_to_eol//0,
-		string_literal//2
+		string_literal//2, string_literal_codes//2
 	]).
 
 	:- uses(list, [
@@ -309,8 +309,8 @@
 
 	literal(Config, Version, Literal) -->
 		[0'"],
-		string_literal(0'", Lexical),
-		literal_suffix(Config, Version, Lexical, Literal).
+		string_literal_codes(0'", Codes),
+		literal_suffix(Config, Version, parsed_codes(Codes), Literal).
 
 	literal_suffix(Config, Version, Lexical, Literal) -->
 		hspaces,

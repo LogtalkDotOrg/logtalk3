@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf_isomorphism,
+:- object(rdf_isomorphism(_Representation_),
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'RDF graph and dataset isomorphism checking: two sets of statements are isomorphic when there is a bijection between their blank nodes that maps one set into the other.',
 		remarks is [
 			'Statements' - 'Graphs are represented by lists of triples (``t(Subject, Predicate, Object)``) and datasets by lists of quads (``q(Subject, Predicate, Object, Graph)``), as returned by the ``triples/2`` and ``quads/2`` predicates of the graph and dataset stores. Statements are handled as sets: the order of the statements and duplicated statements are irrelevant.',
@@ -48,7 +49,7 @@
 		group_sorted_by_key/2, keys/2, transpose/2, values/2
 	]).
 
-	:- uses(rdf, [
+	:- uses(rdf(_Representation_), [
 		well_formed_quad/1, well_formed_triple/1
 	]).
 
@@ -183,7 +184,7 @@
 
 	normalize_term(literal(Lexical, Datatype), Term) :-
 		!,
-		(	rdf::canonical_literal(literal(Lexical, Datatype), Canonical) ->
+		(	rdf(_Representation_)::canonical_literal(literal(Lexical, Datatype), Canonical) ->
 			Term = Canonical
 		;	Term = literal(Lexical, Datatype)
 		).
@@ -401,5 +402,18 @@
 	bnode_pairs_([], []).
 	bnode_pairs_([Label1-Label2| Pairs0], [bnode(Label1)-bnode(Label2)| Pairs]) :-
 		bnode_pairs_(Pairs0, Pairs).
+
+:- end_object.
+
+
+:- object(rdf_isomorphism,
+	extends(rdf_isomorphism(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF isomorphism using atom lexical forms.'
+	]).
 
 :- end_object.

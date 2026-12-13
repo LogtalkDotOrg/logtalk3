@@ -19,8 +19,8 @@ JSON-LD 1.1 parser, generator, and processor. Builds on top of the ``json`` libr
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:1:0
-| **Date:** 2026-12-09
+| **Version:** 2:1:1
+| **Date:** 2026-12-13
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -41,6 +41,8 @@ JSON-LD 1.1 parser, generator, and processor. Builds on top of the ``json`` libr
 |    :ref:`json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_ld_terms/3>`
 |    :ref:`json_ld_utils <json_ld_utils/0>`
 |    :ref:`list <list/0>`
+|    :ref:`reader <reader/0>`
+|    :ref:`utf_8_character_set <utf_8_character_set/0>`
 
 | **Remarks:**
 |    (none)

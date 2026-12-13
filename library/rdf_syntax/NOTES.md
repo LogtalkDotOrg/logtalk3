@@ -74,6 +74,20 @@ To load this library, load its `loader.lgt` file:
 The library also loads the `options`, `dictionaries`, `reader`, and `rdf`
 libraries.
 
+The parametric syntax objects select literal lexical forms using `atom`,
+`chars`, or `codes`, e.g. `n_triples(codes)` and `turtle(codes)`. Their
+non-parametric counterparts use atoms. Use the same literal representation in
+a parser, graph or store, and serializer. On backends without Unicode support,
+UTF-8 conversion is performed explicitly for syntax character codes.
+For `codes(Codes)` document sources and sinks on a backend without Unicode
+support, the syntax code lists contain UTF-8 octets; literal lexical forms
+selected by `Representation = codes` contain Unicode scalar values. These
+are separate representations.
+
+On GNU Prolog, use a binary stream for a `stream(Stream)` source that may
+contain raw U+0000. Files are opened appropriately by the parsers. Text
+streams cannot return U+0000 using that backend's character input predicates.
+
 
 Testing
 -------
@@ -117,14 +131,14 @@ already generated (e.g., for a blank node written as `[]` in Turtle).
 Encoding
 --------
 
-Files are read and written as UTF-8 (the encoding required by the RDF
-syntaxes) on the backends that support the `encoding('UTF-8')` stream option
-(SWI-Prolog, SICStus Prolog, and Shumway Prolog). Line break translations are
-disabled using the `eol(lf)` stream option when supported. On the other
-backends (GNU Prolog and ECLiPSe), the default encoding of the backend is
-used and non-ASCII documents are not supported. Streams are read and written
-using their own encoding, which must be set by the application when opening
-the streams.
+Files use the `encoding('UTF-8')` stream option when the backend supports it.
+Line break translations are disabled using `eol(lf)` when supported. On
+backends without Unicode support, syntax input and output use native octets,
+and the parsers and serializers explicitly convert UTF-8 for literal text
+when a character-list or code-list representation is selected. Streams use
+the encoding set by the application when opening them. For these selected
+representations, malformed UTF-8 is reported as a syntax error, including in
+comments and other parts of a document outside literal text.
 
 
 Serializer design
@@ -150,10 +164,8 @@ Limitations
   points before parsing (a Turtle statement can span the whole document), and
   the pretty Turtle serializer (which groups statements) generates the whole
   document as a list of code points before writing it to the sink.
-- Files are only read and written as UTF-8 on the backends that support
-  selecting the encoding when opening a file (see above). Streams use the
-  encoding set by the application. Backends with limited Unicode support (see
-  the Logtalk `unicode` flag) cannot process documents with code points
-  outside their supported range.
+- Atom-based text remains subject to the backend's atom and character
+  limitations. On backends with limited Unicode support, these limitations
+  also apply to RDF identifiers, which are represented as atoms.
 - Syntax errors are fatal: parsers do not recover from errors and do not
   report more than one error.

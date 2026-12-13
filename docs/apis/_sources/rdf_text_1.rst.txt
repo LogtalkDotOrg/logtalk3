@@ -1,0 +1,170 @@
+.. index:: single: rdf_text(Representation)
+.. _rdf_text/1:
+
+.. rst-class:: right
+
+**object**
+
+``rdf_text(Representation)``
+============================
+
+* ``Representation`` - One of atom, chars, or codes.
+
+
+Conversion and validation of RDF literal lexical forms.
+
+| **Availability:** 
+|    ``logtalk_load(rdf(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-13
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`type <type/0>`
+|    :ref:`utf_8_character_set <utf_8_character_set/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: valid/1
+.. _rdf_text/1::valid/1:
+
+``valid/1``
+^^^^^^^^^^^
+
+True when the argument is valid text in the selected representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid(Text)``
+| **Mode and number of proofs:**
+|    ``valid(@term)`` - ``zero_or_one_or_error``
+
+
+------------
+
+.. index:: check_representation/0
+.. _rdf_text/1::check_representation/0:
+
+``check_representation/0``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the selected text representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``check_representation`` - ``one_or_error``
+
+
+------------
+
+.. index:: codes/2
+.. _rdf_text/1::codes/2:
+
+``codes/2``
+^^^^^^^^^^^
+
+Converts text to character codes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``codes(Text,Codes)``
+| **Mode and number of proofs:**
+|    ``codes(+nonvar,-list(integer))`` - ``zero_or_one_or_error``
+
+
+------------
+
+.. index:: from_codes/2
+.. _rdf_text/1::from_codes/2:
+
+``from_codes/2``
+^^^^^^^^^^^^^^^^
+
+Converts character codes to the selected representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``from_codes(Codes,Text)``
+| **Mode and number of proofs:**
+|    ``from_codes(+list(integer),-nonvar)`` - ``zero_or_one_or_error``
+
+
+------------
+
+.. index:: native_codes/2
+.. _rdf_text/1::native_codes/2:
+
+``native_codes/2``
+^^^^^^^^^^^^^^^^^^
+
+Converts text to codes used by RDF syntax streams.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``native_codes(Text,Codes)``
+| **Mode and number of proofs:**
+|    ``native_codes(+nonvar,-list(integer))`` - ``zero_or_one_or_error``
+
+
+------------
+
+.. index:: from_native_codes/2
+.. _rdf_text/1::from_native_codes/2:
+
+``from_native_codes/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts codes from an RDF syntax stream to text.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``from_native_codes(Codes,Text)``
+| **Mode and number of proofs:**
+|    ``from_native_codes(+list(integer),-nonvar)`` - ``zero_or_one_or_error``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

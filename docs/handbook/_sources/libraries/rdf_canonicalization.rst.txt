@@ -112,6 +112,10 @@ identical labels (which would give the same path) are not repeated.
 Usage
 -----
 
+``rdf_canonicalization(Representation)`` selects ``atom``, ``chars``, or
+``codes`` for literal lexical forms. The non-parametric
+``rdf_canonicalization`` object uses atoms.
+
 Canonical N-Quads
 ~~~~~~~~~~~~~~~~~
 

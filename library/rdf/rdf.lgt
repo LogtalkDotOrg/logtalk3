@@ -19,20 +19,21 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf,
+:- object(rdf(_Representation_),
 	implements(rdf_term_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
+		date is 2026-12-13,
 		comment is 'RDF 1.1 and RDF 1.2 terms, triples, and quads constructors, type-checking predicates, accessors, and comparison.',
+		parameters is ['Representation' - 'Literal lexical form representation: atom, chars, or codes.'],
 		remarks is [
 			'Constructors' - 'The constructors check the lexical validity of their arguments: IRIs must be valid as per RFC 3987 (using the ``iri`` library), blank node labels must be valid as per the N-Triples and Turtle ``BLANK_NODE_LABEL`` production, and language tags must be syntactically well-formed as per the N-Triples and Turtle ``LANGTAG`` production (there are no checks of the subtags against the IANA language subtag registry).',
 			'Type-checking predicates' - 'The ``is_term/1``, ``is_iri/1``, ``is_bnode/1``, ``is_literal/1``, ``is_triple_term/1``, ``well_formed_triple/1``, and ``well_formed_quad/1`` predicates only check the term structure, including the position rules (but not the lexical validity of IRIs, labels, or language tags), which makes them cheap enough to be used when updating graphs and datasets. Use the ``valid_term/1``, ``valid_triple/1``, and ``valid_quad/1`` predicates to also check the lexical validity of terms created without using the constructors.',
 			'Literals' - 'Lexical forms are not validated against their datatypes by the constructors. Use the ``well_typed_literal/1`` predicate to check literals with datatypes supported by the ``xsd_datatypes`` library, and the ``canonical_literal/2`` predicate to map them to their canonical lexical form.',
 			'Lowercase language tags' - 'Language tags are converted to lowercase (ASCII letters only) by the constructors, as language tags are case-insensitive.',
-			'Total order' - 'The ``compare_terms/3`` predicate uses the standard order of atoms for IRIs, labels, lexical forms, datatypes, and language tags.'
+			'Total order' - 'The ``compare_terms/3`` predicate uses the standard order of atoms for IRIs, labels, datatypes, and language tags, and orders lexical forms by their text.'
 		]
 	]).
 
@@ -44,7 +45,7 @@
 		iri/2 as xsd_iri/2
 	]).
 
-	:- uses(xsd_datatypes(atom), [
+	:- uses(xsd_datatypes(_Representation_), [
 		datatype_iri/2 as xsd_datatype_iri/2, canonical/3 as xsd_canonical/3, equal/4 as xsd_equal/4, valid/2 as xsd_valid/2
 	]).
 
@@ -73,14 +74,14 @@
 		;	domain_error(bnode_label, Label)
 		).
 
-	new_literal(Lexical, literal(Lexical, Datatype)) :-
+	new_literal(Lexical, literal(Text, Datatype)) :-
 		context(Context),
-		check(atom, Lexical, Context),
+		normalize_lexical(Lexical, Text, Context),
 		xsd_iri(string, Datatype).
 
-	new_literal(Lexical, Datatype, literal(Lexical, Datatype)) :-
+	new_literal(Lexical, Datatype, literal(Text, Datatype)) :-
 		context(Context),
-		check(atom, Lexical, Context),
+		normalize_lexical(Lexical, Text, Context),
 		check(atom, Datatype, Context),
 		(	iri(atom)::valid(Datatype) ->
 			true
@@ -91,21 +92,31 @@
 		;	true
 		).
 
-	new_lang_literal(Lexical, Tag, lang_literal(Lexical, LowercaseTag)) :-
+	new_lang_literal(Lexical, Tag, lang_literal(Text, LowercaseTag)) :-
 		context(Context),
-		check(atom, Lexical, Context),
+		normalize_lexical(Lexical, Text, Context),
 		check(atom, Tag, Context),
 		lowercase_language_tag(Tag, LowercaseTag).
 
-	new_dir_lang_literal(Lexical, Tag, Direction, dir_lang_literal(Lexical, LowercaseTag, Direction)) :-
+	new_dir_lang_literal(Lexical, Tag, Direction, dir_lang_literal(Text, LowercaseTag, Direction)) :-
 		context(Context),
-		check(atom, Lexical, Context),
+		normalize_lexical(Lexical, Text, Context),
 		check(atom, Tag, Context),
 		check(atom, Direction, Context),
 		lowercase_language_tag(Tag, LowercaseTag),
 		(	direction(Direction) ->
 			true
 		;	domain_error(base_direction, Direction)
+		).
+
+	normalize_lexical(Lexical, Lexical, Context) :-
+		(	var(Lexical) ->
+			throw(error(instantiation_error, Context))
+		;	rdf_text(_Representation_)::valid(Lexical) ->
+			true
+		;	_Representation_ == atom ->
+			check(atom, Lexical, Context)
+		;	throw(error(type_error(_Representation_, Lexical), Context))
 		).
 
 	new_triple_term(Subject, Predicate, Object, triple_term(Subject, Predicate, Object)) :-
@@ -202,16 +213,16 @@
 		atom_codes(Label, Codes),
 		bnode_label(Codes).
 	valid_term_(literal(Lexical, Datatype)) :-
-		atom(Lexical),
+		rdf_text(_Representation_)::valid(Lexical),
 		atom(Datatype),
 		\+ language_datatype(Datatype),
 		iri(atom)::valid(Datatype),
 		well_typed_literal(literal(Lexical, Datatype)).
 	valid_term_(lang_literal(Lexical, Tag)) :-
-		atom(Lexical),
+		rdf_text(_Representation_)::valid(Lexical),
 		valid_language_tag(Tag).
 	valid_term_(dir_lang_literal(Lexical, Tag, Direction)) :-
-		atom(Lexical),
+		rdf_text(_Representation_)::valid(Lexical),
 		valid_language_tag(Tag),
 		direction(Direction).
 	valid_term_(triple_term(Subject, Predicate, Object)) :-
@@ -244,14 +255,14 @@
 	term_type_(bnode(Label), bnode) :-
 		atom(Label).
 	term_type_(literal(Lexical, Datatype), literal) :-
-		atom(Lexical),
+		rdf_text(_Representation_)::valid(Lexical),
 		atom(Datatype),
 		\+ language_datatype(Datatype).
 	term_type_(lang_literal(Lexical, Tag), literal) :-
-		atom(Lexical),
+		rdf_text(_Representation_)::valid(Lexical),
 		atom(Tag).
 	term_type_(dir_lang_literal(Lexical, Tag, Direction), literal) :-
-		atom(Lexical),
+		rdf_text(_Representation_)::valid(Lexical),
 		atom(Tag),
 		direction(Direction).
 	term_type_(triple_term(Subject, Predicate, Object), triple_term) :-
@@ -326,9 +337,12 @@
 			)
 		).
 
-	literal_key(literal(Lexical, Datatype), key(Lexical, 1, Datatype, '')).
-	literal_key(lang_literal(Lexical, Tag), key(Lexical, 2, Tag, '')).
-	literal_key(dir_lang_literal(Lexical, Tag, Direction), key(Lexical, 3, Tag, Direction)).
+	literal_key(literal(Lexical, Datatype), key(Codes, 1, Datatype, '')) :-
+		rdf_text(_Representation_)::codes(Lexical, Codes).
+	literal_key(lang_literal(Lexical, Tag), key(Codes, 2, Tag, '')) :-
+		rdf_text(_Representation_)::codes(Lexical, Codes).
+	literal_key(dir_lang_literal(Lexical, Tag, Direction), key(Codes, 3, Tag, Direction)) :-
+		rdf_text(_Representation_)::codes(Lexical, Codes).
 
 	rdf_version(Statement, Version) :-
 		(	needs_rdf_12(Statement) ->
@@ -492,5 +506,19 @@
 		(	ascii_alpha(Code) -> true
 		;	ascii_digit(Code)
 		).
+
+:- end_object.
+
+
+:- object(rdf,
+	extends(rdf(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF terms using atom literal lexical forms.',
+		see_also is [rdf(_)]
+	]).
 
 :- end_object.

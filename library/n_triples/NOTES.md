@@ -59,6 +59,9 @@ To test this library, load its `tester.lgt` file:
 Usage
 -----
 
+`n_triples(Representation)` selects `atom`, `chars`, or `codes` for literal
+lexical forms. The non-parametric `n_triples` object uses atoms.
+
 ### Parsing
 
 Documents can be parsed from files, streams, and lists of codes, characters,

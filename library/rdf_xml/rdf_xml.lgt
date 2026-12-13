@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf_xml,
-	imports((rdf_parser_common, rdf_xml_grammar))).
+:- object(rdf_xml(_Representation_),
+	imports((rdf_parser_common(_Representation_), rdf_xml_grammar))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'RDF/XML parser supporting RDF 1.1 XML Syntax and RDF 1.2 XML Syntax (triple terms, annotations, directional language-tagged strings, and version announcements). Statements are triples ``t(Subject, Predicate, Object)``.',
 		remarks is [
 			'Protocols' - 'Implements the ``rdf_parser_protocol`` protocol. There is no serializer.',
@@ -38,6 +39,32 @@
 	syntax(rdf_xml).
 
 	parse_document(Codes, Config, Out0, Out) :-
-		^^parse_rdf_xml(Codes, Config, Out0, Out).
+		(	current_logtalk_flag(unicode, unsupported) ->
+			(	utf_8_character_set::bytes_to_codes(Codes, UnicodeCodes) ->
+				true
+			;	throw(rdf_syntax_error('invalid UTF-8', Codes))
+			),
+			catch(
+				^^parse_rdf_xml(UnicodeCodes, Config, Out0, Out),
+				rdf_syntax_error(Message, UnicodeRest),
+				(	utf_8_character_set::codes_to_bytes(UnicodeRest, Rest),
+					throw(rdf_syntax_error(Message, Rest))
+				)
+			)
+		;	^^parse_rdf_xml(Codes, Config, Out0, Out)
+		).
+
+:- end_object.
+
+
+:- object(rdf_xml,
+	extends(rdf_xml(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF syntax using atom lexical forms.'
+	]).
 
 :- end_object.

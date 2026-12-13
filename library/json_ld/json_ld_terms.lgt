@@ -22,9 +22,9 @@
 :- object(json_ld_terms(_ObjectRepresentation_, _PairRepresentation_, _StringRepresentation_)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-13,
 		comment is 'Internal conversion between the term representations of the ``json`` library (selected by the parameters) and the canonical representation used by the JSON-LD processing algorithms. Not part of the public API of the ``json_ld`` library.',
 		parameters is [
 			'ObjectRepresentation' - 'Object representation. Possible values are ``curly`` and ``list``.',
@@ -69,8 +69,8 @@
 			Canonical = json_literal(true)
 		;	Term == @false ->
 			Canonical = json_literal(false)
-		;	string_atom(Term, Atom) ->
-			Canonical = Atom
+		;	string_value(Term, Canonical) ->
+			true
 		;	number(Term) ->
 			Canonical = Term
 		;	atom(Term) ->
@@ -97,6 +97,44 @@
 		atom_chars(Atom, Chars).
 	string_atom(codes(Codes), Atom) :-
 		atom_codes(Atom, Codes).
+
+	string_value(chars(Chars), Value) :-
+		!,
+		chars_codes(Chars, Codes),
+		unicode_codes(Codes),
+		canonical_string(Codes, Value).
+	string_value(codes(Codes), Value) :-
+		unicode_codes(Codes),
+		canonical_string(Codes, Value).
+
+	unicode_codes([]).
+	unicode_codes([Code| Codes]) :-
+		integer(Code),
+		Code >= 0,
+		Code =< 0x10FFFF,
+		\+ (Code >= 0xD800, Code =< 0xDFFF),
+		unicode_codes(Codes).
+
+	canonical_string(Codes, json_text(Codes)) :-
+		current_logtalk_flag(unicode, unsupported),
+		non_ascii_or_null(Codes),
+		!.
+	canonical_string(Codes, Value) :-
+		(	catch(atom_codes(Atom, Codes), error(representation_error(_), _), fail) ->
+			Value = Atom
+		;	Value = json_text(Codes)
+		).
+
+	non_ascii_or_null([Code| _]) :-
+		(Code == 0; Code > 0x7F),
+		!.
+	non_ascii_or_null([_| Codes]) :-
+		non_ascii_or_null(Codes).
+
+	chars_codes([], []).
+	chars_codes([Char| Chars], [Code| Codes]) :-
+		char_code(Char, Code),
+		chars_codes(Chars, Codes).
 
 	object_pairs({}, []) :-
 		_ObjectRepresentation_ == curly,
@@ -166,11 +204,20 @@
 		!,
 		from_canonical_form(Head, Mode, ExportedHead),
 		from_canonical_form(Tail, Mode, ExportedTail).
+	from_canonical_form(json_text(Codes), _, String) :-
+		!,
+		codes_string(_StringRepresentation_, Codes, String).
 	from_canonical_form(Atom, data, String) :-
 		atom(Atom),
 		!,
 		from_canonical_form_string(_StringRepresentation_, Atom, String).
 	from_canonical_form(Term, _, Term).
+
+	codes_string(codes, Codes, codes(Codes)).
+	codes_string(chars, Codes, chars(Chars)) :-
+		chars_codes(Chars, Codes).
+	codes_string(atom, Codes, Atom) :-
+		atom_codes(Atom, Codes).
 
 	from_canonical_form_string(atom, Atom, Atom) :-
 		!.

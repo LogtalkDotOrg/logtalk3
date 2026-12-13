@@ -25,6 +25,7 @@
 	logtalk_load(options(loader)),
 	logtalk_load(dictionaries(loader)),
 	logtalk_load(reader(loader)),
+	logtalk_load(character_sets(loader)),
 	logtalk_load(rdf(loader)),
 	logtalk_load(rdf_isomorphism(loader)),
 	logtalk_load(lgtunit(loader)),

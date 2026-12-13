@@ -536,6 +536,20 @@ link in a web browser.</p>
 </div>
 <p>The library also loads the <code class="docutils literal notranslate"><span class="pre">options</span></code>, <code class="docutils literal notranslate"><span class="pre">dictionaries</span></code>, <code class="docutils literal notranslate"><span class="pre">reader</span></code>,
 and <code class="docutils literal notranslate"><span class="pre">rdf</span></code> libraries.</p>
+<p>The parametric syntax objects select literal lexical forms using
+<code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">n_triples(codes)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">turtle(codes)</span></code>. Their non-parametric counterparts use atoms. Use the
+same literal representation in a parser, graph or store, and serializer.
+On backends without Unicode support, UTF-8 conversion is performed
+explicitly for syntax character codes. For <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code> document
+sources and sinks on a backend without Unicode support, the syntax code
+lists contain UTF-8 octets; literal lexical forms selected by
+<code class="docutils literal notranslate"><span class="pre">Representation</span> <span class="pre">=</span> <span class="pre">codes</span></code> contain Unicode scalar values. These are
+separate representations.</p>
+<p>On GNU Prolog, use a binary stream for a <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code> source that
+may contain raw U+0000. Files are opened appropriately by the parsers.
+Text streams cannot return U+0000 using that backend’s character input
+predicates.</p>
 </section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
@@ -576,14 +590,15 @@ blank node written as <code class="docutils literal notranslate"><span class="pr
 </section>
 <section id="encoding">
 <h2>Encoding<a class="headerlink" href="#encoding" title="Link to this heading"></a></h2>
-<p>Files are read and written as UTF-8 (the encoding required by the RDF
-syntaxes) on the backends that support the <code class="docutils literal notranslate"><span class="pre">encoding('UTF-8')</span></code> stream
-option (SWI-Prolog, SICStus Prolog, and Shumway Prolog). Line break
-translations are disabled using the <code class="docutils literal notranslate"><span class="pre">eol(lf)</span></code> stream option when
-supported. On the other backends (GNU Prolog and ECLiPSe), the default
-encoding of the backend is used and non-ASCII documents are not
-supported. Streams are read and written using their own encoding, which
-must be set by the application when opening the streams.</p>
+<p>Files use the <code class="docutils literal notranslate"><span class="pre">encoding('UTF-8')</span></code> stream option when the backend
+supports it. Line break translations are disabled using <code class="docutils literal notranslate"><span class="pre">eol(lf)</span></code> when
+supported. On backends without Unicode support, syntax input and output
+use native octets, and the parsers and serializers explicitly convert
+UTF-8 for literal text when a character-list or code-list representation
+is selected. Streams use the encoding set by the application when
+opening them. For these selected representations, malformed UTF-8 is
+reported as a syntax error, including in comments and other parts of a
+document outside literal text.</p>
 </section>
 <section id="serializer-design">
 <h2>Serializer design<a class="headerlink" href="#serializer-design" title="Link to this heading"></a></h2>
@@ -608,11 +623,10 @@ whole source into a list of code points before parsing (a Turtle
 statement can span the whole document), and the pretty Turtle
 serializer (which groups statements) generates the whole document as a
 list of code points before writing it to the sink.</p></li>
-<li><p>Files are only read and written as UTF-8 on the backends that support
-selecting the encoding when opening a file (see above). Streams use
-the encoding set by the application. Backends with limited Unicode
-support (see the Logtalk <code class="docutils literal notranslate"><span class="pre">unicode</span></code> flag) cannot process documents
-with code points outside their supported range.</p></li>
+<li><p>Atom-based text remains subject to the backend’s atom and character
+limitations. On backends with limited Unicode support, these
+limitations also apply to RDF identifiers, which are represented as
+atoms.</p></li>
 <li><p>Syntax errors are fatal: parsers do not recover from errors and do not
 report more than one error.</p></li>
 </ul>

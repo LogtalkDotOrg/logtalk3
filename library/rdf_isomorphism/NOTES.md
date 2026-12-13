@@ -88,6 +88,9 @@ triple terms (RDF 1.2) are all handled.
 Usage
 -----
 
+`rdf_isomorphism(Representation)` selects `atom`, `chars`, or `codes` for literal
+lexical forms. The non-parametric `rdf_isomorphism` object uses atoms.
+
 ### Checking isomorphism
 
 The `isomorphic/2` predicate succeeds when the two lists of statements are

@@ -152,6 +152,72 @@
 
 	% =============== Expansion Tests: Core Features ===============
 
+	test(json_ld_codes_expand_unicode_null, true(Expanded == [{'@id'-'http://e/s', 'http://e/p'-[{'@value'-codes([0, 0xE9, 0x1F600]), '@language'-en}]}])) :-
+		Document = {'@id'-'http://e/s', 'http://e/p'-{'@value'-codes([0, 0xE9, 0x1F600]), '@language'-en}},
+		json_ld(codes)::expand(Document, Expanded).
+
+	test(json_ld_codes_flatten_unicode_null, true) :-
+		Document = {'@id'-'http://e/s', 'http://e/p'-{'@value'-codes([0, 0xE9, 0x1F600]), '@language'-en}},
+		json_ld(codes)::flatten(Document, @null, Flattened),
+		Flattened = [{'@id'-'http://e/s', 'http://e/p'-[{'@value'-codes([0, 0xE9, 0x1F600]), '@language'-en}]}].
+
+	test(json_ld_codes_compact_unicode_null, true(Expanded == RoundTrip)) :-
+		Document = {'@id'-'http://e/s', 'http://e/p'-{'@value'-codes([0, 0xE9, 0x1F600]), '@language'-en}},
+		json_ld(codes)::expand(Document, Expanded),
+		json_ld(codes)::compact(Expanded, {'@context'-{name-'http://e/p'}}, Compacted),
+		json_ld(codes)::expand(Compacted, RoundTrip).
+
+	test(json_ld_codes_load_utf8_document, true(Expanded == [{'@id'-'http://e/s', 'http://e/p'-[{'@value'-codes([0xE9, 0x1F600, 0]), '@language'-en}]}])) :-
+		^^file_path('test_files/unicode_null.jsonld', Path),
+		atom_concat('file://', Path, URL),
+		json_ld(codes)::expand(url(URL), Expanded).
+
+	test(json_ld_codes_load_invalid_utf8, error(domain_error(json_ld_loading_document_failed, _)), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		^^file_path('test_files/invalid-utf8.jsonld', Path),
+		atom_concat('file://', Path, URL),
+		json_ld(codes)::expand(url(URL), _).
+
+	test(json_ld_codes_parse_utf8_file, true(Expanded == [{'@id'-'http://e/s', 'http://e/p'-[{'@value'-codes([0xE9, 0x1F600, 0]), '@language'-en}]}])) :-
+		^^file_path('test_files/unicode_null.jsonld', Path),
+		json_ld(codes)::parse(file(Path), Document),
+		json_ld(codes)::expand(Document, Expanded).
+
+	test(json_ld_codes_parse_invalid_utf8_file, error(domain_error(json, file(_))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		^^file_path('test_files/invalid-utf8.jsonld', Path),
+		json_ld(codes)::parse(file(Path), _).
+
+	test(json_ld_codes_utf8_file_round_trip, true(Document == Parsed)) :-
+		^^file_path('test_files/unicode_null.jsonld', Input),
+		^^file_path('test_files/output2.jsonld', Output),
+		json_ld(codes)::parse(file(Input), Document),
+		json_ld(codes)::generate(file(Output), Document),
+		json_ld(codes)::parse(file(Output), Parsed).
+
+	test(json_ld_codes_utf8_binary_stream_round_trip, true(Document == Parsed), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		^^file_path('test_files/unicode_null.jsonld', Input),
+		^^file_path('test_files/output2.jsonld', Output),
+		open(Input, read, InputStream, [type(binary)]),
+		json_ld(codes)::parse(stream(InputStream), Document),
+		close(InputStream),
+		open(Output, write, OutputStream, [type(binary)]),
+		json_ld(codes)::generate(stream(OutputStream), Document),
+		close(OutputStream),
+		json_ld(codes)::parse(file(Output), Parsed).
+
+	test(json_ld_codes_utf8_text_stream_round_trip, true(Document == Parsed), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		^^file_path('test_files/unicode_null.jsonld', Input),
+		^^file_path('test_files/output2.jsonld', Output),
+		open(Input, read, InputStream),
+		json_ld(codes)::parse(stream(InputStream), Document),
+		close(InputStream),
+		open(Output, write, OutputStream),
+		json_ld(codes)::generate(stream(OutputStream), Document),
+		close(OutputStream),
+		json_ld(codes)::parse(file(Output), Parsed).
+
+	test(json_ld_codes_reject_invalid_scalar, error(domain_error(json_term, codes([0, 0xD800])))) :-
+		json_ld(codes)::expand({'http://e/p'-codes([0, 0xD800])}, _).
+
 	test(json_ld_expand_simple_context, deterministic) :-
 		parse(atom('{"@context":{"name":"http://schema.org/name"},"name":"Manu"}'), Doc),
 		expand(Doc, Expanded),

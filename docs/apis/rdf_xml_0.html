@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="rdf_xml_c14n" href="rdf_xml_c14n_0.html" />
+    <link rel="next" title="rdf_xml(Representation)" href="rdf_xml_1.html" />
     <link rel="prev" title="rdf_tests" href="rdf_tests_0.html" />
    
 </head>
@@ -364,6 +364,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-tests"><span class="xref std std-ref">rdf_tests</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#rdf-xml"><span class="xref std std-ref">rdf_xml</span></a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">rdf_xml</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_xml_1.html">rdf_xml(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_xml_c14n_0.html">rdf_xml_c14n</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_xml_grammar_0.html">rdf_xml_grammar</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_xml_reader_0.html">rdf_xml_reader</a></li>
@@ -508,7 +509,7 @@
   <p class="right" id="rdf-xml-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="rdf-xml">
 <h1><code class="docutils literal notranslate"><span class="pre">rdf_xml</span></code><a class="headerlink" href="#rdf-xml" title="Link to this heading"></a></h1>
-<p>RDF/XML parser supporting RDF 1.1 XML Syntax and RDF 1.2 XML Syntax (triple terms, annotations, directional language-tagged strings, and version announcements). Statements are triples <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code>.</p>
+<p>RDF syntax using atom lexical forms.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -517,8 +518,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-07</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-13</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -527,22 +528,17 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Imports:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_parser_common_0.html#rdf-parser-common-0"><span class="std std-ref">rdf_parser_common</span></a></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_xml_grammar_0.html#rdf-xml-grammar-0"><span class="std std-ref">rdf_xml_grammar</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_xml_1.html#rdf-xml-1"><span class="std std-ref">rdf_xml(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
+<div class="line-block">
+<div class="line">(none)</div>
 </div>
-<blockquote>
-<div><ul class="simple">
-<li><p>Protocols: Implements the <code class="docutils literal notranslate"><span class="pre">rdf_parser_protocol</span></code> protocol. There is no serializer.</p></li>
-<li><p>Parser: The document is read as a whole into a tree by the <code class="docutils literal notranslate"><span class="pre">rdf_xml_reader</span></code> object, which supports the subset of XML required by RDF/XML (UTF-8 documents, namespaces, character and internal general entity references, CDATA sections, comments, and processing instructions), and the tree is translated into triples. The <code class="docutils literal notranslate"><span class="pre">parse_to/3</span></code> predicate sends the statements to the handler after the whole document is read. Relative IRIs are resolved using <code class="docutils literal notranslate"><span class="pre">xml:base</span></code> attributes and the <code class="docutils literal notranslate"><span class="pre">base(IRI)</span></code> option. The <code class="docutils literal notranslate"><span class="pre">version(Version)</span></code> option selects the RDF version: with <code class="docutils literal notranslate"><span class="pre">auto</span></code> (default), the version is announced by the <code class="docutils literal notranslate"><span class="pre">rdf:version</span></code> attribute, with RDF 1.1 as the default; the <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> version rejects annotations and triple terms.</p></li>
-<li><p>Limitations: External entities and parameter entities are not supported, and the attribute defaults declared in a DOCTYPE declaration are not applied. Entity declarations in the internal subset are expanded using a limit of 10000 expansions. The lexical form of XML literals is computed using exclusive XML canonicalization without comments.</p></li>
-</ul>
-</div></blockquote>
+</div>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
@@ -572,10 +568,6 @@
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<p><a class="reference internal" href="turtle_0.html#turtle-0"><span class="std std-ref">turtle</span></a>, <a class="reference internal" href="n_triples_0.html#n-triples-0"><span class="std std-ref">n_triples</span></a>, <a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0"><span class="std std-ref">rdf_parser_protocol</span></a>, <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0"><span class="std std-ref">rdf_handler_protocol</span></a></p>
-</div>
 </section>
 </section>
 
@@ -584,7 +576,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="rdf_tests_0.html" class="btn btn-neutral float-left" title="rdf_tests" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rdf_xml_c14n_0.html" class="btn btn-neutral float-right" title="rdf_xml_c14n" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rdf_xml_1.html" class="btn btn-neutral float-right" title="rdf_xml(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

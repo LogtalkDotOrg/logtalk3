@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(trig,
-	imports((rdf_parser_common, rdf_serializer_common, trig_grammar))).
+:- object(trig(_Representation_),
+	imports((rdf_parser_common(_Representation_), rdf_serializer_common(_Representation_), trig_grammar))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'TriG parser and serializer supporting RDF 1.1 and RDF 1.2 (version directives, triple terms, reifying triples, annotations, and directional language-tagged strings). Statements are quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for statements in the default graph.',
 		remarks is [
 			'Protocols' - 'Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.',
@@ -139,7 +140,7 @@
 				true
 			;	rdf::is_bnode(Name)
 			)
-		;	rdf::well_formed_quad(Quad)
+		;	rdf(_Representation_)::well_formed_quad(Quad)
 		).
 
 	document_codes(Statements, config(_, _, Announce, Base, Prefixes, Pretty, Style), Codes) :-
@@ -160,7 +161,7 @@
 		;	VersionCodes = []
 		),
 		base_option(Base, BaseOptions),
-		turtle::serialize(codes(DeclarationCodes), [], [prefixes(Prefixes), directive_style(Style)| BaseOptions]),
+		turtle(_Representation_)::serialize(codes(DeclarationCodes), [], [prefixes(Prefixes), directive_style(Style)| BaseOptions]),
 		append(VersionCodes, DeclarationCodes, Codes).
 
 	body_options(Base, Prefixes, Pretty, [prefixes(Prefixes), directive_style(none), pretty(Pretty)| BaseOptions]) :-
@@ -182,11 +183,11 @@
 		!,
 		(	Triples == [] ->
 			Codes = []
-		;	turtle::serialize(codes(Codes), Triples, Options)
+		;	turtle(_Representation_)::serialize(codes(Codes), Triples, Options)
 		).
 	graph_codes(Name, Triples, Codes, Options) :-
 		phrase(graph_name_codes(Name), NameCodes),
-		turtle::serialize(codes(BodyCodes), Triples, Options),
+		turtle(_Representation_)::serialize(codes(BodyCodes), Triples, Options),
 		append(NameCodes, [32, 0'{, 0'\n| BodyCodes], Codes0),
 		append(Codes0, [0'}, 0'\n], Codes).
 
@@ -272,5 +273,18 @@
 			term_bnodes(Object, Labels2, Labels)
 		;	Labels = Labels0
 		).
+
+:- end_object.
+
+
+:- object(trig,
+	extends(trig(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF syntax using atom lexical forms.'
+	]).
 
 :- end_object.

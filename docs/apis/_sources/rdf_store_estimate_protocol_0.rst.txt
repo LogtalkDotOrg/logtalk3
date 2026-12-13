@@ -1,0 +1,74 @@
+.. index:: single: rdf_store_estimate_protocol
+.. _rdf_store_estimate_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``rdf_store_estimate_protocol``
+===============================
+
+Optional cardinality estimates for RDF store patterns.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-12
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: estimate/2
+.. _rdf_store_estimate_protocol/0::estimate/2:
+
+``estimate/2``
+^^^^^^^^^^^^^^
+
+Estimates the number of matches for a triple or quad pattern. Unbound positions are represented by variables.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``estimate(Pattern,Estimate)``
+| **Mode and number of proofs:**
+|    ``estimate(+compound,-integer)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

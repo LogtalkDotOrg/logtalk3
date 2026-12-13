@@ -523,6 +523,9 @@ link in a web browser.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rdf_xml(Representation)</span></code> selects <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>
+for literal lexical forms. The non-parametric <code class="docutils literal notranslate"><span class="pre">rdf_xml</span></code> object uses
+atoms.</p>
 <p>The sources, options, and errors are the ones defined by the
 <code class="docutils literal notranslate"><span class="pre">rdf_parser_protocol</span></code> protocol (see also the <code class="docutils literal notranslate"><span class="pre">turtle</span></code> library):</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_xml<span class="o">::</span>parse(<span class="k">atom</span>(<span class="s">&#39;&lt;rdf:RDF xmlns:rdf=&quot;http://www.w3.org/1999/02/22-rdf-syntax-ns#&quot; xmlns:ex=&quot;http://example.org/&quot;&gt;</span><span class="se">\n</span><span class="s">  &lt;ex:Person rdf:about=&quot;http://example.org/alice&quot;&gt;</span><span class="se">\n</span><span class="s">    &lt;ex:name xml:lang=&quot;en&quot;&gt;Alice&lt;/ex:name&gt;</span><span class="se">\n</span><span class="s">    &lt;ex:knows rdf:resource=&quot;http://example.org/bob&quot;/&gt;</span><span class="se">\n</span><span class="s">  &lt;/ex:Person&gt;</span><span class="se">\n</span><span class="s">&lt;/rdf:RDF&gt;&#39;</span>), <span class="nv">Triples</span>).

@@ -35,6 +35,7 @@
 		tests_rbtree,
 		tests_bintree,
 		tests_splaytree,
-		tests_two3tree
+		tests_two3tree,
+		tests_codes
 	])
 )).

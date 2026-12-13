@@ -54,7 +54,7 @@
 	]).
 
 	:- uses(reader, [
-		file_to_codes/2
+		file_to_codes/2, file_to_bytes/2
 	]).
 
 	:- uses(list, [
@@ -118,8 +118,20 @@
 		(	http_url(URL) ->
 			load_http(URL, true, Term, Metadata)
 		;	file_path(URL, Path),
-			json_parse(file(Path), Term),
+			(	read_json_document(Path, Term) ->
+				true
+			;	throw_json_ld_error(loading_document_failed, URL)
+			),
 			Metadata = [document_url(URL)]
+		).
+
+	read_json_document(Path, Term) :-
+		(	_StringRepresentation_ \== atom,
+			current_logtalk_flag(unicode, unsupported) ->
+			file_to_bytes(Path, Bytes),
+			utf_8_character_set::bytes_to_codes(Bytes, Codes),
+			json_parse(codes(Codes), Term)
+		;	json_parse(file(Path), Term)
 		).
 
 	http_url(URL) :-
@@ -203,7 +215,7 @@
 			;	throw_json_ld_error(loading_document_failed, URL)
 			)
 		;	Action = use_document(ContextURL),
-			(	catch(json_parse(file(BodyFile), Term), _, fail) ->
+			(	catch(read_json_document(BodyFile, Term), _, fail) ->
 				true
 			;	throw_json_ld_error(loading_document_failed, URL)
 			),

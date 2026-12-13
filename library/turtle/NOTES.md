@@ -60,6 +60,9 @@ To test this library, load its `tester.lgt` file:
 Usage
 -----
 
+`turtle(Representation)` selects `atom`, `chars`, or `codes` for literal
+lexical forms. The non-parametric `turtle` object uses atoms.
+
 ### Parsing
 
 The sources, options, and errors are the ones defined by the

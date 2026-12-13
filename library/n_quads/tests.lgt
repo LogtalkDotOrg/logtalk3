@@ -29,9 +29,9 @@
 		comment is 'Unit tests for the "n_quads" library.'
 	]).
 
-	cover(n_quads).
-	cover(rdf_parser_common).
-	cover(rdf_serializer_common).
+	cover(n_quads(_)).
+	cover(rdf_parser_common(_)).
+	cover(rdf_serializer_common(_)).
 	cover(rdf_lexical).
 	cover(rdf_files).
 	cover(rdf_options).
@@ -58,6 +58,11 @@
 
 	cleanup :-
 		^^clean_file('test_files/output.nq').
+
+	test(codes_literal_round_trip, true(Statements == Parsed)) :-
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0xE9], en), iri('http://e/g'))],
+		n_quads(codes)::serialize(codes(Codes), Statements),
+		n_quads(codes)::parse(codes(Codes), Parsed).
 
 	test(n_quads_syntax_1_01, deterministic(Syntax == n_quads)) :-
 		n_quads::syntax(Syntax).

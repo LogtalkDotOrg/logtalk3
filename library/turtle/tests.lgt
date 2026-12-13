@@ -29,10 +29,10 @@
 		comment is 'Unit tests for the "turtle" library.'
 	]).
 
-	cover(turtle).
+	cover(turtle(_)).
 	cover(turtle_grammar).
-	cover(rdf_parser_common).
-	cover(rdf_serializer_common).
+	cover(rdf_parser_common(_)).
+	cover(rdf_serializer_common(_)).
 	cover(rdf_lexical).
 	cover(rdf_files).
 	cover(rdf_options).
@@ -771,6 +771,30 @@
 		serialize(atom(_), [], [directive_style(foo)]).
 
 	% long strings in pretty mode
+
+	test(turtle_null_literal_round_trip, true(Codes == [0, 10, 0xE9])) :-
+		Lexical = [0, 10, 0xE9],
+		Triples = [t(iri('http://e/s'), iri('http://e/p'), lang_literal(Lexical, en))],
+		turtle(codes)::serialize(codes(Serialized), Triples, [pretty(true)]),
+		turtle(codes)::parse(codes(Serialized), [t(_, _, lang_literal(Parsed, en))]),
+		Codes = Parsed.
+
+	test(turtle_parse_file_null_literal, true(Codes == [0, 0xE9])) :-
+		^^file_path('test_files/null-literal.txt', Path),
+		turtle(codes)::parse(file(Path), [t(_, _, lang_literal(Lexical, en))]),
+		Codes = Lexical.
+
+	test(turtle_parse_file_bom_null_literal, true(Codes == [0, 0xE9])) :-
+		^^file_path('test_files/null-literal-bom.txt', Path),
+		turtle(codes)::parse(file(Path), [t(_, _, lang_literal(Lexical, en))]),
+		Codes = Lexical.
+
+	test(turtle_parse_binary_stream_null_literal, true(Codes == [0, 0xE9]), [condition(current_logtalk_flag(prolog_dialect, gnu))]) :-
+		^^file_path('test_files/null-literal.txt', Path),
+		open(Path, read, Stream, [type(binary)]),
+		turtle(codes)::parse(stream(Stream), [t(_, _, lang_literal(Lexical, en))]),
+		close(Stream),
+		Codes = Lexical.
 
 	test(turtle_serialize_2_35, deterministic(Atom == '<http://e/s> <http://e/p> """say \\"hi\\"\nand\\\\more""" .\n')) :-
 		atom_codes(Lexical, [0's, 0'a, 0'y, 32, 0'", 0'h, 0'i, 0'", 10, 0'a, 0'n, 0'd, 0'\\, 0'm, 0'o, 0'r, 0'e]),

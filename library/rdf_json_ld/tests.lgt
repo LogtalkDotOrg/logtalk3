@@ -29,7 +29,8 @@
 		comment is 'Unit tests for the "rdf_json_ld" library.'
 	]).
 
-	cover(rdf_json_ld).
+	cover(rdf_json_ld(_)).
+
 
 	:- uses(rdf_json_ld, [
 		parse/2, parse/3, parse_to/3, serialize/2, serialize/3
@@ -45,6 +46,76 @@
 
 	cleanup :-
 		^^clean_file('test_files/output.jsonld').
+
+	test(codes_null_unicode_literal_round_trip, true(Statements == Parsed)) :-
+		Document = '{"@id":"http://e/s","http://e/p":{"@value":"\\u0000\\u00E9\\uD83D\\uDE00","@language":"en"}}',
+		rdf_json_ld(codes)::parse(atom(Document), Statements),
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0xE9, 0x1F600], en), default)],
+		rdf_json_ld(codes)::serialize(codes(Serialized), Statements),
+		rdf_json_ld(codes)::parse(codes(Serialized), Parsed).
+
+	test(codes_literal_raw_unicode, true(Lexical == [0xE9, 0x1F600])) :-
+		atom_codes('{"@id":"http://e/s","http://e/p":{"@value":"', Prefix),
+		atom_codes('"}}', Suffix),
+		(	current_logtalk_flag(unicode, unsupported) ->
+			Text = [0xC3, 0xA9, 0xF0, 0x9F, 0x98, 0x80]
+		;	Text = [0xE9, 0x1F600]
+		),
+		list::append(Prefix, Text, First),
+		list::append(First, Suffix, Document),
+		rdf_json_ld(codes)::parse(codes(Document), [q(_, _, literal(Lexical, _), default)]).
+
+	test(codes_literal_utf8_file, true(Lexical == [0xE9, 0x1F600, 0])) :-
+		^^file_path('../json_ld/test_files/unicode_null.jsonld', Path),
+		rdf_json_ld(codes)::parse(file(Path), [q(_, _, lang_literal(Lexical, en), default)]).
+
+	test(codes_invalid_utf8, error(syntax_error(rdf(_, _, _))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		rdf_json_ld(codes)::parse(codes([0xFF]), _).
+
+	test(codes_literal_handler_events, true(Events == [begin, statement(q(iri('http://e/s'), iri('http://e/p'), lang_literal([0], en), default)), end])) :-
+		Document = '{"@id":"http://e/s","http://e/p":{"@value":"\\u0000","@language":"en"}}',
+		rdf_json_ld(codes)::parse_to(atom(Document), jlr_test_handler, []),
+		jlr_test_handler::events(Events).
+
+	test(codes_typed_numeric_round_trip, true(Statements == Parsed)) :-
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), literal([0'1, 0'2], 'http://www.w3.org/2001/XMLSchema#integer'), default)],
+		rdf_json_ld(codes)::serialize(codes(Serialized), Statements),
+		rdf_json_ld(codes)::parse(codes(Serialized), Parsed).
+
+	test(codes_native_boolean_round_trip, true(Statements == Parsed)) :-
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), literal([0't, 0'r, 0'u, 0'e], 'http://www.w3.org/2001/XMLSchema#boolean'), default)],
+		rdf_json_ld(codes)::serialize(codes(Serialized), Statements, [use_native_types(true)]),
+		rdf_json_ld(codes)::parse(codes(Serialized), Parsed).
+
+	test(codes_directional_literal_round_trip, true(Statements == Parsed)) :-
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), dir_lang_literal([0, 0x1F600], en, ltr), default)],
+		rdf_json_ld(codes)::serialize(codes(Serialized), Statements, [rdf_direction(rdf_1_2)]),
+		rdf_json_ld(codes)::parse(codes(Serialized), Parsed, [rdf_direction(rdf_1_2)]).
+
+	test(chars_literal_round_trip, true(Statements == Parsed)) :-
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), lang_literal([a, b], en), default)],
+		rdf_json_ld(chars)::serialize(codes(Serialized), Statements),
+		rdf_json_ld(chars)::parse(codes(Serialized), Parsed).
+
+	test(codes_compacted_literal_round_trip, true(Statements == Parsed)) :-
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0x1F600], en), default)],
+		rdf_json_ld(codes)::serialize(codes(Serialized), Statements, [context({name-'http://e/p'})]),
+		rdf_json_ld(codes)::parse(codes(Serialized), Parsed).
+
+	test(codes_json_literal_round_trip, true(Statements == Parsed)) :-
+		Document = '{"@id":"http://e/s","http://e/p":{"@value":{"@id":"\\u0000\\uD83D\\uDE00"},"@type":"@json"}}',
+		rdf_json_ld(codes)::parse(atom(Document), Statements),
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), literal(_, 'http://www.w3.org/1999/02/22-rdf-syntax-ns#JSON'), default)],
+		rdf_json_ld(codes)::serialize(codes(Serialized), Statements),
+		rdf_json_ld(codes)::parse(codes(Serialized), Parsed).
+
+	test(codes_directional_compound_round_trip, true) :-
+		Document = '{"@id":"http://e/s","http://e/p":{"@value":"\\u0000\\uD83D\\uDE00","@language":"en","@direction":"ltr"}}',
+		rdf_json_ld(codes)::parse(atom(Document), Statements, [rdf_direction(compound_literal)]),
+		rdf_json_ld(codes)::serialize(codes(Serialized), Statements, [rdf_direction(compound_literal)]),
+		rdf_json_ld(codes)::parse(codes(Serialized), Parsed, [rdf_direction(compound_literal)]),
+		rdf_isomorphism(codes)::isomorphic(Statements, Parsed).
+
 
 	test(rdf_json_ld_syntax_1_01, deterministic(Syntax == json_ld)) :-
 		rdf_json_ld::syntax(Syntax).

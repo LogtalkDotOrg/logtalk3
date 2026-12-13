@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="rdf_serializer_common" href="rdf_serializer_common_0.html" />
+    <link rel="next" title="rdf_parser_common(Representation)" href="rdf_parser_common_1.html" />
     <link rel="prev" title="rdf_options" href="rdf_options_0.html" />
    
 </head>
@@ -365,7 +365,9 @@
 <li class="toctree-l3"><a class="reference internal" href="rdf_lexical_0.html">rdf_lexical</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_options_0.html">rdf_options</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">rdf_parser_common</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_parser_common_1.html">rdf_parser_common(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_serializer_common_0.html">rdf_serializer_common</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_serializer_common_1.html">rdf_serializer_common(Representation)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-tests"><span class="xref std std-ref">rdf_tests</span></a></li>
@@ -509,7 +511,7 @@
   <p class="right" id="rdf-parser-common-0"><span id="index-0"></span><strong>category</strong></p>
 <section id="rdf-parser-common">
 <h1><code class="docutils literal notranslate"><span class="pre">rdf_parser_common</span></code><a class="headerlink" href="#rdf-parser-common" title="Link to this heading"></a></h1>
-<p>Common code for RDF syntax parsers: source handling, option processing, term construction, blank node scoping, handler events, and conversion of syntax errors. Parsers import this category and define the <code class="docutils literal notranslate"><span class="pre">syntax/1</span></code> and <code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code> predicates.</p>
+<p>RDF syntax support using atom lexical forms.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -519,7 +521,7 @@
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
 <div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-08</div>
+<div class="line"><strong>Date:</strong> 2026-12-13</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -528,36 +530,17 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Implements:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0"><span class="std std-ref">rdf_parser_protocol</span></a></div>
-</div>
 <div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_options_0.html#rdf-options-0"><span class="std std-ref">rdf_options</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="avltree_0.html#avltree-0"><span class="std std-ref">avltree</span></a></div>
-<div class="line"><a class="reference internal" href="iri_1.html#iri-1"><span class="std std-ref">iri(Representation)</span></a></div>
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
-<div class="line"><a class="reference internal" href="rdf_0.html#rdf-0"><span class="std std-ref">rdf</span></a></div>
-<div class="line"><a class="reference internal" href="rdf_files_0.html#rdf-files-0"><span class="std std-ref">rdf_files</span></a></div>
-<div class="line"><a class="reference internal" href="reader_0.html#reader-0"><span class="std std-ref">reader</span></a></div>
-<div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
-<div class="line"><a class="reference internal" href="user_0.html#user-0"><span class="std std-ref">user</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_parser_common_1.html#rdf-parser-common-1"><span class="std std-ref">rdf_parser_common(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
+<div class="line-block">
+<div class="line">(none)</div>
 </div>
-<blockquote>
-<div><ul class="simple">
-<li><p>Parsing predicate: The <code class="docutils literal notranslate"><span class="pre">parse_document(Codes,</span> <span class="pre">Config,</span> <span class="pre">Out0,</span> <span class="pre">Out)</span></code> predicate defined by the parsers receives the list of code points of the document (without a leading byte order mark), the parser configuration (<code class="docutils literal notranslate"><span class="pre">config(Version,</span> <span class="pre">Base,</span> <span class="pre">BNodePrefix,</span> <span class="pre">BNodeLabels,</span> <span class="pre">ValidateIRIs,</span> <span class="pre">ValidateDatatypes)</span></code>), and the output state, which must be updated using the <code class="docutils literal notranslate"><span class="pre">emit_*</span></code> predicates. Syntax errors are reported by throwing <code class="docutils literal notranslate"><span class="pre">rdf_syntax_error(Message,</span> <span class="pre">Rest)</span></code> exceptions where <code class="docutils literal notranslate"><span class="pre">Rest</span></code> is the list of code points where the error was detected.</p></li>
-<li><p>Positions: Line and column numbers (starting at 1) are computed only when an error is found, by counting the code points consumed. A carriage return followed by a line feed counts as a single line break.</p></li>
-<li><p>Encoding: Documents read from files are decoded as UTF-8 on the backends that support selecting the encoding when opening a file. On other backends, the default encoding of the backend is used. Documents read from streams are decoded using the encoding of the stream, which is set by the application.</p></li>
-</ul>
-</div></blockquote>
+</div>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
@@ -567,31 +550,9 @@
 <nav class="contents local" id="contents">
 <ul class="simple">
 <li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p></li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p>
-<ul>
-<li><p><a class="reference internal" href="#parse-document-4" id="id3"><code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#parse-document-5" id="id4"><code class="docutils literal notranslate"><span class="pre">parse_document/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#line-oriented-0" id="id5"><code class="docutils literal notranslate"><span class="pre">line_oriented/0</span></code></a></p></li>
-<li><p><a class="reference internal" href="#lines-start-3" id="id6"><code class="docutils literal notranslate"><span class="pre">lines_start/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#lines-chunk-4" id="id7"><code class="docutils literal notranslate"><span class="pre">lines_chunk/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#lines-end-2" id="id8"><code class="docutils literal notranslate"><span class="pre">lines_end/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#emit-statement-3" id="id9"><code class="docutils literal notranslate"><span class="pre">emit_statement/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#emit-version-3" id="id10"><code class="docutils literal notranslate"><span class="pre">emit_version/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#emit-base-3" id="id11"><code class="docutils literal notranslate"><span class="pre">emit_base/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#emit-prefix-4" id="id12"><code class="docutils literal notranslate"><span class="pre">emit_prefix/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-iri-5" id="id13"><code class="docutils literal notranslate"><span class="pre">make_iri/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-literal-6" id="id14"><code class="docutils literal notranslate"><span class="pre">make_literal/6</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-lang-literal-6" id="id15"><code class="docutils literal notranslate"><span class="pre">make_lang_literal/6</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-dir-lang-literal-7" id="id16"><code class="docutils literal notranslate"><span class="pre">make_dir_lang_literal/7</span></code></a></p></li>
-<li><p><a class="reference internal" href="#make-triple-term-6" id="id17"><code class="docutils literal notranslate"><span class="pre">make_triple_term/6</span></code></a></p></li>
-<li><p><a class="reference internal" href="#labeled-bnode-5" id="id18"><code class="docutils literal notranslate"><span class="pre">labeled_bnode/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#fresh-bnode-4" id="id19"><code class="docutils literal notranslate"><span class="pre">fresh_bnode/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#token-1" id="id20"><code class="docutils literal notranslate"><span class="pre">token//1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#new-bnode-state-1" id="id21"><code class="docutils literal notranslate"><span class="pre">new_bnode_state/1</span></code></a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#private-predicates" id="id22">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id23">Operators</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id4">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -600,406 +561,8 @@
 </section>
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
-<section id="parse-document-4">
-<span id="rdf-parser-common-0-parse-document-4"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code></a><a class="headerlink" href="#parse-document-4" title="Link to this heading"></a></h3>
-<p>Parses a document, given as a list of code points, sending the statements and events to the output state.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">parse_document(Codes,Config,Out0,Out)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">parse_document(+list(integer),+compound,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
-<section id="parse-document-5">
-<span id="rdf-parser-common-0-parse-document-5"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">parse_document/5</span></code></a><a class="headerlink" href="#parse-document-5" title="Link to this heading"></a></h3>
-<p>Parses a document, given as a list of code points, sending the statements and events to the output state. The additional argument is the list of merged options (user options plus the defaults), allowing parsers that support options besides the ones in the parser configuration to access them. By default, calls the <code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code> predicate.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">parse_document(Codes,Config,Options,Out0,Out)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">parse_document(+list(integer),+compound,+list(compound),+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="line-oriented-0">
-<span id="rdf-parser-common-0-line-oriented-0"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">line_oriented/0</span></code></a><a class="headerlink" href="#line-oriented-0" title="Link to this heading"></a></h3>
-<p>True iff the syntax is line-oriented: statements never span lines, which allows parsing documents read from files and streams one line at a time (in bounded memory) using the <code class="docutils literal notranslate"><span class="pre">lines_start/3</span></code>, <code class="docutils literal notranslate"><span class="pre">lines_chunk/4</span></code>, and <code class="docutils literal notranslate"><span class="pre">lines_end/2</span></code> predicates instead of the <code class="docutils literal notranslate"><span class="pre">parse_document/4</span></code> predicate.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">line_oriented</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="lines-start-3">
-<span id="rdf-parser-common-0-lines-start-3"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_start/3</span></code></a><a class="headerlink" href="#lines-start-3" title="Link to this heading"></a></h3>
-<p>Creates the initial parser state for parsing a line-oriented document one line at a time using the given parser configuration and output state.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">lines_start(Config,Out0,State)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">lines_start(+compound,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="lines-chunk-4">
-<span id="rdf-parser-common-0-lines-chunk-4"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_chunk/4</span></code></a><a class="headerlink" href="#lines-chunk-4" title="Link to this heading"></a></h3>
-<p>Parses a line of a line-oriented document (a list of code points including the line terminator, if any) updating the parser state. Throws an internal syntax error when the line is not valid.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">lines_chunk(Codes,Config,State0,State)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">lines_chunk(+list(integer),+compound,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="lines-end-2">
-<span id="rdf-parser-common-0-lines-end-2"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">lines_end/2</span></code></a><a class="headerlink" href="#lines-end-2" title="Link to this heading"></a></h3>
-<p>Returns the output state from the parser state at the end of a line-oriented document.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">lines_end(State,Out)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">lines_end(+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="emit-statement-3">
-<span id="rdf-parser-common-0-emit-statement-3"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_statement/3</span></code></a><a class="headerlink" href="#emit-statement-3" title="Link to this heading"></a></h3>
-<p>Collects a statement or sends it to the handler object (depending on the output state).</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">emit_statement(Statement,Out0,Out)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">emit_statement(+compound,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="emit-version-3">
-<span id="rdf-parser-common-0-emit-version-3"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_version/3</span></code></a><a class="headerlink" href="#emit-version-3" title="Link to this heading"></a></h3>
-<p>Sends a declared version event to the handler object, if any.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">emit_version(Version,Out0,Out)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">emit_version(+atom,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="emit-base-3">
-<span id="rdf-parser-common-0-emit-base-3"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_base/3</span></code></a><a class="headerlink" href="#emit-base-3" title="Link to this heading"></a></h3>
-<p>Sends a base IRI declaration event to the handler object, if any.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">emit_base(IRI,Out0,Out)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">emit_base(+atom,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="emit-prefix-4">
-<span id="rdf-parser-common-0-emit-prefix-4"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">emit_prefix/4</span></code></a><a class="headerlink" href="#emit-prefix-4" title="Link to this heading"></a></h3>
-<p>Sends a prefix declaration event to the handler object, if any.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">emit_prefix(Prefix,Namespace,Out0,Out)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">emit_prefix(+atom,+atom,+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="make-iri-5">
-<span id="rdf-parser-common-0-make-iri-5"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_iri/5</span></code></a><a class="headerlink" href="#make-iri-5" title="Link to this heading"></a></h3>
-<p>Constructs an IRI term (validating it unless disabled by the parser configuration). Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the IRI is invalid.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_iri(IRI,Config,Term,Rest0,Rest)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_iri(+atom,+compound,-compound,+list(integer),-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="make-literal-6">
-<span id="rdf-parser-common-0-make-literal-6"></span><span id="index-12"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_literal/6</span></code></a><a class="headerlink" href="#make-literal-6" title="Link to this heading"></a></h3>
-<p>Constructs a typed literal term (checking it is well-typed if enabled by the parser configuration). Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the literal is invalid.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_literal(Lexical,Datatype,Config,Term,Rest0,Rest)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_literal(+atom,+atom,+compound,-compound,+list(integer),-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="make-lang-literal-6">
-<span id="rdf-parser-common-0-make-lang-literal-6"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_lang_literal/6</span></code></a><a class="headerlink" href="#make-lang-literal-6" title="Link to this heading"></a></h3>
-<p>Constructs a language-tagged literal term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the language tag is invalid.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_lang_literal(Lexical,Tag,Config,Term,Rest0,Rest)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_lang_literal(+atom,+atom,+compound,-compound,+list(integer),-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="make-dir-lang-literal-7">
-<span id="rdf-parser-common-0-make-dir-lang-literal-7"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_dir_lang_literal/7</span></code></a><a class="headerlink" href="#make-dir-lang-literal-7" title="Link to this heading"></a></h3>
-<p>Constructs a directional language-tagged literal term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the language tag or the direction is invalid.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_dir_lang_literal(Lexical,Tag,Direction,Config,Term,Rest0,Rest)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_dir_lang_literal(+atom,+atom,+atom,+compound,-compound,+list(integer),-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="make-triple-term-6">
-<span id="rdf-parser-common-0-make-triple-term-6"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">make_triple_term/6</span></code></a><a class="headerlink" href="#make-triple-term-6" title="Link to this heading"></a></h3>
-<p>Constructs a triple term. Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the triple is not well-formed.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_triple_term(Subject,Predicate,Object,Term,Rest0,Rest)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">make_triple_term(+compound,+compound,+compound,-compound,+list(integer),-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="labeled-bnode-5">
-<span id="rdf-parser-common-0-labeled-bnode-5"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">labeled_bnode/5</span></code></a><a class="headerlink" href="#labeled-bnode-5" title="Link to this heading"></a></h3>
-<p>Maps a blank node label in the document to a blank node term, updating the blank node scope state.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">labeled_bnode(Label,Config,State0,State,Term)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">labeled_bnode(+atom,+compound,+compound,-compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="fresh-bnode-4">
-<span id="rdf-parser-common-0-fresh-bnode-4"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">fresh_bnode/4</span></code></a><a class="headerlink" href="#fresh-bnode-4" title="Link to this heading"></a></h3>
-<p>Generates a fresh blank node term, updating the blank node scope state.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">fresh_bnode(Config,State0,State,Term)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">fresh_bnode(+compound,+compound,-compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="token-1">
-<span id="rdf-parser-common-0-token-1"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">token//1</span></code></a><a class="headerlink" href="#token-1" title="Link to this heading"></a></h3>
-<p>Parses a token. A syntax error thrown while parsing the token is reported at the start of the token.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">token(NonTerminal)</span></code></div>
-</div>
-<div class="line"><strong>Meta-predicate template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">token(0)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">token(+callable)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="new-bnode-state-1">
-<span id="rdf-parser-common-0-new-bnode-state-1"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">new_bnode_state/1</span></code></a><a class="headerlink" href="#new-bnode-state-1" title="Link to this heading"></a></h3>
-<p>Creates a new blank node scope state.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">new_bnode_state(State)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">new_bnode_state(-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
 <p>(no local declarations; see entity ancestors if any)</p>
@@ -1015,7 +578,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="rdf_options_0.html" class="btn btn-neutral float-left" title="rdf_options" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rdf_serializer_common_0.html" class="btn btn-neutral float-right" title="rdf_serializer_common" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rdf_parser_common_1.html" class="btn btn-neutral float-right" title="rdf_parser_common(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

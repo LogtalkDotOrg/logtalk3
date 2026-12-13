@@ -19,19 +19,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- category(rdf_parser_common,
+:- category(rdf_parser_common(_Representation_),
 	implements(rdf_parser_protocol),
 	extends(rdf_options)).
 
 	:- info([
 		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'Common code for RDF syntax parsers: source handling, option processing, term construction, blank node scoping, handler events, and conversion of syntax errors. Parsers import this category and define the ``syntax/1`` and ``parse_document/4`` predicates.',
 		remarks is [
-			'Parsing predicate' - 'The ``parse_document(Codes, Config, Out0, Out)`` predicate defined by the parsers receives the list of code points of the document (without a leading byte order mark), the parser configuration (``config(Version, Base, BNodePrefix, BNodeLabels, ValidateIRIs, ValidateDatatypes)``), and the output state, which must be updated using the ``emit_*`` predicates. Syntax errors are reported by throwing ``rdf_syntax_error(Message, Rest)`` exceptions where ``Rest`` is the list of code points where the error was detected.',
+			'Parsing predicate' - 'The ``parse_document(Codes, Config, Out0, Out)`` predicate defined by the parsers receives the document codes (without a leading byte order mark), the parser configuration (``config(Version, Base, BNodePrefix, BNodeLabels, ValidateIRIs, ValidateDatatypes)``), and the output state, which must be updated using the ``emit_*`` predicates. On backends without Unicode support, document codes are UTF-8 octets. Syntax errors are reported by throwing ``rdf_syntax_error(Message, Rest)`` exceptions where ``Rest`` is the remaining document codes.',
 			'Positions' - 'Line and column numbers (starting at 1) are computed only when an error is found, by counting the code points consumed. A carriage return followed by a line feed counts as a single line break.',
-			'Encoding' - 'Documents read from files are decoded as UTF-8 on the backends that support selecting the encoding when opening a file. On other backends, the default encoding of the backend is used. Documents read from streams are decoded using the encoding of the stream, which is set by the application.'
+			'Encoding' - 'Files use UTF-8 stream encoding when supported. On backends without Unicode support, UTF-8 literal text is converted explicitly for character-list and code-list representations. Streams use the encoding set by the application.'
 		]
 	]).
 
@@ -192,12 +193,14 @@
 		parse(Source, Statements, []).
 
 	parse(Source, Statements, Options) :-
+		rdf_text(_Representation_)::check_representation,
 		check_source(Source),
 		^^check_options(Options),
 		run(Source, none, out(none, Reversed), Options),
 		reverse(Reversed, Statements).
 
 	parse_to(Source, Handler, Options) :-
+		rdf_text(_Representation_)::check_representation,
 		check_source(Source),
 		(	var(Handler) ->
 			instantiation_error
@@ -232,10 +235,8 @@
 
 	run_document(Source, Config, Merged, Handler, Out) :-
 		source_codes(Source, Codes0),
-		(	Codes0 = [0xFEFF| Codes] ->
-			true
-		;	Codes = Codes0
-		),
+		strip_byte_order_mark(Codes0, Codes),
+		check_utf8(Codes, 1),
 		(	Handler == none ->
 			true
 		;	Handler::begin
@@ -258,7 +259,7 @@
 	line_source(file(File), Stream, true) :-
 		context(Context),
 		check(atom, File, Context),
-		rdf_files::open_file(File, read, Stream).
+		open_line_file(File, Stream).
 	line_source(stream(Stream), Stream, false) :-
 		(	var(Stream) ->
 			instantiation_error
@@ -272,7 +273,7 @@
 				;	Handler::begin
 				),
 				::lines_start(Config, out(Handler, []), State0),
-				read_lines(Stream, 1, true, Config, State0, State),
+				read_lines(Stream, Opened, 1, true, Config, State0, State),
 				::lines_end(State, Out),
 				(	Handler == none ->
 					true
@@ -290,15 +291,15 @@
 		catch(close(Stream), _, true).
 	close_source(false, _).
 
-	read_lines(Stream, Line, First, Config, State0, State) :-
-		line_to_codes(Stream, Codes0, []),
+	read_lines(Stream, Opened, Line, First, Config, State0, State) :-
+		read_source_line(Stream, Opened, Codes0),
 		(	Codes0 == [] ->
 			State = State0
-		;	(	First == true,
-				Codes0 = [0xFEFF| Codes] ->
-				true
+		;	(	First == true ->
+				strip_byte_order_mark(Codes0, Codes)
 			;	Codes = Codes0
 			),
+			check_utf8(Codes, Line),
 			catch(
 				::lines_chunk(Codes, Config, State0, State1),
 				Ball,
@@ -309,8 +310,67 @@
 				)
 			),
 			Line1 is Line + 1,
-			read_lines(Stream, Line1, false, Config, State1, State)
+			read_lines(Stream, Opened, Line1, false, Config, State1, State)
 		).
+
+	check_utf8(Codes, Line) :-
+		(	_Representation_ \== atom,
+			current_logtalk_flag(unicode, unsupported),
+			\+ utf_8_character_set::bytes_to_codes(Codes, _) ->
+			utf8_prefix(Codes, Prefix),
+			length(Prefix, Length),
+			position(Length, Prefix, Line, 1, ErrorLine, Column),
+			syntax_error(rdf(ErrorLine, Column, 'invalid UTF-8'))
+		;	true
+		).
+
+	utf8_prefix(Bytes, [Code| Codes]) :-
+		utf8_scalar(Bytes, Rest, Code),
+		!,
+		utf8_prefix(Rest, Codes).
+	utf8_prefix(_, []).
+
+	utf8_scalar([Byte| Bytes], Bytes, Byte) :-
+		Byte =< 0x7F,
+		!.
+	utf8_scalar([First, Second| Bytes], Bytes, Code) :-
+		utf_8_character_set::bytes_to_codes([First, Second], [Code]).
+	utf8_scalar([First, Second, Third| Bytes], Bytes, Code) :-
+		utf_8_character_set::bytes_to_codes([First, Second, Third], [Code]).
+	utf8_scalar([First, Second, Third, Fourth| Bytes], Bytes, Code) :-
+		utf_8_character_set::bytes_to_codes([First, Second, Third, Fourth], [Code]).
+
+	strip_byte_order_mark([0xFEFF| Codes], Codes) :-
+		!.
+	:- if(current_logtalk_flag(unicode, unsupported)).
+		strip_byte_order_mark([0xEF, 0xBB, 0xBF| Codes], Codes) :-
+			!.
+	:- endif.
+	strip_byte_order_mark(Codes, Codes).
+
+	:- if(current_logtalk_flag(prolog_dialect, gnu)).
+
+		open_line_file(File, Stream) :-
+			open(File, read, Stream, [type(binary)]).
+
+		read_source_line(Stream, true, Codes) :-
+			!,
+			once(reader::line_to_bytes(Stream, Codes, [])).
+		read_source_line(Stream, false, Codes) :-
+			(	stream_property(Stream, type(binary)) ->
+				once(reader::line_to_bytes(Stream, Codes, []))
+			;	line_to_codes(Stream, Codes, [])
+			).
+
+	:- else.
+
+		open_line_file(File, Stream) :-
+			rdf_files::open_file(File, read, Stream).
+
+		read_source_line(Stream, _, Codes) :-
+			line_to_codes(Stream, Codes, []).
+
+	:- endif.
 
 	% an error thrown while parsing a token is not changed by enclosing tokens
 	syntax_ball(rdf_syntax_error(Message, Rest), Message, Rest).
@@ -338,7 +398,7 @@
 			instantiation_error
 		;	true
 		),
-		stream_to_codes(Stream, Codes).
+		read_source_stream(Stream, Codes).
 	source_codes(codes(Codes), Codes) :-
 		context(Context),
 		check(list(character_code), Codes, Context).
@@ -350,6 +410,21 @@
 		context(Context),
 		check(atom, Atom, Context),
 		atom_codes(Atom, Codes).
+
+	:- if(current_logtalk_flag(prolog_dialect, gnu)).
+
+		read_source_stream(Stream, Codes) :-
+			(	stream_property(Stream, type(binary)) ->
+				reader::stream_to_bytes(Stream, Codes)
+			;	stream_to_codes(Stream, Codes)
+			).
+
+	:- else.
+
+		read_source_stream(Stream, Codes) :-
+			stream_to_codes(Stream, Codes).
+
+	:- endif.
 
 	chars_to_codes([], []).
 	chars_to_codes([Char| Chars], [Code| Codes]) :-
@@ -435,27 +510,45 @@
 
 	make_literal(Lexical, Datatype, Config, Term, Rest, Rest) :-
 		Config = config(_, _, _, _, _, ValidateDatatypes),
-		make_term(rdf::new_literal(Lexical, Datatype, Term), Rest),
+		make_term((input_lexical(Lexical, Text), rdf(_Representation_)::new_literal(Text, Datatype, Term)), Rest),
 		(	ValidateDatatypes == true,
-			\+ rdf::well_typed_literal(Term) ->
+			\+ rdf(_Representation_)::well_typed_literal(Term) ->
 			throw(rdf_syntax_error('ill-typed literal', Rest))
 		;	true
 		).
 
 	make_lang_literal(Lexical, Tag, _, Term, Rest, Rest) :-
-		make_term(rdf::new_lang_literal(Lexical, Tag, Term), Rest).
+		make_term((input_lexical(Lexical, Text), rdf(_Representation_)::new_lang_literal(Text, Tag, Term)), Rest).
 
 	make_dir_lang_literal(Lexical, Tag, Direction, _, Term, Rest, Rest) :-
-		make_term(rdf::new_dir_lang_literal(Lexical, Tag, Direction, Term), Rest).
+		make_term((input_lexical(Lexical, Text), rdf(_Representation_)::new_dir_lang_literal(Text, Tag, Direction, Term)), Rest).
+
+	input_lexical(parsed_codes(Codes), Text) :-
+		!,
+		rdf_text(_Representation_)::from_native_codes(Codes, Text).
+	input_lexical(parsed_unicode(Codes), Text) :-
+		!,
+		(	_Representation_ == atom,
+			current_logtalk_flag(unicode, unsupported) ->
+			utf_8_character_set::codes_to_bytes(Codes, Bytes),
+			atom_codes(Text, Bytes)
+		;	rdf_text(_Representation_)::from_codes(Codes, Text)
+		).
+	input_lexical(Lexical, Text) :-
+		atom_codes(Lexical, Codes),
+		rdf_text(_Representation_)::from_native_codes(Codes, Text).
 
 	make_triple_term(Subject, Predicate, Object, Term, Rest, Rest) :-
-		make_term(rdf::new_triple_term(Subject, Predicate, Object, Term), Rest).
+		make_term(rdf(_Representation_)::new_triple_term(Subject, Predicate, Object, Term), Rest).
 
 	:- meta_predicate(make_term(0, *)).
 
 	make_term(Goal, Rest) :-
 		catch(
-			Goal,
+			(	Goal ->
+				true
+			;	throw(rdf_syntax_error('invalid term', Rest))
+			),
 			error(Error, _),
 			(	error_message(Error, Message),
 				throw(rdf_syntax_error(Message, Rest))
@@ -526,5 +619,18 @@
 			dictionary_insert(Dictionary0, Candidate, generated, Dictionary),
 			Label = Candidate
 		).
+
+:- end_category.
+
+
+:- category(rdf_parser_common,
+	extends(rdf_parser_common(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF syntax support using atom lexical forms.'
+	]).
 
 :- end_category.

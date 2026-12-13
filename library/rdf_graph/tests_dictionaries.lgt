@@ -34,6 +34,7 @@
 		unweighted_directed_graph(avltree) as directed_graph
 	]).
 
+
 	:- include(tests).
 
 :- end_object.
@@ -115,5 +116,25 @@
 	]).
 
 	:- include(tests).
+
+:- end_object.
+
+
+:- object(tests_codes,
+	extends(lgtunit)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'Tests using code-list literal lexical forms.'
+	]).
+
+	test(codes_graph_null_literal, true) :-
+		Statement = t(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0xE9], en)),
+		rdf_graph(avltree, codes)::new(Graph),
+		rdf_graph(avltree, codes)::add(Graph, Statement, Updated),
+		rdf_graph(avltree, codes)::match(Updated, Statement).
+
 
 :- end_object.

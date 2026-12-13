@@ -71,7 +71,7 @@ Opens a file in the given mode (``read`` or ``write``) using the UTF-8 encoding 
 ``file_to_codes/2``
 ^^^^^^^^^^^^^^^^^^^
 
-Reads a file into a list of code points using the UTF-8 encoding when supported by the backend.
+Reads a UTF-8 file into backend-native character codes. GNU Prolog uses bytes so that U+0000 can be read.
 
 | **Compilation flags:**
 |    ``static``

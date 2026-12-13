@@ -34,6 +34,19 @@
 :- end_object.
 
 
+:- object(codes_store,
+	imports(rdf_store_dynamic(codes))).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'Test store using code-list literal lexical forms.'
+	]).
+
+:- end_object.
+
+
 % deliberately naive storage (a single list of quads) used to check that
 % the common code relies only on the backend protocol
 

@@ -19,17 +19,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf_graph(_Dictionary_),
+:- object(rdf_graph(_Dictionary_, _Representation_),
 	implements(rdf_graph_protocol),
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
 		comment is 'Immutable RDF graph using three nested dictionary indexes. The parametric object parameter is the dictionary to use for the indexes.',
 		parameters is [
-			'Dictionary' - 'Dictionary object implementing the ``dictionaryp`` protocol (``avltree``, ``bintree``, ``rbtree``, ``splaytree``, or ``two3tree``).'
+			'Dictionary' - 'Dictionary object implementing the ``dictionaryp`` protocol (``avltree``, ``bintree``, ``rbtree``, ``splaytree``, or ``two3tree``).',
+			'Representation' - 'Literal lexical form representation.'
 		],
 		remarks is [
 			'Representation' - 'A graph is represented by a ``graph(Size, SPO, POS, OSP)`` term where the last three arguments are indexes represented by nested dictionaries: ``SPO`` maps subjects to dictionaries mapping predicates to ordered sets of objects, ``POS`` maps predicates to dictionaries mapping objects to ordered sets of subjects, and ``OSP`` maps objects to dictionaries mapping subjects to ordered sets of predicates. Graph representations should be regarded as opaque terms.',
@@ -56,7 +57,7 @@
 		member/2, memberchk/2
 	]).
 
-	:- uses(rdf, [
+	:- uses(rdf(_Representation_), [
 		is_iri/1, rdf_version/2 as term_rdf_version/2, well_formed_triple/1
 	]).
 
@@ -64,7 +65,7 @@
 		new/3 as directed_graph_new/3, edges/2 as directed_graph_edges/2
 	]).
 
-	:- uses(rdf_facts, [
+	:- uses(rdf_facts(_Representation_), [
 		facts_to_statements/3, statements_to_facts/3
 	]).
 
@@ -77,6 +78,7 @@
 	]).
 
 	new(Graph) :-
+		rdf_text(_Representation_)::check_representation,
 		empty_graph(Graph).
 
 	new(Triples, Graph) :-
@@ -505,13 +507,27 @@
 :- end_object.
 
 
+:- object(rdf_graph(_Dictionary_),
+	extends(rdf_graph(_Dictionary_, atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'Default atom lexical form representation.',
+		parameters is ['Dictionary' - 'Dictionary implementation.']
+	]).
+
+:- end_object.
+
+
 :- object(rdf_graph,
 	extends(rdf_graph(avltree))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
+		date is 2026-12-13,
 		comment is 'Immutable RDF graph using AVL trees as the dictionary representation for the indexes.',
 		see_also is [rdf_graph(_), rdf_graph_protocol]
 	]).

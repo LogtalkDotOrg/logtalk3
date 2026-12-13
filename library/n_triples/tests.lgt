@@ -29,10 +29,10 @@
 		comment is 'Unit tests for the "n_triples" library.'
 	]).
 
-	cover(n_triples).
+	cover(n_triples(_)).
 	cover(n_statements_grammar).
-	cover(rdf_parser_common).
-	cover(rdf_serializer_common).
+	cover(rdf_parser_common(_)).
+	cover(rdf_serializer_common(_)).
 	cover(rdf_lexical).
 	cover(rdf_files).
 	cover(rdf_options).
@@ -156,9 +156,13 @@
 		parse(atom('<http://e/s> <http://e/p> "a #<>.\\\\" .'), [t(_, _, literal(Lexical, _))]),
 		atom_codes(Lexical, Codes).
 
-	test(n_triples_parse_2_25, deterministic(Codes == [233])) :-
+	test(n_triples_parse_2_25, deterministic) :-
 		parse(atom('<http://e/s> <http://e/p> "\\u00e9" .'), [t(_, _, literal(Lexical, _))]),
-		atom_codes(Lexical, Codes).
+		atom_codes(Lexical, Codes),
+		( (current_logtalk_flag(prolog_dialect, gnu); current_logtalk_flag(prolog_dialect, eclipse)) ->
+			Codes == [195, 169]
+		; Codes == [233]
+		).
 
 	% parse/2 tests: triple terms
 
@@ -513,6 +517,70 @@
 	test(n_triples_serialize_2_09, deterministic(Atom == '<http://e/s> <http://e/p> "\\b\\t\\n\\f\\r\\"\\\\\\u0001\\u007F\\u000B" .\n')) :-
 		atom_codes(Lexical, [8, 9, 10, 12, 13, 34, 92, 1, 127, 11]),
 		serialize(atom(Atom), [t(iri('http://e/s'), iri('http://e/p'), literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string'))]).
+
+	test(n_triples_null_literal_round_trip, true(Codes == [0, 0xE9])) :-
+		Lexical = [0, 0xE9],
+		Statements = [t(iri('http://e/s'), iri('http://e/p'), lang_literal(Lexical, en))],
+		n_triples(codes)::serialize(codes(Serialized), Statements),
+		n_triples(codes)::parse(codes(Serialized), [t(_, _, lang_literal(Parsed, en))]),
+		Codes = Parsed.
+
+	test(n_triples_codes_unicode_escape_round_trip, true(Statements == Parsed)) :-
+		n_triples(codes)::parse(atom('<http://e/s> <http://e/p> "\\u0000\\U0001F600"@en .'), Statements),
+		Statements = [t(_, _, lang_literal([0, 0x1F600], en))],
+		n_triples(codes)::serialize(codes(Serialized), Statements),
+		n_triples(codes)::parse(codes(Serialized), Parsed).
+
+	test(n_triples_invalid_representation, error(domain_error(text_representation, invalid))) :-
+		n_triples(invalid)::parse(atom(''), _).
+
+	test(n_triples_codes_invalid_utf8, error(syntax_error(rdf(_, _, _))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		atom_codes('<http://e/s> <http://e/p> "', Prefix),
+		atom_codes('" .', Suffix),
+		list::append(Prefix, [0xFF| Suffix], Document),
+		n_triples(codes)::parse(codes(Document), _).
+
+	test(n_triples_codes_invalid_utf8_in_comment, error(syntax_error(rdf(2, 4, 'invalid UTF-8'))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		n_triples(codes)::parse(codes([0'#, 0'\n, 0'#, 0xC3, 0xA9, 0' , 0xFF, 0'\n]), _).
+
+	test(n_triples_codes_invalid_utf8_after_bom, error(syntax_error(rdf(1, 2, 'invalid UTF-8'))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		n_triples(codes)::parse(codes([0xEF, 0xBB, 0xBF, 0'#, 0xFF]), _).
+
+	test(n_triples_codes_invalid_utf8_in_file, error(syntax_error(rdf(2, 3, 'invalid UTF-8'))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		^^file_path('test_files/invalid-utf8.nt', Path),
+		n_triples(codes)::parse(file(Path), _).
+
+	test(n_triples_unbound_representation, error(instantiation_error)) :-
+		n_triples(_)::serialize(codes(_), []).
+
+	test(n_triples_chars_round_trip, true(Statements == Parsed)) :-
+		Statements = [t(iri('http://e/s'), iri('http://e/p'), lang_literal([a, b], en))],
+		n_triples(chars)::serialize(codes(Serialized), Statements),
+		n_triples(chars)::parse(codes(Serialized), Parsed).
+
+	test(n_triples_parse_file_null_literal, true(Codes == [0, 0xE9])) :-
+		^^file_path('test_files/null-literal.txt', Path),
+		n_triples(codes)::parse(file(Path), [t(_, _, lang_literal(Lexical, en))]),
+		Codes = Lexical.
+
+	test(n_triples_parse_file_bom_null_literal, true(Codes == [0, 0xE9])) :-
+		^^file_path('test_files/null-literal-bom.txt', Path),
+		n_triples(codes)::parse(file(Path), [t(_, _, lang_literal(Lexical, en))]),
+		Codes = Lexical.
+
+	test(n_triples_parse_binary_stream_null_literal, true(Codes == [0, 0xE9]), [condition(current_logtalk_flag(prolog_dialect, gnu))]) :-
+		^^file_path('test_files/null-literal.txt', Path),
+		open(Path, read, Stream, [type(binary)]),
+		n_triples(codes)::parse(stream(Stream), [t(_, _, lang_literal(Lexical, en))]),
+		close(Stream),
+		Codes = Lexical.
+
+	test(n_triples_parse_codes_null_literal, true(Codes == [0])) :-
+		atom_codes('<http://e/s> <http://e/p> "', Prefix),
+		atom_codes('"@en .', Suffix),
+		append(Prefix, [0| Suffix], Input),
+		n_triples(codes)::parse(codes(Input), [t(_, _, lang_literal(Lexical, en))]),
+		Codes = Lexical.
 
 	test(n_triples_serialize_2_10, deterministic(Codes == Expected), [condition(current_logtalk_flag(unicode, full))]) :-
 		atom_codes(Lexical, [0'c, 0'a, 0'f, 0xE9, 0x1F600]),

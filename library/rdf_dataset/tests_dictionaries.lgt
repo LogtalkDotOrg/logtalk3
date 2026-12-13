@@ -112,3 +112,22 @@
 	:- include(tests).
 
 :- end_object.
+
+
+:- object(tests_codes,
+	extends(lgtunit)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'Tests using code-list literal lexical forms.'
+	]).
+
+	test(codes_dataset_null_literal, true) :-
+		Statement = q(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0xE9], en), iri('http://e/g')),
+		rdf_dataset(avltree, codes)::new(Dataset),
+		rdf_dataset(avltree, codes)::add(Dataset, Statement, Updated),
+		rdf_dataset(avltree, codes)::match(Updated, Statement).
+
+:- end_object.

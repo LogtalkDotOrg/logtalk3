@@ -240,7 +240,7 @@
 	% literalPropertyElt: character data
 	literal_property_elt(Subject, Predicate, Items, [text(Codes)], Rest, Config, Ctx, St0, St) :-
 		allowed(Items, [id, annotation, annotation_node_id, datatype], Rest),
-		atom_codes(Lexical, Codes),
+		Lexical = parsed_unicode(Codes),
 		(	member(datatype(Reference), Items) ->
 			resolve(Reference, Config, Ctx, Rest, iri(Datatype)),
 			::make_literal(Lexical, Datatype, Config, Object, Rest, _)
@@ -372,7 +372,7 @@
 		Element = e(_, _, _, _, _, Children, Rest),
 		allowed(Items, [id, annotation, annotation_node_id, parse_type], Rest),
 		canonical(Children, Codes),
-		atom_codes(Lexical, Codes),
+		Lexical = parsed_unicode(Codes),
 		::make_literal(Lexical, 'http://www.w3.org/1999/02/22-rdf-syntax-ns#XMLLiteral', Config, Object, Rest, _),
 		emit_property(Subject, Predicate, Object, Items, Config, Ctx, Rest, St0, St).
 

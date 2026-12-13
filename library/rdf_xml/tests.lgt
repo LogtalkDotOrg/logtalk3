@@ -29,11 +29,12 @@
 		comment is 'Unit tests for the "rdf_xml" library.'
 	]).
 
-	cover(rdf_xml).
+	cover(rdf_xml(_)).
+
 	cover(rdf_xml_grammar).
 	cover(rdf_xml_reader).
 	cover(rdf_xml_c14n).
-	cover(rdf_parser_common).
+	cover(rdf_parser_common(_)).
 
 	:- uses(rdf_xml, [
 		parse/2, parse/3, parse_to/3, syntax/1
@@ -54,6 +55,30 @@
 	:- uses(user, [
 		atomic_list_concat/2
 	]).
+
+	test(rdf_xml_invalid_utf8, error(syntax_error(rdf(_, _, _))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
+		rdf_xml(codes)::parse(codes([0xFF]), _).
+
+	test(codes_literal_character_reference, true(Lexical == [0xE9])) :-
+		rdf_xml(codes)::parse(atom('<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:e="http://e/"><rdf:Description rdf:about="http://e/s"><e:p>&#xE9;</e:p></rdf:Description></rdf:RDF>'),
+			[t(_, _, literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string'))]).
+
+	test(codes_literal_supplementary_character_reference, true(Lexical == [0x1F600])) :-
+		rdf_xml(codes)::parse(atom('<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:e="http://e/"><rdf:Description rdf:about="http://e/s"><e:p>&#x1F600;</e:p></rdf:Description></rdf:RDF>'),
+			[t(_, _, literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string'))]).
+
+	test(codes_property_attribute_character_reference, true(Lexical == [0x1F600])) :-
+		rdf_xml(codes)::parse(atom('<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:e="http://e/"><rdf:Description rdf:about="http://e/s" e:p="&#x1F600;"/></rdf:RDF>'),
+			[t(_, _, literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string'))]).
+
+	test(atom_literal_character_reference, true(Codes == Expected)) :-
+		rdf_xml::parse(atom('<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:e="http://e/"><rdf:Description rdf:about="http://e/s"><e:p>&#xE9;</e:p></rdf:Description></rdf:RDF>'),
+			[t(_, _, literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string'))]),
+		atom_codes(Lexical, Codes),
+		(	current_logtalk_flag(unicode, unsupported) ->
+			Expected = [0xC3, 0xA9]
+		;	Expected = [0xE9]
+		).
 
 	test(rdf_xml_syntax_1_01, deterministic(Syntax == rdf_xml)) :-
 		syntax(Syntax).

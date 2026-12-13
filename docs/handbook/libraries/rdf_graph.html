@@ -565,6 +565,11 @@ predicate.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rdf_graph(Dictionary,</span> <span class="pre">Representation)</span></code> selects the dictionary and the
+literal lexical form representation (<code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>).
+The existing <code class="docutils literal notranslate"><span class="pre">rdf_graph(Dictionary)</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code> objects use
+atoms. Use a single literal representation throughout a graph or
+dataset.</p>
 <section id="creating-and-updating-graphs">
 <h3>Creating and updating graphs<a class="headerlink" href="#creating-and-updating-graphs" title="Link to this heading"></a></h3>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> rdf_graph<span class="o">::</span>new(<span class="nv">Graph0</span>),

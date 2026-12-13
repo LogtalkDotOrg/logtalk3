@@ -19,14 +19,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf_facts,
+:- object(rdf_facts(_Representation_),
 	implements(rdf_facts_protocol),
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'Conversion of RDF statements to and from plain Prolog facts. Used by the ``rdf_graph``, ``rdf_dataset``, and ``rdf_store`` libraries to define their ``as_facts`` and ``from_facts`` predicates.',
 		remarks is [
 			'Flat encoding' - 'The flat encoding represents terms by atoms using the N-Triples syntax. The encoder and the decoder are implemented here (and not by the N-Triples serializer and parser, which are defined by libraries that depend on the ``rdf`` library) but use the same escape sequences.',
@@ -40,7 +41,7 @@
 		append/3, member/2
 	]).
 
-	:- uses(rdf, [
+	:- uses(rdf(_Representation_), [
 		is_bnode/1, is_iri/1, well_formed_quad/1, well_formed_triple/1
 	]).
 
@@ -461,7 +462,7 @@
 
 	lexical_form(Lexical) -->
 		[0'"],
-		{atom_codes(Lexical, Codes)},
+		{rdf_text(_Representation_)::native_codes(Lexical, Codes)},
 		lexical_codes_text(Codes),
 		[0'"].
 
@@ -538,7 +539,7 @@
 		[0'"],
 		decode_lexical_codes(Codes),
 		[0'"],
-		{atom_codes(Lexical, Codes)},
+		{rdf_text(_Representation_)::from_native_codes(Codes, Lexical)},
 		decode_literal_suffix(Lexical, Term).
 
 	decode_literal_suffix(Lexical, Term) -->
@@ -577,17 +578,30 @@
 	decode_iri_codes([]) -->
 		[].
 
-	decode_lexical_codes([Code| Codes]) -->
+	decode_lexical_codes(Decoded) -->
 		[Code0],
 		{Code0 =\= 0'"},
 		!,
 		(	{Code0 =:= 0'\\} ->
-			decode_escape(Code)
-		;	{Code = Code0}
+			decode_escape(Code),
+			{escaped_native_codes(Code, Prefix)}
+		;	{Prefix = [Code0]}
 		),
-		decode_lexical_codes(Codes).
+		decode_lexical_codes(Codes),
+		{append(Prefix, Codes, Decoded)}.
 	decode_lexical_codes([]) -->
 		[].
+
+	:- if(current_logtalk_flag(unicode, unsupported)).
+
+		escaped_native_codes(Code, Codes) :-
+			utf_8_character_set::codes_to_bytes([Code], Codes).
+
+	:- else.
+
+		escaped_native_codes(Code, [Code]).
+
+	:- endif.
 
 	decode_escape(Code) -->
 		[Escape],
@@ -672,5 +686,18 @@
 		;	Code =:= 0'-,
 			Lowercase = Code
 		).
+
+:- end_object.
+
+
+:- object(rdf_facts,
+	extends(rdf_facts(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF fact conversion using atom lexical forms.'
+	]).
 
 :- end_object.

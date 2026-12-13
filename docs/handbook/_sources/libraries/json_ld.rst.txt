@@ -315,6 +315,14 @@ terms (default) or list terms, and pairs can use dash, equal, or colon
 notation. String values can be represented as atoms (default), lists of
 characters, or lists of codes.
 
+For code-list strings supplied to the processing operations, codes are
+Unicode scalar values. On backends without Unicode support, file and
+stream parsing and generation, and the default document loader, convert
+UTF-8 explicitly when using character-list or code-list strings. Streams
+use native octets in this case; code-list and character-list document
+sources and sinks continue to use Unicode scalar codes and characters,
+respectively.
+
 Implementation
 --------------
 

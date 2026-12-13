@@ -8,14 +8,14 @@
 ``rdf_lexical``
 ===============
 
-Lexical grammar rules shared by the N-Triples, N-Quads, and Turtle parsers. The rules process lists of Unicode code points and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the list of code points where the error was found, which is converted by the ``rdf_parser_common`` category into a syntax error with line and column.
+Lexical grammar rules shared by the RDF and SPARQL parsers. The rules process lists of Unicode code points and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the list of code points where the error was found, which is converted by the ``rdf_parser_common`` category into a syntax error with line and column.
 
 | **Availability:** 
 |    ``logtalk_load(rdf_syntax(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-07
+| **Version:** 1:1:0
+| **Date:** 2026-12-13
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -142,7 +142,7 @@ Parses the rest of a single-line string literal (after the opening quote) delimi
 | **Template:**
 |    ``string_literal(Quote,String)``
 | **Mode and number of proofs:**
-|    ``string_literal(+integer,-atom)`` - ``one``
+|    ``string_literal(+integer,-nonvar)`` - ``one``
 
 
 ------------
@@ -161,7 +161,45 @@ Parses the rest of a long string literal (after the three opening quotes) delimi
 | **Template:**
 |    ``long_string_literal(Quote,String)``
 | **Mode and number of proofs:**
-|    ``long_string_literal(+integer,-atom)`` - ``one``
+|    ``long_string_literal(+integer,-nonvar)`` - ``one``
+
+
+------------
+
+.. index:: string_literal_codes//2
+.. _rdf_lexical/0::string_literal_codes//2:
+
+``string_literal_codes//2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parses a string literal to RDF syntax character codes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``string_literal_codes(Quote,Codes)``
+| **Mode and number of proofs:**
+|    ``string_literal_codes(+integer,-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: long_string_literal_codes//2
+.. _rdf_lexical/0::long_string_literal_codes//2:
+
+``long_string_literal_codes//2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parses a long string literal to RDF syntax character codes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``long_string_literal_codes(Quote,Codes)``
+| **Mode and number of proofs:**
+|    ``long_string_literal_codes(+integer,-list(integer))`` - ``one``
 
 
 ------------
@@ -181,6 +219,44 @@ Parses a blank node label (including the underscore and colon prefix) returning 
 |    ``blank_node_label(Label)``
 | **Mode and number of proofs:**
 |    ``blank_node_label(-atom)`` - ``one``
+
+
+------------
+
+.. index:: pn_prefix//1
+.. _rdf_lexical/0::pn_prefix//1:
+
+``pn_prefix//1``
+^^^^^^^^^^^^^^^^
+
+Parses the prefix part of a prefixed name as a list of code points.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pn_prefix(Codes)``
+| **Mode and number of proofs:**
+|    ``pn_prefix(-list(integer))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: pn_local//1
+.. _rdf_lexical/0::pn_local//1:
+
+``pn_local//1``
+^^^^^^^^^^^^^^^
+
+Parses the local part of a prefixed name as code points, resolving local escapes and retaining percent escapes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pn_local(Codes)``
+| **Mode and number of proofs:**
+|    ``pn_local(-list(integer))`` - ``one``
 
 
 ------------

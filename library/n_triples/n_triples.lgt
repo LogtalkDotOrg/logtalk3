@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(n_triples,
-	imports((rdf_parser_common, rdf_serializer_common, n_statements_grammar))).
+:- object(n_triples(_Representation_),
+	imports((rdf_parser_common(_Representation_), rdf_serializer_common(_Representation_), n_statements_grammar))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'N-Triples parser and serializer supporting RDF 1.1 and RDF 1.2 (version directive, triple terms, and directional language-tagged strings). Statements are triples ``t(Subject, Predicate, Object)``.',
 		remarks is [
 			'Protocols' - 'Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.',
@@ -58,7 +59,7 @@
 			Triple = t(Subject, Predicate, Object)
 		;	Triple = Statement
 		),
-		rdf::well_formed_triple(Triple).
+		rdf(_Representation_)::well_formed_triple(Triple).
 
 	document_codes(Triples, config(_, _, Announce, _, _, _, _), Codes) :-
 		phrase(document(Announce, Triples), Codes).
@@ -87,5 +88,18 @@
 		^^nt_term(Object),
 		[32, 0'., 0'\n],
 		triples(Triples).
+
+:- end_object.
+
+
+:- object(n_triples,
+	extends(n_triples(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF syntax using atom lexical forms.'
+	]).
 
 :- end_object.

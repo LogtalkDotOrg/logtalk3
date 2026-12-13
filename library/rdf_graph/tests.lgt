@@ -19,7 +19,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-	cover(rdf_graph(_)).
+	cover(rdf_graph(_, _)).
 
 	:- uses(list, [
 		length/2, member/2, memberchk/2

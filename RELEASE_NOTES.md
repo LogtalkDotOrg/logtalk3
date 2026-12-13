@@ -34,7 +34,47 @@ of regular expressions based on PCRE features and semantics.
 * ADDED: New `rdf_store_estimate_protocol` optional protocol to the
 `rdf_protocols` library for estimating triple and quad pattern cardinalities.
 Also updated the `rdf_term_protocol` protocol to document and accept using the
-`codes(Codes)` representation for literal lexical forms.
+selected atom, character-list, or code-list representation for literal lexical
+forms.
+
+* IMPROVED: The RDF libraries with representation-parametric term, graph,
+dataset, store, syntax, isomorphism, and canonicalization implementations.
+Literal lexical forms can use atoms, character lists, or Unicode scalar code
+lists; the existing non-parametric interfaces continue to use atoms. Explicit
+UTF-8 conversion supports code-list literals containing U+0000 on backends
+without Unicode support. Also added representation-aware RDF types and
+generators and tests for the supported representations.
+
+* IMPROVED: The `rdf_store` library dynamic storage to maintain per-key
+cardinality counts and select the most selective available index for
+matching. It implements the new estimate protocol and supports indexing
+literals represented using codes(Codes).
+
+* IMPROVED: The `rdf_syntax` library with shared grammar rules for prefixed
+names and support for the updated RDF literal text representation. Fixed
+Unicode escape handling on GNU Prolog and ECLiPSe and added GNU Prolog
+binary file and stream handling for raw U+0000, including UTF-8 byte-order
+marks.
+
+* IMPROVED: The `rdf_xml` library on backends without Unicode support,
+explicitly decoding UTF-8 input and converting XML names and attribute values
+between Unicode codes and UTF-8 octets. Also reporting malformed UTF-8 as a
+syntax error and preserving accurate error positions. Also added tests for
+character references, supplementary characters, and malformed input.
+
+* IMPROVED: The `n_triples` library tests for Unicode escapes and literal
+text containing U+0000, including parsing from files, code lists, and GNU
+Prolog binary streams, and serialization round trips. The parser and
+serializer use the updated shared RDF syntax support.
+
+* IMPROVED: The `turtle` library to use the shared prefixed-name grammar and
+support serialization of the updated literal text representation. Added
+tests for U+0000 in files and GNU Prolog binary streams, UTF-8 byte-order
+marks, and serialization round trips.
+
+* IMPROVED: The `json_ld` library to preserve code-list string values that
+cannot be represented as atoms during JSON-LD processing, and to decode UTF-8
+explicitly when loading documents on backends without Unicode support.
 
 * IMPROVED: The `hashes` library to support SHA-1, SHA-224, SHA-256, SHA-384,
 and SHA-512 on bounded-integer backends with sufficient integer range. The

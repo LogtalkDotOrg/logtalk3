@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="rdf_facts" href="rdf_facts_0.html" />
+    <link rel="next" title="rdf(Representation)" href="rdf_1.html" />
     <link rel="prev" title="owl_vocabulary" href="owl_vocabulary_0.html" />
    
 </head>
@@ -355,7 +355,11 @@
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#rdf"><span class="xref std std-ref">rdf</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="owl_vocabulary_0.html">owl_vocabulary</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">rdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_1.html">rdf(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_facts_0.html">rdf_facts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_facts_1.html">rdf_facts(Representation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_text_0.html">rdf_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_text_1.html">rdf_text(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_types_0.html">rdf_types</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_vocabulary_0.html">rdf_vocabulary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_vocabulary_common_0.html">rdf_vocabulary_common</a></li>
@@ -512,7 +516,7 @@
   <p class="right" id="rdf-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="rdf">
 <h1><code class="docutils literal notranslate"><span class="pre">rdf</span></code><a class="headerlink" href="#rdf" title="Link to this heading"></a></h1>
-<p>RDF 1.1 and RDF 1.2 terms, triples, and quads constructors, type-checking predicates, accessors, and comparison.</p>
+<p>RDF terms using atom literal lexical forms.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -521,8 +525,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-06</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-13</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -531,32 +535,17 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Implements:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_term_protocol_0.html#rdf-term-protocol-0"><span class="std std-ref">rdf_term_protocol</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="iri_1.html#iri-1"><span class="std std-ref">iri(Representation)</span></a></div>
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
-<div class="line"><a class="reference internal" href="rdf_vocabulary_0.html#rdf-vocabulary-0"><span class="std std-ref">rdf_vocabulary</span></a></div>
-<div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
-<div class="line"><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1"><span class="std std-ref">xsd_datatypes(Representation)</span></a></div>
-<div class="line"><a class="reference internal" href="xsd_vocabulary_0.html#xsd-vocabulary-0"><span class="std std-ref">xsd_vocabulary</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_1.html#rdf-1"><span class="std std-ref">rdf(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
+<div class="line-block">
+<div class="line">(none)</div>
 </div>
-<blockquote>
-<div><ul class="simple">
-<li><p>Constructors: The constructors check the lexical validity of their arguments: IRIs must be valid as per RFC 3987 (using the <code class="docutils literal notranslate"><span class="pre">iri</span></code> library), blank node labels must be valid as per the N-Triples and Turtle <code class="docutils literal notranslate"><span class="pre">BLANK_NODE_LABEL</span></code> production, and language tags must be syntactically well-formed as per the N-Triples and Turtle <code class="docutils literal notranslate"><span class="pre">LANGTAG</span></code> production (there are no checks of the subtags against the IANA language subtag registry).</p></li>
-<li><p>Type-checking predicates: The <code class="docutils literal notranslate"><span class="pre">is_term/1</span></code>, <code class="docutils literal notranslate"><span class="pre">is_iri/1</span></code>, <code class="docutils literal notranslate"><span class="pre">is_bnode/1</span></code>, <code class="docutils literal notranslate"><span class="pre">is_literal/1</span></code>, <code class="docutils literal notranslate"><span class="pre">is_triple_term/1</span></code>, <code class="docutils literal notranslate"><span class="pre">well_formed_triple/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">well_formed_quad/1</span></code> predicates only check the term structure, including the position rules (but not the lexical validity of IRIs, labels, or language tags), which makes them cheap enough to be used when updating graphs and datasets. Use the <code class="docutils literal notranslate"><span class="pre">valid_term/1</span></code>, <code class="docutils literal notranslate"><span class="pre">valid_triple/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">valid_quad/1</span></code> predicates to also check the lexical validity of terms created without using the constructors.</p></li>
-<li><p>Literals: Lexical forms are not validated against their datatypes by the constructors. Use the <code class="docutils literal notranslate"><span class="pre">well_typed_literal/1</span></code> predicate to check literals with datatypes supported by the <code class="docutils literal notranslate"><span class="pre">xsd_datatypes</span></code> library, and the <code class="docutils literal notranslate"><span class="pre">canonical_literal/2</span></code> predicate to map them to their canonical lexical form.</p></li>
-<li><p>Lowercase language tags: Language tags are converted to lowercase (ASCII letters only) by the constructors, as language tags are case-insensitive.</p></li>
-<li><p>Total order: The <code class="docutils literal notranslate"><span class="pre">compare_terms/3</span></code> predicate uses the standard order of atoms for IRIs, labels, lexical forms, datatypes, and language tags.</p></li>
-</ul>
-</div></blockquote>
+</div>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
@@ -586,6 +575,10 @@
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<p><a class="reference internal" href="rdf_1.html#rdf-1"><span class="std std-ref">rdf(Representation)</span></a></p>
+</div>
 </section>
 </section>
 
@@ -594,7 +587,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="owl_vocabulary_0.html" class="btn btn-neutral float-left" title="owl_vocabulary" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rdf_facts_0.html" class="btn btn-neutral float-right" title="rdf_facts" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rdf_1.html" class="btn btn-neutral float-right" title="rdf(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

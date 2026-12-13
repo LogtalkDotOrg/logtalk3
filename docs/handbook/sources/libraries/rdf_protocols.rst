@@ -59,13 +59,12 @@ Term representation
 -------------------
 
 Terms are ground compound terms with IRIs, blank node labels, datatype
-IRIs, and language tags represented by atoms. Literal lexical forms are
-atoms when the backend can represent the text as an atom. Otherwise they
-are ``codes(Codes)``, where ``Codes`` is the list of Unicode scalar
-values. In particular, GNU Prolog uses this form for text containing
-U+0000. The ``rdf_text`` object in the ``rdf`` library converts between
-this representation and Unicode code points. Constructors normalize
-``codes(Codes)`` inputs to the canonical representation for the backend:
+IRIs, and language tags represented by atoms. Literal lexical forms use
+the text representation selected by the implementation: atoms, character
+lists, or Unicode scalar code lists. All lexical forms in a graph or
+store must use the same representation. The default is atoms. On
+backends that cannot represent U+0000 in atoms, select codes to
+represent text containing that character:
 
 +----------------------------------+-----------------------------------------------+
 | Term                             | Representation                                |
@@ -95,13 +94,13 @@ this representation and Unicode code points. Constructors normalize
 
 Using a distinct functor for each kind of term (instead of overloading
 atoms) makes terms unambiguous and usable as dictionary keys. Literal
-text has a canonical representation for each backend. The term protocol
-specifies a single place for checking the position rules: no literals as
-subjects or predicates, no blank nodes as predicates, and triple terms
-only as objects. A graph with no triple terms and no directional
-language-tagged strings is an RDF 1.1 graph; the ``rdf_version/2``
-predicates specified by the protocols return the minimum version
-required by terms, statements, graphs, and datasets.
+text has the representation selected for the graph or store. The term
+protocol specifies a single place for checking the position rules: no
+literals as subjects or predicates, no blank nodes as predicates, and
+triple terms only as objects. A graph with no triple terms and no
+directional language-tagged strings is an RDF 1.1 graph; the
+``rdf_version/2`` predicates specified by the protocols return the
+minimum version required by terms, statements, graphs, and datasets.
 
 Conventions
 -----------

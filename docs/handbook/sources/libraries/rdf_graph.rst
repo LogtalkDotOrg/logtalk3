@@ -81,6 +81,12 @@ predicate.
 Usage
 -----
 
+``rdf_graph(Dictionary, Representation)`` selects the dictionary and the
+literal lexical form representation (``atom``, ``chars``, or ``codes``).
+The existing ``rdf_graph(Dictionary)`` and ``rdf_graph`` objects use
+atoms. Use a single literal representation throughout a graph or
+dataset.
+
 Creating and updating graphs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

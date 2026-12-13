@@ -59,6 +59,10 @@ To test this library, load its ``tester.lgt`` file:
 Usage
 -----
 
+``rdf_json_ld(Representation)`` selects ``atom``, ``chars``, or
+``codes`` for RDF literal lexical forms. The non-parametric
+``rdf_json_ld`` object uses atoms.
+
 Parsing (toRDF)
 ~~~~~~~~~~~~~~~
 
@@ -263,9 +267,8 @@ Limitations
   flattening, and compacting. Named graphs with no nodes are dropped
   when expanding (as specified), which means that parsers never report
   empty named graphs to handlers.
-- JSON-LD documents must be represented using the default representation
-  of the ``json_ld`` object (curly terms for objects, ``Key-Value``
-  pairs for entries, and atoms for strings).
+- JSON-LD terms use curly objects and ``Key-Value`` pairs. Data strings
+  use the selected representation.
 - Following the specification (and JavaScript-based processors, which
   cannot distinguish ``1.0`` from ``1``), floats with an integral value
   are converted to ``xsd:integer`` literals: an ``xsd:double`` literal

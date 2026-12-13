@@ -62,7 +62,14 @@ and triple terms are represented by the ground terms ``iri(IRI)``,
 ``lang_literal(Lexical, Tag)``,
 ``dir_lang_literal(Lexical, Tag, Direction)``, and
 ``triple_term(Subject, Predicate, Object)``, with all arguments (except
-the nested terms of triple terms) represented by atoms. Triples are
+the nested terms of triple terms and literal lexical forms) represented
+by atoms. The ``rdf(Representation)`` object selects the representation
+of every literal lexical form: ``atom``, ``chars``, or ``codes``. Codes
+are Unicode scalar values. The ``rdf`` object is an alias for
+``rdf(atom)``. In particular, select ``codes`` when literal text must
+contain U+0000 on a backend that cannot represent it in atoms. The
+``rdf_text(Representation)`` object converts between a selected
+representation and character codes. Triples are
 ``t(Subject, Predicate, Object)`` terms and quads are
 ``q(Subject, Predicate, Object, Graph)`` terms.
 
@@ -223,12 +230,20 @@ property-based testing with ``lgtunit``):
    | ?- type::arbitrary(rdf_triple, Triple).
    Triple = t(iri('http://example.org/r123'), iri('http://example.org/r456'), bnode(b789)).
 
+The types and generators that can contain literals also accept a
+representation argument, for example ``rdf_literal(codes)`` or
+``rdf_quad(chars)``. The original unparameterized types and generators
+use atom lexical forms.
+
 The ``rdf_literal``, ``rdf_term``, ``rdf_triple``, and ``rdf_quad``
 generators only create RDF 1.1 terms. Use the ``rdf_dir_lang_literal``
 and ``rdf_triple_term`` types to generate RDF 1.2 terms.
 
 Statements as facts
 ~~~~~~~~~~~~~~~~~~~
+
+The ``rdf_facts(Representation)`` object selects the literal lexical
+form representation; ``rdf_facts`` defaults to atoms.
 
 The ``rdf_facts`` object converts lists of statements (triples and
 quads) to and from lists of plain Prolog facts, making RDF data
@@ -347,7 +362,8 @@ Limitations
   the ``canonical_literal/2`` predicate to map literals to their
   canonical lexical form. There is no ordering of literals by value.
 - The ``compare_terms/3`` predicate uses the standard order of atoms for
-  IRIs, labels, lexical forms, datatypes, and language tags.
+  IRIs, labels, datatypes, and language tags, and orders lexical forms
+  by their text.
 - The vocabulary objects list the terms of the W3C specifications but
   not the RDF/XML syntax terms and the deprecated terms. The container
   membership properties (``rdf:_1``, ``rdf:_2``, ...) are only available

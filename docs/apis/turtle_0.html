@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="turtle_grammar" href="turtle_grammar_0.html" />
+    <link rel="next" title="turtle(Representation)" href="turtle_1.html" />
     <link rel="prev" title="tsv_protocol" href="tsv_protocol_0.html" />
    
 </head>
@@ -432,6 +432,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#tsv"><span class="xref std std-ref">tsv</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#turtle"><span class="xref std std-ref">turtle</span></a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">turtle</a></li>
+<li class="toctree-l3"><a class="reference internal" href="turtle_1.html">turtle(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="turtle_grammar_0.html">turtle_grammar</a></li>
 </ul>
 </li>
@@ -506,7 +507,7 @@
   <p class="right" id="turtle-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="turtle">
 <h1><code class="docutils literal notranslate"><span class="pre">turtle</span></code><a class="headerlink" href="#turtle" title="Link to this heading"></a></h1>
-<p>Turtle parser and serializer supporting RDF 1.1 and RDF 1.2 (version directives, triple terms, reifying triples, annotations, and directional language-tagged strings). Statements are triples <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code>.</p>
+<p>RDF syntax using atom lexical forms.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -515,8 +516,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-08</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-13</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -525,33 +526,17 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Imports:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_parser_common_0.html#rdf-parser-common-0"><span class="std std-ref">rdf_parser_common</span></a></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_serializer_common_0.html#rdf-serializer-common-0"><span class="std std-ref">rdf_serializer_common</span></a></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="turtle_grammar_0.html#turtle-grammar-0"><span class="std std-ref">turtle_grammar</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="avltree_0.html#avltree-0"><span class="std std-ref">avltree</span></a></div>
-<div class="line"><a class="reference internal" href="iri_1.html#iri-1"><span class="std std-ref">iri(Representation)</span></a></div>
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
-<div class="line"><a class="reference internal" href="rdf_0.html#rdf-0"><span class="std std-ref">rdf</span></a></div>
-<div class="line"><a class="reference internal" href="rdf_lexical_0.html#rdf-lexical-0"><span class="std std-ref">rdf_lexical</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="turtle_1.html#turtle-1"><span class="std std-ref">turtle(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
+<div class="line-block">
+<div class="line">(none)</div>
 </div>
-<blockquote>
-<div><ul class="simple">
-<li><p>Protocols: Implements the <code class="docutils literal notranslate"><span class="pre">rdf_parser_protocol</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf_serializer_protocol</span></code> protocols.</p></li>
-<li><p>Parser: Supports <code class="docutils literal notranslate"><span class="pre">&#64;prefix</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;base</span></code>, and <code class="docutils literal notranslate"><span class="pre">&#64;version</span></code> directives and their SPARQL-style forms, prefixed names (including percent-encoded and escaped local names), the <code class="docutils literal notranslate"><span class="pre">a</span></code> keyword, predicate lists, object lists, blank node property lists, collections, numeric and boolean literals, all string forms, triple terms, reifying triples, and annotations. Relative IRIs are resolved against the base IRI as per RFC 3986 section 5.2 (without normalization).</p></li>
-<li><p>Plain serializer: By default, statements are written one per line using full IRIs, in the given order (or sorted using the <code class="docutils literal notranslate"><span class="pre">order(sorted)</span></code> option). If the <code class="docutils literal notranslate"><span class="pre">prefixes/1</span></code> option is used, the prefix declarations are written and IRIs are abbreviated whenever the local name does not require escaping. If the <code class="docutils literal notranslate"><span class="pre">base/1</span></code> option is used, the base declaration is written and IRIs are relativized when possible.</p></li>
-<li><p>Pretty serializer: With the <code class="docutils literal notranslate"><span class="pre">pretty(true)</span></code> option, statements are grouped by subject and predicate (<code class="docutils literal notranslate"><span class="pre">;</span></code> and <code class="docutils literal notranslate"><span class="pre">,</span></code>), <code class="docutils literal notranslate"><span class="pre">rdf:type</span></code> is written as <code class="docutils literal notranslate"><span class="pre">a</span></code>, numeric and boolean literals are abbreviated, strings with line breaks are written as long strings, blank nodes that occur exactly once as an object, and not in a triple term, are written as <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">...</span> <span class="pre">]</span></code> property lists, and well-formed collections are written as <code class="docutils literal notranslate"><span class="pre">(</span> <span class="pre">...</span> <span class="pre">)</span></code>. Reifying statements of asserted triples are written using the annotation syntax (<code class="docutils literal notranslate"><span class="pre">~</span> <span class="pre">Reifier</span></code> and <code class="docutils literal notranslate"><span class="pre">{|</span> <span class="pre">...</span> <span class="pre">|}</span></code>); the first reifying statement of a reifier that is not written as an annotation and that has other statements is written using the reifying triple syntax (<code class="docutils literal notranslate"><span class="pre">&lt;&lt;</span> <span class="pre">s</span> <span class="pre">p</span> <span class="pre">o</span> <span class="pre">~</span> <span class="pre">Reifier</span> <span class="pre">&gt;&gt;</span></code> as the subject, omitting the reifier when it is a blank node used nowhere else); other reifying statements are written as explicit <code class="docutils literal notranslate"><span class="pre">rdf:reifies</span></code> triples.</p></li>
-<li><p>Directive style: The <code class="docutils literal notranslate"><span class="pre">directive_style(Style)</span></code> option selects the style of the prefix and base declarations: <code class="docutils literal notranslate"><span class="pre">turtle</span></code> (default; <code class="docutils literal notranslate"><span class="pre">&#64;prefix</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;base</span></code>), <code class="docutils literal notranslate"><span class="pre">sparql</span></code> (<code class="docutils literal notranslate"><span class="pre">PREFIX</span></code> and <code class="docutils literal notranslate"><span class="pre">BASE</span></code>), or <code class="docutils literal notranslate"><span class="pre">none</span></code> (no declarations; the prefixes and base IRI are still used to abbreviate IRIs).</p></li>
-</ul>
-</div></blockquote>
+</div>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
@@ -581,10 +566,6 @@
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<p><a class="reference internal" href="n_triples_0.html#n-triples-0"><span class="std std-ref">n_triples</span></a>, <a class="reference internal" href="n_quads_0.html#n-quads-0"><span class="std std-ref">n_quads</span></a>, <a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0"><span class="std std-ref">rdf_parser_protocol</span></a>, <a class="reference internal" href="rdf_serializer_protocol_0.html#rdf-serializer-protocol-0"><span class="std std-ref">rdf_serializer_protocol</span></a></p>
-</div>
 </section>
 </section>
 
@@ -593,7 +574,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="tsv_protocol_0.html" class="btn btn-neutral float-left" title="tsv_protocol" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="turtle_grammar_0.html" class="btn btn-neutral float-right" title="turtle_grammar" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="turtle_1.html" class="btn btn-neutral float-right" title="turtle(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

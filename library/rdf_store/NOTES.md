@@ -230,18 +230,24 @@ no concurrent updates, which keeps new storages small. The library provides the
 
 ### The `rdf_store_dynamic` storage
 
+Import `rdf_store_dynamic(Representation)` to select `atom`, `chars`, or
+`codes` literal lexical forms. The non-parametric `rdf_store_dynamic` uses
+atoms. All statements in a store must use the selected representation.
+
 The quads are kept in four dynamic predicates (indexes) of the importing
 object: subject-predicate-object, predicate-object-subject, object-subject-predicate,
 and graph-subject-predicate-object. The first argument of the clauses of each
 index is an atomic key derived from the leading term of the index (the atom
-inside an IRI or blank node term, the lexical form of a literal, `default` for the
+inside an IRI or blank node term, the lexical form or a hash of a literal, `default` for the
 default graph, and a fixed atom for triple terms), which makes first-argument
 indexing effective in all backend Prolog compilers (in particular in those that
 do not index compound terms deeply). The full terms are also stored and unified
 when matching, so the key is only an indexing hint and terms with the same key
 (e.g., an IRI and a blank node with the same atom) cost a few extra candidates but
-never wrong answers. A lookup uses the index of the first bound position in the
-order subject, object, predicate, and graph.
+never wrong answers. The store maintains a count for each leading key and uses
+the smallest count to select an index. It implements the optional
+`rdf_store_estimate_protocol`, allowing query engines to use these counts as
+approximate pattern cardinalities.
 
 Persistent data structures (e.g., the dictionaries of the `rdf_graph` and
 `rdf_dataset` libraries or the `tries` library) are not good storages for
@@ -263,10 +269,9 @@ Limitations
 - The prefixes, base IRI, and RDF version events sent by the parsers are
   ignored. Use the `rdf_version/1` predicate to compute the version required
   by the quads in a store.
-- The `rdf_store_dynamic` storage selects a single index per lookup. Matching a
-  pattern with a bound predicate and a bound object but an unbound subject scans
-  the quads with that object. The size of a graph (`size/2`) is computed by
-  enumerating its quads.
+- The `rdf_store_dynamic` storage selects a single index per lookup. Counts are
+  per leading key across all graphs and may overestimate a specific pattern.
+  The size of a graph (`size/2`) is computed by enumerating its quads.
 - The indexes are updated one after the other: a concurrent reader can observe
   them in transition (each lookup uses a single index).
 - Blank node labels, IRIs, and other terms are not validated lexically (only the

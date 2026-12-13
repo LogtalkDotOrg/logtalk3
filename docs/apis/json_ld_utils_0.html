@@ -517,7 +517,7 @@
   <p class="right" id="json-ld-utils-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="json-ld-utils">
 <h1><code class="docutils literal notranslate"><span class="pre">json_ld_utils</span></code><a class="headerlink" href="#json-ld-utils" title="Link to this heading"></a></h1>
-<p>Internal utility predicates shared by the JSON-LD processing algorithms. JSON values use a canonical representation: <code class="docutils literal notranslate"><span class="pre">json_object(Pairs)</span></code> for JSON objects (a list of <code class="docutils literal notranslate"><span class="pre">Key-Value</span></code> pairs with atom keys), lists for arrays, atoms for strings, numbers for numbers, and <code class="docutils literal notranslate"><span class="pre">json_literal(null)</span></code>, <code class="docutils literal notranslate"><span class="pre">json_literal(true)</span></code>, and <code class="docutils literal notranslate"><span class="pre">json_literal(false)</span></code> for the JSON literals. Not part of the public API of the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library.</p>
+<p>Internal utility predicates shared by the JSON-LD processing algorithms. JSON values use a canonical representation: <code class="docutils literal notranslate"><span class="pre">json_object(Pairs)</span></code> for JSON objects (a list of <code class="docutils literal notranslate"><span class="pre">Key-Value</span></code> pairs with atom keys), lists for arrays, atoms or <code class="docutils literal notranslate"><span class="pre">json_text(Codes)</span></code> for strings, numbers for numbers, and <code class="docutils literal notranslate"><span class="pre">json_literal(null)</span></code>, <code class="docutils literal notranslate"><span class="pre">json_literal(true)</span></code>, and <code class="docutils literal notranslate"><span class="pre">json_literal(false)</span></code> for the JSON literals. Not part of the public API of the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -526,8 +526,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-08</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-13</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>

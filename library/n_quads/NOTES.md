@@ -61,6 +61,9 @@ To test this library, load its `tester.lgt` file:
 Usage
 -----
 
+`n_quads(Representation)` selects `atom`, `chars`, or `codes` for literal
+lexical forms. The non-parametric `n_quads` object uses atoms.
+
 The usage is the same as for the `n_triples` library. The options and sources
 are the ones defined by the `rdf_parser_protocol` and `rdf_serializer_protocol`
 protocols:

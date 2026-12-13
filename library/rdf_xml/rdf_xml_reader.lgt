@@ -22,9 +22,9 @@
 :- object(rdf_xml_reader).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
 		comment is 'Namespace-aware reader for the subset of XML 1.0 required by RDF/XML documents. Documents are lists of code points and are read into a tree of elements, with every name expanded using the in-scope namespace declarations.',
 		remarks is [
 			'Tree' - 'The document is returned as ``document(Root)`` where elements are ``e(Prefix, Local, Namespace, Attributes, InScope, Children, Start)`` terms, attributes are ``a(Prefix, Local, Namespace, Value)`` terms (with the namespace declarations removed), ``InScope`` is a list of ``Prefix-Namespace`` pairs (the default namespace uses the empty atom as the prefix), and ``Start`` is the list of code points where the start tag of the element begins (used for reporting positions). Children are ``text(Codes)``, ``comment(Codes)``, ``pi(Target, Codes)``, and element terms. CDATA sections are returned as text.',
@@ -99,8 +99,8 @@
 				quoted_codes(Codes6, Quote, ValueCodes, Codes7)
 			;	throw(rdf_syntax_error('invalid XML declaration', Codes5))
 			),
-			atom_codes(Name, NameCodes),
-			atom_codes(Value, ValueCodes),
+			xml_atom_codes(Name, NameCodes),
+			xml_atom_codes(Value, ValueCodes),
 			Attributes = [Name-Value| Attributes1],
 			declaration_attributes(Codes7, Attributes1, Codes)
 		;	Attributes = [],
@@ -125,9 +125,9 @@
 		;	throw(rdf_syntax_error('unsupported XML version', Start))
 		),
 		(	member(encoding-Encoding, Attributes) ->
-			atom_codes(Encoding, Codes),
+			xml_atom_codes(Encoding, Codes),
 			lowercase(Codes, Lowercase),
-			atom_codes(Name, Lowercase),
+			xml_atom_codes(Name, Lowercase),
 			(	supported_encoding(Name) ->
 				true
 			;	throw(rdf_syntax_error('unsupported XML encoding', Start))
@@ -222,7 +222,7 @@
 			name_start(Code) ->
 			Codes1 = [_, _| Codes2],
 			name_codes(Codes2, KeywordCodes, Codes3),
-			atom_codes(Keyword, KeywordCodes),
+			xml_atom_codes(Keyword, KeywordCodes),
 			(	skipped_declaration(Keyword) ->
 				skip_declaration(Codes3, Codes4),
 				internal_subset(Codes4, Entities0, Entities, Codes)
@@ -266,7 +266,7 @@
 		;	Codes1 = [Code| _],
 			name_start(Code) ->
 			name_codes(Codes1, NameCodes, Codes2),
-			atom_codes(Name, NameCodes),
+			xml_atom_codes(Name, NameCodes),
 			required_spaces(Codes2, Codes3),
 			(	Codes3 = [Quote| Codes4],
 				quote(Quote) ->
@@ -330,7 +330,7 @@
 				throw(rdf_syntax_error('invalid processing instruction target', Start))
 			;	true
 			),
-			atom_codes(Target, TargetCodes),
+			xml_atom_codes(Target, TargetCodes),
 			(	Codes1 = [0'?, 0'>| Rest] ->
 				Data = []
 			;	Codes1 = [Space| Codes2],
@@ -366,8 +366,8 @@
 		duplicate_check(Attributes0, Start),
 		namespace_declarations(Attributes0, InScope0, InScope, Attributes1, Start),
 		split_qname(NameCodes, PrefixCodes, LocalCodes, Start),
-		atom_codes(Prefix, PrefixCodes),
-		atom_codes(Local, LocalCodes),
+		xml_atom_codes(Prefix, PrefixCodes),
+		xml_atom_codes(Local, LocalCodes),
 		element_namespace(Prefix, InScope, Namespace, Start),
 		expand_attributes(Attributes1, InScope, Attributes, Start),
 		expanded_duplicate_check(Attributes, Start),
@@ -377,7 +377,7 @@
 			N = N1
 		;	Codes2 = [0'>| Codes3] ->
 			content(Codes3, InScope, Ctx, N1, N, Children, Codes4),
-			atom_codes(RawName, NameCodes),
+			xml_atom_codes(RawName, NameCodes),
 			end_tag(Codes4, RawName, Start, Rest)
 		;	throw(rdf_syntax_error('expected ">" or "/>" in start tag', Codes2))
 		).
@@ -385,7 +385,7 @@
 	end_tag(Codes0, RawName, Start, Rest) :-
 		(	Codes0 = [0'<, 0'/| Codes1] ->
 			name_codes(Codes1, NameCodes, Codes2),
-			atom_codes(Name, NameCodes),
+			xml_atom_codes(Name, NameCodes),
 			(	Name == RawName ->
 				skip_spaces(Codes2, Codes3),
 				(	Codes3 = [0'>| Rest] ->
@@ -417,8 +417,8 @@
 				attribute_value(Codes6, Quote, Ctx, N0, N1, ValueCodes, Codes7)
 			;	throw(rdf_syntax_error('expected a quoted attribute value', Codes5))
 			),
-			atom_codes(Name, NameCodes),
-			atom_codes(Value, ValueCodes),
+			xml_atom_codes(Name, NameCodes),
+			xml_atom_codes(Value, ValueCodes),
 			Attributes = [Name-Value| Attributes1],
 			attributes(Codes7, Ctx, N1, N, Attributes1, Codes)
 		;	Attributes = [],
@@ -463,12 +463,12 @@
 	% namespace declarations are removed from the attributes and added to the in-scope namespaces
 	namespace_declarations([], InScope, InScope, [], _).
 	namespace_declarations([Name-Value| Attributes0], InScope0, InScope, Attributes, Start) :-
-		atom_codes(Name, Codes),
+		xml_atom_codes(Name, Codes),
 		(	Codes == [0'x, 0'm, 0'l, 0'n, 0's] ->
 			check_binding('', Value, Start),
 			namespace_declarations(Attributes0, [''-Value| InScope0], InScope, Attributes, Start)
 		;	Codes = [0'x, 0'm, 0'l, 0'n, 0's, 0':| PrefixCodes] ->
-			atom_codes(Prefix, PrefixCodes),
+			xml_atom_codes(Prefix, PrefixCodes),
 			check_prefix(PrefixCodes, Value, Start),
 			check_binding(Prefix, Value, Start),
 			namespace_declarations(Attributes0, [Prefix-Value| InScope0], InScope, Attributes, Start)
@@ -522,10 +522,10 @@
 
 	expand_attributes([], _, [], _).
 	expand_attributes([Name-Value| Attributes0], InScope, [a(Prefix, Local, Namespace, Value)| Attributes], Start) :-
-		atom_codes(Name, Codes),
+		xml_atom_codes(Name, Codes),
 		split_qname(Codes, PrefixCodes, LocalCodes, Start),
-		atom_codes(Prefix, PrefixCodes),
-		atom_codes(Local, LocalCodes),
+		xml_atom_codes(Prefix, PrefixCodes),
+		xml_atom_codes(Local, LocalCodes),
 		(	Prefix == '' ->
 			Namespace = ''
 		;	prefix_namespace(Prefix, InScope, Namespace, Start)
@@ -687,7 +687,7 @@
 			name_start(Code),
 			name_codes(Codes0, NameCodes, Codes1),
 			Codes1 = [0';| Codes2] ->
-			atom_codes(Name, NameCodes),
+			xml_atom_codes(Name, NameCodes),
 			entity_reference(Name, Codes2, Start, Ctx, N0, N, Result)
 		;	throw(rdf_syntax_error('invalid reference', Start))
 		).
@@ -825,15 +825,33 @@
 		Code >= 0x10000,
 		Code =< 0x10FFFF.
 
+
+	:- if(current_logtalk_flag(unicode, unsupported)).
+
+		xml_atom_codes(Atom, Codes) :-
+			(	nonvar(Atom) ->
+				atom_codes(Atom, Bytes),
+				utf_8_character_set::bytes_to_codes(Bytes, Codes)
+			;	utf_8_character_set::codes_to_bytes(Codes, Bytes),
+				atom_codes(Atom, Bytes)
+			).
+
+	:- else.
+
+		xml_atom_codes(Atom, Codes) :-
+			atom_codes(Atom, Codes).
+
+	:- endif.
+
 :- end_object.
 
 
 :- object(rdf_xml_c14n).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
 		comment is 'Exclusive XML canonicalization (without comments) of the content of an element read by the ``rdf_xml_reader`` object. Used to compute the lexical form of ``rdf:XMLLiteral`` literals from ``rdf:parseType="Literal"`` property elements.',
 		remarks is [
 			'Canonical form' - 'Namespace declarations are only output where they are visibly utilized and not already output by an ancestor. Namespace declarations are sorted by prefix, attributes by namespace and local name. Empty elements are written as start and end tag pairs. Comments are removed. Text and attribute values use the canonical XML escapes.'
@@ -972,7 +990,7 @@
 		attribute_nodes(Attributes).
 
 	atom_text(Atom) -->
-		{atom_codes(Atom, Codes)},
+		{xml_atom_codes(Atom, Codes)},
 		text_codes(Codes).
 
 	text_codes([]) -->
@@ -982,7 +1000,7 @@
 		text_codes(Codes).
 
 	escaped_attribute(Atom) -->
-		{atom_codes(Atom, Codes)},
+		{xml_atom_codes(Atom, Codes)},
 		attribute_codes(Codes).
 
 	attribute_codes([]) -->
@@ -1042,5 +1060,23 @@
 		;	[Code]
 		),
 		escaped_pi(Codes).
+
+
+	:- if(current_logtalk_flag(unicode, unsupported)).
+
+		xml_atom_codes(Atom, Codes) :-
+			(	nonvar(Atom) ->
+				atom_codes(Atom, Bytes),
+				utf_8_character_set::bytes_to_codes(Bytes, Codes)
+			;	utf_8_character_set::codes_to_bytes(Codes, Bytes),
+				atom_codes(Atom, Bytes)
+			).
+
+	:- else.
+
+		xml_atom_codes(Atom, Codes) :-
+			atom_codes(Atom, Codes).
+
+	:- endif.
 
 :- end_object.

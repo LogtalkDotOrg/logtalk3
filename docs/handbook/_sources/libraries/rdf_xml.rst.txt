@@ -50,6 +50,10 @@ To test this library, load its ``tester.lgt`` file:
 Usage
 -----
 
+``rdf_xml(Representation)`` selects ``atom``, ``chars``, or ``codes``
+for literal lexical forms. The non-parametric ``rdf_xml`` object uses
+atoms.
+
 The sources, options, and errors are the ones defined by the
 ``rdf_parser_protocol`` protocol (see also the ``turtle`` library):
 

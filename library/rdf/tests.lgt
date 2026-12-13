@@ -55,6 +55,74 @@
 
 	% new_iri/2 tests
 
+	test(rdf_literal_text_null_roundtrip, true(Codes == [0, 0xE9])) :-
+		rdf(codes)::new_lang_literal([0, 0xE9], en, Literal),
+		rdf(codes)::is_term(Literal),
+		rdf(codes)::lexical_form(Literal, Codes).
+
+	test(rdf_literal_text_codes_normalized, true(Codes == [0])) :-
+		rdf(codes)::new_dir_lang_literal([0], en, ltr, Literal),
+		rdf(codes)::is_term(Literal),
+		rdf(codes)::lexical_form(Literal, Codes).
+
+	test(rdf_literal_text_codes_typed_value, true(Canonical == [0'1])) :-
+		rdf(codes)::new_literal([0'0, 0'1], 'http://www.w3.org/2001/XMLSchema#integer', Literal),
+		rdf(codes)::well_typed_literal(Literal),
+		rdf(codes)::canonical_literal(Literal, literal(Canonical, _)).
+
+	test(rdf_literal_text_chars, true(Lexical == [a, b])) :-
+		rdf(chars)::new_literal([a, b], Literal),
+		rdf(chars)::lexical_form(Literal, Lexical).
+
+	test(rdf_literal_text_representation_rejected, fail) :-
+		rdf(codes)::is_literal(literal(abc, 'http://www.w3.org/2001/XMLSchema#string')).
+
+	test(rdf_literal_text_codes_invalid_scalar, error(type_error(codes, [0xD800]))) :-
+		rdf(codes)::new_literal([0xD800], _).
+
+	test(rdf_literal_text_invalid_representation, error(domain_error(text_representation, invalid))) :-
+		rdf(invalid)::new_literal(abc, _).
+
+	test(rdf_literal_text_unbound_representation, error(instantiation_error)) :-
+		rdf(_)::new_literal(abc, _).
+
+	test(rdf_literal_text_codes_order, true(Order == (<))) :-
+		rdf(codes)::compare_terms(Order, lang_literal([0, 0xE9], en), lang_literal([0xE9], en)).
+
+	test(rdf_literal_text_codes_nested_triple, true) :-
+		rdf(codes)::new_triple_term(iri('http://e/s'), iri('http://e/p'), lang_literal([0], en), Triple),
+		rdf(codes)::is_triple_term(Triple),
+		\+ rdf::is_triple_term(Triple).
+
+	test(rdf_literal_text_chars_canonical, true(Canonical == ['1'])) :-
+		rdf(chars)::new_literal(['0', '1'], 'http://www.w3.org/2001/XMLSchema#integer', Literal),
+		rdf(chars)::canonical_literal(Literal, literal(Canonical, _)).
+
+	test(rdf_literal_text_codes_type, true) :-
+		type::valid(rdf_term(codes), lang_literal([0, 0xE9], en)).
+
+	test(rdf_literal_text_codes_type_rejects_atom, fail) :-
+		type::valid(rdf_literal(codes), lang_literal(abc, en)).
+
+	test(rdf_literal_text_codes_arbitrary, true) :-
+		type::arbitrary(rdf_literal(codes), Literal),
+		rdf(codes)::is_literal(Literal).
+
+	test(rdf_term_codes_arbitrary, true) :-
+		type::arbitrary(rdf_dir_lang_literal(codes), Directional),
+		type::valid(rdf_dir_lang_literal(codes), Directional),
+		type::arbitrary(rdf_triple_term(codes), TripleTerm),
+		type::valid(rdf_triple_term(codes), TripleTerm),
+		type::arbitrary(rdf_term(codes), Term),
+		type::valid(rdf_term(codes), Term),
+		type::arbitrary(rdf_triple(codes), Triple),
+		type::valid(rdf_triple(codes), Triple),
+		type::arbitrary(rdf_quad(codes), Quad),
+		type::valid(rdf_quad(codes), Quad).
+
+	test(rdf_literal_text_rejects_non_scalar, fail) :-
+		rdf_text(codes)::from_codes([0xD800], _).
+
 	test(rdf_new_iri_2_01, deterministic(Term == iri('http://example.org/a'))) :-
 		rdf::new_iri('http://example.org/a', Term).
 
@@ -1684,6 +1752,18 @@
 	test(rdf_facts_round_trip_08, deterministic) :-
 		atom_codes(Lexical, [0'a, 1, 2, 0x1F, 0x7F, 0'\\, 0'", 0'\n, 0'x]),
 		flat_round_trip(literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string')).
+
+	test(rdf_facts_null_literal_round_trip, deterministic) :-
+		Statement = t(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0xE9], en)),
+		rdf_facts(codes)::statements_to_facts([Statement], Facts, [terms(flat)]),
+		rdf_facts(codes)::facts_to_statements(Facts, [Statement], [terms(flat)]).
+
+	test(rdf_facts_codes_unicode_escape, true(Lexical == [0, 0xE9, 0x1F600])) :-
+		rdf_facts(codes)::facts_to_statements(
+			[triple('<http://e/s>', '<http://e/p>', '"\\u0000\\u00E9\\U0001F600"@en')],
+			[t(_, _, lang_literal(Lexical, en))],
+			[terms(flat)]
+		).
 
 	% blank node labels with other white space characters and language tags with digits and hyphens can be read back
 	test(rdf_facts_round_trip_09, deterministic) :-

@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(n_quads,
-	imports((rdf_parser_common, rdf_serializer_common, n_statements_grammar))).
+:- object(n_quads(_Representation_),
+	imports((rdf_parser_common(_Representation_), rdf_serializer_common(_Representation_), n_statements_grammar))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'N-Quads parser and serializer supporting RDF 1.1 and RDF 1.2 (version directive, triple terms, and directional language-tagged strings). Statements are quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for statements without a graph label.',
 		remarks is [
 			'Protocols' - 'Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.',
@@ -58,7 +59,7 @@
 			Quad = q(Subject, Predicate, Object, default)
 		;	Quad = Statement
 		),
-		rdf::well_formed_quad(Quad).
+		rdf(_Representation_)::well_formed_quad(Quad).
 
 	document_codes(Quads, config(_, _, Announce, _, _, _, _), Codes) :-
 		phrase(document(Announce, Quads), Codes).
@@ -95,5 +96,18 @@
 	graph_label(Graph) -->
 		[32],
 		^^nt_term(Graph).
+
+:- end_object.
+
+
+:- object(n_quads,
+	extends(n_quads(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF syntax using atom lexical forms.'
+	]).
 
 :- end_object.

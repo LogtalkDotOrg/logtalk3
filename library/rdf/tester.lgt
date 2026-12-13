@@ -29,6 +29,7 @@
 		logtalk_load(rdf_protocols(loader)),
 		logtalk_load(iri(loader)),
 		logtalk_load(xsd_datatypes(loader)),
+		logtalk_load(character_sets(loader)),
 		logtalk_load(lgtunit(loader)),
 		logtalk_load([
 			rdf_vocabulary_common,
@@ -36,6 +37,7 @@
 			rdfs_vocabulary,
 			xsd_vocabulary,
 			owl_vocabulary,
+			rdf_text,
 			rdf,
 			rdf_types,
 			rdf_facts
@@ -60,6 +62,7 @@
 		logtalk_load(rdf_protocols(loader)),
 		logtalk_load(iri(loader)),
 		logtalk_load(xsd_datatypes(loader)),
+		logtalk_load(character_sets(loader)),
 		logtalk_load(lgtunit(loader)),
 		logtalk_load([
 			rdf_vocabulary_common,
@@ -67,6 +70,7 @@
 			rdfs_vocabulary,
 			xsd_vocabulary,
 			owl_vocabulary,
+			rdf_text,
 			rdf,
 			rdf_types,
 			rdf_facts

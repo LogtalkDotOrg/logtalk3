@@ -33,7 +33,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="rdf_vocabulary" href="rdf_vocabulary_0.html" />
-    <link rel="prev" title="rdf_facts" href="rdf_facts_0.html" />
+    <link rel="prev" title="rdf_text(Representation)" href="rdf_text_1.html" />
    
 </head>
 
@@ -355,7 +355,11 @@
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#rdf"><span class="xref std std-ref">rdf</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="owl_vocabulary_0.html">owl_vocabulary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_0.html">rdf</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_1.html">rdf(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_facts_0.html">rdf_facts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_facts_1.html">rdf_facts(Representation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_text_0.html">rdf_text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_text_1.html">rdf_text(Representation)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">rdf_types</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_vocabulary_0.html">rdf_vocabulary</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_vocabulary_common_0.html">rdf_vocabulary_common</a></li>
@@ -521,8 +525,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-06</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-13</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -541,6 +545,8 @@
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="rdf_0.html#rdf-0"><span class="std std-ref">rdf</span></a></div>
+<div class="line"><a class="reference internal" href="rdf_1.html#rdf-1"><span class="std std-ref">rdf(Representation)</span></a></div>
+<div class="line"><a class="reference internal" href="rdf_text_1.html#rdf-text-1"><span class="std std-ref">rdf_text(Representation)</span></a></div>
 <div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
 <div class="line"><a class="reference internal" href="user_0.html#user-0"><span class="std std-ref">user</span></a></div>
 </div>
@@ -550,7 +556,7 @@
 </div>
 <blockquote>
 <div><ul class="simple">
-<li><p>Provided types: This category adds the <code class="docutils literal notranslate"><span class="pre">rdf_iri</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_bnode</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_literal</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_dir_lang_literal</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_triple_term</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_term</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_triple</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf_quad</span></code> types for type-checking when using the <code class="docutils literal notranslate"><span class="pre">type</span></code> library object. The checks are the ones performed by the corresponding predicates of the <code class="docutils literal notranslate"><span class="pre">rdf</span></code> object.</p></li>
+<li><p>Provided types: This category adds the <code class="docutils literal notranslate"><span class="pre">rdf_iri</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_bnode</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_literal</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_dir_lang_literal</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_triple_term</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_term</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_triple</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf_quad</span></code> types for type-checking when using the <code class="docutils literal notranslate"><span class="pre">type</span></code> library object. The types that can contain literals also accept a representation argument. Unparameterized types use atoms.</p></li>
 <li><p>Generated terms: The generators create IRIs in the <code class="docutils literal notranslate"><span class="pre">http://example.org/</span></code> namespace, blank nodes with labels starting with <code class="docutils literal notranslate"><span class="pre">b</span></code>, and simple, typed (<code class="docutils literal notranslate"><span class="pre">xsd:integer</span></code>), and language-tagged literals. The <code class="docutils literal notranslate"><span class="pre">rdf_literal</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_term</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_triple</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf_quad</span></code> types only generate RDF 1.1 terms. The RDF 1.2 terms are generated by the <code class="docutils literal notranslate"><span class="pre">rdf_dir_lang_literal</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf_triple_term</span></code> types.</p></li>
 </ul>
 </div></blockquote>
@@ -590,7 +596,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="rdf_facts_0.html" class="btn btn-neutral float-left" title="rdf_facts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rdf_text_1.html" class="btn btn-neutral float-left" title="rdf_text(Representation)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="rdf_vocabulary_0.html" class="btn btn-neutral float-right" title="rdf_vocabulary" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

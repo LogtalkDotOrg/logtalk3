@@ -22,10 +22,10 @@
 :- object(json_ld_utils).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
-		comment is 'Internal utility predicates shared by the JSON-LD processing algorithms. JSON values use a canonical representation: ``json_object(Pairs)`` for JSON objects (a list of ``Key-Value`` pairs with atom keys), lists for arrays, atoms for strings, numbers for numbers, and ``json_literal(null)``, ``json_literal(true)``, and ``json_literal(false)`` for the JSON literals. Not part of the public API of the ``json_ld`` library.'
+		date is 2026-12-13,
+		comment is 'Internal utility predicates shared by the JSON-LD processing algorithms. JSON values use a canonical representation: ``json_object(Pairs)`` for JSON objects (a list of ``Key-Value`` pairs with atom keys), lists for arrays, atoms or ``json_text(Codes)`` for strings, numbers for numbers, and ``json_literal(null)``, ``json_literal(true)``, and ``json_literal(false)`` for the JSON literals. Not part of the public API of the ``json_ld`` library.'
 	]).
 
 	:- uses(list, [
@@ -318,12 +318,18 @@
 
 	is_string(Value) :-
 		atom(Value),
-		Value \== [].
+		Value \== [],
+		!.
+	is_string(Value) :-
+		nonvar(Value),
+		Value = json_text(_).
 
 	is_scalar(Value) :-
+		nonvar(Value),
 		(	atom(Value) -> Value \== []
 		;	number(Value) -> true
 		;	Value = json_literal(_)
+		;	Value = json_text(_)
 		).
 
 	is_null(json_literal(null)).

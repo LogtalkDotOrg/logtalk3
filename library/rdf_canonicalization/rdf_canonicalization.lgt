@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf_canonicalization,
+:- object(rdf_canonicalization(_Representation_),
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'RDF dataset canonicalization implementing the W3C RDF Dataset Canonicalization algorithm RDFC-1.0: blank nodes are deterministically relabeled so that isomorphic datasets are mapped to the same sorted list of quads and to the same canonical N-Quads document.',
 		remarks is [
 			'Statements' - 'Graphs are represented by lists of triples (``t(Subject, Predicate, Object)``) and datasets by lists of quads (``q(Subject, Predicate, Object, Graph)``). Triples are handled as quads in the default graph. Statements are handled as a set: the order of the statements and duplicated statements are irrelevant.',
@@ -50,7 +51,7 @@
 		group_sorted_by_key/2, keys/2, values/2
 	]).
 
-	:- uses(rdf, [
+	:- uses(rdf(_Representation_), [
 		well_formed_quad/1, well_formed_triple/1
 	]).
 
@@ -183,7 +184,12 @@
 	text(Pairs, Text) :-
 		keys(Pairs, Lines),
 		append(Lines, Codes),
-		atom_codes(Text, Codes).
+		(	_Representation_ \== atom,
+			current_logtalk_flag(unicode, unsupported) ->
+			utf_8_character_set::codes_to_bytes(Codes, Native)
+		;	Native = Codes
+		),
+		atom_codes(Text, Native).
 
 	% options (see the options library)
 
@@ -665,7 +671,7 @@
 
 	literal_text(Lexical) -->
 		[0'"],
-		{atom_codes(Lexical, Codes)},
+		{rdf_text(_Representation_)::codes(Lexical, Codes)},
 		literal_codes(Codes),
 		[0'"].
 
@@ -706,5 +712,18 @@
 			)
 		},
 		[Hex].
+
+:- end_object.
+
+
+:- object(rdf_canonicalization,
+	extends(rdf_canonicalization(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF dataset canonicalization using atom lexical forms.'
+	]).
 
 :- end_object.

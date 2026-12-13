@@ -22,10 +22,10 @@
 :- object(rdf_lexical).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
-		comment is 'Lexical grammar rules shared by the N-Triples, N-Quads, and Turtle parsers. The rules process lists of Unicode code points and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the list of code points where the error was found, which is converted by the ``rdf_parser_common`` category into a syntax error with line and column.',
+		date is 2026-12-13,
+		comment is 'Lexical grammar rules shared by the RDF and SPARQL parsers. The rules process lists of Unicode code points and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the list of code points where the error was found, which is converted by the ``rdf_parser_common`` category into a syntax error with line and column.',
 		remarks is [
 			'Escape sequences' - 'Numeric escape sequences (``\\uXXXX`` and ``\\UXXXXXXXX``) that denote surrogates or code points above U+10FFFF are errors.',
 			'Blank node labels' - 'Trailing full stops are not part of blank node labels.'
@@ -65,17 +65,31 @@
 	]).
 
 	:- public(string_literal//2).
-	:- mode_non_terminal(string_literal(+integer, -atom), one).
+	:- mode_non_terminal(string_literal(+integer, -nonvar), one).
 	:- info(string_literal//2, [
 		comment is 'Parses the rest of a single-line string literal (after the opening quote) delimited by the given quote code point, resolving the escape sequences.',
 		argnames is ['Quote', 'String']
 	]).
 
 	:- public(long_string_literal//2).
-	:- mode_non_terminal(long_string_literal(+integer, -atom), one).
+	:- mode_non_terminal(long_string_literal(+integer, -nonvar), one).
 	:- info(long_string_literal//2, [
 		comment is 'Parses the rest of a long string literal (after the three opening quotes) delimited by the given quote code point repeated three times, resolving the escape sequences.',
 		argnames is ['Quote', 'String']
+	]).
+
+	:- public(string_literal_codes//2).
+	:- mode_non_terminal(string_literal_codes(+integer, -list(integer)), one).
+	:- info(string_literal_codes//2, [
+		comment is 'Parses a string literal to RDF syntax character codes.',
+		argnames is ['Quote', 'Codes']
+	]).
+
+	:- public(long_string_literal_codes//2).
+	:- mode_non_terminal(long_string_literal_codes(+integer, -list(integer)), one).
+	:- info(long_string_literal_codes//2, [
+		comment is 'Parses a long string literal to RDF syntax character codes.',
+		argnames is ['Quote', 'Codes']
 	]).
 
 	:- public(blank_node_label//1).
@@ -83,6 +97,20 @@
 	:- info(blank_node_label//1, [
 		comment is 'Parses a blank node label (including the underscore and colon prefix) returning the label without the prefix.',
 		argnames is ['Label']
+	]).
+
+	:- public(pn_prefix//1).
+	:- mode_non_terminal(pn_prefix(-list(integer)), zero_or_one).
+	:- info(pn_prefix//1, [
+		comment is 'Parses the prefix part of a prefixed name as a list of code points.',
+		argnames is ['Codes']
+	]).
+
+	:- public(pn_local//1).
+	:- mode_non_terminal(pn_local(-list(integer)), one).
+	:- info(pn_local//1, [
+		comment is 'Parses the local part of a prefixed name as code points, resolving local escapes and retaining percent escapes.',
+		argnames is ['Codes']
 	]).
 
 	:- public(lang_dir//2).
@@ -156,7 +184,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, reverse/2
+		append/3, memberchk/2, reverse/2
 	]).
 
 	% throws a syntax error at the current position
@@ -209,10 +237,11 @@
 
 	iriref_codes(0'>, []) -->
 		!.
-	iriref_codes(0'\\, [Code| Codes]) -->
+	iriref_codes(0'\\, Codes) -->
 		!,
 		iriref_escape(Code),
-		iriref_codes(Codes).
+		iriref_codes(Rest),
+		{escaped_codes(Code, Rest, Codes)}.
 	iriref_codes(Code, [Code| Codes]) -->
 		{	Code > 0x20,
 			Code \== 0'<, Code \== 0'", Code \== 0'{, Code \== 0'},
@@ -300,6 +329,9 @@
 		string_codes(Quote, Codes),
 		{atom_codes(String, Codes)}.
 
+	string_literal_codes(Quote, Codes) -->
+		string_codes(Quote, Codes).
+
 	string_codes(Quote, Codes) -->
 		[Code],
 		!,
@@ -309,10 +341,11 @@
 
 	string_codes(Quote, Quote, []) -->
 		!.
-	string_codes(0'\\, Quote, [Code| Codes]) -->
+	string_codes(0'\\, Quote, Codes) -->
 		!,
 		escape(Code),
-		string_codes(Quote, Codes).
+		string_codes(Quote, Rest),
+		{escaped_codes(Code, Rest, Codes)}.
 	string_codes(Code, _, _) -->
 		{Code == 0'\n ; Code == 0'\r},
 		!,
@@ -325,6 +358,9 @@
 		long_string_codes(Quote, Codes),
 		{atom_codes(String, Codes)}.
 
+	long_string_literal_codes(Quote, Codes) -->
+		long_string_codes(Quote, Codes).
+
 	long_string_codes(Quote, Codes) -->
 		[Code],
 		!,
@@ -336,12 +372,25 @@
 		[Quote, Quote],
 		!,
 		{Codes = []}.
-	long_string_codes(0'\\, Quote, [Code| Codes]) -->
+	long_string_codes(0'\\, Quote, Codes) -->
 		!,
 		escape(Code),
-		long_string_codes(Quote, Codes).
+		long_string_codes(Quote, Rest),
+		{escaped_codes(Code, Rest, Codes)}.
 	long_string_codes(Code, Quote, [Code| Codes]) -->
 		long_string_codes(Quote, Codes).
+
+	:- if(current_logtalk_flag(unicode, unsupported)).
+
+		escaped_codes(Code, Rest, Codes) :-
+			utf_8_character_set::codes_to_bytes([Code], Bytes),
+			append(Bytes, Rest, Codes).
+
+	:- else.
+
+		escaped_codes(Code, Rest, [Code| Rest]).
+
+	:- endif.
 
 	% the blank node label without the leading underscore and colon
 	blank_node_label(Label) -->
@@ -355,6 +404,66 @@
 		{atom_codes(Label, Codes)}.
 	blank_node_label(_) -->
 		bad('invalid blank node label').
+
+	pn_prefix([Code| Codes]) -->
+		[Code],
+		{pn_chars_base(Code)},
+		name_run(Codes0),
+		{trailing_dots(Codes0, Codes, Dots)},
+		push_back(Dots).
+
+	pn_local(Codes) -->
+		local_start,
+		!,
+		local_items(Items0),
+		{	reverse(Items0, Reversed0),
+			leading_plain_dots(Reversed0, Dots, Reversed),
+			reverse(Reversed, Items),
+			local_codes(Items, Codes)
+		},
+		push_back(Dots).
+	pn_local([]) -->
+		[].
+
+	local_start, [Code] -->
+		[Code],
+		{pn_chars_u(Code); digit(Code); Code == 0':; Code == 0'%; Code == 0'\\}.
+
+	local_items([Item| Items]) -->
+		local_item(Item),
+		!,
+		local_items(Items).
+	local_items([]) -->
+		[].
+
+	local_item(percent(High, Low)) -->
+		[0'%, High, Low],
+		{hex_value(High, _), hex_value(Low, _)},
+		!.
+	local_item(escaped(Code)) -->
+		[0'\\, Code],
+		{memberchk(Code, [0'_, 0'~, 0'., 0'-, 0'!, 0'$, 0'&, 39, 0'(, 0'), 0'*, 0'+, 0',, 0';, 0'=, 0'/, 0'?, 0'#, 0'@, 0'%])},
+		!.
+	local_item(Code) -->
+		[Code],
+		{pn_chars(Code); Code == 0'.; Code == 0':},
+		!.
+
+	leading_plain_dots([Item| Items0], [0'.| Dots], Items) :-
+		Item == 0'.,
+		!,
+		leading_plain_dots(Items0, Dots, Items).
+	leading_plain_dots(Items, [], Items).
+
+	local_codes([], []).
+	local_codes([Item| Items], Codes) :-
+		(	Item = percent(High, Low) ->
+			Codes = [0'%, High, Low| Remaining]
+		;	Item = escaped(Code) ->
+			Codes = [Code| Remaining]
+		;	Codes = [Item| Remaining]
+		),
+		local_codes(Items, Remaining).
 
 	% a possibly empty sequence of PN_CHARS and full stop codes
 	name_run([Code| Codes]) -->

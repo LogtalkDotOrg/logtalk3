@@ -535,6 +535,9 @@ link in a web browser.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rdf_json_ld(Representation)</span></code> selects <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">codes</span></code> for RDF literal lexical forms. The non-parametric
+<code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code> object uses atoms.</p>
 <section id="parsing-tordf">
 <h3>Parsing (toRDF)<a class="headerlink" href="#parsing-tordf" title="Link to this heading"></a></h3>
 <p>The sources (<code class="docutils literal notranslate"><span class="pre">file(Path)</span></code>, <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code>, <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>,
@@ -725,9 +728,8 @@ or hash them.</p>
 flattening, and compacting. Named graphs with no nodes are dropped
 when expanding (as specified), which means that parsers never report
 empty named graphs to handlers.</p></li>
-<li><p>JSON-LD documents must be represented using the default representation
-of the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> object (curly terms for objects, <code class="docutils literal notranslate"><span class="pre">Key-Value</span></code>
-pairs for entries, and atoms for strings).</p></li>
+<li><p>JSON-LD terms use curly objects and <code class="docutils literal notranslate"><span class="pre">Key-Value</span></code> pairs. Data strings
+use the selected representation.</p></li>
 <li><p>Following the specification (and JavaScript-based processors, which
 cannot distinguish <code class="docutils literal notranslate"><span class="pre">1.0</span></code> from <code class="docutils literal notranslate"><span class="pre">1</span></code>), floats with an integral value
 are converted to <code class="docutils literal notranslate"><span class="pre">xsd:integer</span></code> literals: an <code class="docutils literal notranslate"><span class="pre">xsd:double</span></code> literal

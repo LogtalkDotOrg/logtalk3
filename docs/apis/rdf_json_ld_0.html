@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="rdf_dataset_protocol" href="rdf_dataset_protocol_0.html" />
-    <link rel="prev" title="rdf_isomorphism" href="rdf_isomorphism_0.html" />
+    <link rel="next" title="rdf_json_ld(Representation)" href="rdf_json_ld_1.html" />
+    <link rel="prev" title="rdf_isomorphism(Representation)" href="rdf_isomorphism_1.html" />
    
 </head>
 
@@ -359,6 +359,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-isomorphism"><span class="xref std std-ref">rdf_isomorphism</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#rdf-json-ld"><span class="xref std std-ref">rdf_json_ld</span></a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">rdf_json_ld</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_json_ld_1.html">rdf_json_ld(Representation)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#rdf-protocols"><span class="xref std std-ref">rdf_protocols</span></a></li>
@@ -505,7 +506,7 @@
   <p class="right" id="rdf-json-ld-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="rdf-json-ld">
 <h1><code class="docutils literal notranslate"><span class="pre">rdf_json_ld</span></code><a class="headerlink" href="#rdf-json-ld" title="Link to this heading"></a></h1>
-<p>JSON-LD 1.1 to RDF parser and RDF to JSON-LD serializer implementing the “Deserialize JSON-LD to RDF” (toRDF) and “Serialize RDF as JSON-LD” (fromRDF) algorithms of the JSON-LD 1.1 API specification on top of the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library. Statements are quads <code class="docutils literal notranslate"><span class="pre">q(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> where the graph is <code class="docutils literal notranslate"><span class="pre">default</span></code> for the default graph.</p>
+<p>JSON-LD RDF syntax using atom lexical forms.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -514,8 +515,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-09</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-13</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -524,45 +525,17 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Imports:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_parser_common_0.html#rdf-parser-common-0"><span class="std std-ref">rdf_parser_common</span></a></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_serializer_common_0.html#rdf-serializer-common-0"><span class="std std-ref">rdf_serializer_common</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="avltree_0.html#avltree-0"><span class="std std-ref">avltree</span></a></div>
-<div class="line"><a class="reference internal" href="iri_1.html#iri-1"><span class="std std-ref">iri(Representation)</span></a></div>
-<div class="line"><a class="reference internal" href="json_0.html#json-0"><span class="std std-ref">json</span></a></div>
-<div class="line"><a class="reference internal" href="json_ld_0.html#json-ld-0"><span class="std std-ref">json_ld</span></a></div>
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
-<div class="line"><a class="reference internal" href="rdf_0.html#rdf-0"><span class="std std-ref">rdf</span></a></div>
-<div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
-<div class="line"><a class="reference internal" href="xsd_datatypes_1.html#xsd-datatypes-1"><span class="std std-ref">xsd_datatypes(Representation)</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_json_ld_1.html#rdf-json-ld-1"><span class="std std-ref">rdf_json_ld(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
+<div class="line-block">
+<div class="line">(none)</div>
 </div>
-<blockquote>
-<div><ul class="simple">
-<li><p>Protocols: Implements the <code class="docutils literal notranslate"><span class="pre">rdf_parser_protocol</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf_serializer_protocol</span></code> protocols.</p></li>
-<li><p>Parser: The JSON-LD document is parsed using the <code class="docutils literal notranslate"><span class="pre">json_ld::parse/2</span></code> predicate and expanded and flattened using the <code class="docutils literal notranslate"><span class="pre">json_ld::flatten/4</span></code> predicate. The statements are generated from the node objects of the flattened document. The <code class="docutils literal notranslate"><span class="pre">base/1</span></code>, <code class="docutils literal notranslate"><span class="pre">processing_mode/1</span></code>, <code class="docutils literal notranslate"><span class="pre">document_loader/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">expand_context/1</span></code> options are passed to the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library, which resolves relative IRIs and remote contexts. Statements with IRIs that are still relative are dropped. Named graphs are reported to handlers using the <code class="docutils literal notranslate"><span class="pre">graph/1</span></code> event.</p></li>
-<li><p>Serializer: The statements are converted into an expanded JSON-LD document that is written using the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library. Triple terms cannot be represented in JSON-LD and are rejected. Lists are detected as in the specification: well-formed <code class="docutils literal notranslate"><span class="pre">rdf:first</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf:rest</span></code> chains of blank nodes referenced once and ending in <code class="docutils literal notranslate"><span class="pre">rdf:nil</span></code>. All the <code class="docutils literal notranslate"><span class="pre">rdf:nil</span></code> objects are converted to empty lists or to the list they terminate. The <code class="docutils literal notranslate"><span class="pre">base/1</span></code> serializer option is passed to <code class="docutils literal notranslate"><span class="pre">json_ld::compact/4</span></code> (used only when the <code class="docutils literal notranslate"><span class="pre">context/1</span></code> option is given) and the <code class="docutils literal notranslate"><span class="pre">prefixes/1</span></code>, <code class="docutils literal notranslate"><span class="pre">pretty/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">directive_style/1</span></code> options are ignored.</p></li>
-<li><p>Option rdf_direction(Direction): Parsing and serializing of the base direction of strings. Valid values are <code class="docutils literal notranslate"><span class="pre">none</span></code> (default; as specified by the JSON-LD 1.1 API, the direction of a value object is ignored when parsing; when serializing, <code class="docutils literal notranslate"><span class="pre">dir_lang_literal/3</span></code> terms are converted to value objects with <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code>), <code class="docutils literal notranslate"><span class="pre">rdf_1_2</span></code> (when parsing, a value object with both <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code> and <code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code> is converted to a <code class="docutils literal notranslate"><span class="pre">dir_lang_literal/3</span></code> term; the direction of a value object with no language is ignored as there is no RDF 1.2 representation for it), <code class="docutils literal notranslate"><span class="pre">i18n_datatype</span></code> (typed literals with a datatype IRI <code class="docutils literal notranslate"><span class="pre">https://www.w3.org/ns/i18n#Language_Direction</span></code>), and <code class="docutils literal notranslate"><span class="pre">compound_literal</span></code> (blank nodes with <code class="docutils literal notranslate"><span class="pre">rdf:value</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf:language</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf:direction</span></code> properties).</p></li>
-<li><p>Option processing_mode(Mode): Parsing and serializing option. Valid values are <code class="docutils literal notranslate"><span class="pre">'1.1'</span></code> (default) and <code class="docutils literal notranslate"><span class="pre">'1.0'</span></code>. Passed to the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library.</p></li>
-<li><p>Option document_loader(Loader): Parsing and serializing option. Used by the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library to load remote contexts: <code class="docutils literal notranslate"><span class="pre">default</span></code> (default) or an object implementing a <code class="docutils literal notranslate"><span class="pre">load(URL,</span> <span class="pre">Document)</span></code> or <code class="docutils literal notranslate"><span class="pre">load(URL,</span> <span class="pre">Document,</span> <span class="pre">Metadata)</span></code> predicate. Passed to the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library.</p></li>
-<li><p>Option expand_context(Context): Parsing option. Context applied before the context of the document being parsed. Passed to the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library.</p></li>
-<li><p>Option produce_generalized_rdf(Boolean): Parsing option. When <code class="docutils literal notranslate"><span class="pre">false</span></code> (default), statements with blank node predicates are dropped. When <code class="docutils literal notranslate"><span class="pre">true</span></code>, they are returned as they are, although not well-formed RDF.</p></li>
-<li><p>Option use_native_types(Boolean): Serializing option. When <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">xsd:boolean</span></code>, <code class="docutils literal notranslate"><span class="pre">xsd:integer</span></code>, and <code class="docutils literal notranslate"><span class="pre">xsd:double</span></code> literals with a valid lexical form are converted into JSON native values. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
-<li><p>Option use_rdf_type(Boolean): Serializing option. When <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf:type</span></code> triples are converted into ordinary properties instead of <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code> entries. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
-<li><p>Option context(Context): Serializing option. The JSON-LD context (a term as returned by <code class="docutils literal notranslate"><span class="pre">json_ld::parse/2</span></code>, with or without the <code class="docutils literal notranslate"><span class="pre">&#64;context</span></code> key) used to compact the generated expanded document with the <code class="docutils literal notranslate"><span class="pre">json_ld::compact/4</span></code> predicate (which adds the <code class="docutils literal notranslate"><span class="pre">&#64;context</span></code> entry and handles <code class="docutils literal notranslate"><span class="pre">&#64;graph</span></code>); the context can also be a remote context IRI. By default, the expanded document is written.</p></li>
-<li><p>Option ordered(Boolean): Serializing option. When <code class="docutils literal notranslate"><span class="pre">true</span></code> (default), the node objects, the properties, and the types are sorted by IRI or blank node label. Otherwise, they are in order of first occurrence in the statements.</p></li>
-<li><p>Numbers: Prolog integers are converted to <code class="docutils literal notranslate"><span class="pre">xsd:integer</span></code> literals and Prolog floats to <code class="docutils literal notranslate"><span class="pre">xsd:double</span></code> literals in canonical form (e.g. <code class="docutils literal notranslate"><span class="pre">1.0E0</span></code>). Integers with an absolute value greater than or equal to 10^21 are also converted to <code class="docutils literal notranslate"><span class="pre">xsd:double</span></code> literals. This differs from JavaScript-based processors, where <code class="docutils literal notranslate"><span class="pre">1.0</span></code> and <code class="docutils literal notranslate"><span class="pre">1</span></code> are the same number.</p></li>
-<li><p>JSON literals: The lexical form of <code class="docutils literal notranslate"><span class="pre">&#64;json</span></code> values is generated using the <code class="docutils literal notranslate"><span class="pre">json::generate_canonical/2</span></code> predicate, which implements the JSON Canonicalization Scheme (RFC 8785).</p></li>
-<li><p>JSON-LD terms: JSON-LD terms use the default representation of the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> object: curly terms for objects, <code class="docutils literal notranslate"><span class="pre">Key-Value</span></code> pairs, and atoms for strings.</p></li>
-</ul>
-</div></blockquote>
+</div>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
@@ -592,10 +565,6 @@
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<p><a class="reference internal" href="json_ld_0.html#json-ld-0"><span class="std std-ref">json_ld</span></a>, <a class="reference internal" href="json_0.html#json-0"><span class="std std-ref">json</span></a>, <a class="reference internal" href="rdf_canonicalization_0.html#rdf-canonicalization-0"><span class="std std-ref">rdf_canonicalization</span></a>, <a class="reference internal" href="n_quads_0.html#n-quads-0"><span class="std std-ref">n_quads</span></a>, <a class="reference internal" href="trig_0.html#trig-0"><span class="std std-ref">trig</span></a>, <a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0"><span class="std std-ref">rdf_parser_protocol</span></a>, <a class="reference internal" href="rdf_serializer_protocol_0.html#rdf-serializer-protocol-0"><span class="std std-ref">rdf_serializer_protocol</span></a></p>
-</div>
 </section>
 </section>
 
@@ -603,8 +572,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="rdf_isomorphism_0.html" class="btn btn-neutral float-left" title="rdf_isomorphism" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="rdf_dataset_protocol_0.html" class="btn btn-neutral float-right" title="rdf_dataset_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="rdf_isomorphism_1.html" class="btn btn-neutral float-left" title="rdf_isomorphism(Representation)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="rdf_json_ld_1.html" class="btn btn-neutral float-right" title="rdf_json_ld(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -29,7 +29,7 @@
 		comment is 'Unit tests for the "trig" library.'
 	]).
 
-	cover(trig).
+	cover(trig(_)).
 	cover(trig_grammar).
 
 	:- uses(trig, [
@@ -56,6 +56,11 @@
 		^^clean_file('test_files/output.trig').
 
 	% syntax/1 tests
+
+	test(codes_literal_round_trip, true(Statements == Parsed)) :-
+		Statements = [q(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0xE9], en), iri('http://e/g'))],
+		trig(codes)::serialize(codes(Codes), Statements),
+		trig(codes)::parse(codes(Codes), Parsed).
 
 	test(trig_syntax_1_01, deterministic(Syntax == trig)) :-
 		trig::syntax(Syntax).

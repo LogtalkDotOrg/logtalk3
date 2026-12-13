@@ -46,7 +46,7 @@
 	:- public(file_to_codes/2).
 	:- mode(file_to_codes(+atom, -list(integer)), one_or_error).
 	:- info(file_to_codes/2, [
-		comment is 'Reads a file into a list of code points using the UTF-8 encoding when supported by the backend.',
+		comment is 'Reads a UTF-8 file into backend-native character codes. GNU Prolog uses bytes so that U+0000 can be read.',
 		argnames is ['File', 'Codes'],
 		exceptions is [
 			'``File`` is a variable' - instantiation_error,
@@ -71,6 +71,13 @@
 			)
 		).
 
+	:- if(current_logtalk_flag(prolog_dialect, gnu)).
+
+		file_to_codes(File, Codes) :-
+			reader::file_to_bytes(File, Codes).
+
+	:- else.
+
 	file_to_codes(File, Codes) :-
 		open_file(File, read, Stream),
 		catch(
@@ -81,5 +88,7 @@
 			)
 		),
 		close(Stream).
+
+	:- endif.
 
 :- end_object.

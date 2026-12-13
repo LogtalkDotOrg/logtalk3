@@ -542,7 +542,14 @@ and triple terms are represented by the ground terms <code class="docutils liter
 <code class="docutils literal notranslate"><span class="pre">lang_literal(Lexical,</span> <span class="pre">Tag)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">dir_lang_literal(Lexical,</span> <span class="pre">Tag,</span> <span class="pre">Direction)</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">triple_term(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code>, with all arguments (except
-the nested terms of triple terms) represented by atoms. Triples are
+the nested terms of triple terms and literal lexical forms) represented
+by atoms. The <code class="docutils literal notranslate"><span class="pre">rdf(Representation)</span></code> object selects the representation
+of every literal lexical form: <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>. Codes
+are Unicode scalar values. The <code class="docutils literal notranslate"><span class="pre">rdf</span></code> object is an alias for
+<code class="docutils literal notranslate"><span class="pre">rdf(atom)</span></code>. In particular, select <code class="docutils literal notranslate"><span class="pre">codes</span></code> when literal text must
+contain U+0000 on a backend that cannot represent it in atoms. The
+<code class="docutils literal notranslate"><span class="pre">rdf_text(Representation)</span></code> object converts between a selected
+representation and character codes. Triples are
 <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> terms and quads are
 <code class="docutils literal notranslate"><span class="pre">q(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> terms.</p>
 </section>
@@ -681,12 +688,18 @@ property-based testing with <code class="docutils literal notranslate"><span cla
 <span class="nv">Triple</span> <span class="o">=</span> t(iri(<span class="s">&#39;http://example.org/r123&#39;</span>), iri(<span class="s">&#39;http://example.org/r456&#39;</span>), bnode(b789)).
 </pre></div>
 </div>
+<p>The types and generators that can contain literals also accept a
+representation argument, for example <code class="docutils literal notranslate"><span class="pre">rdf_literal(codes)</span></code> or
+<code class="docutils literal notranslate"><span class="pre">rdf_quad(chars)</span></code>. The original unparameterized types and generators
+use atom lexical forms.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">rdf_literal</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_term</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_triple</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf_quad</span></code>
 generators only create RDF 1.1 terms. Use the <code class="docutils literal notranslate"><span class="pre">rdf_dir_lang_literal</span></code>
 and <code class="docutils literal notranslate"><span class="pre">rdf_triple_term</span></code> types to generate RDF 1.2 terms.</p>
 </section>
 <section id="statements-as-facts">
 <h3>Statements as facts<a class="headerlink" href="#statements-as-facts" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">rdf_facts(Representation)</span></code> object selects the literal lexical
+form representation; <code class="docutils literal notranslate"><span class="pre">rdf_facts</span></code> defaults to atoms.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">rdf_facts</span></code> object converts lists of statements (triples and
 quads) to and from lists of plain Prolog facts, making RDF data
 available to code that expects facts (e.g., Datalog, Souffle, or ASP
@@ -833,7 +846,8 @@ Use the <code class="docutils literal notranslate"><span class="pre">same_value/
 the <code class="docutils literal notranslate"><span class="pre">canonical_literal/2</span></code> predicate to map literals to their
 canonical lexical form. There is no ordering of literals by value.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">compare_terms/3</span></code> predicate uses the standard order of atoms for
-IRIs, labels, lexical forms, datatypes, and language tags.</p></li>
+IRIs, labels, datatypes, and language tags, and orders lexical forms
+by their text.</p></li>
 <li><p>The vocabulary objects list the terms of the W3C specifications but
 not the RDF/XML syntax terms and the deprecated terms. The container
 membership properties (<code class="docutils literal notranslate"><span class="pre">rdf:_1</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf:_2</span></code>, …) are only available

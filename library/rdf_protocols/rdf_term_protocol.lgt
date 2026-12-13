@@ -22,10 +22,10 @@
 :- protocol(rdf_term_protocol).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-12,
-		comment is 'RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, datatype IRIs, and language tags represented by atoms. Lexical forms are atoms, or ``codes(Codes)`` containing Unicode scalar values when an atom cannot represent the text: ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.',
+		date is 2026-12-13,
+		comment is 'RDF 1.1 and RDF 1.2 terms, triples, and quads protocol. Terms are ground compound terms, with IRIs, blank node labels, datatype IRIs, and language tags represented by atoms. Lexical forms use the representation selected by the implementation (atoms, lists of characters, or lists of Unicode scalar values): ``iri(IRI)``, ``bnode(Label)``, ``literal(Lexical, Datatype)`` (for all literals with a datatype other than ``rdf:langString`` and ``rdf:dirLangString``, including plain ``xsd:string`` literals), ``lang_literal(Lexical, Tag)`` (with the language tag in lowercase), ``dir_lang_literal(Lexical, Tag, Direction)`` (with direction ``ltr`` or ``rtl``; RDF 1.2), and ``triple_term(Subject, Predicate, Object)`` (RDF 1.2; only allowed in the object position). Statements are triples ``t(Subject, Predicate, Object)`` and quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or the IRI or blank node naming a graph.',
 		see_also is [rdf_graph_protocol, rdf_dataset_protocol]
 	]).
 
@@ -60,7 +60,7 @@
 		argnames is ['Lexical', 'Term'],
 		exceptions is [
 			'``Lexical`` is a variable' - instantiation_error,
-			'``Lexical`` is neither an atom nor a valid codes term' - type_error(atom, 'Lexical')
+			'``Lexical`` is not valid in the selected representation' - type_error('Representation', 'Lexical')
 		]
 	]).
 
@@ -72,7 +72,7 @@
 		exceptions is [
 			'``Lexical`` is a variable' - instantiation_error,
 			'``Datatype`` is a variable' - instantiation_error,
-			'``Lexical`` is neither an atom nor a valid codes term' - type_error(atom, 'Lexical'),
+			'``Lexical`` is not valid in the selected representation' - type_error('Representation', 'Lexical'),
 			'``Datatype`` is neither a variable nor an atom' - type_error(atom, 'Datatype'),
 			'``Datatype`` is an atom but not a valid IRI' - domain_error(iri, 'Datatype'),
 			'``Datatype`` is an atom but not a valid literal datatype' - domain_error(literal_datatype, 'Datatype')
@@ -87,7 +87,7 @@
 		exceptions is [
 			'``Lexical`` is a variable' - instantiation_error,
 			'``Tag`` is a variable' - instantiation_error,
-			'``Lexical`` is neither an atom nor a valid codes term' - type_error(atom, 'Lexical'),
+			'``Lexical`` is not valid in the selected representation' - type_error('Representation', 'Lexical'),
 			'``Tag`` is neither a variable nor an atom' - type_error(atom, 'Tag'),
 			'``Tag`` is an atom but not a well-formed language tag' - domain_error(language_tag, 'Tag')
 		]
@@ -102,7 +102,7 @@
 			'``Lexical`` is a variable' - instantiation_error,
 			'``Tag`` is a variable' - instantiation_error,
 			'``Direction`` is a variable' - instantiation_error,
-			'``Lexical`` is neither an atom nor a valid codes term' - type_error(atom, 'Lexical'),
+			'``Lexical`` is not valid in the selected representation' - type_error('Representation', 'Lexical'),
 			'``Tag`` is neither a variable nor an atom' - type_error(atom, 'Tag'),
 			'``Direction`` is neither a variable nor an atom' - type_error(atom, 'Direction'),
 			'``Tag`` is an atom but not a well-formed language tag' - domain_error(language_tag, 'Tag'),

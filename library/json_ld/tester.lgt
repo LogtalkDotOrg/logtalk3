@@ -28,6 +28,7 @@
 	logtalk_load(dictionaries(loader)),
 	logtalk_load(os(loader)),
 	logtalk_load(reader(loader)),
+	logtalk_load(character_sets(loader)),
 	logtalk_load([
 		json_ld_protocol,
 		json_ld_utils,

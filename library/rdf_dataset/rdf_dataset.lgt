@@ -19,16 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf_dataset(_Dictionary_),
+:- object(rdf_dataset(_Dictionary_, _Representation_),
 	implements(rdf_dataset_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
 		comment is 'Immutable RDF dataset (a default graph plus named graphs) using immutable ``rdf_graph(Dictionary)`` graphs. The parametric object parameter is the dictionary to use for the graph indexes and for mapping graph names to graphs.',
 		parameters is [
-			'Dictionary' - 'Dictionary object implementing the ``dictionaryp`` protocol (``avltree``, ``bintree``, ``rbtree``, ``splaytree``, or ``two3tree``).'
+			'Dictionary' - 'Dictionary object implementing the ``dictionaryp`` protocol (``avltree``, ``bintree``, ``rbtree``, ``splaytree``, or ``two3tree``).',
+			'Representation' - 'Literal lexical form representation.'
 		],
 		remarks is [
 			'Representation' - 'A dataset is represented by a ``dataset(Size, DefaultGraph, NamedGraphs)`` term where ``Size`` is the total number of quads, ``DefaultGraph`` is a graph, and ``NamedGraphs`` is a dictionary mapping graph names to graphs (possibly empty). Dataset representations should be regarded as opaque terms.',
@@ -43,7 +44,7 @@
 		keys/2 as dictionary_keys/2, lookup/3 as dictionary_lookup/3, update/4 as dictionary_update/4
 	]).
 
-	:- uses(rdf_graph(_Dictionary_), [
+	:- uses(rdf_graph(_Dictionary_, _Representation_), [
 		add/3 as graph_add/3, bnodes/2 as graph_bnodes/2, contains/2 as graph_contains/2,
 		difference/3 as graph_difference/3, empty/1 as graph_empty/1, match/2 as graph_match/2,
 		new/1 as graph_new/1, rdf_version/2 as graph_rdf_version/2, remove/3 as graph_remove/3,
@@ -63,11 +64,11 @@
 		atomic_list_concat/2
 	]).
 
-	:- uses(rdf, [
+	:- uses(rdf(_Representation_), [
 		is_bnode/1, is_iri/1, well_formed_quad/1
 	]).
 
-	:- uses(rdf_facts, [
+	:- uses(rdf_facts(_Representation_), [
 		facts_to_statements/3, statements_to_facts/3
 	]).
 
@@ -137,6 +138,7 @@
 	]).
 
 	new(dataset(0, Graph, Named)) :-
+		rdf_text(_Representation_)::check_representation,
 		graph_new(Graph),
 		as_dictionary([], Named).
 
@@ -518,13 +520,27 @@
 :- end_object.
 
 
+:- object(rdf_dataset(_Dictionary_),
+	extends(rdf_dataset(_Dictionary_, atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'Default atom lexical form representation.',
+		parameters is ['Dictionary' - 'Dictionary implementation.']
+	]).
+
+:- end_object.
+
+
 :- object(rdf_dataset,
 	extends(rdf_dataset(avltree))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
 		comment is 'Immutable RDF dataset using AVL trees as the dictionary representation.',
 		see_also is [rdf_dataset(_), rdf_dataset_protocol]
 	]).

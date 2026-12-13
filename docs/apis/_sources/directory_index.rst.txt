@@ -4525,10 +4525,12 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       n_quads <n_quads_0>
+      n_quads(Representation) <n_quads_1>
 
 .. only:: latex
 
    * :doc:`n_quads <n_quads_0>`
+   * :doc:`n_quads(Representation) <n_quads_1>`
 
 ``library/n_triples/``
 ----------------------
@@ -4540,11 +4542,13 @@ To load an entity, always load the library that includes it using the goal ``log
 
       n_statements_grammar <n_statements_grammar_0>
       n_triples <n_triples_0>
+      n_triples(Representation) <n_triples_1>
 
 .. only:: latex
 
    * :doc:`n_statements_grammar <n_statements_grammar_0>`
    * :doc:`n_triples <n_triples_0>`
+   * :doc:`n_triples(Representation) <n_triples_1>`
 
 ``library/naive_bayes_classifier/``
 -----------------------------------
@@ -5302,7 +5306,11 @@ To load an entity, always load the library that includes it using the goal ``log
 
       owl_vocabulary <owl_vocabulary_0>
       rdf <rdf_0>
+      rdf(Representation) <rdf_1>
       rdf_facts <rdf_facts_0>
+      rdf_facts(Representation) <rdf_facts_1>
+      rdf_text <rdf_text_0>
+      rdf_text(Representation) <rdf_text_1>
       rdf_types <rdf_types_0>
       rdf_vocabulary <rdf_vocabulary_0>
       rdf_vocabulary_common <rdf_vocabulary_common_0>
@@ -5313,7 +5321,11 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`owl_vocabulary <owl_vocabulary_0>`
    * :doc:`rdf <rdf_0>`
+   * :doc:`rdf(Representation) <rdf_1>`
    * :doc:`rdf_facts <rdf_facts_0>`
+   * :doc:`rdf_facts(Representation) <rdf_facts_1>`
+   * :doc:`rdf_text <rdf_text_0>`
+   * :doc:`rdf_text(Representation) <rdf_text_1>`
    * :doc:`rdf_types <rdf_types_0>`
    * :doc:`rdf_vocabulary <rdf_vocabulary_0>`
    * :doc:`rdf_vocabulary_common <rdf_vocabulary_common_0>`
@@ -5329,10 +5341,12 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       rdf_canonicalization <rdf_canonicalization_0>
+      rdf_canonicalization(Representation) <rdf_canonicalization_1>
 
 .. only:: latex
 
    * :doc:`rdf_canonicalization <rdf_canonicalization_0>`
+   * :doc:`rdf_canonicalization(Representation) <rdf_canonicalization_1>`
 
 ``library/rdf_dataset/``
 ------------------------
@@ -5344,11 +5358,13 @@ To load an entity, always load the library that includes it using the goal ``log
 
       rdf_dataset <rdf_dataset_0>
       rdf_dataset(Dictionary) <rdf_dataset_1>
+      rdf_dataset(Dictionary,Representation) <rdf_dataset_2>
 
 .. only:: latex
 
    * :doc:`rdf_dataset <rdf_dataset_0>`
    * :doc:`rdf_dataset(Dictionary) <rdf_dataset_1>`
+   * :doc:`rdf_dataset(Dictionary,Representation) <rdf_dataset_2>`
 
 ``library/rdf_graph/``
 ----------------------
@@ -5360,11 +5376,13 @@ To load an entity, always load the library that includes it using the goal ``log
 
       rdf_graph <rdf_graph_0>
       rdf_graph(Dictionary) <rdf_graph_1>
+      rdf_graph(Dictionary,Representation) <rdf_graph_2>
 
 .. only:: latex
 
    * :doc:`rdf_graph <rdf_graph_0>`
    * :doc:`rdf_graph(Dictionary) <rdf_graph_1>`
+   * :doc:`rdf_graph(Dictionary,Representation) <rdf_graph_2>`
 
 ``library/rdf_isomorphism/``
 ----------------------------
@@ -5375,10 +5393,12 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       rdf_isomorphism <rdf_isomorphism_0>
+      rdf_isomorphism(Representation) <rdf_isomorphism_1>
 
 .. only:: latex
 
    * :doc:`rdf_isomorphism <rdf_isomorphism_0>`
+   * :doc:`rdf_isomorphism(Representation) <rdf_isomorphism_1>`
 
 ``library/rdf_json_ld/``
 ------------------------
@@ -5389,10 +5409,12 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       rdf_json_ld <rdf_json_ld_0>
+      rdf_json_ld(Representation) <rdf_json_ld_1>
 
 .. only:: latex
 
    * :doc:`rdf_json_ld <rdf_json_ld_0>`
+   * :doc:`rdf_json_ld(Representation) <rdf_json_ld_1>`
 
 ``library/rdf_protocols/``
 --------------------------
@@ -5437,12 +5459,16 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       rdf_store_common <rdf_store_common_0>
+      rdf_store_common(Representation) <rdf_store_common_1>
       rdf_store_dynamic <rdf_store_dynamic_0>
+      rdf_store_dynamic(Representation) <rdf_store_dynamic_1>
 
 .. only:: latex
 
    * :doc:`rdf_store_common <rdf_store_common_0>`
+   * :doc:`rdf_store_common(Representation) <rdf_store_common_1>`
    * :doc:`rdf_store_dynamic <rdf_store_dynamic_0>`
+   * :doc:`rdf_store_dynamic(Representation) <rdf_store_dynamic_1>`
 
 ``library/rdf_syntax/``
 -----------------------
@@ -5456,7 +5482,9 @@ To load an entity, always load the library that includes it using the goal ``log
       rdf_lexical <rdf_lexical_0>
       rdf_options <rdf_options_0>
       rdf_parser_common <rdf_parser_common_0>
+      rdf_parser_common(Representation) <rdf_parser_common_1>
       rdf_serializer_common <rdf_serializer_common_0>
+      rdf_serializer_common(Representation) <rdf_serializer_common_1>
 
 .. only:: latex
 
@@ -5464,7 +5492,9 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`rdf_lexical <rdf_lexical_0>`
    * :doc:`rdf_options <rdf_options_0>`
    * :doc:`rdf_parser_common <rdf_parser_common_0>`
+   * :doc:`rdf_parser_common(Representation) <rdf_parser_common_1>`
    * :doc:`rdf_serializer_common <rdf_serializer_common_0>`
+   * :doc:`rdf_serializer_common(Representation) <rdf_serializer_common_1>`
 
 ``library/rdf_tests/``
 ----------------------
@@ -5489,6 +5519,7 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       rdf_xml <rdf_xml_0>
+      rdf_xml(Representation) <rdf_xml_1>
       rdf_xml_c14n <rdf_xml_c14n_0>
       rdf_xml_grammar <rdf_xml_grammar_0>
       rdf_xml_reader <rdf_xml_reader_0>
@@ -5496,6 +5527,7 @@ To load an entity, always load the library that includes it using the goal ``log
 .. only:: latex
 
    * :doc:`rdf_xml <rdf_xml_0>`
+   * :doc:`rdf_xml(Representation) <rdf_xml_1>`
    * :doc:`rdf_xml_c14n <rdf_xml_c14n_0>`
    * :doc:`rdf_xml_grammar <rdf_xml_grammar_0>`
    * :doc:`rdf_xml_reader <rdf_xml_reader_0>`
@@ -6723,11 +6755,13 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       trig <trig_0>
+      trig(Representation) <trig_1>
       trig_grammar <trig_grammar_0>
 
 .. only:: latex
 
    * :doc:`trig <trig_0>`
+   * :doc:`trig(Representation) <trig_1>`
    * :doc:`trig_grammar <trig_grammar_0>`
 
 ``library/trueskill_ranker/``
@@ -6801,11 +6835,13 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       turtle <turtle_0>
+      turtle(Representation) <turtle_1>
       turtle_grammar <turtle_grammar_0>
 
 .. only:: latex
 
    * :doc:`turtle <turtle_0>`
+   * :doc:`turtle(Representation) <turtle_1>`
    * :doc:`turtle_grammar <turtle_grammar_0>`
 
 ``library/typeid/``

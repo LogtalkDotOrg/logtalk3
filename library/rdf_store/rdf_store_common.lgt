@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- category(rdf_store_common,
+:- category(rdf_store_common(_Representation_),
 	implements((rdf_store_protocol, rdf_store_backend_protocol, rdf_handler_protocol))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'Storage independent code of the mutable RDF stores: implements the ``rdf_store_protocol`` and ``rdf_handler_protocol`` protocols on top of the primitives of the ``rdf_store_backend_protocol`` protocol. This category is abstract: stores import a storage category that extends it and defines the primitives (e.g., ``rdf_store_dynamic``).',
 		remarks is [
 			'Validation' - 'The statements are checked here (using the ``rdf`` library) before being passed to the storage, which only receives ground and well-formed quads. Duplicated quads are discarded, and the named graph of a quad added to the store is created if necessary.',
@@ -39,11 +40,11 @@
 		append/3, length/2, member/2
 	]).
 
-	:- uses(rdf, [
+	:- uses(rdf(_Representation_), [
 		is_bnode/1, is_iri/1, rdf_version/2 as term_rdf_version/2, well_formed_quad/1, well_formed_triple/1
 	]).
 
-	:- uses(rdf_facts, [
+	:- uses(rdf_facts(_Representation_), [
 		facts_to_statements/3, statements_to_facts/3
 	]).
 
@@ -415,5 +416,18 @@
 			true
 		;	::store_bnode_in_use(Label)
 		).
+
+:- end_category.
+
+
+:- category(rdf_store_common,
+	extends(rdf_store_common(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'Mutable RDF store operations using atom lexical forms.'
+	]).
 
 :- end_category.

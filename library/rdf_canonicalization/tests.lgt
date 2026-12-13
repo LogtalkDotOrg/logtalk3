@@ -38,9 +38,21 @@
 		length/2, msort/2, reverse/2
 	]).
 
-	cover(rdf_canonicalization).
+	cover(rdf_canonicalization(_)).
 
 	% examples from the RDFC-1.0 specification
+
+	test(codes_literal_canonicalization, true(Canonical == [q(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0x1F600], en), default)])) :-
+		rdf_canonicalization(codes)::canonicalize(
+			[t(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0x1F600], en))],
+			Canonical
+		).
+
+	test(codes_literal_canonical_form_round_trip, true) :-
+		Statements = [q(bnode(original), iri('http://e/p'), lang_literal([0, 0x1F600], en), default)],
+		rdf_canonicalization(codes)::canonical_form(Statements, Text),
+		n_quads(codes)::parse(atom(Text), Parsed),
+		rdf_isomorphism(codes)::isomorphic(Statements, Parsed).
 
 	% Example 2 (unique hashes) and Example 8 (its canonical N-Quads representation)
 	test(rdf_canonicalization_spec_unique_hashes_01, deterministic(Text == Expected)) :-

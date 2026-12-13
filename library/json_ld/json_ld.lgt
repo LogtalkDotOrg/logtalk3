@@ -24,9 +24,9 @@
 	imports(options)).
 
 	:- info([
-		version is 2:1:0,
+		version is 2:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-09,
+		date is 2026-12-13,
 		comment is 'JSON-LD 1.1 parser, generator, and processor. Builds on top of the ``json`` library for JSON parsing and generation.',
 		parameters is [
 			'ObjectRepresentation' - 'Object representation to be used when decoding JSON objects. Possible values are ``curly`` (default) and ``list``.',
@@ -58,10 +58,18 @@
 		var(Source),
 		instantiation_error.
 	parse(file(File), Term) :-
-		json_parse(file(File), Term),
+		(	utf8_octet_io ->
+			reader::file_to_bytes(File, Bytes),
+			parse_utf8(Bytes, file(File), Term)
+		;	json_parse(file(File), Term)
+		),
 		!.
 	parse(stream(Stream), Term) :-
-		json_parse(stream(Stream), Term),
+		(	utf8_octet_io ->
+			read_octets(Stream, Bytes),
+			parse_utf8(Bytes, stream(Stream), Term)
+		;	json_parse(stream(Stream), Term)
+		),
 		!.
 	parse(codes(Codes), Term) :-
 		json_parse(codes(Codes), Term),
@@ -75,16 +83,50 @@
 	parse(Source, _) :-
 		domain_error(json_ld_source, Source).
 
+	parse_utf8(Bytes, Source, Term) :-
+		(	utf_8_character_set::bytes_to_codes(Bytes, Codes) ->
+			catch(json_parse(codes(Codes), Term), error(domain_error(json, _), _), domain_error(json, Source))
+		;	domain_error(json, Source)
+		).
+
+	read_octets(Stream, Bytes) :-
+		(	stream_property(Stream, type(binary)) ->
+			reader::stream_to_bytes(Stream, Bytes)
+		;	reader::stream_to_codes(Stream, Bytes)
+		).
+
+	utf8_octet_io :-
+		_StringRepresentation_ \== atom,
+		current_logtalk_flag(unicode, unsupported).
+
 	% generate/2
 
 	generate(Sink, _) :-
 		var(Sink),
 		instantiation_error.
 	generate(file(File), Term) :-
-		json_generate(file(File), Term),
+		(	utf8_octet_io ->
+			json_generate(codes(Codes), Term),
+			utf_8_character_set::codes_to_bytes(Codes, Bytes),
+			open(File, write, Stream, [type(binary)]),
+			catch(
+				write_octets(Stream, Bytes),
+				Error,
+				(	catch(close(Stream), _, true),
+					throw(Error)
+				)
+			),
+			close(Stream)
+		;	json_generate(file(File), Term)
+		),
 		!.
 	generate(stream(Stream), Term) :-
-		json_generate(stream(Stream), Term),
+		(	utf8_octet_io ->
+			json_generate(codes(Codes), Term),
+			utf_8_character_set::codes_to_bytes(Codes, Bytes),
+			write_octets(Stream, Bytes)
+		;	json_generate(stream(Stream), Term)
+		),
 		!.
 	generate(codes(Codes), Term) :-
 		json_generate(codes(Codes), Term),
@@ -97,6 +139,22 @@
 		!.
 	generate(Sink, _) :-
 		domain_error(json_ld_sink, Sink).
+
+	write_octets(Stream, Bytes) :-
+		(	stream_property(Stream, type(binary)) ->
+			write_bytes(Bytes, Stream)
+		;	write_codes(Bytes, Stream)
+		).
+
+	write_bytes([], _).
+	write_bytes([Byte| Bytes], Stream) :-
+		put_byte(Stream, Byte),
+		write_bytes(Bytes, Stream).
+
+	write_codes([], _).
+	write_codes([Code| Codes], Stream) :-
+		put_code(Stream, Code),
+		write_codes(Codes, Stream).
 
 	% expand/2-3
 

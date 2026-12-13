@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="naive_bayes_classifier" href="naive_bayes_classifier_0.html" />
+    <link rel="next" title="n_triples(Representation)" href="n_triples_1.html" />
     <link rel="prev" title="n_statements_grammar" href="n_statements_grammar_0.html" />
    
 </head>
@@ -311,6 +311,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#n-triples"><span class="xref std std-ref">n_triples</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="n_statements_grammar_0.html">n_statements_grammar</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">n_triples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="n_triples_1.html">n_triples(Representation)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#naive-bayes-classifier"><span class="xref std std-ref">naive_bayes_classifier</span></a></li>
@@ -506,7 +507,7 @@
   <p class="right" id="n-triples-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="n-triples">
 <h1><code class="docutils literal notranslate"><span class="pre">n_triples</span></code><a class="headerlink" href="#n-triples" title="Link to this heading"></a></h1>
-<p>N-Triples parser and serializer supporting RDF 1.1 and RDF 1.2 (version directive, triple terms, and directional language-tagged strings). Statements are triples <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code>.</p>
+<p>RDF syntax using atom lexical forms.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -515,8 +516,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-08</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-13</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -525,26 +526,17 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Imports:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_parser_common_0.html#rdf-parser-common-0"><span class="std std-ref">rdf_parser_common</span></a></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_serializer_common_0.html#rdf-serializer-common-0"><span class="std std-ref">rdf_serializer_common</span></a></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="n_statements_grammar_0.html#n-statements-grammar-0"><span class="std std-ref">n_statements_grammar</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="rdf_0.html#rdf-0"><span class="std std-ref">rdf</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="n_triples_1.html#n-triples-1"><span class="std std-ref">n_triples(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
+<div class="line-block">
+<div class="line">(none)</div>
 </div>
-<blockquote>
-<div><ul class="simple">
-<li><p>Protocols: Implements the <code class="docutils literal notranslate"><span class="pre">rdf_parser_protocol</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf_serializer_protocol</span></code> protocols.</p></li>
-<li><p>Serializer statements: Triples are serialized in the given order (or sorted using the <code class="docutils literal notranslate"><span class="pre">order(sorted)</span></code> option) one per line. Quads in the default graph are serialized as triples. Quads in named graphs are not supported (use the <code class="docutils literal notranslate"><span class="pre">n_quads</span></code> library).</p></li>
-</ul>
-</div></blockquote>
+</div>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
@@ -574,10 +566,6 @@
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<p><a class="reference internal" href="n_quads_0.html#n-quads-0"><span class="std std-ref">n_quads</span></a>, <a class="reference internal" href="turtle_0.html#turtle-0"><span class="std std-ref">turtle</span></a>, <a class="reference internal" href="rdf_parser_protocol_0.html#rdf-parser-protocol-0"><span class="std std-ref">rdf_parser_protocol</span></a>, <a class="reference internal" href="rdf_serializer_protocol_0.html#rdf-serializer-protocol-0"><span class="std std-ref">rdf_serializer_protocol</span></a></p>
-</div>
 </section>
 </section>
 
@@ -586,7 +574,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="n_statements_grammar_0.html" class="btn btn-neutral float-left" title="n_statements_grammar" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="naive_bayes_classifier_0.html" class="btn btn-neutral float-right" title="naive_bayes_classifier" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="n_triples_1.html" class="btn btn-neutral float-right" title="n_triples(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

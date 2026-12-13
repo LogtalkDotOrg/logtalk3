@@ -51,6 +51,12 @@ To test this library, load its ``tester.lgt`` file:
 Usage
 -----
 
+``rdf_dataset(Dictionary, Representation)`` selects the dictionary and
+the literal lexical form representation (``atom``, ``chars``, or
+``codes``). The existing ``rdf_dataset(Dictionary)`` and ``rdf_dataset``
+objects use atoms. Use a single literal representation throughout a
+graph or dataset.
+
 ::
 
    | ?- rdf_dataset::new([

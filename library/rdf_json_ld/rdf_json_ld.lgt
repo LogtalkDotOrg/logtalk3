@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(rdf_json_ld,
-	imports((rdf_parser_common, rdf_serializer_common))).
+:- object(rdf_json_ld(_Representation_),
+	imports((rdf_parser_common(_Representation_), rdf_serializer_common(_Representation_)))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-09,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'JSON-LD 1.1 to RDF parser and RDF to JSON-LD serializer implementing the "Deserialize JSON-LD to RDF" (toRDF) and "Serialize RDF as JSON-LD" (fromRDF) algorithms of the JSON-LD 1.1 API specification on top of the ``json_ld`` library. Statements are quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph.',
 		remarks is [
 			'Protocols' - 'Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.',
@@ -42,7 +43,7 @@
 			'Option ordered(Boolean)' - 'Serializing option. When ``true`` (default), the node objects, the properties, and the types are sorted by IRI or blank node label. Otherwise, they are in order of first occurrence in the statements.',
 			'Numbers' - 'Prolog integers are converted to ``xsd:integer`` literals and Prolog floats to ``xsd:double`` literals in canonical form (e.g. ``1.0E0``). Integers with an absolute value greater than or equal to 10^21 are also converted to ``xsd:double`` literals. This differs from JavaScript-based processors, where ``1.0`` and ``1`` are the same number.',
 			'JSON literals' - 'The lexical form of ``@json`` values is generated using the ``json::generate_canonical/2`` predicate, which implements the JSON Canonicalization Scheme (RFC 8785).',
-			'JSON-LD terms' - 'JSON-LD terms use the default representation of the ``json_ld`` object: curly terms for objects, ``Key-Value`` pairs, and atoms for strings.'
+			'JSON-LD terms' - 'JSON-LD terms use curly objects and ``Key-Value`` pairs. Data strings use the selected representation.'
 		],
 		see_also is [json_ld, json, rdf_canonicalization, n_quads, trig, rdf_parser_protocol, rdf_serializer_protocol]
 	]).
@@ -59,7 +60,7 @@
 		generate_canonical/2 as json_generate_canonical/2
 	]).
 
-	:- uses(json_ld, [
+	:- uses(json_ld(_Representation_), [
 		compact/4 as json_ld_compact/4, flatten/4 as json_ld_flatten/4, generate/2 as json_ld_generate/2,
 		parse/2 as json_ld_parse/2
 	]).
@@ -68,7 +69,7 @@
 		append/3, member/2, reverse/2
 	]).
 
-	:- uses(xsd_datatypes(atom), [
+	:- uses(xsd_datatypes(_Representation_), [
 		lexical/3 as xsd_lexical/3, value/3 as xsd_value/3
 	]).
 
@@ -190,8 +191,16 @@
 		).
 
 	document_term(Codes, ProcessorOptions, Flattened) :-
+		(	_Representation_ \== atom,
+			current_logtalk_flag(unicode, unsupported) ->
+			(	utf_8_character_set::bytes_to_codes(Codes, JSONCodes) ->
+				true
+			;	throw(rdf_syntax_error('invalid UTF-8', Codes))
+			)
+		;	JSONCodes = Codes
+		),
 		catch(
-			json_ld_parse(codes(Codes), Document),
+			json_ld_parse(codes(JSONCodes), Document),
 			error(domain_error(json, _), _),
 			throw(rdf_syntax_error('invalid JSON', Codes))
 		),
@@ -416,7 +425,8 @@
 
 	value_term('@json', Value, _, _, _, _, St, St, literal(Lexical, JSON)) :-
 		!,
-		json_lexical(Value, Lexical),
+		json_lexical(Value, JSONLexical),
+		represent_lexical(JSONLexical, Lexical),
 		rdf_iri(json, JSON).
 	value_term(Type, Value, Language, Direction, Graph, Env, St0, St, Term) :-
 		(	Type == none ->
@@ -435,21 +445,28 @@
 	string_value(Value, Language) :-
 		(	Language == none ->
 			true
-		;	atom(Value)
+		;	json_string(Value)
 		).
 
+	json_string(Value) :-
+		atom(Value).
+	json_string(codes(_)).
+	json_string(chars(_)).
+
 	plain_term(Lexical, Datatype, Language, St, St, Term) :-
+		represent_lexical(Lexical, Text),
 		(	Language == none ->
-			catch(rdf::new_literal(Lexical, Datatype, Term), error(_, _), fail)
-		;	catch(rdf::new_lang_literal(Lexical, Language, Term), error(_, _), fail)
+			catch(rdf(_Representation_)::new_literal(Text, Datatype, Term), error(_, _), fail)
+		;	catch(rdf(_Representation_)::new_lang_literal(Text, Language, Term), error(_, _), fail)
 		).
 
 	direction_term(none, Lexical, Datatype, Language, _, _, _, St, St, Term) :-
 		plain_term(Lexical, Datatype, Language, St, St, Term).
 	direction_term(rdf_1_2, Lexical, Datatype, Language, Direction, _, _, St, St, Term) :-
+		represent_lexical(Lexical, Text),
 		(	Language == none ->
-			catch(rdf::new_literal(Lexical, Datatype, Term), error(_, _), fail)
-		;	catch(rdf::new_dir_lang_literal(Lexical, Language, Direction, Term), error(_, _), fail)
+			catch(rdf(_Representation_)::new_literal(Text, Datatype, Term), error(_, _), fail)
+		;	catch(rdf(_Representation_)::new_dir_lang_literal(Text, Language, Direction, Term), error(_, _), fail)
 		).
 	direction_term(i18n_datatype, Lexical, _, Language, Direction, _, _, St, St, Term) :-
 		(	Language == none ->
@@ -460,7 +477,8 @@
 		atom_concat(Namespace, LowerLanguage, Prefix),
 		atom_concat(Prefix, '_', Prefix1),
 		atom_concat(Prefix1, Direction, Datatype),
-		catch(rdf::new_literal(Lexical, Datatype, Term), error(_, _), fail).
+		represent_lexical(Lexical, Text),
+		catch(rdf(_Representation_)::new_literal(Text, Datatype, Term), error(_, _), fail).
 	direction_term(compound_literal, Lexical, Datatype, Language, Direction, Graph, Env, St0, St, Term) :-
 		new_bnode(Env, St0, St1, Term),
 		rdf_term(string, String),
@@ -471,14 +489,17 @@
 			ValueDatatype = StringIRI
 		;	ValueDatatype = Datatype
 		),
-		catch(rdf::new_literal(Lexical, ValueDatatype, ValueLiteral), error(_, _), fail),
-		catch(rdf::new_literal(Direction, StringIRI, DirectionLiteral), error(_, _), fail),
+		represent_lexical(Lexical, Text),
+		represent_lexical(Direction, DirectionText),
+		catch(rdf(_Representation_)::new_literal(Text, ValueDatatype, ValueLiteral), error(_, _), fail),
+		catch(rdf(_Representation_)::new_literal(DirectionText, StringIRI, DirectionLiteral), error(_, _), fail),
 		push(q(Term, Value, ValueLiteral, Graph), St1, St2),
 		(	Language == none ->
 			St3 = St2
 		;	rdf_term(language, LanguageProperty),
 			lowercase_atom(Language, LowerLanguage),
-			catch(rdf::new_literal(LowerLanguage, StringIRI, LanguageLiteral), error(_, _), fail),
+			represent_lexical(LowerLanguage, LanguageText),
+			catch(rdf(_Representation_)::new_literal(LanguageText, StringIRI, LanguageLiteral), error(_, _), fail),
 			push(q(Term, LanguageProperty, LanguageLiteral, Graph), St2, St3)
 		),
 		push(q(Term, DirectionProperty, DirectionLiteral, Graph), St3, St).
@@ -522,13 +543,28 @@
 				atom_codes(Lexical, Codes),
 				default_datatype(Datatype, integer, Resolved)
 			)
-		;	atom(Value),
+		;	json_string(Value),
 			Lexical = Value,
 			(	Language \== none ->
 				Resolved = none
 			;	default_datatype(Datatype, string, Resolved)
 			)
 		).
+
+	represent_lexical(codes(Codes), Text) :-
+		!,
+		rdf_text(_Representation_)::from_codes(Codes, Text).
+	represent_lexical(chars(Chars), Text) :-
+		!,
+		rdf_text(chars)::codes(Chars, Codes),
+		rdf_text(_Representation_)::from_codes(Codes, Text).
+	represent_lexical(Text, Text) :-
+		rdf_text(_Representation_)::valid(Text),
+		!.
+	represent_lexical(Atom, Text) :-
+		atom(Atom),
+		atom_codes(Atom, Codes),
+		rdf_text(_Representation_)::from_codes(Codes, Text).
 
 	integral_float(Float) :-
 		Integer is truncate(Float),
@@ -550,7 +586,11 @@
 
 	% JSON literals: lexical form given by the JSON Canonicalization Scheme (RFC 8785)
 	json_lexical(Value, Lexical) :-
-		json_generate_canonical(atom(Lexical), Value).
+		(	_Representation_ == atom ->
+			json_generate_canonical(atom(Lexical), Value)
+		;	json_generate_canonical(codes(Codes), Value),
+			rdf_text(_Representation_)::from_codes(Codes, Lexical)
+		).
 
 	% serializing: the fromRDF algorithm followed by the optional compaction
 
@@ -565,7 +605,7 @@
 		Quad = q(_, _, Object, _),
 		functor(Object, Functor, _),
 		Functor \== triple_term,
-		rdf::well_formed_quad(Quad).
+		rdf(_Representation_)::well_formed_quad(Quad).
 
 	serialize(Sink, Statements) :-
 		serialize(Sink, Statements, []).
@@ -588,7 +628,12 @@
 		split_options(Statements, Options, Quads),
 		from_rdf(Quads, Options, Expanded),
 		output_term(Expanded, Options, Term),
-		json_ld_generate(codes(Codes), Term).
+		json_ld_generate(codes(JSONCodes), Term),
+		(	_Representation_ \== atom,
+			current_logtalk_flag(unicode, unsupported) ->
+			utf_8_character_set::codes_to_bytes(JSONCodes, Codes)
+		;	Codes = JSONCodes
+		).
 
 	split_options([], json_ld_options(false, false, true, none, none, []), []).
 	split_options([Statement| Statements], Options, Quads) :-
@@ -817,11 +862,16 @@
 	compound_properties([Property-[Object]| Properties], ValueProperty, LanguageProperty, DirectionProperty, Value0, Language0, Direction0, Value, Language, Direction) :-
 		literal_lexical(Object, Lexical),
 		(	Property == ValueProperty ->
-			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, Lexical, Language0, Direction0, Value, Language, Direction)
+			json_lexical_value(Lexical, JSONText),
+			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, JSONText, Language0, Direction0, Value, Language, Direction)
 		;	Property == LanguageProperty ->
-			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, Value0, Lexical, Direction0, Value, Language, Direction)
+			rdf_text(_Representation_)::codes(Lexical, LanguageCodes),
+			atom_codes(LanguageText, LanguageCodes),
+			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, Value0, LanguageText, Direction0, Value, Language, Direction)
 		;	Property == DirectionProperty,
-			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, Value0, Language0, Lexical, Value, Language, Direction)
+			rdf_text(_Representation_)::codes(Lexical, DirectionCodes),
+			atom_codes(DirectionText, DirectionCodes),
+			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, Value0, Language0, DirectionText, Value, Language, Direction)
 		).
 
 	literal_lexical(literal(Lexical, _), Lexical).
@@ -914,9 +964,11 @@
 	% RDF to Object Conversion algorithm for literals
 	literal_value(Literal, fenv(Native, Direction, _), Value) :-
 		(	Literal = lang_literal(Lexical, Language) ->
-			pairs_object(['@value'-Lexical, '@language'-Language], Value)
+			json_lexical_value(Lexical, JSONText),
+			pairs_object(['@value'-JSONText, '@language'-Language], Value)
 		;	Literal = dir_lang_literal(Lexical, Language, Base) ->
-			pairs_object(['@value'-Lexical, '@language'-Language, '@direction'-Base], Value)
+			json_lexical_value(Lexical, JSONText),
+			pairs_object(['@value'-JSONText, '@language'-Language, '@direction'-Base], Value)
 		;	Literal = literal(Lexical, Datatype),
 			typed_value(Lexical, Datatype, Native, Direction, Value)
 		).
@@ -924,24 +976,34 @@
 	typed_value(Lexical, Datatype, Native, Direction, Value) :-
 		rdf_iri(json, JSON),
 		rdf_iri(string, String),
+		json_lexical_value(Lexical, JSONText),
 		(	Datatype == JSON ->
-			json_ld_parse(atom(Lexical), JSONValue),
+			rdf_text(_Representation_)::codes(Lexical, JSONCodes),
+			json_ld_parse(codes(JSONCodes), JSONValue),
 			pairs_object(['@value'-JSONValue, '@type'-'@json'], Value)
 		;	Native == true,
 			native_value(Datatype, Lexical, Native1) ->
 			(	Native1 = typed(Type) ->
-				pairs_object(['@value'-Lexical, '@type'-Type], Value)
+				pairs_object(['@value'-JSONText, '@type'-Type], Value)
 			;	pairs_object(['@value'-Native1], Value)
 			)
 		;	Direction == i18n_datatype,
 			i18n_datatype(Datatype, Language, Base) ->
 			(	Language == '' ->
-				pairs_object(['@value'-Lexical, '@direction'-Base], Value)
-			;	pairs_object(['@value'-Lexical, '@language'-Language, '@direction'-Base], Value)
+				pairs_object(['@value'-JSONText, '@direction'-Base], Value)
+			;	pairs_object(['@value'-JSONText, '@language'-Language, '@direction'-Base], Value)
 			)
 		;	Datatype == String ->
-			pairs_object(['@value'-Lexical], Value)
-		;	pairs_object(['@value'-Lexical, '@type'-Datatype], Value)
+			pairs_object(['@value'-JSONText], Value)
+		;	pairs_object(['@value'-JSONText, '@type'-Datatype], Value)
+		).
+
+	json_lexical_value(Text, Value) :-
+		(	_Representation_ == atom ->
+			Value = Text
+		;	_Representation_ == chars ->
+			Value = chars(Text)
+		;	Value = codes(Text)
 		).
 
 	i18n_datatype(Datatype, Language, Base) :-
@@ -965,9 +1027,11 @@
 		rdf_iri(integer, Integer),
 		rdf_iri(double, Double),
 		(	Datatype == String ->
-			Value = Lexical
+			json_lexical_value(Lexical, Value)
 		;	Datatype == Boolean ->
-			(	boolean_lexical(Lexical, Value) ->
+			(	rdf_text(_Representation_)::codes(Lexical, BooleanCodes),
+				atom_codes(BooleanText, BooleanCodes),
+				boolean_lexical(BooleanText, Value) ->
 				true
 			;	Value = typed(Datatype)
 			)
@@ -1041,5 +1105,18 @@
 		;	Nodes = [Id-['@id'-Id, '@graph'-Objects]| Nodes1]
 		),
 		extra_graph_nodes(Named, Subjects, Nodes1).
+
+:- end_object.
+
+
+:- object(rdf_json_ld,
+	extends(rdf_json_ld(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'JSON-LD RDF syntax using atom lexical forms.'
+	]).
 
 :- end_object.

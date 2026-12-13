@@ -2660,6 +2660,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    n_quads <n_quads_0>
+   n_quads(Representation) <n_quads_1>
 
 :ref:`n_triples <library_n_triples>`
 ------------------------------------
@@ -2669,6 +2670,7 @@ To load any library (including developer tools, ports, and contributions), use t
 
    n_statements_grammar <n_statements_grammar_0>
    n_triples <n_triples_0>
+   n_triples(Representation) <n_triples_1>
 
 :ref:`naive_bayes_classifier <library_naive_bayes_classifier>`
 --------------------------------------------------------------
@@ -3123,7 +3125,11 @@ To load any library (including developer tools, ports, and contributions), use t
 
    owl_vocabulary <owl_vocabulary_0>
    rdf <rdf_0>
+   rdf(Representation) <rdf_1>
    rdf_facts <rdf_facts_0>
+   rdf_facts(Representation) <rdf_facts_1>
+   rdf_text <rdf_text_0>
+   rdf_text(Representation) <rdf_text_1>
    rdf_types <rdf_types_0>
    rdf_vocabulary <rdf_vocabulary_0>
    rdf_vocabulary_common <rdf_vocabulary_common_0>
@@ -3137,6 +3143,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    rdf_canonicalization <rdf_canonicalization_0>
+   rdf_canonicalization(Representation) <rdf_canonicalization_1>
 
 :ref:`rdf_dataset <library_rdf_dataset>`
 ----------------------------------------
@@ -3146,6 +3153,7 @@ To load any library (including developer tools, ports, and contributions), use t
 
    rdf_dataset <rdf_dataset_0>
    rdf_dataset(Dictionary) <rdf_dataset_1>
+   rdf_dataset(Dictionary,Representation) <rdf_dataset_2>
 
 :ref:`rdf_graph <library_rdf_graph>`
 ------------------------------------
@@ -3155,6 +3163,7 @@ To load any library (including developer tools, ports, and contributions), use t
 
    rdf_graph <rdf_graph_0>
    rdf_graph(Dictionary) <rdf_graph_1>
+   rdf_graph(Dictionary,Representation) <rdf_graph_2>
 
 :ref:`rdf_isomorphism <library_rdf_isomorphism>`
 ------------------------------------------------
@@ -3163,6 +3172,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    rdf_isomorphism <rdf_isomorphism_0>
+   rdf_isomorphism(Representation) <rdf_isomorphism_1>
 
 :ref:`rdf_json_ld <library_rdf_json_ld>`
 ----------------------------------------
@@ -3171,6 +3181,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    rdf_json_ld <rdf_json_ld_0>
+   rdf_json_ld(Representation) <rdf_json_ld_1>
 
 :ref:`rdf_protocols <library_rdf_protocols>`
 --------------------------------------------
@@ -3197,7 +3208,9 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    rdf_store_common <rdf_store_common_0>
+   rdf_store_common(Representation) <rdf_store_common_1>
    rdf_store_dynamic <rdf_store_dynamic_0>
+   rdf_store_dynamic(Representation) <rdf_store_dynamic_1>
 
 :ref:`rdf_syntax <library_rdf_syntax>`
 --------------------------------------
@@ -3209,7 +3222,9 @@ To load any library (including developer tools, ports, and contributions), use t
    rdf_lexical <rdf_lexical_0>
    rdf_options <rdf_options_0>
    rdf_parser_common <rdf_parser_common_0>
+   rdf_parser_common(Representation) <rdf_parser_common_1>
    rdf_serializer_common <rdf_serializer_common_0>
+   rdf_serializer_common(Representation) <rdf_serializer_common_1>
 
 :ref:`rdf_tests <library_rdf_tests>`
 ------------------------------------
@@ -3226,6 +3241,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    rdf_xml <rdf_xml_0>
+   rdf_xml(Representation) <rdf_xml_1>
    rdf_xml_c14n <rdf_xml_c14n_0>
    rdf_xml_grammar <rdf_xml_grammar_0>
    rdf_xml_reader <rdf_xml_reader_0>
@@ -3911,6 +3927,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    trig <trig_0>
+   trig(Representation) <trig_1>
    trig_grammar <trig_grammar_0>
 
 :ref:`trueskill_ranker <library_trueskill_ranker>`
@@ -3955,6 +3972,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    turtle <turtle_0>
+   turtle(Representation) <turtle_1>
    turtle_grammar <turtle_grammar_0>
 
 :ref:`tutor <library_tutor>`

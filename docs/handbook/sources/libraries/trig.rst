@@ -53,6 +53,9 @@ To test this library, load its ``tester.lgt`` file:
 Usage
 -----
 
+``trig(Representation)`` selects ``atom``, ``chars``, or ``codes`` for
+literal lexical forms. The non-parametric ``trig`` object uses atoms.
+
 Parsing
 ~~~~~~~
 

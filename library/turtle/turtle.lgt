@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(turtle,
-	imports((rdf_parser_common, rdf_serializer_common, turtle_grammar))).
+:- object(turtle(_Representation_),
+	imports((rdf_parser_common(_Representation_), rdf_serializer_common(_Representation_), turtle_grammar))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-13,
+		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'Turtle parser and serializer supporting RDF 1.1 and RDF 1.2 (version directives, triple terms, reifying triples, annotations, and directional language-tagged strings). Statements are triples ``t(Subject, Predicate, Object)``.',
 		remarks is [
 			'Protocols' - 'Implements the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols.',
@@ -60,7 +61,7 @@
 			Triple = t(Subject, Predicate, Object)
 		;	Triple = Statement
 		),
-		rdf::well_formed_triple(Triple).
+		rdf(_Representation_)::well_formed_triple(Triple).
 
 	document_codes(Triples, config(_, _, Announce, Base, Prefixes0, Pretty, Style), Codes) :-
 		sort_prefixes(Prefixes0, Prefixes),
@@ -273,9 +274,8 @@
 
 	% strings with line breaks are written as long strings in pretty mode
 	string_form(Lexical, context(_, _, Pretty)) -->
-		(	{Pretty == true, sub_atom(Lexical, _, _, _, '\n')} ->
+		(	{Pretty == true, rdf_text(_Representation_)::native_codes(Lexical, Codes), memberchk(10, Codes)} ->
 			[0'", 0'", 0'"],
-			{atom_codes(Lexical, Codes)},
 			long_codes(Codes),
 			[0'", 0'", 0'"]
 		;	^^nt_literal(Lexical)
@@ -292,12 +292,15 @@
 
 	% numeric and boolean literals that can be written without quotes
 	shorthand('http://www.w3.org/2001/XMLSchema#integer', Lexical) :-
+		atom(Lexical),
 		atom_codes(Lexical, Codes),
 		phrase(integer_lexical, Codes).
 	shorthand('http://www.w3.org/2001/XMLSchema#decimal', Lexical) :-
+		atom(Lexical),
 		atom_codes(Lexical, Codes),
 		phrase(decimal_lexical, Codes).
 	shorthand('http://www.w3.org/2001/XMLSchema#double', Lexical) :-
+		atom(Lexical),
 		atom_codes(Lexical, Codes),
 		phrase(double_lexical, Codes).
 	shorthand('http://www.w3.org/2001/XMLSchema#boolean', Lexical) :-
@@ -734,5 +737,18 @@
 	codes_text([Code| Codes]) -->
 		[Code],
 		codes_text(Codes).
+
+:- end_object.
+
+
+:- object(turtle,
+	extends(turtle(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-13,
+		comment is 'RDF syntax using atom lexical forms.'
+	]).
 
 :- end_object.

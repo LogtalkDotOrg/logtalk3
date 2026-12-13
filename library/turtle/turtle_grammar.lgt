@@ -22,9 +22,9 @@
 :- category(turtle_grammar).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-12,
 		comment is 'Document grammar of the Turtle parser (RDF 1.1 and RDF 1.2). The importing object must also import the ``rdf_parser_common`` category. The parser is a deterministic recursive descent parser over the list of code points of the document with one or two code points of lookahead. The grammar productions that are specific to RDF 1.2 (version directives, triple terms, reifying triples, annotations, and directional language-tagged strings) are checked against the effective version.',
 		remarks is [
 			'Parser state' - 'The state ``s(Version, Base, Prefixes, BNodes, Out)`` is threaded through the grammar rules, where ``Version`` is the effective version (see the ``version/1`` option), ``Base`` is the current base IRI (or ``none``), ``Prefixes`` is a dictionary mapping prefixes to namespace IRIs, ``BNodes`` is the blank node scope state, and ``Out`` is the output state.',
@@ -41,9 +41,9 @@
 	]).
 
 	:- uses(rdf_lexical, [
-		bad//1, blank_node_label//1, iriref//1, lang_dir//2, long_string_literal//2, name_run//1,
-		pn_chars/1, pn_chars_base/1, pn_chars_u/1, push_back//1, skip_to_eol//0, string_literal//2,
-		hex_value/2, digit/1
+		bad//1, blank_node_label//1, iriref//1, lang_dir//2, long_string_literal//2,
+		pn_prefix//1, pn_local//1, pn_chars/1, pn_chars_base/1, skip_to_eol//0, string_literal//2,
+		string_literal_codes//2, long_string_literal_codes//2, digit/1
 	]).
 
 	:- uses(avltree, [
@@ -51,7 +51,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, memberchk/2, reverse/2
+		append/3, memberchk/2
 	]).
 
 	:- protected(peek//1).
@@ -373,92 +373,6 @@
 		;	bad('expected a prefixed name')
 		).
 
-	% PN_PREFIX: trailing full stops are not part of the prefix
-	pn_prefix([Code| Codes]) -->
-		peek(Code),
-		{pn_chars_base(Code)},
-		[Code],
-		name_run(Codes0),
-		{trailing_dots(Codes0, Codes, Dots)},
-		push_back(Dots).
-
-	% PN_LOCAL: a possibly empty list of code points; trailing full stops are not part of the local name
-	pn_local(Codes) -->
-		peek(Code),
-		{local_start(Code)},
-		!,
-		local_items(Items0),
-		{trailing_plain_dots(Items0, Items, Dots)},
-		push_back(Dots),
-		{local_codes(Items, Codes)}.
-	pn_local([]) -->
-		[].
-
-	local_start(Code) :-
-		(	pn_chars_u(Code) ->
-			true
-		;	Code == 58 ->
-			true
-		;	digit(Code) ->
-			true
-		;	Code == 37 ->
-			true
-		;	Code == 92
-		).
-
-	local_items([Item| Items]) -->
-		local_item(Item),
-		!,
-		local_items(Items).
-	local_items([]) -->
-		[].
-
-	% items are plain code points, percent-encoded sequences (kept as is), or escaped code points
-	local_item(percent(High, Low)) -->
-		[37, High, Low],
-		{hex_value(High, _), hex_value(Low, _)},
-		!.
-	local_item(escaped(Code)) -->
-		[92, Code],
-		{local_escape(Code)},
-		!.
-	local_item(Code) -->
-		[Code],
-		{	pn_chars(Code)
-		;	Code == 46
-		;	Code == 58
-		},
-		!.
-
-	local_escape(Code) :-
-		memberchk(Code, [0'_, 0'~, 0'., 0'-, 0'!, 0'$, 0'&, 39, 0'(, 0'), 0'*, 0'+, 0',, 0';, 0'=, 0'/, 0'?, 0'#, 0'@, 0'%]).
-
-	trailing_plain_dots(Items0, Items, Dots) :-
-		reverse(Items0, Reversed0),
-		leading_plain_dots(Reversed0, Dots, Reversed),
-		reverse(Reversed, Items).
-
-	leading_plain_dots([Item| Items0], [46| Dots], Items) :-
-		Item == 46,
-		!,
-		leading_plain_dots(Items0, Dots, Items).
-	leading_plain_dots(Items, [], Items).
-
-	local_codes([], []).
-	local_codes([Item| Items], Codes) :-
-		(	Item = percent(High, Low) ->
-			Codes = [37, High, Low| Codes1]
-		;	Item = escaped(Code) ->
-			Codes = [Code| Codes1]
-		;	Codes = [Item| Codes1]
-		),
-		local_codes(Items, Codes1).
-
-	trailing_dots(Codes0, Codes, Dots) :-
-		reverse(Codes0, Reversed0),
-		leading_plain_dots(Reversed0, Dots, Reversed),
-		reverse(Reversed, Codes).
-
 	% triples
 
 	triples(Config, State0, State) -->
@@ -708,15 +622,15 @@
 		;	::make_literal(Lexical, 'http://www.w3.org/2001/XMLSchema#string', Config, Literal)
 		).
 
-	string_form(Lexical) -->
+	string_form(parsed_codes(Codes)) -->
 		(	[0'", 0'", 0'"] ->
-			long_string_literal(34, Lexical)
+			long_string_literal_codes(34, Codes)
 		;	[0'\', 0'\', 0'\'] ->
-			long_string_literal(39, Lexical)
+			long_string_literal_codes(39, Codes)
 		;	[0'"] ->
-			string_literal(34, Lexical)
+			string_literal_codes(34, Codes)
 		;	[0'\'],
-			string_literal(39, Lexical)
+			string_literal_codes(39, Codes)
 		).
 
 	boolean_literal(Config, Literal) -->

@@ -45,9 +45,19 @@
 		atomic_list_concat/2
 	]).
 
-	cover(rdf_isomorphism).
+	cover(rdf_isomorphism(_)).
 
 	% ground statements
+
+	test(codes_literal_isomorphism, true) :-
+		Statement = t(iri('http://e/s'), iri('http://e/p'), lang_literal([0, 0xE9], en)),
+		rdf_isomorphism(codes)::isomorphic([Statement], [Statement]).
+
+	test(codes_literal_canonical_isomorphism, true) :-
+		Datatype = 'http://www.w3.org/2001/XMLSchema#integer',
+		Left = [t(iri('http://e/s'), iri('http://e/p'), literal([0'0, 0'1], Datatype))],
+		Right = [t(iri('http://e/s'), iri('http://e/p'), literal([0'1], Datatype))],
+		rdf_isomorphism(codes)::isomorphic(Left, Right, [normalize_literals(true)]).
 
 	test(rdf_isomorphism_isomorphic_2_01, deterministic) :-
 		isomorphic([], []).
