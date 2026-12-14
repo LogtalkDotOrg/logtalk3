@@ -21,12 +21,12 @@
 
 :- object(regular_expression(_Representation_),
 	implements(regular_expression_protocol),
-	imports(private::options)).
+	imports(options)).
 
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-11,
+		date is 2026-12-13,
 		comment is 'Portable regular expression interpreter.',
 		parameters is [
 			'Representation' - '``atom``, ``chars``, or ``codes``; applies to patterns, subjects, and returned text.'
