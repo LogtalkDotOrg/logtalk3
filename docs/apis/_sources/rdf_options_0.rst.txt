@@ -14,8 +14,8 @@ Default and valid options of the RDF syntax parsers and serializers (see the ``r
 |    ``logtalk_load(rdf_syntax(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:0:0
-| **Date:** 2026-12-07
+| **Version:** 2:0:1
+| **Date:** 2026-12-13
 
 | **Compilation flags:**
 |    ``static``
@@ -24,7 +24,6 @@ Default and valid options of the RDF syntax parsers and serializers (see the ``r
 | **Extends:**
 |    ``public`` :ref:`options <options/0>`
 | **Uses:**
-|    :ref:`iri(Representation) <iri/1>`
 |    :ref:`list <list/0>`
 |    :ref:`rdf <rdf/0>`
 |    :ref:`user <user/0>`

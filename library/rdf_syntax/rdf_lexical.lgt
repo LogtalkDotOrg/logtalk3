@@ -22,10 +22,10 @@
 :- object(rdf_lexical).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
-		comment is 'Lexical grammar rules shared by the RDF and SPARQL parsers. The rules process lists of Unicode code points and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the list of code points where the error was found, which is converted by the ``rdf_parser_common`` category into a syntax error with line and column.',
+		date is 2026-12-14,
+		comment is 'Lexical grammar rules shared by the RDF and SPARQL parsers. The rules process Unicode code points, or UTF-8 octets on backends without Unicode support, and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the remaining input. The ``rdf_parser_common`` category converts these exceptions into syntax errors with line and column.',
 		remarks is [
 			'Escape sequences' - 'Numeric escape sequences (``\\uXXXX`` and ``\\UXXXXXXXX``) that denote surrogates or code points above U+10FFFF are errors.',
 			'Blank node labels' - 'Trailing full stops are not part of blank node labels.'
@@ -146,6 +146,13 @@
 	:- info(pn_chars_base/1, [
 		comment is 'True iff the code point matches the ``PN_CHARS_BASE`` production of the Turtle grammar.',
 		argnames is ['Code']
+	]).
+
+	:- public(native_character//2).
+	:- mode_non_terminal(native_character(-integer, -list(integer)), zero_or_one).
+	:- info(native_character//2, [
+		comment is 'Consumes one character from the input, returning its Unicode code point and the list of consumed input codes. On backends without Unicode support, the input codes are UTF-8 octets; otherwise, the list contains the code point.',
+		argnames is ['Code', 'NativeCodes']
 	]).
 
 	:- public(pn_chars_u/1).
@@ -395,21 +402,25 @@
 	% the blank node label without the leading underscore and colon
 	blank_node_label(Label) -->
 		[0'_, 0':],
-		[Code],
+		native_character(Code, InitialCodes),
 		{pn_chars_u(Code) ; digit(Code)},
 		!,
 		name_run(Codes0),
-		{trailing_dots([Code| Codes0], Codes, Dots)},
+		{	append(InitialCodes, Codes0, AllCodes),
+			trailing_dots(AllCodes, Codes, Dots)
+		},
 		push_back(Dots),
 		{atom_codes(Label, Codes)}.
 	blank_node_label(_) -->
 		bad('invalid blank node label').
 
-	pn_prefix([Code| Codes]) -->
-		[Code],
+	pn_prefix(Codes) -->
+		native_character(Code, InitialCodes),
 		{pn_chars_base(Code)},
 		name_run(Codes0),
-		{trailing_dots(Codes0, Codes, Dots)},
+		{	trailing_dots(Codes0, RemainingCodes, Dots),
+			append(InitialCodes, RemainingCodes, Codes)
+		},
 		push_back(Dots).
 
 	pn_local(Codes) -->
@@ -425,9 +436,12 @@
 	pn_local([]) -->
 		[].
 
-	local_start, [Code] -->
-		[Code],
-		{pn_chars_u(Code); digit(Code); Code == 0':; Code == 0'%; Code == 0'\\}.
+	local_start -->
+		call(local_start_codes).
+
+	local_start_codes(Input, Input) :-
+		phrase(native_character(Code, _), Input, _),
+		(pn_chars_u(Code); digit(Code); Code == 0':; Code == 0'%; Code == 0'\\).
 
 	local_items([Item| Items]) -->
 		local_item(Item),
@@ -444,9 +458,13 @@
 		[0'\\, Code],
 		{memberchk(Code, [0'_, 0'~, 0'., 0'-, 0'!, 0'$, 0'&, 39, 0'(, 0'), 0'*, 0'+, 0',, 0';, 0'=, 0'/, 0'?, 0'#, 0'@, 0'%])},
 		!.
-	local_item(Code) -->
-		[Code],
+	local_item(Item) -->
+		native_character(Code, NativeCodes),
 		{pn_chars(Code); Code == 0'.; Code == 0':},
+		{	NativeCodes = [Code] ->
+			Item = Code
+		;	Item = native_codes(NativeCodes)
+		},
 		!.
 
 	leading_plain_dots([Item| Items0], [0'.| Dots], Items) :-
@@ -461,18 +479,54 @@
 			Codes = [0'%, High, Low| Remaining]
 		;	Item = escaped(Code) ->
 			Codes = [Code| Remaining]
+		;	Item = native_codes(NativeCodes) ->
+			append(NativeCodes, Remaining, Codes)
 		;	Codes = [Item| Remaining]
 		),
 		local_codes(Items, Remaining).
 
 	% a possibly empty sequence of PN_CHARS and full stop codes
-	name_run([Code| Codes]) -->
-		[Code],
+	name_run(Codes) -->
+		native_character(Code, NativeCodes),
 		{Code == 0'. ; pn_chars(Code)},
 		!,
-		name_run(Codes).
+		name_run(Remaining),
+		{append(NativeCodes, Remaining, Codes)}.
 	name_run([]) -->
 		[].
+
+	:- if(current_logtalk_flag(unicode, unsupported)).
+
+		native_character(Code, [Code]) -->
+			[Code],
+			{Code < 0x80},
+			!.
+		native_character(Code, [First| Continuations]) -->
+			[First],
+			{	First >= 0xC2, First =< 0xDF ->
+					Count = 1
+			;	First >= 0xE0, First =< 0xEF ->
+					Count = 2
+			;	First >= 0xF0, First =< 0xF4,
+					Count = 3
+			},
+			utf8_continuations(Count, Continuations),
+			{utf_8_character_set::bytes_to_codes([First| Continuations], [Code])}.
+
+		utf8_continuations(0, []) -->
+			!,
+			[].
+		utf8_continuations(Count, [Byte| Bytes]) -->
+			[Byte],
+			{NextCount is Count - 1},
+			utf8_continuations(NextCount, Bytes).
+
+	:- else.
+
+		native_character(Code, [Code]) -->
+			[Code].
+
+	:- endif.
 
 	% splits a trailing sequence of full stops from a name
 	trailing_dots(Codes0, Codes, Dots) :-

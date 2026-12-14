@@ -544,13 +544,15 @@ and triple terms are represented by the ground terms <code class="docutils liter
 <code class="docutils literal notranslate"><span class="pre">dir_lang_literal(Lexical,</span> <span class="pre">Tag,</span> <span class="pre">Direction)</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">triple_term(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code>, with all arguments (except
 the nested terms of triple terms and literal lexical forms) represented
-by atoms. The <code class="docutils literal notranslate"><span class="pre">rdf(Representation)</span></code> object selects the representation
-of every literal lexical form: <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>. Codes
-are Unicode scalar values. The <code class="docutils literal notranslate"><span class="pre">rdf</span></code> object is an alias for
-<code class="docutils literal notranslate"><span class="pre">rdf(atom)</span></code>. In particular, select <code class="docutils literal notranslate"><span class="pre">codes</span></code> when literal text must
-contain U+0000 on a backend that cannot represent it in atoms. The
-<code class="docutils literal notranslate"><span class="pre">rdf_text(Representation)</span></code> object converts between a selected
-representation and character codes. Triples are
+by atoms. On backends without Unicode support, IRI and blank-node label
+atoms use explicitly encoded UTF-8 octets; constructors decode these
+octets for lexical validation. The <code class="docutils literal notranslate"><span class="pre">rdf(Representation)</span></code> object
+selects the representation of every literal lexical form: <code class="docutils literal notranslate"><span class="pre">atom</span></code>,
+<code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>. Codes are Unicode scalar values. The <code class="docutils literal notranslate"><span class="pre">rdf</span></code>
+object is an alias for <code class="docutils literal notranslate"><span class="pre">rdf(atom)</span></code>. In particular, select <code class="docutils literal notranslate"><span class="pre">codes</span></code>
+when literal text must contain U+0000 on a backend that cannot represent
+it in atoms. The <code class="docutils literal notranslate"><span class="pre">rdf_text(Representation)</span></code> object converts between a
+selected representation and character codes. Triples are
 <code class="docutils literal notranslate"><span class="pre">t(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object)</span></code> terms and quads are
 <code class="docutils literal notranslate"><span class="pre">q(Subject,</span> <span class="pre">Predicate,</span> <span class="pre">Object,</span> <span class="pre">Graph)</span></code> terms.</p>
 </section>

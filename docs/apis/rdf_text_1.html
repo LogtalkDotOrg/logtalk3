@@ -563,9 +563,9 @@
 <ul>
 <li><p><a class="reference internal" href="#valid-1" id="id2"><code class="docutils literal notranslate"><span class="pre">valid/1</span></code></a></p></li>
 <li><p><a class="reference internal" href="#check-representation-0" id="id3"><code class="docutils literal notranslate"><span class="pre">check_representation/0</span></code></a></p></li>
-<li><p><a class="reference internal" href="#codes-2" id="id4"><code class="docutils literal notranslate"><span class="pre">codes/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#to-codes-2" id="id4"><code class="docutils literal notranslate"><span class="pre">to_codes/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#from-codes-2" id="id5"><code class="docutils literal notranslate"><span class="pre">from_codes/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#native-codes-2" id="id6"><code class="docutils literal notranslate"><span class="pre">native_codes/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#to-native-codes-2" id="id6"><code class="docutils literal notranslate"><span class="pre">to_native_codes/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#from-native-codes-2" id="id7"><code class="docutils literal notranslate"><span class="pre">from_native_codes/2</span></code></a></p></li>
 </ul>
 </li>
@@ -595,6 +595,19 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">valid(&#64;term)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is neither a variable nor <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(text_representation,Representation)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="check-representation-0">
@@ -612,10 +625,23 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">check_representation</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is neither a variable nor <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(text_representation,Representation)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
-<section id="codes-2">
-<span id="rdf-text-1-codes-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">codes/2</span></code></a><a class="headerlink" href="#codes-2" title="Link to this heading"></a></h3>
+<section id="to-codes-2">
+<span id="rdf-text-1-to-codes-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">to_codes/2</span></code></a><a class="headerlink" href="#to-codes-2" title="Link to this heading"></a></h3>
 <p>Converts text to character codes.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -626,11 +652,24 @@
 <div class="line-block">
 <div class="line"><strong>Template:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">codes(Text,Codes)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">to_codes(Text,Codes)</span></code></div>
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">codes(+nonvar,-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">to_codes(+nonvar,-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is neither a variable nor <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(text_representation,Representation)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -651,13 +690,30 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">from_codes(+list(integer),-nonvar)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">from_codes(+list(integer),-text)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is neither a variable nor <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(text_representation,Representation)</span></code></div>
+</div>
+<div class="line">A code cannot be represented as an atom or character by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
 </section>
-<section id="native-codes-2">
-<span id="rdf-text-1-native-codes-2"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">native_codes/2</span></code></a><a class="headerlink" href="#native-codes-2" title="Link to this heading"></a></h3>
+<section id="to-native-codes-2">
+<span id="rdf-text-1-to-native-codes-2"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">to_native_codes/2</span></code></a><a class="headerlink" href="#to-native-codes-2" title="Link to this heading"></a></h3>
 <p>Converts text to codes used by RDF syntax streams.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -668,11 +724,24 @@
 <div class="line-block">
 <div class="line"><strong>Template:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">native_codes(Text,Codes)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">to_native_codes(Text,Codes)</span></code></div>
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">native_codes(+nonvar,-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">to_native_codes(+nonvar,-list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is neither a variable nor <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(text_representation,Representation)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -694,6 +763,31 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">from_native_codes(+list(integer),-nonvar)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is a variable, or a UTF-8 input octet is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Representation</span></code> parameter is neither a variable nor <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(text_representation,Representation)</span></code></div>
+</div>
+<div class="line">A UTF-8 input octet is not an evaluable arithmetic expression:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(evaluable,Culprit)</span></code></div>
+</div>
+<div class="line">A UTF-8 input octet used in a bitwise operation is not an integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(integer,Culprit)</span></code></div>
+</div>
+<div class="line">A code cannot be represented as an atom or character by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
+</div>
 </div>
 </div>
 </section>

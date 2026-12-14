@@ -57,6 +57,12 @@ True when the argument is valid text in the selected representation.
 | **Mode and number of proofs:**
 |    ``valid(@term)`` - ``zero_or_one_or_error``
 
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+
 
 ------------
 
@@ -74,14 +80,20 @@ Checks the selected text representation.
 | **Mode and number of proofs:**
 |    ``check_representation`` - ``one_or_error``
 
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+
 
 ------------
 
-.. index:: codes/2
-.. _rdf_text/1::codes/2:
+.. index:: to_codes/2
+.. _rdf_text/1::to_codes/2:
 
-``codes/2``
-^^^^^^^^^^^
+``to_codes/2``
+^^^^^^^^^^^^^^
 
 Converts text to character codes.
 
@@ -89,9 +101,15 @@ Converts text to character codes.
 |    ``static``
 
 | **Template:**
-|    ``codes(Text,Codes)``
+|    ``to_codes(Text,Codes)``
 | **Mode and number of proofs:**
-|    ``codes(+nonvar,-list(integer))`` - ``zero_or_one_or_error``
+|    ``to_codes(+nonvar,-list(integer))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
 
 
 ------------
@@ -110,16 +128,24 @@ Converts character codes to the selected representation.
 | **Template:**
 |    ``from_codes(Codes,Text)``
 | **Mode and number of proofs:**
-|    ``from_codes(+list(integer),-nonvar)`` - ``zero_or_one_or_error``
+|    ``from_codes(+list(integer),-text)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
 
 
 ------------
 
-.. index:: native_codes/2
-.. _rdf_text/1::native_codes/2:
+.. index:: to_native_codes/2
+.. _rdf_text/1::to_native_codes/2:
 
-``native_codes/2``
-^^^^^^^^^^^^^^^^^^
+``to_native_codes/2``
+^^^^^^^^^^^^^^^^^^^^^
 
 Converts text to codes used by RDF syntax streams.
 
@@ -127,9 +153,15 @@ Converts text to codes used by RDF syntax streams.
 |    ``static``
 
 | **Template:**
-|    ``native_codes(Text,Codes)``
+|    ``to_native_codes(Text,Codes)``
 | **Mode and number of proofs:**
-|    ``native_codes(+nonvar,-list(integer))`` - ``zero_or_one_or_error``
+|    ``to_native_codes(+nonvar,-list(integer))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
 
 
 ------------
@@ -149,6 +181,18 @@ Converts codes from an RDF syntax stream to text.
 |    ``from_native_codes(Codes,Text)``
 | **Mode and number of proofs:**
 |    ``from_native_codes(+list(integer),-nonvar)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable, or a UTF-8 input octet is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A UTF-8 input octet is not an evaluable arithmetic expression:
+|        ``type_error(evaluable,Culprit)``
+|    A UTF-8 input octet used in a bitwise operation is not an integer:
+|        ``type_error(integer,Culprit)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
 
 
 ------------

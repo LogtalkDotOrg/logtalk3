@@ -332,7 +332,7 @@
 
 	nt_literal(Lexical) -->
 		[0'"],
-		{rdf_text(_Representation_)::native_codes(Lexical, Codes)},
+		{rdf_text(_Representation_)::to_native_codes(Lexical, Codes)},
 		literal_codes(Codes),
 		[0'"].
 

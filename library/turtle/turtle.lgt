@@ -274,7 +274,7 @@
 
 	% strings with line breaks are written as long strings in pretty mode
 	string_form(Lexical, context(_, _, Pretty)) -->
-		(	{Pretty == true, rdf_text(_Representation_)::native_codes(Lexical, Codes), memberchk(10, Codes)} ->
+		(	{Pretty == true, rdf_text(_Representation_)::to_native_codes(Lexical, Codes), memberchk(10, Codes)} ->
 			[0'", 0'", 0'"],
 			long_codes(Codes),
 			[0'", 0'", 0'"]

@@ -14,8 +14,8 @@ Grammar of the RDF/XML parser (RDF 1.1 and RDF 1.2). The importing object must a
 |    ``logtalk_load(rdf_xml(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-07
+| **Version:** 1:0:1
+| **Date:** 2026-12-14
 
 | **Compilation flags:**
 |    ``static``
@@ -23,7 +23,6 @@ Grammar of the RDF/XML parser (RDF 1.1 and RDF 1.2). The importing object must a
 
 | **Uses:**
 |    :ref:`avltree <avltree/0>`
-|    :ref:`iri(Representation) <iri/1>`
 |    :ref:`list <list/0>`
 |    :ref:`rdf_lexical <rdf_lexical/0>`
 |    :ref:`rdf_xml_c14n <rdf_xml_c14n/0>`

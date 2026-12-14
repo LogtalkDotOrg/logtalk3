@@ -67,10 +67,12 @@ The parametric syntax objects select literal lexical forms using
 ``turtle(codes)``. Their non-parametric counterparts use atoms. Use the
 same literal representation in a parser, graph or store, and serializer.
 On backends without Unicode support, UTF-8 conversion is performed
-explicitly for syntax character codes. For ``codes(Codes)`` document
-sources and sinks on a backend without Unicode support, the syntax code
-lists contain UTF-8 octets; literal lexical forms selected by
-``Representation = codes`` contain Unicode scalar values. These are
+explicitly for syntax character codes. Prefixed names and blank-node
+labels are classified as Unicode code points and retained as UTF-8
+octets in their resulting atoms on those backends. For ``codes(Codes)``
+document sources and sinks on a backend without Unicode support, the
+syntax code lists contain UTF-8 octets; literal lexical forms selected
+by ``Representation = codes`` contain Unicode scalar values. These are
 separate representations.
 
 On GNU Prolog, use a binary stream for a ``stream(Stream)`` source that

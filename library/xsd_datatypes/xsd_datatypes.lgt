@@ -22,9 +22,9 @@
 :- object(xsd_datatypes(_Representation_)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-12,
+		date is 2026-12-14,
 		comment is 'XML Schema Definition Language (XSD) 1.1 Part 2 datatypes commonly used with RDF, including lexical and value mappings, comparison, numeric promotion, decimal arithmetic, and dateTime timezone adjustment.',
 		parameters is [
 			'Representation' - 'Lexical forms representation. Valid values are ``atom``, ``codes``, and ``chars``. The representation does not affect the datatype names (always atoms) nor the values (except for string-based datatypes, whose values are text using the same representation).'
@@ -901,13 +901,34 @@
 	decimal_division_digits(0, _, Quotient, Remainder, Scale, Quotient, Remainder, Scale) :-
 		!.
 	decimal_division_digits(Count, Denominator, Quotient0, Remainder0, Scale0, Quotient, Remainder, Scale) :-
-		Dividend is Remainder0 * 10,
-		Digit is Dividend // Denominator,
-		NextRemainder is Dividend mod Denominator,
+		decimal_division_digit(Remainder0, Denominator, Digit, NextRemainder),
 		NextQuotient is Quotient0 * 10 + Digit,
 		NextCount is Count - 1,
 		NextScale is Scale0 + 1,
 		decimal_division_digits(NextCount, Denominator, NextQuotient, NextRemainder, NextScale, Quotient, Remainder, Scale).
+
+	decimal_division_digit(Remainder, Denominator, Digit, NextRemainder) :-
+		(	current_prolog_flag(bounded, true),
+			current_prolog_flag(max_integer, Maximum),
+			Remainder > Maximum // 10 ->
+			Complement is Denominator - Remainder,
+			decimal_division_digit(10, Remainder, Complement, 0, 0, Digit, NextRemainder)
+		;	Dividend is Remainder * 10,
+			Digit is Dividend // Denominator,
+			NextRemainder is Dividend mod Denominator
+		).
+
+	decimal_division_digit(0, _, _, Digit, Remainder, Digit, Remainder) :-
+		!.
+	decimal_division_digit(Count, Increment, Complement, Digit0, Remainder0, Digit, Remainder) :-
+		(	Remainder0 >= Complement ->
+			NextRemainder is Remainder0 - Complement,
+			NextDigit is Digit0 + 1
+		;	NextRemainder is Remainder0 + Increment,
+			NextDigit = Digit0
+		),
+		NextCount is Count - 1,
+		decimal_division_digit(NextCount, Increment, Complement, NextDigit, NextRemainder, Digit, Remainder).
 
 	decimal_operands(decimal(Unscaled1, Scale1), decimal(Unscaled2, Scale2), Scaled1, Scaled2, Scale) :-
 		valid_decimal_components(Unscaled1, Scale1),
@@ -1178,21 +1199,49 @@
 	integer_bounds(nonPositiveInteger, none, 0).
 	integer_bounds(negativeInteger, none, -1).
 	integer_bounds(long, Minimum, Maximum) :-
-		Minimum is -(2^63),
-		Maximum is 2^63 - 1.
+		signed_integer_bounds(63, Minimum, Maximum).
 	integer_bounds(int, Minimum, Maximum) :-
-		Minimum is -(2^31),
-		Maximum is 2^31 - 1.
+		signed_integer_bounds(31, Minimum, Maximum).
 	integer_bounds(short, -32768, 32767).
 	integer_bounds(byte, -128, 127).
 	integer_bounds(nonNegativeInteger, 0, none).
 	integer_bounds(unsignedLong, 0, Maximum) :-
-		Maximum is 2^64 - 1.
+		unsigned_integer_maximum(64, Maximum).
 	integer_bounds(unsignedInt, 0, Maximum) :-
-		Maximum is 2^32 - 1.
+		unsigned_integer_maximum(32, Maximum).
 	integer_bounds(unsignedShort, 0, 65535).
 	integer_bounds(unsignedByte, 0, 255).
 	integer_bounds(positiveInteger, 1, none).
+
+	signed_integer_bounds(Bits, Minimum, Maximum) :-
+		(	current_prolog_flag(bounded, true),
+			current_prolog_flag(max_integer, NativeMaximum),
+			\+ representable_power_of_two(Bits, NativeMaximum, _) ->
+			current_prolog_flag(min_integer, Minimum),
+			Maximum = NativeMaximum
+		;	Power is 2^Bits,
+			Minimum is -Power,
+			Maximum is Power - 1
+		).
+
+	unsigned_integer_maximum(Bits, Maximum) :-
+		(	current_prolog_flag(bounded, true),
+			current_prolog_flag(max_integer, NativeMaximum),
+			\+ representable_power_of_two(Bits, NativeMaximum, _) ->
+			Maximum = NativeMaximum
+		;	Maximum is 2^Bits - 1
+		).
+
+	representable_power_of_two(Bits, Maximum, Power) :-
+		representable_power_of_two(Bits, Maximum, 1, Power).
+
+	representable_power_of_two(0, _, Power, Power) :-
+		!.
+	representable_power_of_two(Bits, Maximum, Accumulator, Power) :-
+		Accumulator =< Maximum // 2,
+		NextAccumulator is Accumulator * 2,
+		NextBits is Bits - 1,
+		representable_power_of_two(NextBits, Maximum, NextAccumulator, Power).
 
 	within_bounds(Minimum, Maximum, Value) :-
 		(	Minimum == none ->

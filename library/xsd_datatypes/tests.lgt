@@ -267,6 +267,12 @@
 	test(xsd_datatypes_decimal_divide_4_06, false) :-
 		xsd::decimal_divide(decimal(1, -1), decimal(1, 0), 2, _).
 
+	test(xsd_datatypes_decimal_divide_large_remainder, deterministic(Result == decimal(1, 0)), [condition(current_prolog_flag(bounded, true))]) :-
+		current_prolog_flag(max_integer, Maximum),
+		Denominator is Maximum // 2,
+		Numerator is Denominator - 1,
+		xsd::decimal_divide(decimal(Numerator, 0), decimal(Denominator, 0), 2, Result).
+
 	test(xsd_datatypes_decimal_divide_terminating_precision, deterministic(Result == decimal(5, 1))) :-
 		xsd::decimal_divide(decimal(1, 0), decimal(2, 0), 50, Result).
 
@@ -463,6 +469,12 @@
 		xsd::lexical(boolean, yes, _).
 
 	% integers
+
+	test(xsd_datatypes_integer_wide_subtypes_small_values, deterministic) :-
+		xsd::value(long, "1", 1),
+		xsd::value(int, "1", 1),
+		xsd::value(unsignedLong, "1", 1),
+		xsd::value(unsignedInt, "1", 1).
 
 	test(xsd_datatypes_integer_6_01, deterministic(Value == 7)) :-
 		xsd::value(integer, "+007", Value).

@@ -462,7 +462,7 @@
 
 	lexical_form(Lexical) -->
 		[0'"],
-		{rdf_text(_Representation_)::native_codes(Lexical, Codes)},
+		{rdf_text(_Representation_)::to_native_codes(Lexical, Codes)},
 		lexical_codes_text(Codes),
 		[0'"].
 

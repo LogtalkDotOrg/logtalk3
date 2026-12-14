@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
+		date is 2026-12-13,
 		comment is 'Unit tests for the "rdf" library.'
 	]).
 
@@ -123,11 +123,32 @@
 	test(rdf_literal_text_rejects_non_scalar, fail) :-
 		rdf_text(codes)::from_codes([0xD800], _).
 
+	test(rdf_text_chars_from_empty_codes, deterministic(Chars == [])) :-
+		rdf_text(chars)::from_codes([], Chars).
+
+	test(rdf_text_chars_from_codes, deterministic(Chars == [a, b])) :-
+		rdf_text(chars)::from_codes([0'a, 0'b], Chars).
+
 	test(rdf_new_iri_2_01, deterministic(Term == iri('http://example.org/a'))) :-
 		rdf::new_iri('http://example.org/a', Term).
 
 	test(rdf_new_iri_2_02, deterministic(Term == iri('urn:isbn:0451450523'))) :-
 		rdf::new_iri('urn:isbn:0451450523', Term).
+
+	test(rdf_unicode_iri_and_datatype, deterministic) :-
+		Codes = [0'h, 0't, 0't, 0'p, 0':, 0'/, 0'/, 0'e, 0'/, 0x1F47E],
+		rdf_text(codes)::to_native_codes(Codes, NativeCodes),
+		atom_codes(IRI, NativeCodes),
+		rdf::new_iri(IRI, Term),
+		rdf::valid_term(Term),
+		rdf::new_literal(value, IRI, Literal),
+		rdf::valid_term(Literal).
+
+	test(rdf_unicode_blank_node_label, deterministic) :-
+		rdf_text(codes)::to_native_codes([0x72D0], NativeCodes),
+		atom_codes(Label, NativeCodes),
+		rdf::new_bnode(Label, Term),
+		rdf::valid_term(Term).
 
 	test(rdf_new_iri_2_03, error(instantiation_error)) :-
 		rdf::new_iri(_, _).

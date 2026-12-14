@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-14,
 		comment is 'Unit tests for the "turtle" library.'
 	]).
 
@@ -46,7 +46,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, member/2
+		append/3, length/2, member/2
 	]).
 
 	:- uses(integer, [
@@ -72,6 +72,41 @@
 
 	test(turtle_parse_2_04, deterministic) :-
 		parses_to('@prefix : <http://e/> .\n:s :p :o .', [t(e(s), e(p), e(o))]).
+
+	test(turtle_parse_unicode_prefixed_names_and_blank_node, deterministic) :-
+		^^file_path('test_files/unicode-names.ttl', Path),
+		turtle(codes)::parse(file(Path), [t(iri(Subject), iri(Predicate), bnode(Label))], [bnode_labels(keep)]),
+		atom_codes(Subject, NativeSubjectCodes),
+		atom_codes(Predicate, NativePredicateCodes),
+		atom_codes(Label, NativeLabelCodes),
+		rdf_text(codes)::from_native_codes(NativeSubjectCodes, SubjectCodes),
+		rdf_text(codes)::from_native_codes(NativePredicateCodes, PredicateCodes),
+		rdf_text(codes)::from_native_codes(NativeLabelCodes, LabelCodes),
+		SubjectCodes == [0'h, 0't, 0't, 0'p, 0':, 0'/, 0'/, 0'e, 0'/, 0xE9],
+		PredicateCodes == [0'h, 0't, 0't, 0'p, 0':, 0'/, 0'/, 0'e, 0'/, 0x732B],
+		LabelCodes == [0x72D0].
+
+	test(turtle_parse_relative_iri_with_unicode_base, deterministic) :-
+		BaseCodes = [0'h, 0't, 0't, 0'p, 0':, 0'/, 0'/, 0'e, 0'/, 0x732B, 0'/],
+		rdf_text(codes)::to_native_codes(BaseCodes, NativeBaseCodes),
+		atom_codes(Base, NativeBaseCodes),
+		atom_codes('<s> <p> <o> .', Document),
+		turtle(codes)::parse(codes(Document), [t(iri(Subject), _, _)], [base(Base)]),
+		atom_codes(Subject, NativeSubjectCodes),
+		rdf_text(codes)::from_native_codes(NativeSubjectCodes, SubjectCodes),
+		append(BaseCodes, [0's], SubjectCodes).
+
+	test(turtle_unicode_error_column, true(UnicodeColumn == AsciiColumn)) :-
+		atom_codes('<http://e/s> <http://e/p> "', Prefix),
+		atom_codes('" ? .', Suffix),
+		append(Prefix, [0xE9| Suffix], UnicodeDocument),
+		append(Prefix, [0'x| Suffix], AsciiDocument),
+		rdf_text(codes)::to_native_codes(UnicodeDocument, NativeUnicodeDocument),
+		rdf_text(codes)::to_native_codes(AsciiDocument, NativeAsciiDocument),
+		catch(turtle(codes)::parse(codes(NativeUnicodeDocument), _), error(syntax_error(rdf(_, UnicodeColumn, _)), _), true),
+		catch(turtle(codes)::parse(codes(NativeAsciiDocument), _), error(syntax_error(rdf(_, AsciiColumn, _)), _), true),
+		integer(UnicodeColumn),
+		integer(AsciiColumn).
 
 	test(turtle_parse_2_05, deterministic) :-
 		parses_to('PREFIX : <http://e/>\n:s :p :o .', [t(e(s), e(p), e(o))]).

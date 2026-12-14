@@ -26,9 +26,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-12,
+		date is 2026-12-14,
 		comment is 'Unit tests for the "xsd_datatypes" library using an atom representation.'
 	]).
 

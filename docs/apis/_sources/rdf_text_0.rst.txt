@@ -28,7 +28,7 @@ RDF literal text using atoms.
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`rdf_text/1::check_representation/0`  :ref:`rdf_text/1::codes/2`  :ref:`rdf_text/1::from_codes/2`  :ref:`rdf_text/1::from_native_codes/2`  :ref:`rdf_text/1::native_codes/2`  :ref:`rdf_text/1::valid/1`  
+|     :ref:`rdf_text/1::check_representation/0`  :ref:`rdf_text/1::from_codes/2`  :ref:`rdf_text/1::from_native_codes/2`  :ref:`rdf_text/1::to_codes/2`  :ref:`rdf_text/1::to_native_codes/2`  :ref:`rdf_text/1::valid/1`  
 
 .. contents::
    :local:

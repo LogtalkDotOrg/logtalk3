@@ -8,14 +8,14 @@
 ``rdf_lexical``
 ===============
 
-Lexical grammar rules shared by the RDF and SPARQL parsers. The rules process lists of Unicode code points and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the list of code points where the error was found, which is converted by the ``rdf_parser_common`` category into a syntax error with line and column.
+Lexical grammar rules shared by the RDF and SPARQL parsers. The rules process Unicode code points, or UTF-8 octets on backends without Unicode support, and throw ``rdf_syntax_error(Message, Rest)`` exceptions, where ``Rest`` is the remaining input. The ``rdf_parser_common`` category converts these exceptions into syntax errors with line and column.
 
 | **Availability:** 
 |    ``logtalk_load(rdf_syntax(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-13
+| **Version:** 1:2:0
+| **Date:** 2026-12-14
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -352,6 +352,25 @@ True iff the code point matches the ``PN_CHARS_BASE`` production of the Turtle g
 |    ``pn_chars_base(Code)``
 | **Mode and number of proofs:**
 |    ``pn_chars_base(+integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: native_character//2
+.. _rdf_lexical/0::native_character//2:
+
+``native_character//2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Consumes one character from the input, returning its Unicode code point and the list of consumed input codes. On backends without Unicode support, the input codes are UTF-8 octets; otherwise, the list contains the code point.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``native_character(Code,NativeCodes)``
+| **Mode and number of proofs:**
+|    ``native_character(-integer,-list(integer))`` - ``zero_or_one``
 
 
 ------------

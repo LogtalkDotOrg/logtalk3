@@ -22,9 +22,9 @@
 :- category(rdf_xml_grammar).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-14,
 		comment is 'Grammar of the RDF/XML parser (RDF 1.1 and RDF 1.2). The importing object must also import the ``rdf_parser_common`` category. The XML document is read into a tree by the ``rdf_xml_reader`` object and the tree is translated into triples following the productions of the RDF/XML grammar.',
 		remarks is [
 			'Parser state' - 'The state ``st(BNodes, Out, Ids)`` is threaded through the grammar rules, where ``BNodes`` is the blank node scope state, ``Out`` is the output state, and ``Ids`` is the set of the ``rdf:ID`` identifiers (as IRIs) used by the document. The context ``ctx(Base, Language, Direction, Version, Fixed)`` is computed for each element where ``Version`` is ``none`` when the version is not announced by the document, ``Fixed`` is true when the version is selected by the ``version/1`` option, and ``Language`` and ``Direction`` are ``none`` when not in scope.',
@@ -458,14 +458,14 @@
 	resolve_iri(Reference, config(_, _, _, _, ValidateIRIs, _), Base, Rest, Term) :-
 		(	ValidateIRIs == false ->
 			(	Base \== none,
-				catch(iri(atom)::resolve(Base, Reference, Resolved), _, fail) ->
+				catch(::native_iri_resolve(Base, Reference, Resolved), _, fail) ->
 				Term = iri(Resolved)
 			;	Term = iri(Reference)
 			)
-		;	iri(atom)::valid(Reference) ->
+		;	::native_iri_valid(Reference) ->
 			Term = iri(Reference)
 		;	Base \== none,
-			catch(iri(atom)::resolve(Base, Reference, Resolved), _, fail) ->
+			catch(::native_iri_resolve(Base, Reference, Resolved), _, fail) ->
 			Term = iri(Resolved)
 		;	throw(rdf_syntax_error('invalid IRI', Rest))
 		).

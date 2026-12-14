@@ -22,9 +22,9 @@
 :- category(turtle_grammar).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-12-12,
+		date is 2026-12-14,
 		comment is 'Document grammar of the Turtle parser (RDF 1.1 and RDF 1.2). The importing object must also import the ``rdf_parser_common`` category. The parser is a deterministic recursive descent parser over the list of code points of the document with one or two code points of lookahead. The grammar productions that are specific to RDF 1.2 (version directives, triple terms, reifying triples, annotations, and directional language-tagged strings) are checked against the effective version.',
 		remarks is [
 			'Parser state' - 'The state ``s(Version, Base, Prefixes, BNodes, Out)`` is threaded through the grammar rules, where ``Version`` is the effective version (see the ``version/1`` option), ``Base`` is the current base IRI (or ``none``), ``Prefixes`` is a dictionary mapping prefixes to namespace IRIs, ``BNodes`` is the blank node scope state, and ``Out`` is the output state.',
@@ -322,14 +322,14 @@
 	resolve_iri(Reference, config(_, _, _, _, ValidateIRIs, _), Base, Term, Rest, Rest) :-
 		(	ValidateIRIs == false ->
 			(	Base \== none,
-				catch(iri(atom)::resolve(Base, Reference, Resolved), _, fail) ->
+				catch(::native_iri_resolve(Base, Reference, Resolved), _, fail) ->
 				Term = iri(Resolved)
 			;	Term = iri(Reference)
 			)
-		;	iri(atom)::valid(Reference) ->
+		;	::native_iri_valid(Reference) ->
 			Term = iri(Reference)
 		;	Base \== none,
-			iri(atom)::resolve(Base, Reference, Resolved) ->
+			::native_iri_resolve(Base, Reference, Resolved) ->
 			Term = iri(Resolved)
 		;	throw(rdf_syntax_error('invalid IRI', Rest))
 		).
@@ -362,7 +362,7 @@
 		;	throw(rdf_syntax_error('undefined prefix', Rest))
 		).
 
-	% prefixed names: the prefix is an atom and the local name a list of code points (with the escapes resolved)
+	% prefixed names: the prefix is an atom and the local name uses native document codes (with escapes resolved)
 	prefixed_name(Prefix, Local) -->
 		(	pn_prefix(Codes) ->
 			{atom_codes(Prefix, Codes)}

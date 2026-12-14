@@ -23,9 +23,9 @@
 	extends(options)).
 
 	:- info([
-		version is 2:0:0,
+		version is 2:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-13,
 		comment is 'Default and valid options of the RDF syntax parsers and serializers (see the ``rdf_parser_protocol`` and ``rdf_serializer_protocol`` protocols) using the ``options`` library. The parser and serializer categories extend this category, which means that the objects that implement a syntax provide the ``options`` library predicates.',
 		remarks is [
 			'Options' - 'The parser options are ``version/1``, ``base/1``, ``bnode_prefix/1``, ``bnode_labels/1``, ``validate_iris/1``, and ``validate_datatypes/1``. The serializer options are ``order/1``, ``version/1``, ``base/1``, ``prefixes/1``, ``pretty/1``, and ``directive_style/1``. All the options are valid for both parsers and serializers: the options that do not apply are ignored, with the exception of the ``version/1`` option value ``''1.2-basic''``, which is rejected by the serializers.'
@@ -55,7 +55,7 @@
 		memberchk(Version, [auto, '1.1', '1.2', '1.2-basic']).
 	valid_option(base(Base)) :-
 		atom(Base),
-		iri(atom)::valid(Base).
+		catch(rdf::new_iri(Base, _), _, fail).
 	valid_option(bnode_prefix(Prefix)) :-
 		atom(Prefix),
 		atomic_list_concat([Prefix, '1'], Label),

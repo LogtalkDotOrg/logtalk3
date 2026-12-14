@@ -542,10 +542,12 @@ and <code class="docutils literal notranslate"><span class="pre">rdf</span></cod
 <code class="docutils literal notranslate"><span class="pre">turtle(codes)</span></code>. Their non-parametric counterparts use atoms. Use the
 same literal representation in a parser, graph or store, and serializer.
 On backends without Unicode support, UTF-8 conversion is performed
-explicitly for syntax character codes. For <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code> document
-sources and sinks on a backend without Unicode support, the syntax code
-lists contain UTF-8 octets; literal lexical forms selected by
-<code class="docutils literal notranslate"><span class="pre">Representation</span> <span class="pre">=</span> <span class="pre">codes</span></code> contain Unicode scalar values. These are
+explicitly for syntax character codes. Prefixed names and blank-node
+labels are classified as Unicode code points and retained as UTF-8
+octets in their resulting atoms on those backends. For <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>
+document sources and sinks on a backend without Unicode support, the
+syntax code lists contain UTF-8 octets; literal lexical forms selected
+by <code class="docutils literal notranslate"><span class="pre">Representation</span> <span class="pre">=</span> <span class="pre">codes</span></code> contain Unicode scalar values. These are
 separate representations.</p>
 <p>On GNU Prolog, use a binary stream for a <code class="docutils literal notranslate"><span class="pre">stream(Stream)</span></code> source that
 may contain raw U+0000. Files are opened appropriately by the parsers.

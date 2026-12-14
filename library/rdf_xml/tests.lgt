@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-14,
 		comment is 'Unit tests for the "rdf_xml" library.'
 	]).
 
@@ -58,6 +58,12 @@
 
 	test(rdf_xml_invalid_utf8, error(syntax_error(rdf(_, _, _))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
 		rdf_xml(codes)::parse(codes([0xFF]), _).
+
+	test(unicode_iri_character_reference, true(Codes == [0'h, 0't, 0't, 0'p, 0':, 0'/, 0'/, 0'e, 0'/, 0x1F47E])) :-
+		rdf_xml(codes)::parse(atom('<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:e="http://e/"><rdf:Description rdf:about="http://e/&#x1F47E;"><e:p>value</e:p></rdf:Description></rdf:RDF>'),
+			[t(iri(IRI), _, _)]),
+		atom_codes(IRI, NativeCodes),
+		rdf_text(codes)::from_native_codes(NativeCodes, Codes).
 
 	test(codes_literal_character_reference, true(Lexical == [0xE9])) :-
 		rdf_xml(codes)::parse(atom('<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:e="http://e/"><rdf:Description rdf:about="http://e/s"><e:p>&#xE9;</e:p></rdf:Description></rdf:RDF>'),

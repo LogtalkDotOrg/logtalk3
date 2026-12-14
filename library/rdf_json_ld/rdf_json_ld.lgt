@@ -556,7 +556,7 @@
 		rdf_text(_Representation_)::from_codes(Codes, Text).
 	represent_lexical(chars(Chars), Text) :-
 		!,
-		rdf_text(chars)::codes(Chars, Codes),
+		rdf_text(chars)::to_codes(Chars, Codes),
 		rdf_text(_Representation_)::from_codes(Codes, Text).
 	represent_lexical(Text, Text) :-
 		rdf_text(_Representation_)::valid(Text),
@@ -865,11 +865,11 @@
 			json_lexical_value(Lexical, JSONText),
 			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, JSONText, Language0, Direction0, Value, Language, Direction)
 		;	Property == LanguageProperty ->
-			rdf_text(_Representation_)::codes(Lexical, LanguageCodes),
+			rdf_text(_Representation_)::to_codes(Lexical, LanguageCodes),
 			atom_codes(LanguageText, LanguageCodes),
 			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, Value0, LanguageText, Direction0, Value, Language, Direction)
 		;	Property == DirectionProperty,
-			rdf_text(_Representation_)::codes(Lexical, DirectionCodes),
+			rdf_text(_Representation_)::to_codes(Lexical, DirectionCodes),
 			atom_codes(DirectionText, DirectionCodes),
 			compound_properties(Properties, ValueProperty, LanguageProperty, DirectionProperty, Value0, Language0, DirectionText, Value, Language, Direction)
 		).
@@ -978,7 +978,7 @@
 		rdf_iri(string, String),
 		json_lexical_value(Lexical, JSONText),
 		(	Datatype == JSON ->
-			rdf_text(_Representation_)::codes(Lexical, JSONCodes),
+			rdf_text(_Representation_)::to_codes(Lexical, JSONCodes),
 			json_ld_parse(codes(JSONCodes), JSONValue),
 			pairs_object(['@value'-JSONValue, '@type'-'@json'], Value)
 		;	Native == true,
@@ -1029,7 +1029,7 @@
 		(	Datatype == String ->
 			json_lexical_value(Lexical, Value)
 		;	Datatype == Boolean ->
-			(	rdf_text(_Representation_)::codes(Lexical, BooleanCodes),
+			(	rdf_text(_Representation_)::to_codes(Lexical, BooleanCodes),
 				atom_codes(BooleanText, BooleanCodes),
 				boolean_lexical(BooleanText, Value) ->
 				true

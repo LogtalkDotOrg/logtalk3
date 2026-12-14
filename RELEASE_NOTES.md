@@ -46,8 +46,10 @@ dataset, store, syntax, isomorphism, and canonicalization implementations.
 Literal lexical forms can use atoms, character lists, or Unicode scalar code
 lists; the existing non-parametric interfaces continue to use atoms. Explicit
 UTF-8 conversion supports code-list literals containing U+0000 on backends
-without Unicode support. Also added representation-aware RDF types and
-generators and tests for the supported representations.
+without Unicode support. Added a `rdf_text` object for literal text validation
+and conversion between representations and native document codes. Also added
+representation-aware RDF types and generators and tests for the supported
+representations.
 
 * IMPROVED: The `rdf_store` library dynamic storage to maintain per-key
 cardinality counts and select the most selective available index for
@@ -58,13 +60,16 @@ literals represented using codes(Codes).
 names and support for the updated RDF literal text representation. Fixed
 Unicode escape handling on GNU Prolog and ECLiPSe and added GNU Prolog
 binary file and stream handling for raw U+0000, including UTF-8 byte-order
-marks.
+marks. Prefixed names and blank-node labels are now classified as Unicode
+code points on backends without Unicode support, and IRI validation,
+resolution, and syntax error columns handle UTF-8 document codes.
 
 * IMPROVED: The `rdf_xml` library on backends without Unicode support,
 explicitly decoding UTF-8 input and converting XML names and attribute values
 between Unicode codes and UTF-8 octets. Also reporting malformed UTF-8 as a
 syntax error and preserving accurate error positions. Also added tests for
-character references, supplementary characters, and malformed input.
+character references, supplementary characters, and malformed input. Fixed
+validation and resolution of Unicode IRIs on backends without Unicode support.
 
 * IMPROVED: The `n_triples` library tests for Unicode escapes and literal
 text containing U+0000, including parsing from files, code lists, and GNU
@@ -74,7 +79,9 @@ serializer use the updated shared RDF syntax support.
 * IMPROVED: The `turtle` library to use the shared prefixed-name grammar and
 support serialization of the updated literal text representation. Added
 tests for U+0000 in files and GNU Prolog binary streams, UTF-8 byte-order
-marks, and serialization round trips.
+marks, and serialization round trips. Fixed Unicode prefixed names, blank-node
+labels, and relative IRIs on backends without Unicode support, with tests for
+these cases and syntax error columns.
 
 * IMPROVED: The `json_ld` library to preserve code-list string values that
 cannot be represented as atoms during JSON-LD processing, and to decode UTF-8
@@ -100,6 +107,10 @@ comparison, and expanded the tests for numeric and temporal operations.
 
 * FIXED: The `http_core` library to treat `application/n-triples` and
 `application/rdf+xml` message bodies as text when parsing HTTP messages.
+
+* FIXED: The `rdf` library to decode UTF-8 atom contents before validating
+IRIs, datatype IRIs, and blank-node labels on backends without Unicode
+support. 
 
 
 3.104.0 - December 9, 2026

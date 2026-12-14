@@ -270,7 +270,7 @@
 			true
 		;	atom(Text) ->
 			Key = Text
-		;	rdf_text(_Representation_)::codes(Text, Codes),
+		;	rdf_text(_Representation_)::to_codes(Text, Codes),
 			literal_hash(Codes, 5381, Hash),
 			number_codes(Hash, HashCodes),
 			atom_codes(HashAtom, HashCodes),

@@ -492,7 +492,6 @@
 <li><a class="reference internal" href="#coarse-2"><code class="docutils literal notranslate"><span class="pre">coarse/2</span></code></a></li>
 <li><a class="reference internal" href="#code-challenge-2"><code class="docutils literal notranslate"><span class="pre">code_challenge/2</span></code></a></li>
 <li><a class="reference internal" href="#code-verifier-2"><code class="docutils literal notranslate"><span class="pre">code_verifier/2</span></code></a></li>
-<li><a class="reference internal" href="#codes-2"><code class="docutils literal notranslate"><span class="pre">codes/2</span></code></a></li>
 <li><a class="reference internal" href="#codes-to-bytes-2"><code class="docutils literal notranslate"><span class="pre">codes_to_bytes/2</span></code></a></li>
 <li><a class="reference internal" href="#coefficient-of-variation-2"><code class="docutils literal notranslate"><span class="pre">coefficient_of_variation/2</span></code></a></li>
 <li><a class="reference internal" href="#collapse-flow-4"><code class="docutils literal notranslate"><span class="pre">collapse_flow/4</span></code></a></li>
@@ -2092,7 +2091,7 @@
 <li><a class="reference internal" href="#nan-kind-2"><code class="docutils literal notranslate"><span class="pre">nan_kind/2</span></code></a></li>
 <li><a class="reference internal" href="#nan-payload-2"><code class="docutils literal notranslate"><span class="pre">nan_payload/2</span></code></a></li>
 <li><a class="reference internal" href="#nan-representation-1"><code class="docutils literal notranslate"><span class="pre">nan_representation/1</span></code></a></li>
-<li><a class="reference internal" href="#native-codes-2"><code class="docutils literal notranslate"><span class="pre">native_codes/2</span></code></a></li>
+<li><a class="reference internal" href="#native-character-2"><code class="docutils literal notranslate"><span class="pre">native_character//2</span></code></a></li>
 <li><a class="reference internal" href="#natural-1"><code class="docutils literal notranslate"><span class="pre">natural//1</span></code></a></li>
 <li><a class="reference internal" href="#nearest-coordinate-5"><code class="docutils literal notranslate"><span class="pre">nearest_coordinate/5</span></code></a></li>
 <li><a class="reference internal" href="#nearest-point-on-polyline-4"><code class="docutils literal notranslate"><span class="pre">nearest_point_on_polyline/4</span></code></a></li>
@@ -3401,9 +3400,11 @@
 <li><a class="reference internal" href="#timestamp-8"><code class="docutils literal notranslate"><span class="pre">timestamp/8</span></code></a></li>
 <li><a class="reference internal" href="#title-case-2"><code class="docutils literal notranslate"><span class="pre">title_case/2</span></code></a></li>
 <li><a class="reference internal" href="#to-canonical-form-2"><code class="docutils literal notranslate"><span class="pre">to_canonical_form/2</span></code></a></li>
+<li><a class="reference internal" href="#to-codes-2"><code class="docutils literal notranslate"><span class="pre">to_codes/2</span></code></a></li>
 <li><a class="reference internal" href="#to-expected-1"><code class="docutils literal notranslate"><span class="pre">to_expected/1</span></code></a></li>
 <li><a class="reference internal" href="#to-expected-2"><code class="docutils literal notranslate"><span class="pre">to_expected/2</span></code></a></li>
 <li><a class="reference internal" href="#to-list-2"><code class="docutils literal notranslate"><span class="pre">to_list/2</span></code></a></li>
+<li><a class="reference internal" href="#to-native-codes-2"><code class="docutils literal notranslate"><span class="pre">to_native_codes/2</span></code></a></li>
 <li><a class="reference internal" href="#to-optional-1"><code class="docutils literal notranslate"><span class="pre">to_optional/1</span></code></a></li>
 <li><a class="reference internal" href="#to-uri-2"><code class="docutils literal notranslate"><span class="pre">to_uri/2</span></code></a></li>
 <li><a class="reference internal" href="#to-uuid-2"><code class="docutils literal notranslate"><span class="pre">to_uuid/2</span></code></a></li>
@@ -6452,12 +6453,6 @@
 <h2><code class="docutils literal notranslate"><span class="pre">code_verifier/2</span></code><a class="headerlink" href="#code-verifier-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="open_id_pkce_0.html#open-id-pkce-0-code-verifier-2"><span class="std std-ref">open_id_pkce</span></a></p></li>
-</ul>
-</section>
-<section id="codes-2">
-<h2><code class="docutils literal notranslate"><span class="pre">codes/2</span></code><a class="headerlink" href="#codes-2" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p><a class="reference internal" href="rdf_text_1.html#rdf-text-1-codes-2"><span class="std std-ref">rdf_text(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="codes-to-bytes-2">
@@ -16553,10 +16548,10 @@
 <li><p><a class="reference internal" href="ieee_754_protocol_0.html#ieee-754-protocol-0-nan-representation-1"><span class="std std-ref">ieee_754_protocol</span></a></p></li>
 </ul>
 </section>
-<section id="native-codes-2">
-<h2><code class="docutils literal notranslate"><span class="pre">native_codes/2</span></code><a class="headerlink" href="#native-codes-2" title="Link to this heading"></a></h2>
+<section id="native-character-2">
+<h2><code class="docutils literal notranslate"><span class="pre">native_character//2</span></code><a class="headerlink" href="#native-character-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="rdf_text_1.html#rdf-text-1-native-codes-2"><span class="std std-ref">rdf_text(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="rdf_lexical_0.html#rdf-lexical-0-native-character-2"><span class="std std-ref">rdf_lexical</span></a></p></li>
 </ul>
 </section>
 <section id="natural-1">
@@ -24925,6 +24920,12 @@
 <li><p><a class="reference internal" href="json_ld_terms_3.html#json-ld-terms-3-to-canonical-form-2"><span class="std std-ref">json_ld_terms(ObjectRepresentation,PairRepresentation,StringRepresentation)</span></a></p></li>
 </ul>
 </section>
+<section id="to-codes-2">
+<h2><code class="docutils literal notranslate"><span class="pre">to_codes/2</span></code><a class="headerlink" href="#to-codes-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_text_1.html#rdf-text-1-to-codes-2"><span class="std std-ref">rdf_text(Representation)</span></a></p></li>
+</ul>
+</section>
 <section id="to-expected-1">
 <h2><code class="docutils literal notranslate"><span class="pre">to_expected/1</span></code><a class="headerlink" href="#to-expected-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -24941,6 +24942,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">to_list/2</span></code><a class="headerlink" href="#to-list-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="atms_environment_protocol_0.html#atms-environment-protocol-0-to-list-2"><span class="std std-ref">atms_environment_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="to-native-codes-2">
+<h2><code class="docutils literal notranslate"><span class="pre">to_native_codes/2</span></code><a class="headerlink" href="#to-native-codes-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="rdf_text_1.html#rdf-text-1-to-native-codes-2"><span class="std std-ref">rdf_text(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="to-optional-1">

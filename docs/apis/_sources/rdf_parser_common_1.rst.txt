@@ -17,8 +17,8 @@ Common code for RDF syntax parsers: source handling, option processing, term con
 |    ``logtalk_load(rdf_syntax(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-13
+| **Version:** 1:2:0
+| **Date:** 2026-12-14
 
 | **Compilation flags:**
 |    ``static``
@@ -264,6 +264,44 @@ Constructs an IRI term (validating it unless disabled by the parser configuratio
 |    ``make_iri(IRI,Config,Term,Rest0,Rest)``
 | **Mode and number of proofs:**
 |    ``make_iri(+atom,+compound,-compound,+list(integer),-list(integer))`` - ``one``
+
+
+------------
+
+.. index:: native_iri_valid/1
+.. _rdf_parser_common/1::native_iri_valid/1:
+
+``native_iri_valid/1``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Checks an IRI atom using the native document text encoding.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``native_iri_valid(IRI)``
+| **Mode and number of proofs:**
+|    ``native_iri_valid(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: native_iri_resolve/3
+.. _rdf_parser_common/1::native_iri_resolve/3:
+
+``native_iri_resolve/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Resolves an IRI reference using the native document text encoding.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``native_iri_resolve(Base,Reference,IRI)``
+| **Mode and number of proofs:**
+|    ``native_iri_resolve(+atom,+atom,-atom)`` - ``zero_or_one``
 
 
 ------------

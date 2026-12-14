@@ -77,6 +77,9 @@ triple terms are represented by the ground terms `iri(IRI)`, `bnode(Label)`,
 `dir_lang_literal(Lexical, Tag, Direction)`, and
 `triple_term(Subject, Predicate, Object)`, with all arguments (except the
 nested terms of triple terms and literal lexical forms) represented by atoms.
+On backends without Unicode support, IRI and blank-node label atoms use
+explicitly encoded UTF-8 octets; constructors decode these octets for lexical
+validation.
 The `rdf(Representation)` object selects the representation of every literal
 lexical form: `atom`, `chars`, or `codes`. Codes are Unicode scalar values.
 The `rdf` object is an alias for `rdf(atom)`. In particular, select `codes`

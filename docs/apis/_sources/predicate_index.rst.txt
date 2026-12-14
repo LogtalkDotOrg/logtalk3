@@ -4797,17 +4797,6 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
-   ``codes/2``
-   -----------
-
-   * :ref:`rdf_text(Representation) <rdf_text/1::codes/2>`
-
-.. only:: latex
-
-   * ``codes/2`` - :ref:`rdf_text(Representation) <rdf_text/1::codes/2>`
-
-.. only:: not latex
-
    ``codes_to_bytes/2``
    --------------------
 
@@ -22896,14 +22885,14 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
-   ``native_codes/2``
-   ------------------
+   ``native_character//2``
+   -----------------------
 
-   * :ref:`rdf_text(Representation) <rdf_text/1::native_codes/2>`
+   * :ref:`rdf_lexical <rdf_lexical/0::native_character//2>`
 
 .. only:: latex
 
-   * ``native_codes/2`` - :ref:`rdf_text(Representation) <rdf_text/1::native_codes/2>`
+   * ``native_character//2`` - :ref:`rdf_lexical <rdf_lexical/0::native_character//2>`
 
 .. only:: not latex
 
@@ -37813,6 +37802,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``to_codes/2``
+   --------------
+
+   * :ref:`rdf_text(Representation) <rdf_text/1::to_codes/2>`
+
+.. only:: latex
+
+   * ``to_codes/2`` - :ref:`rdf_text(Representation) <rdf_text/1::to_codes/2>`
+
+.. only:: not latex
+
    ``to_expected/1``
    -----------------
 
@@ -37843,6 +37843,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``to_list/2`` - :ref:`atms_environment_protocol <atms_environment_protocol/0::to_list/2>`
+
+.. only:: not latex
+
+   ``to_native_codes/2``
+   ---------------------
+
+   * :ref:`rdf_text(Representation) <rdf_text/1::to_native_codes/2>`
+
+.. only:: latex
+
+   * ``to_native_codes/2`` - :ref:`rdf_text(Representation) <rdf_text/1::to_native_codes/2>`
 
 .. only:: not latex
 

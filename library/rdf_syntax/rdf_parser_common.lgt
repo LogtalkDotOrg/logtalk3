@@ -24,9 +24,9 @@
 	extends(rdf_options)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
+		date is 2026-12-14,
 		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'Common code for RDF syntax parsers: source handling, option processing, term construction, blank node scoping, handler events, and conversion of syntax errors. Parsers import this category and define the ``syntax/1`` and ``parse_document/4`` predicates.',
 		remarks is [
@@ -110,6 +110,20 @@
 	:- info(make_iri/5, [
 		comment is 'Constructs an IRI term (validating it unless disabled by the parser configuration). Threads the remaining code points, used for reporting errors, as a non-terminal. Throws an internal syntax error when the IRI is invalid.',
 		argnames is ['IRI', 'Config', 'Term', 'Rest0', 'Rest']
+	]).
+
+	:- protected(native_iri_valid/1).
+	:- mode(native_iri_valid(+atom), zero_or_one).
+	:- info(native_iri_valid/1, [
+		comment is 'Checks an IRI atom using the native document text encoding.',
+		argnames is ['IRI']
+	]).
+
+	:- protected(native_iri_resolve/3).
+	:- mode(native_iri_resolve(+atom, +atom, -atom), zero_or_one).
+	:- info(native_iri_resolve/3, [
+		comment is 'Resolves an IRI reference using the native document text encoding.',
+		argnames is ['Base', 'Reference', 'IRI']
 	]).
 
 	:- protected(make_literal/6).
@@ -454,6 +468,10 @@
 			;	Line1 is Line0 + 1,
 				Column1 = 1
 			)
+		;	current_logtalk_flag(unicode, unsupported),
+			Code >= 0x80, Code =< 0xBF ->
+			Line1 = Line0,
+			Column1 = Column0
 		;	Line1 = Line0,
 			Column1 is Column0 + 1
 		),
@@ -503,10 +521,24 @@
 	make_iri(IRI, config(_, _, _, _, ValidateIRIs, _), Term, Rest, Rest) :-
 		(	ValidateIRIs == false ->
 			Term = iri(IRI)
-		;	iri(atom)::valid(IRI) ->
+		;	::native_iri_valid(IRI) ->
 			Term = iri(IRI)
 		;	throw(rdf_syntax_error('invalid IRI', Rest))
 		).
+
+	native_iri_valid(IRI) :-
+		atom_codes(IRI, NativeCodes),
+		rdf_text(codes)::from_native_codes(NativeCodes, Codes),
+		iri(codes)::valid(Codes).
+
+	native_iri_resolve(Base, Reference, IRI) :-
+		atom_codes(Base, NativeBaseCodes),
+		atom_codes(Reference, NativeReferenceCodes),
+		rdf_text(codes)::from_native_codes(NativeBaseCodes, BaseCodes),
+		rdf_text(codes)::from_native_codes(NativeReferenceCodes, ReferenceCodes),
+		iri(codes)::resolve(BaseCodes, ReferenceCodes, IRICodes),
+		rdf_text(codes)::to_native_codes(IRICodes, NativeIRICodes),
+		atom_codes(IRI, NativeIRICodes).
 
 	make_literal(Lexical, Datatype, Config, Term, Rest, Rest) :-
 		Config = config(_, _, _, _, _, ValidateDatatypes),

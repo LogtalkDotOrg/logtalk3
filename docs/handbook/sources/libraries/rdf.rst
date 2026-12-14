@@ -63,13 +63,15 @@ and triple terms are represented by the ground terms ``iri(IRI)``,
 ``dir_lang_literal(Lexical, Tag, Direction)``, and
 ``triple_term(Subject, Predicate, Object)``, with all arguments (except
 the nested terms of triple terms and literal lexical forms) represented
-by atoms. The ``rdf(Representation)`` object selects the representation
-of every literal lexical form: ``atom``, ``chars``, or ``codes``. Codes
-are Unicode scalar values. The ``rdf`` object is an alias for
-``rdf(atom)``. In particular, select ``codes`` when literal text must
-contain U+0000 on a backend that cannot represent it in atoms. The
-``rdf_text(Representation)`` object converts between a selected
-representation and character codes. Triples are
+by atoms. On backends without Unicode support, IRI and blank-node label
+atoms use explicitly encoded UTF-8 octets; constructors decode these
+octets for lexical validation. The ``rdf(Representation)`` object
+selects the representation of every literal lexical form: ``atom``,
+``chars``, or ``codes``. Codes are Unicode scalar values. The ``rdf``
+object is an alias for ``rdf(atom)``. In particular, select ``codes``
+when literal text must contain U+0000 on a backend that cannot represent
+it in atoms. The ``rdf_text(Representation)`` object converts between a
+selected representation and character codes. Triples are
 ``t(Subject, Predicate, Object)`` terms and quads are
 ``q(Subject, Predicate, Object, Graph)`` terms.
 

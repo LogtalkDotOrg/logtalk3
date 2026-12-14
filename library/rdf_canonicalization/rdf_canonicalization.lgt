@@ -671,7 +671,7 @@
 
 	literal_text(Lexical) -->
 		[0'"],
-		{rdf_text(_Representation_)::codes(Lexical, Codes)},
+		{rdf_text(_Representation_)::to_codes(Lexical, Codes)},
 		literal_codes(Codes),
 		[0'"].
 

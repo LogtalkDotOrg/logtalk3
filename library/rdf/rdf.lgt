@@ -23,7 +23,7 @@
 	implements(rdf_term_protocol)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
 		date is 2026-12-13,
 		comment is 'RDF 1.1 and RDF 1.2 terms, triples, and quads constructors, type-checking predicates, accessors, and comparison.',
@@ -60,7 +60,7 @@
 	new_iri(IRI, iri(IRI)) :-
 		context(Context),
 		check(atom, IRI, Context),
-		(	iri(atom)::valid(IRI) ->
+		(	valid_iri(IRI) ->
 			true
 		;	domain_error(iri, IRI)
 		).
@@ -68,8 +68,8 @@
 	new_bnode(Label, bnode(Label)) :-
 		context(Context),
 		check(atom, Label, Context),
-		atom_codes(Label, Codes),
-		(	bnode_label(Codes) ->
+		(	native_atom_codes(Label, Codes),
+			bnode_label(Codes) ->
 			true
 		;	domain_error(bnode_label, Label)
 		).
@@ -83,7 +83,7 @@
 		context(Context),
 		normalize_lexical(Lexical, Text, Context),
 		check(atom, Datatype, Context),
-		(	iri(atom)::valid(Datatype) ->
+		(	valid_iri(Datatype) ->
 			true
 		;	domain_error(iri, Datatype)
 		),
@@ -207,16 +207,16 @@
 
 	valid_term_(iri(IRI)) :-
 		atom(IRI),
-		iri(atom)::valid(IRI).
+		valid_iri(IRI).
 	valid_term_(bnode(Label)) :-
 		atom(Label),
-		atom_codes(Label, Codes),
+		native_atom_codes(Label, Codes),
 		bnode_label(Codes).
 	valid_term_(literal(Lexical, Datatype)) :-
 		rdf_text(_Representation_)::valid(Lexical),
 		atom(Datatype),
 		\+ language_datatype(Datatype),
-		iri(atom)::valid(Datatype),
+		valid_iri(Datatype),
 		well_typed_literal(literal(Lexical, Datatype)).
 	valid_term_(lang_literal(Lexical, Tag)) :-
 		rdf_text(_Representation_)::valid(Lexical),
@@ -227,6 +227,14 @@
 		direction(Direction).
 	valid_term_(triple_term(Subject, Predicate, Object)) :-
 		valid_triple(t(Subject, Predicate, Object)).
+
+	valid_iri(IRI) :-
+		native_atom_codes(IRI, Codes),
+		iri(codes)::valid(Codes).
+
+	native_atom_codes(Atom, Codes) :-
+		atom_codes(Atom, NativeCodes),
+		rdf_text(codes)::from_native_codes(NativeCodes, Codes).
 
 	valid_language_tag(Tag) :-
 		atom(Tag),
@@ -338,11 +346,11 @@
 		).
 
 	literal_key(literal(Lexical, Datatype), key(Codes, 1, Datatype, '')) :-
-		rdf_text(_Representation_)::codes(Lexical, Codes).
+		rdf_text(_Representation_)::to_codes(Lexical, Codes).
 	literal_key(lang_literal(Lexical, Tag), key(Codes, 2, Tag, '')) :-
-		rdf_text(_Representation_)::codes(Lexical, Codes).
+		rdf_text(_Representation_)::to_codes(Lexical, Codes).
 	literal_key(dir_lang_literal(Lexical, Tag, Direction), key(Codes, 3, Tag, Direction)) :-
-		rdf_text(_Representation_)::codes(Lexical, Codes).
+		rdf_text(_Representation_)::to_codes(Lexical, Codes).
 
 	rdf_version(Statement, Version) :-
 		(	needs_rdf_12(Statement) ->
