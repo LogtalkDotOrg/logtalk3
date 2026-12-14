@@ -7,17 +7,23 @@
 <!-- Title: json_protocol_protocol Pages: 1 -->
 <svg width="549pt" height="288pt"
  viewBox="72.00 72.00 477.00 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_parse_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_parse_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_generate_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_generate_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_generate_95_canonical_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_generate_95_canonical_44_2_41__93_ { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 212)">
 <title>json_protocol_protocol</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 401,-140 401,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol json_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:22</text>
 <g id="clust1" class="cluster">
 <title>cluster_json_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="json_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 377,-46 377,-46 383,-46 389,-52 389,-58 389,-58 389,-116 389,-116 389,-122 383,-128 377,-128 377,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/json/json_protocol.lgt#L23" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/json/json_protocol.lgt#L23">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/json/json_protocol.lgt#L23" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/json/json_protocol.lgt#L23">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">json_protocol</text>
 </a>
 </g>
@@ -25,12 +31,12 @@
 </g>
 </g>
 <!-- parse/2 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_parse_44_2_41__93_">
 <title>parse/2</title>
 <g id="a_node1"><a xlink:title="Parses the JSON contents read from the given source (``codes(List)``, ``stream(Stream)``, ``line(Stream)``, ``file(Path)``, ``chars(List)``, or ``atom(Atom)``) into a term.">
 <polygon fill="springgreen" stroke="black" points="91.5,-92 18.5,-92 18.5,-56 91.5,-56 91.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/json/json_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/json/json_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/json/json_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/json/json_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.9" y="-75.71" font-family="monospace" font-size="11.00">parse/2</text>
 </a>
 </g>
@@ -42,12 +48,12 @@
 </g>
 </g>
 <!-- generate/2 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_generate_44_2_41__93_">
 <title>generate/2</title>
 <g id="a_node2"><a xlink:title="Generates the content using the representation specified in the first argument (``codes(List)``, ``stream(Stream)``, ``file(Path)``, ``chars(List)``, or ``atom(Atom)``) for the term in the second argument. Fails if this term cannot be processed.">
 <polygon fill="springgreen" stroke="black" points="202.41,-92 109.59,-92 109.59,-56 202.41,-56 202.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="117.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/json/json_protocol.lgt#L44" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/json/json_protocol.lgt#L44">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/json/json_protocol.lgt#L44" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/json/json_protocol.lgt#L44">
 <text xml:space="preserve" text-anchor="start" x="122.99" y="-75.71" font-family="monospace" font-size="11.00">generate/2</text>
 </a>
 </g>
@@ -59,12 +65,12 @@
 </g>
 </g>
 <!-- generate_canonical/2 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_generate_95_canonical_44_2_41__93_">
 <title>generate_canonical/2</title>
 <g id="a_node3"><a xlink:title="Generates the content using the representation specified in the first argument (``codes(List)``, ``stream(Stream)``, ``file(Path)``, ``chars(List)``, or ``atom(Atom)``) for the term in the second argument using the RFC 8785 JSON Canonicalization Scheme (JCS): no insignificant white space, object members sorted by name using UTF&#45;16 code unit order, minimal string escaping, and ECMAScript number serialization. Duplicate member names are not detected. Fails if this term cannot be processed.">
 <polygon fill="springgreen" stroke="black" points="379.41,-92 220.59,-92 220.59,-56 379.41,-56 379.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="228.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/json/json_protocol.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/json/json_protocol.lgt#L56">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/json/json_protocol.lgt#L56" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/json/json_protocol.lgt#L56">
 <text xml:space="preserve" text-anchor="start" x="233.99" y="-75.71" font-family="monospace" font-size="11.00">generate_canonical/2</text>
 </a>
 </g>

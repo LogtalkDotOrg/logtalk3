@@ -7,17 +7,48 @@
 <!-- Title: ctr_object Pages: 1 -->
 <svg width="752pt" height="756pt"
  viewBox="72.00 72.00 680.00 684.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_crypt_44_5_41__93_:hover) .logtalk-svg-node-_91__47__40_crypt_44_5_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_:hover) .logtalk-svg-node-_91__47__40_crypt_44_6_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_:hover) .logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_take_95_up_95_to_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_take_95_up_95_to_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_xor_95_prefix_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_xor_95_prefix_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_counter_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_increment_95_counter_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_counter_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_increment_95_counter_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_prepare_95_cipher_44_4_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_prepare_95_cipher_44_4_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_block_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_check_95_block_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_bytes_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_check_95_bytes_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_44_5_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_5_41__93_-_91__47__40_crypt_44_6_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_44_5_41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_5_41__93_-_91__47__40_crypt_44_6_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_6_41__93_-_91__47__40_crypt_95_bytes_44_7_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_6_41__93_-_91__47__40_crypt_95_bytes_44_7_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_take_95_up_95_to_44_4_41__93_, .logtalk-svg-edge-_91__47__40_crypt_95_bytes_44_7_41__93_-_91__47__40_take_95_up_95_to_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_take_95_up_95_to_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_, .logtalk-svg-edge-_91__47__40_crypt_95_bytes_44_7_41__93_-_91__47__40_take_95_up_95_to_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_xor_95_prefix_44_4_41__93_, .logtalk-svg-edge-_91__47__40_crypt_95_bytes_44_7_41__93_-_91__47__40_xor_95_prefix_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_xor_95_prefix_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_, .logtalk-svg-edge-_91__47__40_crypt_95_bytes_44_7_41__93_-_91__47__40_xor_95_prefix_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_increment_95_counter_44_2_41__93_, .logtalk-svg-edge-_91__47__40_crypt_95_bytes_44_7_41__93_-_91__47__40_increment_95_counter_44_2_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_counter_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_95_bytes_44_7_41__93_, .logtalk-svg-edge-_91__47__40_crypt_95_bytes_44_7_41__93_-_91__47__40_increment_95_counter_44_2_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_counter_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_increment_95_counter_44_3_41__93_, .logtalk-svg-edge-_91__47__40_increment_95_counter_44_2_41__93_-_91__47__40_increment_95_counter_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_counter_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_increment_95_counter_44_2_41__93_, .logtalk-svg-edge-_91__47__40_increment_95_counter_44_2_41__93_-_91__47__40_increment_95_counter_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_prepare_95_cipher_44_4_41__41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_6_41__93_-_91__94__94__40__47__40_prepare_95_cipher_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_prepare_95_cipher_44_4_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_6_41__93_-_91__94__94__40__47__40_prepare_95_cipher_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_check_95_block_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_6_41__93_-_91__94__94__40__47__40_check_95_block_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_block_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_6_41__93_-_91__94__94__40__47__40_check_95_block_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_check_95_bytes_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_6_41__93_-_91__94__94__40__47__40_check_95_bytes_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_bytes_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_crypt_44_6_41__93_, .logtalk-svg-edge-_91__47__40_crypt_44_6_41__93_-_91__94__94__40__47__40_check_95_bytes_44_1_41__41__93_) { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 680)">
 <title>ctr_object</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-608 604,-608 604,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object ctr</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:21</text>
 <g id="clust1" class="cluster">
 <title>cluster_ctr_object</title>
 <g id="a_clust1"><a xlink:title="ctr">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 580,-46 580,-46 586,-46 592,-52 592,-58 592,-58 592,-584 592,-584 592,-590 586,-596 580,-596 580,-596 20,-596 20,-596 14,-596 8,-590 8,-584 8,-584 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L21" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L21">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L21" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L21">
 <text xml:space="preserve" text-anchor="start" x="20" y="-580.46" font-family="monospace" font-size="10.00" fill="dimgray">ctr</text>
 </a>
 </g>
@@ -25,12 +56,12 @@
 </g>
 </g>
 <!-- crypt/5 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_crypt_44_5_41__93_">
 <title>crypt/5</title>
 <g id="a_node1"><a xlink:title="Encrypts or decrypts bytes using an explicit initial whole&#45;block big&#45;endian counter. The counter is incremented internally while processing the input but is not returned. The client is responsible for managing initial counters across calls and preventing reuse of a counter sequence with the same key.">
 <polygon fill="springgreen" stroke="black" points="334.5,-560 261.5,-560 261.5,-524 334.5,-524 334.5,-560"/>
 <text xml:space="preserve" text-anchor="start" x="269.5" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="274.9" y="-543.71" font-family="monospace" font-size="11.00">crypt/5</text>
 </a>
 </g>
@@ -42,12 +73,12 @@
 </g>
 </g>
 <!-- crypt/6 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_crypt_44_6_41__93_">
 <title>crypt/6</title>
 <g id="a_node2"><a xlink:title="Encrypts or decrypts bytes using an explicit initial whole&#45;block big&#45;endian counter and returns the next unused counter. The final counter equals the initial counter for empty input and is otherwise incremented once per processed input block, modulo the counter width.">
 <polygon fill="springgreen" stroke="black" points="334.5,-443 261.5,-443 261.5,-407 334.5,-407 334.5,-443"/>
 <text xml:space="preserve" text-anchor="start" x="269.5" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L47">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="274.9" y="-426.71" font-family="monospace" font-size="11.00">crypt/6</text>
 </a>
 </g>
@@ -59,24 +90,24 @@
 </g>
 </g>
 <!-- crypt/5&#45;&gt;crypt/6 -->
-<g id="edge1" class="edge">
+<g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_crypt_44_5_41__93_&#45;_91__47__40_crypt_44_6_41__93_">
 <title>crypt/5&#45;&gt;crypt/6</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L63" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L63" xlink:title="calls">
 <path fill="none" stroke="black" d="M298,-523.53C298,-505.28 298,-476.33 298,-454.7"/>
 <polygon fill="black" stroke="black" points="301.5,-454.77 298,-444.77 294.5,-454.77 301.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L63">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L63" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L63">
 <text xml:space="preserve" text-anchor="start" x="298" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- crypt_bytes/7 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_crypt_95_bytes_44_7_41__93_">
 <title>crypt_bytes/7</title>
 <polygon fill="cornsilk" stroke="black" points="130.31,-326 17.69,-326 17.69,-290 130.31,-290 130.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="25.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L72">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L72" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L72">
 <text xml:space="preserve" text-anchor="start" x="31.09" y="-309.71" font-family="monospace" font-size="11.00">crypt_bytes/7</text>
 </a>
 </g>
@@ -86,20 +117,20 @@
 <text xml:space="preserve" text-anchor="start" x="116.91" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- crypt/6&#45;&gt;crypt_bytes/7 -->
-<g id="edge2" class="edge">
+<g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_crypt_44_6_41__93_&#45;_91__47__40_crypt_95_bytes_44_7_41__93_">
 <title>crypt/6&#45;&gt;crypt_bytes/7</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M263.98,-406.53C224.97,-386.51 160.91,-353.62 118.1,-331.64"/>
 <polygon fill="black" stroke="black" points="119.81,-328.59 109.32,-327.13 116.62,-334.81 119.81,-328.59"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="192.72" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^prepare_cipher/4 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_prepare_95_cipher_44_4_41__41__93_">
 <title>^^prepare_cipher/4</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="293.81,-326 148.19,-326 148.19,-290 293.81,-290 293.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="156.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -110,20 +141,20 @@
 <text xml:space="preserve" text-anchor="start" x="280.41" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- crypt/6&#45;&gt;^^prepare_cipher/4 -->
-<g id="edge7" class="edge">
+<g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_crypt_44_6_41__93_&#45;_91__94__94__40__47__40_prepare_95_cipher_44_4_41__41__93_">
 <title>crypt/6&#45;&gt;^^prepare_cipher/4</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M286.31,-406.53C273.68,-387.68 253.43,-357.43 238.82,-335.61"/>
 <polygon fill="black" stroke="black" points="241.87,-333.87 233.39,-327.51 236.05,-337.77 241.87,-333.87"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="261.81" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^check_block/2 -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_check_95_block_44_2_41__41__93_">
 <title>^^check_block/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="437.91,-326 312.09,-326 312.09,-290 437.91,-290 437.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="320.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -134,20 +165,20 @@
 <text xml:space="preserve" text-anchor="start" x="424.51" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- crypt/6&#45;&gt;^^check_block/2 -->
-<g id="edge8" class="edge">
+<g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_crypt_44_6_41__93_&#45;_91__94__94__40__47__40_check_95_block_44_2_41__41__93_">
 <title>crypt/6&#45;&gt;^^check_block/2</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M309.69,-406.53C322.32,-387.68 342.57,-357.43 357.18,-335.61"/>
 <polygon fill="black" stroke="black" points="359.95,-337.77 362.61,-327.51 354.13,-333.87 359.95,-337.77"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="338.81" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^check_bytes/1 -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_check_95_bytes_44_1_41__41__93_">
 <title>^^check_bytes/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="581.91,-326 456.09,-326 456.09,-290 581.91,-290 581.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="464.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -158,24 +189,24 @@
 <text xml:space="preserve" text-anchor="start" x="568.51" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- crypt/6&#45;&gt;^^check_bytes/1 -->
-<g id="edge9" class="edge">
+<g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_crypt_44_6_41__93_&#45;_91__94__94__40__47__40_check_95_bytes_44_1_41__41__93_">
 <title>crypt/6&#45;&gt;^^check_bytes/1</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66" xlink:title="calls">
 <path fill="none" stroke="black" d="M331.57,-406.53C370.05,-386.51 433.25,-353.62 475.49,-331.64"/>
 <polygon fill="black" stroke="black" points="476.88,-334.86 484.14,-327.14 473.65,-328.65 476.88,-334.86"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L66">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L66">
 <text xml:space="preserve" text-anchor="start" x="415.13" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- take_up_to/4 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_take_95_up_95_to_44_4_41__93_">
 <title>take_up_to/4</title>
 <polygon fill="cornsilk" stroke="black" points="124.01,-209 17.99,-209 17.99,-173 124.01,-173 124.01,-209"/>
 <text xml:space="preserve" text-anchor="start" x="25.99" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L82" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L82">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L82" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L82">
 <text xml:space="preserve" text-anchor="start" x="31.39" y="-192.71" font-family="monospace" font-size="11.00">take_up_to/4</text>
 </a>
 </g>
@@ -185,24 +216,24 @@
 <text xml:space="preserve" text-anchor="start" x="110.61" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- crypt_bytes/7&#45;&gt;take_up_to/4 -->
-<g id="edge3" class="edge">
+<g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_crypt_95_bytes_44_7_41__93_&#45;_91__47__40_take_95_up_95_to_44_4_41__93_">
 <title>crypt_bytes/7&#45;&gt;take_up_to/4</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74" xlink:title="calls">
 <path fill="none" stroke="black" d="M73.54,-289.53C73.07,-271.28 72.31,-242.33 71.75,-220.7"/>
 <polygon fill="black" stroke="black" points="75.25,-220.67 71.49,-210.77 68.25,-220.85 75.25,-220.67"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="72.59" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- xor_prefix/4 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_xor_95_prefix_44_4_41__93_">
 <title>xor_prefix/4</title>
 <polygon fill="cornsilk" stroke="black" points="248.01,-209 141.99,-209 141.99,-173 248.01,-173 248.01,-209"/>
 <text xml:space="preserve" text-anchor="start" x="149.99" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L90">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="155.39" y="-192.71" font-family="monospace" font-size="11.00">xor_prefix/4</text>
 </a>
 </g>
@@ -212,24 +243,24 @@
 <text xml:space="preserve" text-anchor="start" x="234.61" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- crypt_bytes/7&#45;&gt;xor_prefix/4 -->
-<g id="edge4" class="edge">
+<g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_crypt_95_bytes_44_7_41__93_&#45;_91__47__40_xor_95_prefix_44_4_41__93_">
 <title>crypt_bytes/7&#45;&gt;xor_prefix/4</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74" xlink:title="calls">
 <path fill="none" stroke="black" d="M92.38,-289.53C112.66,-270.26 145.48,-239.06 168.54,-217.15"/>
 <polygon fill="black" stroke="black" points="170.91,-219.72 175.75,-210.3 166.09,-214.65 170.91,-219.72"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="138.13" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- increment_counter/2 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_increment_95_counter_44_2_41__93_">
 <title>increment_counter/2</title>
 <polygon fill="cornsilk" stroke="black" points="418.11,-209 265.89,-209 265.89,-173 418.11,-173 418.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="273.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L95">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="279.29" y="-192.71" font-family="monospace" font-size="11.00">increment_counter/2</text>
 </a>
 </g>
@@ -239,24 +270,24 @@
 <text xml:space="preserve" text-anchor="start" x="404.71" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- crypt_bytes/7&#45;&gt;increment_counter/2 -->
-<g id="edge5" class="edge">
+<g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_crypt_95_bytes_44_7_41__93_&#45;_91__47__40_increment_95_counter_44_2_41__93_">
 <title>crypt_bytes/7&#45;&gt;increment_counter/2</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74" xlink:title="calls">
 <path fill="none" stroke="black" d="M114.7,-289.53C161.87,-269.3 239.64,-235.92 290.85,-213.95"/>
 <polygon fill="black" stroke="black" points="292.15,-217.2 299.96,-210.04 289.39,-210.77 292.15,-217.2"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L74">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="216.04" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- increment_counter/3 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_increment_95_counter_44_3_41__93_">
 <title>increment_counter/3</title>
 <polygon fill="cornsilk" stroke="black" points="418.11,-92 265.89,-92 265.89,-56 418.11,-56 418.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="273.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L98">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L98">
 <text xml:space="preserve" text-anchor="start" x="279.29" y="-75.71" font-family="monospace" font-size="11.00">increment_counter/3</text>
 </a>
 </g>
@@ -266,14 +297,14 @@
 <text xml:space="preserve" text-anchor="start" x="404.71" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- increment_counter/2&#45;&gt;increment_counter/3 -->
-<g id="edge6" class="edge">
+<g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_increment_95_counter_44_2_41__93_&#45;_91__47__40_increment_95_counter_44_3_41__93_">
 <title>increment_counter/2&#45;&gt;increment_counter/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L95" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L95" xlink:title="calls">
 <path fill="none" stroke="black" d="M342,-172.53C342,-154.28 342,-125.33 342,-103.7"/>
 <polygon fill="black" stroke="black" points="345.5,-103.77 342,-93.77 338.5,-103.77 345.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/block_ciphers/ctr.lgt#L95">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/block_ciphers/ctr.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="342" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

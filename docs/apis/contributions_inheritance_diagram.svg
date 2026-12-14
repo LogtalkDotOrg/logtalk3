@@ -7,17 +7,85 @@
 <!-- Title: contributions Pages: 1 -->
 <svg width="2445pt" height="934pt"
  viewBox="72.00 72.00 2373.00 862.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91_flags_95_validator_93_:hover) .logtalk-svg-node-_91_flags_95_validator_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_flags_93_:hover) .logtalk-svg-node-_91_flags_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_iso8601_93_:hover) .logtalk-svg-node-_91_iso8601_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_read_95_file_93_:hover) .logtalk-svg-node-_91_read_95_file_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_pddl_93_:hover) .logtalk-svg-node-_91_pddl_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_counter_93_:hover) .logtalk-svg-node-_91_counter_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_magic_93_:hover) .logtalk-svg-node-_91_magic_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_flatting_93_:hover) .logtalk-svg-node-_91_flatting_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_debug_95_expansion_40__39_Mode_39__41__93_:hover) .logtalk-svg-node-_91_debug_95_expansion_40__39_Mode_39__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_:hover) .logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_magic_95_expansion_40__39_Mode_39__41__93_:hover) .logtalk-svg-node-_91_magic_95_expansion_40__39_Mode_39__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_shell_95_expansion_40__39_Mode_39__41__93_:hover) .logtalk-svg-node-_91_shell_95_expansion_40__39_Mode_39__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_heuristic_95_expansion_40__39_Mode_39__41__93_:hover) .logtalk-svg-node-_91_heuristic_95_expansion_40__39_Mode_39__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_benchmark_95_generators_93_:hover) .logtalk-svg-node-_91_benchmark_95_generators_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_databasep_93_:hover) .logtalk-svg-node-_91_databasep_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_demodb_93_:hover) .logtalk-svg-node-_91_demodb_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_interpreterp_93_:hover) .logtalk-svg-node-_91_interpreterp_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_best_95_first_93_:hover) .logtalk-svg-node-_91_best_95_first_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_dfs_95_interpreter_93_:hover) .logtalk-svg-node-_91_dfs_95_interpreter_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_bfs_95_interpreter_93_:hover) .logtalk-svg-node-_91_bfs_95_interpreter_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_iddfs_95_interpreter_40__39_Increment_39__41__93_:hover) .logtalk-svg-node-_91_iddfs_95_interpreter_40__39_Increment_39__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_bup_95_interpreter_93_:hover) .logtalk-svg-node-_91_bup_95_interpreter_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_a_95_star_95_interpreter_40__39_W_39__41__93_:hover) .logtalk-svg-node-_91_a_95_star_95_interpreter_40__39_W_39__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_shell_40__39_Interpreters_39__41__93_:hover) .logtalk-svg-node-_91_shell_40__39_Interpreters_39__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_shell_93_:hover) .logtalk-svg-node-_91_shell_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_xml_93_:hover) .logtalk-svg-node-_91_xml_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_expanding_93_:hover) .logtalk-svg-node-_91_expanding_93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_pddl_93_:hover) :is(.logtalk-svg-node-_91_read_95_file_93_, .logtalk-svg-edge-_91_pddl_93_-_91_read_95_file_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_read_95_file_93_:hover) :is(.logtalk-svg-node-_91_pddl_93_, .logtalk-svg-edge-_91_pddl_93_-_91_read_95_file_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_debug_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_expanding_93_, .logtalk-svg-edge-_91_debug_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_expanding_93_:hover) :is(.logtalk-svg-node-_91_debug_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_debug_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_expanding_93_, .logtalk-svg-edge-_91_rule_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_expanding_93_:hover) :is(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_rule_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_debug_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_rule_95_expansion_40__39_Mode_39__41__93_-_91_debug_95_expansion_40__39_Mode_39__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_debug_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_rule_95_expansion_40__39_Mode_39__41__93_-_91_debug_95_expansion_40__39_Mode_39__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_flatting_93_, .logtalk-svg-edge-_91_rule_95_expansion_40__39_Mode_39__41__93_-_91_flatting_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_flatting_93_:hover) :is(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_rule_95_expansion_40__39_Mode_39__41__93_-_91_flatting_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_magic_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_expanding_93_, .logtalk-svg-edge-_91_magic_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_expanding_93_:hover) :is(.logtalk-svg-node-_91_magic_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_magic_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_magic_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_debug_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_magic_95_expansion_40__39_Mode_39__41__93_-_91_debug_95_expansion_40__39_Mode_39__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_debug_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_magic_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_magic_95_expansion_40__39_Mode_39__41__93_-_91_debug_95_expansion_40__39_Mode_39__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_magic_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_flatting_93_, .logtalk-svg-edge-_91_magic_95_expansion_40__39_Mode_39__41__93_-_91_flatting_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_flatting_93_:hover) :is(.logtalk-svg-node-_91_magic_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_magic_95_expansion_40__39_Mode_39__41__93_-_91_flatting_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_shell_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_expanding_93_, .logtalk-svg-edge-_91_shell_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_expanding_93_:hover) :is(.logtalk-svg-node-_91_shell_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_shell_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_shell_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_shell_95_expansion_40__39_Mode_39__41__93_-_91_rule_95_expansion_40__39_Mode_39__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_shell_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_shell_95_expansion_40__39_Mode_39__41__93_-_91_rule_95_expansion_40__39_Mode_39__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_heuristic_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_expanding_93_, .logtalk-svg-edge-_91_heuristic_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_expanding_93_:hover) :is(.logtalk-svg-node-_91_heuristic_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_heuristic_95_expansion_40__39_Mode_39__41__93_-_91_expanding_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_heuristic_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_heuristic_95_expansion_40__39_Mode_39__41__93_-_91_rule_95_expansion_40__39_Mode_39__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_rule_95_expansion_40__39_Mode_39__41__93_:hover) :is(.logtalk-svg-node-_91_heuristic_95_expansion_40__39_Mode_39__41__93_, .logtalk-svg-edge-_91_heuristic_95_expansion_40__39_Mode_39__41__93_-_91_rule_95_expansion_40__39_Mode_39__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_demodb_93_:hover) :is(.logtalk-svg-node-_91_databasep_93_, .logtalk-svg-edge-_91_demodb_93_-_91_databasep_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_databasep_93_:hover) :is(.logtalk-svg-node-_91_demodb_93_, .logtalk-svg-edge-_91_demodb_93_-_91_databasep_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_best_95_first_93_:hover) :is(.logtalk-svg-node-_91_interpreterp_93_, .logtalk-svg-edge-_91_best_95_first_93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_interpreterp_93_:hover) :is(.logtalk-svg-node-_91_best_95_first_93_, .logtalk-svg-edge-_91_best_95_first_93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_dfs_95_interpreter_93_:hover) :is(.logtalk-svg-node-_91_interpreterp_93_, .logtalk-svg-edge-_91_dfs_95_interpreter_93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_interpreterp_93_:hover) :is(.logtalk-svg-node-_91_dfs_95_interpreter_93_, .logtalk-svg-edge-_91_dfs_95_interpreter_93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_bfs_95_interpreter_93_:hover) :is(.logtalk-svg-node-_91_interpreterp_93_, .logtalk-svg-edge-_91_bfs_95_interpreter_93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_interpreterp_93_:hover) :is(.logtalk-svg-node-_91_bfs_95_interpreter_93_, .logtalk-svg-edge-_91_bfs_95_interpreter_93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_iddfs_95_interpreter_40__39_Increment_39__41__93_:hover) :is(.logtalk-svg-node-_91_interpreterp_93_, .logtalk-svg-edge-_91_iddfs_95_interpreter_40__39_Increment_39__41__93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_interpreterp_93_:hover) :is(.logtalk-svg-node-_91_iddfs_95_interpreter_40__39_Increment_39__41__93_, .logtalk-svg-edge-_91_iddfs_95_interpreter_40__39_Increment_39__41__93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_bup_95_interpreter_93_:hover) :is(.logtalk-svg-node-_91_interpreterp_93_, .logtalk-svg-edge-_91_bup_95_interpreter_93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_interpreterp_93_:hover) :is(.logtalk-svg-node-_91_bup_95_interpreter_93_, .logtalk-svg-edge-_91_bup_95_interpreter_93_-_91_interpreterp_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_a_95_star_95_interpreter_40__39_W_39__41__93_:hover) :is(.logtalk-svg-node-_91_best_95_first_93_, .logtalk-svg-edge-_91_a_95_star_95_interpreter_40__39_W_39__41__93_-_91_best_95_first_93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91_best_95_first_93_:hover) :is(.logtalk-svg-node-_91_a_95_star_95_interpreter_40__39_W_39__41__93_, .logtalk-svg-edge-_91_a_95_star_95_interpreter_40__39_W_39__41__93_-_91_best_95_first_93_) { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 858)">
 <title>contributions</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-786 2297,-786 2297,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk third&#45;party contributions</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Inheritance diagram for library contributions</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:25</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:24</text>
 <g id="clust1" class="cluster">
 <title>cluster_rlibrary_contributions</title>
 <g id="a_clust1"><a xlink:title="contributions/">
 <path fill="lightgray" stroke="dimgray" d="M20,-46C20,-46 2273,-46 2273,-46 2279,-46 2285,-52 2285,-58 2285,-58 2285,-762 2285,-762 2285,-768 2279,-774 2273,-774 2273,-774 20,-774 20,-774 14,-774 8,-768 8,-762 8,-762 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/">
 <text xml:space="preserve" text-anchor="start" x="20" y="-56.46" font-family="monospace" font-size="10.00" fill="dimgray">contributions/</text>
 </a>
 </g>
@@ -28,7 +96,7 @@
 <title>cluster_library_flags</title>
 <g id="a_clust3"><a xlink:title="flags/">
 <path fill="whitesmoke" stroke="dimgray" d="M30,-91C30,-91 314,-91 314,-91 320,-91 326,-97 326,-103 326,-103 326,-318 326,-318 326,-324 320,-330 314,-330 314,-330 30,-330 30,-330 24,-330 18,-324 18,-318 18,-318 18,-103 18,-103 18,-97 24,-91 30,-91"/>
-<g id="a_clust3_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/flags/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/flags/">
+<g id="a_clust3_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/flags/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/flags/">
 <text xml:space="preserve" text-anchor="start" x="30" y="-101.46" font-family="monospace" font-size="10.00" fill="dimgray">flags/</text>
 </a>
 </g>
@@ -39,7 +107,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/flags/flags.lgt</title>
 <g id="a_clust4"><a xlink:title="flags.lgt">
 <path fill="snow" stroke="dimgray" d="M40,-127C40,-127 304,-127 304,-127 310,-127 316,-133 316,-139 316,-139 316,-308 316,-308 316,-314 310,-320 304,-320 304,-320 40,-320 40,-320 34,-320 28,-314 28,-308 28,-308 28,-139 28,-139 28,-133 34,-127 40,-127"/>
-<g id="a_clust4_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/flags/flags.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/flags/flags.lgt">
+<g id="a_clust4_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/flags/flags.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/flags/flags.lgt">
 <text xml:space="preserve" text-anchor="start" x="40" y="-137.46" font-family="monospace" font-size="10.00" fill="dimgray">flags.lgt</text>
 </a>
 </g>
@@ -50,7 +118,7 @@
 <title>cluster_library_iso8601</title>
 <g id="a_clust5"><a xlink:title="iso8601/">
 <path fill="whitesmoke" stroke="dimgray" d="M348,-82C348,-82 494,-82 494,-82 500,-82 506,-88 506,-94 506,-94 506,-327 506,-327 506,-333 500,-339 494,-339 494,-339 348,-339 348,-339 342,-339 336,-333 336,-327 336,-327 336,-94 336,-94 336,-88 342,-82 348,-82"/>
-<g id="a_clust5_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/iso8601/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/iso8601/">
+<g id="a_clust5_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/iso8601/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/iso8601/">
 <text xml:space="preserve" text-anchor="start" x="348" y="-92.46" font-family="monospace" font-size="10.00" fill="dimgray">iso8601/</text>
 </a>
 </g>
@@ -61,7 +129,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/iso8601/iso8601.lgt</title>
 <g id="a_clust6"><a xlink:title="iso8601.lgt">
 <path fill="snow" stroke="dimgray" d="M358,-118C358,-118 484,-118 484,-118 490,-118 496,-124 496,-130 496,-130 496,-317 496,-317 496,-323 490,-329 484,-329 484,-329 358,-329 358,-329 352,-329 346,-323 346,-317 346,-317 346,-130 346,-130 346,-124 352,-118 358,-118"/>
-<g id="a_clust6_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/iso8601/iso8601.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/iso8601/iso8601.lgt">
+<g id="a_clust6_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/iso8601/iso8601.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/iso8601/iso8601.lgt">
 <text xml:space="preserve" text-anchor="start" x="358" y="-128.46" font-family="monospace" font-size="10.00" fill="dimgray">iso8601.lgt</text>
 </a>
 </g>
@@ -72,7 +140,7 @@
 <title>cluster_library_pddl_parser</title>
 <g id="a_clust7"><a xlink:title="pddl_parser/">
 <path fill="whitesmoke" stroke="dimgray" d="M528,-122.5C528,-122.5 658,-122.5 658,-122.5 664,-122.5 670,-128.5 670,-134.5 670,-134.5 670,-486.5 670,-486.5 670,-492.5 664,-498.5 658,-498.5 658,-498.5 528,-498.5 528,-498.5 522,-498.5 516,-492.5 516,-486.5 516,-486.5 516,-134.5 516,-134.5 516,-128.5 522,-122.5 528,-122.5"/>
-<g id="a_clust7_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/pddl_parser/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/pddl_parser/">
+<g id="a_clust7_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/pddl_parser/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/pddl_parser/">
 <text xml:space="preserve" text-anchor="start" x="528" y="-132.96" font-family="monospace" font-size="10.00" fill="dimgray">pddl_parser/</text>
 </a>
 </g>
@@ -83,7 +151,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/pddl_parser/read_file.lgt</title>
 <g id="a_clust8"><a xlink:title="read_file.lgt">
 <path fill="snow" stroke="dimgray" d="M549,-385.5C549,-385.5 637,-385.5 637,-385.5 643,-385.5 649,-391.5 649,-397.5 649,-397.5 649,-476.5 649,-476.5 649,-482.5 643,-488.5 637,-488.5 637,-488.5 549,-488.5 549,-488.5 543,-488.5 537,-482.5 537,-476.5 537,-476.5 537,-397.5 537,-397.5 537,-391.5 543,-385.5 549,-385.5"/>
-<g id="a_clust8_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/pddl_parser/read_file.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/pddl_parser/read_file.lgt">
+<g id="a_clust8_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/pddl_parser/read_file.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/pddl_parser/read_file.lgt">
 <text xml:space="preserve" text-anchor="start" x="549" y="-395.96" font-family="monospace" font-size="10.00" fill="dimgray">read_file.lgt</text>
 </a>
 </g>
@@ -94,7 +162,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/pddl_parser/pddl.lgt</title>
 <g id="a_clust9"><a xlink:title="pddl.lgt">
 <path fill="snow" stroke="dimgray" d="M538,-158.5C538,-158.5 648,-158.5 648,-158.5 654,-158.5 660,-164.5 660,-170.5 660,-170.5 660,-276.5 660,-276.5 660,-282.5 654,-288.5 648,-288.5 648,-288.5 538,-288.5 538,-288.5 532,-288.5 526,-282.5 526,-276.5 526,-276.5 526,-170.5 526,-170.5 526,-164.5 532,-158.5 538,-158.5"/>
-<g id="a_clust9_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/pddl_parser/pddl.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/pddl_parser/pddl.lgt">
+<g id="a_clust9_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/pddl_parser/pddl.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/pddl_parser/pddl.lgt">
 <text xml:space="preserve" text-anchor="start" x="538" y="-168.96" font-family="monospace" font-size="10.00" fill="dimgray">pddl.lgt</text>
 </a>
 </g>
@@ -105,7 +173,7 @@
 <title>cluster_library_verdi_neruda</title>
 <g id="a_clust10"><a xlink:title="verdi_neruda/">
 <path fill="whitesmoke" stroke="dimgray" d="M692,-118C692,-118 2131,-118 2131,-118 2137,-118 2143,-124 2143,-130 2143,-130 2143,-655 2143,-655 2143,-661 2137,-667 2131,-667 2131,-667 692,-667 692,-667 686,-667 680,-661 680,-655 680,-655 680,-130 680,-130 680,-124 686,-118 692,-118"/>
-<g id="a_clust10_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/">
+<g id="a_clust10_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/">
 <text xml:space="preserve" text-anchor="start" x="692" y="-128.46" font-family="monospace" font-size="10.00" fill="dimgray">verdi_neruda/</text>
 </a>
 </g>
@@ -116,7 +184,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/counter.lgt</title>
 <g id="a_clust11"><a xlink:title="counter.lgt">
 <path fill="snow" stroke="dimgray" d="M702,-154C702,-154 790,-154 790,-154 796,-154 802,-160 802,-166 802,-166 802,-281 802,-281 802,-287 796,-293 790,-293 790,-293 702,-293 702,-293 696,-293 690,-287 690,-281 690,-281 690,-166 690,-166 690,-160 696,-154 702,-154"/>
-<g id="a_clust11_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/counter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/counter.lgt">
+<g id="a_clust11_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/counter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/counter.lgt">
 <text xml:space="preserve" text-anchor="start" x="702" y="-164.46" font-family="monospace" font-size="10.00" fill="dimgray">counter.lgt</text>
 </a>
 </g>
@@ -127,7 +195,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/magic.lgt</title>
 <g id="a_clust12"><a xlink:title="magic.lgt">
 <path fill="snow" stroke="dimgray" d="M824,-167.5C824,-167.5 906,-167.5 906,-167.5 912,-167.5 918,-173.5 918,-179.5 918,-179.5 918,-267.5 918,-267.5 918,-273.5 912,-279.5 906,-279.5 906,-279.5 824,-279.5 824,-279.5 818,-279.5 812,-273.5 812,-267.5 812,-267.5 812,-179.5 812,-179.5 812,-173.5 818,-167.5 824,-167.5"/>
-<g id="a_clust12_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/magic.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/magic.lgt">
+<g id="a_clust12_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/magic.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/magic.lgt">
 <text xml:space="preserve" text-anchor="start" x="824" y="-177.96" font-family="monospace" font-size="10.00" fill="dimgray">magic.lgt</text>
 </a>
 </g>
@@ -138,7 +206,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/flatting.lgt</title>
 <g id="a_clust13"><a xlink:title="flatting.lgt">
 <path fill="snow" stroke="dimgray" d="M972,-558.5C972,-558.5 1054,-558.5 1054,-558.5 1060,-558.5 1066,-564.5 1066,-570.5 1066,-570.5 1066,-631.5 1066,-631.5 1066,-637.5 1060,-643.5 1054,-643.5 1054,-643.5 972,-643.5 972,-643.5 966,-643.5 960,-637.5 960,-631.5 960,-631.5 960,-570.5 960,-570.5 960,-564.5 966,-558.5 972,-558.5"/>
-<g id="a_clust13_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/flatting.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/flatting.lgt">
+<g id="a_clust13_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/flatting.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/flatting.lgt">
 <text xml:space="preserve" text-anchor="start" x="972" y="-568.96" font-family="monospace" font-size="10.00" fill="dimgray">flatting.lgt</text>
 </a>
 </g>
@@ -149,7 +217,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/debug_expansion.lgt</title>
 <g id="a_clust14"><a xlink:title="debug_expansion.lgt">
 <path fill="snow" stroke="dimgray" d="M770,-558.5C770,-558.5 938,-558.5 938,-558.5 944,-558.5 950,-564.5 950,-570.5 950,-570.5 950,-631.5 950,-631.5 950,-637.5 944,-643.5 938,-643.5 938,-643.5 770,-643.5 770,-643.5 764,-643.5 758,-637.5 758,-631.5 758,-631.5 758,-570.5 758,-570.5 758,-564.5 764,-558.5 770,-558.5"/>
-<g id="a_clust14_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/debug_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/debug_expansion.lgt">
+<g id="a_clust14_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/debug_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/debug_expansion.lgt">
 <text xml:space="preserve" text-anchor="start" x="770" y="-568.96" font-family="monospace" font-size="10.00" fill="dimgray">debug_expansion.lgt</text>
 </a>
 </g>
@@ -160,7 +228,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/rule_expansion.lgt</title>
 <g id="a_clust15"><a xlink:title="rule_expansion.lgt">
 <path fill="snow" stroke="dimgray" d="M735,-394.5C735,-394.5 895,-394.5 895,-394.5 901,-394.5 907,-400.5 907,-406.5 907,-406.5 907,-467.5 907,-467.5 907,-473.5 901,-479.5 895,-479.5 895,-479.5 735,-479.5 735,-479.5 729,-479.5 723,-473.5 723,-467.5 723,-467.5 723,-406.5 723,-406.5 723,-400.5 729,-394.5 735,-394.5"/>
-<g id="a_clust15_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/rule_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/rule_expansion.lgt">
+<g id="a_clust15_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/rule_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/rule_expansion.lgt">
 <text xml:space="preserve" text-anchor="start" x="735" y="-404.96" font-family="monospace" font-size="10.00" fill="dimgray">rule_expansion.lgt</text>
 </a>
 </g>
@@ -171,7 +239,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/magic_expansion.lgt</title>
 <g id="a_clust16"><a xlink:title="magic_expansion.lgt">
 <path fill="snow" stroke="dimgray" d="M929,-394.5C929,-394.5 1097,-394.5 1097,-394.5 1103,-394.5 1109,-400.5 1109,-406.5 1109,-406.5 1109,-467.5 1109,-467.5 1109,-473.5 1103,-479.5 1097,-479.5 1097,-479.5 929,-479.5 929,-479.5 923,-479.5 917,-473.5 917,-467.5 917,-467.5 917,-406.5 917,-406.5 917,-400.5 923,-394.5 929,-394.5"/>
-<g id="a_clust16_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/magic_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/magic_expansion.lgt">
+<g id="a_clust16_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/magic_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/magic_expansion.lgt">
 <text xml:space="preserve" text-anchor="start" x="929" y="-404.96" font-family="monospace" font-size="10.00" fill="dimgray">magic_expansion.lgt</text>
 </a>
 </g>
@@ -182,7 +250,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/shell_expansion.lgt</title>
 <g id="a_clust17"><a xlink:title="shell_expansion.lgt">
 <path fill="snow" stroke="dimgray" d="M940,-181C940,-181 1108,-181 1108,-181 1114,-181 1120,-187 1120,-193 1120,-193 1120,-254 1120,-254 1120,-260 1114,-266 1108,-266 1108,-266 940,-266 940,-266 934,-266 928,-260 928,-254 928,-254 928,-193 928,-193 928,-187 934,-181 940,-181"/>
-<g id="a_clust17_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/shell_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/shell_expansion.lgt">
+<g id="a_clust17_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/shell_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/shell_expansion.lgt">
 <text xml:space="preserve" text-anchor="start" x="940" y="-191.46" font-family="monospace" font-size="10.00" fill="dimgray">shell_expansion.lgt</text>
 </a>
 </g>
@@ -193,7 +261,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/heuristic_expansion.lgt</title>
 <g id="a_clust18"><a xlink:title="heuristic_expansion.lgt">
 <path fill="snow" stroke="dimgray" d="M1142,-181C1142,-181 1336,-181 1336,-181 1342,-181 1348,-187 1348,-193 1348,-193 1348,-254 1348,-254 1348,-260 1342,-266 1336,-266 1336,-266 1142,-266 1142,-266 1136,-266 1130,-260 1130,-254 1130,-254 1130,-193 1130,-193 1130,-187 1136,-181 1142,-181"/>
-<g id="a_clust18_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/heuristic_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/heuristic_expansion.lgt">
+<g id="a_clust18_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/heuristic_expansion.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/heuristic_expansion.lgt">
 <text xml:space="preserve" text-anchor="start" x="1142" y="-191.46" font-family="monospace" font-size="10.00" fill="dimgray">heuristic_expansion.lgt</text>
 </a>
 </g>
@@ -204,7 +272,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/benchmark_generators.lgt</title>
 <g id="a_clust19"><a xlink:title="benchmark_generators.lgt">
 <path fill="snow" stroke="dimgray" d="M1370,-172C1370,-172 1530,-172 1530,-172 1536,-172 1542,-178 1542,-184 1542,-184 1542,-263 1542,-263 1542,-269 1536,-275 1530,-275 1530,-275 1370,-275 1370,-275 1364,-275 1358,-269 1358,-263 1358,-263 1358,-184 1358,-184 1358,-178 1364,-172 1370,-172"/>
-<g id="a_clust19_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/benchmark_generators.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/benchmark_generators.lgt">
+<g id="a_clust19_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/benchmark_generators.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/benchmark_generators.lgt">
 <text xml:space="preserve" text-anchor="start" x="1370" y="-182.46" font-family="monospace" font-size="10.00" fill="dimgray">benchmark_generators.lgt</text>
 </a>
 </g>
@@ -215,7 +283,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/databasep.lgt</title>
 <g id="a_clust20"><a xlink:title="databasep.lgt">
 <path fill="snow" stroke="dimgray" d="M1131,-372C1131,-372 1225,-372 1225,-372 1231,-372 1237,-378 1237,-384 1237,-384 1237,-490 1237,-490 1237,-496 1231,-502 1225,-502 1225,-502 1131,-502 1131,-502 1125,-502 1119,-496 1119,-490 1119,-490 1119,-384 1119,-384 1119,-378 1125,-372 1131,-372"/>
-<g id="a_clust20_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/databasep.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/databasep.lgt">
+<g id="a_clust20_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/databasep.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/databasep.lgt">
 <text xml:space="preserve" text-anchor="start" x="1131" y="-382.46" font-family="monospace" font-size="10.00" fill="dimgray">databasep.lgt</text>
 </a>
 </g>
@@ -226,7 +294,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/demodb.lgt</title>
 <g id="a_clust21"><a xlink:title="demodb.lgt">
 <path fill="snow" stroke="dimgray" d="M1564,-181C1564,-181 1632,-181 1632,-181 1638,-181 1644,-187 1644,-193 1644,-193 1644,-254 1644,-254 1644,-260 1638,-266 1632,-266 1632,-266 1564,-266 1564,-266 1558,-266 1552,-260 1552,-254 1552,-254 1552,-193 1552,-193 1552,-187 1558,-181 1564,-181"/>
-<g id="a_clust21_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/demodb.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/demodb.lgt">
+<g id="a_clust21_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/demodb.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/demodb.lgt">
 <text xml:space="preserve" text-anchor="start" x="1564" y="-191.46" font-family="monospace" font-size="10.00" fill="dimgray">demodb.lgt</text>
 </a>
 </g>
@@ -237,7 +305,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/interpreterp.lgt</title>
 <g id="a_clust22"><a xlink:title="interpreterp.lgt">
 <path fill="snow" stroke="dimgray" d="M1572,-545C1572,-545 1680,-545 1680,-545 1686,-545 1692,-551 1692,-557 1692,-557 1692,-645 1692,-645 1692,-651 1686,-657 1680,-657 1680,-657 1572,-657 1572,-657 1566,-657 1560,-651 1560,-645 1560,-645 1560,-557 1560,-557 1560,-551 1566,-545 1572,-545"/>
-<g id="a_clust22_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/interpreterp.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/interpreterp.lgt">
+<g id="a_clust22_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/interpreterp.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/interpreterp.lgt">
 <text xml:space="preserve" text-anchor="start" x="1572" y="-555.46" font-family="monospace" font-size="10.00" fill="dimgray">interpreterp.lgt</text>
 </a>
 </g>
@@ -248,7 +316,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/best_first.lgt</title>
 <g id="a_clust23"><a xlink:title="best_first.lgt">
 <path fill="snow" stroke="dimgray" d="M1831,-394.5C1831,-394.5 1925,-394.5 1925,-394.5 1931,-394.5 1937,-400.5 1937,-406.5 1937,-406.5 1937,-467.5 1937,-467.5 1937,-473.5 1931,-479.5 1925,-479.5 1925,-479.5 1831,-479.5 1831,-479.5 1825,-479.5 1819,-473.5 1819,-467.5 1819,-467.5 1819,-406.5 1819,-406.5 1819,-400.5 1825,-394.5 1831,-394.5"/>
-<g id="a_clust23_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/best_first.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/best_first.lgt">
+<g id="a_clust23_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/best_first.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/best_first.lgt">
 <text xml:space="preserve" text-anchor="start" x="1831" y="-404.96" font-family="monospace" font-size="10.00" fill="dimgray">best_first.lgt</text>
 </a>
 </g>
@@ -259,7 +327,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/dfs_interpreter.lgt</title>
 <g id="a_clust24"><a xlink:title="dfs_interpreter.lgt">
 <path fill="snow" stroke="dimgray" d="M1259,-394.5C1259,-394.5 1387,-394.5 1387,-394.5 1393,-394.5 1399,-400.5 1399,-406.5 1399,-406.5 1399,-467.5 1399,-467.5 1399,-473.5 1393,-479.5 1387,-479.5 1387,-479.5 1259,-479.5 1259,-479.5 1253,-479.5 1247,-473.5 1247,-467.5 1247,-467.5 1247,-406.5 1247,-406.5 1247,-400.5 1253,-394.5 1259,-394.5"/>
-<g id="a_clust24_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/dfs_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/dfs_interpreter.lgt">
+<g id="a_clust24_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/dfs_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/dfs_interpreter.lgt">
 <text xml:space="preserve" text-anchor="start" x="1259" y="-404.96" font-family="monospace" font-size="10.00" fill="dimgray">dfs_interpreter.lgt</text>
 </a>
 </g>
@@ -270,7 +338,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/bfs_interpreter.lgt</title>
 <g id="a_clust25"><a xlink:title="bfs_interpreter.lgt">
 <path fill="snow" stroke="dimgray" d="M1421,-394.5C1421,-394.5 1549,-394.5 1549,-394.5 1555,-394.5 1561,-400.5 1561,-406.5 1561,-406.5 1561,-467.5 1561,-467.5 1561,-473.5 1555,-479.5 1549,-479.5 1549,-479.5 1421,-479.5 1421,-479.5 1415,-479.5 1409,-473.5 1409,-467.5 1409,-467.5 1409,-406.5 1409,-406.5 1409,-400.5 1415,-394.5 1421,-394.5"/>
-<g id="a_clust25_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/bfs_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/bfs_interpreter.lgt">
+<g id="a_clust25_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/bfs_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/bfs_interpreter.lgt">
 <text xml:space="preserve" text-anchor="start" x="1421" y="-404.96" font-family="monospace" font-size="10.00" fill="dimgray">bfs_interpreter.lgt</text>
 </a>
 </g>
@@ -281,7 +349,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/iddfs_interpreter.lgt</title>
 <g id="a_clust26"><a xlink:title="iddfs_interpreter.lgt">
 <path fill="snow" stroke="dimgray" d="M1583,-394.5C1583,-394.5 1797,-394.5 1797,-394.5 1803,-394.5 1809,-400.5 1809,-406.5 1809,-406.5 1809,-467.5 1809,-467.5 1809,-473.5 1803,-479.5 1797,-479.5 1797,-479.5 1583,-479.5 1583,-479.5 1577,-479.5 1571,-473.5 1571,-467.5 1571,-467.5 1571,-406.5 1571,-406.5 1571,-400.5 1577,-394.5 1583,-394.5"/>
-<g id="a_clust26_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/iddfs_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/iddfs_interpreter.lgt">
+<g id="a_clust26_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/iddfs_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/iddfs_interpreter.lgt">
 <text xml:space="preserve" text-anchor="start" x="1583" y="-404.96" font-family="monospace" font-size="10.00" fill="dimgray">iddfs_interpreter.lgt</text>
 </a>
 </g>
@@ -292,7 +360,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/bup_interpreter.lgt</title>
 <g id="a_clust27"><a xlink:title="bup_interpreter.lgt">
 <path fill="snow" stroke="dimgray" d="M1959,-394.5C1959,-394.5 2087,-394.5 2087,-394.5 2093,-394.5 2099,-400.5 2099,-406.5 2099,-406.5 2099,-467.5 2099,-467.5 2099,-473.5 2093,-479.5 2087,-479.5 2087,-479.5 1959,-479.5 1959,-479.5 1953,-479.5 1947,-473.5 1947,-467.5 1947,-467.5 1947,-406.5 1947,-406.5 1947,-400.5 1953,-394.5 1959,-394.5"/>
-<g id="a_clust27_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/bup_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/bup_interpreter.lgt">
+<g id="a_clust27_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/bup_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/bup_interpreter.lgt">
 <text xml:space="preserve" text-anchor="start" x="1959" y="-404.96" font-family="monospace" font-size="10.00" fill="dimgray">bup_interpreter.lgt</text>
 </a>
 </g>
@@ -303,7 +371,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/a_star_interpreter.lgt</title>
 <g id="a_clust28"><a xlink:title="a_star_interpreter.lgt">
 <path fill="snow" stroke="dimgray" d="M1666,-181C1666,-181 1834,-181 1834,-181 1840,-181 1846,-187 1846,-193 1846,-193 1846,-254 1846,-254 1846,-260 1840,-266 1834,-266 1834,-266 1666,-266 1666,-266 1660,-266 1654,-260 1654,-254 1654,-254 1654,-193 1654,-193 1654,-187 1660,-181 1666,-181"/>
-<g id="a_clust28_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/a_star_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/a_star_interpreter.lgt">
+<g id="a_clust28_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/a_star_interpreter.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/a_star_interpreter.lgt">
 <text xml:space="preserve" text-anchor="start" x="1666" y="-191.46" font-family="monospace" font-size="10.00" fill="dimgray">a_star_interpreter.lgt</text>
 </a>
 </g>
@@ -314,7 +382,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/verdi_neruda/shell.lgt</title>
 <g id="a_clust29"><a xlink:title="shell.lgt">
 <path fill="snow" stroke="dimgray" d="M1868,-167.5C1868,-167.5 2121,-167.5 2121,-167.5 2127,-167.5 2133,-173.5 2133,-179.5 2133,-179.5 2133,-267.5 2133,-267.5 2133,-273.5 2127,-279.5 2121,-279.5 2121,-279.5 1868,-279.5 1868,-279.5 1862,-279.5 1856,-273.5 1856,-267.5 1856,-267.5 1856,-179.5 1856,-179.5 1856,-173.5 1862,-167.5 1868,-167.5"/>
-<g id="a_clust29_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/shell.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/verdi_neruda/shell.lgt">
+<g id="a_clust29_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/shell.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/verdi_neruda/shell.lgt">
 <text xml:space="preserve" text-anchor="start" x="1868" y="-177.96" font-family="monospace" font-size="10.00" fill="dimgray">shell.lgt</text>
 </a>
 </g>
@@ -325,7 +393,7 @@
 <title>cluster_library_xml_parser</title>
 <g id="a_clust30"><a xlink:title="xml_parser/">
 <path fill="whitesmoke" stroke="dimgray" d="M2165,-122.5C2165,-122.5 2263,-122.5 2263,-122.5 2269,-122.5 2275,-128.5 2275,-134.5 2275,-134.5 2275,-286.5 2275,-286.5 2275,-292.5 2269,-298.5 2263,-298.5 2263,-298.5 2165,-298.5 2165,-298.5 2159,-298.5 2153,-292.5 2153,-286.5 2153,-286.5 2153,-134.5 2153,-134.5 2153,-128.5 2159,-122.5 2165,-122.5"/>
-<g id="a_clust30_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/xml_parser/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/xml_parser/">
+<g id="a_clust30_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/xml_parser/" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/xml_parser/">
 <text xml:space="preserve" text-anchor="start" x="2165" y="-132.96" font-family="monospace" font-size="10.00" fill="dimgray">xml_parser/</text>
 </a>
 </g>
@@ -336,7 +404,7 @@
 <title>cluster_file_/Users/pmoura/logtalk/contributions/xml_parser/xml.lgt</title>
 <g id="a_clust31"><a xlink:title="xml.lgt">
 <path fill="snow" stroke="dimgray" d="M2175,-158.5C2175,-158.5 2253,-158.5 2253,-158.5 2259,-158.5 2265,-164.5 2265,-170.5 2265,-170.5 2265,-276.5 2265,-276.5 2265,-282.5 2259,-288.5 2253,-288.5 2253,-288.5 2175,-288.5 2175,-288.5 2169,-288.5 2163,-282.5 2163,-276.5 2163,-276.5 2163,-170.5 2163,-170.5 2163,-164.5 2169,-158.5 2175,-158.5"/>
-<g id="a_clust31_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/xml_parser/xml.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/contributions/xml_parser/xml.lgt">
+<g id="a_clust31_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/xml_parser/xml.lgt" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/contributions/xml_parser/xml.lgt">
 <text xml:space="preserve" text-anchor="start" x="2175" y="-168.96" font-family="monospace" font-size="10.00" fill="dimgray">xml.lgt</text>
 </a>
 </g>
@@ -344,7 +412,7 @@
 </g>
 </g>
 <!-- flags_validator -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_flags_95_validator_93_">
 <title>flags_validator</title>
 <g id="a_node1"><a xlink:title="Flag validation protocol. Must be implemented by validator objects.">
 <polygon fill="aquamarine" stroke="black" points="163.71,-269.5 38.29,-269.5 38.29,-203.5 169.71,-203.5 169.71,-263.5 163.71,-269.5"/>
@@ -374,7 +442,7 @@
 </g>
 </g>
 <!-- flags -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_flags_93_">
 <title>flags</title>
 <g id="a_node2"><a xlink:title="Implementation of persistent object flags.">
 <polygon fill="lightcyan" stroke="black" points="306.41,-310 187.59,-310 187.59,-306 183.59,-306 183.59,-302 187.59,-302 187.59,-171 183.59,-171 183.59,-167 187.59,-167 187.59,-163 306.41,-163 306.41,-310"/>
@@ -431,7 +499,7 @@
 </g>
 </g>
 <!-- iso8601 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_iso8601_93_">
 <title>iso8601</title>
 <g id="a_node3"><a xlink:title="ISO 8601 (and European civil calendar) compliant library of date and time predicates.">
 <polygon fill="cornsilk" stroke="black" points="485.81,-319 356.19,-319 356.19,-154 485.81,-154 485.81,-319"/>
@@ -492,7 +560,7 @@
 </g>
 </g>
 <!-- read_file -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_read_95_file_93_">
 <title>read_file</title>
 <g id="a_node4"><a xlink:title="Utility predicates for parsing a file as a list of atoms.">
 <polygon fill="lightcyan" stroke="black" points="638.91,-478.5 547.09,-478.5 547.09,-474.5 543.09,-474.5 543.09,-470.5 547.09,-470.5 547.09,-429.5 543.09,-429.5 543.09,-425.5 547.09,-425.5 547.09,-421.5 638.91,-421.5 638.91,-478.5"/>
@@ -519,7 +587,7 @@
 </g>
 </g>
 <!-- pddl -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_pddl_93_">
 <title>pddl</title>
 <g id="a_node5"><a xlink:title="Simple parser of PDDL 3.0 files.">
 <polygon fill="cornsilk" stroke="black" points="649.71,-278.5 536.29,-278.5 536.29,-194.5 649.71,-194.5 649.71,-278.5"/>
@@ -553,7 +621,7 @@
 </g>
 </g>
 <!-- pddl&#45;&gt;read_file -->
-<g id="edge1" class="edge">
+<g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_pddl_93_&#45;_91_read_95_file_93_">
 <title>pddl&#45;&gt;read_file</title>
 <g id="a_edge1"><a xlink:href="https://logtalk.org/library/pddl_0.html" xlink:title="imports">
 <path fill="none" stroke="black" d="M593,-278.78C593,-317.08 593,-373.61 593,-410.86"/>
@@ -567,7 +635,7 @@
 </g>
 </g>
 <!-- counter -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_counter_93_">
 <title>counter</title>
 <g id="a_node6"><a xlink:title="Counter implemented with asserta/retract.">
 <polygon fill="cornsilk" stroke="black" points="791.91,-283 700.09,-283 700.09,-190 791.91,-190 791.91,-283"/>
@@ -604,7 +672,7 @@
 </g>
 </g>
 <!-- magic -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_magic_93_">
 <title>magic</title>
 <g id="a_node7"><a xlink:title="Object encapsulating magic methods.">
 <polygon fill="cornsilk" stroke="black" points="908.2,-269.5 821.8,-269.5 821.8,-203.5 908.2,-203.5 908.2,-269.5"/>
@@ -632,7 +700,7 @@
 </g>
 </g>
 <!-- flatting -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_flatting_93_">
 <title>flatting</title>
 <g id="a_node8"><a xlink:title="Flattens conjunction of goals with the form f and g into a list [f,g].">
 <polygon fill="lightcyan" stroke="black" points="1055.6,-633.5 970.4,-633.5 970.4,-629.5 966.4,-629.5 966.4,-625.5 970.4,-625.5 970.4,-602.5 966.4,-602.5 966.4,-598.5 970.4,-598.5 970.4,-594.5 1055.6,-594.5 1055.6,-633.5"/>
@@ -655,7 +723,7 @@
 </g>
 </g>
 <!-- debug_expansion(Mode) -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_debug_95_expansion_40__39_Mode_39__41__93_">
 <title>debug_expansion(Mode)</title>
 <g id="a_node9"><a xlink:title="Expands debug/1 calls. The parameter Mode can be either the atom &quot;debug&quot; or &quot;production&quot;.">
 <polygon fill="cornsilk" stroke="black" points="939.51,-633.5 768.49,-633.5 768.49,-594.5 939.51,-594.5 939.51,-633.5"/>
@@ -676,7 +744,7 @@
 </g>
 </g>
 <!-- expanding -->
-<g id="node27" class="node">
+<g id="node27" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_expanding_93_">
 <title>expanding</title>
 <polygon fill="mediumaquamarine" stroke="black" stroke-dasharray="5,2" points="1973.11,-764 1880.89,-764 1880.89,-728 1979.11,-728 1979.11,-758 1973.11,-764"/>
 <polyline fill="none" stroke="black" stroke-dasharray="5,2" points="1973.11,-764 1973.11,-758"/>
@@ -692,7 +760,7 @@
 <text xml:space="preserve" text-anchor="start" x="1965.71" y="-738.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- debug_expansion(Mode)&#45;&gt;expanding -->
-<g id="edge2" class="edge">
+<g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_debug_95_expansion_40__39_Mode_39__41__93_&#45;_91_expanding_93_">
 <title>debug_expansion(Mode)&#45;&gt;expanding</title>
 <g id="a_edge2"><a xlink:href="https://logtalk.org/library/debug_expansion_1.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M883.52,-633.97C903.23,-645.63 930.18,-659.7 956,-667 1129.87,-716.18 1688.83,-737.52 1871.58,-743.3"/>
@@ -705,7 +773,7 @@
 </g>
 </g>
 <!-- rule_expansion(Mode) -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_rule_95_expansion_40__39_Mode_39__41__93_">
 <title>rule_expansion(Mode)</title>
 <g id="a_node10"><a xlink:title="Expands rules of the form p if f and g to the more manageable rule(p, [f,g]).">
 <polygon fill="cornsilk" stroke="black" points="897.21,-469.5 732.79,-469.5 732.79,-430.5 897.21,-430.5 897.21,-469.5"/>
@@ -726,7 +794,7 @@
 </g>
 </g>
 <!-- rule_expansion(Mode)&#45;&gt;flatting -->
-<g id="edge5" class="edge">
+<g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_rule_95_expansion_40__39_Mode_39__41__93_&#45;_91_flatting_93_">
 <title>rule_expansion(Mode)&#45;&gt;flatting</title>
 <g id="a_edge5"><a xlink:href="https://logtalk.org/library/rule_expansion_1.html" xlink:title="imports">
 <path fill="none" stroke="black" d="M824.94,-469.71C836.83,-490.01 858.73,-521.6 887.19,-537 913.5,-551.23 927.58,-530.99 954,-545 971.49,-554.28 986.12,-571.03 996.44,-585.58"/>
@@ -740,7 +808,7 @@
 </g>
 </g>
 <!-- rule_expansion(Mode)&#45;&gt;debug_expansion(Mode) -->
-<g id="edge4" class="edge">
+<g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_rule_95_expansion_40__39_Mode_39__41__93_&#45;_91_debug_95_expansion_40__39_Mode_39__41__93_">
 <title>rule_expansion(Mode)&#45;&gt;debug_expansion(Mode)</title>
 <g id="a_edge4"><a xlink:href="https://logtalk.org/library/rule_expansion_1.html" xlink:title="extends">
 <path fill="none" stroke="black" d="M814.89,-469.72C815.18,-487.33 816.64,-514.3 822.19,-537 826.15,-553.16 833.08,-570.33 839.46,-584.26"/>
@@ -753,7 +821,7 @@
 </g>
 </g>
 <!-- rule_expansion(Mode)&#45;&gt;expanding -->
-<g id="edge3" class="edge">
+<g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_rule_95_expansion_40__39_Mode_39__41__93_&#45;_91_expanding_93_">
 <title>rule_expansion(Mode)&#45;&gt;expanding</title>
 <g id="a_edge3"><a xlink:href="https://logtalk.org/library/rule_expansion_1.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M842.77,-469.79C861.67,-481.46 887.75,-495.45 913,-502 962.6,-514.88 1798.63,-491.91 1835,-528 1845.97,-538.89 1833.32,-653.06 1839.99,-667 1851.07,-690.15 1872.57,-709.19 1891.78,-722.67"/>
@@ -766,7 +834,7 @@
 </g>
 </g>
 <!-- magic_expansion(Mode) -->
-<g id="node11" class="node">
+<g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_magic_95_expansion_40__39_Mode_39__41__93_">
 <title>magic_expansion(Mode)</title>
 <g id="a_node11"><a xlink:title="Expands rules of the form p if f and g to the more manageable rule(p, [f,g]) and performs magic transformation of clauses.">
 <polygon fill="cornsilk" stroke="black" points="1098.51,-469.5 927.49,-469.5 927.49,-430.5 1098.51,-430.5 1098.51,-469.5"/>
@@ -787,7 +855,7 @@
 </g>
 </g>
 <!-- magic_expansion(Mode)&#45;&gt;flatting -->
-<g id="edge8" class="edge">
+<g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_magic_95_expansion_40__39_Mode_39__41__93_&#45;_91_flatting_93_">
 <title>magic_expansion(Mode)&#45;&gt;flatting</title>
 <g id="a_edge8"><a xlink:href="https://logtalk.org/library/magic_expansion_1.html" xlink:title="imports">
 <path fill="none" stroke="black" d="M1013,-469.9C1013,-497.95 1013,-550.81 1013,-583.84"/>
@@ -801,7 +869,7 @@
 </g>
 </g>
 <!-- magic_expansion(Mode)&#45;&gt;debug_expansion(Mode) -->
-<g id="edge7" class="edge">
+<g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_magic_95_expansion_40__39_Mode_39__41__93_&#45;_91_debug_95_expansion_40__39_Mode_39__41__93_">
 <title>magic_expansion(Mode)&#45;&gt;debug_expansion(Mode)</title>
 <g id="a_edge7"><a xlink:href="https://logtalk.org/library/magic_expansion_1.html" xlink:title="extends">
 <path fill="none" stroke="black" d="M994.45,-469.9C966.21,-498.68 912.31,-553.59 880.12,-586.39"/>
@@ -814,7 +882,7 @@
 </g>
 </g>
 <!-- magic_expansion(Mode)&#45;&gt;expanding -->
-<g id="edge6" class="edge">
+<g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_magic_95_expansion_40__39_Mode_39__41__93_&#45;_91_expanding_93_">
 <title>magic_expansion(Mode)&#45;&gt;expanding</title>
 <g id="a_edge6"><a xlink:href="https://logtalk.org/library/magic_expansion_1.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1042.46,-469.98C1062.15,-481.58 1089.1,-495.4 1115,-502 1272.29,-542.1 1685.1,-500.06 1845,-528 1869.37,-532.26 1881.88,-526.23 1898,-545 1940.38,-594.36 1938.22,-676.83 1933.76,-718.78"/>
@@ -827,7 +895,7 @@
 </g>
 </g>
 <!-- shell_expansion(Mode) -->
-<g id="node12" class="node">
+<g id="node12" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_shell_95_expansion_40__39_Mode_39__41__93_">
 <title>shell_expansion(Mode)</title>
 <g id="a_node12"><a xlink:title="Expansion object for the shell.">
 <polygon fill="cornsilk" stroke="black" points="1109.51,-256 938.49,-256 938.49,-217 1109.51,-217 1109.51,-256"/>
@@ -848,7 +916,7 @@
 </g>
 </g>
 <!-- shell_expansion(Mode)&#45;&gt;rule_expansion(Mode) -->
-<g id="edge10" class="edge">
+<g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_shell_95_expansion_40__39_Mode_39__41__93_&#45;_91_rule_95_expansion_40__39_Mode_39__41__93_">
 <title>shell_expansion(Mode)&#45;&gt;rule_expansion(Mode)</title>
 <g id="a_edge10"><a xlink:href="https://logtalk.org/library/shell_expansion_1.html" xlink:title="extends">
 <path fill="none" stroke="black" d="M1005.45,-256.27C968.19,-293.97 884.16,-379.02 841.26,-422.42"/>
@@ -861,7 +929,7 @@
 </g>
 </g>
 <!-- shell_expansion(Mode)&#45;&gt;expanding -->
-<g id="edge9" class="edge">
+<g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_shell_95_expansion_40__39_Mode_39__41__93_&#45;_91_expanding_93_">
 <title>shell_expansion(Mode)&#45;&gt;expanding</title>
 <g id="a_edge9"><a xlink:href="https://logtalk.org/library/shell_expansion_1.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1036.09,-256.41C1052.88,-280.74 1085.77,-321.88 1126,-339 1175.97,-360.26 2066,-332.24 2103,-372 2142.36,-414.3 2119.63,-446.67 2103,-502 2077.71,-586.17 2046.17,-596.27 1994,-667 1980.21,-685.7 1963.52,-705.97 1950.64,-721.16"/>
@@ -874,7 +942,7 @@
 </g>
 </g>
 <!-- heuristic_expansion(Mode) -->
-<g id="node13" class="node">
+<g id="node13" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_heuristic_95_expansion_40__39_Mode_39__41__93_">
 <title>heuristic_expansion(Mode)</title>
 <g id="a_node13"><a xlink:title="Expands rules of the form p if f and g to rule(p, [f,g|Tail], Length, Tail).">
 <polygon fill="cornsilk" stroke="black" points="1337.71,-256 1140.29,-256 1140.29,-217 1337.71,-217 1337.71,-256"/>
@@ -895,7 +963,7 @@
 </g>
 </g>
 <!-- heuristic_expansion(Mode)&#45;&gt;rule_expansion(Mode) -->
-<g id="edge12" class="edge">
+<g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_heuristic_95_expansion_40__39_Mode_39__41__93_&#45;_91_rule_95_expansion_40__39_Mode_39__41__93_">
 <title>heuristic_expansion(Mode)&#45;&gt;rule_expansion(Mode)</title>
 <g id="a_edge12"><a xlink:href="https://logtalk.org/library/heuristic_expansion_1.html" xlink:title="extends">
 <path fill="none" stroke="black" d="M1223.72,-256.41C1203.56,-279.95 1165.7,-319.41 1124,-339 1102.52,-349.09 934.76,-362.53 913,-372 885.64,-383.91 859.33,-405.33 840.87,-422.55"/>
@@ -908,7 +976,7 @@
 </g>
 </g>
 <!-- heuristic_expansion(Mode)&#45;&gt;expanding -->
-<g id="edge11" class="edge">
+<g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_heuristic_95_expansion_40__39_Mode_39__41__93_&#45;_91_expanding_93_">
 <title>heuristic_expansion(Mode)&#45;&gt;expanding</title>
 <g id="a_edge11"><a xlink:href="https://logtalk.org/library/heuristic_expansion_1.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1253.21,-256.47C1272.79,-280.85 1310.59,-322.06 1354,-339 1393.39,-354.37 2081.47,-329.23 2115,-355 2233.76,-446.27 2222.64,-587.85 2115,-692 2081.22,-724.68 2028.7,-737.45 1988.24,-742.32"/>
@@ -921,7 +989,7 @@
 </g>
 </g>
 <!-- benchmark_generators -->
-<g id="node14" class="node">
+<g id="node14" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_benchmark_95_generators_93_">
 <title>benchmark_generators</title>
 <g id="a_node14"><a xlink:title="Generates random data structures for use in benchmarks.">
 <polygon fill="cornsilk" stroke="black" points="1532.21,-265 1367.79,-265 1367.79,-208 1532.21,-208 1532.21,-265"/>
@@ -946,7 +1014,7 @@
 </g>
 </g>
 <!-- databasep -->
-<g id="node15" class="node">
+<g id="node15" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_databasep_93_">
 <title>databasep</title>
 <g id="a_node15"><a xlink:title="Database protocol.">
 <polygon fill="aquamarine" stroke="black" points="1220.61,-492 1129.39,-492 1129.39,-408 1226.61,-408 1226.61,-486 1220.61,-492"/>
@@ -982,7 +1050,7 @@
 </g>
 </g>
 <!-- demodb -->
-<g id="node16" class="node">
+<g id="node16" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_demodb_93_">
 <title>demodb</title>
 <g id="a_node16"><a xlink:title="Sample database of simple test programs.">
 <polygon fill="cornsilk" stroke="black" points="1634,-256 1562,-256 1562,-217 1634,-217 1634,-256"/>
@@ -1003,7 +1071,7 @@
 </g>
 </g>
 <!-- demodb&#45;&gt;databasep -->
-<g id="edge13" class="edge">
+<g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_demodb_93_&#45;_91_databasep_93_">
 <title>demodb&#45;&gt;databasep</title>
 <g id="a_edge13"><a xlink:href="https://logtalk.org/library/demodb_0.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1594.04,-256.46C1588.04,-280.05 1574.21,-319.58 1546,-339 1434.42,-415.81 1362.58,-308.36 1243,-372 1229.96,-378.94 1218.45,-389.68 1208.88,-400.95"/>
@@ -1016,7 +1084,7 @@
 </g>
 </g>
 <!-- interpreterp -->
-<g id="node17" class="node">
+<g id="node17" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_interpreterp_93_">
 <title>interpreterp</title>
 <g id="a_node17"><a xlink:title="Protocol for an interpreter.">
 <polygon fill="aquamarine" stroke="black" points="1675.81,-647 1570.19,-647 1570.19,-581 1681.81,-581 1681.81,-641 1675.81,-647"/>
@@ -1046,7 +1114,7 @@
 </g>
 </g>
 <!-- best_first -->
-<g id="node18" class="node">
+<g id="node18" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_best_95_first_93_">
 <title>best_first</title>
 <g id="a_node18"><a xlink:title="Best&#45;first framework for general logic programs.">
 <polygon fill="lightcyan" stroke="black" points="1927.21,-469.5 1828.79,-469.5 1828.79,-465.5 1824.79,-465.5 1824.79,-461.5 1828.79,-461.5 1828.79,-438.5 1824.79,-438.5 1824.79,-434.5 1828.79,-434.5 1828.79,-430.5 1927.21,-430.5 1927.21,-469.5"/>
@@ -1069,7 +1137,7 @@
 </g>
 </g>
 <!-- best_first&#45;&gt;interpreterp -->
-<g id="edge14" class="edge">
+<g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_best_95_first_93_&#45;_91_interpreterp_93_">
 <title>best_first&#45;&gt;interpreterp</title>
 <g id="a_edge14"><a xlink:href="https://logtalk.org/library/best_first_0.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1858.75,-469.76C1846.55,-480.67 1829.92,-493.83 1813,-502 1768.14,-523.65 1747.81,-504.31 1703.99,-528 1694.31,-533.23 1693.65,-537.09 1686,-545 1677.11,-554.2 1667.82,-564.41 1659.28,-574.06"/>
@@ -1082,7 +1150,7 @@
 </g>
 </g>
 <!-- dfs_interpreter -->
-<g id="node19" class="node">
+<g id="node19" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_dfs_95_interpreter_93_">
 <title>dfs_interpreter</title>
 <g id="a_node19"><a xlink:title="Depth&#45;first interpreter for general logic programs.">
 <polygon fill="cornsilk" stroke="black" points="1388.71,-469.5 1257.29,-469.5 1257.29,-430.5 1388.71,-430.5 1388.71,-469.5"/>
@@ -1103,7 +1171,7 @@
 </g>
 </g>
 <!-- dfs_interpreter&#45;&gt;interpreterp -->
-<g id="edge15" class="edge">
+<g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_dfs_95_interpreter_93_&#45;_91_interpreterp_93_">
 <title>dfs_interpreter&#45;&gt;interpreterp</title>
 <g id="a_edge15"><a xlink:href="https://logtalk.org/library/dfs_interpreter_0.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1351.84,-469.83C1367.38,-479.75 1387.01,-491.92 1405,-502 1456.94,-531.11 1517.45,-561.26 1562.02,-582.77"/>
@@ -1116,7 +1184,7 @@
 </g>
 </g>
 <!-- bfs_interpreter -->
-<g id="node20" class="node">
+<g id="node20" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_bfs_95_interpreter_93_">
 <title>bfs_interpreter</title>
 <g id="a_node20"><a xlink:title="Breadth&#45;first interpreter for general logic programs.">
 <polygon fill="cornsilk" stroke="black" points="1550.71,-469.5 1419.29,-469.5 1419.29,-430.5 1550.71,-430.5 1550.71,-469.5"/>
@@ -1137,7 +1205,7 @@
 </g>
 </g>
 <!-- bfs_interpreter&#45;&gt;interpreterp -->
-<g id="edge16" class="edge">
+<g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_bfs_95_interpreter_93_&#45;_91_interpreterp_93_">
 <title>bfs_interpreter&#45;&gt;interpreterp</title>
 <g id="a_edge16"><a xlink:href="https://logtalk.org/library/bfs_interpreter_0.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1501.45,-469.9C1523.58,-495.33 1563.48,-541.17 1592.16,-574.12"/>
@@ -1150,7 +1218,7 @@
 </g>
 </g>
 <!-- iddfs_interpreter(Increment) -->
-<g id="node21" class="node">
+<g id="node21" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_iddfs_95_interpreter_40__39_Increment_39__41__93_">
 <title>iddfs_interpreter(Increment)</title>
 <g id="a_node21"><a xlink:title="Iterative deepening depth&#45;first interpreter for general logic programs. Based on source code from The Craft of Prolog, by Richard O&#39;Keefe. The default value for the increment is 1.">
 <polygon fill="cornsilk" stroke="black" points="1798.62,-469.5 1581.38,-469.5 1581.38,-430.5 1798.62,-430.5 1798.62,-469.5"/>
@@ -1171,7 +1239,7 @@
 </g>
 </g>
 <!-- iddfs_interpreter(Increment)&#45;&gt;interpreterp -->
-<g id="edge17" class="edge">
+<g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_iddfs_95_interpreter_40__39_Increment_39__41__93_&#45;_91_interpreterp_93_">
 <title>iddfs_interpreter(Increment)&#45;&gt;interpreterp</title>
 <g id="a_edge17"><a xlink:href="https://logtalk.org/library/iddfs_interpreter_1.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1668.32,-469.8C1653.58,-484.08 1635.31,-505.11 1626.99,-528 1621.98,-541.78 1620.71,-557.67 1621.03,-571.96"/>
@@ -1184,7 +1252,7 @@
 </g>
 </g>
 <!-- bup_interpreter -->
-<g id="node22" class="node">
+<g id="node22" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_bup_95_interpreter_93_">
 <title>bup_interpreter</title>
 <g id="a_node22"><a xlink:title="Semi&#45;naive bottom&#45;up interpreter for general (stratified) logic programs. Magic transformation is realized through an expansion hook.">
 <polygon fill="cornsilk" stroke="black" points="2088.71,-469.5 1957.29,-469.5 1957.29,-430.5 2088.71,-430.5 2088.71,-469.5"/>
@@ -1205,7 +1273,7 @@
 </g>
 </g>
 <!-- bup_interpreter&#45;&gt;interpreterp -->
-<g id="edge18" class="edge">
+<g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_bup_95_interpreter_93_&#45;_91_interpreterp_93_">
 <title>bup_interpreter&#45;&gt;interpreterp</title>
 <g id="a_edge18"><a xlink:href="https://logtalk.org/library/bup_interpreter_0.html" xlink:title="implements">
 <path fill="none" stroke="black" d="M1998.51,-469.84C1982.88,-480.92 1961.72,-494.24 1941,-502 1873.12,-527.42 1849.77,-508.37 1780,-528 1769.83,-530.86 1768.24,-534.39 1758,-537 1726.8,-544.95 1714.57,-530.15 1686,-545 1672.93,-551.79 1661.39,-562.71 1652.02,-573.82"/>
@@ -1218,7 +1286,7 @@
 </g>
 </g>
 <!-- a_star_interpreter(W) -->
-<g id="node23" class="node">
+<g id="node23" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_a_95_star_95_interpreter_40__39_W_39__41__93_">
 <title>a_star_interpreter(W)</title>
 <g id="a_node23"><a xlink:title="A* interpreter for general logic programs. The parameter W is used to fine tune the behavior. W = 0 gives us a breadth&#45;first search and W = 1 gives us a greedy best&#45;first search. The default value for W is 0.5.">
 <polygon fill="cornsilk" stroke="black" points="1835.51,-256 1664.49,-256 1664.49,-217 1835.51,-217 1835.51,-256"/>
@@ -1239,7 +1307,7 @@
 </g>
 </g>
 <!-- a_star_interpreter(W)&#45;&gt;best_first -->
-<g id="edge19" class="edge">
+<g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91_a_95_star_95_interpreter_40__39_W_39__41__93_&#45;_91_best_95_first_93_">
 <title>a_star_interpreter(W)&#45;&gt;best_first</title>
 <g id="a_edge19"><a xlink:href="https://logtalk.org/library/a_star_interpreter_1.html" xlink:title="imports">
 <path fill="none" stroke="black" d="M1761.36,-256.27C1783.99,-293.66 1834.79,-377.61 1861.25,-421.33"/>
@@ -1253,7 +1321,7 @@
 </g>
 </g>
 <!-- shell(Interpreters) -->
-<g id="node24" class="node">
+<g id="node24" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_shell_40__39_Interpreters_39__41__93_">
 <title>shell(Interpreters)</title>
 <g id="a_node24"><a xlink:title="Prolog shell for the interpreters.">
 <polygon fill="cornsilk" stroke="black" points="2023.91,-265 1866.09,-265 1866.09,-208 2023.91,-208 2023.91,-265"/>
@@ -1278,7 +1346,7 @@
 </g>
 </g>
 <!-- shell -->
-<g id="node25" class="node">
+<g id="node25" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_shell_93_">
 <title>shell</title>
 <g id="a_node25"><a xlink:title="User frontend to start the application.">
 <polygon fill="cornsilk" stroke="black" points="2122.5,-269.5 2041.5,-269.5 2041.5,-203.5 2122.5,-203.5 2122.5,-269.5"/>
@@ -1306,7 +1374,7 @@
 </g>
 </g>
 <!-- xml -->
-<g id="node26" class="node">
+<g id="node26" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91_xml_93_">
 <title>xml</title>
 <g id="a_node26"><a xlink:title="Bi&#45;directional XML parser.">
 <polygon fill="cornsilk" stroke="black" points="2254.5,-278.5 2173.5,-278.5 2173.5,-194.5 2254.5,-194.5 2254.5,-278.5"/>

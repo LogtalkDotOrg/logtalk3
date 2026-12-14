@@ -7,17 +7,23 @@
 <!-- Title: language_profile_protocol_protocol Pages: 1 -->
 <svg width="552pt" height="288pt"
  viewBox="72.00 72.00 480.00 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_language_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_language_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_trigram_95_counts_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_trigram_95_counts_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_stop_95_word_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_stop_95_word_44_1_41__93_ { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 212)">
 <title>language_profile_protocol_protocol</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 404.06,-140 404.06,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol language_profile_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:22</text>
 <g id="clust1" class="cluster">
 <title>cluster_language_profile_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="language_profile_protocol">
 <path fill="snow" stroke="dimgray" d="M21.53,-46C21.53,-46 378.53,-46 378.53,-46 384.53,-46 390.53,-52 390.53,-58 390.53,-58 390.53,-116 390.53,-116 390.53,-122 384.53,-128 378.53,-128 378.53,-128 21.53,-128 21.53,-128 15.53,-128 9.53,-122 9.53,-116 9.53,-116 9.53,-58 9.53,-58 9.53,-52 15.53,-46 21.53,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/language_detection/language_profile_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/language_detection/language_profile_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/language_detection/language_profile_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/language_detection/language_profile_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="21.53" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">language_profile_protocol</text>
 </a>
 </g>
@@ -25,12 +31,12 @@
 </g>
 </g>
 <!-- language/1 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_language_44_1_41__93_">
 <title>language/1</title>
 <g id="a_node1"><a xlink:title="Returns the profile ISO 639&#45;1 language code.">
 <polygon fill="springgreen" stroke="black" points="111.94,-92 19.12,-92 19.12,-56 111.94,-56 111.94,-92"/>
 <text xml:space="preserve" text-anchor="start" x="27.12" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/language_detection/language_profile_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/language_detection/language_profile_protocol.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/language_detection/language_profile_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/language_detection/language_profile_protocol.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="32.53" y="-75.71" font-family="monospace" font-size="11.00">language/1</text>
 </a>
 </g>
@@ -42,12 +48,12 @@
 </g>
 </g>
 <!-- trigram_counts/1 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_trigram_95_counts_44_1_41__93_">
 <title>trigram_counts/1</title>
 <g id="a_node2"><a xlink:title="Returns the lexically sorted character&#45;trigram count vector.">
 <polygon fill="springgreen" stroke="black" points="262.74,-92 130.32,-92 130.32,-56 262.74,-56 262.74,-92"/>
 <text xml:space="preserve" text-anchor="start" x="138.32" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/language_detection/language_profile_protocol.lgt#L38" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/language_detection/language_profile_protocol.lgt#L38">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/language_detection/language_profile_protocol.lgt#L38" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/language_detection/language_profile_protocol.lgt#L38">
 <text xml:space="preserve" text-anchor="start" x="143.72" y="-75.71" font-family="monospace" font-size="11.00">trigram_counts/1</text>
 </a>
 </g>
@@ -59,12 +65,12 @@
 </g>
 </g>
 <!-- stop_word/1 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_stop_95_word_44_1_41__93_">
 <title>stop_word/1</title>
 <g id="a_node3"><a xlink:title="Enumerates canonical lowercase stop words.">
 <polygon fill="springgreen" stroke="black" points="380.24,-92 280.82,-92 280.82,-56 380.24,-56 380.24,-92"/>
 <text xml:space="preserve" text-anchor="start" x="288.82" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/language_detection/language_profile_protocol.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/language_detection/language_profile_protocol.lgt#L45">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/language_detection/language_profile_protocol.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/language_detection/language_profile_protocol.lgt#L45">
 <text xml:space="preserve" text-anchor="start" x="294.23" y="-75.71" font-family="monospace" font-size="11.00">stop_word/1</text>
 </a>
 </g>

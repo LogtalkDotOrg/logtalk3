@@ -7,17 +7,105 @@
 <!-- Title: file_load_diagram_1_object Pages: 1 -->
 <svg width="5281pt" height="405pt"
  viewBox="72.00 72.00 5209.00 333.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_sub_95_diagram_95__44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_sub_95_diagram_95__44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_reset_44_0_41__93_:hover) .logtalk-svg-node-_91__47__40_reset_44_0_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_default_95_option_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_default_95_option_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_diagram_95_description_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_diagram_95_description_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_diagram_95_name_95_suffix_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_diagram_95_name_95_suffix_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_message_95_diagram_95_description_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_message_95_diagram_95_description_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_modules_95_diagram_95_support_44__47__40_module_95_property_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_modules_95_diagram_95_support_44__47__40_module_95_property_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_diagram_95_name_95_suffix_44_1_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_diagram_95_name_95_suffix_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_4_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_4_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_3_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_modules_95_diagram_95_support_44__47__40_loaded_95_file_95_property_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_modules_95_diagram_95_support_44__47__40_loaded_95_file_95_property_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_default_95_option_44_1_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_default_95_option_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_file_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_file_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_filter_95_file_95_extension_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_filter_95_file_95_extension_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_add_95_link_95_options_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_add_95_link_95_options_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_omit_95_path_95_prefix_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_omit_95_path_95_prefix_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_add_95_node_95_zoom_95_option_44_4_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_add_95_node_95_zoom_95_option_44_4_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_output_95_node_44_6_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_output_95_node_44_6_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_included_95_file_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_remember_95_included_95_file_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_not_95_excluded_95_file_44_4_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_not_95_excluded_95_file_44_4_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_referenced_95_logtalk_95_file_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_remember_95_referenced_95_logtalk_95_file_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_edge_44_5_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_edge_44_5_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_referenced_95_prolog_95_file_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_remember_95_referenced_95_prolog_95_file_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_reset_44_0_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_reset_44_0_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_sub_95_diagram_95__44_1_41__93_, .logtalk-svg-edge-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_-_91__47__40_sub_95_diagram_95__44_1_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_sub_95_diagram_95__44_1_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_, .logtalk-svg-edge-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_-_91__47__40_sub_95_diagram_95__44_1_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_filter_95_file_95_extension_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_filter_95_file_95_extension_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_filter_95_file_95_extension_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_filter_95_file_95_extension_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_add_95_link_95_options_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_add_95_link_95_options_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_add_95_link_95_options_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_add_95_link_95_options_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_omit_95_path_95_prefix_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_omit_95_path_95_prefix_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_omit_95_path_95_prefix_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_omit_95_path_95_prefix_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_add_95_node_95_zoom_95_option_44_4_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_add_95_node_95_zoom_95_option_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_add_95_node_95_zoom_95_option_44_4_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_add_95_node_95_zoom_95_option_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_output_95_node_44_6_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_output_95_node_44_6_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_output_95_node_44_6_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_output_95_node_44_6_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_included_95_file_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_remember_95_included_95_file_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_included_95_file_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_remember_95_included_95_file_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_not_95_excluded_95_file_44_4_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_not_95_excluded_95_file_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_not_95_excluded_95_file_44_4_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_not_95_excluded_95_file_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_referenced_95_logtalk_95_file_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_remember_95_referenced_95_logtalk_95_file_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_referenced_95_logtalk_95_file_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_remember_95_referenced_95_logtalk_95_file_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_edge_44_5_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_edge_44_5_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_edge_44_5_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_edge_44_5_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_referenced_95_prolog_95_file_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_remember_95_referenced_95_prolog_95_file_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_remember_95_referenced_95_prolog_95_file_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__94__94__40__47__40_remember_95_referenced_95_prolog_95_file_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_, .logtalk-svg-edge-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_reset_44_0_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_reset_44_0_41__41__93_, .logtalk-svg-edge-_91__47__40_reset_44_0_41__93_-_91__94__94__40__47__40_reset_44_0_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_reset_44_0_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_reset_44_0_41__93_, .logtalk-svg-edge-_91__47__40_reset_44_0_41__93_-_91__94__94__40__47__40_reset_44_0_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_modules_95_diagram_95_support_44__47__40_module_95_property_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_modules_95_diagram_95_support_44__47__40_module_95_property_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_modules_95_diagram_95_support_44__47__40_module_95_property_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_modules_95_diagram_95_support_44__47__40_module_95_property_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_diagram_95_name_95_suffix_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_diagram_95_name_95_suffix_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_diagram_95_name_95_suffix_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_diagram_95_name_95_suffix_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_4_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_4_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_list_44__47__40_member_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_modules_95_diagram_95_support_44__47__40_loaded_95_file_95_property_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_modules_95_diagram_95_support_44__47__40_loaded_95_file_95_property_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_modules_95_diagram_95_support_44__47__40_loaded_95_file_95_property_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__58__58__40_modules_95_diagram_95_support_44__47__40_loaded_95_file_95_property_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_default_95_option_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_default_95_option_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_default_95_option_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_, .logtalk-svg-edge-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_default_95_option_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_file_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_file_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_file_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_, .logtalk-svg-edge-_91__47__40_output_95_sub_95_diagrams_44_1_41__93_-_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_file_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_default_95_option_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_default_95_option_44_1_41__93_-_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_default_95_option_44_1_41__93_, .logtalk-svg-edge-_91__47__40_default_95_option_44_1_41__93_-_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_sub_95_diagram_95__44_1_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__47__40_sub_95_diagram_95__44_1_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_sub_95_diagram_95__44_1_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_output_95_file_44_4_41__93_, .logtalk-svg-edge-_91__47__40_output_95_file_44_4_41__93_-_91__47__40_sub_95_diagram_95__44_1_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_reset_44_0_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_sub_95_diagram_95__44_1_41__93_, .logtalk-svg-edge-_91__47__40_reset_44_0_41__93_-_91__47__40_sub_95_diagram_95__44_1_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_sub_95_diagram_95__44_1_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_reset_44_0_41__93_, .logtalk-svg-edge-_91__47__40_reset_44_0_41__93_-_91__47__40_sub_95_diagram_95__44_1_41__93_) { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 329)">
 <title>file_load_diagram_1_object</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-257 5133,-257 5133,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk development tools</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object file_load_diagram/1</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:25</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:23</text>
 <g id="clust1" class="cluster">
 <title>cluster_file_load_diagram_1_object</title>
 <g id="a_clust1"><a xlink:title="file_load_diagram(Format)">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 5109,-46 5109,-46 5115,-46 5121,-52 5121,-58 5121,-58 5121,-233 5121,-233 5121,-239 5115,-245 5109,-245 5109,-245 20,-245 20,-245 14,-245 8,-239 8,-233 8,-233 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-229.46" font-family="monospace" font-size="10.00" fill="dimgray">file_load_diagram(Format)</text>
 </a>
 </g>
@@ -25,12 +113,12 @@
 </g>
 </g>
 <!-- sub_diagram_/1 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_sub_95_diagram_95__44_1_41__93_">
 <title>sub_diagram_/1</title>
 <g id="a_node1"><a xlink:title="Table of file sub&#45;diagrams to support their generation.">
 <polygon fill="#ff6a6a" stroke="black" points="4441.61,-92 4322.39,-92 4322.39,-56 4441.61,-56 4441.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4330.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L34">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L34" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L34">
 <text xml:space="preserve" text-anchor="start" x="4335.79" y="-75.71" font-family="monospace" font-size="11.00">sub_diagram_/1</text>
 </a>
 </g>
@@ -42,11 +130,11 @@
 </g>
 </g>
 <!-- output_file/4 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_output_95_file_44_4_41__93_">
 <title>output_file/4</title>
 <polygon fill="cornsilk" stroke="black" points="2462.31,-209 2349.69,-209 2349.69,-173 2462.31,-173 2462.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="2357.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="2363.09" y="-192.71" font-family="monospace" font-size="11.00">output_file/4</text>
 </a>
 </g>
@@ -56,20 +144,20 @@
 <text xml:space="preserve" text-anchor="start" x="2448.91" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;sub_diagram_/1 -->
-<g id="edge26" class="edge">
+<g id="edge26" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__47__40_sub_95_diagram_95__44_1_41__93_">
 <title>output_file/4&#45;&gt;sub_diagram_/1</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="updates">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="updates">
 <path fill="none" stroke="black" d="M2462.49,-189.55C2718.32,-187.32 3769.97,-175.89 4097,-137 4102.37,-136.36 4261.94,-102.84 4309.7,-92.59"/>
 <polygon fill="black" stroke="black" points="4309.59,-92.62 4314.6,-87.43 4321.31,-90.07 4316.3,-95.25 4309.59,-92.62"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="4139.96" y="-130.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
 </g>
 <!-- logtalk::loaded_file_property/2 -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
 <title>logtalk::loaded_file_property/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="623.72,-92 392.28,-92 392.28,-56 623.72,-56 623.72,-92"/>
 <text xml:space="preserve" text-anchor="start" x="400.28" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -83,20 +171,20 @@
 <text xml:space="preserve" text-anchor="start" x="610.32" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;logtalk::loaded_file_property/2 -->
-<g id="edge16" class="edge">
+<g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__58__58__40_logtalk_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
 <title>output_file/4&#45;&gt;logtalk::loaded_file_property/2</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2349.22,-188.58C2129.73,-182.73 1315.52,-157.69 635.33,-92.18"/>
 <polygon fill="black" stroke="black" points="635.87,-88.72 625.58,-91.24 635.19,-95.69 635.87,-88.72"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1168.1" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- modules_diagram_support::module_property/2 -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_modules_95_diagram_95_support_44__47__40_module_95_property_44_2_41__41__93_">
 <title>modules_diagram_support::module_property/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="946.02,-92 641.98,-92 641.98,-56 946.02,-56 946.02,-92"/>
 <text xml:space="preserve" text-anchor="start" x="649.98" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -110,20 +198,20 @@
 <text xml:space="preserve" text-anchor="start" x="932.62" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;modules_diagram_support::module_property/2 -->
-<g id="edge17" class="edge">
+<g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__58__58__40_modules_95_diagram_95_support_44__47__40_module_95_property_44_2_41__41__93_">
 <title>output_file/4&#45;&gt;modules_diagram_support::module_property/2</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2349.24,-186.94C2156.06,-176.36 1506.05,-139.42 957.41,-92.19"/>
 <polygon fill="black" stroke="black" points="957.87,-88.72 947.61,-91.34 957.27,-95.69 957.87,-88.72"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1512.98" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- entity_diagram(Format)::diagram_name_suffix/1 -->
-<g id="node11" class="node">
+<g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_diagram_95_name_95_suffix_44_1_41__41__93_">
 <title>entity_diagram(Format)::diagram_name_suffix/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1301.53,-92 964.47,-92 964.47,-56 1301.53,-56 1301.53,-92"/>
 <text xml:space="preserve" text-anchor="start" x="972.47" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -134,20 +222,20 @@
 <text xml:space="preserve" text-anchor="start" x="1288.13" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;entity_diagram(Format)::diagram_name_suffix/1 -->
-<g id="edge18" class="edge">
+<g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_diagram_95_name_95_suffix_44_1_41__41__93_">
 <title>output_file/4&#45;&gt;entity_diagram(Format)::diagram_name_suffix/1</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2349.46,-185.79C2235.95,-177.27 1972.27,-157.05 1751,-137 1602.21,-123.52 1433.45,-106.47 1309.93,-93.66"/>
 <polygon fill="black" stroke="black" points="1310.31,-90.18 1300,-92.63 1309.58,-97.15 1310.31,-90.18"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1751" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- os::decompose_file_name/4 -->
-<g id="node12" class="node">
+<g id="node12" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_4_41__41__93_">
 <title>os::decompose_file_name/4</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1510.91,-92 1319.09,-92 1319.09,-56 1510.91,-56 1510.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1327.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -161,20 +249,20 @@
 <text xml:space="preserve" text-anchor="start" x="1497.51" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;os::decompose_file_name/4 -->
-<g id="edge19" class="edge">
+<g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_4_41__41__93_">
 <title>output_file/4&#45;&gt;os::decompose_file_name/4</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2349.3,-185.32C2248.92,-176.86 2033.4,-157.96 1852,-137 1707.69,-120.32 1669.15,-114.2 1522.6,-92.37"/>
 <polygon fill="black" stroke="black" points="1523.3,-88.94 1512.89,-90.93 1522.27,-95.86 1523.3,-88.94"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1852" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::member/2 -->
-<g id="node13" class="node">
+<g id="node13" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
 <title>list::member/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1648.61,-92 1529.39,-92 1529.39,-56 1648.61,-56 1648.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1537.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -188,20 +276,20 @@
 <text xml:space="preserve" text-anchor="start" x="1635.21" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;list::member/2 -->
-<g id="edge20" class="edge">
+<g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_member_44_2_41__41__93_">
 <title>output_file/4&#45;&gt;list::member/2</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2349.36,-184.75C2225.83,-172.84 1922.88,-141.09 1660.05,-92.27"/>
 <polygon fill="black" stroke="black" points="1660.71,-88.83 1650.24,-90.43 1659.42,-95.71 1660.71,-88.83"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1924.14" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- os::decompose_file_name/3 -->
-<g id="node14" class="node">
+<g id="node14" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_3_41__41__93_">
 <title>os::decompose_file_name/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1858.91,-92 1667.09,-92 1667.09,-56 1858.91,-56 1858.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1675.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -215,20 +303,20 @@
 <text xml:space="preserve" text-anchor="start" x="1845.51" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;os::decompose_file_name/3 -->
-<g id="edge21" class="edge">
+<g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__58__58__40_os_44__47__40_decompose_95_file_95_name_44_3_41__41__93_">
 <title>output_file/4&#45;&gt;os::decompose_file_name/3</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="calls">
 <path fill="none" stroke="black" d="M2349.22,-179.84C2241.95,-160.66 2007.93,-118.81 1870.21,-94.18"/>
 <polygon fill="black" stroke="black" points="1871.19,-90.79 1860.73,-92.48 1869.96,-97.69 1871.19,-90.79"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71">
 <text xml:space="preserve" text-anchor="start" x="2103.78" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- modules_diagram_support::loaded_file_property/2 -->
-<g id="node15" class="node">
+<g id="node15" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_modules_95_diagram_95_support_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
 <title>modules_diagram_support::loaded_file_property/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2213.53,-92 1876.47,-92 1876.47,-56 2213.53,-56 2213.53,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1884.47" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -242,20 +330,20 @@
 <text xml:space="preserve" text-anchor="start" x="2200.13" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;modules_diagram_support::loaded_file_property/2 -->
-<g id="edge22" class="edge">
+<g id="edge22" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__58__58__40_modules_95_diagram_95_support_44__47__40_loaded_95_file_95_property_44_2_41__41__93_">
 <title>output_file/4&#45;&gt;modules_diagram_support::loaded_file_property/2</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L110" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M2351.17,-172.53C2286.58,-151.96 2179.36,-117.8 2110.47,-95.86"/>
 <polygon fill="black" stroke="black" points="2111.78,-92.6 2101.19,-92.9 2109.66,-99.27 2111.78,-92.6"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L110">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="2236.32" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^filter_file_extension/3 -->
-<g id="node19" class="node">
+<g id="node19" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_filter_95_file_95_extension_44_3_41__41__93_">
 <title>^^filter_file_extension/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2422.91,-92 2231.09,-92 2231.09,-56 2422.91,-56 2422.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2239.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -266,20 +354,20 @@
 <text xml:space="preserve" text-anchor="start" x="2409.51" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^filter_file_extension/3 -->
-<g id="edge2" class="edge">
+<g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_filter_95_file_95_extension_44_3_41__41__93_">
 <title>output_file/4&#45;&gt;^^filter_file_extension/3</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2394,-172.53C2381.05,-153.68 2360.27,-123.43 2345.28,-101.61"/>
 <polygon fill="black" stroke="black" points="2348.26,-99.76 2339.71,-93.5 2342.49,-103.73 2348.26,-99.76"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="2368.87" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^add_link_options/3 -->
-<g id="node20" class="node">
+<g id="node20" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_add_95_link_95_options_44_3_41__41__93_">
 <title>^^add_link_options/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2599.41,-92 2440.59,-92 2440.59,-56 2599.41,-56 2599.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2448.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -290,20 +378,20 @@
 <text xml:space="preserve" text-anchor="start" x="2586.01" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^add_link_options/3 -->
-<g id="edge3" class="edge">
+<g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_add_95_link_95_options_44_3_41__41__93_">
 <title>output_file/4&#45;&gt;^^add_link_options/3</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2423.31,-172.53C2442.42,-153.26 2473.35,-122.06 2495.07,-100.15"/>
 <polygon fill="black" stroke="black" points="2497.28,-102.89 2501.83,-93.33 2492.31,-97.97 2497.28,-102.89"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="2466.42" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^omit_path_prefix/3 -->
-<g id="node21" class="node">
+<g id="node21" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_omit_95_path_95_prefix_44_3_41__41__93_">
 <title>^^omit_path_prefix/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2776.41,-92 2617.59,-92 2617.59,-56 2776.41,-56 2776.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2625.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -314,20 +402,20 @@
 <text xml:space="preserve" text-anchor="start" x="2763.01" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^omit_path_prefix/3 -->
-<g id="edge4" class="edge">
+<g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_omit_95_path_95_prefix_44_3_41__41__93_">
 <title>output_file/4&#45;&gt;^^omit_path_prefix/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2450.2,-172.53C2501.73,-152.17 2586.92,-118.5 2642.5,-96.54"/>
 <polygon fill="black" stroke="black" points="2643.44,-99.93 2651.46,-93 2640.87,-93.42 2643.44,-99.93"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="2560.23" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^add_node_zoom_option/4 -->
-<g id="node22" class="node">
+<g id="node22" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_add_95_node_95_zoom_95_option_44_4_41__41__93_">
 <title>^^add_node_zoom_option/4</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2979.61,-92 2794.39,-92 2794.39,-56 2979.61,-56 2979.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="2802.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -338,20 +426,20 @@
 <text xml:space="preserve" text-anchor="start" x="2966.21" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^add_node_zoom_option/4 -->
-<g id="edge5" class="edge">
+<g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_add_95_node_95_zoom_95_option_44_4_41__41__93_">
 <title>output_file/4&#45;&gt;^^add_node_zoom_option/4</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2462.59,-176.47C2546.76,-156.35 2705.48,-118.4 2803.16,-95.04"/>
 <polygon fill="black" stroke="black" points="2803.79,-98.49 2812.7,-92.76 2802.16,-91.68 2803.79,-98.49"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="2660.92" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^output_node/6 -->
-<g id="node23" class="node">
+<g id="node23" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_output_95_node_44_6_41__41__93_">
 <title>^^output_node/6</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="3123.91,-92 2998.09,-92 2998.09,-56 3123.91,-56 3123.91,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3006.09" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -362,20 +450,20 @@
 <text xml:space="preserve" text-anchor="start" x="3110.51" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^output_node/6 -->
-<g id="edge6" class="edge">
+<g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_output_95_node_44_6_41__41__93_">
 <title>output_file/4&#45;&gt;^^output_node/6</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2462.5,-181.76C2564.95,-166.54 2788.35,-132.1 2986.62,-92.42"/>
 <polygon fill="black" stroke="black" points="2987.24,-95.86 2996.35,-90.46 2985.86,-89 2987.24,-95.86"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="2781.25" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^remember_included_file/1 -->
-<g id="node24" class="node">
+<g id="node24" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_remember_95_included_95_file_44_1_41__41__93_">
 <title>^^remember_included_file/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="3340.21,-92 3141.79,-92 3141.79,-56 3340.21,-56 3340.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3149.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -386,20 +474,20 @@
 <text xml:space="preserve" text-anchor="start" x="3326.81" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^remember_included_file/1 -->
-<g id="edge7" class="edge">
+<g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_remember_95_included_95_file_44_1_41__41__93_">
 <title>output_file/4&#45;&gt;^^remember_included_file/1</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M2462.63,-182.9C2583.29,-167.67 2874.87,-130.23 3130.19,-92.4"/>
 <polygon fill="black" stroke="black" points="3130.68,-95.87 3140.06,-90.94 3129.65,-88.95 3130.68,-95.87"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L47">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="2873.38" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^option/2 -->
-<g id="node25" class="node">
+<g id="node25" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>^^option/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="4048.41,-92 3955.59,-92 3955.59,-56 4048.41,-56 4048.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3963.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -410,20 +498,20 @@
 <text xml:space="preserve" text-anchor="start" x="4035.01" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^option/2 -->
-<g id="edge8" class="edge">
+<g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>output_file/4&#45;&gt;^^option/2</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="calls">
 <path fill="none" stroke="black" d="M2462.56,-188.99C2632.06,-185.61 3150.62,-172.89 3579,-137 3739.08,-123.59 3783.25,-125.88 3943.84,-92.26"/>
 <polygon fill="black" stroke="black" points="3944.56,-95.68 3953.62,-90.19 3943.11,-88.83 3944.56,-95.68"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71">
 <text xml:space="preserve" text-anchor="start" x="3693.29" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^not_excluded_file/4 -->
-<g id="node26" class="node">
+<g id="node26" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_not_95_excluded_95_file_44_4_41__41__93_">
 <title>^^not_excluded_file/4</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="3523.71,-92 3358.29,-92 3358.29,-56 3523.71,-56 3523.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3366.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -434,20 +522,20 @@
 <text xml:space="preserve" text-anchor="start" x="3510.31" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^not_excluded_file/4 -->
-<g id="edge9" class="edge">
+<g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_not_95_excluded_95_file_44_4_41__41__93_">
 <title>output_file/4&#45;&gt;^^not_excluded_file/4</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="calls">
 <path fill="none" stroke="black" d="M2462.79,-185.68C2608.14,-174.27 3005.56,-140.96 3346.46,-92.31"/>
 <polygon fill="black" stroke="black" points="3346.9,-95.78 3356.31,-90.89 3345.91,-88.85 3346.9,-95.78"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L71">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L71">
 <text xml:space="preserve" text-anchor="start" x="3064.69" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^remember_referenced_logtalk_file/1 -->
-<g id="node27" class="node">
+<g id="node27" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_remember_95_referenced_95_logtalk_95_file_44_1_41__41__93_">
 <title>^^remember_referenced_logtalk_file/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="3806.22,-92 3541.78,-92 3541.78,-56 3806.22,-56 3806.22,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3549.78" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -458,20 +546,20 @@
 <text xml:space="preserve" text-anchor="start" x="3792.82" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^remember_referenced_logtalk_file/1 -->
-<g id="edge10" class="edge">
+<g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_remember_95_referenced_95_logtalk_95_file_44_1_41__41__93_">
 <title>output_file/4&#45;&gt;^^remember_referenced_logtalk_file/1</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L87" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M2462.39,-186.17C2580.17,-178.05 2860.86,-158.13 3096,-137 3286.76,-119.85 3337.06,-113.91 3530.13,-92.31"/>
 <polygon fill="black" stroke="black" points="3530.49,-95.8 3540.04,-91.21 3529.71,-88.84 3530.49,-95.8"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L87">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="3188.52" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^save_edge/5 -->
-<g id="node28" class="node">
+<g id="node28" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_">
 <title>^^save_edge/5</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="3937.31,-92 3824.69,-92 3824.69,-56 3937.31,-56 3937.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="3832.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -482,20 +570,20 @@
 <text xml:space="preserve" text-anchor="start" x="3923.91" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^save_edge/5 -->
-<g id="edge11" class="edge">
+<g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_save_95_edge_44_5_41__41__93_">
 <title>output_file/4&#45;&gt;^^save_edge/5</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L87" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L87" xlink:title="calls">
 <path fill="none" stroke="black" d="M2462.49,-189.88C2652.47,-188.68 3285.5,-178.17 3812.99,-92.15"/>
 <polygon fill="black" stroke="black" points="3813.46,-95.62 3822.76,-90.54 3812.33,-88.71 3813.46,-95.62"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L87">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L87" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L87">
 <text xml:space="preserve" text-anchor="start" x="3547.5" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^edge/5 -->
-<g id="node29" class="node">
+<g id="node29" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_edge_44_5_41__41__93_">
 <title>^^edge/5</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="97.81,-92 18.19,-92 18.19,-56 97.81,-56 97.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -506,20 +594,20 @@
 <text xml:space="preserve" text-anchor="start" x="84.4" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^edge/5 -->
-<g id="edge12" class="edge">
+<g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_edge_44_5_41__41__93_">
 <title>output_file/4&#45;&gt;^^edge/5</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L97" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L97" xlink:title="calls">
 <path fill="none" stroke="black" d="M2349.52,-188.64C2146.02,-183.63 1431.22,-165.02 842,-137 518.76,-121.63 429.9,-155.46 109.15,-92.09"/>
 <polygon fill="black" stroke="black" points="110.11,-88.72 99.62,-90.19 108.74,-95.58 110.11,-88.72"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L97">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="842" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^remember_referenced_prolog_file/1 -->
-<g id="node30" class="node">
+<g id="node30" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_remember_95_referenced_95_prolog_95_file_44_1_41__41__93_">
 <title>^^remember_referenced_prolog_file/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="373.92,-92 116.08,-92 116.08,-56 373.92,-56 373.92,-92"/>
 <text xml:space="preserve" text-anchor="start" x="124.08" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -530,24 +618,24 @@
 <text xml:space="preserve" text-anchor="start" x="360.52" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_file/4&#45;&gt;^^remember_referenced_prolog_file/1 -->
-<g id="edge13" class="edge">
+<g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_file_44_4_41__93_&#45;_91__94__94__40__47__40_remember_95_referenced_95_prolog_95_file_44_1_41__41__93_">
 <title>output_file/4&#45;&gt;^^remember_referenced_prolog_file/1</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L110" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L110" xlink:title="calls">
 <path fill="none" stroke="black" d="M2349.33,-188.41C2162.22,-183.02 1547.12,-164.27 1039,-137 750.88,-121.54 675.8,-119.91 385.56,-92.22"/>
 <polygon fill="black" stroke="black" points="386.05,-88.75 375.77,-91.28 385.39,-95.72 386.05,-88.75"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L110">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="1039" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- output_sub_diagrams/1 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_output_95_sub_95_diagrams_44_1_41__93_">
 <title>output_sub_diagrams/1</title>
 <polygon fill="cornsilk" stroke="black" points="4266.71,-209 4101.29,-209 4101.29,-173 4266.71,-173 4266.71,-209"/>
 <text xml:space="preserve" text-anchor="start" x="4109.29" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133">
+<g id="a_node3_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="4114.69" y="-192.71" font-family="monospace" font-size="11.00">output_sub_diagrams/1</text>
 </a>
 </g>
@@ -557,20 +645,20 @@
 <text xml:space="preserve" text-anchor="start" x="4253.31" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_sub_diagrams/1&#45;&gt;sub_diagram_/1 -->
-<g id="edge1" class="edge">
+<g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_sub_95_diagrams_44_1_41__93_&#45;_91__47__40_sub_95_diagram_95__44_1_41__93_">
 <title>output_sub_diagrams/1&#45;&gt;sub_diagram_/1</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="calls">
 <path fill="none" stroke="black" d="M4206.17,-172.57C4223.33,-159.48 4247.98,-141.55 4271,-128 4289.94,-116.84 4311.59,-106.09 4330.72,-97.22"/>
 <polygon fill="black" stroke="black" points="4332.04,-100.46 4339.67,-93.12 4329.12,-94.1 4332.04,-100.46"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="4271" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- entity_diagram(Format)::default_option/1 -->
-<g id="node16" class="node">
+<g id="node16" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_default_95_option_44_1_41__41__93_">
 <title>entity_diagram(Format)::default_option/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="4764.02,-92 4459.98,-92 4459.98,-56 4764.02,-56 4764.02,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4467.98" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -584,20 +672,20 @@
 <text xml:space="preserve" text-anchor="start" x="4750.62" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_sub_diagrams/1&#45;&gt;entity_diagram(Format)::default_option/1 -->
-<g id="edge23" class="edge">
+<g id="edge23" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_sub_95_diagrams_44_1_41__93_&#45;_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_default_95_option_44_1_41__41__93_">
 <title>output_sub_diagrams/1&#45;&gt;entity_diagram(Format)::default_option/1</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="calls">
 <path fill="none" stroke="black" d="M4220.81,-172.65C4257.53,-155.43 4309.91,-131.16 4320,-128 4366.31,-113.49 4418.08,-102.48 4465.01,-94.36"/>
 <polygon fill="black" stroke="black" points="4465.44,-97.84 4474.71,-92.72 4464.27,-90.94 4465.44,-97.84"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="4320" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- entity_diagram(Format)::file/2 -->
-<g id="node17" class="node">
+<g id="node17" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_file_44_2_41__41__93_">
 <title>entity_diagram(Format)::file/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="4304.02,-92 4065.98,-92 4065.98,-56 4304.02,-56 4304.02,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4073.98" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -611,37 +699,37 @@
 <text xml:space="preserve" text-anchor="start" x="4290.62" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- output_sub_diagrams/1&#45;&gt;entity_diagram(Format)::file/2 -->
-<g id="edge24" class="edge">
+<g id="edge24" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_sub_95_diagrams_44_1_41__93_&#45;_91__58__58__40_entity_95_diagram_40__39_Format_39__41__44__47__40_file_44_2_41__41__93_">
 <title>output_sub_diagrams/1&#45;&gt;entity_diagram(Format)::file/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="calls">
 <path fill="none" stroke="black" d="M4184.15,-172.53C4184.31,-154.28 4184.56,-125.33 4184.75,-103.7"/>
 <polygon fill="black" stroke="black" points="4188.25,-103.8 4184.84,-93.77 4181.25,-103.74 4188.25,-103.8"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="4184.53" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- output_sub_diagrams/1&#45;&gt;^^option/2 -->
-<g id="edge14" class="edge">
+<g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_output_95_sub_95_diagrams_44_1_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>output_sub_diagrams/1&#45;&gt;^^option/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="calls">
 <path fill="none" stroke="black" d="M4138.47,-172.61C4116.89,-163.44 4091.25,-151.15 4070,-137 4054.22,-126.5 4038.46,-112.42 4026.1,-100.33"/>
 <polygon fill="black" stroke="black" points="4028.73,-98.02 4019.19,-93.42 4023.78,-102.96 4028.73,-98.02"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L133">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="4070" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- reset/0 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_reset_44_0_41__93_">
 <title>reset/0</title>
 <polygon fill="cornsilk" stroke="black" points="4357.5,-209 4284.5,-209 4284.5,-173 4357.5,-173 4357.5,-209"/>
 <text xml:space="preserve" text-anchor="start" x="4292.5" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L142">
+<g id="a_node4_12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="4297.9" y="-192.71" font-family="monospace" font-size="11.00">reset/0</text>
 </a>
 </g>
@@ -651,20 +739,20 @@
 <text xml:space="preserve" text-anchor="start" x="4344.1" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- reset/0&#45;&gt;sub_diagram_/1 -->
-<g id="edge27" class="edge">
+<g id="edge27" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_reset_44_0_41__93_&#45;_91__47__40_sub_95_diagram_95__44_1_41__93_">
 <title>reset/0&#45;&gt;sub_diagram_/1</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="updates">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="updates">
 <path fill="none" stroke="black" d="M4330.95,-172.94C4336.9,-162.61 4344.54,-149.13 4351,-137 4356.69,-126.31 4362.7,-114.45 4367.89,-103.98"/>
 <polygon fill="black" stroke="black" points="4367.85,-104.07 4366.91,-96.92 4373.15,-93.3 4374.09,-100.45 4367.85,-104.07"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L142">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="4355.39" y="-130.21" font-family="monospace" font-size="9.00">updates</text>
 </a>
 </g>
 </g>
 <!-- ^^reset/0 -->
-<g id="node31" class="node">
+<g id="node31" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_reset_44_0_41__41__93_">
 <title>^^reset/0</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="4868.11,-92 4781.89,-92 4781.89,-56 4868.11,-56 4868.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4789.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -675,24 +763,24 @@
 <text xml:space="preserve" text-anchor="start" x="4854.7" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- reset/0&#45;&gt;^^reset/0 -->
-<g id="edge15" class="edge">
+<g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_reset_44_0_41__93_&#45;_91__94__94__40__47__40_reset_44_0_41__41__93_">
 <title>reset/0&#45;&gt;^^reset/0</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="calls">
 <path fill="none" stroke="black" d="M4357.99,-175.76C4361.02,-174.77 4364.05,-173.83 4367,-173 4540.52,-123.96 4592.93,-138.07 4770.38,-92.53"/>
 <polygon fill="black" stroke="black" points="4771.16,-95.95 4779.95,-90.05 4769.4,-89.17 4771.16,-95.95"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L142">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L142" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L142">
 <text xml:space="preserve" text-anchor="start" x="4590.28" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- default_option/1 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_default_95_option_44_1_41__93_">
 <title>default_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="4508.21,-209 4375.79,-209 4375.79,-173 4508.21,-173 4508.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="4383.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L147">
+<g id="a_node5_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L147" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L147">
 <text xml:space="preserve" text-anchor="start" x="4389.19" y="-192.71" font-family="monospace" font-size="11.00">default_option/1</text>
 </a>
 </g>
@@ -702,7 +790,7 @@
 <text xml:space="preserve" text-anchor="start" x="4494.81" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- logtalk::expand_library_path/2 -->
-<g id="node18" class="node">
+<g id="node18" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_">
 <title>logtalk::expand_library_path/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="5111.42,-92 4886.58,-92 4886.58,-56 5111.42,-56 5111.42,-92"/>
 <text xml:space="preserve" text-anchor="start" x="4894.58" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -716,24 +804,24 @@
 <text xml:space="preserve" text-anchor="start" x="5098.02" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- default_option/1&#45;&gt;logtalk::expand_library_path/2 -->
-<g id="edge25" class="edge">
+<g id="edge25" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_default_95_option_44_1_41__93_&#45;_91__58__58__40_logtalk_44__47__40_expand_95_library_95_path_44_2_41__41__93_">
 <title>default_option/1&#45;&gt;logtalk::expand_library_path/2</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L155" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L155" xlink:title="calls">
 <path fill="none" stroke="black" d="M4508.64,-174.81C4511.46,-174.2 4514.26,-173.59 4517,-173 4648.84,-144.66 4801.43,-113.99 4899.01,-94.65"/>
 <polygon fill="black" stroke="black" points="4899.43,-98.14 4908.55,-92.76 4898.07,-91.27 4899.43,-98.14"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L155" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L155">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L155" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L155">
 <text xml:space="preserve" text-anchor="start" x="4728.35" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- diagram_description/1 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_diagram_95_description_44_1_41__93_">
 <title>diagram_description/1</title>
 <polygon fill="cornsilk" stroke="black" points="4691.71,-209 4526.29,-209 4526.29,-173 4691.71,-173 4691.71,-209"/>
 <text xml:space="preserve" text-anchor="start" x="4534.29" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L181">
+<g id="a_node6_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L181" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L181">
 <text xml:space="preserve" text-anchor="start" x="4539.69" y="-192.71" font-family="monospace" font-size="11.00">diagram_description/1</text>
 </a>
 </g>
@@ -743,11 +831,11 @@
 <text xml:space="preserve" text-anchor="start" x="4678.31" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- diagram_name_suffix/1 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_diagram_95_name_95_suffix_44_1_41__93_">
 <title>diagram_name_suffix/1</title>
 <polygon fill="cornsilk" stroke="black" points="4874.71,-209 4709.29,-209 4709.29,-173 4874.71,-173 4874.71,-209"/>
 <text xml:space="preserve" text-anchor="start" x="4717.29" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L183">
+<g id="a_node7_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L183">
 <text xml:space="preserve" text-anchor="start" x="4722.69" y="-192.71" font-family="monospace" font-size="11.00">diagram_name_suffix/1</text>
 </a>
 </g>
@@ -757,11 +845,11 @@
 <text xml:space="preserve" text-anchor="start" x="4861.31" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- message_diagram_description/1 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_message_95_diagram_95_description_44_1_41__93_">
 <title>message_diagram_description/1</title>
 <polygon fill="cornsilk" stroke="black" points="5111.12,-209 4892.88,-209 4892.88,-173 5111.12,-173 5111.12,-209"/>
 <text xml:space="preserve" text-anchor="start" x="4900.88" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/tools/diagrams/file_load_diagram.lgt#L185">
+<g id="a_node8_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/tools/diagrams/file_load_diagram.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="4906.28" y="-192.71" font-family="monospace" font-size="11.00">message_diagram_description/1</text>
 </a>
 </g>

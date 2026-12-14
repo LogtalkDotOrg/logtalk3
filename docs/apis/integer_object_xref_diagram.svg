@@ -7,17 +7,37 @@
 <!-- Title: integer_object Pages: 1 -->
 <svg width="998pt" height="405pt"
  viewBox="72.00 72.00 926.00 333.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_between_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_between_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_plus_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_plus_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_succ_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_succ_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_sequence_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_sequence_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_sequence_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_sequence_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_power_95_sequence_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_power_95_sequence_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_valid_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_valid_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_gen_95_sequence_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_gen_95_sequence_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_gen_95_sequence_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_gen_95_sequence_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_gen_95_power_95_sequence_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_gen_95_power_95_sequence_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_check_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_check_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_sequence_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_gen_95_sequence_44_3_41__93_, .logtalk-svg-edge-_91__47__40_sequence_44_3_41__93_-_91__47__40_gen_95_sequence_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_gen_95_sequence_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_sequence_44_3_41__93_, .logtalk-svg-edge-_91__47__40_sequence_44_3_41__93_-_91__47__40_gen_95_sequence_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_sequence_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_gen_95_sequence_44_4_41__93_, .logtalk-svg-edge-_91__47__40_sequence_44_4_41__93_-_91__47__40_gen_95_sequence_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_gen_95_sequence_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_sequence_44_4_41__93_, .logtalk-svg-edge-_91__47__40_sequence_44_4_41__93_-_91__47__40_gen_95_sequence_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_power_95_sequence_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_gen_95_power_95_sequence_44_4_41__93_, .logtalk-svg-edge-_91__47__40_power_95_sequence_44_4_41__93_-_91__47__40_gen_95_power_95_sequence_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_gen_95_power_95_sequence_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_power_95_sequence_44_4_41__93_, .logtalk-svg-edge-_91__47__40_power_95_sequence_44_4_41__93_-_91__47__40_gen_95_power_95_sequence_44_4_41__93_) { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 329)">
 <title>integer_object</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-257 850,-257 850,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object integer</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:25</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:23</text>
 <g id="clust1" class="cluster">
 <title>cluster_integer_object</title>
 <g id="a_clust1"><a xlink:title="integer">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 826,-46 826,-46 832,-46 838,-52 838,-58 838,-58 838,-233 838,-233 838,-239 832,-245 826,-245 826,-245 20,-245 20,-245 14,-245 8,-239 8,-233 8,-233 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-229.46" font-family="monospace" font-size="10.00" fill="dimgray">integer</text>
 </a>
 </g>
@@ -25,12 +45,12 @@
 </g>
 </g>
 <!-- between/3 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_between_44_3_41__93_">
 <title>between/3</title>
 <g id="a_node1"><a xlink:title="Returns integers in the interval defined by the two first arguments.">
 <polygon fill="springgreen" stroke="black" points="104.11,-209 17.89,-209 17.89,-173 104.11,-173 104.11,-209"/>
 <text xml:space="preserve" text-anchor="start" x="25.89" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L35">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L35" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L35">
 <text xml:space="preserve" text-anchor="start" x="31.3" y="-192.71" font-family="monospace" font-size="11.00">between/3</text>
 </a>
 </g>
@@ -42,12 +62,12 @@
 </g>
 </g>
 <!-- plus/3 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_plus_44_3_41__93_">
 <title>plus/3</title>
 <g id="a_node2"><a xlink:title="Reversible integer sum. At least two of the arguments must be instantiated to integers.">
 <polygon fill="springgreen" stroke="black" points="188.2,-209 121.8,-209 121.8,-173 188.2,-173 188.2,-209"/>
 <text xml:space="preserve" text-anchor="start" x="129.8" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L43" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L43">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L43" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L43">
 <text xml:space="preserve" text-anchor="start" x="135.2" y="-192.71" font-family="monospace" font-size="11.00">plus/3</text>
 </a>
 </g>
@@ -59,12 +79,12 @@
 </g>
 </g>
 <!-- succ/2 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_succ_44_2_41__93_">
 <title>succ/2</title>
 <g id="a_node3"><a xlink:title="Successor of a natural number. At least one of the arguments must be instantiated to a natural number.">
 <polygon fill="springgreen" stroke="black" points="272.2,-209 205.8,-209 205.8,-173 272.2,-173 272.2,-209"/>
 <text xml:space="preserve" text-anchor="start" x="213.8" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L52">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="219.2" y="-192.71" font-family="monospace" font-size="11.00">succ/2</text>
 </a>
 </g>
@@ -76,12 +96,12 @@
 </g>
 </g>
 <!-- sequence/3 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_sequence_44_3_41__93_">
 <title>sequence/3</title>
 <g id="a_node4"><a xlink:title="Generates a list with the sequence of all integers in the interval ``[Lower,Upper]``. Assumes ``Lower =&lt; Upper`` and fails otherwise.">
 <polygon fill="springgreen" stroke="black" points="383.41,-209 290.59,-209 290.59,-173 383.41,-173 383.41,-209"/>
 <text xml:space="preserve" text-anchor="start" x="298.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L60">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="303.99" y="-192.71" font-family="monospace" font-size="11.00">sequence/3</text>
 </a>
 </g>
@@ -93,11 +113,11 @@
 </g>
 </g>
 <!-- gen_sequence/3 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_gen_95_sequence_44_3_41__93_">
 <title>gen_sequence/3</title>
 <polygon fill="cornsilk" stroke="black" points="370.61,-92 251.39,-92 251.39,-56 370.61,-56 370.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="259.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L154">
+<g id="a_node8_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L154" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L154">
 <text xml:space="preserve" text-anchor="start" x="264.79" y="-75.71" font-family="monospace" font-size="11.00">gen_sequence/3</text>
 </a>
 </g>
@@ -107,25 +127,25 @@
 <text xml:space="preserve" text-anchor="start" x="357.21" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- sequence/3&#45;&gt;gen_sequence/3 -->
-<g id="edge1" class="edge">
+<g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sequence_44_3_41__93_&#45;_91__47__40_gen_95_sequence_44_3_41__93_">
 <title>sequence/3&#45;&gt;gen_sequence/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L150" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L150" xlink:title="calls">
 <path fill="none" stroke="black" d="M333.05,-172.53C328.9,-154.19 322.32,-125.06 317.42,-103.4"/>
 <polygon fill="black" stroke="black" points="320.85,-102.71 315.23,-93.73 314.03,-104.26 320.85,-102.71"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L150">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L150" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L150">
 <text xml:space="preserve" text-anchor="start" x="324.78" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- sequence/4 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_sequence_44_4_41__93_">
 <title>sequence/4</title>
 <g id="a_node5"><a xlink:title="Generates a list with the sequence of integers in the interval ``[Lower,Upper]`` by ``Step``. Assumes ``Lower =&lt; Upper, Step &gt;= 1`` and fails otherwise.">
 <polygon fill="springgreen" stroke="black" points="494.41,-209 401.59,-209 401.59,-173 494.41,-173 494.41,-209"/>
 <text xml:space="preserve" text-anchor="start" x="409.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L67">
+<g id="a_node5_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L67">
 <text xml:space="preserve" text-anchor="start" x="414.99" y="-192.71" font-family="monospace" font-size="11.00">sequence/4</text>
 </a>
 </g>
@@ -137,11 +157,11 @@
 </g>
 </g>
 <!-- gen_sequence/4 -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_gen_95_sequence_44_4_41__93_">
 <title>gen_sequence/4</title>
 <polygon fill="cornsilk" stroke="black" points="507.61,-92 388.39,-92 388.39,-56 507.61,-56 507.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="396.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L166">
+<g id="a_node9_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="401.79" y="-75.71" font-family="monospace" font-size="11.00">gen_sequence/4</text>
 </a>
 </g>
@@ -151,25 +171,25 @@
 <text xml:space="preserve" text-anchor="start" x="494.21" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- sequence/4&#45;&gt;gen_sequence/4 -->
-<g id="edge2" class="edge">
+<g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_sequence_44_4_41__93_&#45;_91__47__40_gen_95_sequence_44_4_41__93_">
 <title>sequence/4&#45;&gt;gen_sequence/4</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L161" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L161" xlink:title="calls">
 <path fill="none" stroke="black" d="M448,-172.53C448,-154.28 448,-125.33 448,-103.7"/>
 <polygon fill="black" stroke="black" points="451.5,-103.77 448,-93.77 444.5,-103.77 451.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L161">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L161">
 <text xml:space="preserve" text-anchor="start" x="448" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- power_sequence/4 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_power_95_sequence_44_4_41__93_">
 <title>power_sequence/4</title>
 <g id="a_node6"><a xlink:title="Generates a list of exponentiation results given ``[Lower,Upper]`` sequence of exponents and ``Base``. Assumes ``Lower =&lt; Upper`` and ``Base &gt; 1`` and fails otherwise.">
 <polygon fill="springgreen" stroke="black" points="645.21,-209 512.79,-209 512.79,-173 645.21,-173 645.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="520.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L74">
+<g id="a_node6_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="526.19" y="-192.71" font-family="monospace" font-size="11.00">power_sequence/4</text>
 </a>
 </g>
@@ -181,11 +201,11 @@
 </g>
 </g>
 <!-- gen_power_sequence/4 -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_gen_95_power_95_sequence_44_4_41__93_">
 <title>gen_power_sequence/4</title>
 <polygon fill="cornsilk" stroke="black" points="684.41,-92 525.59,-92 525.59,-56 684.41,-56 684.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="533.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L183">
+<g id="a_node10_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L183" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L183">
 <text xml:space="preserve" text-anchor="start" x="538.99" y="-75.71" font-family="monospace" font-size="11.00">gen_power_sequence/4</text>
 </a>
 </g>
@@ -195,24 +215,24 @@
 <text xml:space="preserve" text-anchor="start" x="671.01" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- power_sequence/4&#45;&gt;gen_power_sequence/4 -->
-<g id="edge3" class="edge">
+<g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_power_95_sequence_44_4_41__93_&#45;_91__47__40_gen_95_power_95_sequence_44_4_41__93_">
 <title>power_sequence/4&#45;&gt;gen_power_sequence/4</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L177" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L177" xlink:title="calls">
 <path fill="none" stroke="black" d="M582.95,-172.53C587.1,-154.19 593.68,-125.06 598.58,-103.4"/>
 <polygon fill="black" stroke="black" points="601.97,-104.26 600.77,-93.73 595.15,-102.71 601.97,-104.26"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L177">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L177" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L177">
 <text xml:space="preserve" text-anchor="start" x="592.78" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- valid/1 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_valid_44_1_41__93_">
 <title>valid/1</title>
 <polygon fill="cornsilk" stroke="black" points="736.5,-209 663.5,-209 663.5,-173 736.5,-173 736.5,-209"/>
 <text xml:space="preserve" text-anchor="start" x="671.5" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L191">
+<g id="a_node7_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L191">
 <text xml:space="preserve" text-anchor="start" x="676.9" y="-192.71" font-family="monospace" font-size="11.00">valid/1</text>
 </a>
 </g>
@@ -222,11 +242,11 @@
 <text xml:space="preserve" text-anchor="start" x="723.1" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- check/1 -->
-<g id="node11" class="node">
+<g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_check_44_1_41__93_">
 <title>check/1</title>
 <polygon fill="cornsilk" stroke="black" points="827.5,-209 754.5,-209 754.5,-173 827.5,-173 827.5,-209"/>
 <text xml:space="preserve" text-anchor="start" x="762.5" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L194" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/types/integer.lgt#L194">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L194" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/types/integer.lgt#L194">
 <text xml:space="preserve" text-anchor="start" x="767.9" y="-192.71" font-family="monospace" font-size="11.00">check/1</text>
 </a>
 </g>

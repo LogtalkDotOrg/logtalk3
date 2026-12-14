@@ -7,17 +7,84 @@
 <!-- Title: quadratic_penalty_2_object Pages: 1 -->
 <svg width="1640pt" height="639pt"
  viewBox="72.00 72.00 1568.00 567.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_run_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_termination_95_reason_44_8_41__93_:hover) .logtalk-svg-node-_91__47__40_outer_95_termination_95_reason_44_8_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) .logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_report_95_outer_44_6_41__93_:hover) .logtalk-svg-node-_91__47__40_report_95_outer_44_6_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_default_95_option_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_default_95_option_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_valid_95_option_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_valid_95_option_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_initial_95_point_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_initial_95_point_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_direction_95_sign_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_direction_95_sign_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_build_95_inner_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_build_95_inner_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_update_95_penalty_44_6_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_update_95_penalty_44_6_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_objective_95_direction_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_objective_95_direction_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_validate_95_numeric_95_vector_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_validate_95_numeric_95_vector_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_abs_95_max_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_abs_95_max_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_positive_95_max_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_positive_95_max_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_default_95_option_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_default_95_option_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_option_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_valid_95_option_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__47__40_constraint_95_violation_44_2_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_run_44_4_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__47__40_constraint_95_violation_44_2_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__47__40_outer_95_loop_44_22_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_run_44_4_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__47__40_outer_95_loop_44_22_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_termination_95_reason_44_8_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__47__40_outer_95_termination_95_reason_44_8_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_termination_95_reason_44_8_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_run_44_4_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__47__40_outer_95_termination_95_reason_44_8_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__47__40_constraint_95_violation_44_2_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__47__40_constraint_95_violation_44_2_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_report_95_outer_44_6_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__47__40_report_95_outer_44_6_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_report_95_outer_44_6_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__47__40_report_95_outer_44_6_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_run_44_4_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_run_44_4_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_run_44_4_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_initial_95_point_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_initial_95_point_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_initial_95_point_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_run_44_4_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_initial_95_point_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_run_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_direction_95_sign_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_direction_95_sign_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_direction_95_sign_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_run_44_4_41__93_, .logtalk-svg-edge-_91__47__40_run_44_4_41__93_-_91__94__94__40__47__40_direction_95_sign_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_termination_95_reason_44_8_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_outer_95_termination_95_reason_44_8_41__93_-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_termination_95_reason_44_8_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_termination_95_reason_44_8_41__93_-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_build_95_inner_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__94__94__40__47__40_build_95_inner_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_build_95_inner_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__94__94__40__47__40_build_95_inner_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_update_95_penalty_44_6_41__41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__94__94__40__47__40_update_95_penalty_44_6_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_update_95_penalty_44_6_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__94__94__40__47__40_update_95_penalty_44_6_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_objective_95_direction_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__94__94__40__47__40_objective_95_direction_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_objective_95_direction_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__94__94__40__47__40_objective_95_direction_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_validate_95_numeric_95_vector_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_constraint_95_violation_44_2_41__93_-_91__94__94__40__47__40_validate_95_numeric_95_vector_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_validate_95_numeric_95_vector_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_, .logtalk-svg-edge-_91__47__40_constraint_95_violation_44_2_41__93_-_91__94__94__40__47__40_validate_95_numeric_95_vector_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_abs_95_max_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_constraint_95_violation_44_2_41__93_-_91__94__94__40__47__40_abs_95_max_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_abs_95_max_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_, .logtalk-svg-edge-_91__47__40_constraint_95_violation_44_2_41__93_-_91__94__94__40__47__40_abs_95_max_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_positive_95_max_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_constraint_95_violation_44_2_41__93_-_91__94__94__40__47__40_positive_95_max_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_positive_95_max_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_constraint_95_violation_44_2_41__93_, .logtalk-svg-edge-_91__47__40_constraint_95_violation_44_2_41__93_-_91__94__94__40__47__40_positive_95_max_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_default_95_option_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_default_95_option_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_default_95_option_44_1_41__93_-_91__94__94__40__47__40_default_95_option_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_default_95_option_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_default_95_option_44_1_41__93_, .logtalk-svg-edge-_91__47__40_default_95_option_44_1_41__93_-_91__94__94__40__47__40_default_95_option_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_valid_95_option_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_option_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_valid_95_option_44_1_41__93_-_91__94__94__40__47__40_valid_95_option_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_option_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_valid_95_option_44_1_41__93_, .logtalk-svg-edge-_91__47__40_valid_95_option_44_1_41__93_-_91__94__94__40__47__40_valid_95_option_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_outer_95_loop_44_22_41__93_, .logtalk-svg-edge-_91__47__40_outer_95_loop_44_22_41__93_-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_) { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 563)">
 <title>quadratic_penalty_2_object</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-491 1492,-491 1492,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object quadratic_penalty/2</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:21</text>
 <g id="clust1" class="cluster">
 <title>cluster_quadratic_penalty_2_object</title>
 <g id="a_clust1"><a xlink:title="quadratic_penalty(Problem,InnerSolver)">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1468,-46 1468,-46 1474,-46 1480,-52 1480,-58 1480,-58 1480,-467 1480,-467 1480,-473 1474,-479 1468,-479 1468,-479 20,-479 20,-479 14,-479 8,-473 8,-467 8,-467 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-463.46" font-family="monospace" font-size="10.00" fill="dimgray">quadratic_penalty(Problem,InnerSolver)</text>
 </a>
 </g>
@@ -25,11 +92,11 @@
 </g>
 </g>
 <!-- run/4 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_run_44_4_41__93_">
 <title>run/4</title>
 <polygon fill="cornsilk" stroke="black" points="620.9,-443 561.1,-443 561.1,-407 620.9,-407 620.9,-443"/>
 <text xml:space="preserve" text-anchor="start" x="569.1" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="574.5" y="-426.71" font-family="monospace" font-size="11.00">run/4</text>
 </a>
 </g>
@@ -39,11 +106,11 @@
 <text xml:space="preserve" text-anchor="start" x="607.5" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- outer_termination_reason/8 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_outer_95_termination_95_reason_44_8_41__93_">
 <title>outer_termination_reason/8</title>
 <polygon fill="cornsilk" stroke="black" points="999.21,-326 800.79,-326 800.79,-290 999.21,-290 999.21,-326"/>
 <text xml:space="preserve" text-anchor="start" x="808.79" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L90">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="814.19" y="-309.71" font-family="monospace" font-size="11.00">outer_termination_reason/8</text>
 </a>
 </g>
@@ -53,24 +120,24 @@
 <text xml:space="preserve" text-anchor="start" x="985.81" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- run/4&#45;&gt;outer_termination_reason/8 -->
-<g id="edge3" class="edge">
+<g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_run_44_4_41__93_&#45;_91__47__40_outer_95_termination_95_reason_44_8_41__93_">
 <title>run/4&#45;&gt;outer_termination_reason/8</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
 <path fill="none" stroke="black" d="M621.19,-412.76C672.4,-393.7 777.1,-354.74 842.62,-330.36"/>
 <polygon fill="black" stroke="black" points="843.61,-333.72 851.76,-326.95 841.17,-327.16 843.61,-333.72"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="754.77" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- outer_loop/22 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_outer_95_loop_44_22_41__93_">
 <title>outer_loop/22</title>
 <polygon fill="cornsilk" stroke="black" points="782.31,-326 669.69,-326 669.69,-290 782.31,-290 782.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="677.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L109">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L109" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L109">
 <text xml:space="preserve" text-anchor="start" x="683.09" y="-309.71" font-family="monospace" font-size="11.00">outer_loop/22</text>
 </a>
 </g>
@@ -80,24 +147,24 @@
 <text xml:space="preserve" text-anchor="start" x="768.91" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- run/4&#45;&gt;outer_loop/22 -->
-<g id="edge2" class="edge">
+<g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_run_44_4_41__93_&#45;_91__47__40_outer_95_loop_44_22_41__93_">
 <title>run/4&#45;&gt;outer_loop/22</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
 <path fill="none" stroke="black" d="M611.5,-406.53C634.33,-387.09 671.4,-355.51 697.15,-333.57"/>
 <polygon fill="black" stroke="black" points="699.25,-336.38 704.59,-327.24 694.71,-331.06 699.25,-336.38"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="662.55" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- constraint_violation/2 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_constraint_95_violation_44_2_41__93_">
 <title>constraint_violation/2</title>
 <polygon fill="cornsilk" stroke="black" points="380.01,-209 207.99,-209 207.99,-173 380.01,-173 380.01,-209"/>
 <text xml:space="preserve" text-anchor="start" x="215.99" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166">
+<g id="a_node5_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="221.39" y="-192.71" font-family="monospace" font-size="11.00">constraint_violation/2</text>
 </a>
 </g>
@@ -107,20 +174,20 @@
 <text xml:space="preserve" text-anchor="start" x="366.61" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- run/4&#45;&gt;constraint_violation/2 -->
-<g id="edge1" class="edge">
+<g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_run_44_4_41__93_&#45;_91__47__40_constraint_95_violation_44_2_41__93_">
 <title>run/4&#45;&gt;constraint_violation/2</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
 <path fill="none" stroke="black" d="M598.17,-406.83C608.42,-379.3 623.37,-324.84 598,-290 573.17,-255.91 470.54,-227.74 391.32,-210.48"/>
 <polygon fill="black" stroke="black" points="392.3,-207.11 381.78,-208.44 390.83,-213.96 392.3,-207.11"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="611.03" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^check_options/1 -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_check_95_options_44_1_41__41__93_">
 <title>^^check_options/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1156.51,-326 1017.49,-326 1017.49,-290 1156.51,-290 1156.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1025.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -131,20 +198,20 @@
 <text xml:space="preserve" text-anchor="start" x="1143.11" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- run/4&#45;&gt;^^check_options/1 -->
-<g id="edge6" class="edge">
+<g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_run_44_4_41__93_&#45;_91__94__94__40__47__40_check_95_options_44_1_41__41__93_">
 <title>run/4&#45;&gt;^^check_options/1</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
 <path fill="none" stroke="black" d="M621.28,-416.98C696.59,-399.52 894.35,-353.67 1006.45,-327.68"/>
 <polygon fill="black" stroke="black" points="1006.93,-331.16 1015.89,-325.49 1005.35,-324.34 1006.93,-331.16"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="853.87" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^merge_options/2 -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_">
 <title>^^merge_options/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="157.51,-326 18.49,-326 18.49,-290 157.51,-290 157.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="26.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -155,20 +222,20 @@
 <text xml:space="preserve" text-anchor="start" x="144.11" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- run/4&#45;&gt;^^merge_options/2 -->
-<g id="edge7" class="edge">
+<g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_run_44_4_41__93_&#45;_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_">
 <title>run/4&#45;&gt;^^merge_options/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
 <path fill="none" stroke="black" d="M560.67,-417.07C484.41,-399.63 282.66,-353.51 168.93,-327.5"/>
 <polygon fill="black" stroke="black" points="169.87,-324.13 159.34,-325.31 168.31,-330.95 169.87,-324.13"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="354.58" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^option/2 -->
-<g id="node11" class="node">
+<g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>^^option/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="268.41,-326 175.59,-326 175.59,-290 268.41,-290 268.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="183.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -179,20 +246,20 @@
 <text xml:space="preserve" text-anchor="start" x="255.01" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- run/4&#45;&gt;^^option/2 -->
-<g id="edge8" class="edge">
+<g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_run_44_4_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>run/4&#45;&gt;^^option/2</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
 <path fill="none" stroke="black" d="M560.8,-414.59C499.4,-395.45 359.1,-351.73 279.64,-326.96"/>
 <polygon fill="black" stroke="black" points="280.88,-323.69 270.29,-324.05 278.8,-330.37 280.88,-323.69"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="417.56" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^initial_point/2 -->
-<g id="node12" class="node">
+<g id="node12" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_initial_95_point_44_2_41__41__93_">
 <title>^^initial_point/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="425.51,-326 286.49,-326 286.49,-290 425.51,-290 425.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="294.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -203,20 +270,20 @@
 <text xml:space="preserve" text-anchor="start" x="412.11" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- run/4&#45;&gt;^^initial_point/2 -->
-<g id="edge9" class="edge">
+<g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_run_44_4_41__93_&#45;_91__94__94__40__47__40_initial_95_point_44_2_41__41__93_">
 <title>run/4&#45;&gt;^^initial_point/2</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
 <path fill="none" stroke="black" d="M560.76,-409.2C520.42,-389.46 448.65,-354.34 401.7,-331.36"/>
 <polygon fill="black" stroke="black" points="403.37,-328.29 392.85,-327.03 400.3,-334.57 403.37,-328.29"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="480.55" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^direction_sign/2 -->
-<g id="node13" class="node">
+<g id="node13" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_direction_95_sign_44_2_41__41__93_">
 <title>^^direction_sign/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="588.81,-326 443.19,-326 443.19,-290 588.81,-290 588.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="451.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -227,20 +294,20 @@
 <text xml:space="preserve" text-anchor="start" x="575.41" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- run/4&#45;&gt;^^direction_sign/2 -->
-<g id="edge10" class="edge">
+<g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_run_44_4_41__93_&#45;_91__94__94__40__47__40_direction_95_sign_44_2_41__41__93_">
 <title>run/4&#45;&gt;^^direction_sign/2</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="calls">
 <path fill="none" stroke="black" d="M579.61,-406.53C567.31,-387.68 547.58,-357.43 533.36,-335.61"/>
 <polygon fill="black" stroke="black" points="536.47,-333.99 528.08,-327.52 530.61,-337.81 536.47,-333.99"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L50">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L50">
 <text xml:space="preserve" text-anchor="start" x="555.75" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^target_reached/3 -->
-<g id="node14" class="node">
+<g id="node14" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_">
 <title>^^target_reached/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1341.81,-209 1196.19,-209 1196.19,-173 1341.81,-173 1341.81,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1204.19" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -251,24 +318,24 @@
 <text xml:space="preserve" text-anchor="start" x="1328.41" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- outer_termination_reason/8&#45;&gt;^^target_reached/3 -->
-<g id="edge11" class="edge">
+<g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_outer_95_termination_95_reason_44_8_41__93_&#45;_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_">
 <title>outer_termination_reason/8&#45;&gt;^^target_reached/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L90" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L90" xlink:title="calls">
 <path fill="none" stroke="black" d="M999.56,-290.35C1073.42,-277.64 1164.14,-261.13 1181,-254 1202.78,-244.79 1224.54,-229.53 1240.97,-216.46"/>
 <polygon fill="black" stroke="black" points="1242.81,-219.47 1248.34,-210.43 1238.38,-214.05 1242.81,-219.47"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L90">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L90" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L90">
 <text xml:space="preserve" text-anchor="start" x="1196.78" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- report_outer/6 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_report_95_outer_44_6_41__93_">
 <title>report_outer/6</title>
 <polygon fill="cornsilk" stroke="black" points="1021.61,-209 902.39,-209 902.39,-173 1021.61,-173 1021.61,-209"/>
 <text xml:space="preserve" text-anchor="start" x="910.39" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L158">
+<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L158" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L158">
 <text xml:space="preserve" text-anchor="start" x="915.79" y="-192.71" font-family="monospace" font-size="11.00">report_outer/6</text>
 </a>
 </g>
@@ -278,33 +345,33 @@
 <text xml:space="preserve" text-anchor="start" x="1008.21" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- outer_loop/22&#45;&gt;report_outer/6 -->
-<g id="edge5" class="edge">
+<g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_outer_95_loop_44_22_41__93_&#45;_91__47__40_report_95_outer_44_6_41__93_">
 <title>outer_loop/22&#45;&gt;report_outer/6</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M761.84,-289.53C803.11,-269.42 871.01,-236.34 916.11,-214.36"/>
 <polygon fill="black" stroke="black" points="917.39,-217.63 924.85,-210.1 914.32,-211.34 917.39,-217.63"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="851.08" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- outer_loop/22&#45;&gt;constraint_violation/2 -->
-<g id="edge4" class="edge">
+<g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_outer_95_loop_44_22_41__93_&#45;_91__47__40_constraint_95_violation_44_2_41__93_">
 <title>outer_loop/22&#45;&gt;constraint_violation/2</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M700.03,-289.78C675.01,-273.48 638.7,-250.68 623,-245 527.44,-210.42 495.01,-225.16 391.69,-209.36"/>
 <polygon fill="black" stroke="black" points="392.37,-205.92 381.95,-207.8 391.27,-212.84 392.37,-205.92"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="640.93" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::memberchk/2 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>list::memberchk/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1178.51,-209 1039.49,-209 1039.49,-173 1178.51,-173 1178.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1047.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -318,33 +385,33 @@
 <text xml:space="preserve" text-anchor="start" x="1165.11" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- outer_loop/22&#45;&gt;list::memberchk/2 -->
-<g id="edge21" class="edge">
+<g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_outer_95_loop_44_22_41__93_&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>outer_loop/22&#45;&gt;list::memberchk/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M782.51,-290.03C850.99,-269.47 966.33,-234.84 1040,-212.72"/>
 <polygon fill="black" stroke="black" points="1040.98,-216.08 1049.55,-209.85 1038.97,-209.37 1040.98,-216.08"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="928.98" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- outer_loop/22&#45;&gt;^^target_reached/3 -->
-<g id="edge15" class="edge">
+<g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_outer_95_loop_44_22_41__93_&#45;_91__94__94__40__47__40_target_95_reached_44_3_41__41__93_">
 <title>outer_loop/22&#45;&gt;^^target_reached/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M782.48,-292.25C785.7,-291.48 788.89,-290.72 792,-290 876.27,-270.54 1083.86,-230.35 1184.56,-209.7"/>
 <polygon fill="black" stroke="black" points="1185.14,-213.15 1194.23,-207.7 1183.73,-206.3 1185.14,-213.15"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="1008.32" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^build_inner/3 -->
-<g id="node15" class="node">
+<g id="node15" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_build_95_inner_44_3_41__41__93_">
 <title>^^build_inner/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="523.91,-209 398.09,-209 398.09,-173 523.91,-173 523.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="406.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -355,20 +422,20 @@
 <text xml:space="preserve" text-anchor="start" x="510.51" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- outer_loop/22&#45;&gt;^^build_inner/3 -->
-<g id="edge12" class="edge">
+<g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_outer_95_loop_44_22_41__93_&#45;_91__94__94__40__47__40_build_95_inner_44_3_41__41__93_">
 <title>outer_loop/22&#45;&gt;^^build_inner/3</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M715.55,-289.66C706.15,-275.54 691.06,-256.18 673,-245 669.92,-243.09 595.04,-224.59 535.14,-209.98"/>
 <polygon fill="black" stroke="black" points="536.17,-206.63 525.62,-207.66 534.51,-213.43 536.17,-206.63"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="683.7" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^update_penalty/6 -->
-<g id="node16" class="node">
+<g id="node16" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_update_95_penalty_44_6_41__41__93_">
 <title>^^update_penalty/6</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="687.81,-209 542.19,-209 542.19,-173 687.81,-173 687.81,-209"/>
 <text xml:space="preserve" text-anchor="start" x="550.19" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -379,20 +446,20 @@
 <text xml:space="preserve" text-anchor="start" x="674.41" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- outer_loop/22&#45;&gt;^^update_penalty/6 -->
-<g id="edge13" class="edge">
+<g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_outer_95_loop_44_22_41__93_&#45;_91__94__94__40__47__40_update_95_penalty_44_6_41__41__93_">
 <title>outer_loop/22&#45;&gt;^^update_penalty/6</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M729.64,-289.5C731.41,-276.21 731.58,-258.06 723,-245 714.46,-232.01 701.76,-222.09 688.03,-214.56"/>
 <polygon fill="black" stroke="black" points="689.77,-211.51 679.26,-210.16 686.63,-217.77 689.77,-211.51"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="727.34" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^objective_direction/2 -->
-<g id="node17" class="node">
+<g id="node17" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_objective_95_direction_44_2_41__41__93_">
 <title>^^objective_direction/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="884.31,-209 705.69,-209 705.69,-173 884.31,-173 884.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="713.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -403,20 +470,20 @@
 <text xml:space="preserve" text-anchor="start" x="870.91" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- outer_loop/22&#45;&gt;^^objective_direction/2 -->
-<g id="edge14" class="edge">
+<g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_outer_95_loop_44_22_41__93_&#45;_91__94__94__40__47__40_objective_95_direction_44_2_41__41__93_">
 <title>outer_loop/22&#45;&gt;^^objective_direction/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="calls">
 <path fill="none" stroke="black" d="M744.42,-289.73C753.98,-279.98 765.25,-267.13 773,-254 779.16,-243.56 784,-231.12 787.54,-220.13"/>
 <polygon fill="black" stroke="black" points="790.82,-221.39 790.34,-210.8 784.12,-219.38 790.82,-221.39"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L119">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L119">
 <text xml:space="preserve" text-anchor="start" x="777.23" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^validate_numeric_vector/2 -->
-<g id="node18" class="node">
+<g id="node18" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_validate_95_numeric_95_vector_44_2_41__41__93_">
 <title>^^validate_numeric_vector/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="226.52,-92 21.48,-92 21.48,-56 226.52,-56 226.52,-92"/>
 <text xml:space="preserve" text-anchor="start" x="29.48" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -427,20 +494,20 @@
 <text xml:space="preserve" text-anchor="start" x="213.11" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- constraint_violation/2&#45;&gt;^^validate_numeric_vector/2 -->
-<g id="edge16" class="edge">
+<g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_constraint_95_violation_44_2_41__93_&#45;_91__94__94__40__47__40_validate_95_numeric_95_vector_44_2_41__41__93_">
 <title>constraint_violation/2&#45;&gt;^^validate_numeric_vector/2</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M268.18,-172.53C239.01,-152.8 191.39,-120.59 158.92,-98.62"/>
 <polygon fill="black" stroke="black" points="161.28,-95.99 151.04,-93.29 157.36,-101.79 161.28,-95.99"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="214.1" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^abs_max/2 -->
-<g id="node19" class="node">
+<g id="node19" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_abs_95_max_44_2_41__41__93_">
 <title>^^abs_max/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="343.71,-92 244.29,-92 244.29,-56 343.71,-56 343.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="252.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -451,20 +518,20 @@
 <text xml:space="preserve" text-anchor="start" x="330.31" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- constraint_violation/2&#45;&gt;^^abs_max/2 -->
-<g id="edge17" class="edge">
+<g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_constraint_95_violation_44_2_41__93_&#45;_91__94__94__40__47__40_abs_95_max_44_2_41__41__93_">
 <title>constraint_violation/2&#45;&gt;^^abs_max/2</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M294,-172.53C294,-154.28 294,-125.33 294,-103.7"/>
 <polygon fill="black" stroke="black" points="297.5,-103.77 294,-93.77 290.5,-103.77 297.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="294" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^positive_max/2 -->
-<g id="node20" class="node">
+<g id="node20" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_positive_95_max_44_2_41__41__93_">
 <title>^^positive_max/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="494.21,-92 361.79,-92 361.79,-56 494.21,-56 494.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="369.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -475,24 +542,24 @@
 <text xml:space="preserve" text-anchor="start" x="480.81" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- constraint_violation/2&#45;&gt;^^positive_max/2 -->
-<g id="edge18" class="edge">
+<g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_constraint_95_violation_44_2_41__93_&#45;_91__94__94__40__47__40_positive_95_max_44_2_41__41__93_">
 <title>constraint_violation/2&#45;&gt;^^positive_max/2</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M314.35,-172.53C337.01,-153.09 373.81,-121.51 399.37,-99.57"/>
 <polygon fill="black" stroke="black" points="401.44,-102.41 406.75,-93.24 396.88,-97.1 401.44,-102.41"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L166">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="365.02" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- default_option/1 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_default_95_option_44_1_41__93_">
 <title>default_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="1313.21,-443 1180.79,-443 1180.79,-407 1313.21,-407 1313.21,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1188.79" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L182" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L182">
+<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L182" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L182">
 <text xml:space="preserve" text-anchor="start" x="1194.19" y="-426.71" font-family="monospace" font-size="11.00">default_option/1</text>
 </a>
 </g>
@@ -502,7 +569,7 @@
 <text xml:space="preserve" text-anchor="start" x="1299.81" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- ^^default_option/1 -->
-<g id="node21" class="node">
+<g id="node21" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_default_95_option_44_1_41__41__93_">
 <title>^^default_option/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1319.81,-326 1174.19,-326 1174.19,-290 1319.81,-290 1319.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1182.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -513,24 +580,24 @@
 <text xml:space="preserve" text-anchor="start" x="1306.41" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- default_option/1&#45;&gt;^^default_option/1 -->
-<g id="edge19" class="edge">
+<g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_default_95_option_44_1_41__93_&#45;_91__94__94__40__47__40_default_95_option_44_1_41__41__93_">
 <title>default_option/1&#45;&gt;^^default_option/1</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L188" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L188" xlink:title="calls">
 <path fill="none" stroke="black" d="M1247,-406.53C1247,-388.28 1247,-359.33 1247,-337.7"/>
 <polygon fill="black" stroke="black" points="1250.5,-337.77 1247,-327.77 1243.5,-337.77 1250.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L188">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L188" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L188">
 <text xml:space="preserve" text-anchor="start" x="1247" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- valid_option/1 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_valid_95_option_44_1_41__93_">
 <title>valid_option/1</title>
 <polygon fill="cornsilk" stroke="black" points="1463.61,-443 1344.39,-443 1344.39,-407 1463.61,-407 1463.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1352.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L191">
+<g id="a_node7_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L191" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L191">
 <text xml:space="preserve" text-anchor="start" x="1357.79" y="-426.71" font-family="monospace" font-size="11.00">valid_option/1</text>
 </a>
 </g>
@@ -540,7 +607,7 @@
 <text xml:space="preserve" text-anchor="start" x="1450.21" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- ^^valid_option/1 -->
-<g id="node22" class="node">
+<g id="node22" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_valid_95_option_44_1_41__41__93_">
 <title>^^valid_option/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1470.21,-326 1337.79,-326 1337.79,-290 1470.21,-290 1470.21,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1345.79" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -551,14 +618,14 @@
 <text xml:space="preserve" text-anchor="start" x="1456.81" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- valid_option/1&#45;&gt;^^valid_option/1 -->
-<g id="edge20" class="edge">
+<g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_valid_95_option_44_1_41__93_&#45;_91__94__94__40__47__40_valid_95_option_44_1_41__41__93_">
 <title>valid_option/1&#45;&gt;^^valid_option/1</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L203" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L203" xlink:title="calls">
 <path fill="none" stroke="black" d="M1404,-406.53C1404,-388.28 1404,-359.33 1404,-337.7"/>
 <polygon fill="black" stroke="black" points="1407.5,-337.77 1404,-327.77 1400.5,-337.77 1407.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/constrained_optimization/quadratic_penalty.lgt#L203">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L203" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/constrained_optimization/quadratic_penalty.lgt#L203">
 <text xml:space="preserve" text-anchor="start" x="1404" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

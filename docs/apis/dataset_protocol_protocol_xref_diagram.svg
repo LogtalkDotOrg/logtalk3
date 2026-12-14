@@ -7,17 +7,24 @@
 <!-- Title: dataset_protocol_protocol Pages: 1 -->
 <svg width="666pt" height="288pt"
  viewBox="72.00 72.00 594.00 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_attribute_95_values_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_attribute_95_values_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_class_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_class_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_class_95_values_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_class_95_values_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_example_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_example_44_3_41__93_ { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 212)">
 <title>dataset_protocol_protocol</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 518,-140 518,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol dataset_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:21</text>
 <g id="clust1" class="cluster">
 <title>cluster_dataset_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="dataset_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 494,-46 494,-46 500,-46 506,-52 506,-58 506,-58 506,-116 506,-116 506,-122 500,-128 494,-128 494,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">dataset_protocol</text>
 </a>
 </g>
@@ -25,12 +32,12 @@
 </g>
 </g>
 <!-- attribute_values/2 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_attribute_95_values_44_2_41__93_">
 <title>attribute_values/2</title>
 <g id="a_node1"><a xlink:title="Enumerates by backtracking the attributes and their possible values. For discrete attributes, ``Values`` is a list of possible values. For continuous (numeric) attributes, ``Values`` is the atom ``continuous``.">
 <polygon fill="springgreen" stroke="black" points="163.81,-92 18.19,-92 18.19,-56 163.81,-56 163.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="31.59" y="-75.71" font-family="monospace" font-size="11.00">attribute_values/2</text>
 </a>
 </g>
@@ -42,12 +49,12 @@
 </g>
 </g>
 <!-- class/1 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_class_44_1_41__93_">
 <title>class/1</title>
 <g id="a_node2"><a xlink:title="Returns the name of the target class attribute.">
 <polygon fill="springgreen" stroke="black" points="254.5,-92 181.5,-92 181.5,-56 254.5,-56 254.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="189.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L39">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L39">
 <text xml:space="preserve" text-anchor="start" x="194.9" y="-75.71" font-family="monospace" font-size="11.00">class/1</text>
 </a>
 </g>
@@ -59,12 +66,12 @@
 </g>
 </g>
 <!-- class_values/1 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_class_95_values_44_1_41__93_">
 <title>class_values/1</title>
 <g id="a_node3"><a xlink:title="Returns the list of possible values for the target class attribute.">
 <polygon fill="springgreen" stroke="black" points="391.61,-92 272.39,-92 272.39,-56 391.61,-56 391.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="280.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L46">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="285.79" y="-75.71" font-family="monospace" font-size="11.00">class_values/1</text>
 </a>
 </g>
@@ -76,12 +83,12 @@
 </g>
 </g>
 <!-- example/3 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_example_44_3_41__93_">
 <title>example/3</title>
 <g id="a_node4"><a xlink:title="Enumerates by backtracking the examples in the dataset. Each example has an ``Id``, a ``Class`` value, and a list of ``Attribute&#45;Value`` pairs.">
 <polygon fill="springgreen" stroke="black" points="496.11,-92 409.89,-92 409.89,-56 496.11,-56 496.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="417.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/classification_protocols/dataset_protocol.lgt#L53">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/classification_protocols/dataset_protocol.lgt#L53">
 <text xml:space="preserve" text-anchor="start" x="423.3" y="-75.71" font-family="monospace" font-size="11.00">example/3</text>
 </a>
 </g>

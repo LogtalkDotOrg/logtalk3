@@ -7,17 +7,60 @@
 <!-- Title: blake2b_2_object Pages: 1 -->
 <svg width="1918pt" height="522pt"
  viewBox="72.00 72.00 1846.00 450.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_max_95_digest_95_size_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_max_95_digest_95_size_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_max_95_key_95_size_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_max_95_key_95_size_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_block_95_size_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_block_95_size_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_round_95_count_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_round_95_count_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_initial_95_state_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_initial_95_state_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_working_95_vector_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_working_95_vector_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_g_44_10_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_g_44_10_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2b_95_ror64_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2b_95_ror64_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_finalize_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_finalize_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_block_95_words_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_blake2_95_block_95_words_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_add64_44_3_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_add64_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_rol64_44_3_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_rol64_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_nth0_44_3_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_list_44__47__40_nth0_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_g_44_10_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2b_95_ror64_44_3_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_g_44_10_41__93_-_91__47__40_blake2b_95_ror64_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2b_95_ror64_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_g_44_10_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_g_44_10_41__93_-_91__47__40_blake2b_95_ror64_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_state_95_bytes_44_2_41__93_-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_2_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_state_95_bytes_44_2_41__93_-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_initial_95_state_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_initial_95_state_44_2_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_initial_95_state_44_2_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_initial_95_state_44_2_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_working_95_vector_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_working_95_vector_44_4_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_working_95_vector_44_4_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_working_95_vector_44_4_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_g_44_10_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_add64_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_g_44_10_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_add64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_add64_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_g_44_10_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_g_44_10_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_add64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_g_44_10_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_g_44_10_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_g_44_10_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_g_44_10_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2b_95_ror64_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_rol64_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2b_95_ror64_44_3_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_rol64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_rol64_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2b_95_ror64_44_3_41__93_, .logtalk-svg-edge-_91__47__40_blake2b_95_ror64_44_3_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_rol64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_finalize_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_nth0_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_finalize_44_4_41__93_-_91__58__58__40_list_44__47__40_nth0_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_nth0_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_finalize_44_4_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_finalize_44_4_41__93_-_91__58__58__40_list_44__47__40_nth0_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_finalize_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_finalize_44_4_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_finalize_44_4_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_finalize_44_4_41__93_-_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_-_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_state_95_bytes_44_3_41__93_-_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_blake2_95_block_95_words_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_block_95_words_44_2_41__93_-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_blake2_95_block_95_words_44_2_41__93_, .logtalk-svg-edge-_91__47__40_blake2_95_block_95_words_44_2_41__93_-_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_) { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 446)">
 <title>blake2b_2_object</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-374 1770,-374 1770,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object blake2b/2</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:22</text>
 <g id="clust1" class="cluster">
 <title>cluster_blake2b_2_object</title>
 <g id="a_clust1"><a xlink:title="blake2b(Key,DigestSize)">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1746,-46 1746,-46 1752,-46 1758,-52 1758,-58 1758,-58 1758,-350 1758,-350 1758,-356 1752,-362 1746,-362 1746,-362 20,-362 20,-362 14,-362 8,-356 8,-350 8,-350 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1042" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1042">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1042" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1042">
 <text xml:space="preserve" text-anchor="start" x="20" y="-346.46" font-family="monospace" font-size="10.00" fill="dimgray">blake2b(Key,DigestSize)</text>
 </a>
 </g>
@@ -25,11 +68,11 @@
 </g>
 </g>
 <!-- blake2_state_bytes/2 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_state_95_bytes_44_2_41__93_">
 <title>blake2_state_bytes/2</title>
 <polygon fill="cornsilk" stroke="black" points="176.41,-326 17.59,-326 17.59,-290 176.41,-290 176.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="25.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1121">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1121">
 <text xml:space="preserve" text-anchor="start" x="30.99" y="-309.71" font-family="monospace" font-size="11.00">blake2_state_bytes/2</text>
 </a>
 </g>
@@ -39,11 +82,11 @@
 <text xml:space="preserve" text-anchor="start" x="163.01" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_state_bytes/3 -->
-<g id="node11" class="node">
+<g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_state_95_bytes_44_3_41__93_">
 <title>blake2_state_bytes/3</title>
 <polygon fill="cornsilk" stroke="black" points="189.41,-209 30.59,-209 30.59,-173 189.41,-173 189.41,-209"/>
 <text xml:space="preserve" text-anchor="start" x="38.59" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1124">
+<g id="a_node11_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1124">
 <text xml:space="preserve" text-anchor="start" x="43.99" y="-192.71" font-family="monospace" font-size="11.00">blake2_state_bytes/3</text>
 </a>
 </g>
@@ -53,24 +96,24 @@
 <text xml:space="preserve" text-anchor="start" x="176.01" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_state_bytes/2&#45;&gt;blake2_state_bytes/3 -->
-<g id="edge2" class="edge">
+<g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_state_95_bytes_44_2_41__93_&#45;_91__47__40_blake2_95_state_95_bytes_44_3_41__93_">
 <title>blake2_state_bytes/2&#45;&gt;blake2_state_bytes/3</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1121" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1121" xlink:title="calls">
 <path fill="none" stroke="black" d="M98.97,-289.53C101.05,-271.19 104.34,-242.06 106.79,-220.4"/>
 <polygon fill="black" stroke="black" points="110.23,-221.09 107.88,-210.76 103.28,-220.3 110.23,-221.09"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1121">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1121" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1121">
 <text xml:space="preserve" text-anchor="start" x="103.89" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- blake2_max_digest_size/1 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_max_95_digest_95_size_44_1_41__93_">
 <title>blake2_max_digest_size/1</title>
 <polygon fill="cornsilk" stroke="black" points="379.61,-326 194.39,-326 194.39,-290 379.61,-290 379.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="202.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1069" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1069">
+<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1069" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1069">
 <text xml:space="preserve" text-anchor="start" x="207.79" y="-309.71" font-family="monospace" font-size="11.00">blake2_max_digest_size/1</text>
 </a>
 </g>
@@ -80,11 +123,11 @@
 <text xml:space="preserve" text-anchor="start" x="366.21" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_max_key_size/1 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_max_95_key_95_size_44_1_41__93_">
 <title>blake2_max_key_size/1</title>
 <polygon fill="cornsilk" stroke="black" points="562.71,-326 397.29,-326 397.29,-290 562.71,-290 562.71,-326"/>
 <text xml:space="preserve" text-anchor="start" x="405.29" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1071" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1071">
+<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1071" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1071">
 <text xml:space="preserve" text-anchor="start" x="410.69" y="-309.71" font-family="monospace" font-size="11.00">blake2_max_key_size/1</text>
 </a>
 </g>
@@ -94,11 +137,11 @@
 <text xml:space="preserve" text-anchor="start" x="549.31" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_block_size/1 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_block_95_size_44_1_41__93_">
 <title>blake2_block_size/1</title>
 <polygon fill="cornsilk" stroke="black" points="733.11,-326 580.89,-326 580.89,-290 733.11,-290 733.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="588.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1073" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1073">
+<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1073" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1073">
 <text xml:space="preserve" text-anchor="start" x="594.29" y="-309.71" font-family="monospace" font-size="11.00">blake2_block_size/1</text>
 </a>
 </g>
@@ -108,11 +151,11 @@
 <text xml:space="preserve" text-anchor="start" x="719.71" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_round_count/1 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_round_95_count_44_1_41__93_">
 <title>blake2_round_count/1</title>
 <polygon fill="cornsilk" stroke="black" points="910.41,-326 751.59,-326 751.59,-290 910.41,-290 910.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="759.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1075" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1075">
+<g id="a_node5_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1075" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1075">
 <text xml:space="preserve" text-anchor="start" x="764.99" y="-309.71" font-family="monospace" font-size="11.00">blake2_round_count/1</text>
 </a>
 </g>
@@ -122,11 +165,11 @@
 <text xml:space="preserve" text-anchor="start" x="897.01" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_initial_state/2 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_initial_95_state_44_2_41__93_">
 <title>blake2_initial_state/2</title>
 <polygon fill="cornsilk" stroke="black" points="1454.01,-326 1281.99,-326 1281.99,-290 1454.01,-290 1454.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1289.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1077" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1077">
+<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1077" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1077">
 <text xml:space="preserve" text-anchor="start" x="1295.39" y="-309.71" font-family="monospace" font-size="11.00">blake2_initial_state/2</text>
 </a>
 </g>
@@ -136,7 +179,7 @@
 <text xml:space="preserve" text-anchor="start" x="1440.61" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- hash_common_64::xor64/3 -->
-<g id="node13" class="node">
+<g id="node13" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_">
 <title>hash_common_64::xor64/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1165.31,-209 986.69,-209 986.69,-173 1165.31,-173 1165.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="994.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -150,24 +193,24 @@
 <text xml:space="preserve" text-anchor="start" x="1151.91" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_initial_state/2&#45;&gt;hash_common_64::xor64/3 -->
-<g id="edge3" class="edge">
+<g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_initial_95_state_44_2_41__93_&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_">
 <title>blake2_initial_state/2&#45;&gt;hash_common_64::xor64/3</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1077" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1077" xlink:title="calls">
 <path fill="none" stroke="black" d="M1299.62,-289.6C1266.84,-280.43 1227.34,-268.14 1193,-254 1166.08,-242.92 1137.18,-227.63 1114.83,-215.01"/>
 <polygon fill="black" stroke="black" points="1116.78,-212.1 1106.36,-210.18 1113.31,-218.18 1116.78,-212.1"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1077" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1077">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1077" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1077">
 <text xml:space="preserve" text-anchor="start" x="1193" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- blake2_working_vector/4 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_working_95_vector_44_4_41__93_">
 <title>blake2_working_vector/4</title>
 <polygon fill="cornsilk" stroke="black" points="1264.31,-326 1085.69,-326 1085.69,-290 1264.31,-290 1264.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1093.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1080" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1080">
+<g id="a_node7_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1080" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1080">
 <text xml:space="preserve" text-anchor="start" x="1099.09" y="-309.71" font-family="monospace" font-size="11.00">blake2_working_vector/4</text>
 </a>
 </g>
@@ -177,24 +220,24 @@
 <text xml:space="preserve" text-anchor="start" x="1250.91" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_working_vector/4&#45;&gt;hash_common_64::xor64/3 -->
-<g id="edge4" class="edge">
+<g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_working_95_vector_44_4_41__93_&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_">
 <title>blake2_working_vector/4&#45;&gt;hash_common_64::xor64/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1080" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1080" xlink:title="calls">
 <path fill="none" stroke="black" d="M1159.96,-289.53C1143.51,-270.43 1116.99,-239.61 1098.15,-217.73"/>
 <polygon fill="black" stroke="black" points="1101.02,-215.7 1091.84,-210.4 1095.71,-220.26 1101.02,-215.7"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1080" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1080">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1080" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1080">
 <text xml:space="preserve" text-anchor="start" x="1128.47" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- blake2_g/10 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_g_44_10_41__93_">
 <title>blake2_g/10</title>
 <polygon fill="cornsilk" stroke="black" points="1571.71,-326 1472.29,-326 1472.29,-290 1571.71,-290 1571.71,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1480.29" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091">
+<g id="a_node8_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091">
 <text xml:space="preserve" text-anchor="start" x="1485.69" y="-309.71" font-family="monospace" font-size="11.00">blake2_g/10</text>
 </a>
 </g>
@@ -204,11 +247,11 @@
 <text xml:space="preserve" text-anchor="start" x="1558.31" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2b_ror64/3 -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2b_95_ror64_44_3_41__93_">
 <title>blake2b_ror64/3</title>
 <polygon fill="cornsilk" stroke="black" points="1308.91,-209 1183.09,-209 1183.09,-173 1308.91,-173 1308.91,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1191.09" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1107">
+<g id="a_node9_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1107">
 <text xml:space="preserve" text-anchor="start" x="1196.49" y="-192.71" font-family="monospace" font-size="11.00">blake2b_ror64/3</text>
 </a>
 </g>
@@ -218,33 +261,33 @@
 <text xml:space="preserve" text-anchor="start" x="1295.51" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_g/10&#45;&gt;blake2b_ror64/3 -->
-<g id="edge1" class="edge">
+<g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_g_44_10_41__93_&#45;_91__47__40_blake2b_95_ror64_44_3_41__93_">
 <title>blake2_g/10&#45;&gt;blake2b_ror64/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091" xlink:title="calls">
 <path fill="none" stroke="black" d="M1480.08,-289.53C1431.41,-269.25 1351.08,-235.78 1298.35,-213.81"/>
 <polygon fill="black" stroke="black" points="1299.83,-210.64 1289.26,-210.02 1297.14,-217.1 1299.83,-210.64"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091">
 <text xml:space="preserve" text-anchor="start" x="1392.28" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- blake2_g/10&#45;&gt;hash_common_64::xor64/3 -->
-<g id="edge6" class="edge">
+<g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_g_44_10_41__93_&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_">
 <title>blake2_g/10&#45;&gt;hash_common_64::xor64/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091" xlink:title="calls">
 <path fill="none" stroke="black" d="M1471.82,-292.42C1468.84,-291.59 1465.88,-290.78 1463,-290 1358.37,-261.69 1237.14,-231.39 1158.65,-212.1"/>
 <polygon fill="black" stroke="black" points="1159.88,-208.8 1149.33,-209.82 1158.21,-215.6 1159.88,-208.8"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091">
 <text xml:space="preserve" text-anchor="start" x="1324.97" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- hash_common_64::add64/3 -->
-<g id="node14" class="node">
+<g id="node14" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_add64_44_3_41__41__93_">
 <title>hash_common_64::add64/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1505.31,-209 1326.69,-209 1326.69,-173 1505.31,-173 1505.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1334.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -258,20 +301,20 @@
 <text xml:space="preserve" text-anchor="start" x="1491.91" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_g/10&#45;&gt;hash_common_64::add64/3 -->
-<g id="edge5" class="edge">
+<g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_g_44_10_41__93_&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_add64_44_3_41__41__93_">
 <title>blake2_g/10&#45;&gt;hash_common_64::add64/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091" xlink:title="calls">
 <path fill="none" stroke="black" d="M1505.9,-289.53C1488.21,-270.34 1459.63,-239.33 1439.45,-217.44"/>
 <polygon fill="black" stroke="black" points="1442.28,-215.35 1432.93,-210.37 1437.13,-220.09 1442.28,-215.35"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1091">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1091">
 <text xml:space="preserve" text-anchor="start" x="1472.18" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- hash_common_64::rol64/3 -->
-<g id="node15" class="node">
+<g id="node15" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_rol64_44_3_41__41__93_">
 <title>hash_common_64::rol64/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1335.31,-92 1156.69,-92 1156.69,-56 1335.31,-56 1335.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1164.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -285,24 +328,24 @@
 <text xml:space="preserve" text-anchor="start" x="1321.91" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2b_ror64/3&#45;&gt;hash_common_64::rol64/3 -->
-<g id="edge7" class="edge">
+<g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2b_95_ror64_44_3_41__93_&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_rol64_44_3_41__41__93_">
 <title>blake2b_ror64/3&#45;&gt;hash_common_64::rol64/3</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1107" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1107" xlink:title="calls">
 <path fill="none" stroke="black" d="M1246,-172.53C1246,-154.28 1246,-125.33 1246,-103.7"/>
 <polygon fill="black" stroke="black" points="1249.5,-103.77 1246,-93.77 1242.5,-103.77 1249.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1107">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1107">
 <text xml:space="preserve" text-anchor="start" x="1246" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- blake2_finalize/4 -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_finalize_44_4_41__93_">
 <title>blake2_finalize/4</title>
 <polygon fill="cornsilk" stroke="black" points="1067.51,-326 928.49,-326 928.49,-290 1067.51,-290 1067.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="936.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1111">
+<g id="a_node10_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1111" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1111">
 <text xml:space="preserve" text-anchor="start" x="941.89" y="-309.71" font-family="monospace" font-size="11.00">blake2_finalize/4</text>
 </a>
 </g>
@@ -312,20 +355,20 @@
 <text xml:space="preserve" text-anchor="start" x="1054.11" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_finalize/4&#45;&gt;hash_common_64::xor64/3 -->
-<g id="edge9" class="edge">
+<g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_finalize_44_4_41__93_&#45;_91__58__58__40_hash_95_common_95_64_44__47__40_xor64_44_3_41__41__93_">
 <title>blake2_finalize/4&#45;&gt;hash_common_64::xor64/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1112" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1112" xlink:title="calls">
 <path fill="none" stroke="black" d="M1009.85,-289.53C1022.63,-270.68 1043.15,-240.43 1057.95,-218.61"/>
 <polygon fill="black" stroke="black" points="1060.73,-220.75 1063.45,-210.51 1054.94,-216.82 1060.73,-220.75"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1112" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1112">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1112" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1112">
 <text xml:space="preserve" text-anchor="start" x="1039.34" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::nth0/3 -->
-<g id="node16" class="node">
+<g id="node16" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_nth0_44_3_41__41__93_">
 <title>list::nth0/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="969.01,-209 862.99,-209 862.99,-173 969.01,-173 969.01,-209"/>
 <text xml:space="preserve" text-anchor="start" x="870.99" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -339,20 +382,20 @@
 <text xml:space="preserve" text-anchor="start" x="955.61" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_finalize/4&#45;&gt;list::nth0/3 -->
-<g id="edge8" class="edge">
+<g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_finalize_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_nth0_44_3_41__41__93_">
 <title>blake2_finalize/4&#45;&gt;list::nth0/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1112" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1112" xlink:title="calls">
 <path fill="none" stroke="black" d="M985.55,-289.53C972.1,-270.68 950.53,-240.43 934.98,-218.61"/>
 <polygon fill="black" stroke="black" points="937.84,-216.6 929.18,-210.49 932.14,-220.66 937.84,-216.6"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1112" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1112">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1112" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1112">
 <text xml:space="preserve" text-anchor="start" x="959.46" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- byte_order::integer_to_bytes/5 -->
-<g id="node17" class="node">
+<g id="node17" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_">
 <title>byte_order::integer_to_bytes/5</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="242.42,-92 17.58,-92 17.58,-56 242.42,-56 242.42,-92"/>
 <text xml:space="preserve" text-anchor="start" x="25.58" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -366,24 +409,24 @@
 <text xml:space="preserve" text-anchor="start" x="229.02" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_state_bytes/3&#45;&gt;byte_order::integer_to_bytes/5 -->
-<g id="edge10" class="edge">
+<g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_state_95_bytes_44_3_41__93_&#45;_91__58__58__40_byte_95_order_44__47__40_integer_95_to_95_bytes_44_5_41__41__93_">
 <title>blake2_state_bytes/3&#45;&gt;byte_order::integer_to_bytes/5</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1125" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1125" xlink:title="calls">
 <path fill="none" stroke="black" d="M113.04,-172.53C116.23,-154.19 121.29,-125.06 125.06,-103.4"/>
 <polygon fill="black" stroke="black" points="128.47,-104.2 126.74,-93.74 121.58,-103 128.47,-104.2"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1125" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1125">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1125" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1125">
 <text xml:space="preserve" text-anchor="start" x="120.6" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- blake2_block_words/2 -->
-<g id="node12" class="node">
+<g id="node12" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_blake2_95_block_95_words_44_2_41__93_">
 <title>blake2_block_words/2</title>
 <polygon fill="cornsilk" stroke="black" points="1748.41,-326 1589.59,-326 1589.59,-290 1748.41,-290 1748.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1597.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1129">
+<g id="a_node12_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1129" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1129">
 <text xml:space="preserve" text-anchor="start" x="1602.99" y="-309.71" font-family="monospace" font-size="11.00">blake2_block_words/2</text>
 </a>
 </g>
@@ -393,7 +436,7 @@
 <text xml:space="preserve" text-anchor="start" x="1735.01" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- byte_order::bytes_to_integer/3 -->
-<g id="node18" class="node">
+<g id="node18" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_">
 <title>byte_order::bytes_to_integer/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1748.42,-209 1523.58,-209 1523.58,-173 1748.42,-173 1748.42,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1531.58" y="-193.21" font-family="monospace" font-size="9.00"> </text>
@@ -407,14 +450,14 @@
 <text xml:space="preserve" text-anchor="start" x="1735.02" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- blake2_block_words/2&#45;&gt;byte_order::bytes_to_integer/3 -->
-<g id="edge11" class="edge">
+<g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_blake2_95_block_95_words_44_2_41__93_&#45;_91__58__58__40_byte_95_order_44__47__40_bytes_95_to_95_integer_44_3_41__41__93_">
 <title>blake2_block_words/2&#45;&gt;byte_order::bytes_to_integer/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1130" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1130" xlink:title="calls">
 <path fill="none" stroke="black" d="M1663.99,-289.53C1658.7,-271.11 1650.29,-241.79 1644.06,-220.1"/>
 <polygon fill="black" stroke="black" points="1647.49,-219.36 1641.37,-210.71 1640.76,-221.29 1647.49,-219.36"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/hashes/hash_64.lgt#L1130">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1130" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/hashes/hash_64.lgt#L1130">
 <text xml:space="preserve" text-anchor="start" x="1653.49" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

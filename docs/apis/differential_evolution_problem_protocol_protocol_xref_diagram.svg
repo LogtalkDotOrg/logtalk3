@@ -7,17 +7,25 @@
 <!-- Title: differential_evolution_problem_protocol_protocol Pages: 1 -->
 <svg width="863pt" height="288pt"
  viewBox="72.00 72.00 791.00 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_position_95_bounds_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_position_95_bounds_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_fitness_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_fitness_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_initial_95_positions_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_initial_95_positions_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_stop_95_condition_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_stop_95_condition_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_progress_44_5_41__93_:hover) .logtalk-svg-node-_91__47__40_progress_44_5_41__93_ { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 212)">
 <title>differential_evolution_problem_protocol_protocol</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 715,-140 715,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol differential_evolution_problem_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:22</text>
 <g id="clust1" class="cluster">
 <title>cluster_differential_evolution_problem_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="differential_evolution_problem_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 691,-46 691,-46 697,-46 703,-52 703,-58 703,-58 703,-116 703,-116 703,-122 697,-128 691,-128 691,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">differential_evolution_problem_protocol</text>
 </a>
 </g>
@@ -25,12 +33,12 @@
 </g>
 </g>
 <!-- position_bounds/1 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_position_95_bounds_44_1_41__93_">
 <title>position_bounds/1</title>
 <g id="a_node1"><a xlink:title="Returns a ground, non&#45;empty proper list of ``Lower&#45;Upper`` numeric bound pairs, with ``Lower =&lt; Upper``. Fixed dimensions are allowed.">
 <polygon fill="springgreen" stroke="black" points="157.51,-92 18.49,-92 18.49,-56 157.51,-56 157.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.89" y="-75.71" font-family="monospace" font-size="11.00">position_bounds/1</text>
 </a>
 </g>
@@ -42,12 +50,12 @@
 </g>
 </g>
 <!-- fitness/2 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_fitness_44_2_41__93_">
 <title>fitness/2</title>
 <g id="a_node2"><a xlink:title="Computes the fitness of a candidate solution. The optimization direction is selected by the ``objective/1`` option.">
 <polygon fill="springgreen" stroke="black" points="262.11,-92 175.89,-92 175.89,-56 262.11,-56 262.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="183.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L39">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L39">
 <text xml:space="preserve" text-anchor="start" x="189.3" y="-75.71" font-family="monospace" font-size="11.00">fitness/2</text>
 </a>
 </g>
@@ -59,12 +67,12 @@
 </g>
 </g>
 <!-- initial_positions/1 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_initial_95_positions_44_1_41__93_">
 <title>initial_positions/1</title>
 <g id="a_node3"><a xlink:title="Optional. Returns exactly the configured population size in ground initial positions inside the bounds. When not defined, the algorithm generates a continuous random initial population.">
 <polygon fill="springgreen" stroke="black" points="432.11,-92 279.89,-92 279.89,-56 432.11,-56 432.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="287.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L46">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="293.29" y="-75.71" font-family="monospace" font-size="11.00">initial_positions/1</text>
 </a>
 </g>
@@ -76,12 +84,12 @@
 </g>
 </g>
 <!-- stop_condition/3 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_stop_95_condition_44_3_41__93_">
 <title>stop_condition/3</title>
 <g id="a_node4"><a xlink:title="Optional. True when the search should stop given the completed generation, best position, and best fitness.">
 <polygon fill="springgreen" stroke="black" points="582.21,-92 449.79,-92 449.79,-56 582.21,-56 582.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="457.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L53">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L53">
 <text xml:space="preserve" text-anchor="start" x="463.19" y="-75.71" font-family="monospace" font-size="11.00">stop_condition/3</text>
 </a>
 </g>
@@ -93,12 +101,12 @@
 </g>
 </g>
 <!-- progress/5 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_progress_44_5_41__93_">
 <title>progress/5</title>
 <g id="a_node5"><a xlink:title="Optional. Called at most ``updates(N)`` times, including one final report, with generation, best position, best fitness, mean fitness, and mean Euclidean distance from the centroid.">
 <polygon fill="springgreen" stroke="black" points="693.41,-92 600.59,-92 600.59,-56 693.41,-56 693.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="608.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/differential_evolution/differential_evolution_problem_protocol.lgt#L60">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/differential_evolution/differential_evolution_problem_protocol.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="613.99" y="-75.71" font-family="monospace" font-size="11.00">progress/5</text>
 </a>
 </g>

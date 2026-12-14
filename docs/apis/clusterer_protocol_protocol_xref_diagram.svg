@@ -7,17 +7,31 @@
 <!-- Title: clusterer_protocol_protocol Pages: 1 -->
 <svg width="1674pt" height="288pt"
  viewBox="72.00 72.00 1602.00 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_learn_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_learn_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_learn_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_learn_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_cluster_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_cluster_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_diagnostics_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_diagnostics_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_check_95_clusterer_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_check_95_clusterer_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_valid_95_clusterer_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_valid_95_clusterer_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_diagnostic_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_diagnostic_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_clusterer_95_options_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_clusterer_95_options_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_export_95_to_95_clauses_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_export_95_to_95_clauses_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_export_95_to_95_file_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_export_95_to_95_file_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_print_95_clusterer_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_print_95_clusterer_44_1_41__93_ { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 212)">
 <title>clusterer_protocol_protocol</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 1526,-140 1526,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol clusterer_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:21</text>
 <g id="clust1" class="cluster">
 <title>cluster_clusterer_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="clusterer_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1502,-46 1502,-46 1508,-46 1514,-52 1514,-58 1514,-58 1514,-116 1514,-116 1514,-122 1508,-128 1502,-128 1502,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">clusterer_protocol</text>
 </a>
 </g>
@@ -25,12 +39,12 @@
 </g>
 </g>
 <!-- learn/3 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_learn_44_3_41__93_">
 <title>learn/3</title>
 <g id="a_node1"><a xlink:title="Learns a clusterer from the given dataset object using the specified options.">
 <polygon fill="springgreen" stroke="black" points="91.5,-92 18.5,-92 18.5,-56 91.5,-56 91.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.9" y="-75.71" font-family="monospace" font-size="11.00">learn/3</text>
 </a>
 </g>
@@ -42,12 +56,12 @@
 </g>
 </g>
 <!-- learn/2 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_learn_44_2_41__93_">
 <title>learn/2</title>
 <g id="a_node2"><a xlink:title="Learns a clusterer from the given dataset object using default options.">
 <polygon fill="springgreen" stroke="black" points="182.5,-92 109.5,-92 109.5,-56 182.5,-56 182.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="117.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L39">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L39">
 <text xml:space="preserve" text-anchor="start" x="122.9" y="-75.71" font-family="monospace" font-size="11.00">learn/2</text>
 </a>
 </g>
@@ -59,12 +73,12 @@
 </g>
 </g>
 <!-- cluster/3 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_cluster_44_3_41__93_">
 <title>cluster/3</title>
 <g id="a_node3"><a xlink:title="Assigns a new instance to a cluster using the learned clusterer. The instance is a list of ``Attribute&#45;Value`` pairs.">
 <polygon fill="springgreen" stroke="black" points="287.11,-92 200.89,-92 200.89,-56 287.11,-56 287.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="208.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L46">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="214.3" y="-75.71" font-family="monospace" font-size="11.00">cluster/3</text>
 </a>
 </g>
@@ -76,12 +90,12 @@
 </g>
 </g>
 <!-- diagnostics/2 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_diagnostics_44_2_41__93_">
 <title>diagnostics/2</title>
 <g id="a_node4"><a xlink:title="Returns diagnostics and metadata associated with a learned clusterer in a representation&#45;independent way.">
 <polygon fill="springgreen" stroke="black" points="417.31,-92 304.69,-92 304.69,-56 417.31,-56 417.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="312.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L53">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L53">
 <text xml:space="preserve" text-anchor="start" x="318.09" y="-75.71" font-family="monospace" font-size="11.00">diagnostics/2</text>
 </a>
 </g>
@@ -93,12 +107,12 @@
 </g>
 </g>
 <!-- check_clusterer/1 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_check_95_clusterer_44_1_41__93_">
 <title>check_clusterer/1</title>
 <g id="a_node5"><a xlink:title="Checks that a learned clusterer term is structurally valid for the receiving implementation. Throws an exception when the term is not a valid clusterer representation.">
 <polygon fill="springgreen" stroke="black" points="574.51,-92 435.49,-92 435.49,-56 574.51,-56 574.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="443.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L60">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="448.89" y="-75.71" font-family="monospace" font-size="11.00">check_clusterer/1</text>
 </a>
 </g>
@@ -110,12 +124,12 @@
 </g>
 </g>
 <!-- valid_clusterer/1 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_valid_95_clusterer_44_1_41__93_">
 <title>valid_clusterer/1</title>
 <g id="a_node6"><a xlink:title="True when a learned clusterer term is structurally valid for the receiving implementation. Succeeds iff ``check_clusterer/1`` succeeds without throwing an exception.">
 <polygon fill="springgreen" stroke="black" points="731.51,-92 592.49,-92 592.49,-56 731.51,-56 731.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="600.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L71">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L71">
 <text xml:space="preserve" text-anchor="start" x="605.89" y="-75.71" font-family="monospace" font-size="11.00">valid_clusterer/1</text>
 </a>
 </g>
@@ -127,12 +141,12 @@
 </g>
 </g>
 <!-- diagnostic/2 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_diagnostic_44_2_41__93_">
 <title>diagnostic/2</title>
 <g id="a_node7"><a xlink:title="Tests or enumerates individual diagnostics metadata terms for a learned clusterer.">
 <polygon fill="springgreen" stroke="black" points="856.01,-92 749.99,-92 749.99,-56 856.01,-56 856.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="757.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L78" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L78">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L78" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L78">
 <text xml:space="preserve" text-anchor="start" x="763.39" y="-75.71" font-family="monospace" font-size="11.00">diagnostic/2</text>
 </a>
 </g>
@@ -144,12 +158,12 @@
 </g>
 </g>
 <!-- clusterer_options/2 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_clusterer_95_options_44_2_41__93_">
 <title>clusterer_options/2</title>
 <g id="a_node8"><a xlink:title="Returns the effective training options recorded in a learned clusterer diagnostics list.">
 <polygon fill="springgreen" stroke="black" points="1026.11,-92 873.89,-92 873.89,-56 1026.11,-56 1026.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="881.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L85">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="887.29" y="-75.71" font-family="monospace" font-size="11.00">clusterer_options/2</text>
 </a>
 </g>
@@ -161,12 +175,12 @@
 </g>
 </g>
 <!-- export_to_clauses/4 -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_export_95_to_95_clauses_44_4_41__93_">
 <title>export_to_clauses/4</title>
 <g id="a_node9"><a xlink:title="Converts a clusterer into a list of predicate clauses. ``Functor`` is the functor for the generated predicate clauses.">
 <polygon fill="springgreen" stroke="black" points="1196.11,-92 1043.89,-92 1043.89,-56 1196.11,-56 1196.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1051.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L92">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L92">
 <text xml:space="preserve" text-anchor="start" x="1057.29" y="-75.71" font-family="monospace" font-size="11.00">export_to_clauses/4</text>
 </a>
 </g>
@@ -178,12 +192,12 @@
 </g>
 </g>
 <!-- export_to_file/4 -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_export_95_to_95_file_44_4_41__93_">
 <title>export_to_file/4</title>
 <g id="a_node10"><a xlink:title="Exports a clusterer to a file. ``Functor`` is the functor for the generated ``Functor(Clusterer)`` predicate clause.">
 <polygon fill="springgreen" stroke="black" points="1346.21,-92 1213.79,-92 1213.79,-56 1346.21,-56 1346.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1221.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L99">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L99" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L99">
 <text xml:space="preserve" text-anchor="start" x="1227.19" y="-75.71" font-family="monospace" font-size="11.00">export_to_file/4</text>
 </a>
 </g>
@@ -195,12 +209,12 @@
 </g>
 </g>
 <!-- print_clusterer/1 -->
-<g id="node11" class="node">
+<g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_print_95_clusterer_44_1_41__93_">
 <title>print_clusterer/1</title>
 <g id="a_node11"><a xlink:title="Prints a clusterer to the current output stream in a human&#45;readable format.">
 <polygon fill="springgreen" stroke="black" points="1503.51,-92 1364.49,-92 1364.49,-56 1503.51,-56 1503.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1372.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/clustering_protocols/clusterer_protocol.lgt#L106">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/clustering_protocols/clusterer_protocol.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="1377.89" y="-75.71" font-family="monospace" font-size="11.00">print_clusterer/1</text>
 </a>
 </g>

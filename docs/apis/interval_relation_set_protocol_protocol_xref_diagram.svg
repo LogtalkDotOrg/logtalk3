@@ -7,17 +7,31 @@
 <!-- Title: interval_relation_set_protocol_protocol Pages: 1 -->
 <svg width="1389pt" height="288pt"
  viewBox="72.00 72.00 1317.00 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_relation_95_set_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_relation_95_set_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_empty_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_empty_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_universal_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_universal_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_singleton_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_singleton_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_normalize_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_normalize_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_member_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_member_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_subset_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_subset_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_intersection_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_intersection_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_union_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_union_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_converse_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_converse_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_compose_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_compose_44_3_41__93_ { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 212)">
 <title>interval_relation_set_protocol_protocol</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 1241,-140 1241,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol interval_relation_set_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:22</text>
 <g id="clust1" class="cluster">
 <title>cluster_interval_relation_set_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="interval_relation_set_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1217,-46 1217,-46 1223,-46 1229,-52 1229,-58 1229,-58 1229,-116 1229,-116 1229,-122 1223,-128 1217,-128 1217,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">interval_relation_set_protocol</text>
 </a>
 </g>
@@ -25,12 +39,12 @@
 </g>
 </g>
 <!-- relation_set/1 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_relation_95_set_44_1_41__93_">
 <title>relation_set/1</title>
 <g id="a_node1"><a xlink:title="True if RelationSet is a canonical ordered duplicate&#45;free list of Allen base relation atoms.">
 <polygon fill="springgreen" stroke="black" points="137.61,-92 18.39,-92 18.39,-56 137.61,-56 137.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.79" y="-75.71" font-family="monospace" font-size="11.00">relation_set/1</text>
 </a>
 </g>
@@ -42,12 +56,12 @@
 </g>
 </g>
 <!-- empty/1 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_empty_44_1_41__93_">
 <title>empty/1</title>
 <g id="a_node2"><a xlink:title="Returns the empty Allen relation set.">
 <polygon fill="springgreen" stroke="black" points="228.5,-92 155.5,-92 155.5,-56 228.5,-56 228.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="163.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L39">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L39">
 <text xml:space="preserve" text-anchor="start" x="168.9" y="-75.71" font-family="monospace" font-size="11.00">empty/1</text>
 </a>
 </g>
@@ -59,12 +73,12 @@
 </g>
 </g>
 <!-- universal/1 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_universal_44_1_41__93_">
 <title>universal/1</title>
 <g id="a_node3"><a xlink:title="Returns the universal Allen relation set containing all 13 base relation atoms.">
 <polygon fill="springgreen" stroke="black" points="345.71,-92 246.29,-92 246.29,-56 345.71,-56 345.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="254.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L46">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="259.69" y="-75.71" font-family="monospace" font-size="11.00">universal/1</text>
 </a>
 </g>
@@ -76,12 +90,12 @@
 </g>
 </g>
 <!-- singleton/2 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_singleton_44_2_41__93_">
 <title>singleton/2</title>
 <g id="a_node4"><a xlink:title="Relates an Allen base relation atom with its singleton relation set.">
 <polygon fill="springgreen" stroke="black" points="462.71,-92 363.29,-92 363.29,-56 462.71,-56 462.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="371.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L53">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L53" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L53">
 <text xml:space="preserve" text-anchor="start" x="376.69" y="-75.71" font-family="monospace" font-size="11.00">singleton/2</text>
 </a>
 </g>
@@ -93,12 +107,12 @@
 </g>
 </g>
 <!-- normalize/2 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_normalize_44_2_41__93_">
 <title>normalize/2</title>
 <g id="a_node5"><a xlink:title="Normalizes a list of Allen base relation atoms into canonical ordered duplicate&#45;free form.">
 <polygon fill="springgreen" stroke="black" points="579.71,-92 480.29,-92 480.29,-56 579.71,-56 579.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="488.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L60">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="493.69" y="-75.71" font-family="monospace" font-size="11.00">normalize/2</text>
 </a>
 </g>
@@ -110,12 +124,12 @@
 </g>
 </g>
 <!-- member/2 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_member_44_2_41__93_">
 <title>member/2</title>
 <g id="a_node6"><a xlink:title="True if Relation is a member of RelationSet.">
 <polygon fill="springgreen" stroke="black" points="677.81,-92 598.19,-92 598.19,-56 677.81,-56 677.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="606.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L67">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L67" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L67">
 <text xml:space="preserve" text-anchor="start" x="611.6" y="-75.71" font-family="monospace" font-size="11.00">member/2</text>
 </a>
 </g>
@@ -127,12 +141,12 @@
 </g>
 </g>
 <!-- subset/2 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_subset_44_2_41__93_">
 <title>subset/2</title>
 <g id="a_node7"><a xlink:title="True if RelationSet1 is a subset of RelationSet2.">
 <polygon fill="springgreen" stroke="black" points="775.81,-92 696.19,-92 696.19,-56 775.81,-56 775.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="704.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L74">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="709.6" y="-75.71" font-family="monospace" font-size="11.00">subset/2</text>
 </a>
 </g>
@@ -144,12 +158,12 @@
 </g>
 </g>
 <!-- intersection/3 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_intersection_44_3_41__93_">
 <title>intersection/3</title>
 <g id="a_node8"><a xlink:title="Computes the intersection of two relation sets.">
 <polygon fill="springgreen" stroke="black" points="912.61,-92 793.39,-92 793.39,-56 912.61,-56 912.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="801.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L81">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="806.79" y="-75.71" font-family="monospace" font-size="11.00">intersection/3</text>
 </a>
 </g>
@@ -161,12 +175,12 @@
 </g>
 </g>
 <!-- union/3 -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_union_44_3_41__93_">
 <title>union/3</title>
 <g id="a_node9"><a xlink:title="Computes the union of two relation sets.">
 <polygon fill="springgreen" stroke="black" points="1003.5,-92 930.5,-92 930.5,-56 1003.5,-56 1003.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="938.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L88">
+<g id="a_node9_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="943.9" y="-75.71" font-family="monospace" font-size="11.00">union/3</text>
 </a>
 </g>
@@ -178,12 +192,12 @@
 </g>
 </g>
 <!-- converse/2 -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_converse_44_2_41__93_">
 <title>converse/2</title>
 <g id="a_node10"><a xlink:title="Maps a relation set to the canonical ordered set of converse relations.">
 <polygon fill="springgreen" stroke="black" points="1114.41,-92 1021.59,-92 1021.59,-56 1114.41,-56 1114.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1029.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L95">
+<g id="a_node10_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L95" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L95">
 <text xml:space="preserve" text-anchor="start" x="1034.99" y="-75.71" font-family="monospace" font-size="11.00">converse/2</text>
 </a>
 </g>
@@ -195,12 +209,12 @@
 </g>
 </g>
 <!-- compose/3 -->
-<g id="node11" class="node">
+<g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_compose_44_3_41__93_">
 <title>compose/3</title>
 <g id="a_node11"><a xlink:title="Computes the canonical ordered relation set resulting from composing two relation sets.">
 <polygon fill="springgreen" stroke="black" points="1219.11,-92 1132.89,-92 1132.89,-56 1219.11,-56 1219.11,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1140.89" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/intervals/interval_relation_set_protocol.lgt#L102">
+<g id="a_node11_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/intervals/interval_relation_set_protocol.lgt#L102">
 <text xml:space="preserve" text-anchor="start" x="1146.3" y="-75.71" font-family="monospace" font-size="11.00">compose/3</text>
 </a>
 </g>

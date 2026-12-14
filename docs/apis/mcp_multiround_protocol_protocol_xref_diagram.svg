@@ -7,17 +7,23 @@
 <!-- Title: mcp_multiround_protocol_protocol Pages: 1 -->
 <svg width="675pt" height="288pt"
  viewBox="72.00 72.00 603.00 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_tool_95_call_95_round_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_tool_95_call_95_round_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_prompt_95_get_95_round_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_prompt_95_get_95_round_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_resource_95_read_95_round_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_resource_95_read_95_round_44_4_41__93_ { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 212)">
 <title>mcp_multiround_protocol_protocol</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 527,-140 527,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol mcp_multiround_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:22</text>
 <g id="clust1" class="cluster">
 <title>cluster_mcp_multiround_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="mcp_multiround_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 503,-46 503,-46 509,-46 515,-52 515,-58 515,-58 515,-116 515,-116 515,-122 509,-128 503,-128 503,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/mcp_server/mcp_multiround_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/mcp_server/mcp_multiround_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/mcp_server/mcp_multiround_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/mcp_server/mcp_multiround_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">mcp_multiround_protocol</text>
 </a>
 </g>
@@ -25,12 +31,12 @@
 </g>
 </g>
 <!-- tool_call_round/4 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_tool_95_call_95_round_44_4_41__93_">
 <title>tool_call_round/4</title>
 <g id="a_node1"><a xlink:title="Handles one round of a multi&#45;round tool call. ``Name`` is the MCP tool name, ``Arguments`` is a list of ``ArgumentName&#45;Value`` pairs, ``Context`` is a ``request_context(ClientCapabilities, InputResponses, RequestState, Progress)`` term, and ``RoundResult`` is unified with either ``complete(Result)`` or ``input_required(InputRequests, RequestState)``. If not defined, the 2026 adapter falls back to ``tool_call/3`` (or auto&#45;dispatch) and wraps the outcome as ``complete``.">
 <polygon fill="springgreen" stroke="black" points="157.51,-92 18.49,-92 18.49,-56 157.51,-56 157.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="26.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/mcp_server/mcp_multiround_protocol.lgt#L41" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/mcp_server/mcp_multiround_protocol.lgt#L41">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/mcp_server/mcp_multiround_protocol.lgt#L41" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/mcp_server/mcp_multiround_protocol.lgt#L41">
 <text xml:space="preserve" text-anchor="start" x="31.89" y="-75.71" font-family="monospace" font-size="11.00">tool_call_round/4</text>
 </a>
 </g>
@@ -42,12 +48,12 @@
 </g>
 </g>
 <!-- prompt_get_round/4 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_prompt_95_get_95_round_44_4_41__93_">
 <title>prompt_get_round/4</title>
 <g id="a_node2"><a xlink:title="Handles one round of a multi&#45;round prompt get. ``Name`` is the MCP prompt name, ``Arguments`` is a list of ``ArgumentName&#45;Value`` pairs, ``Context`` is a ``request_context/4`` term, and ``RoundResult`` is unified with either ``complete(Result)`` or ``input_required(InputRequests, RequestState)``. If not defined, the 2026 adapter falls back to ``prompt_get/3`` and wraps the outcome as ``complete``.">
 <polygon fill="springgreen" stroke="black" points="320.81,-92 175.19,-92 175.19,-56 320.81,-56 320.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="183.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/mcp_server/mcp_multiround_protocol.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/mcp_server/mcp_multiround_protocol.lgt#L48">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/mcp_server/mcp_multiround_protocol.lgt#L48" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/mcp_server/mcp_multiround_protocol.lgt#L48">
 <text xml:space="preserve" text-anchor="start" x="188.59" y="-75.71" font-family="monospace" font-size="11.00">prompt_get_round/4</text>
 </a>
 </g>
@@ -59,12 +65,12 @@
 </g>
 </g>
 <!-- resource_read_round/4 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_resource_95_read_95_round_44_4_41__93_">
 <title>resource_read_round/4</title>
 <g id="a_node3"><a xlink:title="Handles one round of a multi&#45;round resource read. ``URI`` is the resource identifier, ``Arguments`` is a list of ``ArgumentName&#45;Value`` pairs (currently unused by most applications), ``Context`` is a ``request_context/4`` term, and ``RoundResult`` is unified with either ``complete(Result)`` or ``input_required(InputRequests, RequestState)``. If not defined, the 2026 adapter falls back to ``resource_read/3`` and wraps the outcome as ``complete``.">
 <polygon fill="springgreen" stroke="black" points="504.71,-92 339.29,-92 339.29,-56 504.71,-56 504.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="347.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/mcp_server/mcp_multiround_protocol.lgt#L55" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/mcp_server/mcp_multiround_protocol.lgt#L55">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/mcp_server/mcp_multiround_protocol.lgt#L55" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/mcp_server/mcp_multiround_protocol.lgt#L55">
 <text xml:space="preserve" text-anchor="start" x="352.69" y="-75.71" font-family="monospace" font-size="11.00">resource_read_round/4</text>
 </a>
 </g>

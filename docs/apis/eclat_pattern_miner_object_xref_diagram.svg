@@ -7,17 +7,129 @@
 <!-- Title: eclat_pattern_miner_object Pages: 1 -->
 <svg width="3646pt" height="873pt"
  viewBox="72.00 72.00 3574.00 801.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_normalize_95_transactions_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_normalize_95_transactions_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_mine_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_normalize_95_transactions_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_normalize_95_transactions_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_add_95_transaction_95_items_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_add_95_transaction_95_items_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_item_95_tidset_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_increment_95_item_95_tidset_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_:hover) .logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_extend_95_prefix_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_extend_95_prefix_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_frequent_95_extensions_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_frequent_95_extensions_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_intersect_95_tidsets_44_3_41__93_:hover) .logtalk-svg-node-_91__47__40_intersect_95_tidsets_44_3_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_pattern_95_miner_95_export_95_template_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_pattern_95_miner_95_export_95_template_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_print_95_pattern_95_miner_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_print_95_pattern_95_miner_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_new_44_1_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_avltree_44__47__40_new_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_insert_44_4_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_avltree_44__47__40_insert_44_4_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_reverse_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_list_44__47__40_reverse_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_format_44__47__40_format_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40_format_44__47__40_format_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__41__93_:hover) .logtalk-svg-node-_91__58__58__40__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_item_95_domain_44_1_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_check_95_item_95_domain_44_1_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_transactions_44_4_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_check_95_transactions_44_4_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_effective_95_support_95_count_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_effective_95_support_95_count_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_effective_95_maximum_95_pattern_95_length_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_effective_95_maximum_95_pattern_95_length_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_sort_95_patterns_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_sort_95_patterns_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_filter_95_patterns_44_3_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_filter_95_patterns_44_3_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_pattern_95_miner_95_diagnostics_44_6_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_pattern_95_miner_95_diagnostics_44_6_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_itemset_95_patterns_44_2_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_valid_95_itemset_95_patterns_44_2_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_pattern_95_miner_95_metadata_44_5_41__41__93_:hover) .logtalk-svg-node-_91__94__94__40__47__40_valid_95_pattern_95_miner_95_metadata_44_5_41__41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_normalize_95_transactions_44_2_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__47__40_normalize_95_transactions_44_2_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_normalize_95_transactions_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__47__40_normalize_95_transactions_44_2_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__47__40_mine_95_tidsets_44_5_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__47__40_mine_95_tidsets_44_5_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_normalize_95_transactions_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_normalize_95_transactions_44_3_41__93_, .logtalk-svg-edge-_91__47__40_normalize_95_transactions_44_2_41__93_-_91__47__40_normalize_95_transactions_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_normalize_95_transactions_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_normalize_95_transactions_44_2_41__93_, .logtalk-svg-edge-_91__47__40_normalize_95_transactions_44_2_41__93_-_91__47__40_normalize_95_transactions_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_, .logtalk-svg-edge-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_, .logtalk-svg-edge-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_, .logtalk-svg-edge-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_, .logtalk-svg-edge-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_add_95_transaction_95_items_44_4_41__93_, .logtalk-svg-edge-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_-_91__47__40_add_95_transaction_95_items_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_add_95_transaction_95_items_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_, .logtalk-svg-edge-_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_-_91__47__40_add_95_transaction_95_items_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_add_95_transaction_95_items_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_increment_95_item_95_tidset_44_4_41__93_, .logtalk-svg-edge-_91__47__40_add_95_transaction_95_items_44_4_41__93_-_91__47__40_increment_95_item_95_tidset_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_item_95_tidset_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_add_95_transaction_95_items_44_4_41__93_, .logtalk-svg-edge-_91__47__40_add_95_transaction_95_items_44_4_41__93_-_91__47__40_increment_95_item_95_tidset_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_extend_95_prefix_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_95_tidsets_44_5_41__93_-_91__47__40_extend_95_prefix_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_extend_95_prefix_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_, .logtalk-svg-edge-_91__47__40_mine_95_tidsets_44_5_41__93_-_91__47__40_extend_95_prefix_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_frequent_95_extensions_44_4_41__93_, .logtalk-svg-edge-_91__47__40_mine_95_tidsets_44_5_41__93_-_91__47__40_frequent_95_extensions_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_frequent_95_extensions_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_, .logtalk-svg-edge-_91__47__40_mine_95_tidsets_44_5_41__93_-_91__47__40_frequent_95_extensions_44_4_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_frequent_95_extensions_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_intersect_95_tidsets_44_3_41__93_, .logtalk-svg-edge-_91__47__40_frequent_95_extensions_44_4_41__93_-_91__47__40_intersect_95_tidsets_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_intersect_95_tidsets_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__47__40_frequent_95_extensions_44_4_41__93_, .logtalk-svg-edge-_91__47__40_frequent_95_extensions_44_4_41__93_-_91__47__40_intersect_95_tidsets_44_3_41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_check_95_pattern_95_miner_44_1_41__93_-_91__58__58__40__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_, .logtalk-svg-edge-_91__47__40_check_95_pattern_95_miner_44_1_41__93_-_91__58__58__40__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_check_95_options_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_check_95_item_95_domain_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_check_95_item_95_domain_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_item_95_domain_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_check_95_item_95_domain_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_check_95_transactions_44_4_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_check_95_transactions_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_check_95_transactions_44_4_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_check_95_transactions_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_effective_95_support_95_count_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_effective_95_support_95_count_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_effective_95_support_95_count_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_effective_95_support_95_count_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_effective_95_maximum_95_pattern_95_length_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_effective_95_maximum_95_pattern_95_length_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_effective_95_maximum_95_pattern_95_length_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_effective_95_maximum_95_pattern_95_length_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_sort_95_patterns_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_sort_95_patterns_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_sort_95_patterns_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_sort_95_patterns_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_option_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_option_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_filter_95_patterns_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_filter_95_patterns_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_filter_95_patterns_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__94__94__40__47__40_filter_95_patterns_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_pattern_95_miner_95_diagnostics_44_6_41__41__93_, .logtalk-svg-edge-_91__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__93_-_91__94__94__40__47__40_pattern_95_miner_95_diagnostics_44_6_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_pattern_95_miner_95_diagnostics_44_6_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__93_, .logtalk-svg-edge-_91__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__93_-_91__94__94__40__47__40_pattern_95_miner_95_diagnostics_44_6_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_itemset_95_patterns_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_check_95_pattern_95_miner_44_1_41__93_-_91__94__94__40__47__40_valid_95_itemset_95_patterns_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_itemset_95_patterns_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_, .logtalk-svg-edge-_91__47__40_check_95_pattern_95_miner_44_1_41__93_-_91__94__94__40__47__40_valid_95_itemset_95_patterns_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_pattern_95_miner_95_metadata_44_5_41__41__93_, .logtalk-svg-edge-_91__47__40_check_95_pattern_95_miner_44_1_41__93_-_91__94__94__40__47__40_valid_95_pattern_95_miner_95_metadata_44_5_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__94__94__40__47__40_valid_95_pattern_95_miner_95_metadata_44_5_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_, .logtalk-svg-edge-_91__47__40_check_95_pattern_95_miner_44_1_41__93_-_91__94__94__40__47__40_valid_95_pattern_95_miner_95_metadata_44_5_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_44_3_41__93_, .logtalk-svg-edge-_91__47__40_mine_44_3_41__93_-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_new_44_1_41__41__93_, .logtalk-svg-edge-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_-_91__58__58__40_avltree_44__47__40_new_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_new_44_1_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_, .logtalk-svg-edge-_91__47__40_build_95_initial_95_tidsets_44_4_41__93_-_91__58__58__40_avltree_44__47__40_new_44_1_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_item_95_tidset_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_increment_95_item_95_tidset_44_4_41__93_-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_increment_95_item_95_tidset_44_4_41__93_, .logtalk-svg-edge-_91__47__40_increment_95_item_95_tidset_44_4_41__93_-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_increment_95_item_95_tidset_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_insert_44_4_41__41__93_, .logtalk-svg-edge-_91__47__40_increment_95_item_95_tidset_44_4_41__93_-_91__58__58__40_avltree_44__47__40_insert_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_insert_44_4_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_increment_95_item_95_tidset_44_4_41__93_, .logtalk-svg-edge-_91__47__40_increment_95_item_95_tidset_44_4_41__93_-_91__58__58__40_avltree_44__47__40_insert_44_4_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_, .logtalk-svg-edge-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_-_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_reverse_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_-_91__58__58__40_list_44__47__40_reverse_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_reverse_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_, .logtalk-svg-edge-_91__47__40_select_95_initial_95_tidsets_44_4_41__93_-_91__58__58__40_list_44__47__40_reverse_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_95_tidsets_44_5_41__93_-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_, .logtalk-svg-edge-_91__47__40_mine_95_tidsets_44_5_41__93_-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_mine_95_tidsets_44_5_41__93_-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_mine_95_tidsets_44_5_41__93_, .logtalk-svg-edge-_91__47__40_mine_95_tidsets_44_5_41__93_-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_extend_95_prefix_44_3_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_, .logtalk-svg-edge-_91__47__40_extend_95_prefix_44_3_41__93_-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_extend_95_prefix_44_3_41__93_, .logtalk-svg-edge-_91__47__40_extend_95_prefix_44_3_41__93_-_91__58__58__40_list_44__47__40_append_44_3_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_frequent_95_extensions_44_4_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_frequent_95_extensions_44_4_41__93_-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_frequent_95_extensions_44_4_41__93_, .logtalk-svg-edge-_91__47__40_frequent_95_extensions_44_4_41__93_-_91__58__58__40_list_44__47__40_length_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_check_95_pattern_95_miner_44_1_41__93_-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_check_95_pattern_95_miner_44_1_41__93_, .logtalk-svg-edge-_91__47__40_check_95_pattern_95_miner_44_1_41__93_-_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_print_95_pattern_95_miner_44_1_41__93_:hover) :is(.logtalk-svg-node-_91__58__58__40_format_44__47__40_format_44_2_41__41__93_, .logtalk-svg-edge-_91__47__40_print_95_pattern_95_miner_44_1_41__93_-_91__58__58__40_format_44__47__40_format_44_2_41__41__93_) { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__58__58__40_format_44__47__40_format_44_2_41__41__93_:hover) :is(.logtalk-svg-node-_91__47__40_print_95_pattern_95_miner_44_1_41__93_, .logtalk-svg-edge-_91__47__40_print_95_pattern_95_miner_44_1_41__93_-_91__58__58__40_format_44__47__40_format_44_2_41__41__93_) { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 797)">
 <title>eclat_pattern_miner_object</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-725 3498,-725 3498,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for object eclat_pattern_miner</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:22</text>
 <g id="clust1" class="cluster">
 <title>cluster_eclat_pattern_miner_object</title>
 <g id="a_clust1"><a xlink:title="eclat_pattern_miner">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 3474,-46 3474,-46 3480,-46 3486,-52 3486,-58 3486,-58 3486,-701 3486,-701 3486,-707 3480,-713 3474,-713 3474,-713 20,-713 20,-713 14,-713 8,-707 8,-701 8,-701 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-697.46" font-family="monospace" font-size="10.00" fill="dimgray">eclat_pattern_miner</text>
 </a>
 </g>
@@ -25,11 +137,11 @@
 </g>
 </g>
 <!-- normalize_transactions/2 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_normalize_95_transactions_44_2_41__93_">
 <title>normalize_transactions/2</title>
 <polygon fill="cornsilk" stroke="black" points="1522.61,-560 1337.39,-560 1337.39,-524 1522.61,-524 1522.61,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1345.39" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65">
 <text xml:space="preserve" text-anchor="start" x="1350.79" y="-543.71" font-family="monospace" font-size="11.00">normalize_transactions/2</text>
 </a>
 </g>
@@ -39,11 +151,11 @@
 <text xml:space="preserve" text-anchor="start" x="1509.21" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- normalize_transactions/3 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_normalize_95_transactions_44_3_41__93_">
 <title>normalize_transactions/3</title>
 <polygon fill="cornsilk" stroke="black" points="1167.61,-443 982.39,-443 982.39,-407 1167.61,-407 1167.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="990.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L68" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L68">
+<g id="a_node3_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L68" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L68">
 <text xml:space="preserve" text-anchor="start" x="995.79" y="-426.71" font-family="monospace" font-size="11.00">normalize_transactions/3</text>
 </a>
 </g>
@@ -53,24 +165,24 @@
 <text xml:space="preserve" text-anchor="start" x="1154.21" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- normalize_transactions/2&#45;&gt;normalize_transactions/3 -->
-<g id="edge4" class="edge">
+<g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_normalize_95_transactions_44_2_41__93_&#45;_91__47__40_normalize_95_transactions_44_3_41__93_">
 <title>normalize_transactions/2&#45;&gt;normalize_transactions/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65" xlink:title="calls">
 <path fill="none" stroke="black" d="M1376.08,-523.53C1312.56,-502.96 1207.13,-468.8 1139.38,-446.86"/>
 <polygon fill="black" stroke="black" points="1140.87,-443.66 1130.28,-443.91 1138.72,-450.32 1140.87,-443.66"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L65">
 <text xml:space="preserve" text-anchor="start" x="1263.14" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- mine/3 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_mine_44_3_41__93_">
 <title>mine/3</title>
 <polygon fill="cornsilk" stroke="black" points="1276.2,-677 1209.8,-677 1209.8,-641 1276.2,-641 1276.2,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1217.8" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1223.2" y="-660.71" font-family="monospace" font-size="11.00">mine/3</text>
 </a>
 </g>
@@ -80,24 +192,24 @@
 <text xml:space="preserve" text-anchor="start" x="1262.8" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;normalize_transactions/2 -->
-<g id="edge1" class="edge">
+<g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__47__40_normalize_95_transactions_44_2_41__93_">
 <title>mine/3&#45;&gt;normalize_transactions/2</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1271.4,-640.53C1303.62,-620.72 1356.32,-588.31 1392.04,-566.34"/>
 <polygon fill="black" stroke="black" points="1393.66,-569.45 1400.35,-561.23 1390,-563.49 1393.66,-569.45"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1342.11" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- build_initial_tidsets/4 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_build_95_initial_95_tidsets_44_4_41__93_">
 <title>build_initial_tidsets/4</title>
 <polygon fill="cornsilk" stroke="black" points="1719.31,-560 1540.69,-560 1540.69,-524 1719.31,-524 1719.31,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1548.69" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="1554.09" y="-543.71" font-family="monospace" font-size="11.00">build_initial_tidsets/4</text>
 </a>
 </g>
@@ -107,24 +219,24 @@
 <text xml:space="preserve" text-anchor="start" x="1705.91" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;build_initial_tidsets/4 -->
-<g id="edge2" class="edge">
+<g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__47__40_build_95_initial_95_tidsets_44_4_41__93_">
 <title>mine/3&#45;&gt;build_initial_tidsets/4</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1276.67,-648C1339.67,-629.27 1476.58,-588.59 1560.26,-563.72"/>
 <polygon fill="black" stroke="black" points="1561.16,-567.11 1569.75,-560.9 1559.17,-560.4 1561.16,-567.11"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1448.1" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- mine_tidsets/5 -->
-<g id="node9" class="node">
+<g id="node9" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_mine_95_tidsets_44_5_41__93_">
 <title>mine_tidsets/5</title>
 <polygon fill="cornsilk" stroke="black" points="1876.61,-560 1757.39,-560 1757.39,-524 1876.61,-524 1876.61,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1765.39" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L106">
+<g id="a_node9_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="1770.79" y="-543.71" font-family="monospace" font-size="11.00">mine_tidsets/5</text>
 </a>
 </g>
@@ -134,20 +246,20 @@
 <text xml:space="preserve" text-anchor="start" x="1863.21" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;mine_tidsets/5 -->
-<g id="edge3" class="edge">
+<g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__47__40_mine_95_tidsets_44_5_41__93_">
 <title>mine/3&#45;&gt;mine_tidsets/5</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1276.41,-656.99C1374.2,-653.63 1658.33,-640.95 1743,-605 1762.42,-596.76 1780.63,-581.63 1794.13,-568.38"/>
 <polygon fill="black" stroke="black" points="1796.34,-571.13 1800.84,-561.54 1791.34,-566.23 1796.34,-571.13"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1759.21" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::length/2 -->
-<g id="node17" class="node">
+<g id="node17" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>list::length/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1821.61,-326 1702.39,-326 1702.39,-290 1821.61,-290 1821.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1710.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -161,20 +273,20 @@
 <text xml:space="preserve" text-anchor="start" x="1808.21" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;list::length/2 -->
-<g id="edge25" class="edge">
+<g id="edge25" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>mine/3&#45;&gt;list::length/2</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1276.59,-656.13C1376.05,-649.88 1665.95,-626.2 1728,-560 1757.62,-528.4 1761.79,-396.81 1762.13,-337.83"/>
 <polygon fill="black" stroke="black" points="1765.63,-337.92 1762.16,-327.92 1758.63,-337.91 1765.63,-337.92"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1753.45" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^check_options/1 -->
-<g id="node26" class="node">
+<g id="node26" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_check_95_options_44_1_41__41__93_">
 <title>^^check_options/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2033.51,-560 1894.49,-560 1894.49,-524 2033.51,-524 2033.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1902.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -185,20 +297,20 @@
 <text xml:space="preserve" text-anchor="start" x="2020.11" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^check_options/1 -->
-<g id="edge13" class="edge">
+<g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_check_95_options_44_1_41__41__93_">
 <title>mine/3&#45;&gt;^^check_options/1</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1276.43,-657.6C1362.6,-655.97 1598.87,-647.63 1790,-605 1832.65,-595.49 1879.19,-578.54 1913.4,-564.76"/>
 <polygon fill="black" stroke="black" points="1914.71,-568.01 1922.65,-560.99 1912.07,-561.52 1914.71,-568.01"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1824.17" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^merge_options/2 -->
-<g id="node27" class="node">
+<g id="node27" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_">
 <title>^^merge_options/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2190.51,-560 2051.49,-560 2051.49,-524 2190.51,-524 2190.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="2059.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -209,20 +321,20 @@
 <text xml:space="preserve" text-anchor="start" x="2177.11" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^merge_options/2 -->
-<g id="edge14" class="edge">
+<g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_merge_95_options_44_2_41__41__93_">
 <title>mine/3&#45;&gt;^^merge_options/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1276.37,-656.78C1368.83,-653.05 1635.93,-639.84 1855,-605 1920.36,-594.61 1993.52,-577.12 2046.55,-563.36"/>
 <polygon fill="black" stroke="black" points="2047.29,-566.78 2056.08,-560.87 2045.52,-560.01 2047.29,-566.78"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1898.99" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^check_item_domain/1 -->
-<g id="node28" class="node">
+<g id="node28" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_check_95_item_95_domain_44_1_41__41__93_">
 <title>^^check_item_domain/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="183.71,-560 18.29,-560 18.29,-524 183.71,-524 183.71,-560"/>
 <text xml:space="preserve" text-anchor="start" x="26.29" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -233,20 +345,20 @@
 <text xml:space="preserve" text-anchor="start" x="170.31" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^check_item_domain/1 -->
-<g id="edge15" class="edge">
+<g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_check_95_item_95_domain_44_1_41__41__93_">
 <title>mine/3&#45;&gt;^^check_item_domain/1</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1209.31,-656.06C1079.59,-648.35 599.83,-617.49 195.53,-560.3"/>
 <polygon fill="black" stroke="black" points="196.09,-556.84 185.69,-558.9 195.1,-563.77 196.09,-556.84"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="567.21" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^check_transactions/4 -->
-<g id="node29" class="node">
+<g id="node29" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_check_95_transactions_44_4_41__41__93_">
 <title>^^check_transactions/4</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="374.01,-560 201.99,-560 201.99,-524 374.01,-524 374.01,-560"/>
 <text xml:space="preserve" text-anchor="start" x="209.99" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -257,20 +369,20 @@
 <text xml:space="preserve" text-anchor="start" x="360.61" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^check_transactions/4 -->
-<g id="edge16" class="edge">
+<g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_check_95_transactions_44_4_41__41__93_">
 <title>mine/3&#45;&gt;^^check_transactions/4</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1209.3,-654.94C1095.1,-644.4 712.16,-607.71 385.54,-560.33"/>
 <polygon fill="black" stroke="black" points="386.33,-556.9 375.93,-558.93 385.32,-563.83 386.33,-556.9"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="713.27" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^effective_support_count/3 -->
-<g id="node30" class="node">
+<g id="node30" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_effective_95_support_95_count_44_3_41__41__93_">
 <title>^^effective_support_count/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="597.52,-560 392.48,-560 392.48,-524 597.52,-524 597.52,-560"/>
 <text xml:space="preserve" text-anchor="start" x="400.48" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -281,20 +393,20 @@
 <text xml:space="preserve" text-anchor="start" x="584.11" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^effective_support_count/3 -->
-<g id="edge17" class="edge">
+<g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_effective_95_support_95_count_44_3_41__41__93_">
 <title>mine/3&#45;&gt;^^effective_support_count/3</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1209.41,-652.84C1105.03,-636.79 782.92,-587.27 609.07,-560.54"/>
 <polygon fill="black" stroke="black" points="609.75,-557.1 599.33,-559.04 608.69,-564.02 609.75,-557.1"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="891.43" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^effective_maximum_pattern_length/3 -->
-<g id="node31" class="node">
+<g id="node31" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_effective_95_maximum_95_pattern_95_length_44_3_41__41__93_">
 <title>^^effective_maximum_pattern_length/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="880.22,-560 615.78,-560 615.78,-524 880.22,-524 880.22,-560"/>
 <text xml:space="preserve" text-anchor="start" x="623.78" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -305,20 +417,20 @@
 <text xml:space="preserve" text-anchor="start" x="866.82" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^effective_maximum_pattern_length/3 -->
-<g id="edge18" class="edge">
+<g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_effective_95_maximum_95_pattern_95_length_44_3_41__41__93_">
 <title>mine/3&#45;&gt;^^effective_maximum_pattern_length/3</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1209.37,-650.19C1133.21,-632.49 945.6,-588.91 834.48,-563.09"/>
 <polygon fill="black" stroke="black" points="835.32,-559.69 824.79,-560.84 833.74,-566.51 835.32,-559.69"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1010.34" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^sort_patterns/2 -->
-<g id="node32" class="node">
+<g id="node32" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_sort_95_patterns_44_2_41__41__93_">
 <title>^^sort_patterns/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1037.51,-560 898.49,-560 898.49,-524 1037.51,-524 1037.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="906.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -329,20 +441,20 @@
 <text xml:space="preserve" text-anchor="start" x="1024.11" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^sort_patterns/2 -->
-<g id="edge19" class="edge">
+<g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_sort_95_patterns_44_2_41__41__93_">
 <title>mine/3&#45;&gt;^^sort_patterns/2</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1209.55,-644.01C1162.35,-624.28 1075.76,-588.06 1020.09,-564.78"/>
 <polygon fill="black" stroke="black" points="1021.7,-561.66 1011.13,-561.03 1019,-568.12 1021.7,-561.66"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1113.75" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^option/2 -->
-<g id="node33" class="node">
+<g id="node33" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>^^option/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1148.41,-560 1055.59,-560 1055.59,-524 1148.41,-524 1148.41,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1063.59" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -353,20 +465,20 @@
 <text xml:space="preserve" text-anchor="start" x="1135.01" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^option/2 -->
-<g id="edge20" class="edge">
+<g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_option_44_2_41__41__93_">
 <title>mine/3&#45;&gt;^^option/2</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1221.59,-640.53C1197.64,-621 1158.69,-589.23 1131.78,-567.29"/>
 <polygon fill="black" stroke="black" points="1134.29,-564.82 1124.33,-561.21 1129.86,-570.24 1134.29,-564.82"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1176.73" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^filter_patterns/3 -->
-<g id="node34" class="node">
+<g id="node34" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_filter_95_patterns_44_3_41__41__93_">
 <title>^^filter_patterns/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1319.11,-560 1166.89,-560 1166.89,-524 1319.11,-524 1319.11,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1174.89" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -377,24 +489,24 @@
 <text xml:space="preserve" text-anchor="start" x="1305.71" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine/3&#45;&gt;^^filter_patterns/3 -->
-<g id="edge21" class="edge">
+<g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_44_3_41__93_&#45;_91__94__94__40__47__40_filter_95_patterns_44_3_41__41__93_">
 <title>mine/3&#45;&gt;^^filter_patterns/3</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="calls">
 <path fill="none" stroke="black" d="M1243,-640.53C1243,-622.28 1243,-593.33 1243,-571.7"/>
 <polygon fill="black" stroke="black" points="1246.5,-571.77 1243,-561.77 1239.5,-571.77 1246.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L47">
 <text xml:space="preserve" text-anchor="start" x="1243" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- build_tidset_dictionary/3 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_">
 <title>build_tidset_dictionary/3</title>
 <polygon fill="cornsilk" stroke="black" points="1377.91,-443 1186.09,-443 1186.09,-407 1377.91,-407 1377.91,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1194.09" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L78" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L78">
+<g id="a_node5_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L78" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L78">
 <text xml:space="preserve" text-anchor="start" x="1199.49" y="-426.71" font-family="monospace" font-size="11.00">build_tidset_dictionary/3</text>
 </a>
 </g>
@@ -404,24 +516,24 @@
 <text xml:space="preserve" text-anchor="start" x="1364.51" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- build_initial_tidsets/4&#45;&gt;build_tidset_dictionary/3 -->
-<g id="edge5" class="edge">
+<g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_build_95_initial_95_tidsets_44_4_41__93_&#45;_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_">
 <title>build_initial_tidsets/4&#45;&gt;build_tidset_dictionary/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="calls">
 <path fill="none" stroke="black" d="M1577.15,-523.53C1515.01,-503 1411.95,-468.94 1345.52,-446.99"/>
 <polygon fill="black" stroke="black" points="1346.81,-443.73 1336.22,-443.92 1344.61,-450.38 1346.81,-443.73"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="1466.43" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- select_initial_tidsets/4 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_select_95_initial_95_tidsets_44_4_41__93_">
 <title>select_initial_tidsets/4</title>
 <polygon fill="cornsilk" stroke="black" points="1581.61,-443 1396.39,-443 1396.39,-407 1581.61,-407 1581.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1404.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L97">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="1409.79" y="-426.71" font-family="monospace" font-size="11.00">select_initial_tidsets/4</text>
 </a>
 </g>
@@ -431,20 +543,20 @@
 <text xml:space="preserve" text-anchor="start" x="1568.21" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- build_initial_tidsets/4&#45;&gt;select_initial_tidsets/4 -->
-<g id="edge6" class="edge">
+<g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_build_95_initial_95_tidsets_44_4_41__93_&#45;_91__47__40_select_95_initial_95_tidsets_44_4_41__93_">
 <title>build_initial_tidsets/4&#45;&gt;select_initial_tidsets/4</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="calls">
 <path fill="none" stroke="black" d="M1608.59,-523.53C1584.64,-504 1545.69,-472.23 1518.78,-450.29"/>
 <polygon fill="black" stroke="black" points="1521.29,-447.82 1511.33,-444.21 1516.86,-453.24 1521.29,-447.82"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="1563.73" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- avltree::new/1 -->
-<g id="node18" class="node">
+<g id="node18" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_avltree_44__47__40_new_44_1_41__41__93_">
 <title>avltree::new/1</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1718.61,-443 1599.39,-443 1599.39,-407 1718.61,-407 1718.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1607.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
@@ -458,24 +570,24 @@
 <text xml:space="preserve" text-anchor="start" x="1705.21" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- build_initial_tidsets/4&#45;&gt;avltree::new/1 -->
-<g id="edge26" class="edge">
+<g id="edge26" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_build_95_initial_95_tidsets_44_4_41__93_&#45;_91__58__58__40_avltree_44__47__40_new_44_1_41__41__93_">
 <title>build_initial_tidsets/4&#45;&gt;avltree::new/1</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="calls">
 <path fill="none" stroke="black" d="M1634.4,-523.53C1639.03,-505.19 1646.38,-476.06 1651.84,-454.4"/>
 <polygon fill="black" stroke="black" points="1655.23,-455.27 1654.28,-444.72 1648.44,-453.56 1655.23,-455.27"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L73">
 <text xml:space="preserve" text-anchor="start" x="1645.37" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- add_transaction_items/4 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_add_95_transaction_95_items_44_4_41__93_">
 <title>add_transaction_items/4</title>
 <polygon fill="cornsilk" stroke="black" points="1371.31,-326 1192.69,-326 1192.69,-290 1371.31,-290 1371.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1200.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L83">
+<g id="a_node6_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L83" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L83">
 <text xml:space="preserve" text-anchor="start" x="1206.09" y="-309.71" font-family="monospace" font-size="11.00">add_transaction_items/4</text>
 </a>
 </g>
@@ -485,24 +597,24 @@
 <text xml:space="preserve" text-anchor="start" x="1357.91" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- build_tidset_dictionary/3&#45;&gt;add_transaction_items/4 -->
-<g id="edge7" class="edge">
+<g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_build_95_tidset_95_dictionary_44_3_41__93_&#45;_91__47__40_add_95_transaction_95_items_44_4_41__93_">
 <title>build_tidset_dictionary/3&#45;&gt;add_transaction_items/4</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L79" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L79" xlink:title="calls">
 <path fill="none" stroke="black" d="M1282,-406.53C1282,-388.28 1282,-359.33 1282,-337.7"/>
 <polygon fill="black" stroke="black" points="1285.5,-337.77 1282,-327.77 1278.5,-337.77 1285.5,-337.77"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L79" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L79">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L79" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L79">
 <text xml:space="preserve" text-anchor="start" x="1282" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- increment_item_tidset/4 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_increment_95_item_95_tidset_44_4_41__93_">
 <title>increment_item_tidset/4</title>
 <polygon fill="cornsilk" stroke="black" points="1395.31,-209 1216.69,-209 1216.69,-173 1395.31,-173 1395.31,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1224.69" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88">
+<g id="a_node7_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="1230.09" y="-192.71" font-family="monospace" font-size="11.00">increment_item_tidset/4</text>
 </a>
 </g>
@@ -512,20 +624,20 @@
 <text xml:space="preserve" text-anchor="start" x="1381.91" y="-183.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- add_transaction_items/4&#45;&gt;increment_item_tidset/4 -->
-<g id="edge8" class="edge">
+<g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_add_95_transaction_95_items_44_4_41__93_&#45;_91__47__40_increment_95_item_95_tidset_44_4_41__93_">
 <title>add_transaction_items/4&#45;&gt;increment_item_tidset/4</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L84" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L84" xlink:title="calls">
 <path fill="none" stroke="black" d="M1285.65,-289.53C1289.47,-271.19 1295.55,-242.06 1300.07,-220.4"/>
 <polygon fill="black" stroke="black" points="1303.47,-221.24 1302.09,-210.74 1296.62,-219.81 1303.47,-221.24"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L84">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L84" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L84">
 <text xml:space="preserve" text-anchor="start" x="1294.72" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- avltree::lookup/3 -->
-<g id="node19" class="node">
+<g id="node19" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_">
 <title>avltree::lookup/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1579.51,-92 1440.49,-92 1440.49,-56 1579.51,-56 1579.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1448.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -539,20 +651,20 @@
 <text xml:space="preserve" text-anchor="start" x="1566.11" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- increment_item_tidset/4&#45;&gt;avltree::lookup/3 -->
-<g id="edge27" class="edge">
+<g id="edge27" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_increment_95_item_95_tidset_44_4_41__93_&#45;_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_">
 <title>increment_item_tidset/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="calls">
 <path fill="none" stroke="black" d="M1336.98,-172.53C1372.28,-152.63 1430.11,-120.04 1469.09,-98.06"/>
 <polygon fill="black" stroke="black" points="1470.75,-101.14 1477.74,-93.18 1467.31,-95.05 1470.75,-101.14"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="1414.12" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- avltree::insert/4 -->
-<g id="node20" class="node">
+<g id="node20" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_avltree_44__47__40_insert_44_4_41__41__93_">
 <title>avltree::insert/4</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1375.51,-92 1236.49,-92 1236.49,-56 1375.51,-56 1375.51,-92"/>
 <text xml:space="preserve" text-anchor="start" x="1244.49" y="-76.21" font-family="monospace" font-size="9.00"> </text>
@@ -566,33 +678,33 @@
 <text xml:space="preserve" text-anchor="start" x="1362.11" y="-66.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- increment_item_tidset/4&#45;&gt;avltree::insert/4 -->
-<g id="edge28" class="edge">
+<g id="edge28" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_increment_95_item_95_tidset_44_4_41__93_&#45;_91__58__58__40_avltree_44__47__40_insert_44_4_41__41__93_">
 <title>increment_item_tidset/4&#45;&gt;avltree::insert/4</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="calls">
 <path fill="none" stroke="black" d="M1306,-172.53C1306,-154.28 1306,-125.33 1306,-103.7"/>
 <polygon fill="black" stroke="black" points="1309.5,-103.77 1306,-93.77 1302.5,-103.77 1309.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="1306" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- select_initial_tidsets/4&#45;&gt;avltree::lookup/3 -->
-<g id="edge29" class="edge">
+<g id="edge29" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_select_95_initial_95_tidsets_44_4_41__93_&#45;_91__58__58__40_avltree_44__47__40_lookup_44_3_41__41__93_">
 <title>select_initial_tidsets/4&#45;&gt;avltree::lookup/3</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98" xlink:title="calls">
 <path fill="none" stroke="black" d="M1497.19,-406.79C1505.84,-387.59 1518.91,-355.37 1524,-326 1537.84,-246.09 1524.21,-149.94 1515.7,-103.23"/>
 <polygon fill="black" stroke="black" points="1519.19,-102.86 1513.9,-93.68 1512.31,-104.16 1519.19,-102.86"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98">
 <text xml:space="preserve" text-anchor="start" x="1529.92" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::reverse/2 -->
-<g id="node21" class="node">
+<g id="node21" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_reverse_44_2_41__41__93_">
 <title>list::reverse/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="1514.91,-326 1389.09,-326 1389.09,-290 1514.91,-290 1514.91,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1397.09" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -606,24 +718,24 @@
 <text xml:space="preserve" text-anchor="start" x="1501.51" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- select_initial_tidsets/4&#45;&gt;list::reverse/2 -->
-<g id="edge30" class="edge">
+<g id="edge30" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_select_95_initial_95_tidsets_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_reverse_44_2_41__41__93_">
 <title>select_initial_tidsets/4&#45;&gt;list::reverse/2</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98" xlink:title="calls">
 <path fill="none" stroke="black" d="M1483.38,-406.53C1477.45,-388.11 1468.02,-358.79 1461.04,-337.1"/>
 <polygon fill="black" stroke="black" points="1464.41,-336.14 1458.01,-327.69 1457.75,-338.29 1464.41,-336.14"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L98">
 <text xml:space="preserve" text-anchor="start" x="1471.61" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- extend_prefix/3 -->
-<g id="node10" class="node">
+<g id="node10" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_extend_95_prefix_44_3_41__93_">
 <title>extend_prefix/3</title>
 <polygon fill="cornsilk" stroke="black" points="2129.91,-443 2004.09,-443 2004.09,-407 2129.91,-407 2129.91,-443"/>
 <text xml:space="preserve" text-anchor="start" x="2012.09" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120">
+<g id="a_node10_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120">
 <text xml:space="preserve" text-anchor="start" x="2017.49" y="-426.71" font-family="monospace" font-size="11.00">extend_prefix/3</text>
 </a>
 </g>
@@ -633,24 +745,24 @@
 <text xml:space="preserve" text-anchor="start" x="2116.51" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine_tidsets/5&#45;&gt;extend_prefix/3 -->
-<g id="edge9" class="edge">
+<g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_95_tidsets_44_5_41__93_&#45;_91__47__40_extend_95_prefix_44_3_41__93_">
 <title>mine_tidsets/5&#45;&gt;extend_prefix/3</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="calls">
 <path fill="none" stroke="black" d="M1854.97,-523.53C1898.78,-503.38 1970.91,-470.2 2018.68,-448.23"/>
 <polygon fill="black" stroke="black" points="2020.09,-451.43 2027.71,-444.07 2017.16,-445.07 2020.09,-451.43"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107">
 <text xml:space="preserve" text-anchor="start" x="1949.5" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- frequent_extensions/4 -->
-<g id="node11" class="node">
+<g id="node11" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_frequent_95_extensions_44_4_41__93_">
 <title>frequent_extensions/4</title>
 <polygon fill="cornsilk" stroke="black" points="1985.71,-443 1820.29,-443 1820.29,-407 1985.71,-407 1985.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1828.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L123">
+<g id="a_node11_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L123" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L123">
 <text xml:space="preserve" text-anchor="start" x="1833.69" y="-426.71" font-family="monospace" font-size="11.00">frequent_extensions/4</text>
 </a>
 </g>
@@ -660,33 +772,33 @@
 <text xml:space="preserve" text-anchor="start" x="1972.31" y="-417.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine_tidsets/5&#45;&gt;frequent_extensions/4 -->
-<g id="edge10" class="edge">
+<g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_95_tidsets_44_5_41__93_&#45;_91__47__40_frequent_95_extensions_44_4_41__93_">
 <title>mine_tidsets/5&#45;&gt;frequent_extensions/4</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="calls">
 <path fill="none" stroke="black" d="M1830.06,-523.53C1844.22,-504.6 1866.99,-474.16 1883.32,-452.32"/>
 <polygon fill="black" stroke="black" points="1886,-454.57 1889.19,-444.47 1880.4,-450.38 1886,-454.57"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107">
 <text xml:space="preserve" text-anchor="start" x="1862.58" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- mine_tidsets/5&#45;&gt;list::length/2 -->
-<g id="edge31" class="edge">
+<g id="edge31" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_95_tidsets_44_5_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>mine_tidsets/5&#45;&gt;list::length/2</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="calls">
 <path fill="none" stroke="black" d="M1810.16,-523.55C1802.79,-504.15 1791.15,-471.75 1784,-443 1775.06,-407.09 1768.82,-364.84 1765.32,-337.53"/>
 <polygon fill="black" stroke="black" points="1768.79,-337.1 1764.09,-327.6 1761.85,-337.96 1768.79,-337.1"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107">
 <text xml:space="preserve" text-anchor="start" x="1784" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- list::append/3 -->
-<g id="node22" class="node">
+<g id="node22" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_append_44_3_41__41__93_">
 <title>list::append/3</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2177.61,-326 2058.39,-326 2058.39,-290 2177.61,-290 2177.61,-326"/>
 <text xml:space="preserve" text-anchor="start" x="2066.39" y="-310.21" font-family="monospace" font-size="9.00"> </text>
@@ -700,37 +812,37 @@
 <text xml:space="preserve" text-anchor="start" x="2164.21" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- mine_tidsets/5&#45;&gt;list::append/3 -->
-<g id="edge32" class="edge">
+<g id="edge32" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_mine_95_tidsets_44_5_41__93_&#45;_91__58__58__40_list_44__47__40_append_44_3_41__41__93_">
 <title>mine_tidsets/5&#45;&gt;list::append/3</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="calls">
 <path fill="none" stroke="black" d="M1876.82,-524.77C1967.71,-499.83 2130.99,-453.81 2139,-443 2162.1,-411.83 2146.76,-365.27 2132.9,-336.05"/>
 <polygon fill="black" stroke="black" points="2136.22,-334.86 2128.61,-327.48 2129.96,-337.99 2136.22,-334.86"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L107">
 <text xml:space="preserve" text-anchor="start" x="2150.73" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- extend_prefix/3&#45;&gt;list::append/3 -->
-<g id="edge33" class="edge">
+<g id="edge33" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extend_95_prefix_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_append_44_3_41__41__93_">
 <title>extend_prefix/3&#45;&gt;list::append/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120" xlink:title="calls">
 <path fill="none" stroke="black" d="M2074.75,-406.53C2082.99,-387.94 2096.16,-358.24 2105.8,-336.5"/>
 <polygon fill="black" stroke="black" points="2108.88,-338.2 2109.73,-327.64 2102.48,-335.36 2108.88,-338.2"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L120">
 <text xml:space="preserve" text-anchor="start" x="2094.03" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- intersect_tidsets/3 -->
-<g id="node12" class="node">
+<g id="node12" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_intersect_95_tidsets_44_3_41__93_">
 <title>intersect_tidsets/3</title>
 <polygon fill="cornsilk" stroke="black" points="1992.11,-326 1839.89,-326 1839.89,-290 1992.11,-290 1992.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1847.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L133">
+<g id="a_node12_18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L133" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L133">
 <text xml:space="preserve" text-anchor="start" x="1853.29" y="-309.71" font-family="monospace" font-size="11.00">intersect_tidsets/3</text>
 </a>
 </g>
@@ -740,37 +852,37 @@
 <text xml:space="preserve" text-anchor="start" x="1978.71" y="-300.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- frequent_extensions/4&#45;&gt;intersect_tidsets/3 -->
-<g id="edge11" class="edge">
+<g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_frequent_95_extensions_44_4_41__93_&#45;_91__47__40_intersect_95_tidsets_44_3_41__93_">
 <title>frequent_extensions/4&#45;&gt;intersect_tidsets/3</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M1904.97,-406.53C1907.05,-388.19 1910.34,-359.06 1912.79,-337.4"/>
 <polygon fill="black" stroke="black" points="1916.23,-338.09 1913.88,-327.76 1909.28,-337.3 1916.23,-338.09"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="1909.89" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- frequent_extensions/4&#45;&gt;list::length/2 -->
-<g id="edge34" class="edge">
+<g id="edge34" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_frequent_95_extensions_44_4_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>frequent_extensions/4&#45;&gt;list::length/2</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124" xlink:title="calls">
 <path fill="none" stroke="black" d="M1881.59,-406.53C1857.64,-387 1818.69,-355.23 1791.78,-333.29"/>
 <polygon fill="black" stroke="black" points="1794.29,-330.82 1784.33,-327.21 1789.86,-336.24 1794.29,-330.82"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L124">
 <text xml:space="preserve" text-anchor="start" x="1836.73" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- pattern_miner_diagnostics_data/2 -->
-<g id="node13" class="node">
+<g id="node13" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__93_">
 <title>pattern_miner_diagnostics_data/2</title>
 <polygon fill="cornsilk" stroke="black" points="2437.02,-677 2198.98,-677 2198.98,-641 2437.02,-641 2437.02,-677"/>
 <text xml:space="preserve" text-anchor="start" x="2206.98" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146">
+<g id="a_node13_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="2212.38" y="-660.71" font-family="monospace" font-size="11.00">pattern_miner_diagnostics_data/2</text>
 </a>
 </g>
@@ -780,7 +892,7 @@
 <text xml:space="preserve" text-anchor="start" x="2423.62" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- ^^pattern_miner_diagnostics/6 -->
-<g id="node35" class="node">
+<g id="node35" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_pattern_95_miner_95_diagnostics_44_6_41__41__93_">
 <title>^^pattern_miner_diagnostics/6</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2427.12,-560 2208.88,-560 2208.88,-524 2427.12,-524 2427.12,-560"/>
 <text xml:space="preserve" text-anchor="start" x="2216.88" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -791,24 +903,24 @@
 <text xml:space="preserve" text-anchor="start" x="2413.72" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- pattern_miner_diagnostics_data/2&#45;&gt;^^pattern_miner_diagnostics/6 -->
-<g id="edge22" class="edge">
+<g id="edge22" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__93_&#45;_91__94__94__40__47__40_pattern_95_miner_95_diagnostics_44_6_41__41__93_">
 <title>pattern_miner_diagnostics_data/2&#45;&gt;^^pattern_miner_diagnostics/6</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M2318,-640.53C2318,-622.28 2318,-593.33 2318,-571.7"/>
 <polygon fill="black" stroke="black" points="2321.5,-571.77 2318,-561.77 2314.5,-571.77 2321.5,-571.77"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="2318" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- check_pattern_miner/1 -->
-<g id="node14" class="node">
+<g id="node14" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_check_95_pattern_95_miner_44_1_41__93_">
 <title>check_pattern_miner/1</title>
 <polygon fill="cornsilk" stroke="black" points="3023.71,-677 2858.29,-677 2858.29,-641 3023.71,-641 3023.71,-677"/>
 <text xml:space="preserve" text-anchor="start" x="2866.29" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
+<g id="a_node14_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
 <text xml:space="preserve" text-anchor="start" x="2871.69" y="-660.71" font-family="monospace" font-size="11.00">check_pattern_miner/1</text>
 </a>
 </g>
@@ -818,7 +930,7 @@
 <text xml:space="preserve" text-anchor="start" x="3010.31" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- list::memberchk/2 -->
-<g id="node23" class="node">
+<g id="node23" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>list::memberchk/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2840.51,-560 2701.49,-560 2701.49,-524 2840.51,-524 2840.51,-560"/>
 <text xml:space="preserve" text-anchor="start" x="2709.49" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -832,20 +944,20 @@
 <text xml:space="preserve" text-anchor="start" x="2827.11" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- check_pattern_miner/1&#45;&gt;list::memberchk/2 -->
-<g id="edge35" class="edge">
+<g id="edge35" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_check_95_pattern_95_miner_44_1_41__93_&#45;_91__58__58__40_list_44__47__40_memberchk_44_2_41__41__93_">
 <title>check_pattern_miner/1&#45;&gt;list::memberchk/2</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="calls">
 <path fill="none" stroke="black" d="M2915.18,-640.53C2886.01,-620.8 2838.39,-588.59 2805.92,-566.62"/>
 <polygon fill="black" stroke="black" points="2808.28,-563.99 2798.04,-561.29 2804.36,-569.79 2808.28,-563.99"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
 <text xml:space="preserve" text-anchor="start" x="2861.1" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ::pattern_miner_diagnostics_data/2 -->
-<g id="node25" class="node">
+<g id="node25" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__41__93_">
 <title>::pattern_miner_diagnostics_data/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="3109.62,-560 2858.38,-560 2858.38,-524 3109.62,-524 3109.62,-560"/>
 <text xml:space="preserve" text-anchor="start" x="2866.38" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -856,20 +968,20 @@
 <text xml:space="preserve" text-anchor="start" x="3096.22" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- check_pattern_miner/1&#45;&gt;::pattern_miner_diagnostics_data/2 -->
-<g id="edge12" class="edge">
+<g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_check_95_pattern_95_miner_44_1_41__93_&#45;_91__58__58__40__47__40_pattern_95_miner_95_diagnostics_95_data_44_2_41__41__93_">
 <title>check_pattern_miner/1&#45;&gt;::pattern_miner_diagnostics_data/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="calls">
 <path fill="none" stroke="black" d="M2947.53,-640.53C2954.45,-622.02 2965.49,-592.52 2973.61,-570.8"/>
 <polygon fill="black" stroke="black" points="2976.79,-572.26 2977.02,-561.67 2970.24,-569.81 2976.79,-572.26"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
 <text xml:space="preserve" text-anchor="start" x="2963.79" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^valid_itemset_patterns/2 -->
-<g id="node36" class="node">
+<g id="node36" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_valid_95_itemset_95_patterns_44_2_41__41__93_">
 <title>^^valid_itemset_patterns/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="3326.21,-560 3127.79,-560 3127.79,-524 3326.21,-524 3326.21,-560"/>
 <text xml:space="preserve" text-anchor="start" x="3135.79" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -880,20 +992,20 @@
 <text xml:space="preserve" text-anchor="start" x="3312.81" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- check_pattern_miner/1&#45;&gt;^^valid_itemset_patterns/2 -->
-<g id="edge23" class="edge">
+<g id="edge23" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_check_95_pattern_95_miner_44_1_41__93_&#45;_91__94__94__40__47__40_valid_95_itemset_95_patterns_44_2_41__41__93_">
 <title>check_pattern_miner/1&#45;&gt;^^valid_itemset_patterns/2</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="calls">
 <path fill="none" stroke="black" d="M2984.44,-640.53C3034.98,-620.21 3118.46,-586.64 3173.1,-564.67"/>
 <polygon fill="black" stroke="black" points="3174.25,-567.98 3182.22,-561.01 3171.64,-561.49 3174.25,-567.98"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
 <text xml:space="preserve" text-anchor="start" x="3092.58" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- ^^valid_pattern_miner_metadata/5 -->
-<g id="node37" class="node">
+<g id="node37" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__94__94__40__47__40_valid_95_pattern_95_miner_95_metadata_44_5_41__41__93_">
 <title>^^valid_pattern_miner_metadata/5</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="2683.02,-560 2444.98,-560 2444.98,-524 2683.02,-524 2683.02,-560"/>
 <text xml:space="preserve" text-anchor="start" x="2452.98" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -904,24 +1016,24 @@
 <text xml:space="preserve" text-anchor="start" x="2669.62" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- check_pattern_miner/1&#45;&gt;^^valid_pattern_miner_metadata/5 -->
-<g id="edge24" class="edge">
+<g id="edge24" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_check_95_pattern_95_miner_44_1_41__93_&#45;_91__94__94__40__47__40_valid_95_pattern_95_miner_95_metadata_44_5_41__41__93_">
 <title>check_pattern_miner/1&#45;&gt;^^valid_pattern_miner_metadata/5</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="calls">
 <path fill="none" stroke="black" d="M2883.74,-640.53C2816.15,-619.91 2703.85,-585.66 2631.92,-563.72"/>
 <polygon fill="black" stroke="black" points="2633.21,-560.45 2622.63,-560.88 2631.17,-567.15 2633.21,-560.45"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L153">
 <text xml:space="preserve" text-anchor="start" x="2763.8" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
 </g>
 <!-- pattern_miner_export_template/4 -->
-<g id="node15" class="node">
+<g id="node15" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_pattern_95_miner_95_export_95_template_44_4_41__93_">
 <title>pattern_miner_export_template/4</title>
 <polygon fill="cornsilk" stroke="black" points="3285.72,-677 3054.28,-677 3054.28,-641 3285.72,-641 3285.72,-677"/>
 <text xml:space="preserve" text-anchor="start" x="3062.28" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L165">
+<g id="a_node15_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L165">
 <text xml:space="preserve" text-anchor="start" x="3067.68" y="-660.71" font-family="monospace" font-size="11.00">pattern_miner_export_template/4</text>
 </a>
 </g>
@@ -931,11 +1043,11 @@
 <text xml:space="preserve" text-anchor="start" x="3272.32" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- print_pattern_miner/1 -->
-<g id="node16" class="node">
+<g id="node16" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_print_95_pattern_95_miner_44_1_41__93_">
 <title>print_pattern_miner/1</title>
 <polygon fill="cornsilk" stroke="black" points="3475.71,-677 3310.29,-677 3310.29,-641 3475.71,-641 3475.71,-677"/>
 <text xml:space="preserve" text-anchor="start" x="3318.29" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168">
+<g id="a_node16_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168">
 <text xml:space="preserve" text-anchor="start" x="3323.69" y="-660.71" font-family="monospace" font-size="11.00">print_pattern_miner/1</text>
 </a>
 </g>
@@ -945,7 +1057,7 @@
 <text xml:space="preserve" text-anchor="start" x="3462.31" y="-651.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- format::format/2 -->
-<g id="node24" class="node">
+<g id="node24" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__58__58__40_format_44__47__40_format_44_2_41__41__93_">
 <title>format::format/2</title>
 <polygon fill="beige" stroke="black" stroke-dasharray="5,2" points="3476.21,-560 3343.79,-560 3343.79,-524 3476.21,-524 3476.21,-560"/>
 <text xml:space="preserve" text-anchor="start" x="3351.79" y="-544.21" font-family="monospace" font-size="9.00"> </text>
@@ -959,14 +1071,14 @@
 <text xml:space="preserve" text-anchor="start" x="3462.81" y="-534.21" font-family="monospace" font-size="9.00"> </text>
 </g>
 <!-- print_pattern_miner/1&#45;&gt;format::format/2 -->
-<g id="edge36" class="edge">
+<g id="edge36" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_print_95_pattern_95_miner_44_1_41__93_&#45;_91__58__58__40_format_44__47__40_format_44_2_41__41__93_">
 <title>print_pattern_miner/1&#45;&gt;format::format/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168" xlink:title="calls">
 <path fill="none" stroke="black" d="M3395.58,-640.53C3398.29,-622.19 3402.6,-593.06 3405.8,-571.4"/>
 <polygon fill="black" stroke="black" points="3409.23,-572.16 3407.23,-561.75 3402.3,-571.13 3409.23,-572.16"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/eclat_pattern_miner/eclat_pattern_miner.lgt#L168">
 <text xml:space="preserve" text-anchor="start" x="3402.01" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

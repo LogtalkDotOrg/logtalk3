@@ -7,17 +7,28 @@
 <!-- Title: ieee_754_fields_protocol_protocol Pages: 1 -->
 <svg width="1155pt" height="288pt"
  viewBox="72.00 72.00 1083.00 216.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<style>
+svg:has(.logtalk-svg-node-_91__47__40_classify_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_classify_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_fields_44_5_41__93_:hover) .logtalk-svg-node-_91__47__40_fields_44_5_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_finite_95_binary_95_rational_44_4_41__93_:hover) .logtalk-svg-node-_91__47__40_finite_95_binary_95_rational_44_4_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_nan_95_payload_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_nan_95_payload_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_nan_95_kind_44_2_41__93_:hover) .logtalk-svg-node-_91__47__40_nan_95_kind_44_2_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_precision_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_precision_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_order_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_order_44_1_41__93_ { opacity: 1; }
+svg:has(.logtalk-svg-node-_91__47__40_byte_95_count_44_1_41__93_:hover) .logtalk-svg-node-_91__47__40_byte_95_count_44_1_41__93_ { opacity: 1; }
+</style>
+
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(76 212)">
 <title>ieee_754_fields_protocol_protocol</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 1007,-140 1007,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol ieee_754_fields_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 11:24</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;14, 15:22</text>
 <g id="clust1" class="cluster">
 <title>cluster_ieee_754_fields_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="ieee_754_fields_protocol">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 983,-46 983,-46 989,-46 995,-52 995,-58 995,-58 995,-116 995,-116 995,-122 989,-128 983,-128 983,-128 20,-128 20,-128 14,-128 8,-122 8,-116 8,-116 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">ieee_754_fields_protocol</text>
 </a>
 </g>
@@ -25,12 +36,12 @@
 </g>
 </g>
 <!-- classify/2 -->
-<g id="node1" class="node">
+<g id="node1" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_classify_44_2_41__93_">
 <title>classify/2</title>
 <g id="a_node1"><a xlink:title="Classifies an IEEE 754 encoding source term as ``zero``, ``subnormal``, ``normal``, ``infinity``, or ``not_a_number`` for the selected precision and byte order. Supported source terms are ``bytes(Bytes)`` and ``bits(Bits)``.">
 <polygon fill="springgreen" stroke="black" points="110.41,-92 17.59,-92 17.59,-56 110.41,-56 110.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="25.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="30.99" y="-75.71" font-family="monospace" font-size="11.00">classify/2</text>
 </a>
 </g>
@@ -42,12 +53,12 @@
 </g>
 </g>
 <!-- fields/5 -->
-<g id="node2" class="node">
+<g id="node2" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_fields_44_5_41__93_">
 <title>fields/5</title>
 <g id="a_node2"><a xlink:title="Extracts the exact IEEE 754 sign bit, exponent bits, mantissa bits, and classification from a source term.">
 <polygon fill="springgreen" stroke="black" points="207.81,-92 128.19,-92 128.19,-56 207.81,-56 207.81,-92"/>
 <text xml:space="preserve" text-anchor="start" x="136.19" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L43" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L43">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L43" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L43">
 <text xml:space="preserve" text-anchor="start" x="141.6" y="-75.71" font-family="monospace" font-size="11.00">fields/5</text>
 </a>
 </g>
@@ -59,12 +70,12 @@
 </g>
 </g>
 <!-- finite_binary_rational/4 -->
-<g id="node3" class="node">
+<g id="node3" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_finite_95_binary_95_rational_44_4_41__93_">
 <title>finite_binary_rational/4</title>
 <g id="a_node3"><a xlink:title="Extracts the exact finite IEEE 754 value as ``(&#45;1)^Sign * Significand * 2^Exponent`` from a source term. Zero encodings return a zero significand and exponent ``0``.">
 <polygon fill="springgreen" stroke="black" points="410.61,-92 225.39,-92 225.39,-56 410.61,-56 410.61,-92"/>
 <text xml:space="preserve" text-anchor="start" x="233.39" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L55" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L55">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L55" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L55">
 <text xml:space="preserve" text-anchor="start" x="238.79" y="-75.71" font-family="monospace" font-size="11.00">finite_binary_rational/4</text>
 </a>
 </g>
@@ -76,12 +87,12 @@
 </g>
 </g>
 <!-- nan_payload/2 -->
-<g id="node4" class="node">
+<g id="node4" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_nan_95_payload_44_2_41__93_">
 <title>nan_payload/2</title>
 <g id="a_node4"><a xlink:title="Extracts the raw NaN mantissa payload bits from a source term.">
 <polygon fill="springgreen" stroke="black" points="541.31,-92 428.69,-92 428.69,-56 541.31,-56 541.31,-92"/>
 <text xml:space="preserve" text-anchor="start" x="436.69" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L68" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L68">
+<g id="a_node4_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L68" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L68">
 <text xml:space="preserve" text-anchor="start" x="442.09" y="-75.71" font-family="monospace" font-size="11.00">nan_payload/2</text>
 </a>
 </g>
@@ -93,12 +104,12 @@
 </g>
 </g>
 <!-- nan_kind/2 -->
-<g id="node5" class="node">
+<g id="node5" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_nan_95_kind_44_2_41__93_">
 <title>nan_kind/2</title>
 <g id="a_node5"><a xlink:title="Classifies a NaN source term as ``quiet`` or ``signaling`` using the exact IEEE 754 quiet/signaling discriminator bit for the selected precision.">
 <polygon fill="springgreen" stroke="black" points="652.41,-92 559.59,-92 559.59,-56 652.41,-56 652.41,-92"/>
 <text xml:space="preserve" text-anchor="start" x="567.59" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L81">
+<g id="a_node5_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L81" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L81">
 <text xml:space="preserve" text-anchor="start" x="572.99" y="-75.71" font-family="monospace" font-size="11.00">nan_kind/2</text>
 </a>
 </g>
@@ -110,12 +121,12 @@
 </g>
 </g>
 <!-- precision/1 -->
-<g id="node6" class="node">
+<g id="node6" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_precision_44_1_41__93_">
 <title>precision/1</title>
 <g id="a_node6"><a xlink:title="Returns the selected IEEE 754 precision. Expected values are ``half``, ``single``, or ``double``.">
 <polygon fill="springgreen" stroke="black" points="769.71,-92 670.29,-92 670.29,-56 769.71,-56 769.71,-92"/>
 <text xml:space="preserve" text-anchor="start" x="678.29" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L94">
+<g id="a_node6_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L94" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L94">
 <text xml:space="preserve" text-anchor="start" x="683.69" y="-75.71" font-family="monospace" font-size="11.00">precision/1</text>
 </a>
 </g>
@@ -127,12 +138,12 @@
 </g>
 </g>
 <!-- order/1 -->
-<g id="node7" class="node">
+<g id="node7" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_order_44_1_41__93_">
 <title>order/1</title>
 <g id="a_node7"><a xlink:title="Returns the selected byte order. Expected values are ``big`` or ``little``.">
 <polygon fill="springgreen" stroke="black" points="860.5,-92 787.5,-92 787.5,-56 860.5,-56 860.5,-92"/>
 <text xml:space="preserve" text-anchor="start" x="795.5" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L101">
+<g id="a_node7_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L101" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L101">
 <text xml:space="preserve" text-anchor="start" x="800.9" y="-75.71" font-family="monospace" font-size="11.00">order/1</text>
 </a>
 </g>
@@ -144,12 +155,12 @@
 </g>
 </g>
 <!-- byte_count/1 -->
-<g id="node8" class="node">
+<g id="node8" class="node logtalk&#45;svg&#45;node logtalk&#45;svg&#45;node&#45;_91__47__40_byte_95_count_44_1_41__93_">
 <title>byte_count/1</title>
 <g id="a_node8"><a xlink:title="Returns the number of bytes used by the selected precision.">
 <polygon fill="springgreen" stroke="black" points="985.01,-92 878.99,-92 878.99,-56 985.01,-56 985.01,-92"/>
 <text xml:space="preserve" text-anchor="start" x="886.99" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/4ed7d10939e642a002d83ddf0d1753558e43df58/library/ieee_754/ieee_754_fields_protocol.lgt#L108">
+<g id="a_node8_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L108" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/5dc2c86e09f6883ad60c891c01cf21f05a17b413/library/ieee_754/ieee_754_fields_protocol.lgt#L108">
 <text xml:space="preserve" text-anchor="start" x="892.39" y="-75.71" font-family="monospace" font-size="11.00">byte_count/1</text>
 </a>
 </g>
