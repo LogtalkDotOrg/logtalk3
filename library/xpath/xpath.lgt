@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
+		date is 2026-12-14,
 		comment is 'XPath 2.0 regular expression functions.',
 		parameters is [
 			'Representation' - 'Text representation: ``atom``, ``chars``, or ``codes``.'
@@ -49,7 +49,9 @@
 			'``Representation`` is ``chars`` and ``Pattern`` is ground but not a list' - type_error(chars, 'Pattern'),
 			'``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is not an atom' - type_error(atom, 'Element'),
 			'``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character' - domain_error(character, 'Element'),
-			'``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode' - resource_error(xpath_regex('UnicodeData'))
+			'Unicode-aware case matching is required but unavailable' - resource_error(xpath_regex(unicode_case_matching)),
+			'Unicode block or name matching is required but unavailable' - resource_error(xpath_regex(unicode_regex_categories)),
+			'Unicode general-category matching is required but unavailable' - resource_error(unicode_regex_categories)
 		]
 	]).
 
@@ -76,7 +78,9 @@
 			'``Representation`` is ``chars`` and ``Flags`` is ground but not a list' - type_error(chars, 'Flags'),
 			'``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is not an atom' - type_error(atom, 'Element'),
 			'``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character' - domain_error(character, 'Element'),
-			'``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode' - resource_error(xpath_regex('UnicodeData'))
+			'Unicode-aware case matching is required but unavailable' - resource_error(xpath_regex(unicode_case_matching)),
+			'Unicode block or name matching is required but unavailable' - resource_error(xpath_regex(unicode_regex_categories)),
+			'Unicode general-category matching is required but unavailable' - resource_error(unicode_regex_categories)
 		]
 	]).
 
@@ -103,7 +107,9 @@
 			'``Representation`` is ``chars`` and ``Replacement`` is ground but not a list' - type_error(chars, 'Replacement'),
 			'``Representation`` is ``chars`` and ``Replacement`` is a list with an element ``Element`` which is not an atom' - type_error(atom, 'Element'),
 			'``Representation`` is ``chars`` and ``Replacement`` is a list with an element ``Element`` which is an atom but not a character' - domain_error(character, 'Element'),
-			'``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode' - resource_error(xpath_regex('UnicodeData'))
+			'Unicode-aware case matching is required but unavailable' - resource_error(xpath_regex(unicode_case_matching)),
+			'Unicode block or name matching is required but unavailable' - resource_error(xpath_regex(unicode_regex_categories)),
+			'Unicode general-category matching is required but unavailable' - resource_error(unicode_regex_categories)
 		]
 	]).
 
@@ -135,7 +141,9 @@
 			'``Representation`` is ``chars`` and ``Flags`` is ground but not a list' - type_error(chars, 'Flags'),
 			'``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is not an atom' - type_error(atom, 'Element'),
 			'``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character' - domain_error(character, 'Element'),
-			'``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode' - resource_error(xpath_regex('UnicodeData'))
+			'Unicode-aware case matching is required but unavailable' - resource_error(xpath_regex(unicode_case_matching)),
+			'Unicode block or name matching is required but unavailable' - resource_error(xpath_regex(unicode_regex_categories)),
+			'Unicode general-category matching is required but unavailable' - resource_error(unicode_regex_categories)
 		]
 	]).
 
@@ -157,7 +165,9 @@
 			'``Representation`` is ``chars`` and ``Pattern`` is ground but not a list' - type_error(chars, 'Pattern'),
 			'``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is not an atom' - type_error(atom, 'Element'),
 			'``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character' - domain_error(character, 'Element'),
-			'``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode' - resource_error(xpath_regex('UnicodeData'))
+			'Unicode-aware case matching is required but unavailable' - resource_error(xpath_regex(unicode_case_matching)),
+			'Unicode block or name matching is required but unavailable' - resource_error(xpath_regex(unicode_regex_categories)),
+			'Unicode general-category matching is required but unavailable' - resource_error(unicode_regex_categories)
 		]
 	]).
 
@@ -184,7 +194,9 @@
 			'``Representation`` is ``chars`` and ``Flags`` is ground but not a list' - type_error(chars, 'Flags'),
 			'``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is not an atom' - type_error(atom, 'Element'),
 			'``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character' - domain_error(character, 'Element'),
-			'``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode' - resource_error(xpath_regex('UnicodeData'))
+			'Unicode-aware case matching is required but unavailable' - resource_error(xpath_regex(unicode_case_matching)),
+			'Unicode block or name matching is required but unavailable' - resource_error(xpath_regex(unicode_regex_categories)),
+			'Unicode general-category matching is required but unavailable' - resource_error(unicode_regex_categories)
 		]
 	]).
 
@@ -261,7 +273,7 @@
 		split_matches(Matches, Remaining, Next, Tokens).
 
 	regex_search(Regex, Codes, Options) :-
-		regex_engine(Regex, Options, Engine),
+		regex_engine(Regex, Codes, Options, Engine),
 		catch(
 			Engine::search(Regex, Codes, _, _, _, Options),
 			error(domain_error(regular_expression, _), _),
@@ -269,23 +281,27 @@
 		).
 
 	regex_find_all(Regex, Codes, Options, Matches) :-
-		regex_engine(Regex, Options, Engine),
+		regex_engine(Regex, Codes, Options, Engine),
 		catch(
 			Engine::find_all(Regex, Codes, Matches, Options),
 			error(domain_error(regular_expression, _), _),
 			xpath_error(forx0002)
 		).
 
-	regex_engine(_, Options, xpath_regex_engine(codes)) :-
+	regex_engine(Regex, Codes, _, xpath_regex_engine(codes)) :-
+		\+ current_logtalk_flag(unicode, full),
+		(non_ascii(Codes); non_ascii(Regex)),
+		!.
+	regex_engine(_, _, Options, xpath_regex_engine(codes)) :-
 		member_code(case_insensitive(true), Options),
 		!.
-	regex_engine(Regex, _, xpath_regex_engine(codes)) :-
+	regex_engine(Regex, _, _, xpath_regex_engine(codes)) :-
 		has_engine_backreference(Regex),
 		!.
-	regex_engine(Regex, _, xpath_regex_engine(codes)) :-
+	regex_engine(Regex, _, _, xpath_regex_engine(codes)) :-
 		has_large_count(Regex),
 		!.
-	regex_engine(_, _, regular_expression(codes)).
+	regex_engine(_, _, _, regular_expression(codes)).
 
 	has_large_count([0'{| Codes]) :-
 		phrase(count_spec(Minimum, Maximum), Codes, _),
@@ -1574,7 +1590,14 @@
 			type::check(atom, Text, Context),
 			atom_codes(Text, Codes)
 		;	_Representation_ == codes ->
-			type::check(codes, Text, Context),
+			(	type::valid(codes, Text) ->
+				true
+			;	\+ current_logtalk_flag(unicode, full),
+				ground(Text),
+				utf_8_character_set::codes_to_bytes(Text, _) ->
+				true
+			;	type::check(codes, Text, Context)
+			),
 			Codes = Text
 		;	_Representation_ == chars ->
 			type::check(chars, Text, Context),

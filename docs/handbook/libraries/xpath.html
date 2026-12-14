@@ -557,11 +557,11 @@ a literal backslash is written <code class="docutils literal notranslate"><span 
 pattern, <code class="docutils literal notranslate"><span class="pre">forx0003</span></code> when <code class="docutils literal notranslate"><span class="pre">replace</span></code> or <code class="docutils literal notranslate"><span class="pre">tokenize</span></code> is given a
 pattern that matches the empty string, and <code class="docutils literal notranslate"><span class="pre">forx0004</span></code> for an invalid
 replacement. Backend resource and argument errors are not converted into
-XPath errors. For the <code class="docutils literal notranslate"><span class="pre">codes</span></code> representation, a non-variable input
-that is not a valid list of character codes causes the predicate to
-fail. On backends without Unicode support, lists of Unicode scalar
-values are also accepted, allowing code-point matching without requiring
-those values to fit the backend’s native character range.</p>
+XPath errors. For the <code class="docutils literal notranslate"><span class="pre">codes</span></code> representation, invalid character codes
+or lists raise argument errors. On backends without full Unicode
+support, lists of Unicode scalar values are also accepted, allowing
+code-point matching without requiring those values to fit the backend’s
+native character range.</p>
 </section>
 </section>
 <section id="regular-expression-syntax">

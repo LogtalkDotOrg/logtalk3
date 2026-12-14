@@ -18,7 +18,7 @@ XPath 2.0 regular expression functions.
 
 | **Author:** Paulo Moura
 | **Version:** 1:0:0
-| **Date:** 2026-12-13
+| **Date:** 2026-12-14
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -27,6 +27,7 @@ XPath 2.0 regular expression functions.
 | **Uses:**
 |    :ref:`list <list/0>`
 |    :ref:`type <type/0>`
+|    :ref:`utf_8_character_set <utf_8_character_set/0>`
 
 | **Remarks:**
 |    (none)
@@ -82,8 +83,12 @@ True when the input contains a pattern match.
 |        ``type_error(atom,Element)``
 |    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character:
 |        ``domain_error(character,Element)``
-|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
-|        ``resource_error(xpath_regex(UnicodeData))``
+|    Unicode-aware case matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_case_matching))``
+|    Unicode block or name matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_regex_categories))``
+|    Unicode general-category matching is required but unavailable:
+|        ``resource_error(unicode_regex_categories)``
 
 
 ------------
@@ -139,8 +144,12 @@ True when the input contains a pattern match using the flags.
 |        ``type_error(atom,Element)``
 |    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character:
 |        ``domain_error(character,Element)``
-|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
-|        ``resource_error(xpath_regex(UnicodeData))``
+|    Unicode-aware case matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_case_matching))``
+|    Unicode block or name matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_regex_categories))``
+|    Unicode general-category matching is required but unavailable:
+|        ``resource_error(unicode_regex_categories)``
 
 
 ------------
@@ -196,8 +205,12 @@ Replace non-overlapping matches.
 |        ``type_error(atom,Element)``
 |    ``Representation`` is ``chars`` and ``Replacement`` is a list with an element ``Element`` which is an atom but not a character:
 |        ``domain_error(character,Element)``
-|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
-|        ``resource_error(xpath_regex(UnicodeData))``
+|    Unicode-aware case matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_case_matching))``
+|    Unicode block or name matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_regex_categories))``
+|    Unicode general-category matching is required but unavailable:
+|        ``resource_error(unicode_regex_categories)``
 
 
 ------------
@@ -263,8 +276,12 @@ Replace non-overlapping matches using the flags.
 |        ``type_error(atom,Element)``
 |    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character:
 |        ``domain_error(character,Element)``
-|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
-|        ``resource_error(xpath_regex(UnicodeData))``
+|    Unicode-aware case matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_case_matching))``
+|    Unicode block or name matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_regex_categories))``
+|    Unicode general-category matching is required but unavailable:
+|        ``resource_error(unicode_regex_categories)``
 
 
 ------------
@@ -310,8 +327,12 @@ Split the input at pattern matches.
 |        ``type_error(atom,Element)``
 |    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character:
 |        ``domain_error(character,Element)``
-|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
-|        ``resource_error(xpath_regex(UnicodeData))``
+|    Unicode-aware case matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_case_matching))``
+|    Unicode block or name matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_regex_categories))``
+|    Unicode general-category matching is required but unavailable:
+|        ``resource_error(unicode_regex_categories)``
 
 
 ------------
@@ -367,8 +388,12 @@ Split the input at pattern matches using the flags.
 |        ``type_error(atom,Element)``
 |    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character:
 |        ``domain_error(character,Element)``
-|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
-|        ``resource_error(xpath_regex(UnicodeData))``
+|    Unicode-aware case matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_case_matching))``
+|    Unicode block or name matching is required but unavailable:
+|        ``resource_error(xpath_regex(unicode_regex_categories))``
+|    Unicode general-category matching is required but unavailable:
+|        ``resource_error(unicode_regex_categories)``
 
 
 ------------

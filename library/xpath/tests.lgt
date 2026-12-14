@@ -25,7 +25,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
+		date is 2026-12-14,
 		comment is 'Unit tests for the "xpath" library.'
 	]).
 
@@ -40,6 +40,18 @@
 
 	test(search, deterministic) :-
 		xpath(atom)::matches(abracadabra, bra).
+
+	test(codes_unicode_search, deterministic) :-
+		xpath(codes)::matches([0x65E5, 0x672C, 0x8A9E], [0x672C]).
+
+	test(codes_unicode_replace, deterministic(Result == [0'-, 0'-, 0'-])) :-
+		xpath(codes)::replace([0x65E5, 0x672C, 0x8A9E], [0'[, 0'^, 0'a, 0'-, 0'z, 0'0, 0'-, 0'9, 0']], [0'-], Result).
+
+	test(codes_unicode_tokenize, deterministic(Tokens == [[0x65E5], [0x8A9E]])) :-
+		xpath(codes)::tokenize([0x65E5, 0x672C, 0x8A9E], [0x672C], Tokens).
+
+	test(codes_supplementary_character, deterministic(Result == [0'x])) :-
+		xpath(codes)::replace([0x1F600], [0'.], [0'x], Result).
 
 	test(no_match, fail) :-
 		xpath(atom)::matches(abc, xyz).

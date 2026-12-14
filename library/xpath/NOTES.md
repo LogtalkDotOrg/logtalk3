@@ -96,10 +96,10 @@ is `forx0001` for invalid flags, `forx0002` for an invalid pattern,
 `forx0003` when `replace` or `tokenize` is given a pattern that matches the
 empty string, and `forx0004` for an invalid replacement. Backend resource
 and argument errors are not converted into XPath errors. For the `codes`
-representation, a non-variable input that is not a valid list of character
-codes causes the predicate to fail. On backends without Unicode support, lists
-of Unicode scalar values are also accepted, allowing code-point matching without
-requiring those values to fit the backend's native character range.
+representation, invalid character codes or lists raise argument errors. On
+backends without full Unicode support, lists of Unicode scalar values are also
+accepted, allowing code-point matching without requiring those values to fit the
+backend's native character range.
 
 
 Regular expression syntax
