@@ -115,11 +115,15 @@ support.
 Tools
 -----
 
-* ADDED: Support in the `diagrams` tool for highlighting a node, its incoming
+* ADDED: Support to the `diagrams` tool for highlighting a node, its incoming
 and outgoing edges, and its immediate neighbors when hovering over the node or
 its label. Available in Graphviz DOT and D2 SVGs converted with `lgt2svg`,
 Mermaid HTML, the bundled Cytoscape viewer, and PlantUML SVGs generated with
 PlantUML 1.2026.3 or later.
+
+* UPDATED: The `lgt2svg.sh` and `lgt2svg.ps1` to also convert PlantUML `.puml`
+files using PlantUML 1.2026.3 or later. SVG is interactive by default, and the
+`-f` option selects other formats supported by PlantUML.
 
 
 3.104.0 - December 9, 2026

@@ -2,7 +2,7 @@
 
 #############################################################################
 ##
-##   DOT and d2 diagram files to SVG files conversion script
+##   DOT, d2, and PlantUML diagram files to SVG files conversion script
 ##   Last updated on December 14, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
@@ -93,7 +93,7 @@ echo
 
 
 print_version() {
-	echo "$(basename "$0") 0.17"
+	echo "$(basename "$0") 0.18"
 	exit 0
 }
 
@@ -106,7 +106,7 @@ format="svg"
 
 usage_help() {
 	echo
-	echo "This script converts .d2 and .dot files in the current directory to SVG files"
+	echo "This script converts .d2, .dot, and .puml files in the current directory (SVG by default)"
 	echo
 	echo "Usage:"
 	echo "  $(basename "$0") [-c command] [-f format] [-- arguments]"
@@ -121,6 +121,8 @@ usage_help() {
 	echo "  -- additional arguments to be passed to the converter command (no default)"
 	echo "  -v print version"
 	echo "  -h print help"
+	echo
+	echo "For PlantUML, set PLANTUML_JAR to the JAR path or put plantuml on PATH."
 	echo
 }
 
@@ -171,6 +173,13 @@ fi
 
 d2_count=$(ls -1 ./*.d2 2>/dev/null | wc -l)
 dot_count=$(ls -1 ./*.dot 2>/dev/null | wc -l)
+puml_files=()
+for file in ./*.puml; do
+	if [ -f "$file" ]; then
+		puml_files+=("$file")
+	fi
+done
+puml_count=${#puml_files[@]}
 
 if [ $d2_count -ne 0 ] && ! command -v d2 >/dev/null 2>&1; then
 	echo "Error! Cannot find the d2 command-line tool!" >&2
@@ -184,6 +193,41 @@ if [ $dot_count -ne 0 ] && ! command -v "$command" >/dev/null 2>&1; then
 	echo "See https://graphviz.org/ for installation instructions." >&2
 	echo
 	exit 1
+fi
+
+if [ "$puml_count" -ne 0 ]; then
+	if [ -n "$PLANTUML_JAR" ]; then
+		if ! [ -f "$PLANTUML_JAR" ] || ! [ -r "$PLANTUML_JAR" ]; then
+			echo "Error! PLANTUML_JAR must point to a readable PlantUML JAR." >&2
+			exit 1
+		fi
+		if ! command -v java >/dev/null 2>&1; then
+			echo "Error! Cannot find java to run PLANTUML_JAR." >&2
+			exit 1
+		fi
+		plantuml_command=(java -Djava.awt.headless=true -jar "$PLANTUML_JAR")
+	elif command -v plantuml >/dev/null 2>&1; then
+		plantuml_command=(plantuml)
+	else
+		echo "Error! Cannot find plantuml. Install it or set PLANTUML_JAR to the JAR path." >&2
+		echo "See https://plantuml.com/ for installation instructions." >&2
+		exit 1
+	fi
+
+	# PlantUML's named format flags avoid the PNG fallback of --format.
+	plantuml_format="--$format"
+	plantuml_options=(--no-error-image)
+	if [ "$format" = "svg" ]; then
+		plantuml_options+=(--pragma svginteractive=true)
+	elif ! "${plantuml_command[@]}" --help-more | LGT2SVG_PLANTUML_FORMAT="$plantuml_format" awk '
+		/^Available formats:[[:space:]]*$/ { formats = 1; next }
+		formats && $1 !~ /^--/ { formats = 0 }
+		formats && $1 == ENVIRON["LGT2SVG_PLANTUML_FORMAT"] { found = 1 }
+		END { exit !found }
+	'; then
+		echo "Error! PlantUML does not advertise an output format named '$format'. See its --help-more output." >&2
+		exit 1
+	fi
 fi
 
 add_svg_styles() {
@@ -228,6 +272,7 @@ add_svg_styles() {
 
 d2_failed_flag=0
 dot_failed_flag=0
+puml_failed_flag=0
 
 if { [ $d2_count -ne 0 ] || [ $dot_count -ne 0 ]; } && [ "$format" = "svg" ] ; then
 	cp "$LOGTALKUSER/tools/diagrams/diagrams.css" .
@@ -282,11 +327,23 @@ if [ $dot_count -ne 0 ] ; then
 	done
 fi
 
-if [ $d2_count -eq 0 ] && [ $dot_count -eq 0 ] ; then
-    echo "No .d2 or .dot files exist in the current directory!"
+if [ "$puml_count" -ne 0 ]; then
+	echo "Converting .puml files to $format format ..."
+	puml_diagnostics=$(mktemp) || exit 1
+	# PlantUML can report a failed render on stderr and still return success.
+	if ! "${plantuml_command[@]}" "$plantuml_format" "${plantuml_options[@]}" "${args[@]}" "${puml_files[@]}" 2>"$puml_diagnostics" ||
+		grep -q '^Warning: no image in ' "$puml_diagnostics"; then
+		puml_failed_flag=1
+	fi
+	cat "$puml_diagnostics" >&2
+	rm -f "$puml_diagnostics"
+fi
+
+if [ $d2_count -eq 0 ] && [ $dot_count -eq 0 ] && [ "$puml_count" -eq 0 ]; then
+    echo "No diagram files found for .$format output in the current directory!"
     echo
     exit 0
-elif [ $d2_failed_flag -eq 0 ] && [ $dot_failed_flag -eq 0 ] ; then
+elif [ $d2_failed_flag -eq 0 ] && [ $dot_failed_flag -eq 0 ] && [ $puml_failed_flag -eq 0 ]; then
     echo "Conversion done."
     echo
     exit 0

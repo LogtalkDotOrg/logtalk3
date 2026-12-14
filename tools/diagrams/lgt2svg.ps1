@@ -1,6 +1,6 @@
 #############################################################################
 ##
-##   DOT and d2 diagram files to SVG files conversion script
+##   DOT, d2, and PlantUML diagram files to SVG files conversion script
 ##   Last updated on December 14, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
@@ -39,7 +39,7 @@ param(
 function Write-Script-Version {
 	$myFullName = $MyInvocation.ScriptName
 	$myName = Split-Path -Path $myFullName -leaf -Resolve
-	Write-Output "$myName 0.17"
+	Write-Output "$myName 0.18"
 }
 
 function Get-Logtalkhome {
@@ -81,7 +81,7 @@ function Write-Usage-Help() {
 	$myFullName = $MyInvocation.ScriptName
 	$myName = Split-Path -Path $myFullName -leaf -Resolve
 
-	Write-Output "This script converts .d2 and .dot files in the current directory to SVG files"
+	Write-Output "This script converts .d2, .dot, and .puml files in the current directory (SVG by default)"
 	Write-Output ""
 	Write-Output "Usage:"
 	Write-Output "  $myName [-c command] [-f format] [-a arguments]"
@@ -96,6 +96,8 @@ function Write-Usage-Help() {
 	Write-Output "  -a additional arguments wrapped as a string to be passed to the converter command (no default)"
 	Write-Output "  -v print version"
 	Write-Output "  -h print help"
+	Write-Output ""
+	Write-Output "For PlantUML, set PLANTUML_JAR to the JAR path or put plantuml on PATH."
 	Write-Output ""
 }
 
@@ -198,9 +200,11 @@ if (Test-Path $env:LOGTALKUSER) {
 
 $d2_failed_flag = $false
 $dot_failed_flag = $false
+$puml_failed_flag = $false
 
 $d2_count = Get-ChildItem -Path . -Filter *.d2 | Measure-Object | ForEach-Object{$_.Count}
 $dot_count = Get-ChildItem -Path . -Filter *.dot | Measure-Object | ForEach-Object{$_.Count}
+$puml_files = @(Get-ChildItem -LiteralPath . -Filter "*.puml" -File)
 
 if ($d2_count -gt 0) {
 	if ($null -eq (Get-Command "d2" -ErrorAction SilentlyContinue)) {
@@ -215,6 +219,52 @@ if ($dot_count -gt 0) {
 		Write-Error "Error: $c command-line executable not found!"
 		Write-Error "See https://graphviz.org/ for installation instructions."
 		Exit 1
+	}
+}
+
+if ($puml_files.Count -gt 0) {
+	$plantuml_arguments = @()
+	if ($env:PLANTUML_JAR) {
+		if (!(Test-Path -LiteralPath $env:PLANTUML_JAR -PathType Leaf)) {
+			Write-Error "PLANTUML_JAR must point to a PlantUML JAR file."
+			Exit 1
+		}
+		if ($null -eq (Get-Command "java" -ErrorAction SilentlyContinue)) {
+			Write-Error "Cannot find java to run PLANTUML_JAR."
+			Exit 1
+		}
+		$plantuml_command = "java"
+		$plantuml_arguments = @("-Djava.awt.headless=true", "-jar", $env:PLANTUML_JAR)
+	} elseif ($null -ne (Get-Command "plantuml" -ErrorAction SilentlyContinue)) {
+		$plantuml_command = "plantuml"
+	} else {
+		Write-Error "Cannot find plantuml. Install it or set PLANTUML_JAR to the JAR path."
+		Write-Error "See https://plantuml.com/ for installation instructions."
+		Exit 1
+	}
+
+	# PlantUML's named format flags avoid the PNG fallback of --format.
+	$plantuml_format = "--$f"
+	$plantuml_options = @("--no-error-image")
+	if ($f -ceq "svg") {
+		$plantuml_options += @("--pragma", "svginteractive=true")
+	} else {
+		$in_format_list = $false
+		$format_flags = foreach ($line in (& $plantuml_command @plantuml_arguments --help-more)) {
+			if ($line -match '^Available formats:\s*$') {
+				$in_format_list = $true
+			} elseif ($in_format_list) {
+				if ($line -match '^\s+(--\S+)') {
+					$Matches[1]
+				} else {
+					break
+				}
+			}
+		}
+		if ($plantuml_format -cnotin $format_flags) {
+			Write-Error "PlantUML does not advertise an output format named '$f'. See its --help-more output."
+			Exit 1
+		}
 	}
 }
 
@@ -299,11 +349,31 @@ if ($dot_count -gt 0) {
 	}
 }
 
-if ($d2_count -eq 0 -and $dot_count -eq 0) {
-	Write-Output "No .d2 or .dot files exist in the current directory!"
+if ($puml_files.Count -gt 0) {
+	Write-Output "Converting .puml files to $f format ..."
+	$puml_paths = @($puml_files.FullName)
+	$extra_arguments = @()
+	if ($a -ne "") {
+		$extra_arguments = -Split $a
+	}
+	$puml_diagnostics = New-TemporaryFile -ErrorAction Stop
+	try {
+		& $plantuml_command @plantuml_arguments $plantuml_format @plantuml_options @extra_arguments @puml_paths 2> $puml_diagnostics.FullName
+		# PlantUML can report a failed render on stderr and still return success.
+		if (!$? -or (Select-String -Quiet -LiteralPath $puml_diagnostics.FullName -Pattern '^Warning: no image in ')) {
+			$puml_failed_flag = $true
+		}
+		[Console]::Error.Write([System.IO.File]::ReadAllText($puml_diagnostics.FullName))
+	} finally {
+		Remove-Item -LiteralPath $puml_diagnostics.FullName
+	}
+}
+
+if ($d2_count -eq 0 -and $dot_count -eq 0 -and $puml_files.Count -eq 0) {
+	Write-Output "No diagram files found for .$f output in the current directory!"
 	Write-Output ""
 	Exit 0
-} elseif (-not $d2_failed_flag -and -not $dot_failed_flag) {
+} elseif (-not $d2_failed_flag -and -not $dot_failed_flag -and -not $puml_failed_flag) {
 	Write-Output "Conversion done."
 	Write-Output ""
 	Exit 0

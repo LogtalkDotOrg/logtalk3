@@ -471,11 +471,10 @@ are mapped to distinct labeled arrow styles. A shared <code class="docutils lite
 include file defines all skinparam blocks, stereotype colors, and CSS
 styles for consistent rendering. PlantUML version 1.2024.0 or later is
 recommended. See <a class="reference external" href="https://plantuml.com">https://plantuml.com</a> for installation instructions.</p>
-<p>The diagrams <code class="docutils literal notranslate"><span class="pre">.d2</span></code> and <code class="docutils literal notranslate"><span class="pre">.dot</span></code> files are created by default in the
-<code class="docutils literal notranslate"><span class="pre">'./dot_dias'</span></code> sub-directory of the current directory. These files can
-be easily converted into a printable format such as SVG, PDF, or
-Postscript. Sample helper scripts are provided for converting a
-directory of <code class="docutils literal notranslate"><span class="pre">.d2</span></code> or <code class="docutils literal notranslate"><span class="pre">.dot</span></code> files to <code class="docutils literal notranslate"><span class="pre">.svg</span></code> files:</p>
+<p>The diagrams <code class="docutils literal notranslate"><span class="pre">.d2</span></code>, <code class="docutils literal notranslate"><span class="pre">.dot</span></code>, and <code class="docutils literal notranslate"><span class="pre">.puml</span></code> files are created by
+default in the <code class="docutils literal notranslate"><span class="pre">'./dot_dias'</span></code> sub-directory of the current directory.
+The following scripts convert these files to SVG by default. Use <code class="docutils literal notranslate"><span class="pre">-f</span></code>
+to select another output format supported by the renderer.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">lgt2svg.sh</span></code> for POSIX systems</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">lgt2svg.ps1</span></code> for Windows systems</p></li>
@@ -487,6 +486,12 @@ alternative the <code class="docutils literal notranslate"><span class="pre">cir
 the default layout engine is <code class="docutils literal notranslate"><span class="pre">elk</span></code>, but the scripts accept a
 command-line option to select in alternative the <code class="docutils literal notranslate"><span class="pre">dagre</span></code> or <code class="docutils literal notranslate"><span class="pre">tala</span></code>
 layout engines.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">.puml</span></code> files, use PlantUML 1.2026.3 or later. Put <code class="docutils literal notranslate"><span class="pre">plantuml</span></code> on
+the system path or set <code class="docutils literal notranslate"><span class="pre">PLANTUML_JAR</span></code> to the path to the PlantUML JAR
+and put <code class="docutils literal notranslate"><span class="pre">java</span></code> on the system path. The scripts enable PlantUML’s
+interactive SVG mode when generating SVGs. For other formats, use a name
+listed under “Available formats” in the installed PlantUML’s
+<code class="docutils literal notranslate"><span class="pre">--help-more</span></code> output, such as <code class="docutils literal notranslate"><span class="pre">png</span></code> or <code class="docutils literal notranslate"><span class="pre">eps</span></code>.</p>
 <p>The recommended output format is SVG, as it supports tooltips and URL
 links, which can be used for showing, e.g., entity types, relation
 types, file paths, and for navigating to files and directories of files
@@ -497,9 +502,8 @@ used as node tooltips in DOT, d2, Mermaid, and Cytoscape entity and
 predicate diagrams. Separate Mermaid tooltips require a browser with CSS
 <code class="docutils literal notranslate"><span class="pre">:has()</span></code> support. By default, Mermaid zoom links point to generated
 HTML diagrams.</p>
-<p>To convert to formats other than SVG, you will need to use the d2 and
-Graphviz executables directly. For example, using the Graphviz <code class="docutils literal notranslate"><span class="pre">dot</span></code>
-executable, we can generate a PDF with the command:</p>
+<p>You can also call a renderer directly. This Graphviz command generates a
+PDF.</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>dot <span class="o">-</span><span class="nv">Tpdf</span> diagram.dot <span class="o">&gt;</span> diagram.pdf
 </pre></div>
 </div>

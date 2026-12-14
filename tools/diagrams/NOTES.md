@@ -273,11 +273,10 @@ stereotype colors, and CSS styles for consistent rendering. PlantUML version
 1.2024.0 or later is recommended. See https://plantuml.com for installation
 instructions.
 
-The diagrams `.d2` and `.dot` files are created by default in the `'./dot_dias'`
-sub-directory of the current directory. These files can be easily converted
-into a printable format such as SVG, PDF, or Postscript. Sample helper scripts
-are provided for converting a directory of `.d2` or `.dot` files to `.svg`
-files:
+The diagrams `.d2`, `.dot`, and `.puml` files are created by default in the
+`'./dot_dias'` sub-directory of the current directory. The following scripts
+convert these files to SVG by default. Use `-f` to select another output
+format supported by the renderer.
 
 - `lgt2svg.sh` for POSIX systems
 - `lgt2svg.ps1` for Windows systems
@@ -289,6 +288,13 @@ alternative the `circo`, `fdp`, or `neato` executables. For d2, the default
 layout engine is `elk`, but the scripts accept a command-line option to select
 in alternative the `dagre` or `tala` layout engines.
 
+For `.puml` files, use PlantUML 1.2026.3 or later. Put `plantuml` on the system
+path or set `PLANTUML_JAR` to the path to the PlantUML JAR and put `java` on
+the system path. The scripts enable PlantUML's interactive SVG mode when
+generating SVGs. For other formats, use a name listed under “Available
+formats” in the installed PlantUML's `--help-more` output, such as `png`
+or `eps`.
+
 The recommended output format is SVG, as it supports tooltips and URL links,
 which can be used for showing, e.g., entity types, relation types, file paths,
 and for navigating to files and directories of files (libraries) or to API
@@ -299,9 +305,7 @@ Mermaid, and Cytoscape entity and predicate diagrams. Separate Mermaid tooltips
 require a browser with CSS `:has()` support. By default, Mermaid zoom links
 point to generated HTML diagrams.
 
-To convert to formats other than SVG, you will need to use the d2 and Graphviz
-executables directly. For example, using the Graphviz `dot` executable, we can
-generate a PDF with the command:
+You can also call a renderer directly. This Graphviz command generates a PDF.
 
 	dot -Tpdf diagram.dot > diagram.pdf
 
