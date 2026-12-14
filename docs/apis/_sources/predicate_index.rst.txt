@@ -21000,10 +21000,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------
 
    * :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/2>`
+   * :ref:`xpath(Representation) <xpath/1::matches/2>`
 
 .. only:: latex
 
-   * ``matches/2`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/2>`
+   * ``matches/2`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/2>`, :ref:`xpath(Representation) <xpath/1::matches/2>`
 
 .. only:: not latex
 
@@ -21011,10 +21012,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------
 
    * :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/3>`
+   * :ref:`xpath(Representation) <xpath/1::matches/3>`
 
 .. only:: latex
 
-   * ``matches/3`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/3>`
+   * ``matches/3`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::matches/3>`, :ref:`xpath(Representation) <xpath/1::matches/3>`
 
 .. only:: not latex
 
@@ -31244,10 +31246,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------
 
    * :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/4>`
+   * :ref:`xpath(Representation) <xpath/1::replace/4>`
 
 .. only:: latex
 
-   * ``replace/4`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/4>`
+   * ``replace/4`` - :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/4>`, :ref:`xpath(Representation) <xpath/1::replace/4>`
 
 .. only:: not latex
 
@@ -31256,10 +31259,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`memcached <memcached/0::replace/5>`
    * :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/5>`
+   * :ref:`xpath(Representation) <xpath/1::replace/5>`
 
 .. only:: latex
 
-   * ``replace/5`` - :ref:`memcached <memcached/0::replace/5>`, :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/5>`
+   * ``replace/5`` - :ref:`memcached <memcached/0::replace/5>`, :ref:`regular_expression_protocol <regular_expression_protocol/0::replace/5>`, :ref:`xpath(Representation) <xpath/1::replace/5>`
 
 .. only:: not latex
 
@@ -37935,10 +37939,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    --------------
 
    * :ref:`tokenizer_protocol <tokenizer_protocol/0::tokenize/3>`
+   * :ref:`xpath(Representation) <xpath/1::tokenize/3>`
 
 .. only:: latex
 
-   * ``tokenize/3`` - :ref:`tokenizer_protocol <tokenizer_protocol/0::tokenize/3>`
+   * ``tokenize/3`` - :ref:`tokenizer_protocol <tokenizer_protocol/0::tokenize/3>`, :ref:`xpath(Representation) <xpath/1::tokenize/3>`
+
+.. only:: not latex
+
+   ``tokenize/4``
+   --------------
+
+   * :ref:`xpath(Representation) <xpath/1::tokenize/4>`
+
+.. only:: latex
+
+   * ``tokenize/4`` - :ref:`xpath(Representation) <xpath/1::tokenize/4>`
 
 .. only:: not latex
 

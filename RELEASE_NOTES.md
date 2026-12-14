@@ -28,6 +28,10 @@ RELEASE NOTES
 Library
 -------
 
+* ADDED: New `xpath` library implementing the XPath 2.0 regular expression
+functions `matches`, `replace`, and `tokenize`, with selectable text
+representations and tests adapted from the W3C QT3 test suite.
+
 * ADDED: New `regular_expressions` library providing a portable implementation
 of regular expressions based on PCRE features and semantics.
 

@@ -314,6 +314,7 @@
 		trig(loader),
 		rdf_json_ld(loader),
 		rdf_tests(loader),
+		xpath(loader),
 		uri_template(loader),
 		url(loader),
 		sqids(loader),

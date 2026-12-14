@@ -385,6 +385,7 @@ directory in the ``NOTES.md`` file.
    validations
    wkt_wkb
    wmc
+   xpath
    xsd_datatypes
    yaml
    zippers

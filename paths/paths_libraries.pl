@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default standard library paths
-%  Last updated on December 11, 2026
+%  Last updated on December 13, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -389,6 +389,7 @@ logtalk_library_path(uuid, library('uuid/')).
 logtalk_library_path(validations, library('validations/')).
 logtalk_library_path(wkt_wkb, library('wkt_wkb/')).
 logtalk_library_path(wmc, library('wmc/')).
+logtalk_library_path(xpath, library('xpath/')).
 logtalk_library_path(xsd_datatypes, library('xsd_datatypes/')).
 logtalk_library_path(yaml, library('yaml/')).
 logtalk_library_path(z_score_anomaly_detector, library('z_score_anomaly_detector/')).

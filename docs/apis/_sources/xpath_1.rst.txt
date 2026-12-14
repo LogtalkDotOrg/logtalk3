@@ -1,0 +1,390 @@
+.. index:: single: xpath(Representation)
+.. _xpath/1:
+
+.. rst-class:: right
+
+**object**
+
+``xpath(Representation)``
+=========================
+
+* ``Representation`` - Text representation: ``atom``, ``chars``, or ``codes``.
+
+
+XPath 2.0 regular expression functions.
+
+| **Availability:** 
+|    ``logtalk_load(xpath(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-13
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: matches/2
+.. _xpath/1::matches/2:
+
+``matches/2``
+^^^^^^^^^^^^^
+
+True when the input contains a pattern match.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``matches(Input,Pattern)``
+| **Mode and number of proofs:**
+|    ``matches(+text,+text)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Representation`` is a variable:
+|        ``instantiation_error``
+|    ``Representation`` is neither a variable not one of the atoms ``atom``, ``chars``,  or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Input`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Input`` is ground but not an atom:
+|        ``type_error(atom,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is ground but not a list:
+|        ``type_error(chars,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Pattern`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Pattern`` is ground but not an atom:
+|        ``type_error(atom,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is ground but not a list:
+|        ``type_error(chars,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
+|        ``resource_error(xpath_regex(UnicodeData))``
+
+
+------------
+
+.. index:: matches/3
+.. _xpath/1::matches/3:
+
+``matches/3``
+^^^^^^^^^^^^^
+
+True when the input contains a pattern match using the flags.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``matches(Input,Pattern,Flags)``
+| **Mode and number of proofs:**
+|    ``matches(+text,+text,+text)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Representation`` is a variable:
+|        ``instantiation_error``
+|    ``Representation`` is neither a variable not one of the atoms ``atom``, ``chars``,  or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Input`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Input`` is ground but not an atom:
+|        ``type_error(atom,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is ground but not a list:
+|        ``type_error(chars,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Pattern`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Pattern`` is ground but not an atom:
+|        ``type_error(atom,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is ground but not a list:
+|        ``type_error(chars,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Flags`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Flags`` is ground but not an atom:
+|        ``type_error(atom,Flags)``
+|    ``Representation`` is ``chars`` and ``Flags`` is ground but not a list:
+|        ``type_error(chars,Flags)``
+|    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
+|        ``resource_error(xpath_regex(UnicodeData))``
+
+
+------------
+
+.. index:: replace/4
+.. _xpath/1::replace/4:
+
+``replace/4``
+^^^^^^^^^^^^^
+
+Replace non-overlapping matches.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``replace(Input,Pattern,Replacement,Result)``
+| **Mode and number of proofs:**
+|    ``replace(+text,+text,+text,-text)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Representation`` is a variable:
+|        ``instantiation_error``
+|    ``Representation`` is neither a variable not one of the atoms ``atom``, ``chars``,  or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Input`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Input`` is ground but not an atom:
+|        ``type_error(atom,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is ground but not a list:
+|        ``type_error(chars,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Pattern`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Pattern`` is ground but not an atom:
+|        ``type_error(atom,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is ground but not a list:
+|        ``type_error(chars,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Replacement`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Replacement`` is ground but not an atom:
+|        ``type_error(atom,Replacement)``
+|    ``Representation`` is ``chars`` and ``Replacement`` is ground but not a list:
+|        ``type_error(chars,Replacement)``
+|    ``Representation`` is ``chars`` and ``Replacement`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Replacement`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
+|        ``resource_error(xpath_regex(UnicodeData))``
+
+
+------------
+
+.. index:: replace/5
+.. _xpath/1::replace/5:
+
+``replace/5``
+^^^^^^^^^^^^^
+
+Replace non-overlapping matches using the flags.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``replace(Input,Pattern,Replacement,Flags,Result)``
+| **Mode and number of proofs:**
+|    ``replace(+text,+text,+text,+text,-text)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Representation`` is a variable:
+|        ``instantiation_error``
+|    ``Representation`` is neither a variable not one of the atoms ``atom``, ``chars``,  or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Input`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Input`` is ground but not an atom:
+|        ``type_error(atom,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is ground but not a list:
+|        ``type_error(chars,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Pattern`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Pattern`` is ground but not an atom:
+|        ``type_error(atom,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is ground but not a list:
+|        ``type_error(chars,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Replacement`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Replacement`` is ground but not an atom:
+|        ``type_error(atom,Replacement)``
+|    ``Representation`` is ``chars`` and ``Replacement`` is ground but not a list:
+|        ``type_error(chars,Replacement)``
+|    ``Representation`` is ``chars`` and ``Replacement`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Replacement`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Flags`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Flags`` is ground but not an atom:
+|        ``type_error(atom,Flags)``
+|    ``Representation`` is ``chars`` and ``Flags`` is ground but not a list:
+|        ``type_error(chars,Flags)``
+|    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
+|        ``resource_error(xpath_regex(UnicodeData))``
+
+
+------------
+
+.. index:: tokenize/3
+.. _xpath/1::tokenize/3:
+
+``tokenize/3``
+^^^^^^^^^^^^^^
+
+Split the input at pattern matches.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``tokenize(Input,Pattern,Tokens)``
+| **Mode and number of proofs:**
+|    ``tokenize(+text,+text,-list(text))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Representation`` is a variable:
+|        ``instantiation_error``
+|    ``Representation`` is neither a variable not one of the atoms ``atom``, ``chars``,  or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Input`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Input`` is ground but not an atom:
+|        ``type_error(atom,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is ground but not a list:
+|        ``type_error(chars,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Pattern`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Pattern`` is ground but not an atom:
+|        ``type_error(atom,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is ground but not a list:
+|        ``type_error(chars,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
+|        ``resource_error(xpath_regex(UnicodeData))``
+
+
+------------
+
+.. index:: tokenize/4
+.. _xpath/1::tokenize/4:
+
+``tokenize/4``
+^^^^^^^^^^^^^^
+
+Split the input at pattern matches using the flags.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``tokenize(Input,Pattern,Flags,Tokens)``
+| **Mode and number of proofs:**
+|    ``tokenize(+text,+text,+text,-list(text))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Representation`` is a variable:
+|        ``instantiation_error``
+|    ``Representation`` is neither a variable not one of the atoms ``atom``, ``chars``,  or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    ``Input`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Input`` is ground but not an atom:
+|        ``type_error(atom,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is ground but not a list:
+|        ``type_error(chars,Input)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Input`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Pattern`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Pattern`` is ground but not an atom:
+|        ``type_error(atom,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is ground but not a list:
+|        ``type_error(chars,Pattern)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Pattern`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Flags`` is not ground:
+|        ``instantiation_error``
+|    ``Representation`` is ``atom`` and ``Flags`` is ground but not an atom:
+|        ``type_error(atom,Flags)``
+|    ``Representation`` is ``chars`` and ``Flags`` is ground but not a list:
+|        ``type_error(chars,Flags)``
+|    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is not an atom:
+|        ``type_error(atom,Element)``
+|    ``Representation`` is ``chars`` and ``Flags`` is a list with an element ``Element`` which is an atom but not a character:
+|        ``domain_error(character,Element)``
+|    ``Input`` or ``Pattern`` is non-ASCII text and the backend does not support Unicode:
+|        ``resource_error(xpath_regex(UnicodeData))``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

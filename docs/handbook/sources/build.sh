@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 11, 2026
+##   Last updated on December 13, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -435,6 +435,7 @@ sed '1,19d' ../../../library/uuid/NOTES.md | pandoc -f gfm -t rst -o libraries/u
 sed '1,19d' ../../../library/validations/NOTES.md | pandoc -f gfm -t rst -o libraries/validations.rst
 sed '1,19d' ../../../library/wkt_wkb/NOTES.md | pandoc -f gfm -t rst -o libraries/wkt_wkb.rst
 sed '1,19d' ../../../library/wmc/NOTES.md | pandoc -f gfm -t rst -o libraries/wmc.rst
+sed '1,19d' ../../../library/xpath/NOTES.md | pandoc -f gfm -t rst -o libraries/xpath.rst
 sed '1,19d' ../../../library/xsd_datatypes/NOTES.md | pandoc -f gfm -t rst -o libraries/xsd_datatypes.rst
 sed '1,19d' ../../../library/yaml/NOTES.md | pandoc -f gfm -t rst -o libraries/yaml.rst
 sed '1,19d' ../../../library/z_score_anomaly_detector/NOTES.md | pandoc -f gfm -t rst -o libraries/z_score_anomaly_detector.rst

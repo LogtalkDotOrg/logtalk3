@@ -7112,6 +7112,22 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`wmc_protocol <wmc_protocol_0>`
    * :doc:`wmc_reference <wmc_reference_0>`
 
+``library/xpath/``
+------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      xpath(Representation) <xpath_1>
+      xpath_regex_engine(Representation) <xpath_regex_engine_1>
+
+.. only:: latex
+
+   * :doc:`xpath(Representation) <xpath_1>`
+   * :doc:`xpath_regex_engine(Representation) <xpath_regex_engine_1>`
+
 ``library/xsd_datatypes/``
 --------------------------
 
