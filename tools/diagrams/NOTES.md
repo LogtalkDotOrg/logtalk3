@@ -752,6 +752,13 @@ must exist in any directory used for publishing diagrams using it. The
 `lgt2svg` scripts also take care of copying this file and adding a reference
 to it when converting d2 diagrams to SVG.
 
+Hovering over a node or its label highlights the node, its incoming and
+outgoing edges, and their immediate neighbors. This works with DOT and
+d2 SVGs converted by `lgt2svg`, Mermaid HTML, the bundled Cytoscape viewer,
+and PlantUML SVGs. Use PlantUML 1.2026.3 or later for working neighborhood
+highlighting. Open SVGs directly in the browser or embed them as documents
+to enable hover.
+
 The Graphviz command-line utilities, e.g., `dot`, are notorious for random
 crashes (segmentation faults usually), often requiring retrying conversions
 from `.dot` files to other formats. A possible workaround is to repeat the

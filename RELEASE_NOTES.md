@@ -112,6 +112,15 @@ comparison, and expanded the tests for numeric and temporal operations.
 IRIs, datatype IRIs, and blank-node labels on backends without Unicode
 support. 
 
+Tools
+-----
+
+* ADDED: Support in the `diagrams` tool for highlighting a node, its incoming
+and outgoing edges, and its immediate neighbors when hovering over the node or
+its label. Available in Graphviz DOT and D2 SVGs converted with `lgt2svg`,
+Mermaid HTML, the bundled Cytoscape viewer, and PlantUML SVGs generated with
+PlantUML 1.2026.3 or later.
+
 
 3.104.0 - December 9, 2026
 ==========================

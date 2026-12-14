@@ -14,8 +14,8 @@ Predicates for generating graph files in the DOT language (version 2.36.0 or lat
 |    ``logtalk_load(diagrams(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 3:16:1
-| **Date:** 2026-12-06
+| **Version:** 3:17:0
+| **Date:** 2026-12-14
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -25,6 +25,7 @@ Predicates for generating graph files in the DOT language (version 2.36.0 or lat
 |    ``public`` :ref:`graph_language_protocol <graph_language_protocol/0>`
 | **Imports:**
 |    ``public`` :ref:`options <options/0>`
+|    ``public`` :ref:`svg_hover_support <svg_hover_support/0>`
 | **Provides:**
 |    :ref:`graph_language_registry::language_object/2 <graph_language_registry/0::language_object/2>`
 | **Uses:**

@@ -1152,6 +1152,12 @@ the diagrams.</p>
 file must exist in any directory used for publishing diagrams using it.
 The <code class="docutils literal notranslate"><span class="pre">lgt2svg</span></code> scripts also take care of copying this file and adding a
 reference to it when converting d2 diagrams to SVG.</p>
+<p>Hovering over a node or its label highlights the node, its incoming and
+outgoing edges, and their immediate neighbors. This works with DOT and
+d2 SVGs converted by <code class="docutils literal notranslate"><span class="pre">lgt2svg</span></code>, Mermaid HTML, the bundled Cytoscape
+viewer, and PlantUML SVGs. Use PlantUML 1.2026.3 or later for working
+neighborhood highlighting. Open SVGs directly in the browser or embed
+them as documents to enable hover.</p>
 <p>The Graphviz command-line utilities, e.g., <code class="docutils literal notranslate"><span class="pre">dot</span></code>, are notorious for
 random crashes (segmentation faults usually), often requiring retrying
 conversions from <code class="docutils literal notranslate"><span class="pre">.dot</span></code> files to other formats. A possible workaround

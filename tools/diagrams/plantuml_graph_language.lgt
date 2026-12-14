@@ -24,9 +24,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-11-04,
+		date is 2026-12-14,
 		comment is 'Predicates for generating diagrams in PlantUML format.'
 	]).
 
@@ -53,6 +53,7 @@
 
 	file_header(Stream, _Identifier, Options) :-
 		write(Stream, '@startuml\n'),
+		write(Stream, '!pragma svginteractive true\n'),
 		write(Stream, 'set separator none\n'),
 		write_preamble(Stream),
 		^^option(layout(Layout), Options),

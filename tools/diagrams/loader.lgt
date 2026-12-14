@@ -30,6 +30,7 @@
 	logtalk_load([
 		graph_language_registry,
 		graph_language_protocol,
+		svg_hover_support,
 		cytoscapejs_graph_language,
 		d2_graph_language,
 		dot_graph_language,

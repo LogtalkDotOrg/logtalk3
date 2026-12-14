@@ -21,12 +21,12 @@
 
 :- object(dot_graph_language,
 	implements(graph_language_protocol),
-	imports(options)).
+	imports((options, svg_hover_support))).
 
 	:- info([
-		version is 3:16:1,
+		version is 3:17:0,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
+		date is 2026-12-14,
 		comment is 'Predicates for generating graph files in the DOT language (version 2.36.0 or later).'
 	]).
 
@@ -190,9 +190,12 @@
 
 	node(Stream, Identifier, Label, Caption, Contents, Kind, Options) :-
 		node_shape_style_color_quoted(Kind, Shape, Style, Color, Quoted),
+		^^write_node_hover_selector(Stream, '#', []-Identifier, NodeClass),
+		atom_concat('logtalk-svg-node ', NodeClass, Classes),
 		write(Stream, '"'),
 		write_escaped_term(Stream, Identifier, []),
 		write(Stream, '" ['),
+		write_key_value_comma(Stream, class, Classes),
 		write_key_value_comma(Stream, shape, Shape),
 		write_key_value_comma(Stream, style, Style),
 		write_key_value_comma(Stream, fillcolor, Color),
@@ -296,11 +299,14 @@
 		edge(Stream, Start, End, Labels, Kind, Options).
 	edge(Stream, Start, End, Labels, Kind, Options) :-
 		edge_arrow(Kind, ArrowHead),
+		^^write_edge_hover_selectors(Stream, '#', []-Start, []-End, EdgeClass),
+		atom_concat('logtalk-svg-edge ', EdgeClass, Classes),
 		write(Stream, '"'),
 		write(Stream, Start),
 		write(Stream, '" -> "'),
 		write(Stream, End),
 		write(Stream, '" ['),
+		write_key_value_comma(Stream, class, Classes),
 		write_key_value_comma(Stream, arrowhead, ArrowHead),
 		(	member(color(Color), Options) ->
 			write_key_value_comma(Stream, color, Color),

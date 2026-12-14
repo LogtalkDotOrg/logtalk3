@@ -21,17 +21,17 @@
 
 :- object(d2_graph_language,
 	implements(graph_language_protocol),
-	imports(options)).
+	imports((options, svg_hover_support))).
 
 	:- info([
-		version is 1:8:0,
+		version is 1:9:0,
 		author is 'Paulo Moura',
-		date is 2026-11-29,
+		date is 2026-12-14,
 		comment is 'Predicates for generating graph files in the D2 language (version 0.9.0 or later).'
 	]).
 
 	:- uses(list, [
-		member/2
+		member/2, reverse/2
 	]).
 
 	:- uses(term_io, [
@@ -165,9 +165,14 @@
 
 	node(Stream, Identifier, Label, Caption, Contents, Kind, Options) :-
 		node_shape_dash_color_quoted(Kind, Shape, Dash, Color, Quoted),
+		findall(Container, member(container(Container), Options), Containers),
+		reverse(Containers, Path),
+		^^write_node_hover_selector(Stream, '#', Path-Identifier, NodeClass),
+		atomic_list_concat(['[logtalk-svg-node; ', NodeClass, ']'], Classes),
 		write(Stream, '"'),
 		write(Stream, Identifier),
 		write(Stream, '_": {\n'),
+		write_key_value(Stream, class, Classes),
 		write_key_value(Stream, shape, Shape),
 		write_key_value(Stream, 'style.fill', Color),
 		write_key_value(Stream, 'style.stroke-dash', Dash),
@@ -233,6 +238,7 @@
 		;	true
 		),
 		write(Stream, '|\n'),
+		write_key_value(Stream, 'text.class', Classes),
 		write(Stream, '}\n'),
 		(	LabelTooltip \== '' ->
 			write(Stream, '"'),
@@ -281,9 +287,12 @@
 
 	edge(Stream, Source, Destination, Labels, Kind, Options) :-
 		edge_arrow_filled(Kind, ArrowHead, Filled),
-		write_vertex(Source, Stream),
+		vertex_path(Source, SourcePath, SourceNode),
+		vertex_path(Destination, DestinationPath, DestinationNode),
+		^^write_edge_hover_selectors(Stream, '#', SourcePath-SourceNode, DestinationPath-DestinationNode, EdgeClass),
+		write_vertex(SourcePath, SourceNode, Stream),
 		write(Stream, ' -> '),
-		write_vertex(Destination, Stream),
+		write_vertex(DestinationPath, DestinationNode, Stream),
 		(	^^option(url(URL), Options),
 			URL \== '' ->
 			write(Stream, ': {\nlabel: |md\n*['),
@@ -297,6 +306,8 @@
 			write_edge_lines(Labels, Stream),
 			write(Stream, '" {\n')
 		),
+		atomic_list_concat(['[logtalk-svg-edge; ', EdgeClass, ']'], Classes),
+		write_key_value(Stream, class, Classes),
 		write_key_value(Stream, 'target-arrowhead.shape', ArrowHead),
 		write_key_value(Stream, 'target-arrowhead.style.filled', Filled),
 		(	member(color(Color), Options) ->
@@ -305,18 +316,18 @@
 		),
 		write(Stream, '}\n').
 
-	write_vertex([Container| Containers]-Node, Stream) :-
-		!,
+	vertex_path([Container| Containers]-Node, [Container| Containers], Node) :-
+		!.
+	vertex_path([]-Node, [], Node) :-
+		!.
+	vertex_path(Node, [], Node).
+
+	write_vertex([Container| Containers], Node, Stream) :-
 		write(Stream, '"'),
 		write(Stream, Container),
 		write(Stream, '_".'),
-		write_vertex(Containers-Node, Stream).
-	write_vertex([]-Node, Stream) :-
-		!,
-		write(Stream, '"'),
-		write(Stream, Node),
-		write(Stream, '_"').
-	write_vertex(Node, Stream) :-
+		write_vertex(Containers, Node, Stream).
+	write_vertex([], Node, Stream) :-
 		write(Stream, '"'),
 		write(Stream, Node),
 		write(Stream, '_"').

@@ -746,7 +746,8 @@ function nodeHtmlContent(data) {
   const captionHtml = caption ? '<div class="cx2-label-caption">' + caption + '</div>' : '';
   const bodyHtml = body ? '<div class="cx2-label-body">' + body + '</div>' : '';
   const metricsHtml = metrics ? '<div class="cx2-label-metrics">' + metrics + '</div>' : '';
-  return '<div class="cx2-label-wrap">' +
+  const dimmed = cy.getElementById(data.id).hasClass('neighborhood-dimmed');
+  return '<div class="cx2-label-wrap' + (dimmed ? ' neighborhood-dimmed' : '') + '">' +
     '<div class="cx2-label-title" id="cx2-label-title-' + escapeHtml(data.id) + '">' + title + '</div>' +
     captionHtml +
     bodyHtml +
@@ -807,6 +808,7 @@ function renderZoomGlyphs() {
 
     const glyph = document.createElement('div');
     glyph.className = 'cx2-zoom-glyph';
+    glyph.classList.toggle('neighborhood-dimmed', node.hasClass('neighborhood-dimmed'));
     glyph.textContent = '🔍';
     glyph.style.fontSize = glyphFontSize + 'px';
     glyph.style.left = Math.round(center.x - width / 2 + glyphOffsetX) + 'px';
@@ -825,6 +827,20 @@ function scheduleZoomGlyphRender() {
     renderZoomGlyphs();
   });
 }
+
+function highlightNodeNeighborhood(node) {
+  const elements = cy.elements('node:childless, edge');
+  const dimmed = node ? elements.not(node.closedNeighborhood()) : cy.collection();
+  cy.batch(() => {
+    elements.not(dimmed).removeClass('neighborhood-dimmed');
+    dimmed.addClass('neighborhood-dimmed');
+  });
+  scheduleZoomGlyphRender();
+}
+
+document.getElementById('cy').addEventListener('pointerleave', () => {
+  if (cy) highlightNodeNeighborhood();
+});
 
 function buildStyle(visual) {
   const defaults = visual.default || {};
@@ -951,6 +967,17 @@ function buildStyle(visual) {
         'z-index-compare': 'manual',
         'z-index': 1,
       },
+    },
+    {
+      selector: 'node:childless, edge',
+      style: {
+        'transition-property': 'opacity',
+        'transition-duration': window.matchMedia('(prefers-reduced-motion: reduce)').matches ? '0ms' : '120ms',
+      },
+    },
+    {
+      selector: '.neighborhood-dimmed',
+      style: { 'opacity': 0.22 },
     },
   ];
 }
@@ -1296,6 +1323,10 @@ function render(rawData, sourceUrl, sourceNativePath) {
   cy.on('zoom pan resize render layoutstop', scheduleZoomGlyphRender);
   cy.on('position bounds add remove', 'node', scheduleZoomGlyphRender);
 
+  // Compound nodes are diagram containers, including the space between their children.
+  cy.on('mouseover', 'node:childless', evt => highlightNodeNeighborhood(evt.target));
+  cy.on('mouseout', 'node:childless', () => highlightNodeNeighborhood());
+
   cy.on('mouseover', 'node, edge', evt => {
     showHoverTooltip(evt.target, evt.renderedPosition);
   });
@@ -1347,6 +1378,17 @@ function render(rawData, sourceUrl, sourceNativePath) {
   text-align: center;
   line-height: 1.15;
   min-width: 0;
+}
+
+.cx2-label-wrap.neighborhood-dimmed,
+.cx2-zoom-glyph.neighborhood-dimmed {
+  opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cx2-label-wrap {
+    transition: opacity 120ms ease-out;
+  }
 }
 
 .cx2-label-title {

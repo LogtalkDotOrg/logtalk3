@@ -21,12 +21,12 @@
 
 :- object(mermaid_graph_language,
 	implements(graph_language_protocol),
-	imports(options)).
+	imports((options, svg_hover_support))).
 
 	:- info([
-		version is 0:8:0,
+		version is 0:9:1,
 		author is 'Paulo Moura',
-		date is 2026-11-29,
+		date is 2026-12-14,
 		comment is 'Predicates for generating graph files using Mermaid. Requires Mermaid 12 or later.'
 	]).
 
@@ -63,8 +63,21 @@
 		retractall(edge_index_(_)),
 		asserta(edge_index_(0)),
 		% override Mermaid's inline tooltip width and font size and wrap long text and paths
-		write(Stream, '<html>\n<head>\n<style>\ndiv.mermaidTooltip { width: max-content; max-width: min(22.5rem, calc(100vw - 16px)) !important; box-sizing: border-box; font-size: 1rem !important; white-space: pre-wrap; overflow-wrap: anywhere; }\nbody:has(.node.hover) div.mermaidTooltip { opacity: 1 !important; }\n.nodeLabel a[title="Zoom"] { float: left; }\nbody:has(.nodeLabel b[title]:hover, .nodeLabel a[title]:hover) div.mermaidTooltip { visibility: hidden; }\n</style>\n</head>\n<body>\n'),
-		write(Stream, '<script type="module">\nimport mermaid from \'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs\';\nwindow.noop = function() {};\n// keep tooltips, which Mermaid anchors at the node center, inside the window\ndocument.addEventListener(\'mouseover\', function() { var t = document.querySelector(\'.mermaidTooltip\'); if (t) { var m = window.scrollX + document.documentElement.clientWidth - t.offsetWidth - 4, l = parseFloat(t.style.left); if (l > m) { t.style.left = Math.max(window.scrollX, m) + \'px\'; } } });\nmermaid.initialize({ securityLevel: \'loose\', startOnLoad: true, htmlLabels: true, dompurifyConfig: { ALLOW_UNKNOWN_PROTOCOLS: true }, flowchart: { useMaxWidth: false } });\n</script>\n'),
+		write(Stream, '<html>\n<head>\n<style>\ndiv.mermaidTooltip { width: max-content; max-width: min(22.5rem, calc(100vw - 16px)) !important; box-sizing: border-box; font-size: 1rem !important; white-space: pre-wrap; overflow-wrap: anywhere; }\nbody:has(.node.hover) div.mermaidTooltip { opacity: 1 !important; }\n.nodeLabel a[title="Zoom"] { float: left; }\nbody:has(.nodeLabel b[title]:hover, .nodeLabel a[title]:hover) div.mermaidTooltip { visibility: hidden; }\n'),
+		write(Stream, '.mermaid path.flowchart-link:hover { stroke: #060000 !important; stroke-width: 3px !important; }\n'),
+		write(Stream, 'svg:has(.logtalk-svg-node:hover) :where(.logtalk-svg-node, .logtalk-svg-edge) { opacity: 0.22; }\n@media (prefers-reduced-motion: no-preference) {\n  svg :is(.logtalk-svg-node, .logtalk-svg-edge) { transition: opacity 120ms ease-out; }\n}\n</style>\n</head>\n<body>\n'),
+		write(Stream, '<script type="module">\nimport mermaid from \'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs\';\nwindow.noop = function() {};\n// keep tooltips, which Mermaid anchors at the node center, inside the window\ndocument.addEventListener(\'mouseover\', function() { var t = document.querySelector(\'.mermaidTooltip\'); if (t) { var m = window.scrollX + document.documentElement.clientWidth - t.offsetWidth - 4, l = parseFloat(t.style.left); if (l > m) { t.style.left = Math.max(window.scrollX, m) + \'px\'; } } });\nmermaid.initialize({ securityLevel: \'loose\', startOnLoad: false, htmlLabels: true, dompurifyConfig: { ALLOW_UNKNOWN_PROTOCOLS: true }, flowchart: { useMaxWidth: false } });\n'),
+		write(Stream, 'const diagram = document.querySelector(\'.mermaid\');\n'),
+		write(Stream, 'const selectors = diagram.textContent.matchAll(/^%% logtalk-hover: (svg:has[(][.][A-Za-z0-9_.,:() -]+)$/gm);\n'),
+		write(Stream, 'const style = document.createElement(\'style\');\n'),
+		write(Stream, 'style.textContent = Array.from(selectors, match => match[1] + \' { opacity: 1; }\').join(\'\\n\');\n'),
+		write(Stream, 'document.head.appendChild(style);\n'),
+		write(Stream, 'await mermaid.run({ nodes: [diagram] });\n'),
+		write(Stream, '// The edge path and its label are rendered in separate SVG groups.\n'),
+		write(Stream, 'for (const part of diagram.querySelectorAll(\'[data-id^="logtalk-svg-edge-"]\')) {\n'),
+		write(Stream, '  const id = part.dataset.id;\n'),
+		write(Stream, '  part.classList.add(\'logtalk-svg-edge\', id.slice(0, id.lastIndexOf(\'-\')));\n'),
+		write(Stream, '}\n</script>\n'),
 		write(Stream, '<pre class="mermaid">\n'),
 		write(Stream, 'graph '),
 		^^option(layout(Layout), Options),
@@ -186,6 +199,7 @@
 	% using its default ELK layout engine
 	node(Stream, Identifier, Label, Caption, Contents, Kind, Options) :-
 		node_shape_style_color(Kind, Shape, Style, Color),
+		^^write_node_hover_selector(Stream, '%%', []-Identifier, NodeClass),
 		write_escaped_identifier(Stream, Identifier),
 		write(Stream, '@{ shape: '),
 		write(Stream, Shape),
@@ -241,6 +255,15 @@
 		write_escaped_identifier(Stream, Identifier),
 		write(Stream, ' '),
 		write(Stream, Style),
+		nl(Stream),
+		write(Stream, 'class '),
+		write_escaped_identifier(Stream, Identifier),
+		write(Stream, ' logtalk-svg-node'),
+		nl(Stream),
+		write(Stream, 'class '),
+		write_escaped_identifier(Stream, Identifier),
+		write(Stream, ' '),
+		write(Stream, NodeClass),
 		nl(Stream),
 		node_click(Stream, Identifier, Options),
 		write(Stream, 'style '),
@@ -330,8 +353,15 @@
 		retract(edge_index_(N)),
 		N1 is N + 1,
 		asserta(edge_index_(N1)),
+		vertex_node(Start, Source),
+		vertex_node(End, Destination),
+		^^write_edge_hover_selectors(Stream, '%%', []-Source, []-Destination, EdgeClass),
 		write_vertex(Start, Stream),
 		write(Stream, ' '),
+		write(Stream, EdgeClass),
+		write(Stream, '-'),
+		write(Stream, N),
+		write(Stream, '@'),
 		edge_arrow(Kind, ArrowHead),
 		write(Stream, ArrowHead),
 		write(Stream, ' |'),
@@ -367,11 +397,13 @@
 		;	true
 		).
 
-	write_vertex(_-Node, Stream) :-
-		!,
+	write_vertex(Vertex, Stream) :-
+		vertex_node(Vertex, Node),
 		write_escaped_identifier(Stream, Node).
-	write_vertex(Node, Stream) :-
-		write_escaped_identifier(Stream, Node).
+
+	vertex_node(_-Node, Node) :-
+		!.
+	vertex_node(Node, Node).
 
 	% entity relations
 	edge_arrow(extends_object, '-->').

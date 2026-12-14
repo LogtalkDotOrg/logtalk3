@@ -3,7 +3,7 @@
 % 
 %  CSS styles for converting SVG diagram files
 %
-%  Last updated on November 24, 2026
+%  Last updated on December 14, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>  
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -38,4 +38,17 @@ g.graph g.edge:hover ellipse {
 svg.d2-svg g:hover > path.connection {
 	stroke: #060000;
 	stroke-width: 4px !important;
+}
+
+/* Rules embedded by lgt2svg keep the hovered node and its neighborhood opaque. */
+svg:has(.logtalk-svg-node:hover) :where(.logtalk-svg-node, .logtalk-svg-edge),
+svg.d2-svg:has(.logtalk-d2-node:hover) :where(.logtalk-d2-node, .logtalk-d2-edge) {
+	opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	svg :is(.logtalk-svg-node, .logtalk-svg-edge),
+	svg.d2-svg :is(.logtalk-d2-node, .logtalk-d2-edge) {
+		transition: opacity 120ms ease-out;
+	}
 }

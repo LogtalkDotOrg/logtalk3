@@ -14,8 +14,8 @@ Predicates for generating graph files using Mermaid. Requires Mermaid 12 or late
 |    ``logtalk_load(diagrams(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 0:8:0
-| **Date:** 2026-11-29
+| **Version:** 0:9:1
+| **Date:** 2026-12-14
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -25,6 +25,7 @@ Predicates for generating graph files using Mermaid. Requires Mermaid 12 or late
 |    ``public`` :ref:`graph_language_protocol <graph_language_protocol/0>`
 | **Imports:**
 |    ``public`` :ref:`options <options/0>`
+|    ``public`` :ref:`svg_hover_support <svg_hover_support/0>`
 | **Provides:**
 |    :ref:`graph_language_registry::language_object/2 <graph_language_registry/0::language_object/2>`
 | **Uses:**

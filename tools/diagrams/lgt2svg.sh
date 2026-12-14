@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   DOT and d2 diagram files to SVG files conversion script
-##   Last updated on November 24, 2026
+##   Last updated on December 14, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -93,7 +93,7 @@ echo
 
 
 print_version() {
-	echo "$(basename "$0") 0.16"
+	echo "$(basename "$0") 0.17"
 	exit 0
 }
 
@@ -186,6 +186,46 @@ if [ $dot_count -ne 0 ] && ! command -v "$command" >/dev/null 2>&1; then
 	exit 1
 fi
 
+add_svg_styles() {
+	local source="$1" output="$2" renderer="$3" temporary
+	temporary=$(mktemp "${output}.XXXXXX") || return 1
+	if awk -v renderer="$renderer" '
+		FILENAME == ARGV[1] {
+			sub(/\r$/, "")
+			if ($0 ~ /^# logtalk-hover: svg([.]d2-svg)?:has[(][.][A-Za-z0-9_.,:() -]+$/) {
+				selectors[++count] = substr($0, length("# logtalk-hover: ") + 1)
+			}
+			next
+		}
+		FNR == 1 && renderer == "d2" {
+			if (match($0, /^<\?xml[^?]*\?>/)) {
+				print substr($0, 1, RLENGTH)
+				$0 = substr($0, RLENGTH + 1)
+			}
+			print "<?xml-stylesheet href=\"diagrams.css\" type=\"text/css\"?>"
+		}
+		count && /^<svg([[:space:]]|>)/ { in_root_tag = 1 }
+		in_root_tag && match($0, />/) {
+			print substr($0, 1, RSTART)
+			print "<style>"
+			for (i = 1; i <= count; i++) {
+				print selectors[i] " { opacity: 1; }"
+			}
+			print "</style>"
+			$0 = substr($0, RSTART + 1)
+			count = in_root_tag = 0
+		}
+		{ print }
+		END { if (count) exit 1 }
+	' "$source" "$output" > "$temporary" && cat "$temporary" > "$output"; then
+		rm -f "$temporary"
+		return 0
+	fi
+	rm -f "$temporary"
+	return 1
+}
+
+
 d2_failed_flag=0
 dot_failed_flag=0
 
@@ -200,28 +240,11 @@ if [ $d2_count -ne 0 ] ; then
 		d2 --layout "$layout" "${args[@]}" "$file" "${file%.*}.$format"  2>/dev/null | cat
 		if [ "${PIPESTATUS[0]}" == 0 ] ; then
 			if [ "$format" = "svg" ] ; then
-				output="${file%.*}.$format"
-				temporary=$(mktemp "${output}.XXXXXX") || {
-					d2_failed_flag=1
-					echo "failed to create temporary file" >&2
-					continue
-				}
-				if awk '
-					NR == 1 {
-						if (match($0, /^<\?xml[^?]*\?>/)) {
-							print substr($0, 1, RLENGTH)
-							$0 = substr($0, RLENGTH + 1)
-						}
-						print "<?xml-stylesheet href=\"diagrams.css\" type=\"text/css\"?>"
-					}
-					{ print }
-				' "$output" > "$temporary" && cat "$temporary" > "$output"; then
-					rm -f "$temporary"
+				if add_svg_styles "$file" "${file%.*}.$format" d2; then
 					echo "done"
 				else
-					rm -f "$temporary"
 					d2_failed_flag=1
-					echo "failed to add stylesheet reference" >&2
+					echo "failed to add SVG styles" >&2
 				fi
 			else
 				echo "done"
@@ -250,6 +273,9 @@ if [ $dot_count -ne 0 ] ; then
 		if [ $converted -eq 0 ] ; then
 			dot_failed_flag=1
 			echo " failed"
+		elif [ "$format" = "svg" ] && ! add_svg_styles "$file" "${file%.*}.$format" dot ; then
+			dot_failed_flag=1
+			echo " failed to add SVG styles" >&2
 		else
 			echo " done"
 		fi

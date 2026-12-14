@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   DOT and d2 diagram files to SVG files conversion script
-##   Last updated on November 24, 2026
+##   Last updated on December 14, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   Copyright 2022-2026 Paulo Moura <pmoura@logtalk.org>
@@ -39,7 +39,7 @@ param(
 function Write-Script-Version {
 	$myFullName = $MyInvocation.ScriptName
 	$myName = Split-Path -Path $myFullName -leaf -Resolve
-	Write-Output "$myName 0.16"
+	Write-Output "$myName 0.17"
 }
 
 function Get-Logtalkhome {
@@ -125,6 +125,36 @@ function Confirm-Parameters() {
 
 }
 
+
+function Add-SvgStyles([System.IO.FileInfo] $Source, [switch] $AddStylesheetReference) {
+	$output = Join-Path $PWD "$($Source.BaseName).svg"
+	$svg = [System.IO.File]::ReadAllText($output)
+	$sourceText = [System.IO.File]::ReadAllText($Source.FullName)
+	$selectors = [regex]::Matches($sourceText, '(?m)^# logtalk-hover: (svg(?:[.]d2-svg)?:has[(][.][A-Za-z0-9_.,:() -]+)\r?$')
+	if ($selectors.Count -gt 0) {
+		$rules = foreach ($selector in $selectors) {
+			$selector.Groups[1].Value + ' { opacity: 1; }'
+		}
+		$root = [regex]::Match($svg, '<svg(?:\s[^>]*)?>')
+		if (!$root.Success) {
+			throw "Could not find the SVG root element in $output."
+		}
+		$svg = $svg.Insert($root.Index + $root.Length, ("`n<style>`n" + ($rules -join "`n") + "`n</style>`n"))
+	} elseif (!$AddStylesheetReference) {
+		return
+	}
+	if ($AddStylesheetReference) {
+		$stylesheet = '<?xml-stylesheet href="diagrams.css" type="text/css"?>'
+		if ($svg -match '^<\?xml[^?]*\?>') {
+			$svg = $Matches[0] + "`n" + $stylesheet + "`n" + $svg.Substring($Matches[0].Length)
+		} else {
+			$svg = $stylesheet + "`n" + $svg
+		}
+	}
+	[System.IO.File]::WriteAllText($output, $svg, [System.Text.UTF8Encoding]::new($false))
+}
+
+
 ###################### here it starts ############################
 
 Confirm-Parameters
@@ -205,19 +235,11 @@ if ($d2_count -gt 0) {
 		if ($?) {
 			if ($f -eq "svg") {
 				try {
-					$output = "$($_.BaseName).$f"
-					$svg = [System.IO.File]::ReadAllText((Join-Path $PWD $output))
-					$stylesheet = '<?xml-stylesheet href="diagrams.css" type="text/css"?>'
-					if ($svg -match '^<\?xml[^?]*\?>') {
-						$svg = $Matches[0] + "`n" + $stylesheet + "`n" + $svg.Substring($Matches[0].Length)
-					} else {
-						$svg = $stylesheet + "`n" + $svg
-					}
-					[System.IO.File]::WriteAllText((Join-Path $PWD $output), $svg, [System.Text.UTF8Encoding]::new($false))
+					Add-SvgStyles $_ -AddStylesheetReference
 					Write-Output " done"
 				} catch {
 					$d2_failed_flag = $true
-					Write-Error "Failed to add stylesheet reference to $output`: $_"
+					Write-Error "Failed to add SVG styles: $_"
 				}
 			} else {
 				Write-Output " done"
@@ -241,9 +263,9 @@ if ($dot_count -gt 0) {
 		while (-not $converted -and $counter -gt 0) {
 			try {
 				if ($a -ne "") {
-					& $c -q -T$f -Gfontnames=svg -o "$($_.BaseName).$f" (-Split $a) $_.Name
+					& $c -q "-T$f" -Gfontnames=svg -o "$($_.BaseName).$f" (-Split $a) $_.Name
 				} else {
-					& $c -q -T$f -Gfontnames=svg -o "$($_.BaseName).$f" $_.Name
+					& $c -q "-T$f" -Gfontnames=svg -o "$($_.BaseName).$f" $_.Name
 				}
 
 				# Check if command succeeded
@@ -263,6 +285,14 @@ if ($dot_count -gt 0) {
 		if (-not $converted) {
 			$dot_failed_flag = $true
 			Write-Output " failed"
+		} elseif ($f -eq "svg") {
+			try {
+				Add-SvgStyles $_
+				Write-Output " done"
+			} catch {
+				$dot_failed_flag = $true
+				Write-Error "Failed to add SVG styles: $_"
+			}
 		} else {
 			Write-Output " done"
 		}

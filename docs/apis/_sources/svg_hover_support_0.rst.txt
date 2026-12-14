@@ -1,0 +1,93 @@
+.. index:: single: svg_hover_support
+.. _svg_hover_support/0:
+
+.. rst-class:: right
+
+**category**
+
+``svg_hover_support``
+=====================
+
+CSS classes and selectors for highlighting a node and its neighborhood in rendered diagrams.
+
+| **Availability:** 
+|    ``logtalk_load(diagrams(loader))``
+
+| **Version:** 1:0:0
+| **Date:** 2026-12-14
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`term_io <term_io/0>`
+|    :ref:`user <user/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: write_node_hover_selector/4
+.. _svg_hover_support/0::write_node_hover_selector/4:
+
+``write_node_hover_selector/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Writes a CSS selector as a source comment and returns the node CSS class. The vertex is a container path paired with a node identifier.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_node_hover_selector(Stream,CommentPrefix,Vertex,NodeClass)``
+| **Mode and number of proofs:**
+|    ``write_node_hover_selector(+stream_or_alias,+atom,+pair(list(atom),nonvar),-atom)`` - ``one``
+
+
+------------
+
+.. index:: write_edge_hover_selectors/5
+.. _svg_hover_support/0::write_edge_hover_selectors/5:
+
+``write_edge_hover_selectors/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Writes CSS selectors as source comments for hovering over either endpoint and returns the edge CSS class. Each endpoint is a container path paired with a node identifier.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_edge_hover_selectors(Stream,CommentPrefix,Source,Destination,EdgeClass)``
+| **Mode and number of proofs:**
+|    ``write_edge_hover_selectors(+stream_or_alias,+atom,+pair(list(atom),nonvar),+pair(list(atom),nonvar),-atom)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

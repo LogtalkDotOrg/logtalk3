@@ -29,6 +29,10 @@
 		comment is 'Unit tests for the "diagrams" tool.'
 	]).
 
+	:- uses(user, [
+		atomic_list_concat/2
+	]).
+
 	cover(diagram(_)).
 	cover(diagrams(_)).
 	cover(entity_diagram(_)).
@@ -105,6 +109,42 @@
 	test(d2_node_empty_comment_tooltip, true) :-
 		d2_node_output([comment('')], Output),
 		\+ sub_atom(Output, _, _, _, 'tooltip:').
+
+	test(d2_node_markdown_hover_classes, true) :-
+		d2_node_output([], Output),
+		sub_atom(Output, Before, _, _, '\nclass: [logtalk-svg-node; logtalk-svg-node-'),
+		Start is Before + 1,
+		sub_atom(Output, Start, _, _, ClassAndRest),
+		once(sub_atom(ClassAndRest, Length, 1, _, '\n')),
+		sub_atom(ClassAndRest, 0, Length, _, Class),
+		atom_concat('\ntext.', Class, TextClass),
+		sub_atom(Output, _, _, _, TextClass).
+
+	test(dot_neighborhood_hover_selectors, true) :-
+		hover_diagram_output(dot_graph_language, Output),
+		hover_class_suffix(Output, '\n"alpha" [class="logtalk-svg-node logtalk-svg-node-', '"', Alpha),
+		hover_class_suffix(Output, '\n"beta" [class="logtalk-svg-node logtalk-svg-node-', '"', Beta),
+		hover_selectors(Output, '#', Alpha, Beta, EdgeClass),
+		atomic_list_concat(['\n"alpha" -> "beta" [class="logtalk-svg-edge ', EdgeClass, '"'], Edge),
+		findall(Start, sub_atom(Output, Start, _, _, Edge), [_, _]).
+
+	test(mermaid_neighborhood_hover_selectors, true) :-
+		hover_diagram_output(mermaid_graph_language, Output),
+		hover_class_suffix(Output, '\nclass \'alpha\' logtalk-svg-node\nclass \'alpha\' logtalk-svg-node-', '\n', Alpha),
+		hover_class_suffix(Output, '\nclass \'beta\' logtalk-svg-node\nclass \'beta\' logtalk-svg-node-', '\n', Beta),
+		hover_selectors(Output, '%%', Alpha, Beta, EdgeClass),
+		atomic_list_concat(['\n\'alpha\' ', EdgeClass, '-0@--> |first| \'beta\'\n'], FirstEdge),
+		atomic_list_concat(['\n\'alpha\' ', EdgeClass, '-1@--> |second| \'beta\'\n'], SecondEdge),
+		sub_atom(Output, _, _, _, FirstEdge),
+		sub_atom(Output, _, _, _, SecondEdge).
+
+	test(mermaid_edge_hover_style, true) :-
+		hover_diagram_output(mermaid_graph_language, Output),
+		sub_atom(Output, _, _, _, '.mermaid path.flowchart-link:hover { stroke: #060000 !important; stroke-width: 4px !important; }').
+
+	test(plantuml_interactive_svg, true) :-
+		hover_diagram_output(plantuml_graph_language, Output),
+		sub_atom(Output, 0, _, _, '@startuml\n!pragma svginteractive true\n').
 
 	test(cx2_node_comment_tooltip, true) :-
 		cx2_node_output(
@@ -684,6 +724,43 @@
 		caller_diagram(_Format_)::predicate(list::member/2).
 
 	% auxiliary predicates
+
+	hover_diagram_output(Language, Output) :-
+		File = 'hover_diagram_test.tmp',
+		\+ os::file_exists(File),
+		Options = [layout(top_to_bottom), title('Hover test'), description('')],
+		open(File, write, Stream),
+		Language::file_header(Stream, hover, Options),
+		Language::node(Stream, alpha, 'Alpha', object, [], prototype, []),
+		Language::node(Stream, beta, 'Beta', object, [], prototype, []),
+		Language::edge(Stream, []-alpha, []-beta, [first], extends_object, []),
+		Language::edge(Stream, []-alpha, []-beta, [second], extends_object, []),
+		Language::file_footer(Stream, hover, Options),
+		close(Stream),
+		open(File, read, Input),
+		read_node_output_chars(Input, Chars),
+		close(Input),
+		os::delete_file(File),
+		atom_chars(Output, Chars).
+
+	hover_class_suffix(Output, Prefix, Separator, Suffix) :-
+		sub_atom(Output, Before, Length, After, Prefix),
+		Start is Before + Length,
+		sub_atom(Output, Start, After, 0, Rest),
+		once(sub_atom(Rest, SuffixLength, 1, _, Separator)),
+		sub_atom(Rest, 0, SuffixLength, _, Suffix).
+
+	hover_selectors(Output, Comment, Alpha, Beta, EdgeClass) :-
+		Alpha \== Beta,
+		atom_concat('logtalk-svg-node-', Alpha, AlphaClass),
+		atom_concat('logtalk-svg-node-', Beta, BetaClass),
+		atomic_list_concat(['logtalk-svg-edge-', Alpha, '-', Beta], EdgeClass),
+		hover_selector(Output, Comment, AlphaClass, BetaClass, EdgeClass),
+		hover_selector(Output, Comment, BetaClass, AlphaClass, EdgeClass).
+
+	hover_selector(Output, Comment, NodeClass, NeighborClass, EdgeClass) :-
+		atomic_list_concat(['\n', Comment, ' logtalk-hover: svg:has(.', NodeClass, ':hover) :is(.', NeighborClass, ', .', EdgeClass, ')\n'], Selector),
+		sub_atom(Output, _, _, _, Selector).
 
 	d2_graph_output(Label, Options, Output) :-
 		File = 'd2_graph_tooltip_test.tmp',

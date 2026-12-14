@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
+  SPDX-License-Identifier: Apache-2.0
+  Serve this directory over HTTP and open this page in a browser to run the test.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cytoscape viewer hover test</title>
+</head>
+<body>
+<output id="result">Running hover test…</output>
+<iframe id="viewer" title="Cytoscape viewer under test" width="900" height="600"></iframe>
+<script>
+const frame = document.getElementById('viewer');
+const result = document.getElementById('result');
+
+function assertDimmed(graph, expected) {
+  const actual = graph.elements('.neighborhood-dimmed').map(element =>
+    element.data(element.isNode() ? 'name' : 'label')
+  ).sort();
+  if (actual.join(',') !== expected.join(',')) {
+    throw new Error('Expected dimmed elements [' + expected + '], got [' + actual + ']');
+  }
+}
+
+frame.addEventListener('load', async () => {
+  try {
+    const viewer = frame.contentWindow;
+    const nodeIds = { alpha: 1, beta: 2, gamma: 3, delta: 4, isolated: 5 };
+    const containerId = 6;
+    viewer.render([
+      { CXVersion: '2.0', hasFragments: false },
+      {
+        nodes: [
+          { id: containerId, v: { name: 'Group' } },
+          ...Object.entries(nodeIds).map(([name, id]) => ({
+            id, v: { name, caption: 'Object', parent: containerId },
+          })),
+        ],
+      },
+      {
+        edges: [
+          ['outgoing', 'alpha', 'beta'],
+          ['parallel', 'alpha', 'beta'],
+          ['incoming', 'gamma', 'alpha'],
+          ['self-loop', 'alpha', 'alpha'],
+          ['between-neighbors', 'beta', 'gamma'],
+          ['second-hop', 'gamma', 'delta'],
+        ].map(([label, source, target], index) => ({
+          id: index + 1, s: nodeIds[source], t: nodeIds[target], v: { label },
+        })),
+      },
+    ], null);
+
+    const graph = viewer.eval('cy');
+    const alpha = graph.getElementById(String(nodeIds.alpha));
+    const container = graph.getElementById(String(containerId));
+    assertDimmed(graph, []);
+    container.emit('mouseover');
+    assertDimmed(graph, []);
+    container.emit('mouseout');
+    alpha.emit('mouseover');
+    assertDimmed(graph, ['between-neighbors', 'delta', 'isolated', 'second-hop']);
+
+    await new Promise(resolve => viewer.requestAnimationFrame(resolve));
+    const deltaLabel = viewer.document.getElementById('cx2-label-title-' + nodeIds.delta);
+    const alphaLabel = viewer.document.getElementById('cx2-label-title-' + nodeIds.alpha);
+    if (!deltaLabel?.closest('.neighborhood-dimmed') || !alphaLabel || alphaLabel.closest('.neighborhood-dimmed')) {
+      throw new Error('HTML labels must follow their nodes’ hover state');
+    }
+
+    alpha.emit('mouseout');
+    container.emit('mouseover');
+    assertDimmed(graph, []);
+    container.emit('mouseout');
+    alpha.emit('mouseover');
+    viewer.document.getElementById('cy').dispatchEvent(new viewer.PointerEvent('pointerleave'));
+    assertDimmed(graph, []);
+    result.textContent = 'PASS: Cytoscape neighborhood hover';
+  } catch (error) {
+    result.textContent = 'FAIL: ' + error.message;
+    throw error;
+  }
+}, { once: true });
+
+frame.src = 'cytoscapejs_viewer.html';
+</script>
+</body>
+</html>
