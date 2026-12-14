@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-12,
+		date is 2026-12-14,
 		comment is 'Unit tests for the "http_core" library.'
 	]).
 
@@ -338,6 +338,12 @@
 	test(http_parse_body_n_triples, deterministic(Body == content('application/n-triples', text('<s> <p> <o> .')))) :-
 		parse_body(atom('<s> <p> <o> .'), 'application/n-triples', [], Body).
 
+	test(http_parse_body_n_quads, deterministic(Body == content('application/n-quads', text('<s> <p> <o> <g> .')))) :-
+		parse_body(atom('<s> <p> <o> <g> .'), 'application/n-quads', [], Body).
+
+	test(http_parse_body_trig, deterministic(Body == content('application/trig', text('<g> {}')))) :-
+		parse_body(atom('<g> {}'), 'application/trig', [], Body).
+
 	test(http_parse_body_4_03, deterministic) :-
 		parse_body(
 			atom('--abc\r\ncontent-type: text/plain\r\n\r\nhello\r\n--abc--\r\n'),
@@ -491,6 +497,22 @@
 			Response
 		),
 		body(Response, content('application/rdf+xml', text('<x/>'))),
+		property(Response, decoded_body(true)).
+
+	test(http_parse_response_trig, deterministic) :-
+		parse_response(
+			atom('HTTP/1.1 200 OK\r\ncontent-type: application/trig\r\ncontent-length: 6\r\n\r\n<g> {}'),
+			Response
+		),
+		body(Response, content('application/trig', text('<g> {}'))),
+		property(Response, decoded_body(true)).
+
+	test(http_parse_response_n_quads, deterministic) :-
+		parse_response(
+			atom('HTTP/1.1 200 OK\r\ncontent-type: application/n-quads\r\ncontent-length: 3\r\n\r\n# x'),
+			Response
+		),
+		body(Response, content('application/n-quads', text('# x'))),
 		property(Response, decoded_body(true)).
 
 	test(http_parse_response_2_02, deterministic) :-

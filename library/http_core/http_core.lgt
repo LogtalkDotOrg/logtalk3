@@ -23,9 +23,9 @@
 	imports(http_text_helpers)).
 
 	:- info([
-		version is 1:4:2,
+		version is 1:5:0,
 		author is 'Paulo Moura',
-		date is 2026-12-12,
+		date is 2026-12-14,
 		comment is 'Transport-independent normalized HTTP request and response constructors, validators, wire parsers and generators, and body codec dispatch.'
 	]).
 
@@ -1437,7 +1437,7 @@
 
 	text_media_type(MediaType) :-
 		normalize_media_type_atom(MediaType, NormalizedMediaType),
-		(	member(NormalizedMediaType, ['application/n-triples', 'application/rdf+xml']) ->
+		(	member(NormalizedMediaType, ['application/n-triples', 'application/n-quads', 'application/trig', 'application/rdf+xml']) ->
 			true
 		;	atom_codes(NormalizedMediaType, Codes),
 			codes_prefix(Codes, [0't, 0'e, 0'x, 0't, 0'/])

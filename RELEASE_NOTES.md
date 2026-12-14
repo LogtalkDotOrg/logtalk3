@@ -105,8 +105,9 @@ comparison, and expanded the tests for numeric and temporal operations.
 
 * IMPROVED: Portability of the `dates`, `dictionaries`, and `uuid` libraries.
 
-* FIXED: The `http_core` library to treat `application/n-triples` and
-`application/rdf+xml` message bodies as text when parsing HTTP messages.
+* FIXED: The `http_core` library to interpret `application/n-triples`,
+`application/n-quads`, `application/trig`, and `application/rdf+xml` message
+bodies as text when parsing HTTP messages.
 
 * FIXED: The `rdf` library to decode UTF-8 atom contents before validating
 IRIs, datatype IRIs, and blank-node labels on backends without Unicode
