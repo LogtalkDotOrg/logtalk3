@@ -96,6 +96,8 @@ including infinities, NaN, and signed zero, and dateTime timezone
 adjustment. Also improved single-precision rounding and XSD duration
 comparison, and expanded the tests for numeric and temporal operations.
 
+* IMPROVED: Portability of the `dates`, `dictionaries`, and `uuid` libraries.
+
 * FIXED: The `http_core` library to treat `application/n-triples` and
 `application/rdf+xml` message bodies as text when parsing HTTP messages.
 

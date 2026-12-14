@@ -23,9 +23,9 @@
 	implements(uuid_protocol)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-07-24,
+		date is 2026-12-14,
 		comment is 'Universally unique identifier (UUID) generator.',
 		parameters is [
 			'Representation' - 'Text representation for the UUID. Possible values are ``atom``, ``chars``, and ``codes``.'
@@ -237,7 +237,7 @@
 		bytes_to_hexadecimal_codes(Bytes).
 
 	byte_to_hexadecimal_codes(Byte) -->
-		{Code1 is Byte div 16, Code2 is Byte rem 16},
+		{Code1 is Byte // 16, Code2 is Byte mod 16},
 		decimal_hexadecimal_code(Code1),
 		decimal_hexadecimal_code(Code2).
 
@@ -356,9 +356,9 @@
 	extends(uuid(atom))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-07-24,
+		date is 2026-12-14,
 		comment is 'Universally unique identifier (UUID) generator using an atom representation.',
 		see_also is [uuid(_), cuid2, ksuid, ids, nanoid, snowflakeid, typeid, ulid]
 	]).

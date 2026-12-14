@@ -23,9 +23,9 @@
 	implements(datep)).
 
 	:- info([
-		version is 2:3:0,
+		version is 2:4:0,
 		author is 'Paulo Moura',
-		date is 2026-04-08,
+		date is 2026-12-14,
 		comment is 'Date predicates.'
 	]).
 
@@ -708,8 +708,13 @@
 	% integer division so that negative month indices map correctly to prior years.
 	year_month_shift(Year, Month, DeltaYears, DeltaMonths, NewYear, NewMonth) :-
 		MonthIndex is (Year - 1) * 12 + (Month - 1) + DeltaYears * 12 + DeltaMonths,
-		NewYear is MonthIndex div 12 + 1,
-		NewMonth is MonthIndex mod 12 + 1.
+		Quotient is MonthIndex // 12,
+		Remainder is MonthIndex mod 12,
+		(	MonthIndex < 0, Remainder =\= 0 ->
+			NewYear = Quotient
+		;	NewYear is Quotient + 1
+		),
+		NewMonth is Remainder + 1.
 
 	% apply_months_to_datetime(+DateTime, +DeltaMonths, -NewDateTime)
 	% Applies DeltaMonths calendar months to DateTime, clamping the day to the

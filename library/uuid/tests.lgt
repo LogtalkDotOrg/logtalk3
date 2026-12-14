@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-16,
+		date is 2026-12-14,
 		comment is 'Unit tests for the "uuid" library.'
 	]).
 
@@ -66,6 +66,9 @@
 
 	test(uuid_v3_valid_generated) :-
 		uuid_v3_valid('', _).
+
+	test(uuid_v4_valid_generated) :-
+		uuid_v4_valid(_).
 
 	test(uuid_v3_atom_rfc_example, true(UUID == '3d813cbb-47fb-32ba-91df-831e1593ac29')) :-
 		uuid::uuid_v3('6ba7b810-9dad-11d1-80b4-00c04fd430c8', 'www.widgets.com', UUID).

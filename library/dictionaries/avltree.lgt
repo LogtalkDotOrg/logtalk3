@@ -46,9 +46,9 @@
 	extends(term)).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:7:0,
 		author is 'R.A.O''Keefe, L.Damas, V.S.Costa, Glenn Burgess, Jiri Spitz, and Jan Wielemaker; Logtalk port and additional predicates by Paulo Moura',
-		date is 2026-02-10,
+		date is 2026-12-14,
 		comment is 'AVL tree implementation of the dictionary protocol. Uses standard order to compare keys.',
 		see_also is [bintree, rbtree]
 	]).
@@ -65,7 +65,7 @@
 		!.
 	as_dictionary(N, List, Pairs, Depth, t(Key,Value,Balance,Left,Right)) :-
 		N0 is N - 1,
-		RN is N0 div 2,
+		RN is N0 // 2,
 		Rem is N0 mod 2,
 		LN is RN + Rem,
 		as_dictionary(LN, List, [Key-Value|Upper], LeftDepth, Left),
