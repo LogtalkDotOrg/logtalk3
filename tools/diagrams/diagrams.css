@@ -3,7 +3,7 @@
 % 
 %  CSS styles for converting SVG diagram files
 %
-%  Last updated on December 14, 2026
+%  Last updated on December 15, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>  
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -25,6 +25,11 @@
 
 a[*|href]:hover {
 	text-decoration: underline;
+}
+
+/* Include the interior of Graphviz node shapes in pointer hit testing. */
+g.graph g.node.logtalk-svg-node :is(path, polygon, ellipse, circle, rect) {
+	pointer-events: visible;
 }
 
 g.graph g.edge:hover path,
