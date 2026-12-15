@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   DOT, d2, and PlantUML diagram files to SVG files conversion script
-##   Last updated on December 14, 2026
+##   Last updated on December 15, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -93,7 +93,7 @@ echo
 
 
 print_version() {
-	echo "$(basename "$0") 0.18"
+	echo "$(basename "$0") 0.19"
 	exit 0
 }
 
@@ -102,6 +102,7 @@ print_version() {
 command="dot"
 layout="elk"
 format="svg"
+embed_styles=0
 
 
 usage_help() {
@@ -109,8 +110,8 @@ usage_help() {
 	echo "This script converts .d2, .dot, and .puml files in the current directory (SVG by default)"
 	echo
 	echo "Usage:"
-	echo "  $(basename "$0") [-c command] [-f format] [-- arguments]"
-	echo "  $(basename "$0") [-l layout] [-f format] [-- arguments]"
+	echo "  $(basename "$0") [-c command] [-f format] [-e] [-- arguments]"
+	echo "  $(basename "$0") [-l layout] [-f format] [-e] [-- arguments]"
 	echo "  $(basename "$0") -v"
 	echo "  $(basename "$0") -h"
 	echo
@@ -118,6 +119,7 @@ usage_help() {
 	echo "  -c Graphviz command (dot, circo, fdp, or neato; default is $command)"
 	echo "  -l d2 layout (dagre, elk, or tala; default is $layout)"
 	echo "  -f output format (default is $format)"
+	echo "  -e embed styles in Graphviz and D2 SVG output (PlantUML embeds its own styles)"
 	echo "  -- additional arguments to be passed to the converter command (no default)"
 	echo "  -v print version"
 	echo "  -h print help"
@@ -127,11 +129,12 @@ usage_help() {
 }
 
 
-while getopts "c:l:f:vh" option; do
+while getopts "c:l:f:evh" option; do
 	case $option in
 		c) c_arg="$OPTARG";;
 		l) l_arg="$OPTARG";;
 		f) f_arg="$OPTARG";;
+		e) embed_styles=1;;
 		v) print_version;;
 		h) usage_help; exit 0;;
 		*) usage_help; exit 1;;
@@ -231,10 +234,25 @@ if [ "$puml_count" -ne 0 ]; then
 fi
 
 add_svg_styles() {
-	local source="$1" output="$2" renderer="$3" temporary
+	local source="$1" output="$2" renderer="$3" stylesheet=/dev/null temporary
+	if [ "$embed_styles" -eq 1 ]; then
+		stylesheet="$LOGTALKUSER/tools/diagrams/diagrams.css"
+	fi
 	temporary=$(mktemp "${output}.XXXXXX") || return 1
-	if awk -v renderer="$renderer" '
+	if awk -v renderer="$renderer" -v embed_styles="$embed_styles" '
 		FILENAME == ARGV[1] {
+			sub(/\r$/, "")
+			if ($0 ~ /^\/\* lgt2svg: [a-z0-9]+ \*\/$/) {
+				section = $3
+			} else if (section == "shared" || section == renderer) {
+				gsub(/&/, "\\&amp;")
+				gsub(/</, "\\&lt;")
+				gsub(/>/, "\\&gt;")
+				css[++css_count] = $0
+			}
+			next
+		}
+		FILENAME == ARGV[2] {
 			sub(/\r$/, "")
 			if ($0 ~ /^# logtalk-hover: svg([.]d2-svg)?:has[(][.][A-Za-z0-9_.,:() -]+$/) {
 				selectors[++count] = substr($0, length("# logtalk-hover: ") + 1)
@@ -246,22 +264,27 @@ add_svg_styles() {
 				print substr($0, 1, RLENGTH)
 				$0 = substr($0, RLENGTH + 1)
 			}
-			print "<?xml-stylesheet href=\"diagrams.css\" type=\"text/css\"?>"
+			if (!embed_styles) print "<?xml-stylesheet href=\"diagrams.css\" type=\"text/css\"?>"
 		}
-		count && /^<svg([[:space:]]|>)/ { in_root_tag = 1 }
+		embed_styles && /^<\?xml-stylesheet[[:blank:]]+([^>]*[[:blank:]])?href="diagrams[.]css"([[:blank:]][^>]*)?\?>[[:space:]]*$/ { next }
+		(count || css_count) && /^<svg([[:space:]]|>)/ { in_root_tag = 1 }
 		in_root_tag && match($0, />/) {
 			print substr($0, 1, RSTART)
 			print "<style>"
+			for (i = 1; i <= css_count; i++) {
+				print css[i]
+			}
+			embedded = css_count > 0
 			for (i = 1; i <= count; i++) {
 				print selectors[i] " { opacity: 1; }"
 			}
 			print "</style>"
 			$0 = substr($0, RSTART + 1)
-			count = in_root_tag = 0
+			count = css_count = in_root_tag = 0
 		}
 		{ print }
-		END { if (count) exit 1 }
-	' "$source" "$output" > "$temporary" && cat "$temporary" > "$output"; then
+		END { if (count || (embed_styles && !embedded)) exit 1 }
+	' "$stylesheet" "$source" "$output" > "$temporary" && cat "$temporary" > "$output"; then
 		rm -f "$temporary"
 		return 0
 	fi
@@ -274,7 +297,7 @@ d2_failed_flag=0
 dot_failed_flag=0
 puml_failed_flag=0
 
-if { [ $d2_count -ne 0 ] || [ $dot_count -ne 0 ]; } && [ "$format" = "svg" ] ; then
+if { [ $d2_count -ne 0 ] || [ $dot_count -ne 0 ]; } && [ "$format" = "svg" ] && [ "$embed_styles" -eq 0 ]; then
 	cp "$LOGTALKUSER/tools/diagrams/diagrams.css" .
 fi
 

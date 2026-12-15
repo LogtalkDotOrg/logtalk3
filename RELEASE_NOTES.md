@@ -166,6 +166,10 @@ its label. Available in Graphviz DOT and D2 SVGs converted with `lgt2svg`,
 Mermaid HTML, the bundled Cytoscape viewer, and PlantUML SVGs generated with
 PlantUML 1.2026.3 or later.
 
+* ADDED: An `-e` option to `lgt2svg.sh` and `lgt2svg.ps1` scripts to embed the
+applicable styles in Graphviz DOT and D2 SVG files for publishing or copying
+without requiring the `diagrams.css` file.
+
 * UPDATED: The `lgt2svg.sh` and `lgt2svg.ps1` to also convert PlantUML `.puml`
 files using PlantUML 1.2026.3 or later. SVG is interactive by default, and the
 `-f` option selects other formats supported by PlantUML.

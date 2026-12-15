@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   DOT, d2, and PlantUML diagram files to SVG files conversion script
-##   Last updated on December 14, 2026
+##   Last updated on December 15, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   Copyright 2022-2026 Paulo Moura <pmoura@logtalk.org>
@@ -32,6 +32,7 @@ param(
 	[String]$l = "elk",
 	[String]$f = "svg",
 	[String]$a = "",
+	[Switch]$e,
 	[Switch]$v,
 	[Switch]$h
 )
@@ -39,7 +40,7 @@ param(
 function Write-Script-Version {
 	$myFullName = $MyInvocation.ScriptName
 	$myName = Split-Path -Path $myFullName -leaf -Resolve
-	Write-Output "$myName 0.18"
+	Write-Output "$myName 0.19"
 }
 
 function Get-Logtalkhome {
@@ -84,8 +85,8 @@ function Write-Usage-Help() {
 	Write-Output "This script converts .d2, .dot, and .puml files in the current directory (SVG by default)"
 	Write-Output ""
 	Write-Output "Usage:"
-	Write-Output "  $myName [-c command] [-f format] [-a arguments]"
-	Write-Output "  $myName [-l layout] [-f format] [-a arguments]"
+	Write-Output "  $myName [-c command] [-f format] [-e] [-a arguments]"
+	Write-Output "  $myName [-l layout] [-f format] [-e] [-a arguments]"
 	Write-Output "  $myName -v"
 	Write-Output "  $myName -h"
 	Write-Output ""
@@ -93,6 +94,7 @@ function Write-Usage-Help() {
 	Write-Output "  -c Graphviz command (dot, circo, fdp, or neato; default is $c)"
 	Write-Output "  -l d2 layout (dagre, elk, or tala; default is $l)"
 	Write-Output "  -f output format (default is $f)"
+	Write-Output "  -e embed styles in Graphviz and D2 SVG output (PlantUML embeds its own styles)"
 	Write-Output "  -a additional arguments wrapped as a string to be passed to the converter command (no default)"
 	Write-Output "  -v print version"
 	Write-Output "  -h print help"
@@ -128,24 +130,42 @@ function Confirm-Parameters() {
 }
 
 
-function Add-SvgStyles([System.IO.FileInfo] $Source, [switch] $AddStylesheetReference) {
+function Add-SvgStyles([System.IO.FileInfo] $Source, [string] $Renderer) {
 	$output = Join-Path $PWD "$($Source.BaseName).svg"
 	$svg = [System.IO.File]::ReadAllText($output)
 	$sourceText = [System.IO.File]::ReadAllText($Source.FullName)
 	$selectors = [regex]::Matches($sourceText, '(?m)^# logtalk-hover: (svg(?:[.]d2-svg)?:has[(][.][A-Za-z0-9_.,:() -]+)\r?$')
-	if ($selectors.Count -gt 0) {
-		$rules = foreach ($selector in $selectors) {
+	$rules = @(
+		if ($e) {
+			$section = ''
+			$css = foreach ($line in [System.IO.File]::ReadLines($stylesheetPath)) {
+				if ($line -cmatch '^/\* lgt2svg: ([a-z0-9]+) \*/$') {
+					$section = $Matches[1]
+				} elseif ($section -eq 'shared' -or $section -eq $Renderer) {
+					[System.Security.SecurityElement]::Escape($line)
+				}
+			}
+			if (!$css) {
+				throw "Could not find embeddable CSS in $stylesheetPath."
+			}
+			$css
+		}
+		foreach ($selector in $selectors) {
 			$selector.Groups[1].Value + ' { opacity: 1; }'
 		}
+	)
+	if ($rules.Count -gt 0) {
 		$root = [regex]::Match($svg, '<svg(?:\s[^>]*)?>')
 		if (!$root.Success) {
 			throw "Could not find the SVG root element in $output."
 		}
 		$svg = $svg.Insert($root.Index + $root.Length, ("`n<style>`n" + ($rules -join "`n") + "`n</style>`n"))
-	} elseif (!$AddStylesheetReference) {
+	} elseif ($Renderer -ne 'd2') {
 		return
 	}
-	if ($AddStylesheetReference) {
+	if ($e) {
+		$svg = [regex]::Replace($svg, '(?m)^<\?xml-stylesheet[ \t]+(?:[^>\r\n]*[ \t])?href="diagrams[.]css"(?:[ \t][^>\r\n]*)?\?>[ \t]*\r?\n?', '')
+	} elseif ($Renderer -eq 'd2') {
 		$stylesheet = '<?xml-stylesheet href="diagrams.css" type="text/css"?>'
 		if ($svg -match '^<\?xml[^?]*\?>') {
 			$svg = $Matches[0] + "`n" + $stylesheet + "`n" + $svg.Substring($Matches[0].Length)
@@ -268,8 +288,9 @@ if ($puml_files.Count -gt 0) {
 	}
 }
 
-if (($d2_count -gt 0 -or $dot_count -gt 0) -and $f -eq "svg") {
-	Copy-Item -Path "$env:LOGTALKUSER\tools\diagrams\diagrams.css" -Destination .
+$stylesheetPath = Join-Path $env:LOGTALKUSER 'tools/diagrams/diagrams.css'
+if (($d2_count -gt 0 -or $dot_count -gt 0) -and $f -eq "svg" -and !$e) {
+	Copy-Item -LiteralPath $stylesheetPath -Destination .
 }
 
 if ($d2_count -gt 0) {
@@ -285,7 +306,7 @@ if ($d2_count -gt 0) {
 		if ($?) {
 			if ($f -eq "svg") {
 				try {
-					Add-SvgStyles $_ -AddStylesheetReference
+					Add-SvgStyles $_ d2
 					Write-Output " done"
 				} catch {
 					$d2_failed_flag = $true
@@ -337,7 +358,7 @@ if ($dot_count -gt 0) {
 			Write-Output " failed"
 		} elseif ($f -eq "svg") {
 			try {
-				Add-SvgStyles $_
+				Add-SvgStyles $_ dot
 				Write-Output " done"
 			} catch {
 				$dot_failed_flag = $true

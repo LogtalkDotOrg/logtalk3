@@ -23,9 +23,26 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 */
 
+/* lgt2svg selects the shared and renderer sections for -e. PlantUML embeds its own styles. */
+
+/* lgt2svg: shared */
+
 a[*|href]:hover {
 	text-decoration: underline;
 }
+
+/* Per-diagram rules keep the hovered node and its neighborhood opaque. */
+svg:has(.logtalk-svg-node:hover) :where(.logtalk-svg-node, .logtalk-svg-edge) {
+	opacity: 0.22;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	svg :is(.logtalk-svg-node, .logtalk-svg-edge) {
+		transition: opacity 120ms ease-out;
+	}
+}
+
+/* lgt2svg: dot */
 
 /* Include the interior of Graphviz node shapes in pointer hit testing. */
 g.graph g.node.logtalk-svg-node :is(path, polygon, ellipse, circle, rect) {
@@ -40,19 +57,19 @@ g.graph g.edge:hover ellipse {
 	stroke-width: 2px;
 }
 
+/* lgt2svg: d2 */
+
 svg.d2-svg g:hover > path.connection {
 	stroke: #060000;
 	stroke-width: 4px !important;
 }
 
-/* Rules embedded by lgt2svg keep the hovered node and its neighborhood opaque. */
-svg:has(.logtalk-svg-node:hover) :where(.logtalk-svg-node, .logtalk-svg-edge),
+/* Compatibility selectors for D2 SVGs with renderer-specific class names. */
 svg.d2-svg:has(.logtalk-d2-node:hover) :where(.logtalk-d2-node, .logtalk-d2-edge) {
 	opacity: 0.22;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	svg :is(.logtalk-svg-node, .logtalk-svg-edge),
 	svg.d2-svg :is(.logtalk-d2-node, .logtalk-d2-edge) {
 		transition: opacity 120ms ease-out;
 	}
