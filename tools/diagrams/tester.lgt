@@ -65,6 +65,7 @@
 	]),
 	logtalk_load(tests, [hook(lgtunit)]),
 	lgtunit::run_test_sets([
+		exporter_tests,
 		tests(cx2),
 		tests(d2),
 		tests(dot),

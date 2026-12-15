@@ -29,10 +29,6 @@
 		comment is 'Unit tests for the "diagrams" tool.'
 	]).
 
-	:- uses(user, [
-		atomic_list_concat/2
-	]).
-
 	cover(diagram(_)).
 	cover(diagrams(_)).
 	cover(entity_diagram(_)).
@@ -63,208 +59,7 @@
 	cleanup :-
 		logtalk::expand_library_path(logtalk_user(scratch), ScratchDirectory),
 		os::path_concat(ScratchDirectory, 'dot_dias', OutputDirectory),
-		os::delete_directory_and_contents(OutputDirectory).
-
-	test(d2_graph_link_tooltip, true) :-
-		d2_graph_output('Library "name"\\path', [url('https://example.com'), tooltip('Other')], Output),
-		sub_atom(Output, _, _, _, 'link: "https://example.com"\n'),
-		sub_atom(Output, _, _, _, 'tooltip: "Library \\"name\\"\\\\path"\n').
-
-	test(d2_graph_unlinked_tooltip, true) :-
-		d2_graph_output('Library', [url(''), tooltip('Path')], Output),
-		\+ sub_atom(Output, _, _, _, 'link:'),
-		sub_atom(Output, _, _, _, 'tooltip: Path\n').
-
-	test(d2_node_comment_tooltip, true) :-
-		d2_node_output(
-			[comment('He said "hi": ${value}\\path\nnext'), tooltip(object), url('https://example.com'), zoom_url('entity.svg')],
-			Output
-		),
-		sub_atom(Output, _, _, _, 'tooltip: "He said \\"hi\\": \\${value}\\\\path\\nnext"\n'),
-		sub_atom(Output, _, _, _, '[&#128269;](entity.svg "Zoom")\n'),
-		sub_atom(Output, _, _, _, '## [entity](https://example.com "https://example.com")\n').
-
-	test(d2_node_no_comment_tooltip, true) :-
-		d2_node_output([url('https://example.com')], Output),
-		\+ sub_atom(Output, _, _, _, 'tooltip:'),
-		sub_atom(Output, _, _, _, '## [entity](https://example.com "https://example.com")\n').
-
-	test(d2_node_link_tooltip_escaping, true) :-
-		d2_node_output([url('https://example.com/a(b)?q="x"&v=1'), zoom_url('some (entity).svg')], Output),
-		sub_atom(Output, _, _, _, '[&#128269;](some%20\\(entity\\).svg "Zoom")\n'),
-		sub_atom(Output, _, _, _, '## [entity](https://example.com/a\\(b\\)?q=\\"x\\"&amp;v=1 "https://example.com/a(b)?q=\\"x\\"&amp;v=1")\n').
-
-	test(d2_node_unlinked, true) :-
-		d2_node_output([comment('Comment'), tooltip(object), url('')], Output),
-		sub_atom(Output, _, _, _, 'tooltip: "Comment"\n'),
-		sub_atom(Output, _, _, _, '## entity\n'),
-		sub_atom(Output, _, _, _, '"entity_".text: {\ntooltip: "object"\n}\n').
-
-	test(d2_node_tooltip_without_comment_or_url, true) :-
-		d2_node_output([tooltip('Object path'), url('')], Output),
-		sub_atom(Output, _, _, _, 'style.stroke-dash: 0\nlabel: ""\n'),
-		sub_atom(Output, _, _, _, '## entity\n'),
-		sub_atom(Output, _, _, _, '"entity_".text: {\ntooltip: "Object path"\n}\n').
-
-	test(d2_node_empty_comment_tooltip, true) :-
-		d2_node_output([comment('')], Output),
-		\+ sub_atom(Output, _, _, _, 'tooltip:').
-
-	test(d2_node_markdown_hover_classes, true) :-
-		d2_node_output([], Output),
-		sub_atom(Output, Before, _, _, '\nclass: [logtalk-svg-node; logtalk-svg-node-'),
-		Start is Before + 1,
-		sub_atom(Output, Start, _, _, ClassAndRest),
-		once(sub_atom(ClassAndRest, Length, 1, _, '\n')),
-		sub_atom(ClassAndRest, 0, Length, _, Class),
-		atom_concat('\ntext.', Class, TextClass),
-		sub_atom(Output, _, _, _, TextClass).
-
-	test(dot_neighborhood_hover_selectors, true) :-
-		hover_diagram_output(dot_graph_language, Output),
-		hover_class_suffix(Output, '\n"alpha" [class="logtalk-svg-node logtalk-svg-node-', '"', Alpha),
-		hover_class_suffix(Output, '\n"beta" [class="logtalk-svg-node logtalk-svg-node-', '"', Beta),
-		hover_selectors(Output, '#', Alpha, Beta, EdgeClass),
-		atomic_list_concat(['\n"alpha" -> "beta" [class="logtalk-svg-edge ', EdgeClass, '"'], Edge),
-		findall(Start, sub_atom(Output, Start, _, _, Edge), [_, _]).
-
-	test(mermaid_neighborhood_hover_selectors, true) :-
-		hover_diagram_output(mermaid_graph_language, Output),
-		hover_class_suffix(Output, '\nclass \'alpha\' logtalk-svg-node\nclass \'alpha\' logtalk-svg-node-', '\n', Alpha),
-		hover_class_suffix(Output, '\nclass \'beta\' logtalk-svg-node\nclass \'beta\' logtalk-svg-node-', '\n', Beta),
-		hover_selectors(Output, '%%', Alpha, Beta, EdgeClass),
-		atomic_list_concat(['\n\'alpha\' ', EdgeClass, '-0@--> |first| \'beta\'\n'], FirstEdge),
-		atomic_list_concat(['\n\'alpha\' ', EdgeClass, '-1@--> |second| \'beta\'\n'], SecondEdge),
-		sub_atom(Output, _, _, _, FirstEdge),
-		sub_atom(Output, _, _, _, SecondEdge).
-
-	test(mermaid_edge_hover_style, true) :-
-		hover_diagram_output(mermaid_graph_language, Output),
-		sub_atom(Output, _, _, _, '.mermaid path.flowchart-link:hover { stroke: #060000 !important; stroke-width: 4px !important; }').
-
-	test(plantuml_interactive_svg, true) :-
-		hover_diagram_output(plantuml_graph_language, Output),
-		sub_atom(Output, 0, _, _, '@startuml\n!pragma svginteractive true\n').
-
-	test(cx2_node_comment_tooltip, true) :-
-		cx2_node_output(
-			[comment('A "comment"\\path\nnext'), tooltip(object), url('https://example.com')],
-			Output
-		),
-		sub_atom(Output, _, _, _, '"comment": "A \\"comment\\"\\\\path\\nnext"'),
-		sub_atom(Output, _, _, _, '"url": "https://example.com"'),
-		sub_atom(Output, _, _, _, '"tooltip": "object"').
-
-	test(cx2_node_no_comment_tooltip, true) :-
-		cx2_node_output([tooltip(object)], Output),
-		\+ sub_atom(Output, _, _, _, '"comment": "'),
-		sub_atom(Output, _, _, _, '"tooltip": "object"').
-
-	test(cx2_node_empty_comment_tooltip, true) :-
-		cx2_node_output([comment(''), tooltip(object)], Output),
-		\+ sub_atom(Output, _, _, _, '"comment": "'),
-		sub_atom(Output, _, _, _, '"tooltip": "object"').
-
-	test(mermaid_graph_link_tooltip, true) :-
-		mermaid_graph_output('Library "A" & B', [url('https://example.com/o\'reilly?a=1&b=2'), tooltip('Other')], Output),
-		sub_atom(Output, _, _, _, 'subgraph graph ["<a href=\'https://example.com/o#39;reilly?a=1#amp;b=2\' title=\'https://example.com/o#39;reilly?a=1#amp;b=2\'>Library #quot;A#quot; #amp; B</a>"]\n').
-
-	test(mermaid_graph_editor_link, true) :-
-		mermaid_graph_output('File', [url('vscode://file/path/file.lgt:58:0')], Output),
-		sub_atom(Output, _, _, _, 'dompurifyConfig: { ALLOW_UNKNOWN_PROTOCOLS: true }'),
-		sub_atom(Output, _, _, _, '<a href=\'vscode://file/path/file.lgt:58:0\' title=\'vscode://file/path/file.lgt:58:0\'>File</a>').
-
-	test(mermaid_graph_unlinked_tooltip, true) :-
-		mermaid_graph_output('Library', [url(''), tooltip('Path\'s "name" & more')], Output),
-		sub_atom(Output, _, _, _, 'subgraph graph ["<span title=\'Path#39;s #quot;name#quot; #amp; more\'>Library</span>"]\n'),
-		mermaid_graph_output('Library', [tooltip('Path')], Output2),
-		sub_atom(Output2, _, _, _, '<span title=\'Path\'>Library</span>').
-
-	test(mermaid_graph_without_tooltip, true) :-
-		mermaid_graph_output('Library', [], Output),
-		sub_atom(Output, _, _, _, 'subgraph graph ["Library"]\n'),
-		mermaid_graph_output('Library', [url('')], Output),
-		sub_atom(Output, _, _, _, 'subgraph graph ["Library"]\n').
-
-	test(mermaid_node_comment_tooltips, true) :-
-		mermaid_node_output(
-			[comment('O\'Reilly "A" <x>\nnext'), tooltip(object), url('https://example.com')],
-			Output
-		),
-		sub_atom(Output, _, _, _, '<b title=\'https://example.com\'>'),
-		sub_atom(Output, _, _, _, 'click \'entity\' "https://example.com" "O#39;Reilly #quot;A#quot; #amp;lt;x#amp;gt;#10;next"').
-
-	test(mermaid_node_comment_without_url, true) :-
-		mermaid_node_output([comment('Comment'), tooltip('An "object"\nnext')], Output),
-		sub_atom(Output, _, _, _, '<b title=\'An #quot;object#quot;#10;next\'>'),
-		sub_atom(Output, _, _, _, 'click \'entity\' noop "Comment"').
-
-	test(mermaid_node_comment_only, true) :-
-		mermaid_node_output([comment('Comment')], Output),
-		\+ sub_atom(Output, _, _, _, '<b title='),
-		sub_atom(Output, _, _, _, 'click \'entity\' noop "Comment"').
-
-	test(mermaid_node_empty_comment, true) :-
-		mermaid_node_output([comment(''), tooltip(object)], Output),
-		\+ sub_atom(Output, _, _, _, '<b title='),
-		sub_atom(Output, _, _, _, 'click \'entity\' noop "object"').
-
-	test(mermaid_node_url_tooltip_line_number, true) :-
-		mermaid_node_output(
-			[url('vscode://file/path/file.lgt:58:0'), tooltip('vscode://file/path/file.lgt')],
-			Output
-		),
-		sub_atom(Output, _, _, _, 'click \'entity\' "vscode://file/path/file.lgt:58:0" "vscode://file/path/file.lgt:58:0"').
-
-	test(mermaid_node_zoom_tooltips, true) :-
-		mermaid_node_output(
-			[zoom_url('entity\'s.html?x=1&y=2'), comment('Comment'), url('https://example.com')],
-			Output
-		),
-		sub_atom(Output, _, _, _, '<a href=\'entity#39;s.html?x=1#amp;y=2\' title=\'Zoom\'>&#128269;</a><br/>'),
-		sub_atom(Output, _, _, _, '<b title=\'https://example.com\'>'),
-		sub_atom(Output, _, _, _, 'click \'entity\' "https://example.com" "Comment"').
-
-	test(mermaid_node_zoom_without_url, true) :-
-		mermaid_node_output([zoom_url('entity.svg'), comment('Comment')], Output),
-		sub_atom(Output, _, _, _, '<a href=\'entity.html\' title=\'Zoom\'>&#128269;</a>'),
-		sub_atom(Output, _, _, _, 'click \'entity\' noop "Comment"').
-
-	test(mermaid_node_without_zoom, true) :-
-		mermaid_node_output([comment('Comment'), url('https://example.com')], Output),
-		\+ sub_atom(Output, _, _, _, 'title=\'Zoom\''),
-		sub_atom(Output, _, _, _, 'click \'entity\' "https://example.com" "Comment"').
-
-	test(mermaid_zoom_generated_subdiagram, true) :-
-		object_property(d2_graph_language, file(File)),
-		entity_diagram(mermaid)::file(File, [zoom(true)]),
-		os::file_exists('./dot_dias/d2_graph_language_object_xref_diagram.html'),
-		open('./dot_dias/d2_graph_language_entity_diagram.html', read, Stream),
-		read_node_output_chars(Stream, Chars),
-		close(Stream),
-		atom_chars(Output, Chars),
-		sub_atom(Output, _, _, _, 'href=\'d2_graph_language_object_xref_diagram.html\' title=\'Zoom\'').
-
-	test(mermaid_zoom_explicit_suffix, true) :-
-		object_property(d2_graph_language, file(File)),
-		entity_diagram(mermaid)::file(File, [zoom(true), zoom_url_suffix('.custom')]),
-		open('./dot_dias/d2_graph_language_entity_diagram.html', read, Stream),
-		read_node_output_chars(Stream, Chars),
-		close(Stream),
-		atom_chars(Output, Chars),
-		sub_atom(Output, _, _, _, 'href=\'d2_graph_language_object_xref_diagram.custom\' title=\'Zoom\'').
-
-	test(mermaid_zoom_library_subdiagram, true) :-
-		library_dependency_diagram(mermaid)::libraries(test, [options], [zoom(true)]),
-		os::file_exists('./dot_dias/options_entity_diagram.html'),
-		open('./dot_dias/test_library_dependency_diagram.html', read, Stream),
-		read_node_output_chars(Stream, Chars),
-		close(Stream),
-		atom_chars(Output, Chars),
-		sub_atom(Output, _, _, _, 'href=\'options_entity_diagram.html\' title=\'Zoom\'').
-
-	% the following tests only check (for now) that the called
-	% predicates succeed as expected and are deterministic
+		^^clean_directory(OutputDirectory).
 
 	% entity_diagram tests
 
@@ -722,6 +517,231 @@
 
 	test(caller_diagram_predicate_1_01, deterministic) :-
 		caller_diagram(_Format_)::predicate(list::member/2).
+
+:- end_object.
+
+
+
+:- object(exporter_tests,
+	extends(lgtunit)).
+
+	:- info([
+		version is 0:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Unit tests for format-specific output of the "diagrams" tool.'
+	]).
+
+	:- uses(user, [
+		atomic_list_concat/2
+	]).
+
+	setup :-
+		logtalk::expand_library_path(logtalk_user(scratch), Directory),
+		os::change_directory(Directory).
+
+	cleanup :-
+		logtalk::expand_library_path(logtalk_user(scratch), ScratchDirectory),
+		os::path_concat(ScratchDirectory, 'dot_dias', OutputDirectory),
+		^^clean_directory(OutputDirectory).
+
+	test(d2_graph_link_tooltip, true) :-
+		d2_graph_output('Library "name"\\path', [url('https://example.com'), tooltip('Other')], Output),
+		sub_atom(Output, _, _, _, 'link: "https://example.com"\n'),
+		sub_atom(Output, _, _, _, 'tooltip: "Library \\"name\\"\\\\path"\n').
+
+	test(d2_graph_unlinked_tooltip, true) :-
+		d2_graph_output('Library', [url(''), tooltip('Path')], Output),
+		\+ sub_atom(Output, _, _, _, 'link:'),
+		sub_atom(Output, _, _, _, 'tooltip: Path\n').
+
+	test(d2_node_comment_tooltip, true) :-
+		d2_node_output(
+			[comment('He said "hi": ${value}\\path\nnext'), tooltip(object), url('https://example.com'), zoom_url('entity.svg')],
+			Output
+		),
+		sub_atom(Output, _, _, _, 'tooltip: "He said \\"hi\\": \\${value}\\\\path\\nnext"\n'),
+		sub_atom(Output, _, _, _, '[&#128269;](entity.svg "Zoom")\n'),
+		sub_atom(Output, _, _, _, '## [entity](https://example.com "https://example.com")\n').
+
+	test(d2_node_no_comment_tooltip, true) :-
+		d2_node_output([url('https://example.com')], Output),
+		\+ sub_atom(Output, _, _, _, 'tooltip:'),
+		sub_atom(Output, _, _, _, '## [entity](https://example.com "https://example.com")\n').
+
+	test(d2_node_link_tooltip_escaping, true) :-
+		d2_node_output([url('https://example.com/a(b)?q="x"&v=1'), zoom_url('some (entity).svg')], Output),
+		sub_atom(Output, _, _, _, '[&#128269;](some%20\\(entity\\).svg "Zoom")\n'),
+		sub_atom(Output, _, _, _, '## [entity](https://example.com/a\\(b\\)?q=\\"x\\"&amp;v=1 "https://example.com/a(b)?q=\\"x\\"&amp;v=1")\n').
+
+	test(d2_node_unlinked, true) :-
+		d2_node_output([comment('Comment'), tooltip(object), url('')], Output),
+		sub_atom(Output, _, _, _, 'tooltip: "Comment"\n'),
+		sub_atom(Output, _, _, _, '## entity\n'),
+		sub_atom(Output, _, _, _, '"entity_".text: {\ntooltip: "object"\n}\n').
+
+	test(d2_node_tooltip_without_comment_or_url, true) :-
+		d2_node_output([tooltip('Object path'), url('')], Output),
+		sub_atom(Output, _, _, _, 'style.stroke-dash: 0\nlabel: ""\n'),
+		sub_atom(Output, _, _, _, '## entity\n'),
+		sub_atom(Output, _, _, _, '"entity_".text: {\ntooltip: "Object path"\n}\n').
+
+	test(d2_node_empty_comment_tooltip, true) :-
+		d2_node_output([comment('')], Output),
+		\+ sub_atom(Output, _, _, _, 'tooltip:').
+
+	test(d2_node_markdown_hover_classes, true) :-
+		d2_node_output([], Output),
+		sub_atom(Output, Before, _, _, '\nclass: [logtalk-svg-node; logtalk-svg-node-'),
+		Start is Before + 1,
+		sub_atom(Output, Start, _, _, ClassAndRest),
+		once(sub_atom(ClassAndRest, Length, 1, _, '\n')),
+		sub_atom(ClassAndRest, 0, Length, _, Class),
+		atom_concat('\ntext.', Class, TextClass),
+		sub_atom(Output, _, _, _, TextClass).
+
+	test(dot_neighborhood_hover_selectors, true) :-
+		hover_diagram_output(dot_graph_language, Output),
+		hover_class_suffix(Output, '\n"alpha" [class="logtalk-svg-node logtalk-svg-node-', '"', Alpha),
+		hover_class_suffix(Output, '\n"beta" [class="logtalk-svg-node logtalk-svg-node-', '"', Beta),
+		hover_selectors(Output, '#', Alpha, Beta, EdgeClass),
+		atomic_list_concat(['\n"alpha" -> "beta" [class="logtalk-svg-edge ', EdgeClass, '"'], Edge),
+		findall(Start, sub_atom(Output, Start, _, _, Edge), [_, _]).
+
+	test(mermaid_neighborhood_hover_selectors, true) :-
+		hover_diagram_output(mermaid_graph_language, Output),
+		hover_class_suffix(Output, '\nclass \'alpha\' logtalk-svg-node\nclass \'alpha\' logtalk-svg-node-', '\n', Alpha),
+		hover_class_suffix(Output, '\nclass \'beta\' logtalk-svg-node\nclass \'beta\' logtalk-svg-node-', '\n', Beta),
+		hover_selectors(Output, '%%', Alpha, Beta, EdgeClass),
+		atomic_list_concat(['\n\'alpha\' ', EdgeClass, '-0@--> |first| \'beta\'\n'], FirstEdge),
+		atomic_list_concat(['\n\'alpha\' ', EdgeClass, '-1@--> |second| \'beta\'\n'], SecondEdge),
+		sub_atom(Output, _, _, _, FirstEdge),
+		sub_atom(Output, _, _, _, SecondEdge).
+
+	test(mermaid_edge_hover_style, true) :-
+		hover_diagram_output(mermaid_graph_language, Output),
+		sub_atom(Output, _, _, _, '.mermaid path.flowchart-link:hover { stroke: #060000 !important; stroke-width: 3px !important; }').
+
+	test(plantuml_interactive_svg, true) :-
+		hover_diagram_output(plantuml_graph_language, Output),
+		sub_atom(Output, 0, _, _, '@startuml\n!pragma svginteractive true\n').
+
+	test(cx2_node_comment_tooltip, true) :-
+		cx2_node_output(
+			[comment('A "comment"\\path\nnext'), tooltip(object), url('https://example.com')],
+			Output
+		),
+		sub_atom(Output, _, _, _, '"comment": "A \\"comment\\"\\\\path\\nnext"'),
+		sub_atom(Output, _, _, _, '"url": "https://example.com"'),
+		sub_atom(Output, _, _, _, '"tooltip": "object"').
+
+	test(cx2_node_no_comment_tooltip, true) :-
+		cx2_node_output([tooltip(object)], Output),
+		\+ sub_atom(Output, _, _, _, '"comment": "'),
+		sub_atom(Output, _, _, _, '"tooltip": "object"').
+
+	test(cx2_node_empty_comment_tooltip, true) :-
+		cx2_node_output([comment(''), tooltip(object)], Output),
+		\+ sub_atom(Output, _, _, _, '"comment": "'),
+		sub_atom(Output, _, _, _, '"tooltip": "object"').
+
+	test(mermaid_graph_link_tooltip, true) :-
+		mermaid_graph_output('Library "A" & B', [url('https://example.com/o\'reilly?a=1&b=2'), tooltip('Other')], Output),
+		sub_atom(Output, _, _, _, 'subgraph graph ["<a href=\'https://example.com/o#39;reilly?a=1#amp;b=2\' title=\'https://example.com/o#39;reilly?a=1#amp;b=2\'>Library #quot;A#quot; #amp; B</a>"]\n').
+
+	test(mermaid_graph_editor_link, true) :-
+		mermaid_graph_output('File', [url('vscode://file/path/file.lgt:58:0')], Output),
+		sub_atom(Output, _, _, _, 'dompurifyConfig: { ALLOW_UNKNOWN_PROTOCOLS: true }'),
+		sub_atom(Output, _, _, _, '<a href=\'vscode://file/path/file.lgt:58:0\' title=\'vscode://file/path/file.lgt:58:0\'>File</a>').
+
+	test(mermaid_graph_unlinked_tooltip, true) :-
+		mermaid_graph_output('Library', [url(''), tooltip('Path\'s "name" & more')], Output),
+		sub_atom(Output, _, _, _, 'subgraph graph ["<span title=\'Path#39;s #quot;name#quot; #amp; more\'>Library</span>"]\n'),
+		mermaid_graph_output('Library', [tooltip('Path')], Output2),
+		sub_atom(Output2, _, _, _, '<span title=\'Path\'>Library</span>').
+
+	test(mermaid_graph_without_tooltip, true) :-
+		mermaid_graph_output('Library', [], Output),
+		sub_atom(Output, _, _, _, 'subgraph graph ["Library"]\n'),
+		mermaid_graph_output('Library', [url('')], Output),
+		sub_atom(Output, _, _, _, 'subgraph graph ["Library"]\n').
+
+	test(mermaid_node_comment_tooltips, true) :-
+		mermaid_node_output(
+			[comment('O\'Reilly "A" <x>\nnext'), tooltip(object), url('https://example.com')],
+			Output
+		),
+		sub_atom(Output, _, _, _, '<b title=\'https://example.com\'>'),
+		sub_atom(Output, _, _, _, 'click \'entity\' "https://example.com" "O#39;Reilly #quot;A#quot; #amp;lt;x#amp;gt;#10;next"').
+
+	test(mermaid_node_comment_without_url, true) :-
+		mermaid_node_output([comment('Comment'), tooltip('An "object"\nnext')], Output),
+		sub_atom(Output, _, _, _, '<b title=\'An #quot;object#quot;#10;next\'>'),
+		sub_atom(Output, _, _, _, 'click \'entity\' noop "Comment"').
+
+	test(mermaid_node_comment_only, true) :-
+		mermaid_node_output([comment('Comment')], Output),
+		\+ sub_atom(Output, _, _, _, '<b title='),
+		sub_atom(Output, _, _, _, 'click \'entity\' noop "Comment"').
+
+	test(mermaid_node_empty_comment, true) :-
+		mermaid_node_output([comment(''), tooltip(object)], Output),
+		\+ sub_atom(Output, _, _, _, '<b title='),
+		sub_atom(Output, _, _, _, 'click \'entity\' noop "object"').
+
+	test(mermaid_node_url_tooltip_line_number, true) :-
+		mermaid_node_output(
+			[url('vscode://file/path/file.lgt:58:0'), tooltip('vscode://file/path/file.lgt')],
+			Output
+		),
+		sub_atom(Output, _, _, _, 'click \'entity\' "vscode://file/path/file.lgt:58:0" "vscode://file/path/file.lgt:58:0"').
+
+	test(mermaid_node_zoom_tooltips, true) :-
+		mermaid_node_output(
+			[zoom_url('entity\'s.html?x=1&y=2'), comment('Comment'), url('https://example.com')],
+			Output
+		),
+		sub_atom(Output, _, _, _, '<a href=\'entity#39;s.html?x=1#amp;y=2\' title=\'Zoom\'>&#128269;</a><br/>'),
+		sub_atom(Output, _, _, _, '<b title=\'https://example.com\'>'),
+		sub_atom(Output, _, _, _, 'click \'entity\' "https://example.com" "Comment"').
+
+	test(mermaid_node_zoom_without_url, true) :-
+		mermaid_node_output([zoom_url('entity.svg'), comment('Comment')], Output),
+		sub_atom(Output, _, _, _, '<a href=\'entity.html\' title=\'Zoom\'>&#128269;</a>'),
+		sub_atom(Output, _, _, _, 'click \'entity\' noop "Comment"').
+
+	test(mermaid_node_without_zoom, true) :-
+		mermaid_node_output([comment('Comment'), url('https://example.com')], Output),
+		\+ sub_atom(Output, _, _, _, 'title=\'Zoom\''),
+		sub_atom(Output, _, _, _, 'click \'entity\' "https://example.com" "Comment"').
+
+	test(mermaid_zoom_generated_subdiagram, true) :-
+		object_property(d2_graph_language, file(File)),
+		entity_diagram(mermaid)::file(File, [zoom(true)]),
+		os::file_exists('./dot_dias/d2_graph_language_object_xref_diagram.html'),
+		open('./dot_dias/d2_graph_language_entity_diagram.html', read, Stream),
+		read_node_output_chars(Stream, Chars),
+		close(Stream),
+		atom_chars(Output, Chars),
+		sub_atom(Output, _, _, _, 'href=\'d2_graph_language_object_xref_diagram.html\' title=\'Zoom\'').
+
+	test(mermaid_zoom_explicit_suffix, true) :-
+		object_property(d2_graph_language, file(File)),
+		entity_diagram(mermaid)::file(File, [zoom(true), zoom_url_suffix('.custom')]),
+		open('./dot_dias/d2_graph_language_entity_diagram.html', read, Stream),
+		read_node_output_chars(Stream, Chars),
+		close(Stream),
+		atom_chars(Output, Chars),
+		sub_atom(Output, _, _, _, 'href=\'d2_graph_language_object_xref_diagram.custom\' title=\'Zoom\'').
+
+	test(mermaid_zoom_library_subdiagram, true) :-
+		library_dependency_diagram(mermaid)::libraries(test, [options], [zoom(true)]),
+		os::file_exists('./dot_dias/options_entity_diagram.html'),
+		open('./dot_dias/test_library_dependency_diagram.html', read, Stream),
+		read_node_output_chars(Stream, Chars),
+		close(Stream),
+		atom_chars(Output, Chars),
+		sub_atom(Output, _, _, _, 'href=\'options_entity_diagram.html\' title=\'Zoom\'').
 
 	% auxiliary predicates
 
