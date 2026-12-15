@@ -1,14 +1,14 @@
-.. index:: single: http_websocket_messages(TextRepresentation)
+.. index:: single: http_websocket_messages(Representation)
 .. _http_websocket_messages/1:
 
 .. rst-class:: right
 
 **object**
 
-``http_websocket_messages(TextRepresentation)``
-===============================================
+``http_websocket_messages(Representation)``
+===========================================
 
-* ``TextRepresentation`` - Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.
+* ``Representation`` - Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.
 
 
 Transport-neutral WebSocket message predicates built on top of the http_websocket frame layer.
@@ -17,8 +17,8 @@ Transport-neutral WebSocket message predicates built on top of the http_websocke
 |    ``logtalk_load(http_websocket_messages(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-06-26
+| **Version:** 1:1:0
+| **Date:** 2026-12-15
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -273,6 +273,39 @@ Protected helper that decodes payload bytes for the given message type atom into
 |        ``domain_error(http_websocket_close_code,Code)``
 |    ``PayloadBytes`` does not decode to valid text for the selected text representation:
 |        ``domain_error(http_websocket_message_text,PayloadBytes)``
+
+
+------------
+
+.. index:: validate_text_representation/0
+.. _http_websocket_messages/1::validate_text_representation/0:
+
+``validate_text_representation/0``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the representation parameter before starting a session.
+
+| **Compilation flags:**
+|    ``static``
+
+
+------------
+
+.. index:: atom_text/2
+.. _http_websocket_messages/1::atom_text/2:
+
+``atom_text/2``
+^^^^^^^^^^^^^^^
+
+Converts an atom to the selected WebSocket payload representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``atom_text(Atom,Text)``
+| **Mode and number of proofs:**
+|    ``atom_text(+atom,-term)`` - ``one``
 
 
 ------------

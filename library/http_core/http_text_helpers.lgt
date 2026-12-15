@@ -67,6 +67,19 @@
 		argnames is ['Codes', 'TrimmedCodes']
 	]).
 
+	:- protected(validate_text_representation/1).
+	:- mode(validate_text_representation(@term), one_or_error).
+	:- info(validate_text_representation/1, [
+		comment is 'Checks the representation of HTTP application text.',
+		argnames is ['Representation']
+	]).
+
+	validate_text_representation(Representation) :-
+		(	(Representation == atom; Representation == chars; Representation == codes) ->
+			true
+		;	domain_error(http_text_representation, Representation)
+		).
+
 	ows_code(32).
 	ows_code(0'\t).
 

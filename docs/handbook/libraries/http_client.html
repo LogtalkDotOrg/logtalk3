@@ -506,6 +506,12 @@ without an explicit port to port <code class="docutils literal notranslate"><spa
 unless already specified explicitly. This TLS-aware behavior applies
 notably to <code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code>, which provides transport support
 for secure schemes via the same <code class="docutils literal notranslate"><span class="pre">http_transport_protocol</span></code> interface.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">http_client(chars)</span></code> or <code class="docutils literal notranslate"><span class="pre">http_client(codes)</span></code> to receive decoded
+text bodies and form values as lists. The plain <code class="docutils literal notranslate"><span class="pre">http_client</span></code> object
+uses atoms. The facade specializes either built-in transport
+automatically. An explicitly parameterized transport or a custom
+transport controls its own representation. For stream-based exchanges,
+use <code class="docutils literal notranslate"><span class="pre">http_client_core(Representation)</span></code>.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the

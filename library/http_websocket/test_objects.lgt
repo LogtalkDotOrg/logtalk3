@@ -38,20 +38,34 @@
 :- end_object.
 
 
-:- object(websocket_close_after_echo_handler,
+:- object(websocket_close_after_echo_handler(_Reason_),
 	implements(http_websocket_service_handler_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
-		comment is 'Helper client session handler that closes after receiving one text reply.'
+		date is 2026-12-15,
+		comment is 'Helper client session handler that closes after receiving one text reply.',
+		parnames is ['Reason']
 	]).
 
-	handle(message(text, _Text), [message(close, status(1000, done))]) :-
+	handle(message(text, _Text), [message(close, status(1000, _Reason_))]) :-
 		!.
 	handle(message(close, _Payload), []) :-
 		!.
 	handle(_Message, []).
+
+:- end_object.
+
+
+:- object(websocket_close_after_echo_handler,
+	extends(websocket_close_after_echo_handler(done))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Helper client session handler that closes with the atom reason after receiving one text reply.'
+	]).
 
 :- end_object.

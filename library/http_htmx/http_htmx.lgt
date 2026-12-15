@@ -23,9 +23,9 @@
 	imports([options, http_json_term_helpers])).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-07,
+		date is 2026-12-15,
 		comment is 'Transport-neutral HTMX request classification, HTML reply helpers, and response decoration helpers for normalized HTTP messages.'
 	]).
 
@@ -690,7 +690,7 @@
 
 	json_header_value(Value, HeaderValue) :-
 		^^normalize_json_value(Value, JSON),
-		http_core::encode_body('application/json', JSON, [], Body),
+		http_core::encode_body('application/json', JSON, Body, []),
 		http_core::generate_body(atom(HeaderValue), Body, []).
 
 	merge_response_headers(response(Version, Status, Headers0, Body, Properties), GeneratedHeaders, VaryTokens0, Response) :-

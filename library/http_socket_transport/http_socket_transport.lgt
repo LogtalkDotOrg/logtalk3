@@ -19,15 +19,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_socket_transport,
+:- object(http_socket_transport(_Representation_),
 	implements(http_transport_protocol),
 	imports([options, http_message_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:1:1,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-08-07,
-		comment is 'Sockets-backed HTTP transport predicates built on top of the ``sockets``, ``http_client_core``, and ``http_server_core`` libraries.'
+		date is 2026-12-15,
+		comment is 'Sockets-backed HTTP transport predicates built on top of the ``sockets``, ``http_client_core``, and ``http_server_core`` libraries.',
+		parameters is [
+			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		]
 	]).
 
 	:- private(connection_pool_seed_/1).
@@ -201,14 +204,14 @@
 		recycle_managed_connection(PoolId, Connection, Request, Response).
 	exchange(Connection, Request, Response) :-
 		connection_streams(Connection, Input, Output),
-		http_client_core::exchange(Input, Output, Request, Response).
+		http_client_core(_Representation_)::exchange(Input, Output, Request, Response).
 
 	exchange_sequence(http_connection_pool(Host, Port, PoolId), Requests, Responses) :-
 		!,
 		pool_exchange_sequence(PoolId, http_connection_pool(Host, Port, PoolId), Requests, Responses).
 	exchange_sequence(Connection, Requests, Responses) :-
 		connection_streams(Connection, Input, Output),
-		http_client_core::exchange_sequence(Input, Output, Requests, Responses).
+		http_client_core(_Representation_)::exchange_sequence(Input, Output, Requests, Responses).
 
 	exchange(Host, Port, Request, Response) :-
 		exchange(Host, Port, Request, Response, []).
@@ -217,7 +220,7 @@
 		one_shot_request(Request, OneShotRequest),
 		setup_call_cleanup(
 			open_connection(Host, Port, http_connection(Host, Port, Input, Output), Options),
-			http_client_core::exchange(Input, Output, OneShotRequest, Response),
+			http_client_core(_Representation_)::exchange(Input, Output, OneShotRequest, Response),
 			close_connection(http_connection(Host, Port, Input, Output))
 		).
 
@@ -227,7 +230,7 @@
 		setup_call_cleanup(
 			socket::client_open(Host, Port, Input, Output),
 			(	one_shot_request_sequence(Requests0, Requests),
-				http_client_core::exchange_sequence(Input, Output, Requests, Responses)
+				http_client_core(_Representation_)::exchange_sequence(Input, Output, Requests, Responses)
 			),
 			socket::close(Input, Output)
 		).
@@ -277,13 +280,13 @@
 	serve_accepted_connection(Input, Output, Handler) :-
 		setup_call_cleanup(
 			adopt_connection_streams(Input, Output),
-			http_server_core::serve_connection(Input, Output, Handler),
+			http_server_core(_Representation_)::serve_connection(Input, Output, Handler),
 			socket::close(Input, Output)
 		).
 
 	serve_accepted_websocket(Input, Output, Handler, Connection, Response, ClientInfo) :-
 		adopt_connection_streams(Input, Output),
-		http_server_core::serve_websocket(Input, Output, Handler, Outcome),
+		http_server_core(_Representation_)::serve_websocket(Input, Output, Handler, Outcome),
 		serve_websocket_outcome(Outcome, Input, Output, Connection, Response, ClientInfo).
 
 	serve_websocket_outcome(accepted(_Request, Response), Input, Output, http_websocket_connection(ClientInfo, Input, Output), Response, ClientInfo).
@@ -294,7 +297,7 @@
 
 	serve_accepted_sse(Input, Output, Handler, Connection, Response, ClientInfo) :-
 		adopt_connection_streams(Input, Output),
-		http_server_core::serve_sse(Input, Output, Handler, Outcome),
+		http_server_core(_Representation_)::serve_sse(Input, Output, Handler, Outcome),
 		serve_sse_outcome(Outcome, Input, Output, Connection, Response, ClientInfo).
 
 	serve_sse_outcome(accepted(_Request, Response), Input, Output, http_sse_connection(ClientInfo, Input, Output), Response, ClientInfo).
@@ -1160,5 +1163,18 @@
 	shutdown_signal_host('::', '::1') :-
 		!.
 	shutdown_signal_host(Host, Host).
+
+:- end_object.
+
+
+:- object(http_socket_transport,
+	extends(http_socket_transport(atom))).
+
+	:- info([
+		version is 1:2:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Sockets-backed HTTP transport using atoms for decoded body text.'
+	]).
 
 :- end_object.

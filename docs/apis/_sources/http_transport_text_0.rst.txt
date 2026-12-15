@@ -1,0 +1,73 @@
+.. index:: single: http_transport_text
+.. _http_transport_text/0:
+
+.. rst-class:: right
+
+**category**
+
+``http_transport_text``
+=======================
+
+Selects the HTTP text representation of the built-in transports.
+
+| **Availability:** 
+|    ``logtalk_load(http_socket_transport(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-15
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Extends:**
+|    ``public`` :ref:`http_text_helpers <http_text_helpers/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: text_transport/3
+.. _http_transport_text/0::text_transport/3:
+
+``text_transport/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Specializes a built-in transport name for the requested representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``text_transport(Representation,Transport,SelectedTransport)``
+| **Mode and number of proofs:**
+|    ``text_transport(+atom,@term,-term)`` - ``one_or_error``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

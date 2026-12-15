@@ -23,17 +23,17 @@
 	implements(http_body_codec_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-05-23,
+		date is 2026-12-15,
 		comment is 'Concrete HTTP body codec for JSON payloads.'
 	]).
 
 	media_types(['application/json', 'text/json']).
 
-	encode_body(MediaType, json(JSON), _Options, content(MediaType, json(JSON))).
-	encode_body(MediaType, JSON, _Options, content(MediaType, json(JSON))).
+	encode_body(MediaType, json(JSON), content(MediaType, json(JSON)), _Options).
+	encode_body(MediaType, JSON, content(MediaType, json(JSON)), _Options).
 
-	decode_body(MediaType, content(MediaType, json(JSON)), _Options, JSON).
+	decode_body(MediaType, content(MediaType, json(JSON)), JSON, _Options).
 
 :- end_object.

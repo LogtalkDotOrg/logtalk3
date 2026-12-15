@@ -137,6 +137,25 @@ Removes leading and trailing HTTP optional whitespace codes from a list.
 
 ------------
 
+.. index:: validate_text_representation/1
+.. _http_text_helpers/0::validate_text_representation/1:
+
+``validate_text_representation/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the representation of HTTP application text.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validate_text_representation(Representation)``
+| **Mode and number of proofs:**
+|    ``validate_text_representation(@term)`` - ``one_or_error``
+
+
+------------
+
 Private predicates
 ------------------
 

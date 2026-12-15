@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:2,
 		author is 'Paulo Moura',
-		date is 2026-12-14,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_core" library.'
 	]).
 
@@ -46,6 +46,7 @@
 	]).
 
 	cover(http_core).
+	cover(http_core(_)).
 	cover(http_origin_site_helpers).
 	cover(http_docroot_paths).
 	cover(http_octet_stream_body_codec).
@@ -320,36 +321,180 @@
 			[accept_query-[media_range('application/jsonpath', []), media_range('application/sql', [charset-'UTF-8'])]]
 		).
 
+	test(http_core_public_default_options, deterministic(AtomDefaults-CodeDefaults == []-[])) :-
+		http_core::default_options(AtomDefaults),
+		http_core(codes)::default_options(CodeDefaults).
+
+	test(http_core_accepts_valid_body_options, deterministic) :-
+		http_core::valid_options([
+			boundary(abc), boundary([a, b, c]), boundary([0'a, 0'b, 0'c]),
+			charset('CsUtF16Le'), wire_bytes(true), wire_bytes(false)
+		]).
+
+	test(http_core_rejects_invalid_body_option_values, deterministic) :-
+		forall(
+			member(Option, [
+				_, boundary(_), boundary([a| _]), boundary(''), boundary('a\nb'), boundary(42),
+				charset(_), charset('x-logtalk-test-unsupported'), charset(42),
+				wire_bytes(_), wire_bytes(on), unknown(value)
+			]),
+			\+ http_core::valid_option(Option)
+		).
+
+	test(http_core_rejects_nonlist_body_options, error(type_error(list, invalid))) :-
+		parse_body(atom(hello), 'text/plain', _, invalid).
+
+	test(http_core_rejects_variable_body_option, error(instantiation_error)) :-
+		parse_body(atom(hello), 'text/plain', _, [_]).
+
+	test(http_core_rejects_noncompound_body_option, error(type_error(compound, invalid))) :-
+		parse_body(atom(hello), 'text/plain', _, [invalid]).
+
+	test(http_core_rejects_nonground_body_option, error(domain_error(option, wire_bytes(_)))) :-
+		parse_body(atom(hello), 'text/plain', _, [wire_bytes(_)]).
+
+	test(http_core_rejects_unknown_body_option, error(domain_error(option, unknown(value)))) :-
+		generate_body(atom(_), content('text/plain', text(hello)), [unknown(value)]).
+
 	test(http_encode_body_4_01, deterministic(Body == content('application/json', json({name-'Alice'})))) :-
-		encode_body('application/json', {name-'Alice'}, [], Body).
+		encode_body('application/json', {name-'Alice'}, Body, []).
 
 	test(http_decode_body_4_01, deterministic(Pairs == [name-'Alice Smith', city-'Porto'])) :-
-		decode_body('application/x-www-form-urlencoded', content('application/x-www-form-urlencoded', form([name-'Alice Smith', city-'Porto'])), [], Pairs).
+		decode_body('application/x-www-form-urlencoded', content('application/x-www-form-urlencoded', form([name-'Alice Smith', city-'Porto'])), Pairs, []).
 
 	test(http_parse_body_4_01, deterministic(Body == content('application/json', json({name-'Alice'})))) :-
-		parse_body(atom('{"name":"Alice"}'), 'application/json', [], Body).
+		parse_body(atom('{"name":"Alice"}'), 'application/json', Body, []).
 
 	test(http_parse_body_4_02, deterministic(Body == content('text/plain', text('hello world')))) :-
-		parse_body(atom('hello world'), 'text/plain', [], Body).
+		parse_body(atom('hello world'), 'text/plain', Body, []).
+
+	test(http_parse_body_text_chars, deterministic, [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		Bytes = [0xC3, 0xA9],
+		atom_codes(Atom, [0xE9]),
+		atom_chars(Atom, Chars),
+		http_core(chars)::parse_body(bytes(Bytes), 'text/plain', CharBody, [charset('utf-8')]),
+		CharBody == content('text/plain', text(Chars)),
+		http_core::generate_body(bytes(Bytes), CharBody, [charset('utf-8')]).
+
+	test(http_parse_body_text_codes, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
+		Bytes = [0xF0, 0x9F, 0x98, 0x80],
+		http_core(codes)::parse_body(bytes(Bytes), 'text/plain', Body, [charset('utf-8')]),
+		Body == content('text/plain', text([0x1F600])),
+		http_core(codes)::generate_body(bytes(Bytes), Body, [charset('utf-8')]).
+
+	test(http_generate_body_text_requires_byte_encoding, error(representation_error(byte)), [condition(current_logtalk_flag(unicode, full))]) :-
+		http_core(codes)::generate_body(bytes(_), content('text/plain', text([0x1F600])), []).
+
+	test(http_parse_request_form_representation, deterministic) :-
+		http_core(codes)::parse_request(
+			atom('POST /submit?name=Alice HTTP/1.1\r\nHost: example.org\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 8\r\n\r\nname=%2B'),
+			Request
+		),
+		body(Request, Body),
+		Body == content('application/x-www-form-urlencoded', form([name-[0'+]])),
+		property(Request, query_pairs([name-'Alice'])).
+
+	test(http_form_ascii_empty_roundtrip, deterministic) :-
+		MediaType = 'application/x-www-form-urlencoded',
+		Body = content(MediaType, form([empty-[], sign-[0'+]])),
+		http_core(codes)::generate_body(atom(Wire), Body, []),
+		Wire == 'empty=&sign=%2B',
+		http_core(codes)::parse_body(atom(Wire), MediaType, Parsed, []),
+		Parsed == Body.
+
+	test(http_form_utf8_roundtrip, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
+		MediaType = 'application/x-www-form-urlencoded',
+		atom_codes(Name, [0xE9]),
+		Body = content(MediaType, form([Name-[0xE9, 0x20AC, 0x1F600, 0' , 0'&], empty-[]])),
+		http_core(codes)::generate_body(atom(Wire), Body, []),
+		Wire == '%C3%A9=%C3%A9%E2%82%AC%F0%9F%98%80+%26&empty=',
+		http_core(codes)::parse_body(atom(Wire), MediaType, Parsed, []),
+		Parsed == Body,
+		Request = request(post, origin('/submit', 'name=%C3%A9'), http(1, 1), [host-host('example.org')], Body, []),
+		http_core(codes)::generate_request(bytes(RequestBytes), Request),
+		http_core(codes)::parse_request(bytes(RequestBytes), ParsedRequest),
+		body(ParsedRequest, ParsedBody),
+		ParsedBody == Body,
+		atom_length(Wire, ContentLength),
+		property(ParsedRequest, content_length(ContentLength)),
+		property(ParsedRequest, query_pairs([name-Name])).
+
+	test(http_form_latin_1_roundtrip, deterministic, [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		MediaType = 'application/x-www-form-urlencoded',
+		Body = content(MediaType, form([word-[0xE9]])),
+		Options = [charset('iso-8859-1')],
+		http_core(codes)::generate_body(atom(Wire), Body, Options),
+		Wire == 'word=%E9',
+		http_core(codes)::parse_body(atom(Wire), MediaType, Parsed, Options),
+		Parsed == Body,
+		http_core(codes)::parse_body(atom(Wire), MediaType, LegacyBody, []),
+		LegacyBody == Body.
+
+	test(http_form_resolves_charset_alias, deterministic, [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		MediaType = 'application/x-www-form-urlencoded',
+		Options = [charset('LaTiN1')],
+		Body = content(MediaType, form([word-[0xE9]])),
+		http_core(codes)::generate_body(atom(Wire), Body, Options),
+		Wire == 'word=%E9',
+		http_core(codes)::parse_body(atom('word=%C3%A9'), MediaType, Parsed, Options),
+		Parsed == content(MediaType, form([word-[0xC3, 0xA9]])).
+
+	test(http_generate_request_form_rejects_unsupported_charset, error(domain_error(option, charset('x-logtalk-test-unsupported')))) :-
+		MediaType = 'application/x-www-form-urlencoded',
+		Headers = [host-host('example.org'), content_type-media_type(MediaType, [charset-'x-logtalk-test-unsupported'])],
+		Request = request(post, origin('/form'), http(1, 1), Headers, content(MediaType, form([word-[0'A]])), []),
+		http_core(codes)::generate_request(bytes(_), Request).
+
+	test(http_parse_body_form_rejects_unsupported_charset, error(domain_error(option, charset('x-logtalk-test-unsupported')))) :-
+		http_core(codes)::parse_body(atom('word=A'), 'application/x-www-form-urlencoded', _, [charset('x-logtalk-test-unsupported')]).
+
+	test(http_parse_body_form_reports_malformed_charset_bytes, error(syntax_error(http_form_text)), [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		http_core(codes)::parse_body(atom('word=%E9'), 'application/x-www-form-urlencoded', _, [charset('UTF-8')]).
+
+	test(http_parse_request_form_reports_invalid_escape, error(syntax_error(http_form_text))) :-
+		parse_request(
+			atom('POST /form HTTP/1.1\r\nhost: example.org\r\ncontent-type: application/x-www-form-urlencoded\r\ncontent-length: 8\r\n\r\nword=%ZZ'),
+			_
+		).
+
+	test(http_parse_body_form_rejects_trailing_percent_in_name, error(syntax_error(http_form_text))) :-
+		http_core(codes)::parse_body(atom('word%=A'), 'application/x-www-form-urlencoded', _, []).
+
+	test(http_parse_body_form_rejects_truncated_escape_in_value, error(syntax_error(http_form_text))) :-
+		http_core(codes)::parse_body(atom('word=%A'), 'application/x-www-form-urlencoded', _, []).
+
+	test(http_parse_body_form_accepts_escaped_percent, deterministic(Body == content('application/x-www-form-urlencoded', form([word-[0'%]])))) :-
+		http_core(codes)::parse_body(atom('word=%25'), 'application/x-www-form-urlencoded', Body, []).
+
+	test(http_parse_request_query_preserves_trailing_percent_escape, deterministic) :-
+		parse_request(atom('GET /?word=%A HTTP/1.1\r\nhost: example.org\r\n\r\n'), Request),
+		property(Request, query_pairs([word-'%A'])).
+
+	test(http_body_resolves_charset_alias, deterministic) :-
+		Options = [charset('CsUtF16Le')],
+		http_core(codes)::generate_body(bytes(Bytes), content('text/plain', text([0'A])), Options),
+		Bytes == [0'A, 0],
+		http_core(codes)::parse_body(bytes(Bytes), 'text/plain', Parsed, Options),
+		Parsed == content('text/plain', text([0'A])).
 
 	test(http_parse_body_rdf_xml, deterministic(Body == content('application/rdf+xml', text('<rdf/>')))) :-
-		parse_body(atom('<rdf/>'), 'application/rdf+xml', [], Body).
+		parse_body(atom('<rdf/>'), 'application/rdf+xml', Body, []).
 
 	test(http_parse_body_n_triples, deterministic(Body == content('application/n-triples', text('<s> <p> <o> .')))) :-
-		parse_body(atom('<s> <p> <o> .'), 'application/n-triples', [], Body).
+		parse_body(atom('<s> <p> <o> .'), 'application/n-triples', Body, []).
 
 	test(http_parse_body_n_quads, deterministic(Body == content('application/n-quads', text('<s> <p> <o> <g> .')))) :-
-		parse_body(atom('<s> <p> <o> <g> .'), 'application/n-quads', [], Body).
+		parse_body(atom('<s> <p> <o> <g> .'), 'application/n-quads', Body, []).
 
 	test(http_parse_body_trig, deterministic(Body == content('application/trig', text('<g> {}')))) :-
-		parse_body(atom('<g> {}'), 'application/trig', [], Body).
+		parse_body(atom('<g> {}'), 'application/trig', Body, []).
 
 	test(http_parse_body_4_03, deterministic) :-
 		parse_body(
 			atom('--abc\r\ncontent-type: text/plain\r\n\r\nhello\r\n--abc--\r\n'),
 			'multipart/form-data',
-			[boundary(abc)],
-			Body
+			Body,
+			[boundary(abc)]
 		),
 		Body = content('multipart/form-data', multipart([Part])),
 		Part = part(Headers, content('text/plain', text(hello)), Properties),
@@ -362,8 +507,8 @@
 		parse_body(
 			bytes([123, 34, 117, 34, 58, 34, 194, 176, 67, 34, 125]),
 			'application/json',
-			[],
-			content('application/json', json({u-Unit}))
+			content('application/json', json({u-Unit})),
+			[]
 		),
 		atom_codes(Unit, UnitCodes).
 
@@ -436,6 +581,17 @@
 	test(http_generate_request_2_01, deterministic(Message == 'POST /users HTTP/1.1\r\ncontent-length: 16\r\ncontent-type: application/json\r\nhost: example.com\r\n\r\n{"name":"Alice"}')) :-
 		Request = request(post, origin('/users'), http(1, 1), [host-host('example.com')], content('application/json', json({name-'Alice'})), []),
 		generate_request(atom(Message), Request).
+
+	test(http_generate_request_recomputes_form_content_length, deterministic, [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		http_core(codes)::parse_request(
+			atom('POST /form HTTP/1.1\r\nhost: example.org\r\ncontent-type: application/x-www-form-urlencoded\r\ncontent-length: 8\r\n\r\nword=%E9'),
+			Request
+		),
+		http_core(codes)::generate_request(bytes(Bytes), Request),
+		http_core(codes)::parse_request(bytes(Bytes), Regenerated),
+		property(Regenerated, content_length(11)),
+		body(Regenerated, Body),
+		Body == content('application/x-www-form-urlencoded', form([word-[0xE9]])).
 
 	test(http_generate_request_2_02, deterministic) :-
 		Request = request(
@@ -551,6 +707,23 @@
 		^^file_path('test_http_response_body.tmp', File),
 		Response = response(http(1, 1), status(206, 'Partial Content'), [], content('application/octet-stream', file(File, 1, 3)), []),
 		generate_response_headers(atom(Message), Response).
+
+	test(http_generate_response_recomputes_content_length, deterministic) :-
+		parse_response(
+			atom('HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: 6\r\n\r\n[1, 2]'),
+			Response
+		),
+		generate_response_headers(atom(Headers), Response),
+		Headers == 'HTTP/1.1 200 OK\r\ncontent-type: application/json\r\ncontent-length: 5\r\n\r\n',
+		generate_response(atom(Message), Response),
+		atom_concat(Headers, '[1,2]', Message).
+
+	test(http_generate_response_adds_serialized_content_length, deterministic(Message == 'HTTP/1.1 200 OK\r\ncontent-length: 5\r\ncontent-type: application/json\r\n\r\n[1,2]')) :-
+		parse_response(
+			atom('HTTP/1.1 200 OK\r\ncontent-type: application/json\r\n\r\n[1, 2]'),
+			Response
+		),
+		generate_response(atom(Message), Response).
 
 	test(http_generate_response_2_01, deterministic(Message == 'HTTP/1.1 201 Created\r\ncontent-length: 7\r\ncontent-type: text/plain\r\nset-cookie: SID=abc; Path=/; HttpOnly\r\n\r\ncreated')) :-
 		Response = response(http(1, 1), status(201, 'Created'), [], content('text/plain', text(created)), [set_cookies([set_cookie('SID', 'abc', [path-('/'), http_only-true])])]),

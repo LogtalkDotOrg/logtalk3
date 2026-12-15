@@ -19,15 +19,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_websocket_client_service(_HTTPTransport_),
-	extends(http_websocket_service(_HTTPTransport_, client, atom))).
+:- object(http_websocket_client_service(_HTTPTransport_, _Representation_),
+	extends(http_websocket_service(_HTTPTransport_, client, _Representation_))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-13,
-		comment is 'Client-side convenience for callback-driven WebSocket sessions with atom text representation, combining the opening handshake, optional initial outbound messages, and the higher-level session loop.',
-		parnames is ['HTTPTransport']
+		date is 2026-12-15,
+		comment is 'Client-side convenience for callback-driven WebSocket sessions, combining the opening handshake, optional initial outbound messages, and the higher-level session loop.',
+		parnames is ['HTTPTransport', 'Representation']
 	]).
 
 	:- public(open/4).
@@ -89,7 +89,7 @@
 			'Session option ``auto_pong(on|off)``' - 'Controls automatic pong replies during the session loop.',
 			'Session option ``initial_messages(Messages)``' - 'Writes the given list of normalized outbound messages before entering the session loop.',
 			'Session option ``keepalive_interval(Seconds)``' - 'Schedules empty ping messages when the peer stays silent for the given positive number of seconds. This option requires backend thread support.',
-			'Session option ``idle_timeout(Seconds)``' - 'Closes the session with ``status(1001, idle_timeout)`` after the given positive number of seconds without an inbound message. This option requires backend thread support.',
+			'Session option ``idle_timeout(Seconds)``' - 'Closes the session with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation after the given positive number of seconds without an inbound message. This option requires backend thread support.',
 			'Session option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.'
 		]
 	]).
@@ -110,6 +110,7 @@
 		open(URL, Handler, Response, State, []).
 
 	open(URL, Handler, Response, State, Options) :-
+		^^validate_text_representation,
 		parse_open_options(Options, InitialMessages, SessionOptions, WebSocketOptions),
 		http_client::open_websocket(URL, Connection, Response, [transport(_HTTPTransport_)| WebSocketOptions]),
 		setup_call_cleanup(
@@ -230,14 +231,26 @@
 :- end_object.
 
 
-
-:- object(http_websocket_client_service,
-	extends(http_websocket_service(http_socket_transport, client, atom))).
+:- object(http_websocket_client_service(Transport),
+	extends(http_websocket_client_service(Transport, atom))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-15,
+		comment is 'WebSocket client service using atom text and the selected transport.',
+		parnames is ['Transport']
+	]).
+
+:- end_object.
+
+:- object(http_websocket_client_service,
+	extends(http_websocket_client_service(http_socket_transport, atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
 		comment is 'By default, the client-side convenience for callback-driven WebSocket sessions with atom text representation, combining the opening handshake, optional initial outbound messages, and the higher-level session loop, uses the ``http_socket_transport`` library.'
 	]).
 

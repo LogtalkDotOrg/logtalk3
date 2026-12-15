@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-08-07,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_socket_transport" library.'
 	]).
 
@@ -33,7 +33,7 @@
 		body/2, property/2, request/7, status/2
 	]).
 
-	cover(http_socket_transport).
+	cover(http_socket_transport(_)).
 
 	test(http_socket_transport_open_close_listener_4_01, deterministic) :-
 		http_socket_transport::open_listener('127.0.0.1', Port, Listener, []),

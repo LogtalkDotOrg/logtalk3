@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="http_transport_protocol" href="http_transport_protocol_0.html" />
+    <link rel="next" title="http_socket_transport(Representation)" href="http_socket_transport_1.html" />
     <link rel="prev" title="http_server_core_session_handler(Manager,Handler)" href="http_server_core_session_handler_2.html" />
    
 </head>
@@ -212,7 +212,9 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-session"><span class="xref std std-ref">http_session</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#http-socket-transport"><span class="xref std std-ref">http_socket_transport</span></a><ul class="current">
 <li class="toctree-l3 current"><a class="current reference internal" href="#">http_socket_transport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_socket_transport_1.html">http_socket_transport(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_transport_protocol_0.html">http_transport_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_transport_text_0.html">http_transport_text</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-sse"><span class="xref std std-ref">http_sse</span></a></li>
@@ -507,7 +509,7 @@
   <p class="right" id="http-socket-transport-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="http-socket-transport">
 <h1><code class="docutils literal notranslate"><span class="pre">http_socket_transport</span></code><a class="headerlink" href="#http-socket-transport" title="Link to this heading"></a></h1>
-<p>Sockets-backed HTTP transport predicates built on top of the <code class="docutils literal notranslate"><span class="pre">sockets</span></code>, <code class="docutils literal notranslate"><span class="pre">http_client_core</span></code>, and <code class="docutils literal notranslate"><span class="pre">http_server_core</span></code> libraries.</p>
+<p>Sockets-backed HTTP transport using atoms for decoded body text.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -516,34 +518,19 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:1</div>
-<div class="line"><strong>Date:</strong> 2026-08-07</div>
+<div class="line"><strong>Version:</strong> 1:2:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-15</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static,</span> <span class="pre">context_switching_calls,</span> <span class="pre">threaded</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static,</span> <span class="pre">context_switching_calls</span></code></div>
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Implements:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_transport_protocol_0.html#http-transport-protocol-0"><span class="std std-ref">http_transport_protocol</span></a></div>
-</div>
-<div class="line"><strong>Imports:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="options_0.html#options-0"><span class="std std-ref">options</span></a></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_message_helpers_0.html#http-message-helpers-0"><span class="std std-ref">http_message_helpers</span></a></div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_text_helpers_0.html#http-text-helpers-0"><span class="std std-ref">http_text_helpers</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="http_client_core_0.html#http-client-core-0"><span class="std std-ref">http_client_core</span></a></div>
-<div class="line"><a class="reference internal" href="http_core_0.html#http-core-0"><span class="std std-ref">http_core</span></a></div>
-<div class="line"><a class="reference internal" href="http_server_core_0.html#http-server-core-0"><span class="std std-ref">http_server_core</span></a></div>
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
-<div class="line"><a class="reference internal" href="socket_0.html#socket-0"><span class="std std-ref">socket</span></a></div>
-<div class="line"><a class="reference internal" href="user_0.html#user-0"><span class="std std-ref">user</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_socket_transport_1.html#http-socket-transport-1"><span class="std std-ref">http_socket_transport(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -562,20 +549,8 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p></li>
 <li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p>
-<ul>
-<li><p><a class="reference internal" href="#connection-pool-seed-1" id="id4"><code class="docutils literal notranslate"><span class="pre">connection_pool_seed_/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#connection-pool-config-6" id="id5"><code class="docutils literal notranslate"><span class="pre">connection_pool_config_/6</span></code></a></p></li>
-<li><p><a class="reference internal" href="#connection-pool-available-2" id="id6"><code class="docutils literal notranslate"><span class="pre">connection_pool_available_/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#connection-pool-in-use-2" id="id7"><code class="docutils literal notranslate"><span class="pre">connection_pool_in_use_/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#listener-shutdown-seed-1" id="id8"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_seed_/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#listener-shutdown-control-3" id="id9"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_control_/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#listener-shutdown-requested-2" id="id10"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_requested_/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#listener-active-worker-3" id="id11"><code class="docutils literal notranslate"><span class="pre">listener_active_worker_/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#listener-endpoint-3" id="id12"><code class="docutils literal notranslate"><span class="pre">listener_endpoint_/3</span></code></a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#operators" id="id13">Operators</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id4">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -588,196 +563,8 @@
 </section>
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
-<section id="connection-pool-seed-1">
-<span id="http-socket-transport-0-connection-pool-seed-1"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">connection_pool_seed_/1</span></code></a><a class="headerlink" href="#connection-pool-seed-1" title="Link to this heading"></a></h3>
-<p>Last allocated connection pool identifier.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">connection_pool_seed_(PoolId)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">connection_pool_seed_(?positive_integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
-<section id="connection-pool-config-6">
-<span id="http-socket-transport-0-connection-pool-config-6"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">connection_pool_config_/6</span></code></a><a class="headerlink" href="#connection-pool-config-6" title="Link to this heading"></a></h3>
-<p>Stored connection pool configuration indexed by pool identifier.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">connection_pool_config_(PoolId,Host,Port,MinSize,MaxSize,ConnectionOptions)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">connection_pool_config_(?positive_integer,?atom,?integer,?non_negative_integer,?positive_integer,?list)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="connection-pool-available-2">
-<span id="http-socket-transport-0-connection-pool-available-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">connection_pool_available_/2</span></code></a><a class="headerlink" href="#connection-pool-available-2" title="Link to this heading"></a></h3>
-<p>Reusable idle client connections indexed by pool identifier.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">connection_pool_available_(PoolId,Connection)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">connection_pool_available_(?positive_integer,?compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="connection-pool-in-use-2">
-<span id="http-socket-transport-0-connection-pool-in-use-2"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">connection_pool_in_use_/2</span></code></a><a class="headerlink" href="#connection-pool-in-use-2" title="Link to this heading"></a></h3>
-<p>Checked-out client connections indexed by pool identifier.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">connection_pool_in_use_(PoolId,Connection)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">connection_pool_in_use_(?positive_integer,?compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="listener-shutdown-seed-1">
-<span id="http-socket-transport-0-listener-shutdown-seed-1"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_seed_/1</span></code></a><a class="headerlink" href="#listener-shutdown-seed-1" title="Link to this heading"></a></h3>
-<p>Last allocated shutdown run identifier for open-ended listener loops.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_seed_(RunId)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_seed_(?positive_integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="listener-shutdown-control-3">
-<span id="http-socket-transport-0-listener-shutdown-control-3"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_control_/3</span></code></a><a class="headerlink" href="#listener-shutdown-control-3" title="Link to this heading"></a></h3>
-<p>Registered shutdown control terms and their associated listeners.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_control_(Control,Listener,RunId)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_control_(?nonvar,?compound,?positive_integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="listener-shutdown-requested-2">
-<span id="http-socket-transport-0-listener-shutdown-requested-2"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_requested_/2</span></code></a><a class="headerlink" href="#listener-shutdown-requested-2" title="Link to this heading"></a></h3>
-<p>Recorded shutdown requests indexed by control term and run identifier.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_requested_(Control,RunId)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_shutdown_requested_(?nonvar,?positive_integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="listener-active-worker-3">
-<span id="http-socket-transport-0-listener-active-worker-3"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">listener_active_worker_/3</span></code></a><a class="headerlink" href="#listener-active-worker-3" title="Link to this heading"></a></h3>
-<p>Active listener worker records indexed by control term and run identifier.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_active_worker_(Control,RunId,Worker)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_active_worker_(?nonvar,?positive_integer,?compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="listener-endpoint-3">
-<span id="http-socket-transport-0-listener-endpoint-3"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">listener_endpoint_/3</span></code></a><a class="headerlink" href="#listener-endpoint-3" title="Link to this heading"></a></h3>
-<p>Stored listener endpoints indexed by listener handle.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_endpoint_(Listener,Host,Port)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">listener_endpoint_(?compound,?atom,?integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
@@ -789,7 +576,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="http_server_core_session_handler_2.html" class="btn btn-neutral float-left" title="http_server_core_session_handler(Manager,Handler)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="http_transport_protocol_0.html" class="btn btn-neutral float-right" title="http_transport_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="http_socket_transport_1.html" class="btn btn-neutral float-right" title="http_socket_transport(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

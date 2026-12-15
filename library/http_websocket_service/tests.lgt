@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-07-31,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_websocket_service" library.'
 	]).
 
@@ -51,9 +51,21 @@
 	]).
 
 	cover(http_websocket_service(_, _, _)).
-	cover(http_websocket_client_service(_)).
-	cover(http_websocket_server_service(_)).
-	cover(http_websocket_service_registry).
+	cover(http_websocket_client_service(_, _)).
+	cover(http_websocket_server_service(_, _)).
+	cover(http_websocket_service_registry(_)).
+
+	test(http_websocket_service_atom_entry_points, true) :-
+		http_websocket_client_service::current_predicate(open/4),
+		http_websocket_server_service::current_predicate(serve_once/6).
+
+	test(http_websocket_service_registry_codes, deterministic(Messages == [Message]), [cleanup(catch(http_websocket_service_registry(codes)::close(Registry), _, true))]) :-
+		http_websocket_service_registry(codes)::open(Registry),
+		http_websocket_service_registry(codes)::register(Registry, Session),
+		\+ catch(http_websocket_service_registry::session_count(Registry, _), error(existence_error(http_websocket_service_registry, Registry), _), fail),
+		Message = message(text, codes([0xE9])),
+		http_websocket_service_registry(codes)::broadcast(Registry, Message),
+		http_websocket_service_registry(codes)::take_pending(Registry, Session, Messages).
 
 	:- if(current_logtalk_flag(threads, supported)).
 		:- threaded.

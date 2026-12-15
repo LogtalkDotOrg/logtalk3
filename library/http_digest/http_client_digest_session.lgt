@@ -20,12 +20,12 @@
 
 
 :- object(http_client_digest_session(_HTTPTransport_),
-	imports([options, http_text_helpers])).
+	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-08-12,
+		date is 2026-12-15,
 		comment is 'Stateful HTTP Digest client sessions that add cookie persistence and one-round-trip Digest challenge retry on top of the normalized HTTP client and socket libraries.',
 		parnames is ['HTTPTransport'],
 		remarks is [
@@ -716,7 +716,7 @@
 	merge_request_query(URLQuery, [], URLQuery) :-
 		!.
 	merge_request_query(URLQuery, QueryPairs, Query) :-
-		http_core::encode_body('application/x-www-form-urlencoded', QueryPairs, [], Body),
+		http_core::encode_body('application/x-www-form-urlencoded', QueryPairs, Body, []),
 		http_core::generate_body(atom(QueryFromOptions), Body, []),
 		append_query_text(URLQuery, QueryFromOptions, Query).
 

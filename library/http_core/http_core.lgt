@@ -19,14 +19,20 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_core,
-	imports(http_text_helpers)).
+:- object(http_core(_Representation_),
+	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 1:5:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-14,
-		comment is 'Transport-independent normalized HTTP request and response constructors, validators, wire parsers and generators, and body codec dispatch.'
+		date is 2026-12-15,
+		comment is 'Transport-independent normalized HTTP request and response constructors, validators, wire parsers and generators, and body codec dispatch.',
+		parameters is [
+			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		],
+		remarks is [
+			'Body option defaults' - 'Body option defaults depend on the operation, media type, and message metadata. The inherited ``default_options/1`` predicate returns an empty list.'
+		]
 	]).
 
 	:- public(request/7).
@@ -91,7 +97,9 @@
 			'The parsed request body is not a valid normalized HTTP body term' - domain_error(http_body, 'Body'),
 			'The parsed request properties are not a valid normalized HTTP property list' - domain_error(http_properties, 'Properties'),
 			'The parsed request headers violate normalized HTTP request semantics' - domain_error(http_header_semantics, 'Header'),
-			'The parsed request properties violate normalized HTTP request semantics' - domain_error(http_property_semantics, 'Property')
+			'The parsed request properties violate normalized HTTP request semantics' - domain_error(http_property_semantics, 'Property'),
+			'The body declares an unsupported charset' - domain_error(option, charset('Charset')),
+			'The form body contains malformed text' - syntax_error(http_form_text)
 		]
 	]).
 
@@ -103,7 +111,9 @@
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
 			'``Sink`` is neither a variable nor a valid HTTP sink term' - domain_error(http_sink, 'Sink'),
-			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request')
+			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
+			'The body declares an unsupported charset' - domain_error(option, charset('Charset')),
+			'The message cannot be serialized as wire bytes' - representation_error(byte)
 		]
 	]).
 
@@ -121,7 +131,9 @@
 			'The parsed response body is not a valid normalized HTTP body term' - domain_error(http_body, 'Body'),
 			'The parsed response properties are not a valid normalized HTTP property list' - domain_error(http_properties, 'Properties'),
 			'The parsed response headers violate normalized HTTP response semantics' - domain_error(http_header_semantics, 'Header'),
-			'The parsed response properties violate normalized HTTP response semantics' - domain_error(http_property_semantics, 'Property')
+			'The parsed response properties violate normalized HTTP response semantics' - domain_error(http_property_semantics, 'Property'),
+			'The body declares an unsupported charset' - domain_error(option, charset('Charset')),
+			'The form body contains malformed text' - syntax_error(http_form_text)
 		]
 	]).
 
@@ -133,7 +145,9 @@
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
 			'``Sink`` is neither a variable nor a valid HTTP sink term' - domain_error(http_sink, 'Sink'),
-			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response')
+			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response'),
+			'The body declares an unsupported charset' - domain_error(option, charset('Charset')),
+			'The message cannot be serialized as wire bytes' - representation_error(byte)
 		]
 	]).
 
@@ -145,7 +159,8 @@
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
 			'``Sink`` is neither a variable nor a valid HTTP sink term' - domain_error(http_sink, 'Sink'),
-			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response')
+			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response'),
+			'The status line or headers cannot be serialized as wire bytes' - representation_error(byte)
 		]
 	]).
 
@@ -217,16 +232,19 @@
 	]).
 
 	:- public(parse_body/4).
-	:- mode(parse_body(++compound, ++atom, +list(compound), --compound), one_or_error).
+	:- mode(parse_body(++compound, ++atom, --compound, +list(compound)), one_or_error).
 	:- info(parse_body/4, [
 		comment is 'Parses a body payload from the given source (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) according to the given media type and options into a normalized body term.',
-		argnames is ['Source', 'MediaType', 'Options', 'Body'],
+		argnames is ['Source', 'MediaType', 'Body', 'Options'],
 		exceptions is [
-			'``Source`` is a variable' - instantiation_error,
+			'``Source`` or ``Options`` is a variable, or ``Options`` is a partial list or contains a variable element' - instantiation_error,
 			'``Source`` is neither a variable nor a valid HTTP source term' - domain_error(http_source, 'Source'),
 			'``MediaType`` is not a valid HTTP media type atom' - domain_error(http_media_type, 'MediaType'),
-			'``Options`` is not a valid HTTP body options list' - domain_error(http_body_options, 'Options'),
-			'No registered HTTP body codec exists for ``MediaType`` when codec-based decoding is required' - existence_error(http_body_codec, 'MediaType')
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` in ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not a valid HTTP body option' - domain_error(option, 'Option'),
+			'No registered HTTP body codec exists for ``MediaType`` when codec-based decoding is required' - existence_error(http_body_codec, 'MediaType'),
+			'The form body contains malformed text' - syntax_error(http_form_text)
 		]
 	]).
 
@@ -236,11 +254,14 @@
 		comment is 'Generates a body payload to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized body term and options.',
 		argnames is ['Sink', 'Body', 'Options'],
 		exceptions is [
-			'``Sink`` is a variable' - instantiation_error,
+			'``Sink`` or ``Options`` is a variable, or ``Options`` is a partial list or contains a variable element' - instantiation_error,
 			'``Sink`` is neither a variable nor a valid HTTP sink term' - domain_error(http_sink, 'Sink'),
 			'``Body`` is not a valid normalized HTTP body term' - domain_error(http_body, 'Body'),
-			'``Options`` is not a valid HTTP body options list' - domain_error(http_body_options, 'Options'),
-			'No registered HTTP body codec exists for the body media type when codec-based encoding is required' - existence_error(http_body_codec, 'MediaType')
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` in ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not a valid HTTP body option' - domain_error(option, 'Option'),
+			'No registered HTTP body codec exists for the body media type when codec-based encoding is required' - existence_error(http_body_codec, 'MediaType'),
+			'The body cannot be serialized as wire bytes' - representation_error(byte)
 		]
 	]).
 
@@ -269,25 +290,31 @@
 	]).
 
 	:- public(encode_body/4).
-	:- mode(encode_body(+atom, ++term, +list(compound), -compound), one_or_error).
+	:- mode(encode_body(+atom, ++term, -compound, +list(compound)), one_or_error).
 	:- info(encode_body/4, [
 		comment is 'Encodes a semantic payload term using the registered concrete body codec for the given media type into a normalized body term.',
-		argnames is ['MediaType', 'Payload', 'Options', 'Body'],
+		argnames is ['MediaType', 'Payload', 'Body', 'Options'],
 		exceptions is [
 			'``MediaType`` is not a valid HTTP media type atom' - domain_error(http_media_type, 'MediaType'),
-			'``Options`` is not a valid HTTP body options list' - domain_error(http_body_options, 'Options'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` in ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not a valid HTTP body option' - domain_error(option, 'Option'),
 			'No registered HTTP body codec exists for ``MediaType``' - existence_error(http_body_codec, 'MediaType')
 		]
 	]).
 
 	:- public(decode_body/4).
-	:- mode(decode_body(+atom, ++compound, +list(compound), --term), one_or_error).
+	:- mode(decode_body(+atom, ++compound, --term, +list(compound)), one_or_error).
 	:- info(decode_body/4, [
 		comment is 'Decodes a normalized body term using the registered concrete body codec for the given media type into a semantic payload term.',
-		argnames is ['MediaType', 'Body', 'Options', 'Payload'],
+		argnames is ['MediaType', 'Body', 'Payload', 'Options'],
 		exceptions is [
 			'``MediaType`` is not a valid HTTP media type atom' - domain_error(http_media_type, 'MediaType'),
-			'``Options`` is not a valid HTTP body options list' - domain_error(http_body_options, 'Options'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` in ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not a valid HTTP body option' - domain_error(option, 'Option'),
 			'No registered HTTP body codec exists for ``MediaType``' - existence_error(http_body_codec, 'MediaType')
 		]
 	]).
@@ -392,6 +419,7 @@
 		catch(validate_response_term(Response), _, fail).
 
 	parse_request(Source, Request) :-
+		^^validate_text_representation(_Representation_),
 		source_to_bytes(Source, Bytes),
 		phrase(request_head(Method, Target, Version, Headers), Bytes, BodyBytes),
 		!,
@@ -411,8 +439,8 @@
 		validate_request_term(Request),
 		Request = request(Method, Target, Version, Headers0, Body, Properties),
 		request_body_bytes(Headers0, Body, Properties, RawBodyBytes),
-		request_effective_headers(Target, Headers0, Body, Properties, Headers),
-		message_wire_body(Headers, Properties, RawBodyBytes, BodyBytes),
+		request_effective_headers(Target, Headers0, Body, Properties, Headers1),
+		message_wire_framing(Headers1, Properties, RawBodyBytes, Headers, BodyBytes),
 		request_line_codes(request_line(Method, Target, Version), LineCodes),
 		headers_codes(Headers, HeaderCodes),
 		append(LineCodes, HeaderCodes, Prefix0),
@@ -421,6 +449,7 @@
 		bytes_to_sink(Sink, Bytes).
 
 	parse_response(Source, Response) :-
+		^^validate_text_representation(_Representation_),
 		source_to_bytes(Source, Bytes),
 		phrase(response_head(Version, Status, Headers), Bytes, BodyBytes),
 		!,
@@ -439,8 +468,8 @@
 		validate_response_term(Response),
 		Response = response(Version, Status, Headers0, Body, Properties),
 		response_body_bytes(Headers0, Body, Properties, RawBodyBytes),
-		response_effective_headers(Headers0, Body, Properties, Headers),
-		message_wire_body(Headers, Properties, RawBodyBytes, BodyBytes),
+		response_effective_headers(Headers0, Body, Properties, Headers1),
+		message_wire_framing(Headers1, Properties, RawBodyBytes, Headers, BodyBytes),
 		response_prefix_bytes(Version, Status, Headers, HeaderBytes),
 		append(HeaderBytes, BodyBytes, Bytes),
 		bytes_to_sink(Sink, Bytes).
@@ -477,44 +506,47 @@
 		headers_codes(Headers, Codes),
 		codes_to_sink(Sink, Codes).
 
-	parse_body(Source, MediaType, Options, Body) :-
+	parse_body(Source, MediaType, Body, Options) :-
+		^^validate_text_representation(_Representation_),
 		validate_media_type(MediaType),
-		validate_body_options(Options),
-		source_body_options(Source, Options, EffectiveOptions),
+		^^check_options(Options),
+		body_io_options(Source, EffectiveOptions, Options),
 		source_to_bytes(Source, Bytes),
-		body_bytes_to_term(Bytes, MediaType, EffectiveOptions, Body).
+		body_bytes_to_term(Bytes, MediaType, Body, EffectiveOptions).
 
-	source_body_options(_Source, Options, Options) :-
-		member(wire_bytes(true), Options),
+	body_io_options(_Endpoint, Options, Options) :-
+		^^option(wire_bytes(true), Options),
 		!.
-	source_body_options(Source, Options, [wire_bytes(true)| Options]) :-
-		raw_body_byte_source(Source),
+	body_io_options(Endpoint, [wire_bytes(true)| Options], Options) :-
+		nonvar(Endpoint),
+		raw_byte_endpoint(Endpoint),
 		!.
-	source_body_options(_Source, Options, Options).
+	body_io_options(_Endpoint, Options, Options).
 
-	raw_body_byte_source(file(_)).
-	raw_body_byte_source(stream(_)).
-	raw_body_byte_source(bytes(_)).
+	raw_byte_endpoint(file(_)).
+	raw_byte_endpoint(stream(_)).
+	raw_byte_endpoint(bytes(_)).
 
 	generate_body(Sink, Body, Options) :-
 		validate_body(Body),
-		validate_body_options(Options),
-		body_term_to_bytes(Body, Options, Bytes),
+		^^check_options(Options),
+		body_io_options(Sink, EffectiveOptions, Options),
+		body_term_to_bytes(Body, Bytes, EffectiveOptions),
 		bytes_to_sink(Sink, Bytes).
 
-	encode_body(MediaType, Payload, Options, Body) :-
+	encode_body(MediaType, Payload, Body, Options) :-
 		validate_media_type(MediaType),
-		validate_body_options(Options),
+		^^check_options(Options),
 		(	body_codec(MediaType, Codec) ->
-			Codec::encode_body(MediaType, Payload, Options, Body)
+			Codec::encode_body(MediaType, Payload, Body, Options)
 		;	existence_error(http_body_codec, MediaType)
 		).
 
-	decode_body(MediaType, Body, Options, Payload) :-
+	decode_body(MediaType, Body, Payload, Options) :-
 		validate_media_type(MediaType),
-		validate_body_options(Options),
+		^^check_options(Options),
 		(	body_codec(MediaType, Codec) ->
-			Codec::decode_body(MediaType, Body, Options, Payload)
+			Codec::decode_body(MediaType, Body, Payload, Options)
 		;	existence_error(http_body_codec, MediaType)
 		).
 
@@ -886,8 +918,7 @@
 		maybe_add_websocket_version_header(Properties, Headers5, Headers6),
 		maybe_add_websocket_protocol_header(Properties, Headers6, Headers7),
 		maybe_add_transfer_encoding_header(Properties, Headers7, Headers8),
-		maybe_add_content_type_header(Body, Properties, Headers8, Headers9),
-		maybe_add_content_length_header(Body, Properties, Headers9, Headers).
+		maybe_add_content_type_header(Body, Properties, Headers8, Headers).
 
 	response_effective_headers(Headers0, Body, Properties, Headers) :-
 		maybe_add_set_cookie_headers(Properties, Headers0, Headers1),
@@ -898,11 +929,16 @@
 		maybe_add_websocket_version_header(Properties, Headers5, Headers6),
 		maybe_add_websocket_protocol_header(Properties, Headers6, Headers7),
 		maybe_add_transfer_encoding_header(Properties, Headers7, Headers8),
-		maybe_add_content_type_header(Body, Properties, Headers8, Headers9),
-		maybe_add_content_length_header(Body, Properties, Headers9, Headers).
+		maybe_add_content_type_header(Body, Properties, Headers8, Headers).
 
 	response_header_bytes(response(Version, Status, Headers0, Body, Properties), Bytes) :-
-		response_effective_headers(Headers0, Body, Properties, Headers),
+		response_effective_headers(Headers0, Body, Properties, Headers1),
+		(	transfer_encoding_tokens(Headers1, Properties, [chunked]) ->
+			Headers = Headers1
+		;	serialized_body_length(Headers1, Properties, Body, Length) ->
+			set_content_length(Headers1, Length, Headers)
+		;	Headers = Headers1
+		),
 		response_prefix_bytes(Version, Status, Headers, Bytes).
 
 	response_prefix_bytes(Version, Status, Headers, Bytes) :-
@@ -1020,19 +1056,18 @@
 		!.
 	maybe_add_content_type_header(content(MediaType, _Payload), _Properties, Headers, [content_type-media_type(MediaType, [])| Headers]).
 
-	maybe_add_content_length_header(_Body, _Properties, Headers, Headers) :-
-		header_name_present(Headers, content_length),
-		!.
-	maybe_add_content_length_header(_Body, _Properties, Headers, Headers) :-
-		chunked_transfer_headers(Headers),
-		!.
-	maybe_add_content_length_header(Body, Properties, Headers, [content_length-Length| Headers]) :-
-		body_length_if_known(Headers, Properties, Body, Length),
-		!.
-	maybe_add_content_length_header(_Body, _Properties, Headers, Headers).
+	set_content_length(Headers0, Length, Headers) :-
+		(	header_name_present(Headers0, content_length) ->
+			replace_content_length(Headers0, Length, Headers)
+		;	Headers = [content_length-Length| Headers0]
+		).
 
-	chunked_transfer_headers(Headers) :-
-		semantic_single_header_value(Headers, transfer_encoding, [chunked]).
+	replace_content_length([], _Length, []).
+	replace_content_length([content_length-_| Headers0], Length, [content_length-Length| Headers]) :-
+		!,
+		replace_content_length(Headers0, Length, Headers).
+	replace_content_length([Header| Headers0], Length, [Header| Headers]) :-
+		replace_content_length(Headers0, Length, Headers).
 
 	header_name_present([Name-_| _], Name) :-
 		!.
@@ -1041,11 +1076,11 @@
 
 	request_body_bytes(Headers, Body, Properties, Bytes) :-
 		wire_body_serialization_options(Headers, Properties, Body, Options),
-		body_term_to_bytes(Body, Options, Bytes).
+		body_term_to_bytes(Body, Bytes, Options).
 
 	response_body_bytes(Headers, Body, Properties, Bytes) :-
 		wire_body_serialization_options(Headers, Properties, Body, Options),
-		body_term_to_bytes(Body, Options, Bytes).
+		body_term_to_bytes(Body, Bytes, Options).
 
 	body_serialization_options(_Headers, _Properties, empty, []) :-
 		!.
@@ -1083,29 +1118,31 @@
 		!.
 	body_options_from_content_type(_MediaType, _Parameters, []).
 
-	body_bytes_to_term([], _MediaType, _Options, empty) :-
+	body_bytes_to_term([], _MediaType, empty, _Options) :-
 		!.
-	body_bytes_to_term(Bytes, MediaType, Options, Body) :-
+	body_bytes_to_term(Bytes, MediaType, Body, Options) :-
 		multipart_media_type(MediaType),
 		!,
-		parse_multipart_body(Bytes, MediaType, Options, Body).
-	body_bytes_to_term(Bytes, MediaType, Options, Body) :-
-		parse_wire_payload(MediaType, Bytes, Options, Payload),
-		encode_body(MediaType, Payload, Options, Body).
+		parse_multipart_body(Bytes, MediaType, Body, Options).
+	body_bytes_to_term(Bytes, MediaType, Body, Options) :-
+		parse_wire_payload(MediaType, Bytes, Payload, Options),
+		encode_body(MediaType, Payload, Body, Options).
 
-	body_term_to_bytes(empty, _Options, []) :-
+	body_term_to_bytes(empty, [], _Options) :-
 		!.
-	body_term_to_bytes(content(_MediaType, file(Path, Offset, Length)), _Options, Bytes) :-
+	body_term_to_bytes(content(_MediaType, binary([])), [], _Options) :-
+		!.
+	body_term_to_bytes(content(_MediaType, file(Path, Offset, Length)), Bytes, _Options) :-
 		!,
 		file_body_bytes(Path, Offset, Length, Bytes).
-	body_term_to_bytes(content(MediaType, multipart(Parts)), Options, Bytes) :-
+	body_term_to_bytes(content(MediaType, multipart(Parts)), Bytes, Options) :-
 		multipart_media_type(MediaType),
 		!,
-		generate_multipart_body(Parts, Options, Bytes).
-	body_term_to_bytes(Body, Options, Bytes) :-
+		generate_multipart_body(Parts, Bytes, Options).
+	body_term_to_bytes(Body, Bytes, Options) :-
 		Body = content(MediaType, _Payload),
-		decode_body(MediaType, Body, Options, Payload),
-		generate_wire_payload(MediaType, Payload, Options, Bytes).
+		decode_body(MediaType, Body, Payload, Options),
+		generate_wire_payload(MediaType, Payload, Bytes, Options).
 
 	message_body_from_headers(Headers, Bytes, Body, Properties) :-
 		transfer_body_bytes(Headers, Bytes, BodyBytes, TransferProperties),
@@ -1121,8 +1158,8 @@
 	payload_body_from_headers(Headers, Bytes, Body) :-
 		(	semantic_single_header_value(Headers, content_type, media_type(MediaType, Parameters)) ->
 			body_options_from_content_type(MediaType, Parameters, Options),
-			parse_body(bytes(Bytes), MediaType, Options, Body)
-		;	encode_body('application/octet-stream', Bytes, [], Body)
+			parse_body(bytes(Bytes), MediaType, Body, Options)
+		;	encode_body('application/octet-stream', Bytes, Body, [])
 		).
 
 	transfer_body_bytes(Headers, Bytes, BodyBytes, Properties) :-
@@ -1146,11 +1183,14 @@
 	decode_transfer_bytes(Tokens, _Bytes, _BodyBytes, _Properties) :-
 		domain_error(http_transfer_encoding, Tokens).
 
-	message_wire_body(Headers, Properties, RawBodyBytes, WireBodyBytes) :-
-		(	transfer_encoding_tokens(Headers, Properties, [chunked]) ->
+	message_wire_framing(Headers0, Properties, RawBodyBytes, Headers, WireBodyBytes) :-
+		(	transfer_encoding_tokens(Headers0, Properties, [chunked]) ->
 			trailers_property(Properties, Trailers),
-			generate_chunked_body(RawBodyBytes, Trailers, WireBodyBytes)
-		;	WireBodyBytes = RawBodyBytes
+			generate_chunked_body(RawBodyBytes, Trailers, WireBodyBytes),
+			Headers = Headers0
+		;	length(RawBodyBytes, Length),
+			set_content_length(Headers0, Length, Headers),
+			WireBodyBytes = RawBodyBytes
 		).
 
 	trailers_property(Properties, Trailers) :-
@@ -1170,30 +1210,33 @@
 		properties_from_body(Body, BodyProperties),
 		merge_property_lists([HeaderProperties, BodyProperties], Properties).
 
-	parse_multipart_body(Bytes, MediaType, Options, content(MediaType, multipart(Parts))) :-
-		multipart_boundary_option(Options, Boundary),
+	parse_multipart_body(Bytes, MediaType, content(MediaType, multipart(Parts)), Options) :-
+		multipart_boundary_option(Boundary, Options),
 		multipart_boundary_codes(Boundary, BoundaryCodes),
 		parse_multipart_parts(Bytes, BoundaryCodes, Parts).
 
-	generate_multipart_body(Parts, Options, Bytes) :-
-		multipart_boundary_option(Options, Boundary),
+	generate_multipart_body(Parts, Bytes, Options) :-
+		multipart_boundary_option(Boundary, Options),
 		multipart_boundary_codes(Boundary, BoundaryCodes),
 		multipart_parts_bytes(Parts, BoundaryCodes, Bytes).
 
-	multipart_boundary_option(Options, Boundary) :-
-		(	member(boundary(Boundary0), Options) ->
-			text_to_atom(Boundary0, Boundary),
-			valid_multipart_boundary(Boundary)
+	multipart_boundary_option(Boundary, Options) :-
+		(	^^option(boundary(Boundary0), Options) ->
+			valid_multipart_boundary(Boundary0),
+			text_to_atom(Boundary0, Boundary)
 		;	domain_error(http_multipart_boundary, Options)
 		).
 
 	valid_multipart_boundary(Boundary) :-
-		Boundary \== '',
-		valid_header_text(Boundary).
+		valid_text(Boundary),
+		text_to_codes(Boundary, Codes),
+		Codes \== [],
+		valid_byte_list(Codes),
+		codes_without_line_breaks(Codes).
 
 	multipart_boundary_parameter([boundary-Boundary| _], BoundaryAtom) :-
+		valid_multipart_boundary(Boundary),
 		text_to_atom(Boundary, BoundaryAtom),
-		valid_multipart_boundary(BoundaryAtom),
 		!.
 	multipart_boundary_parameter([_| Parameters], Boundary) :-
 		multipart_boundary_parameter(Parameters, Boundary).
@@ -1255,7 +1298,7 @@
 	multipart_part_bytes(part(Headers0, Body, Properties), BoundaryCodes, Bytes) :-
 		part_effective_headers(Headers0, Body, Properties, Headers),
 		wire_body_serialization_options(Headers, Properties, Body, Options),
-		body_term_to_bytes(Body, Options, BodyBytes),
+		body_term_to_bytes(Body, BodyBytes, Options),
 		multipart_open_marker_codes(BoundaryCodes, BoundaryBytes),
 		headers_codes(Headers, HeaderBytes),
 		append(BoundaryBytes, HeaderBytes, Prefix0),
@@ -1348,41 +1391,60 @@
 		{Size > 0, NextSize is Size - 1},
 		chunk_data(NextSize, Bytes).
 
-	parse_wire_payload(MediaType, Bytes, Options, Payload) :-
+	parse_wire_payload(MediaType, Bytes, Payload, Options) :-
 		(	json_media_type(MediaType) ->
-			payload_text_codes(MediaType, Bytes, Options, Codes),
+			payload_text_codes(MediaType, Bytes, Codes, Options),
 			json::parse(codes(Codes), Payload)
 		;	form_media_type(MediaType) ->
-			parse_www_form_codes(Bytes, Payload)
+			form_charset(utf_8_or_octets, Charset, Options),
+			(	parse_www_form_codes(_Representation_, Charset, form, Bytes, Pairs) ->
+				Payload = Pairs
+			;	syntax_error(http_form_text)
+			)
 		;	text_media_type(MediaType) ->
-			payload_text_codes(MediaType, Bytes, Options, Codes),
-			atom_codes(Payload, Codes)
+			payload_text_codes(MediaType, Bytes, Codes, Options),
+			string(_Representation_)::string_codes(Payload, Codes)
 		;	octet_stream_media_type(MediaType) ->
 			Payload = Bytes
 		;	existence_error(http_body_codec, MediaType)
 		).
 
-	payload_text_codes(MediaType, Bytes, Options, Codes) :-
-		(	payload_charset(MediaType, Options, CharsetObject) ->
+	payload_text_codes(MediaType, Bytes, Codes, Options) :-
+		(	payload_charset(MediaType, CharsetObject, Options) ->
 			CharsetObject::bytes_to_codes(Bytes, Codes)
 		;	Codes = Bytes
 		).
 
-	payload_charset(_MediaType, Options, CharsetObject) :-
-		memberchk(wire_bytes(true), Options),
-		memberchk(charset(Charset), Options),
+	payload_charset(_MediaType, CharsetObject, Options) :-
+		^^option(wire_bytes(true), Options),
+		^^option(charset(Charset), Options),
 		!,
 		charset_object(Charset, CharsetObject).
-	payload_charset(MediaType, Options, utf_8) :-
-		memberchk(wire_bytes(true), Options),
+	payload_charset(MediaType, utf_8, Options) :-
+		^^option(wire_bytes(true), Options),
 		json_media_type(MediaType).
 
 	charset_object(Charset, CharsetObject) :-
 		normalize_atom_text(Charset, NormalizedCharset),
-		atom_codes(NormalizedCharset, CharsetCodes),
-		charset_object_name_codes(CharsetCodes, CharsetObjectCodes),
-		atom_codes(CharsetObject, CharsetObjectCodes),
-		catch(CharsetObject::preferred_mime_name(_), _, fail).
+		(	atom_codes(NormalizedCharset, CharsetCodes),
+			charset_object_name_codes(CharsetCodes, CharsetObjectCodes),
+			atom_codes(Object, CharsetObjectCodes),
+			catch(Object::preferred_mime_name(_), _, fail) ->
+			CharsetObject = Object
+		;	charset_from_registered_name(NormalizedCharset, CharsetObject)
+		).
+
+	charset_from_registered_name(NormalizedCharset, CharsetObject) :-
+		conforms_to_protocol(Object, character_set_protocol),
+		atom(Object),
+		current_object(Object),
+		(	Object::preferred_mime_name(Name)
+		;	Object::name(Name)
+		;	Object::alias(Name)
+		),
+		normalize_atom_text(Name, NormalizedCharset),
+		!,
+		CharsetObject = Object.
 
 	charset_object_name_codes([], []).
 	charset_object_name_codes([0'-| CharsetCodes], [0'_| CharsetObjectCodes]) :-
@@ -1391,25 +1453,34 @@
 	charset_object_name_codes([Code| CharsetCodes], [Code| CharsetObjectCodes]) :-
 		charset_object_name_codes(CharsetCodes, CharsetObjectCodes).
 
-	generate_wire_payload(MediaType, Payload, Options, Bytes) :-
+	generate_wire_payload(MediaType, Payload, Bytes, Options) :-
 		(	json_media_type(MediaType) ->
 			json::generate(codes(Codes), Payload),
-			payload_codes_to_bytes(MediaType, Codes, Options, Bytes)
+			payload_codes_to_bytes(MediaType, Codes, Bytes, Options)
 		;	form_media_type(MediaType) ->
 			parse_form_payload(Payload, Pairs),
-			generate_www_form_codes(Pairs, Bytes)
+			form_charset(utf_8, Charset, Options),
+			generate_www_form_codes(Pairs, Charset, Bytes)
 		;	text_media_type(MediaType) ->
 			text_to_codes(Payload, Codes),
-			payload_codes_to_bytes(MediaType, Codes, Options, Bytes)
+			payload_codes_to_bytes(MediaType, Codes, Bytes, Options)
 		;	octet_stream_media_type(MediaType) ->
 			( Payload = binary(RawBytes) -> Bytes = RawBytes ; Bytes = Payload )
 		;	existence_error(http_body_codec, MediaType)
 		).
 
-	payload_codes_to_bytes(MediaType, Codes, Options, Bytes) :-
-		(	payload_charset(MediaType, Options, CharsetObject) ->
-			CharsetObject::codes_to_bytes(Codes, Bytes)
+	payload_codes_to_bytes(MediaType, Codes, Bytes, Options) :-
+		(	payload_charset(MediaType, CharsetObject, Options) ->
+			encode_charset_bytes(CharsetObject, Codes, Bytes)
+		;	^^option(wire_bytes(true), Options), \+ valid_byte_list(Codes) ->
+			representation_error(byte)
 		;	Bytes = Codes
+		).
+
+	encode_charset_bytes(Charset, Codes, Bytes) :-
+		(	Charset::codes_to_bytes(Codes, EncodedBytes) ->
+			Bytes = EncodedBytes
+		;	representation_error(byte)
 		).
 
 	body_codec(MediaType, http_json_body_codec) :-
@@ -2051,7 +2122,7 @@
 
 	query_pairs_property(Query, query_pairs(Pairs)) :-
 		text_to_codes(Query, QueryCodes),
-		parse_www_form_codes(QueryCodes, Pairs).
+		parse_www_form_codes(atom, utf_8_or_octets, query, QueryCodes, Pairs).
 
 	body_decoded_state(empty, false) :-
 		!.
@@ -2072,7 +2143,7 @@
 	body_length_if_known(content(_, file(_, _, Length)), Length) :-
 		!.
 	body_length_if_known(Body, Length) :-
-		catch(body_term_to_bytes(Body, [], Bytes), _, fail),
+		catch(body_term_to_bytes(Body, Bytes, []), _, fail),
 		length(Bytes, Length).
 
 	body_length_if_known(_Headers, Properties, _Body, Length) :-
@@ -2080,16 +2151,22 @@
 		!,
 		length(Bytes, Length).
 	body_length_if_known(Headers, Properties, Body, Length) :-
+		serialized_body_length(Headers, Properties, Body, Length),
+		!.
+	body_length_if_known(_Headers, _Properties, Body, Length) :-
+		body_length_if_known(Body, Length).
+
+	serialized_body_length(_Headers, _Properties, content(_, file(_, _, Length)), Length) :-
+		!.
+	serialized_body_length(Headers, Properties, Body, Length) :-
 		catch(
 			(	wire_body_serialization_options(Headers, Properties, Body, Options),
-				body_term_to_bytes(Body, Options, Bytes),
+				body_term_to_bytes(Body, Bytes, Options),
 				length(Bytes, Length)
 			),
 			_,
 			fail
 		).
-	body_length_if_known(_Headers, _Properties, Body, Length) :-
-		body_length_if_known(Body, Length).
 
 	file_body_bytes(Path, Offset, Length, Bytes) :-
 		open(Path, read, Stream, [type(binary)]),
@@ -2191,6 +2268,8 @@
 	bytes_to_sink(Sink, Bytes) :-
 		(	var(Sink) ->
 			instantiation_error
+		;	raw_byte_endpoint(Sink), \+ valid_byte_list(Bytes) ->
+			representation_error(byte)
 		;	Sink = file(File) ->
 			open(File, write, Stream, [type(binary)]),
 			write_bytes(Bytes, Stream),
@@ -2598,15 +2677,17 @@
 	recognized_property_functor(websocket_protocol).
 	recognized_property_functor(transfer_encoding).
 
-	validate_body_options(Options) :-
-		(	var(Options) ->
-			domain_error(http_body_options, Options)
-		;	valid_options_list(Options)
-		).
+	valid_option(Option) :-
+		ground(Option),
+		valid_body_option(Option).
 
-	valid_options_list([]).
-	valid_options_list([_Option| Options]) :-
-		valid_options_list(Options).
+	valid_body_option(boundary(Boundary)) :-
+		valid_multipart_boundary(Boundary).
+	valid_body_option(charset(Charset)) :-
+		valid_text(Charset),
+		catch(charset_object(Charset, _), _, fail).
+	valid_body_option(wire_bytes(WireBytes)) :-
+		valid_boolean(WireBytes).
 
 	validate_parameter_pairs(Parameters) :-
 		(	valid_parameter_pairs(Parameters) ->
@@ -2773,10 +2854,10 @@
 		atom_codes(Atom, Codes).
 
 	text_to_codes(Text, Codes) :-
-		(	atom(Text) ->
-			atom_codes(Text, Codes)
-		;	valid_character_list(Text) ->
+		(	valid_character_list(Text) ->
 			chars_to_codes(Text, Codes)
+		;	atom(Text) ->
+			atom_codes(Text, Codes)
 		;	Codes = Text
 		).
 
@@ -2996,39 +3077,58 @@
 		!.
 	parse_form_payload(Pairs, Pairs).
 
-	parse_www_form_codes(Codes, Pairs) :-
+	form_charset(Default, Charset, Options) :-
+		(	^^option(charset(Name), Options) ->
+			charset_object(Name, Charset)
+		;	Charset = Default
+		).
+
+	parse_www_form_codes(Representation, Charset, Source, Codes, Pairs) :-
 		split_codes(0'&, Codes, PairSegments),
-		pair_segments_pairs(PairSegments, Pairs).
+		pair_segments_pairs(PairSegments, Representation, Charset, Source, Pairs).
 
-	pair_segments_pairs([], []).
-	pair_segments_pairs([Segment| Segments], [Name-Value| Pairs]) :-
-		parse_pair_segment(Segment, Name, Value),
-		pair_segments_pairs(Segments, Pairs).
+	pair_segments_pairs([], _Representation, _Charset, _Source, []).
+	pair_segments_pairs([Segment| Segments], Representation, Charset, Source, [Name-Value| Pairs]) :-
+		parse_pair_segment(Segment, Representation, Charset, Source, Name, Value),
+		pair_segments_pairs(Segments, Representation, Charset, Source, Pairs).
 
-	parse_pair_segment(Segment, Name, Value) :-
+	parse_pair_segment(Segment, Representation, Charset, Source, Name, Value) :-
 		(	split_once(0'=, Segment, NameCodes0, ValueCodes0) ->
 			true
 		;	NameCodes0 = Segment,
 			ValueCodes0 = []
 		),
-		www_form_decode_codes(NameCodes0, NameCodes),
-		www_form_decode_codes(ValueCodes0, ValueCodes),
+		www_form_decode_codes(NameCodes0, Source, NameBytes),
+		www_form_decode_codes(ValueCodes0, Source, ValueBytes),
+		form_component_codes(Charset, NameBytes, NameCodes),
+		form_component_codes(Charset, ValueBytes, ValueCodes),
 		atom_codes(Name, NameCodes),
-		atom_codes(Value, ValueCodes).
+		string(Representation)::string_codes(Value, ValueCodes).
 
-	generate_www_form_codes([], []).
-	generate_www_form_codes([Name-Value| Pairs], Codes) :-
-		www_form_encode_text(Name, NameCodes),
-		www_form_encode_text(Value, ValueCodes),
+	form_component_codes(utf_8_or_octets, Bytes, Codes) :-
+		!,
+		% Preserve historical octet values for unlabeled components with invalid UTF-8.
+		(	utf_8::bytes_to_codes(Bytes, UnicodeCodes) ->
+			Codes = UnicodeCodes
+		;	Codes = Bytes
+		).
+	form_component_codes(Charset, Bytes, Codes) :-
+		Charset::bytes_to_codes(Bytes, Codes).
+
+	generate_www_form_codes([], _Charset, []).
+	generate_www_form_codes([Name-Value| Pairs], Charset, Codes) :-
+		www_form_encode_text(Name, Charset, NameCodes),
+		www_form_encode_text(Value, Charset, ValueCodes),
 		(	Pairs == [] ->
 			append([NameCodes, [0'=], ValueCodes], Codes)
-		;	generate_www_form_codes(Pairs, RestCodes),
+		;	generate_www_form_codes(Pairs, Charset, RestCodes),
 			append([NameCodes, [0'=| ValueCodes], [0'&| RestCodes]], Codes)
 		).
 
-	www_form_encode_text(Text, Codes) :-
+	www_form_encode_text(Text, Charset, Codes) :-
 		text_to_codes(Text, RawCodes),
-		www_form_encode_codes(RawCodes, Codes).
+		encode_charset_bytes(Charset, RawCodes, Bytes),
+		www_form_encode_codes(Bytes, Codes).
 
 	www_form_encode_codes([], []).
 	www_form_encode_codes([0' | RawCodes], [0'+| Codes]) :-
@@ -3042,18 +3142,21 @@
 		hex_pair(Code, High, Low),
 		www_form_encode_codes(RawCodes, Codes).
 
-	www_form_decode_codes([], []).
-	www_form_decode_codes([0'+| Codes], [0' | DecodedCodes]) :-
+	www_form_decode_codes([], _Source, []).
+	www_form_decode_codes([0'+| Codes], Source, [0' | DecodedCodes]) :-
 		!,
-		www_form_decode_codes(Codes, DecodedCodes).
-	www_form_decode_codes([0'%, High, Low| Codes], [Code| DecodedCodes]) :-
+		www_form_decode_codes(Codes, Source, DecodedCodes).
+	www_form_decode_codes([0'%, High, Low| Codes], Source, [Code| DecodedCodes]) :-
 		!,
 		hex_value(High, HighValue),
 		hex_value(Low, LowValue),
 		Code is HighValue * 16 + LowValue,
-		www_form_decode_codes(Codes, DecodedCodes).
-	www_form_decode_codes([Code| Codes], [Code| DecodedCodes]) :-
-		www_form_decode_codes(Codes, DecodedCodes).
+		www_form_decode_codes(Codes, Source, DecodedCodes).
+	www_form_decode_codes([0'%| _], form, _) :-
+		!,
+		fail.
+	www_form_decode_codes([Code| Codes], Source, [Code| DecodedCodes]) :-
+		www_form_decode_codes(Codes, Source, DecodedCodes).
 
 	www_form_safe_code(Code) :-
 		lowercase_alpha(Code).
@@ -3502,5 +3605,18 @@
 	codes_to_chars([Code| Codes], [Char| Chars]) :-
 		char_code(Char, Code),
 		codes_to_chars(Codes, Chars).
+
+:- end_object.
+
+
+:- object(http_core,
+	extends(http_core(atom))).
+
+	:- info([
+		version is 2:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'HTTP message and body predicates using atoms for decoded text.'
+	]).
 
 :- end_object.

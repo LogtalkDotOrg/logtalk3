@@ -68,18 +68,18 @@
 :- end_object.
 
 
-:- object(http_websocket_service(_HTTPTransport_, _Role_, _TextRepresentation_),
-	extends(http_websocket_session(_Role_, _TextRepresentation_))).
+:- object(http_websocket_service(_HTTPTransport_, _Role_, _Representation_),
+	extends(http_websocket_session(_Role_, _Representation_))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-09-24,
+		date is 2026-12-15,
 		comment is 'Callback-driven WebSocket session loops over upgraded WebSocket connections provided by a selected ``http_transport_protocol`` implementation, including automatic close-handshake orchestration, optional auto-pong, keepalive, and idle-timeout policies.',
 		parameters is [
 			'HTTPTransport' - 'The object implementing ``http_transport_protocol``.',
 			'Role' - 'Peer role for masking policy. Possible values are ``client`` and ``server``.',
-			'TextRepresentation' - 'Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.'
+			'Representation' - 'Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.'
 		],
 		remarks is [
 			'Option precedence' - 'When the same loop option is given multiple times, the first occurrence is used.',
@@ -147,7 +147,7 @@
 			'Option ``auto_pong(on)``' - 'Automatically writes pong replies while still forwarding ping messages to the handler.',
 			'Option ``auto_pong(off)``' - 'Disables automatic pong replies. This is the default.',
 			'Option ``keepalive_interval(Seconds)``' - 'When no inbound message is received for the given positive number of seconds, writes an empty ping message and continues the loop. This option requires backend thread support.',
-			'Option ``idle_timeout(Seconds)``' - 'When no inbound message is received for the given positive number of seconds, writes ``message(close, status(1001, idle_timeout))`` and waits up to one additional idle-timeout interval for the peer to complete the close handshake before stopping. This option requires backend thread support.',
+			'Option ``idle_timeout(Seconds)``' - 'When no inbound message is received for the given positive number of seconds, writes a close message with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation. Waits up to one additional idle-timeout interval for the peer to complete the close handshake before stopping. This option requires backend thread support.',
 			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.'
 		]
 	]).
@@ -226,6 +226,7 @@
 
 	run_session_connection(Connection, HandlerDescriptor, State0, State, Options) :-
 		^^validate_role,
+		^^validate_text_representation,
 		validate_handler_descriptor(HandlerDescriptor, HandlerMode, PollInterval),
 		parse_loop_options(Options, AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength),
 		validate_initial_loop_state(State0),
@@ -511,7 +512,8 @@
 		handle_idle_timeout_state(Close, Output, Context, Now, State0, State, Timers, Outcome).
 
 	handle_idle_timeout_state(open, Output, Context, Now, State0, State, timers(none, IdleDeadline), Outcome) :-
-		^^write_message(Output, State0, State1, message(close, status(1001, idle_timeout))),
+		^^atom_text(idle_timeout, Reason),
+		^^write_message(Output, State0, State1, message(close, status(1001, Reason))),
 		State = State1,
 		(	^^close_handshake_completed(State1) ->
 			IdleDeadline = none,
@@ -659,7 +661,7 @@
 
 	flush_pending_handler_messages(replies(_Handler), _Output, State, State).
 	flush_pending_handler_messages(registry(Registry, Session, _Handler), Output, State0, State) :-
-		http_websocket_service_registry::take_pending(Registry, Session, Messages),
+		http_websocket_service_registry(_Representation_)::take_pending(Registry, Session, Messages),
 		write_reply_messages(Output, State0, Messages, State).
 
 	% handler actions
@@ -737,9 +739,9 @@
 		apply_registry_actions(registry(Registry, Session, Handler), Actions).
 
 	apply_registry_action(broadcast(Message), Registry, _Session) :-
-		http_websocket_service_registry::broadcast(Registry, Message).
+		http_websocket_service_registry(_Representation_)::broadcast(Registry, Message).
 	apply_registry_action(broadcast_others(Message), Registry, Session) :-
-		http_websocket_service_registry::broadcast_except(Registry, Session, Message).
+		http_websocket_service_registry(_Representation_)::broadcast_except(Registry, Session, Message).
 
 	write_reply_messages(_Output, State, [], State) :-
 		!.

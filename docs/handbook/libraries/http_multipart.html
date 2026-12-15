@@ -491,6 +491,11 @@ wire support already implemented in <code class="docutils literal notranslate"><
 normalized multipart body and part terms, adds form-data field and file
 helpers, and delegates raw parsing and generation to the existing
 <code class="docutils literal notranslate"><span class="pre">http_core</span></code> predicates.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">http_multipart(Representation)</span></code> to select <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">codes</span></code> for decoded text bodies and extracted form field values. The
+<code class="docutils literal notranslate"><span class="pre">chars</span></code> and <code class="docutils literal notranslate"><span class="pre">codes</span></code> representations use bare lists. The plain
+<code class="docutils literal notranslate"><span class="pre">http_multipart</span></code> object uses the atom specialization. Field names and
+filenames keep their existing representations.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the

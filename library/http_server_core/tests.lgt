@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-08-07,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_server_core" library.'
 	]).
 
@@ -36,7 +36,7 @@
 		append/3, reverse/2
 	]).
 
-	cover(http_server_core).
+	cover(http_server_core(_)).
 
 	cleanup :-
 		^^clean_file('test_http_server_core_request.tmp'),
@@ -157,6 +157,33 @@
 		http_server_core::write_response(Output, Response),
 		close(Output),
 		read_file_atom('test_http_server_core_file_response.tmp', WrittenAtom).
+
+	test(http_server_core_file_response_rejects_non_byte_status_before_writing, deterministic(WrittenAtom == ''), [condition(current_logtalk_flag(unicode, full))]) :-
+		write_file_atom('test_http_server_core_file_body.tmp', 'abcde'),
+		^^file_path('test_http_server_core_file_body.tmp', BodyFile),
+		^^file_path('test_http_server_core_file_response.tmp', OutputFile),
+		atom_codes(Reason, [0x20AC]),
+		Response = response(http(1, 1), status(200, Reason), [], content('application/octet-stream', file(BodyFile, 0, 5)), []),
+		setup_call_cleanup(
+			open(OutputFile, write, Output, [type(binary)]),
+			catch(http_server_core::write_response(Output, Response), error(representation_error(byte), _), Rejected = true),
+			close(Output)
+		),
+		Rejected == true,
+		read_file_atom('test_http_server_core_file_response.tmp', WrittenAtom).
+
+	test(http_server_core_sse_response_rejects_non_byte_header_before_writing, deterministic(WrittenAtom == ''), [condition(current_logtalk_flag(unicode, full))]) :-
+		^^file_path('test_http_server_core_response.tmp', OutputFile),
+		atom_codes(Value, [0x20AC]),
+		Headers = [content_type-media_type('text/event-stream', []), x_note-Value],
+		Response = response(http(1, 1), status(200, 'OK'), Headers, empty, []),
+		setup_call_cleanup(
+			open(OutputFile, write, Output, [type(binary)]),
+			catch(http_server_core(atom) << write_sse_response(Output, Response), error(representation_error(byte), _), Rejected = true),
+			close(Output)
+		),
+		Rejected == true,
+		read_file_atom('test_http_server_core_response.tmp', WrittenAtom).
 
 	test(http_server_core_dispatch_3_01, deterministic) :-
 		Request = request(get, origin('/dispatch'), http(1, 1), [host-host('example.com')], empty, []),

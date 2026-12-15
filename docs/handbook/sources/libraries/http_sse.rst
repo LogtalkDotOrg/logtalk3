@@ -29,6 +29,13 @@ This library can be used with backend Prolog systems that support
 unbound integer arithmetic and the ``sockets`` library: ECLiPSe, SICStus
 Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.
 
+Use ``http_sse(Representation)`` to send and receive event data as atoms
+(``atom``), lists of characters (``chars``), or lists of character codes
+(``codes``). Use the same representation for outbound comments. The
+plain ``http_sse`` object selects ``atom``. Use the same representation
+for all operations on an open handle. Event types and IDs are atoms.
+Receiving an event discards any comment lines it reads.
+
 API documentation
 -----------------
 

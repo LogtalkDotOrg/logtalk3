@@ -28,6 +28,13 @@ body and part terms, adds form-data field and file helpers, and delegates raw
 parsing and generation to the existing `http_core` predicates.
 
 
+Use `http_multipart(Representation)` to select `atom`, `chars`, or `codes`
+for decoded text bodies and extracted form field values. The `chars` and
+`codes` representations use bare lists. The plain `http_multipart` object
+uses the atom specialization. Field names and filenames keep their existing
+representations.
+
+
 API documentation
 -----------------
 

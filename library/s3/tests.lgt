@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "s3" library.'
 	]).
 
@@ -310,7 +310,7 @@
 			threaded_once(serve_once(Listener), Tag),
 			request_options(Port, Options),
 			s3_client::get_object(photos, 'report.txt', File, Properties, Options),
-			http_core::parse_body(file(File), 'application/octet-stream', [], content('application/octet-stream', binary(Bytes))),
+			http_core::parse_body(file(File), 'application/octet-stream', content('application/octet-stream', binary(Bytes)), []),
 			threaded_exit(serve_once(Listener), Tag),
 			http_process_transport::close_listener(Listener).
 
@@ -429,7 +429,7 @@
 			s3_session(http_process_transport)::open(Session, Options),
 			s3_session(http_process_transport)::get_object(Session, photos, 'report.txt', File, Properties, []),
 			s3_session(http_process_transport)::close(Session),
-			http_core::parse_body(file(File), 'application/octet-stream', [], content('application/octet-stream', binary(Bytes))),
+			http_core::parse_body(file(File), 'application/octet-stream', content('application/octet-stream', binary(Bytes)), []),
 			threaded_exit(serve_once(Listener), Tag),
 			http_process_transport::close_listener(Listener).
 

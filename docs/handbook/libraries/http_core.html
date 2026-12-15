@@ -489,6 +489,13 @@ It currently covers normalized request and response terms, shared
 protocols, wire parsing and generation for the message start-lines,
 headers, and bodies, plus semantic normalization for a core set of
 frequently used headers.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">http_core(Representation)</span></code> to select <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">codes</span></code> for parsed <code class="docutils literal notranslate"><span class="pre">text(Text)</span></code> bodies and URL-encoded form values,
+including bodies in nested multipart parts. The plain <code class="docutils literal notranslate"><span class="pre">http_core</span></code>
+object selects <code class="docutils literal notranslate"><span class="pre">atom</span></code>. The <code class="docutils literal notranslate"><span class="pre">chars</span></code> and <code class="docutils literal notranslate"><span class="pre">codes</span></code> representations use
+bare lists. Form names, query parameters in the request target, headers,
+and structured JSON retain their existing representations. Constructors
+and generators accept all supported text representations.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the
@@ -612,6 +619,11 @@ wire.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">content(MediaType,</span> <span class="pre">form(Pairs))</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">content(MediaType,</span> <span class="pre">multipart(Parts))</span></code></p></li>
 </ul>
+<p>When a URL-encoded form body has no declared charset, the parser tries
+UTF-8 for each field name and value after percent-decoding. If UTF-8
+decoding fails for a name or value, the parser uses its octets directly
+as character codes. Malformed text in a supported declared charset
+raises <code class="docutils literal notranslate"><span class="pre">syntax_error(http_form_text)</span></code>.</p>
 <p>Multipart parts use recursive normalized terms:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>part(<span class="nv">Headers</span>, <span class="nv">Body</span>, <span class="nv">Properties</span>)
 </pre></div>

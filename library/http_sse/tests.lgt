@@ -23,22 +23,66 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-07-29,
+		date is 2026-12-15,
 		comment is 'Backend-independent unit tests for the "http_sse" library.'
 	]).
 
 	cover(http_sse).
+	cover(http_sse(_)).
 
 	cleanup :-
 		^^clean_file('test_http_sse_wire.tmp').
 
+	test(http_sse_public_default_options, deterministic(Defaults == [
+		transport(default), max_field_length(none), last_event_id(none), retry(none),
+		flush(on), reconnect(on), max_reconnect_attempts(infinite)
+	])) :-
+		http_sse::default_options(Defaults).
+
+	test(http_sse_write_option_uses_first_occurrence, deterministic(Flush == off)) :-
+		http_sse(atom) << parse_write_options(Flush, [flush(off), flush(on)]).
+
+	test(http_sse_public_valid_options, deterministic) :-
+		http_sse(codes)::check_options([transport(default), max_field_length(32), flush(on), query([name-value])]).
+
+	test(http_sse_open_rejects_partial_option_list, error(instantiation_error)) :-
+		http_sse::open('http://127.0.0.1/events', _, [transport(default)| _]).
+
+	test(http_sse_open_rejects_noncompound_option, error(type_error(compound, retry))) :-
+		http_sse::open('http://127.0.0.1/events', _, [retry]).
+
+	test(http_sse_open_rejects_nonground_option, error(domain_error(option, max_field_length(_)))) :-
+		http_sse::open('http://127.0.0.1/events', _, [max_field_length(_)]).
+
+	test(http_sse_accept_rejects_invalid_forwarded_option, error(domain_error(option, headers(invalid)))) :-
+		http_sse::accept(unused_listener, _, _, [headers(invalid)]).
+
+	test(http_sse_send_rejects_inapplicable_option, error(domain_error(option, retry(0)))) :-
+		http_sse::send(_, comment(heartbeat), [retry(0)]).
+
 	test(http_sse_write_event_3_01, deterministic(Atom == 'id: id1\nevent: greeting\ndata: line1\ndata: line2\n\n')) :-
 		write_sse_record_atom(event(greeting, 'line1\nline2', id1), Atom).
 
+	test(http_sse_write_event_with_mixed_line_endings, deterministic(Atom == 'data: A\ndata: B\ndata: C\ndata: D\ndata: \n\n')) :-
+		write_sse_record_atom(data('A\rB\r\nC\nD\r'), Atom).
+
 	test(http_sse_write_comment_3_01, deterministic(Atom == ': heartbeat\n\n')) :-
 		write_sse_record_atom(comment(heartbeat), Atom).
+
+	test(http_sse_write_comment_with_lone_cr, deterministic(Atom == ': A\n: B\n\n')) :-
+		write_sse_record_atom(comment('A\rB'), Atom).
+
+	test(http_sse_write_comment_text_representations, deterministic) :-
+		atom_codes(': A\n: B\n\n', ExpectedBytes),
+		http_sse(chars) << encode_outbound_event(comment(['A', '\r', 'B']), _, CharBytes),
+		http_sse(codes) << encode_outbound_event(comment([0'A, 0'\r, 0'B]), _, CodeBytes),
+		CharBytes == ExpectedBytes,
+		CodeBytes == ExpectedBytes.
+
+	test(http_sse_write_comment_rejects_wrong_representation, error(domain_error(http_sse_event, comment(heartbeat)))) :-
+		http_sse(codes) << encode_outbound_event(comment(heartbeat), _, _).
 
 	test(http_sse_write_retry_3_01, deterministic(Atom == 'retry: 4000\n\n')) :-
 		write_sse_record_atom(retry(4000), Atom).
@@ -52,23 +96,59 @@
 	test(http_sse_read_record_7_03, error(domain_error(http_sse_field_length, 4))) :-
 		read_sse_record_atom('data: hello\n\n', none, none, 4, _LastEventId, _Retry, _Event).
 
-	write_sse_record_atom(Message, Atom) :-
+	test(http_sse_read_record_rejects_malformed_utf8_comment, error(syntax_error(http_sse_utf8)), [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		atom_codes(Record, [0':, 32, 0xE9, 0'\n, 0'\n]),
+		read_sse_record_atom(Record, none, none, none, _LastEventId, _Retry, _Event).
+
+	test(http_sse_data_representations, deterministic) :-
+		DataCodes = [0'A, 0'\n, 0'\n, 0'B, 0'\n],
+		atom_codes(Atom, DataCodes),
+		atom_chars(Atom, DataChars),
+		http_sse(chars) << encode_outbound_event(event(update, DataChars, id42), _, Bytes),
 		^^file_path('test_http_sse_wire.tmp', File),
-		open(File, write, Output, [type(binary)]),
-		catch(
-			http_sse << write_sse_record(Output, Message, on),
-			Error,
-			( close(Output), throw(Error) )
+		setup_call_cleanup(
+			open(File, write, Output, [type(binary)]),
+			write_bytes(Bytes, Output),
+			close(Output)
 		),
-		close(Output),
-		read_file_atom(File, Atom).
+		setup_call_cleanup(
+			open(File, read, Input, [type(binary)]),
+			http_sse(codes) << read_sse_record(Input, none, read_state(none, none, false), read_state(LastEventId, _, _), Event),
+			close(Input)
+		),
+		Event == event(update, DataCodes, id42),
+		LastEventId == id42.
+
+	test(http_sse_rejects_surrogate_data, error(domain_error(http_sse_event, event(update, [0xD800], id1))), [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		http_sse(codes) << encode_outbound_event(event(update, [0xD800], id1), _, _).
+
+	test(http_sse_read_records_with_mixed_line_endings, deterministic) :-
+		^^file_path('test_http_sse_wire.tmp', File),
+		write_file_atom(File, 'id: id1\rdata: A\rdata: B\r\rdata: C\r\n\r\ndata: D\n\n'),
+		setup_call_cleanup(
+			open(File, read, Input, [type(binary)]),
+			(	http_sse(atom) << read_sse_record(Input, none, read_state(none, none, false), State1, Event1),
+				http_sse(atom) << read_sse_record(Input, none, State1, State2, Event2),
+				http_sse(atom) << read_sse_record(Input, none, State2, _, Event3)
+			),
+			close(Input)
+		),
+		State1 == read_state(id1, none, true),
+		State2 == read_state(id1, none, true),
+		Event1 == event(message, 'A\nB', id1),
+		Event2 == event(message, 'C', id1),
+		Event3 == event(message, 'D', id1).
+
+	write_sse_record_atom(Message, Atom) :-
+		http_sse(atom) << encode_outbound_event(Message, _, Bytes),
+		atom_codes(Atom, Bytes).
 
 	read_sse_record_atom(Atom, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Event) :-
 		^^file_path('test_http_sse_wire.tmp', File),
 		write_file_atom(File, Atom),
 		open(File, read, Input, [type(binary)]),
 		catch(
-			http_sse << read_sse_record(Input, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Event),
+			http_sse(atom) << read_sse_record(Input, MaxFieldLength, read_state(LastEventId0, Retry0, false), read_state(LastEventId, Retry, _), Event),
 			Error,
 			( close(Input), throw(Error) )
 		),
@@ -80,26 +160,10 @@
 		write_bytes(Bytes, Output),
 		close(Output).
 
-	read_file_atom(File, Atom) :-
-		open(File, read, Input, [type(binary)]),
-		read_bytes(Input, Bytes),
-		close(Input),
-		atom_codes(Atom, Bytes).
-
 	write_bytes([], _Output).
 	write_bytes([Byte| Bytes], Output) :-
 		put_byte(Output, Byte),
 		write_bytes(Bytes, Output).
-
-	read_bytes(Input, Bytes) :-
-		get_byte(Input, Byte),
-		read_bytes(Byte, Input, Bytes).
-
-	read_bytes(-1, _Input, []) :-
-		!.
-	read_bytes(Byte, Input, [Byte| Bytes]) :-
-		get_byte(Input, NextByte),
-		read_bytes(NextByte, Input, Bytes).
 
 :- end_object.
 
@@ -108,9 +172,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-29,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_sse" library.'
 	]).
 
@@ -123,7 +187,7 @@
 	]).
 
 	:- uses(user, [
-		atomic_list_concat/2
+		atomic_list_concat/2, setup_call_cleanup/3
 	]).
 
 	condition((current_object(_HTTPTransport_), current_logtalk_flag(threads, supported))).
@@ -157,6 +221,77 @@
 			Event2 == event(message, 'line1\nline2', id1),
 			Event3 == event(message, bye, id1),
 			Retry == 4000.
+
+		test(http_sse_rejects_surrogate_without_partial_event, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
+			setup_call_cleanup(
+				open_listener('127.0.0.1', Port, Listener, []),
+				(	threaded_once(server_rejects_invalid_event(Listener), Tag),
+					sse_url(Port, URL),
+					setup_call_cleanup(
+						http_sse(codes)::open(URL, SSE, [transport(_HTTPTransport_)]),
+						http_sse(codes)::receive(SSE, Event),
+						catch(http_sse(codes)::close(SSE), _, true)
+					),
+					threaded_exit(server_rejects_invalid_event(Listener), Tag)
+				),
+				catch(close_listener(Listener), _, true)
+			),
+			Event == event(message, [0x1F600], none).
+
+		test(http_sse_send_comment_uses_selected_representation, deterministic) :-
+			setup_call_cleanup(
+				open_listener('127.0.0.1', Port, Listener, []),
+				(	threaded_once(server_comment_and_data(Listener), Tag),
+					sse_url(Port, URL),
+					setup_call_cleanup(
+						http_sse(codes)::open(URL, SSE, [transport(_HTTPTransport_)]),
+						http_sse(codes)::receive(SSE, Event),
+						catch(http_sse(codes)::close(SSE), _, true)
+					),
+					threaded_exit(server_comment_and_data(Listener), Tag)
+				),
+				catch(close_listener(Listener), _, true)
+			),
+			Event == event(message, [0'B], none).
+
+		test(http_sse_receive_closes_handle_on_malformed_utf8, deterministic, [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+			Bytes = [0'd, 0'a, 0't, 0'a, 0':, 32, 0xE9, 0'\n, 0'\n],
+			setup_call_cleanup(
+				open_listener('127.0.0.1', Port, Listener, []),
+				(	threaded_once(server_raw_event_stream(Listener, Bytes), Tag),
+					sse_url(Port, URL),
+					setup_call_cleanup(
+						http_sse(codes)::open(URL, SSE, [transport(_HTTPTransport_)]),
+						(	catch(http_sse(codes)::receive(SSE, _), error(syntax_error(http_sse_utf8), _), Rejected = true),
+							catch(http_sse(codes)::property(SSE, role(_)), error(existence_error(http_sse_handle, SSE), _), Closed = true)
+						),
+						catch(http_sse(codes)::close(SSE), _, true)
+					),
+					threaded_exit(server_raw_event_stream(Listener, Bytes), Tag)
+				),
+				catch(close_listener(Listener), _, true)
+			),
+			Rejected == true,
+			Closed == true.
+
+		test(http_sse_receives_cr_and_crlf_across_events, deterministic) :-
+			setup_call_cleanup(
+				open_listener('127.0.0.1', Port, Listener, []),
+				(	threaded_once(server_mixed_line_endings(Listener), Tag),
+					sse_url(Port, URL),
+					setup_call_cleanup(
+						http_sse::open(URL, SSE, [transport(_HTTPTransport_)]),
+						(	http_sse::receive(SSE, First),
+							http_sse::receive(SSE, Second)
+						),
+						catch(http_sse::close(SSE), _, true)
+					),
+					threaded_exit(server_mixed_line_endings(Listener), Tag)
+				),
+				catch(close_listener(Listener), _, true)
+			),
+			First == event(message, 'A\nB', first),
+			Second == event(message, 'C', first).
 
 		test(http_sse_accept_retry_4_01, deterministic) :-
 			open_listener('127.0.0.1', Port, Listener, []),
@@ -259,6 +394,40 @@
 			sse_open_session_handler::last_event(event(message, hello, id1)).
 
 		% auxiliary predicates
+
+		server_mixed_line_endings(Listener) :-
+			atom_codes('id: first\rdata: A\rdata: B\r\rdata: C\r\n\r\n', Bytes),
+			server_raw_event_stream(Listener, Bytes).
+
+		server_raw_event_stream(Listener, Bytes) :-
+			setup_call_cleanup(
+				http_sse::accept(Listener, SSE, _, [transport(_HTTPTransport_)]),
+				(	http_sse::property(SSE, connection(Connection)),
+					_HTTPTransport_::connection_streams(Connection, _, Output),
+					http_sse(atom) << write_sse_record(Output, Bytes, on)
+				),
+				catch(http_sse::close(SSE), _, true)
+			).
+
+		server_rejects_invalid_event(Listener) :-
+			setup_call_cleanup(
+				http_sse(codes)::accept(Listener, SSE, _, [transport(_HTTPTransport_)]),
+				(	Invalid = event(update, [0xD800], unwanted),
+					catch(http_sse(codes)::send(SSE, Invalid), error(domain_error(http_sse_event, Invalid), _), Rejected = true),
+					Rejected == true,
+					http_sse(codes)::send_data(SSE, [0x1F600])
+				),
+				catch(http_sse(codes)::close(SSE), _, true)
+			).
+
+		server_comment_and_data(Listener) :-
+			setup_call_cleanup(
+				http_sse(chars)::accept(Listener, SSE, _, [transport(_HTTPTransport_)]),
+				(	http_sse(chars)::send_comment(SSE, ['A']),
+					http_sse(chars)::send_data(SSE, ['B'])
+				),
+				catch(http_sse(chars)::close(SSE), _, true)
+			).
 
 		server_direct_exchange(Listener, session(Response)) :-
 			http_sse::accept(Listener, SSE, _ClientInfo, [transport(_HTTPTransport_)]),

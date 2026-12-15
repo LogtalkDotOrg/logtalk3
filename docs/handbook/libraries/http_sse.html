@@ -504,6 +504,12 @@ implementation.</p>
 <p>This library can be used with backend Prolog systems that support
 unbound integer arithmetic and the <code class="docutils literal notranslate"><span class="pre">sockets</span></code> library: ECLiPSe, SICStus
 Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">http_sse(Representation)</span></code> to send and receive event data as atoms
+(<code class="docutils literal notranslate"><span class="pre">atom</span></code>), lists of characters (<code class="docutils literal notranslate"><span class="pre">chars</span></code>), or lists of character codes
+(<code class="docutils literal notranslate"><span class="pre">codes</span></code>). Use the same representation for outbound comments. The
+plain <code class="docutils literal notranslate"><span class="pre">http_sse</span></code> object selects <code class="docutils literal notranslate"><span class="pre">atom</span></code>. Use the same representation
+for all operations on an open handle. Event types and IDs are atoms.
+Receiving an event discards any comment lines it reads.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the

@@ -19,14 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_client_core,
+:- object(http_client_core(_Representation_),
 	imports(http_message_helpers)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-07-28,
+		date is 2026-12-15,
 		comment is 'Portable stream-based HTTP client core predicates.',
+		parameters is [
+			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		],
 		remarks is [
 			'Binary streams' - 'All stream predicates expect binary input and output streams.',
 			'Per-message primitives' - 'The ``write_request/2``, ``read_response/2``, and ``exchange/4`` predicates process a single HTTP exchange.',
@@ -105,13 +108,13 @@
 	]).
 
 	write_request(Output, Request) :-
-		http_core::generate_request(bytes(Bytes), Request),
+		http_core(_Representation_)::generate_request(bytes(Bytes), Request),
 		write_bytes(Bytes, Output),
 		flush_output(Output).
 
 	read_response(Input, Response) :-
 		read_response_bytes(Input, Bytes, BodyFraming),
-		(	http_core::parse_response(bytes(Bytes), Response0) ->
+		(	http_core(_Representation_)::parse_response(bytes(Bytes), Response0) ->
 			attach_body_framing_property(BodyFraming, Response0, Response)
 		;	domain_error(http_response_stream, malformed_response(Bytes))
 		).
@@ -344,5 +347,18 @@
 	write_bytes([Byte| Bytes], Output) :-
 		put_byte(Output, Byte),
 		write_bytes(Bytes, Output).
+
+:- end_object.
+
+
+:- object(http_client_core,
+	extends(http_client_core(atom))).
+
+	:- info([
+		version is 1:2:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Stream-based HTTP client predicates using atoms for decoded body text.'
+	]).
 
 :- end_object.

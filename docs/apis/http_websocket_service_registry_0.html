@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="http_websocket_client_session" href="http_websocket_client_session_0.html" />
+    <link rel="next" title="http_websocket_service_registry(Representation)" href="http_websocket_service_registry_1.html" />
     <link rel="prev" title="http_websocket_service_loop_options" href="http_websocket_service_loop_options_0.html" />
    
 </head>
@@ -219,13 +219,16 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-websocket-messages"><span class="xref std std-ref">http_websocket_messages</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#http-websocket-service"><span class="xref std std-ref">http_websocket_service</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_0.html">http_websocket_client_service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_1.html">http_websocket_client_service(HTTPTransport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_1.html">http_websocket_client_service(Transport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_2.html">http_websocket_client_service(HTTPTransport,Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_0.html">http_websocket_server_service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_1.html">http_websocket_server_service(HTTPTransport)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_service_3.html">http_websocket_service(HTTPTransport,Role,TextRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_1.html">http_websocket_server_service(Transport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_2.html">http_websocket_server_service(HTTPTransport,Representation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_service_3.html">http_websocket_service(HTTPTransport,Role,Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_service_handler_protocol_0.html">http_websocket_service_handler_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_service_loop_options_0.html">http_websocket_service_loop_options</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">http_websocket_service_registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_service_registry_1.html">http_websocket_service_registry(Representation)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-websocket-session"><span class="xref std std-ref">http_websocket_session</span></a></li>
@@ -513,7 +516,7 @@
   <p class="right" id="http-websocket-service-registry-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="http-websocket-service-registry">
 <h1><code class="docutils literal notranslate"><span class="pre">http_websocket_service_registry</span></code><a class="headerlink" href="#http-websocket-service-registry" title="Link to this heading"></a></h1>
-<p>Session registry predicates for active WebSocket sessions and queued broadcast delivery.</p>
+<p>WebSocket session registry using atom text.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -522,8 +525,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-06-26</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-15</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -532,10 +535,9 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Uses:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><a class="reference internal" href="http_websocket_messages_0.html#http-websocket-messages-0"><span class="std std-ref">http_websocket_messages</span></a></div>
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1"><span class="std std-ref">http_websocket_service_registry(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -547,510 +549,29 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line">(none)</div>
+<div class="line"> <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-broadcast-2"><span class="std std-ref">broadcast/2</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-broadcast-except-3"><span class="std std-ref">broadcast_except/3</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-close-1"><span class="std std-ref">close/1</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-open-1"><span class="std std-ref">open/1</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-register-2"><span class="std std-ref">register/2</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-send-3"><span class="std std-ref">send/3</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-session-2"><span class="std std-ref">session/2</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-session-count-2"><span class="std std-ref">session_count/2</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-sessions-2"><span class="std std-ref">sessions/2</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-take-pending-3"><span class="std std-ref">take_pending/3</span></a>  <a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1-unregister-2"><span class="std std-ref">unregister/2</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
 <ul class="simple">
-<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p>
-<ul>
-<li><p><a class="reference internal" href="#open-1" id="id2"><code class="docutils literal notranslate"><span class="pre">open/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#close-1" id="id3"><code class="docutils literal notranslate"><span class="pre">close/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#register-2" id="id4"><code class="docutils literal notranslate"><span class="pre">register/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#unregister-2" id="id5"><code class="docutils literal notranslate"><span class="pre">unregister/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#session-2" id="id6"><code class="docutils literal notranslate"><span class="pre">session/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#sessions-2" id="id7"><code class="docutils literal notranslate"><span class="pre">sessions/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#session-count-2" id="id8"><code class="docutils literal notranslate"><span class="pre">session_count/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#send-3" id="id9"><code class="docutils literal notranslate"><span class="pre">send/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#broadcast-2" id="id10"><code class="docutils literal notranslate"><span class="pre">broadcast/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#broadcast-except-3" id="id11"><code class="docutils literal notranslate"><span class="pre">broadcast_except/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#take-pending-3" id="id12"><code class="docutils literal notranslate"><span class="pre">take_pending/3</span></code></a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id13">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id14">Private predicates</a></p>
-<ul>
-<li><p><a class="reference internal" href="#registry-seed-1" id="id15"><code class="docutils literal notranslate"><span class="pre">registry_seed_/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#registry-state-2" id="id16"><code class="docutils literal notranslate"><span class="pre">registry_state_/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#registry-session-3" id="id17"><code class="docutils literal notranslate"><span class="pre">registry_session_/3</span></code></a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#operators" id="id18">Operators</a></p></li>
+<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id4">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
-<section id="open-1">
-<span id="http-websocket-service-registry-0-open-1"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open/1</span></code></a><a class="headerlink" href="#open-1" title="Link to this heading"></a></h3>
-<p>Opens a new empty WebSocket session registry.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">open(Registry)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">open(-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
-<section id="close-1">
-<span id="http-websocket-service-registry-0-close-1"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">close/1</span></code></a><a class="headerlink" href="#close-1" title="Link to this heading"></a></h3>
-<p>Closes a session registry and removes all registered sessions and queued messages.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">close(Registry)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">close(+compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is neither a variable nor an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> refers to a closed WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry,session_registry(RegistryId))</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="register-2">
-<span id="http-websocket-service-registry-0-register-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">register/2</span></code></a><a class="headerlink" href="#register-2" title="Link to this heading"></a></h3>
-<p>Registers a new active session in the given registry and returns its session identifier.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">register(Registry,Session)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">register(+compound,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is neither a variable nor an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> refers to a closed WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry,session_registry(RegistryId))</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="unregister-2">
-<span id="http-websocket-service-registry-0-unregister-2"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">unregister/2</span></code></a><a class="headerlink" href="#unregister-2" title="Link to this heading"></a></h3>
-<p>Removes a session from the given registry together with any queued outbound messages.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">unregister(Registry,Session)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">unregister(+compound,+compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is neither a variable nor an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> refers to a closed WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry,session_registry(RegistryId))</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is a variable or is not a session for <code class="docutils literal notranslate"><span class="pre">Registry</span></code>:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is not a valid WebSocket service registry session handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry_session,Session)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is not registered in <code class="docutils literal notranslate"><span class="pre">Registry</span></code>:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry_session,websocket_session(RegistryId,SessionId))</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="session-2">
-<span id="http-websocket-service-registry-0-session-2"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">session/2</span></code></a><a class="headerlink" href="#session-2" title="Link to this heading"></a></h3>
-<p>Enumerates active session identifiers registered in the given registry.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">session(Registry,Session)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">session(+compound,?compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="sessions-2">
-<span id="http-websocket-service-registry-0-sessions-2"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">sessions/2</span></code></a><a class="headerlink" href="#sessions-2" title="Link to this heading"></a></h3>
-<p>Returns the list of active session identifiers registered in the given registry.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">sessions(Registry,Sessions)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">sessions(+compound,-list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is neither a variable nor an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> refers to a closed WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry,session_registry(RegistryId))</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="session-count-2">
-<span id="http-websocket-service-registry-0-session-count-2"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">session_count/2</span></code></a><a class="headerlink" href="#session-count-2" title="Link to this heading"></a></h3>
-<p>Returns the number of active sessions currently registered in the given registry.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">session_count(Registry,Count)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">session_count(+compound,-integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is neither a variable nor an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> refers to a closed WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry,session_registry(RegistryId))</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="send-3">
-<span id="http-websocket-service-registry-0-send-3"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">send/3</span></code></a><a class="headerlink" href="#send-3" title="Link to this heading"></a></h3>
-<p>Queues a normalized outbound message for the specified registered session.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">send(Registry,Session,Message)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">send(+compound,+compound,+compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is not an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is not a valid WebSocket service registry session handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry_session,Session)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is not registered in <code class="docutils literal notranslate"><span class="pre">Registry</span></code>:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry_session,websocket_session(RegistryId,SessionId))</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is not a valid normalized WebSocket message term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry_message,Message)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="broadcast-2">
-<span id="http-websocket-service-registry-0-broadcast-2"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">broadcast/2</span></code></a><a class="headerlink" href="#broadcast-2" title="Link to this heading"></a></h3>
-<p>Queues a normalized outbound message for all currently registered sessions.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">broadcast(Registry,Message)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">broadcast(+compound,+compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is not an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is not a valid normalized WebSocket message term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry_message,Message)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="broadcast-except-3">
-<span id="http-websocket-service-registry-0-broadcast-except-3"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">broadcast_except/3</span></code></a><a class="headerlink" href="#broadcast-except-3" title="Link to this heading"></a></h3>
-<p>Queues a normalized outbound message for all currently registered sessions except the specified session.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">broadcast_except(Registry,Session,Message)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">broadcast_except(+compound,+compound,+compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is not an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is not a valid WebSocket service registry session handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry_session,Session)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is not registered in <code class="docutils literal notranslate"><span class="pre">Registry</span></code>:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry_session,websocket_session(RegistryId,SessionId))</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Message</span></code> is not a valid normalized WebSocket message term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry_message,Message)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="take-pending-3">
-<span id="http-websocket-service-registry-0-take-pending-3"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">take_pending/3</span></code></a><a class="headerlink" href="#take-pending-3" title="Link to this heading"></a></h3>
-<p>Removes and returns the queued outbound messages for the specified registered session.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">take_pending(Registry,Session,Messages)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">take_pending(+compound,+compound,-list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Registry</span></code> is not an open WebSocket service registry handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry,Registry)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is not a valid WebSocket service registry session handle:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_service_registry_session,Session)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Session</span></code> is not registered in <code class="docutils literal notranslate"><span class="pre">Registry</span></code>:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(http_websocket_service_registry_session,websocket_session(RegistryId,SessionId))</span></code></div>
-</div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
 <p>(no local declarations; see entity ancestors if any)</p>
 </section>
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
-<section id="registry-seed-1">
-<span id="http-websocket-service-registry-0-registry-seed-1"></span><span id="index-12"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">registry_seed_/1</span></code></a><a class="headerlink" href="#registry-seed-1" title="Link to this heading"></a></h3>
-<p>Last allocated registry identifier.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">registry_seed_(RegistryId)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">registry_seed_(?positive_integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
-<section id="registry-state-2">
-<span id="http-websocket-service-registry-0-registry-state-2"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">registry_state_/2</span></code></a><a class="headerlink" href="#registry-state-2" title="Link to this heading"></a></h3>
-<p>Per-registry next session identifier state.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">registry_state_(RegistryId,NextSessionId)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">registry_state_(?positive_integer,?non_negative_integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="registry-session-3">
-<span id="http-websocket-service-registry-0-registry-session-3"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">registry_session_/3</span></code></a><a class="headerlink" href="#registry-session-3" title="Link to this heading"></a></h3>
-<p>Registered sessions and their queued outbound messages indexed by registry identifier. Messages are stored in reverse order to make enqueue operations constant time.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">dynamic</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">registry_session_(RegistryId,SessionId,QueuedMessagesReversed)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">registry_session_(?positive_integer,?positive_integer,?list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>
 <p>(none)</p>
@@ -1062,7 +583,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="http_websocket_service_loop_options_0.html" class="btn btn-neutral float-left" title="http_websocket_service_loop_options" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="http_websocket_client_session_0.html" class="btn btn-neutral float-right" title="http_websocket_client_session" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="http_websocket_service_registry_1.html" class="btn btn-neutral float-right" title="http_websocket_service_registry(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

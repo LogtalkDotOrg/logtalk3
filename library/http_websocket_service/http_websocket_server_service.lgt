@@ -19,15 +19,15 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_websocket_server_service(_HTTPTransport_),
-	extends(http_websocket_service(_HTTPTransport_, server, atom))).
+:- object(http_websocket_server_service(_HTTPTransport_, _Representation_),
+	extends(http_websocket_service(_HTTPTransport_, server, _Representation_))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-13,
-		comment is 'Server-side convenience for callback-driven WebSocket sessions with atom text representation, including registry-backed broadcast helpers.',
-		parnames is ['HTTPTransport']
+		date is 2026-12-15,
+		comment is 'Server-side convenience for callback-driven WebSocket sessions, including registry-backed broadcast helpers.',
+		parnames is ['HTTPTransport', 'Representation']
 	]).
 
 	:- public(serve_once/6).
@@ -72,7 +72,7 @@
 			'Option ``auto_pong(on)``' - 'Automatically writes pong replies while still forwarding ping messages to the session handler.',
 			'Option ``auto_pong(off)``' - 'Disables automatic pong replies. This is the default.',
 			'Option ``keepalive_interval(Seconds)``' - 'Schedules empty ping messages when the peer stays silent for the given positive number of seconds. This option requires backend thread support.',
-			'Option ``idle_timeout(Seconds)``' - 'Closes the session with ``status(1001, idle_timeout)`` after the given positive number of seconds without an inbound message. This option requires backend thread support.',
+			'Option ``idle_timeout(Seconds)``' - 'Closes the session with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation after the given positive number of seconds without an inbound message. This option requires backend thread support.',
 			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.'
 		]
 	]).
@@ -124,7 +124,7 @@
 		remarks is [
 			'Option ``auto_pong(on|off)``' - 'Controls automatic pong replies in each active session loop.',
 			'Option ``keepalive_interval(Seconds)``' - 'Schedules empty ping messages when a peer stays silent for the given positive number of seconds.',
-			'Option ``idle_timeout(Seconds)``' - 'Closes a session with ``status(1001, idle_timeout)`` after the given positive number of seconds without an inbound message.',
+			'Option ``idle_timeout(Seconds)``' - 'Closes a session with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation after the given positive number of seconds without an inbound message.',
 			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in each session loop. Use a non-negative integer.'
 		]
 	]).
@@ -198,6 +198,7 @@
 		serve_once(Listener, HandshakeHandler, SessionHandler, Response, State, ClientInfo, []).
 
 	serve_once(Listener, HandshakeHandler, SessionHandler, Response, State, ClientInfo, Options) :-
+		^^validate_text_representation,
 		serve_websocket_once(Listener, HandshakeHandler, Connection, Response, ClientInfo),
 		^^run_session(Connection, SessionHandler, State, Options).
 
@@ -229,7 +230,7 @@
 		).
 
 	validate_session_registry(Registry) :-
-		http_websocket_service_registry::session_count(Registry, _Count).
+		http_websocket_service_registry(_Representation_)::session_count(Registry, _Count).
 
 	register_shutdown_control(Control, Listener, RunId) :-
 		(	var(Control) ->
@@ -321,13 +322,13 @@
 		).
 
 	serve_registered_session(Connection, Registry, SessionHandler, Options) :-
-		http_websocket_service_registry::register(Registry, Session),
+		http_websocket_service_registry(_Representation_)::register(Registry, Session),
 		setup_call_cleanup(
 			^^initial_state(State0),
 			setup_call_cleanup(
 				true,
 				^^run_session_connection(Connection, handler_registry(Registry, Session, SessionHandler), State0, _State, Options),
-				http_websocket_service_registry::unregister(Registry, Session)
+				http_websocket_service_registry(_Representation_)::unregister(Registry, Session)
 			),
 			catch(close_connection(Connection), _, true)
 		).
@@ -404,13 +405,26 @@
 :- end_object.
 
 
-:- object(http_websocket_server_service,
-	extends(http_websocket_service(http_socket_transport, server, atom))).
+:- object(http_websocket_server_service(Transport),
+	extends(http_websocket_server_service(Transport, atom))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-15,
+		comment is 'WebSocket server service using atom text and the selected transport.',
+		parnames is ['Transport']
+	]).
+
+:- end_object.
+
+:- object(http_websocket_server_service,
+	extends(http_websocket_server_service(http_socket_transport, atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
 		comment is 'By default, the server-side convenience for callback-driven WebSocket sessions with atom text representation, including registry-backed broadcast helpers, uses the ``http_socket_transport`` library.'
 	]).
 

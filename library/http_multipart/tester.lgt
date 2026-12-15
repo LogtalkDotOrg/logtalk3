@@ -21,6 +21,7 @@
 
 :- initialization((
 	set_logtalk_flag(report, warnings),
+	logtalk_load(strings(loader)),
 	logtalk_load(http_core(loader)),
 	logtalk_load(http_multipart, [debug(on), source_data(on)]),
 	logtalk_load(lgtunit(loader)),

@@ -45,14 +45,17 @@
 :- end_protocol.
 
 
-:- object(http_sse,
-	imports(options)).
+:- object(http_sse(_Representation_),
+	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-08-08,
+		date is 2026-12-15,
 		comment is 'High-level Server-Sent Events (SSE) predicates for opening client connections, accepting server connections, exchanging events, and running common client and server session loops.',
+		parameters is [
+			'Representation' - 'Representation of event data and outbound comments. Valid values are atom, chars, and codes.'
+		],
 		see_also is [http_sse_service_handler_protocol]
 	]).
 
@@ -80,10 +83,10 @@
 			'``URL`` is a variable' - instantiation_error,
 			'``URL`` is neither a variable nor a supported absolute SSE URL' - domain_error(http_client_sse_url, 'URL'),
 			'``URL`` is a supported absolute SSE URL but uses an unsupported SSE scheme' - domain_error(http_client_sse_scheme, 'Scheme'),
-			'``Options`` is a variable or a partial list' - instantiation_error,
-			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
-			'``Options`` contains an invalid direct SSE option' - domain_error(http_sse_option, 'Option'),
-			'``Options`` contains an invalid SSE client option' - domain_error(http_client_sse_option, 'Option'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not valid for this operation' - domain_error(option, 'Option'),
 			'The SSE server response is not a ``200`` ``text/event-stream`` response' - domain_error(http_client_sse_response, 'Response')
 		]
 	]).
@@ -105,10 +108,10 @@
 		comment is 'Accepts one incoming SSE request on the given listener and returns an opaque server-side handle. The ``transport/1`` and ``max_field_length/1`` options are interpreted as in ``open/3``. The ``retry/1`` option (default ``none``), when not ``none``, writes a ``retry(Milliseconds)`` record, as accepted by ``send/2``, immediately after acceptance, before returning; this is equivalent to, but saves, a first call to ``send_retry/2``. Remaining options, including ``headers/1`` (extra response headers) and ``properties/1`` (extra response properties), are forwarded to ``http_server_core::accept_sse/3``.',
 		argnames is ['Listener', 'SSE', 'ClientInfo', 'Options'],
 		exceptions is [
-			'``Options`` is a variable or a partial list' - instantiation_error,
-			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
-			'``Options`` contains an invalid direct SSE option' - domain_error(http_sse_option, 'Option'),
-			'``Options`` contains an invalid SSE acceptance option' - domain_error(http_server_core_sse_option, 'Option'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not valid for this operation' - domain_error(option, 'Option'),
 			'``Options`` contains reserved SSE response headers' - domain_error(http_server_core_sse_headers, 'Headers'),
 			'The SSE request does not exist' - existence_error(http_socket_transport_sse_request, end_of_file),
 			'The SSE request is not a valid normalized SSE request' - domain_error(http_server_core_sse_request, 'Request')
@@ -118,7 +121,7 @@
 	:- public(send/2).
 	:- mode(send(+compound, +term), one_or_error).
 	:- info(send/2, [
-		comment is 'Writes one outbound SSE record using the opaque handle. Accepts normalized ``event(Type, Data, Id)`` terms (``Type`` and ``Id`` are the atom ``none`` when absent) and the convenience wrappers ``data(Data)``, ``event(Type, Data)``, ``id_data(Id, Data)``, ``comment(Text)``, ``retry(Milliseconds)``, ``json(JSON)``, and ``term(Term)``. Equivalent to ``send/3`` with an empty options list.',
+		comment is 'Writes one outbound SSE record using the opaque handle. Accepts normalized ``event(Type, Data, Id)`` terms (``Type`` and ``Id`` are the atom ``none`` when absent) and the convenience wrappers ``data(Data)``, ``event(Type, Data)``, ``id_data(Id, Data)``, ``comment(Text)``, ``retry(Milliseconds)``, ``json(JSON)``, and ``term(Term)``. Event data and comment text use the selected representation. Equivalent to ``send/3`` with an empty options list.',
 		argnames is ['SSE', 'Event'],
 		exceptions is [
 			'``SSE`` is a variable' - instantiation_error,
@@ -131,16 +134,17 @@
 	:- public(send/3).
 	:- mode(send(+compound, +term, +list), one_or_error).
 	:- info(send/3, [
-		comment is 'Writes one outbound SSE record using the opaque handle and the given write options. The direct API accepts a ``flush(on|off)`` option controlling whether the underlying stream is flushed after writing (default ``on``).',
+		comment is 'Writes one outbound SSE record using the opaque handle and the given write options. Line endings in event data and comments are normalized to line feeds. The direct API accepts a ``flush(on|off)`` option controlling whether the underlying stream is flushed after writing (default ``on``).',
 		argnames is ['SSE', 'Event', 'Options'],
 		exceptions is [
 			'``SSE`` is a variable' - instantiation_error,
 			'``SSE`` is neither a variable nor an open opaque SSE handle' - domain_error(http_sse_handle, 'SSE'),
 			'``SSE`` is an open opaque SSE handle but refers to a closed opaque SSE handle' - existence_error(http_sse_handle, 'SSE'),
 			'``Event`` is not a valid outbound SSE record' - domain_error(http_sse_event, 'Event'),
-			'``Options`` is a variable or a partial list' - instantiation_error,
-			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
-			'``Options`` contains an invalid write option' - domain_error(http_sse_write_option, 'Option')
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not valid for this operation' - domain_error(option, 'Option')
 		]
 	]).
 
@@ -153,24 +157,25 @@
 			'``SSE`` is a variable' - instantiation_error,
 			'``SSE`` is neither a variable nor an open opaque SSE handle' - domain_error(http_sse_handle, 'SSE'),
 			'``SSE`` is an open opaque SSE handle but refers to a closed opaque SSE handle' - existence_error(http_sse_handle, 'SSE'),
-			'A field line uses a line ending other than a line feed or a carriage return immediately followed by a line feed' - domain_error(http_sse_line_ending, 'Byte'),
-			'A field line exceeds the configured maximum length' - domain_error(http_sse_field_length, 'Length')
+			'A field line exceeds the configured maximum length' - domain_error(http_sse_field_length, 'Length'),
+			'The event stream contains malformed UTF-8' - syntax_error(http_sse_utf8)
 		]
 	]).
 
 	:- public(receive/3).
 	:- mode(receive(+compound, --term, +list), one_or_error).
 	:- info(receive/3, [
-		comment is 'Reads the next SSE event using the opaque handle and the given read options. The direct API accepts a ``max_field_length(Bytes|none)`` override of the handle default set by ``open/3`` or ``accept/4``.',
+		comment is 'Reads the next SSE event using the opaque handle and the given read options. Accepts line feed, carriage return, and carriage return followed by line feed as line endings. The direct API accepts a ``max_field_length(Bytes|none)`` override of the handle default set by ``open/3`` or ``accept/4``.',
 		argnames is ['SSE', 'Event', 'Options'],
 		exceptions is [
 			'``SSE`` is a variable' - instantiation_error,
 			'``SSE`` is neither a variable nor an open opaque SSE handle' - domain_error(http_sse_handle, 'SSE'),
-			'``Options`` is a variable or a partial list' - instantiation_error,
-			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
-			'``Options`` contains an invalid direct SSE option' - domain_error(http_sse_option, 'Option'),
-			'A field line uses a line ending other than a line feed or a carriage return immediately followed by a line feed' - domain_error(http_sse_line_ending, 'Byte'),
-			'A field line exceeds the configured maximum length' - domain_error(http_sse_field_length, 'Length')
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not valid for this operation' - domain_error(option, 'Option'),
+			'A field line exceeds the configured maximum length' - domain_error(http_sse_field_length, 'Length'),
+			'The event stream contains malformed UTF-8' - syntax_error(http_sse_utf8)
 		]
 	]).
 
@@ -209,7 +214,7 @@
 	% convenience predicates
 
 	:- public(send_data/2).
-	:- mode(send_data(+compound, +atom), one_or_error).
+	:- mode(send_data(+compound, +text), one_or_error).
 	:- info(send_data/2, [
 		comment is 'Convenience predicate equivalent to ``send(SSE, data(Data))``.',
 		argnames is ['SSE', 'Data'],
@@ -222,7 +227,7 @@
 	]).
 
 	:- public(send_event/3).
-	:- mode(send_event(+compound, +atom, +atom), one_or_error).
+	:- mode(send_event(+compound, +atom, +text), one_or_error).
 	:- info(send_event/3, [
 		comment is 'Convenience predicate equivalent to ``send(SSE, event(Type, Data))``.',
 		argnames is ['SSE', 'Type', 'Data'],
@@ -235,7 +240,7 @@
 	]).
 
 	:- public(send_id_data/3).
-	:- mode(send_id_data(+compound, +atom, +atom), one_or_error).
+	:- mode(send_id_data(+compound, +atom, +text), one_or_error).
 	:- info(send_id_data/3, [
 		comment is 'Convenience predicate equivalent to ``send(SSE, id_data(Id, Data))``.',
 		argnames is ['SSE', 'Id', 'Data'],
@@ -248,9 +253,9 @@
 	]).
 
 	:- public(send_comment/2).
-	:- mode(send_comment(+compound, +atom), one_or_error).
+	:- mode(send_comment(+compound, +text), one_or_error).
 	:- info(send_comment/2, [
-		comment is 'Convenience predicate equivalent to ``send(SSE, comment(Text))``. Commonly used to send an idle keep-alive ping that the peer silently discards.',
+		comment is 'Sends a comment in the selected text representation. Equivalent to ``send(SSE, comment(Text))``. Commonly used to send an idle keep-alive ping that the peer silently discards.',
 		argnames is ['SSE', 'Text'],
 		exceptions is [
 			'``SSE`` is a variable' - instantiation_error,
@@ -322,7 +327,7 @@
 	]).
 
 	:- public(receive_data/2).
-	:- mode(receive_data(+compound, --atom), one_or_error).
+	:- mode(receive_data(+compound, --term), one_or_error).
 	:- info(receive_data/2, [
 		comment is 'Convenience predicate that reads the next dispatched event and returns just its data.',
 		argnames is ['SSE', 'Data'],
@@ -363,7 +368,10 @@
 			'``Handler`` is a variable' - instantiation_error,
 			'``Handler`` is neither a variable nor an existing object' - existence_error(object, 'Handler'),
 			'``Handler`` is an object but does not conform to ``http_sse_service_handler_protocol``' - domain_error(http_sse_service_handler, 'Handler'),
-			'``Options`` contains an invalid SSE service loop option' - domain_error(http_sse_service_option, 'Option')
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not valid for this operation' - domain_error(option, 'Option')
 		]
 	]).
 
@@ -390,7 +398,11 @@
 		exceptions is [
 			'``Handler`` is a variable' - instantiation_error,
 			'``Handler`` is neither a variable nor an existing object' - existence_error(object, 'Handler'),
-			'``Handler`` is an object but does not conform to ``http_sse_service_handler_protocol``' - domain_error(http_sse_service_handler, 'Handler')
+			'``Handler`` is an object but does not conform to ``http_sse_service_handler_protocol``' - domain_error(http_sse_service_handler, 'Handler'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not valid for this operation' - domain_error(option, 'Option')
 		]
 	]).
 
@@ -406,26 +418,22 @@
 
 	:- private(handle_state_/9).
 	:- dynamic(handle_state_/9).
-	:- mode(handle_state_(?positive_integer, ?atom, ?object_identifier, ?compound, ?compound, ?term, ?atom, ?term, ?term), zero_or_more).
+	:- mode(handle_state_(?positive_integer, ?atom, ?atom, ?object_identifier, ?compound, ?compound, ?term, ?compound, ?term), zero_or_more).
 	:- info(handle_state_/9, [
 		comment is 'Stored opaque SSE handle state.',
 		argnames is [
-			'HandleId', 'Role', 'Transport', 'Connection', 'Response', 'ClientInfo', 'LastEventId', 'Retry',
+			'HandleId', 'Representation', 'Role', 'Transport', 'Connection', 'Response', 'ClientInfo', 'ReadState',
 			'MaxFieldLength'
 		]
 	]).
 
 	:- synchronized([
-		allocate_handle_id/1, register_handle/9, update_handle_last_event_id_retry/3, update_handle_retry/2,
+		allocate_handle_id/1, register_handle/9, update_handle_read_state/2, update_handle_retry/2,
 		retract_handle_state/2, handle_id_outcome/2
 	]).
 
-	:- uses(atom, [
-		split/3
-	]).
-
 	:- uses(list, [
-		append/3, member/2, memberchk/2, valid/1 as proper_list/1
+		append/3, member/2, memberchk/2, reverse/2
 	]).
 
 	:- uses(json, [
@@ -440,20 +448,17 @@
 		bytes_to_codes/2, codes_to_bytes/2
 	]).
 
-	:- uses(user, [
-		atomic_list_concat/3
-	]).
-
 	% direct API implementation
 
 	open(URL, SSE) :-
 		open(URL, SSE, []).
 
 	open(URL, SSE, Options) :-
-		parse_direct_client_options(Options, Transport0, MaxFieldLength, LastEventIdSeed, ClientOptions),
+		^^validate_text_representation(_Representation_),
+		parse_direct_client_options(Transport0, MaxFieldLength, LastEventIdSeed, ClientOptions, Options),
 		resolve_client_transport(URL, Transport0, Transport),
 		http_client::open_sse(URL, Connection, Response, [transport(Transport)| ClientOptions]),
-		default_retry(Retry),
+		::default_option(retry(Retry)),
 		catch(
 			register_new_handle(client, Transport, Connection, Response, none, LastEventIdSeed, Retry, MaxFieldLength, SSE),
 			Error,
@@ -469,7 +474,8 @@
 		accept_new_server_handle(Listener, Options, SSE, ClientInfo, _Response).
 
 	accept_new_server_handle(Listener, Options, SSE, ClientInfo, Response) :-
-		parse_direct_server_options(Options, Transport0, MaxFieldLength, RetryOption, AcceptOptions),
+		^^validate_text_representation(_Representation_),
+		parse_direct_server_options(Transport0, MaxFieldLength, RetryOption, AcceptOptions, Options),
 		resolve_server_transport(Transport0, Transport),
 		Transport::serve_sse_once(Listener, http_sse_accept_handler(AcceptOptions), Connection, Response, ClientInfo),
 		catch(
@@ -494,12 +500,12 @@
 		send(SSE, Message, []).
 
 	send(SSE, Message0, Options) :-
-		normalize_outbound_event(Message0, Message),
-		parse_write_options(Options, Flush),
-		with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, _LastEventId, _Retry, _MaxFieldLength),
+		encode_outbound_event(Message0, Message, Bytes),
+		parse_write_options(Flush, Options),
+		with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, _ReadState, _MaxFieldLength),
 		Transport::connection_streams(Connection, _Input, Output),
 		catch(
-			write_sse_record(Output, Message, Flush),
+			write_sse_record(Output, Bytes, Flush),
 			Error,
 			(	best_effort_close(SSE),
 				throw(Error)
@@ -511,46 +517,46 @@
 		receive(SSE, Message, []).
 
 	receive(SSE, Message, Options) :-
-		with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, LastEventId0, Retry0, MaxFieldLength0),
-		parse_read_override_options(Options, MaxFieldLength0, MaxFieldLength),
+		with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, ReadState0, MaxFieldLength0),
+		parse_read_override_options(MaxFieldLength0, MaxFieldLength, Options),
 		Transport::connection_streams(Connection, Input, _Output),
 		catch(
-			read_sse_record(Input, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message),
+			read_sse_record(Input, MaxFieldLength, ReadState0, ReadState, Message),
 			Error,
 			(	best_effort_close(SSE),
 				throw(Error)
 			)
 		),
-		update_after_receive(SSE, Transport, Connection, LastEventId, Retry, Message).
+		update_after_receive(SSE, Transport, Connection, ReadState, Message).
 
 	close(SSE) :-
-		with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, _LastEventId, _Retry, _MaxFieldLength),
+		with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, _ReadState, _MaxFieldLength),
 		close_connection_and_unregister(SSE, Transport, Connection).
 
 	close(SSE, Message0) :-
-		normalize_outbound_event(Message0, Message),
-		with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, _LastEventId, _Retry, _MaxFieldLength),
+		encode_outbound_event(Message0, _Message, Bytes),
+		with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, _ReadState, _MaxFieldLength),
 		Transport::connection_streams(Connection, _Input, Output),
-		catch(write_sse_record(Output, Message, on), _, true),
+		catch(write_sse_record(Output, Bytes, on), _, true),
 		close_connection_and_unregister(SSE, Transport, Connection).
 
 	property(SSE, Property) :-
 		property_(Property, SSE).
 
 	property_(role(Role), SSE) :-
-		with_handle_state(SSE, Role, _Transport, _Connection, _Response, _ClientInfo, _LastEventId, _Retry, _MaxFieldLength).
+		with_handle_state(SSE, Role, _Transport, _Connection, _Response, _ClientInfo, _ReadState, _MaxFieldLength).
 	property_(transport(Transport), SSE) :-
-		with_handle_state(SSE, _Role, Transport, _Connection, _Response, _ClientInfo, _LastEventId, _Retry, _MaxFieldLength).
+		with_handle_state(SSE, _Role, Transport, _Connection, _Response, _ClientInfo, _ReadState, _MaxFieldLength).
 	property_(response(Response), SSE) :-
-		with_handle_state(SSE, _Role, _Transport, _Connection, Response, _ClientInfo, _LastEventId, _Retry, _MaxFieldLength).
+		with_handle_state(SSE, _Role, _Transport, _Connection, Response, _ClientInfo, _ReadState, _MaxFieldLength).
 	property_(connection(Connection), SSE) :-
-		with_handle_state(SSE, _Role, _Transport, Connection, _Response, _ClientInfo, _LastEventId, _Retry, _MaxFieldLength).
+		with_handle_state(SSE, _Role, _Transport, Connection, _Response, _ClientInfo, _ReadState, _MaxFieldLength).
 	property_(client_info(ClientInfo), SSE) :-
-		with_handle_state(SSE, server, _Transport, _Connection, _Response, ClientInfo, _LastEventId, _Retry, _MaxFieldLength).
+		with_handle_state(SSE, server, _Transport, _Connection, _Response, ClientInfo, _ReadState, _MaxFieldLength).
 	property_(last_event_id(LastEventId), SSE) :-
-		with_handle_state(SSE, _Role, _Transport, _Connection, _Response, _ClientInfo, LastEventId, _Retry, _MaxFieldLength).
+		with_handle_state(SSE, _Role, _Transport, _Connection, _Response, _ClientInfo, read_state(LastEventId, _Retry, _SkipLF), _MaxFieldLength).
 	property_(retry(Retry), SSE) :-
-		with_handle_state(SSE, _Role, _Transport, _Connection, _Response, _ClientInfo, _LastEventId, Retry, _MaxFieldLength).
+		with_handle_state(SSE, _Role, _Transport, _Connection, _Response, _ClientInfo, read_state(_LastEventId, Retry, _SkipLF), _MaxFieldLength).
 
 	% convenience predicates implementation
 
@@ -603,7 +609,7 @@
 
 	open_session(URL, Handler, Response, State, Options) :-
 		validate_service_handler(Handler),
-		parse_session_options(Options, Reconnect, MaxReconnectAttempts, ClientOptions),
+		parse_session_options(Reconnect, MaxReconnectAttempts, ClientOptions, Options),
 		open_session_loop(URL, Handler, Reconnect, MaxReconnectAttempts, ClientOptions, none, Response, State).
 
 	open_session_loop(URL, Handler, Reconnect, MaxReconnectAttempts, ClientOptions0, LastEventId0, Response, FinalState) :-
@@ -685,25 +691,25 @@
 		assertz(handle_seed_(HandleId)).
 
 	register_handle(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength) :-
-		assertz(handle_state_(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength)).
+		assertz(handle_state_(HandleId, _Representation_, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, Retry, false), MaxFieldLength)).
 
-	update_handle_last_event_id_retry(HandleId, LastEventId, Retry) :-
-		retract(handle_state_(HandleId, Role, Transport, Connection, Response, ClientInfo, _OldLastEventId, _OldRetry, MaxFieldLength)),
-		assertz(handle_state_(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength)).
+	update_handle_read_state(HandleId, ReadState) :-
+		retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, _OldReadState, MaxFieldLength)),
+		assertz(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength)).
 
 	update_handle_retry(HandleId, Retry) :-
-		retract(handle_state_(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, _OldRetry, MaxFieldLength)),
-		assertz(handle_state_(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength)).
+		retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, _OldRetry, SkipLF), MaxFieldLength)),
+		assertz(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, Retry, SkipLF), MaxFieldLength)).
 
 	retract_handle_state(HandleId, Outcome) :-
-		(	retract(handle_state_(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength)) ->
-			Outcome = handle(Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength)
+		(	retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength)) ->
+			Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength)
 		;	Outcome = missing
 		).
 
 	handle_id_outcome(HandleId, Outcome) :-
-		(	handle_state_(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength) ->
-			Outcome = handle(Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength)
+		(	handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength) ->
+			Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength)
 		;	Outcome = missing
 		).
 
@@ -711,11 +717,14 @@
 		allocate_handle_id(HandleId),
 		register_handle(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength).
 
-	with_handle_state(SSE, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength) :-
+	with_handle_state(SSE, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength) :-
 		handle_identifier(SSE, HandleId),
 		handle_id_outcome(HandleId, Outcome),
-		(	Outcome = handle(Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength) ->
-			true
+		(	Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength) ->
+			(	Representation == _Representation_ ->
+				true
+			;	domain_error(http_sse_handle, SSE)
+			)
 		;	existence_error(http_sse_handle, SSE)
 		).
 
@@ -734,12 +743,12 @@
 		update_handle_retry(HandleId, Milliseconds).
 	update_after_send(_SSE, _Message).
 
-	update_after_receive(SSE, Transport, Connection, _LastEventId, _Retry, end_of_file) :-
+	update_after_receive(SSE, Transport, Connection, _ReadState, end_of_file) :-
 		!,
 		close_connection_and_unregister(SSE, Transport, Connection).
-	update_after_receive(SSE, _Transport, _Connection, LastEventId, Retry, _Message) :-
+	update_after_receive(SSE, _Transport, _Connection, ReadState, _Message) :-
 		handle_identifier(SSE, HandleId),
-		update_handle_last_event_id_retry(HandleId, LastEventId, Retry).
+		update_handle_read_state(HandleId, ReadState).
 
 	close_connection_and_unregister(SSE, Transport, Connection) :-
 		handle_identifier(SSE, HandleId),
@@ -749,145 +758,94 @@
 	best_effort_close(SSE) :-
 		(	var(SSE) ->
 			true
-		;	catch(with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, _LastEventId, _Retry, _MaxFieldLength), _, fail) ->
+		;	catch(with_handle_state(SSE, _Role, Transport, Connection, _Response, _ClientInfo, _ReadState, _MaxFieldLength), _, fail) ->
 			close_connection_and_unregister(SSE, Transport, Connection)
 		;	true
 		).
 
-	default_retry(none).
-
 	% option parsing and validation
 
-	parse_direct_client_options(Options, Transport, MaxFieldLength, LastEventIdSeed, ClientOptions) :-
-		validate_options(Options),
-		transport_option(Options, Transport),
-		max_field_length_option(Options, MaxFieldLength),
-		(	member(last_event_id(LastEventIdSeed0), Options) ->
-			validate_last_event_id(LastEventIdSeed0, LastEventIdSeed)
-		;	LastEventIdSeed = none
-		),
+	default_option(transport(default)).
+	default_option(max_field_length(none)).
+	default_option(last_event_id(none)).
+	default_option(retry(none)).
+	default_option(flush(on)).
+	default_option(reconnect(on)).
+	default_option(max_reconnect_attempts(infinite)).
+
+	valid_option(Option) :-
+		ground(Option),
+		once(valid_sse_option(Option)).
+
+	valid_sse_option(transport(Transport)) :-
+		(	Transport == default ->
+			true
+		;	(atom(Transport); compound(Transport)),
+			current_object(Transport),
+			conforms_to_protocol(Transport, http_transport_protocol)
+		).
+	valid_sse_option(max_field_length(Length)) :-
+		valid_optional_count(Length, none).
+	valid_sse_option(last_event_id(Id)) :-
+		valid_event_id(Id).
+	valid_sse_option(retry(Milliseconds)) :-
+		valid_optional_count(Milliseconds, none).
+	valid_sse_option(flush(on)).
+	valid_sse_option(flush(off)).
+	valid_sse_option(reconnect(on)).
+	valid_sse_option(reconnect(off)).
+	valid_sse_option(max_reconnect_attempts(Attempts)) :-
+		valid_optional_count(Attempts, infinite).
+	valid_sse_option(Option) :-
+		functor(Option, Name, 1),
+		memberchk(Name, [headers, query, version, connection_options, properties]),
+		http_client::valid_option(Option).
+
+	valid_optional_count(Value, Default) :-
+		(	Value == Default ->
+			true
+		;	integer(Value),
+			Value >= 0
+		).
+
+	check_sse_options(Names, Options) :-
+		^^check_options(Options),
+		forall(
+			(member(Option, Options), functor(Option, Name, _), \+ member(Name, Names)),
+			domain_error(option, Option)
+		).
+
+	parse_direct_client_options(Transport, MaxFieldLength, LastEventIdSeed, ClientOptions, Options) :-
+		check_sse_options([transport, max_field_length, last_event_id, headers, query, version, connection_options], Options),
+		^^merge_options(Options, MergedOptions),
+		^^option(transport(Transport), MergedOptions),
+		^^option(max_field_length(MaxFieldLength), MergedOptions),
+		^^option(last_event_id(LastEventIdSeed), MergedOptions),
 		filter_direct_client_options(Options, ClientOptions).
 
-	parse_direct_server_options(Options, Transport, MaxFieldLength, RetryOption, AcceptOptions) :-
-		validate_options(Options),
-		transport_option(Options, Transport),
-		max_field_length_option(Options, MaxFieldLength),
-		(	member(retry(RetryOption0), Options) ->
-			validate_retry_option(RetryOption0, RetryOption)
-		;	RetryOption = none
-		),
+	parse_direct_server_options(Transport, MaxFieldLength, RetryOption, AcceptOptions, Options) :-
+		check_sse_options([transport, max_field_length, retry, headers, properties], Options),
+		^^merge_options(Options, MergedOptions),
+		^^option(transport(Transport), MergedOptions),
+		^^option(max_field_length(MaxFieldLength), MergedOptions),
+		^^option(retry(RetryOption), MergedOptions),
 		filter_direct_server_options(Options, AcceptOptions).
 
-	parse_write_options(Options, Flush) :-
-		validate_options(Options),
-		(	member(flush(Flush0), Options) ->
-			validate_flush(Flush0, Flush)
-		;	Flush = on
-		).
+	parse_write_options(Flush, Options) :-
+		check_sse_options([flush], Options),
+		::default_option(flush(DefaultFlush)),
+		^^option(flush(Flush), Options, flush(DefaultFlush)).
 
-	parse_read_override_options(Options, DefaultMaxFieldLength, MaxFieldLength) :-
-		validate_options(Options),
-		(	member(max_field_length(MaxFieldLength0), Options) ->
-			validate_max_field_length(MaxFieldLength0, MaxFieldLength)
-		;	MaxFieldLength = DefaultMaxFieldLength
-		).
+	parse_read_override_options(DefaultMaxFieldLength, MaxFieldLength, Options) :-
+		check_sse_options([max_field_length], Options),
+		^^option(max_field_length(MaxFieldLength), Options, max_field_length(DefaultMaxFieldLength)).
 
-	parse_session_options(Options, Reconnect, MaxReconnectAttempts, ClientOptions) :-
-		validate_options(Options),
-		(	member(reconnect(Reconnect0), Options) ->
-			validate_reconnect(Reconnect0, Reconnect)
-		;	Reconnect = on
-		),
-		(	member(max_reconnect_attempts(MaxReconnectAttempts0), Options) ->
-			validate_max_reconnect_attempts(MaxReconnectAttempts0, MaxReconnectAttempts)
-		;	MaxReconnectAttempts = infinite
-		),
+	parse_session_options(Reconnect, MaxReconnectAttempts, ClientOptions, Options) :-
+		^^check_options(Options),
+		^^merge_options(Options, MergedOptions),
+		^^option(reconnect(Reconnect), MergedOptions),
+		^^option(max_reconnect_attempts(MaxReconnectAttempts), MergedOptions),
 		filter_session_options(Options, ClientOptions).
-
-	max_field_length_option(Options, MaxFieldLength) :-
-		(	member(max_field_length(MaxFieldLength0), Options) ->
-			validate_max_field_length(MaxFieldLength0, MaxFieldLength)
-		;	MaxFieldLength = none
-		).
-
-	transport_option(Options, Transport) :-
-		(	member(transport(Transport0), Options) ->
-			validate_transport_option(Transport0, Transport)
-		;	Transport = default
-		).
-
-	validate_options(Options) :-
-		(	var(Options) ->
-			instantiation_error
-		;	proper_list(Options) ->
-			true
-		;	type_error(list, Options)
-		).
-
-	validate_max_field_length(none, none) :-
-		!.
-	validate_max_field_length(MaxFieldLength, MaxFieldLength) :-
-		integer(MaxFieldLength),
-		MaxFieldLength >= 0,
-		!.
-	validate_max_field_length(MaxFieldLength, _ValidatedMaxFieldLength) :-
-		domain_error(http_sse_option, max_field_length(MaxFieldLength)).
-
-	validate_last_event_id(none, none) :-
-		!.
-	validate_last_event_id(LastEventId, LastEventId) :-
-		atom(LastEventId),
-		!.
-	validate_last_event_id(LastEventId, _ValidatedLastEventId) :-
-		domain_error(http_sse_option, last_event_id(LastEventId)).
-
-	validate_retry_option(none, none) :-
-		!.
-	validate_retry_option(Milliseconds, Milliseconds) :-
-		integer(Milliseconds),
-		Milliseconds >= 0,
-		!.
-	validate_retry_option(Milliseconds, _ValidatedMilliseconds) :-
-		domain_error(http_sse_option, retry(Milliseconds)).
-
-	validate_flush(on, on) :-
-		!.
-	validate_flush(off, off) :-
-		!.
-	validate_flush(Flush, _ValidatedFlush) :-
-		domain_error(http_sse_write_option, flush(Flush)).
-
-	validate_reconnect(on, on) :-
-		!.
-	validate_reconnect(off, off) :-
-		!.
-	validate_reconnect(Reconnect, _ValidatedReconnect) :-
-		domain_error(http_sse_service_option, reconnect(Reconnect)).
-
-	validate_max_reconnect_attempts(infinite, infinite) :-
-		!.
-	validate_max_reconnect_attempts(MaxReconnectAttempts, MaxReconnectAttempts) :-
-		integer(MaxReconnectAttempts),
-		MaxReconnectAttempts >= 0,
-		!.
-	validate_max_reconnect_attempts(MaxReconnectAttempts, _ValidatedMaxReconnectAttempts) :-
-		domain_error(http_sse_service_option, max_reconnect_attempts(MaxReconnectAttempts)).
-
-	validate_transport_option(default, default) :-
-		!.
-	validate_transport_option(Transport, Transport) :-
-		validate_transport(Transport).
-
-	validate_transport(Transport) :-
-		(	var(Transport) ->
-			instantiation_error
-		;	current_object(Transport) ->
-			(	conforms_to_protocol(Transport, http_transport_protocol) ->
-				true
-			;	domain_error(http_transport_protocol_object, Transport)
-			)
-		;	existence_error(object, Transport)
-		).
 
 	validate_service_handler(Handler) :-
 		(	var(Handler) ->
@@ -993,10 +951,10 @@
 
 	is_sse_record(event(Type, Data, Id)) :-
 		valid_event_type(Type),
-		atom(Data),
+		type::valid(_Representation_, Data),
 		valid_event_id(Id).
 	is_sse_record(comment(Text)) :-
-		atom(Text).
+		type::valid(_Representation_, Text).
 	is_sse_record(retry(Milliseconds)) :-
 		integer(Milliseconds),
 		Milliseconds >= 0.
@@ -1021,36 +979,40 @@
 		!.
 
 	normalize_outbound_event_(data(Data), event(none, Data, none)) :-
-		atom(Data).
+		type::valid(_Representation_, Data).
 	normalize_outbound_event_(event(Type, Data), event(Type, Data, none)) :-
 		valid_event_type(Type),
-		atom(Data).
+		type::valid(_Representation_, Data).
 	normalize_outbound_event_(id_data(Id, Data), event(none, Data, Id)) :-
 		valid_event_id(Id),
-		atom(Data).
+		type::valid(_Representation_, Data).
 	normalize_outbound_event_(json(JSON), event(none, Text, none)) :-
 		json_text(JSON, Text).
 	normalize_outbound_event_(term(Term), event(none, Text, none)) :-
 		term_text(Term, Text).
 
 	json_text(JSON, Text) :-
-		json_encode(atom(Text), JSON).
+		Source =.. [_Representation_, Text],
+		json_encode(Source, JSON).
 
 	decode_json_text(end_of_file, end_of_file) :-
 		!.
 	decode_json_text(Text, JSON) :-
-		(	json_decode(atom(Text), JSON) ->
+		Source =.. [_Representation_, Text],
+		(	json_decode(Source, JSON) ->
 			true
 		;	domain_error(http_sse_json_text, Text)
 		).
 
 	term_text(Term, Text) :-
-		write_term_to_atom(Term, Text, [quoted(true), ignore_ops(true), numbervars(true)]).
+		write_term_to_atom(Term, Atom, [quoted(true), ignore_ops(true), numbervars(true)]),
+		string(_Representation_)::atom_string(Atom, Text).
 
 	decode_term_text(end_of_file, end_of_file) :-
 		!.
 	decode_term_text(Text, Term) :-
-		(	catch(read_term_from_atom(Text, Term0, []), _, fail) ->
+		string(_Representation_)::atom_string(Atom, Text),
+		(	catch(read_term_from_atom(Atom, Term0, []), _, fail) ->
 			(	Term0 == end_of_file ->
 				domain_error(http_sse_term_text, Text)
 			;	Term = Term0
@@ -1060,73 +1022,71 @@
 
 	% wire-level writing
 
-	write_sse_record(Output, event(Type, Data, Id), Flush) :-
+	encode_outbound_event(Message0, Message, Bytes) :-
+		normalize_outbound_event(Message0, Message),
+		(	phrase(sse_record(Message), EncodedBytes) ->
+			Bytes = EncodedBytes
+		;	domain_error(http_sse_event, Message0)
+		).
+
+	sse_record(event(Type, Data, Id)) -->
+		sse_field([0'i, 0'd, 0':, 32], Id),
+		sse_field([0'e, 0'v, 0'e, 0'n, 0't, 0':, 32], Type),
+		{text_to_utf8_bytes(Data, Bytes)},
+		sse_lines([0'd, 0'a, 0't, 0'a, 0':, 32], Bytes),
+		[0'\n].
+	sse_record(comment(Text)) -->
+		{text_to_utf8_bytes(Text, Bytes)},
+		sse_lines([0':, 32], Bytes),
+		[0'\n].
+	sse_record(retry(Milliseconds)) -->
+		{number_codes(Milliseconds, Codes)},
+		sse_line([0'r, 0'e, 0't, 0'r, 0'y, 0':, 32], Codes),
+		[0'\n].
+
+	sse_field(_Prefix, none) -->
 		!,
-		(	Id == none ->
-			true
-		;	write_sse_field_line(Output, id, Id)
-		),
-		(	Type == none ->
-			true
-		;	write_sse_field_line(Output, event, Type)
-		),
-		write_sse_data_lines(Output, Data),
-		write_sse_bytes([0'\n], Output),
-		maybe_flush(Output, Flush).
-	write_sse_record(Output, comment(Text), Flush) :-
+		[].
+	sse_field(Prefix, Value) -->
+		{atom_to_utf8_bytes(Value, Bytes)},
+		sse_line(Prefix, Bytes).
+
+	sse_lines(Prefix, Bytes) -->
+		{split_sse_line(Bytes, Line, Rest)},
 		!,
-		write_sse_comment_lines(Output, Text),
-		write_sse_bytes([0'\n], Output),
-		maybe_flush(Output, Flush).
-	write_sse_record(Output, retry(Milliseconds), Flush) :-
-		write_sse_integer_field_line(Output, retry, Milliseconds),
-		write_sse_bytes([0'\n], Output),
+		sse_line(Prefix, Line),
+		sse_lines(Prefix, Rest).
+	sse_lines(Prefix, Bytes) -->
+		sse_line(Prefix, Bytes).
+
+	split_sse_line([0'\r, 0'\n| Rest], [], Rest) :-
+		!.
+	split_sse_line([0'\r| Rest], [], Rest) :-
+		!.
+	split_sse_line([0'\n| Rest], [], Rest) :-
+		!.
+	split_sse_line([Byte| Bytes], [Byte| Line], Rest) :-
+		split_sse_line(Bytes, Line, Rest).
+
+	sse_line(Prefix, Bytes) -->
+		sse_bytes(Prefix),
+		sse_bytes(Bytes),
+		[0'\n].
+
+	sse_bytes([]) -->
+		[].
+	sse_bytes([Byte| Bytes]) -->
+		[Byte],
+		sse_bytes(Bytes).
+
+	write_sse_record(Output, Bytes, Flush) :-
+		write_sse_bytes(Bytes, Output),
 		maybe_flush(Output, Flush).
 
 	maybe_flush(_Output, off) :-
 		!.
 	maybe_flush(Output, on) :-
 		flush_output(Output).
-
-	write_sse_field_line(Output, Field, Value) :-
-		atom_codes(Field, FieldCodes),
-		write_sse_bytes(FieldCodes, Output),
-		write_sse_bytes([0':, 32], Output),
-		atom_to_utf8_bytes(Value, ValueBytes),
-		write_sse_bytes(ValueBytes, Output),
-		write_sse_bytes([0'\n], Output).
-
-	write_sse_integer_field_line(Output, Field, Value) :-
-		atom_codes(Field, FieldCodes),
-		write_sse_bytes(FieldCodes, Output),
-		write_sse_bytes([0':, 32], Output),
-		number_codes(Value, ValueCodes),
-		write_sse_bytes(ValueCodes, Output),
-		write_sse_bytes([0'\n], Output).
-
-	write_sse_data_lines(Output, Data) :-
-		split(Data, '\n', Lines),
-		write_sse_data_lines_(Lines, Output).
-
-	write_sse_data_lines_([], _Output).
-	write_sse_data_lines_([Line| Lines], Output) :-
-		write_sse_bytes([0'd, 0'a, 0't, 0'a, 0':, 32], Output),
-		atom_to_utf8_bytes(Line, LineBytes),
-		write_sse_bytes(LineBytes, Output),
-		write_sse_bytes([0'\n], Output),
-		write_sse_data_lines_(Lines, Output).
-
-	write_sse_comment_lines(Output, Text) :-
-		split(Text, '\n', Lines),
-		write_sse_comment_lines_(Lines, Output).
-
-	write_sse_comment_lines_([], _Output).
-	write_sse_comment_lines_([Line| Lines], Output) :-
-		write_sse_bytes([0':, 32], Output),
-		atom_to_utf8_bytes(Line, LineBytes),
-		write_sse_bytes(LineBytes, Output),
-		write_sse_bytes([0'\n], Output),
-		write_sse_comment_lines_(Lines, Output).
 
 	write_sse_bytes([], _Output).
 	write_sse_bytes([Byte| Bytes], Output) :-
@@ -1137,49 +1097,60 @@
 		atom_codes(Atom, Codes),
 		codes_to_bytes(Codes, Bytes).
 
+	text_to_utf8_bytes(Text, Bytes) :-
+		string(_Representation_)::string_codes(Text, Codes),
+		codes_to_bytes(Codes, Bytes).
+
 	% wire-level reading (the WHATWG event stream interpretation algorithm)
 
-	read_sse_record(Input, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message) :-
-		read_sse_record_(Input, none, [], LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message).
+	read_sse_record(Input, MaxFieldLength, ReadState0, ReadState, Message) :-
+		read_sse_record_(Input, MaxFieldLength, none, [], ReadState0, ReadState, Message).
 
-	read_sse_record_(Input, Type0, Data0, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message) :-
-		read_sse_line(Input, MaxFieldLength, LineResult),
+	read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(LastEventId, Retry, SkipLF0), ReadState, Message) :-
+		read_sse_line(Input, MaxFieldLength, SkipLF0, SkipLF, LineResult),
+		State = read_state(LastEventId, Retry, SkipLF),
 		(	LineResult == eof ->
-			LastEventId = LastEventId0,
-			Retry = Retry0,
+			ReadState = State,
 			Message = end_of_file
 		;	LineResult == blank ->
 			(	Data0 == [] ->
-				read_sse_record_(Input, none, [], LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message)
-			;	atomic_list_concat(Data0, '\n', Data),
+				read_sse_record_(Input, MaxFieldLength, none, [], State, ReadState, Message)
+			;	reverse(Data0, Lines),
+				join_sse_data_lines(Lines, Codes),
+				string(_Representation_)::string_codes(Data, Codes),
 				(	Type0 == none -> Type = message ; Type = Type0 ),
-				LastEventId = LastEventId0,
-				Retry = Retry0,
-				Message = event(Type, Data, LastEventId0)
+				ReadState = State,
+				Message = event(Type, Data, LastEventId)
 			)
-		;	LineResult = comment(_Text) ->
-			read_sse_record_(Input, Type0, Data0, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message)
+		;	LineResult == comment ->
+			read_sse_record_(Input, MaxFieldLength, Type0, Data0, State, ReadState, Message)
 		;	LineResult = field(event, Value) ->
-			read_sse_record_(Input, Value, Data0, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message)
+			read_sse_record_(Input, MaxFieldLength, Value, Data0, State, ReadState, Message)
 		;	LineResult = field(data, Value) ->
-			append(Data0, [Value], Data1),
-			read_sse_record_(Input, Type0, Data1, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message)
+			read_sse_record_(Input, MaxFieldLength, Type0, [Value| Data0], State, ReadState, Message)
 		;	LineResult = field(id, Value) ->
 			(	contains_null(Value) ->
-				read_sse_record_(Input, Type0, Data0, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message)
-			;	read_sse_record_(Input, Type0, Data0, Value, Retry0, MaxFieldLength, LastEventId, Retry, Message)
+				read_sse_record_(Input, MaxFieldLength, Type0, Data0, State, ReadState, Message)
+			;	read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(Value, Retry, SkipLF), ReadState, Message)
 			)
 		;	LineResult = field(retry, Value) ->
 			atom_codes(Value, Codes),
 			(	Codes \== [],
 				all_digits(Codes),
 				number_codes(Retry1, Codes) ->
-				read_sse_record_(Input, Type0, Data0, LastEventId0, Retry1, MaxFieldLength, LastEventId, Retry, Message)
-			;	read_sse_record_(Input, Type0, Data0, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message)
+				read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(LastEventId, Retry1, SkipLF), ReadState, Message)
+			;	read_sse_record_(Input, MaxFieldLength, Type0, Data0, State, ReadState, Message)
 			)
 		;	LineResult = field(_OtherField, _Value) ->
-			read_sse_record_(Input, Type0, Data0, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Message)
+			read_sse_record_(Input, MaxFieldLength, Type0, Data0, State, ReadState, Message)
 		;	domain_error(http_sse_line_result, LineResult)
+		).
+
+	join_sse_data_lines([Line| Lines], Codes) :-
+		(	Lines == [] ->
+			Codes = Line
+		;	append(Line, [0'\n| Rest], Codes),
+			join_sse_data_lines(Lines, Rest)
 		).
 
 	contains_null(Value) :-
@@ -1192,29 +1163,41 @@
 		Code =< 0'9,
 		all_digits(Codes).
 
-	read_sse_line(Input, MaxFieldLength, LineResult) :-
-		read_sse_raw_line(Input, MaxFieldLength, Codes, AtEof),
+	read_sse_line(Input, MaxFieldLength, SkipLF0, SkipLF, LineResult) :-
+		read_sse_raw_line(Input, MaxFieldLength, SkipLF0, SkipLF, Codes, AtEof),
 		(	AtEof == true,
 			Codes == [] ->
 			LineResult = eof
 		;	Codes == [] ->
 			LineResult = blank
 		;	Codes = [0':| Rest] ->
-			strip_leading_space_codes(Rest, RestStripped),
-			codes_to_field_atom(RestStripped, Text),
-			LineResult = comment(Text)
+			decode_sse_utf8(Rest, _),
+			LineResult = comment
 		;	split_field_codes(Codes, NameCodes, ValueCodes) ->
 			codes_to_field_atom(NameCodes, Name),
 			strip_leading_space_codes(ValueCodes, ValueStripped),
-			codes_to_field_atom(ValueStripped, Value),
+			sse_field_value(Name, ValueStripped, Value),
 			LineResult = field(Name, Value)
 		;	codes_to_field_atom(Codes, Name),
-			LineResult = field(Name, '')
+			sse_field_value(Name, [], Value),
+			LineResult = field(Name, Value)
 		).
 
-	codes_to_field_atom(Codes, Atom) :-
-		bytes_to_codes(Codes, UnicodeCodes),
-		atom_codes(Atom, UnicodeCodes).
+	sse_field_value(data, Bytes, Codes) :-
+		!,
+		decode_sse_utf8(Bytes, Codes).
+	sse_field_value(_Name, Bytes, Atom) :-
+		codes_to_field_atom(Bytes, Atom).
+
+	codes_to_field_atom(Bytes, Atom) :-
+		decode_sse_utf8(Bytes, Codes),
+		atom_codes(Atom, Codes).
+
+	decode_sse_utf8(Bytes, Codes) :-
+		(	bytes_to_codes(Bytes, Codes) ->
+			true
+		;	syntax_error(http_sse_utf8)
+		).
 
 	split_field_codes(Codes, NameCodes, ValueCodes) :-
 		append(NameCodes, [0':| ValueCodes], Codes),
@@ -1224,28 +1207,33 @@
 		!.
 	strip_leading_space_codes(Codes, Codes).
 
-	read_sse_raw_line(Input, MaxFieldLength, Codes, AtEof) :-
-		read_sse_raw_line_(Input, MaxFieldLength, 0, Codes, AtEof).
+	read_sse_raw_line(Input, MaxFieldLength, SkipLF0, SkipLF, Codes, AtEof) :-
+		get_byte(Input, Byte0),
+		(	SkipLF0 == true, Byte0 == 0'\n ->
+			get_byte(Input, Byte)
+		;	Byte = Byte0
+		),
+		read_sse_raw_line_(Byte, Input, MaxFieldLength, 0, SkipLF, Codes, AtEof).
 
-	read_sse_raw_line_(Input, MaxFieldLength, Count, Codes, AtEof) :-
-		get_byte(Input, Byte),
+	read_sse_raw_line_(Byte, Input, MaxFieldLength, Count, SkipLF, Codes, AtEof) :-
 		(	Byte == -1 ->
 			Codes = [],
+			SkipLF = false,
 			AtEof = true
 		;	Byte == 0'\n ->
 			Codes = [],
+			SkipLF = false,
 			AtEof = false
 		;	Byte == 0'\r ->
-			get_byte(Input, Byte2),
-			(	Byte2 == 0'\n ->
-				Codes = [],
-				AtEof = false
-			;	domain_error(http_sse_line_ending, Byte2)
-			)
+			% Return the line now and consume any following LF on the next read.
+			Codes = [],
+			SkipLF = true,
+			AtEof = false
 		;	check_max_field_length(MaxFieldLength, Count),
 			Count1 is Count + 1,
 			Codes = [Byte| Bytes],
-			read_sse_raw_line_(Input, MaxFieldLength, Count1, Bytes, AtEof)
+			get_byte(Input, NextByte),
+			read_sse_raw_line_(NextByte, Input, MaxFieldLength, Count1, SkipLF, Bytes, AtEof)
 		).
 
 	check_max_field_length(none, _Count) :-
@@ -1255,6 +1243,19 @@
 			domain_error(http_sse_field_length, Count)
 		;	true
 		).
+
+:- end_object.
+
+
+:- object(http_sse,
+	extends(http_sse(atom))).
+
+	:- info([
+		version is 1:2:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Server-Sent Events API using atoms for event data and outbound comments.'
+	]).
 
 :- end_object.
 

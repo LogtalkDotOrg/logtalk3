@@ -13,6 +13,13 @@ By default, ``scheme(http)`` uses ``http_socket_transport`` and
 listener). Incompatible scheme, transport, and listener transport
 combinations are rejected with a ``consistency_error/3`` exception.
 
+Use ``http_server(chars)`` or ``http_server(codes)`` to deliver decoded
+text bodies and form values to request handlers as lists. The plain
+``http_server`` object uses atoms. The facade specializes either
+built-in transport automatically. An explicitly parameterized transport
+or a custom transport controls its own representation. For stream-based
+serving, use ``http_server_core(Representation)``.
+
 API documentation
 -----------------
 

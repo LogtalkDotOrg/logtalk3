@@ -493,6 +493,12 @@ selection when an application needs lower-level control.</p>
 <code class="docutils literal notranslate"><span class="pre">scheme(https)</span></code> uses <code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code> (selecting a TLS
 listener). Incompatible scheme, transport, and listener transport
 combinations are rejected with a <code class="docutils literal notranslate"><span class="pre">consistency_error/3</span></code> exception.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">http_server(chars)</span></code> or <code class="docutils literal notranslate"><span class="pre">http_server(codes)</span></code> to deliver decoded
+text bodies and form values to request handlers as lists. The plain
+<code class="docutils literal notranslate"><span class="pre">http_server</span></code> object uses atoms. The facade specializes either
+built-in transport automatically. An explicitly parameterized transport
+or a custom transport controls its own representation. For stream-based
+serving, use <code class="docutils literal notranslate"><span class="pre">http_server_core(Representation)</span></code>.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the

@@ -28,6 +28,13 @@ unless already specified explicitly. This TLS-aware behavior applies
 notably to ``http_process_transport``, which provides transport support
 for secure schemes via the same ``http_transport_protocol`` interface.
 
+Use ``http_client(chars)`` or ``http_client(codes)`` to receive decoded
+text bodies and form values as lists. The plain ``http_client`` object
+uses atoms. The facade specializes either built-in transport
+automatically. An explicitly parameterized transport or a custom
+transport controls its own representation. For stream-based exchanges,
+use ``http_client_core(Representation)``.
+
 API documentation
 -----------------
 

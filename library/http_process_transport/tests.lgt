@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-08-13,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_process_transport" library.'
 	]).
 
@@ -37,7 +37,7 @@
 		setup_call_cleanup/3
 	]).
 
-	cover(http_process_transport).
+	cover(http_process_transport(_)).
 
 	test(http_process_transport_open_connection_4_01, deterministic) :-
 		http_process_transport::valid_options([type(text)]).

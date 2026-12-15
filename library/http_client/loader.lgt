@@ -29,6 +29,7 @@
 		logtalk_load(hashes(loader)),
 		logtalk_load(uuid(loader)),
 		logtalk_load(http_core(loader)),
+		logtalk_load(http_client_core(loader)),
 		logtalk_load(http_multipart(loader)),
 		logtalk_load(http_socket_transport(loader)),
 		logtalk_load(http_process_transport(loader)),

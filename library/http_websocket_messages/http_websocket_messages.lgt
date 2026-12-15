@@ -19,18 +19,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_websocket_messages(_TextRepresentation_)).
+:- object(http_websocket_messages(_Representation_)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-26,
+		date is 2026-12-15,
 		comment is 'Transport-neutral WebSocket message predicates built on top of the http_websocket frame layer.',
 		remarks is [
 			'Fragmentation model' - 'This layer reassembles fragmented text and binary messages only when all continuation frames arrive contiguously. Interleaved control frames during fragmented messages raise ``http_websocket_message_sequence``. Use ``http_websocket_session`` for RFC 6455 live-stream processing that must surface interleaved control frames while reassembling data messages.'
 		],
 		parameters is [
-			'TextRepresentation' - 'Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.'
+			'Representation' - 'Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.'
 		]
 	]).
 
@@ -140,9 +140,32 @@
 		]
 	]).
 
+	:- protected(validate_text_representation/0).
+	:- info(validate_text_representation/0, [
+		comment is 'Checks the representation parameter before starting a session.'
+	]).
+
+	:- protected(atom_text/2).
+	:- mode(atom_text(+atom, -term), one).
+	:- info(atom_text/2, [
+		comment is 'Converts an atom to the selected WebSocket payload representation.',
+		argnames is ['Atom', 'Text']
+	]).
+
 	:- uses(list, [
 		append/3, reverse/2
 	]).
+
+	validate_text_representation :-
+		Representation = _Representation_,
+		(	(Representation == atom; Representation == chars; Representation == codes) ->
+			true
+		;	domain_error(http_websocket_text_representation, Representation)
+		).
+
+	atom_text(Atom, Text) :-
+		atom_codes(Atom, Codes),
+		codes_text(_Representation_, Codes, Text).
 
 	message(Type, Payload0, Message) :-
 		encode_message(message(Type, Payload0), Message, _Opcode, _PayloadBytes).
@@ -304,16 +327,16 @@
 		).
 
 	text_bytes(Text0, Text, Bytes) :-
-		(	text_codes(_TextRepresentation_, Text0, Codes),
+		(	text_codes(_Representation_, Text0, Codes),
 		 	utf_8::codes_to_bytes(Codes, Bytes),
-			codes_text(_TextRepresentation_, Codes, Text) ->
+			codes_text(_Representation_, Codes, Text) ->
 			true
 		;	domain_error(http_websocket_message_text, Text0)
 		).
 
 	bytes_text(Bytes, Text) :-
 		(	utf_8::bytes_to_codes(Bytes, Codes),
-			codes_text(_TextRepresentation_, Codes, Text) ->
+			codes_text(_Representation_, Codes, Text) ->
 			true
 		;	domain_error(http_websocket_message_text, Bytes)
 		).
@@ -359,9 +382,9 @@
 	extends(http_websocket_messages(atom))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-26,
+		date is 2026-12-15,
 		comment is 'Transport-neutral WebSocket message predicates using atoms for text messages and close reasons.'
 	]).
 

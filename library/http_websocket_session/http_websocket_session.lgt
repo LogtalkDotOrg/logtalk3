@@ -86,8 +86,8 @@
 :- end_object.
 
 
-:- object(http_websocket_session(_Role_, _TextRepresentation_),
-	extends(http_websocket_messages(_TextRepresentation_))).
+:- object(http_websocket_session(_Role_, _Representation_),
+	extends(http_websocket_messages(_Representation_))).
 
 	:- info([
 		version is 1:0:0,
@@ -96,7 +96,7 @@
 		comment is 'Stateful WebSocket session predicates that build on top of the message layer to surface interleaved control frames, apply role-aware masking policies, and track close-handshake state. The callback-driven session loops are provided by the http_websocket_service library.',
 		parameters is [
 			'Role' - 'Peer role for masking policy. Possible values are ``client`` and ``server``.',
-			'TextRepresentation' - 'Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.'
+			'Representation' - 'Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.'
 		],
 		remarks is [
 			'Option precedence' - 'When the same read or write option is given multiple times, the first occurrence is used.'

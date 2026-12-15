@@ -1,15 +1,15 @@
-.. index:: single: http_websocket_session(Role,TextRepresentation)
+.. index:: single: http_websocket_session(Role,Representation)
 .. _http_websocket_session/2:
 
 .. rst-class:: right
 
 **object**
 
-``http_websocket_session(Role,TextRepresentation)``
-===================================================
+``http_websocket_session(Role,Representation)``
+===============================================
 
 * ``Role`` - Peer role for masking policy. Possible values are ``client`` and ``server``.
-* ``TextRepresentation`` - Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.
+* ``Representation`` - Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.
 
 
 Stateful WebSocket session predicates that build on top of the message layer to surface interleaved control frames, apply role-aware masking policies, and track close-handshake state. The callback-driven session loops are provided by the http_websocket_service library.
@@ -26,7 +26,7 @@ Stateful WebSocket session predicates that build on top of the message layer to 
 
 
 | **Extends:**
-|    ``public`` :ref:`http_websocket_messages(TextRepresentation) <http_websocket_messages/1>`
+|    ``public`` :ref:`http_websocket_messages(Representation) <http_websocket_messages/1>`
 | **Uses:**
 |    :ref:`crypto <crypto/0>`
 |    :ref:`http_websocket_frames <http_websocket_frames/0>`

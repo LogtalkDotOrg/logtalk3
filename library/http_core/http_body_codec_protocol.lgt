@@ -22,9 +22,9 @@
 :- protocol(http_body_codec_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-06-26,
+		date is 2026-12-15,
 		comment is 'Protocol for portable HTTP body codecs.'
 	]).
 
@@ -36,27 +36,25 @@
 	]).
 
 	:- public(encode_body/4).
-	:- mode(encode_body(+atom, ++term, +list(compound), -compound), one_or_error).
+	:- mode(encode_body(+atom, ++term, -compound, +list(compound)), one_or_error).
 	:- info(encode_body/4, [
-		comment is 'Encodes a semantic payload term for the given media type and options into a normalized HTTP body term.',
-		argnames is ['MediaType', 'Payload', 'Options', 'Body'],
+		comment is 'Encodes a semantic payload term into a normalized HTTP body term for the given media type using a validated options list.',
+		argnames is ['MediaType', 'Payload', 'Body', 'Options'],
 		exceptions is [
 			'``MediaType`` is not a valid HTTP media type atom' - domain_error(http_media_type, 'MediaType'),
 			'``Payload`` is not valid for ``MediaType``' - domain_error(http_body_payload, 'Payload'),
-			'``Options`` is not a valid HTTP body options list' - domain_error(http_body_options, 'Options'),
 			'``Body`` is not a valid normalized HTTP body term' - domain_error(http_body, 'Body')
 		]
 	]).
 
 	:- public(decode_body/4).
-	:- mode(decode_body(+atom, ++compound, +list(compound), -term), one_or_error).
+	:- mode(decode_body(+atom, ++compound, -term, +list(compound)), one_or_error).
 	:- info(decode_body/4, [
-		comment is 'Decodes a normalized HTTP body term for the given media type and options into a semantic payload term.',
-		argnames is ['MediaType', 'Body', 'Options', 'Payload'],
+		comment is 'Decodes a normalized HTTP body term into a semantic payload term for the given media type using a validated options list.',
+		argnames is ['MediaType', 'Body', 'Payload', 'Options'],
 		exceptions is [
 			'``MediaType`` is not a valid HTTP media type atom' - domain_error(http_media_type, 'MediaType'),
 			'``Body`` is not a valid normalized HTTP body term' - domain_error(http_body, 'Body'),
-			'``Options`` is not a valid HTTP body options list' - domain_error(http_body_options, 'Options'),
 			'``Payload`` cannot be decoded from ``Body`` for ``MediaType``' - domain_error(http_body_payload, 'Payload')
 		]
 	]).

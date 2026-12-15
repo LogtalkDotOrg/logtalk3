@@ -88,7 +88,7 @@ Where:
   - `status(Code)`
   - `status(Code, Reason)`
 
-The parameterized object `http_websocket_messages(TextRepresentation)` accepts
+The parameterized object `http_websocket_messages(Representation)` accepts
 `atom`, `chars`, or `codes`. The plain `http_websocket_messages` object uses
 atoms.
 

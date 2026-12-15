@@ -23,9 +23,9 @@
 	extends(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-06,
+		date is 2026-12-15,
 		comment is 'Internal shared helpers for the open_id library.'
 	]).
 
@@ -72,8 +72,7 @@
 		exceptions is [
 			'The HTTP body sink is a variable' - instantiation_error,
 			'The HTTP body sink is not a valid sink term' - domain_error(http_sink, 'Sink'),
-			'``Pairs`` cannot be represented as an HTTP form body' - domain_error(http_body, 'Body'),
-			'The HTTP body options are invalid' - domain_error(http_body_options, 'Options')
+			'``Pairs`` cannot be represented as an HTTP form body' - domain_error(http_body, 'Body')
 		]
 	]).
 
@@ -303,7 +302,7 @@
 		).
 
 	query_atom(Pairs, Query) :-
-		http_core::encode_body('application/x-www-form-urlencoded', Pairs, [], Body),
+		http_core::encode_body('application/x-www-form-urlencoded', Pairs, Body, []),
 		http_core::generate_body(atom(Query), Body, []).
 
 	space_atom(Atom, Atom) :-

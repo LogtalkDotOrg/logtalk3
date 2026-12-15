@@ -11,9 +11,9 @@
 	imports(open_id_helpers)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-15,
 		comment is 'HTTP-facing OpenID Connect client predicates.'
 	]).
 
@@ -290,7 +290,7 @@
 		atomic_list_concat(['Bearer ', AccessToken], Authorization).
 
 	form_urlencoded_value(Value, EncodedValue) :-
-		encode_body('application/x-www-form-urlencoded', [value-Value], [], Body),
+		encode_body('application/x-www-form-urlencoded', [value-Value], Body, []),
 		generate_body(atom(Query), Body, []),
 		atom_concat('value=', EncodedValue, Query).
 

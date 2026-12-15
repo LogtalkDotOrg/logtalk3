@@ -19,14 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_multipart,
+:- object(http_multipart(_Representation_),
 	imports(http_text_helpers)).
 
 	:- info([
-		version is 1:1:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-09-24,
-		comment is 'Multipart helper predicates built on top of the normalized body and part terms provided by the http library.'
+		date is 2026-12-15,
+		comment is 'Multipart helper predicates built on top of the normalized body and part terms provided by the http library.',
+		parameters is [
+			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		]
 	]).
 
 	:- public(body/3).
@@ -48,16 +51,18 @@
 	]).
 
 	:- public(parse/4).
-	:- mode(parse(++compound, +atom, +list, -compound), one_or_error).
+	:- mode(parse(++compound, +atom, -compound, +list), one_or_error).
 
 	:- info(parse/4, [
 		comment is 'Parses a multipart body from a source term by delegating to the underlying ``http_core::parse_body/4`` predicate after validating the media type.',
-		argnames is ['Source', 'MediaType', 'Options', 'Body'],
+		argnames is ['Source', 'MediaType', 'Body', 'Options'],
 		exceptions is [
 			'``MediaType`` is not a valid multipart media type atom' - domain_error(http_multipart_media_type, 'MediaType'),
-			'``Source`` is a variable' - instantiation_error,
+			'``Source`` or ``Options`` is a variable, or ``Options`` is a partial list or contains a variable element' - instantiation_error,
 			'``Source`` is neither a variable nor a valid HTTP source term' - domain_error(http_source, 'Source'),
-			'``Options`` is not a valid HTTP body options list' - domain_error(http_body_options, 'Options'),
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` in ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not a valid HTTP body option' - domain_error(option, 'Option'),
 			'No registered HTTP body codec exists for ``MediaType`` when codec-based decoding is required' - existence_error(http_body_codec, 'MediaType'),
 			'The parsed body is not a valid normalized multipart body term' - domain_error(http_multipart_body, 'Body')
 		]
@@ -71,9 +76,11 @@
 		argnames is ['Sink', 'Body', 'Options'],
 		exceptions is [
 			'``Body`` is not a valid normalized multipart body term' - domain_error(http_multipart_body, 'Body'),
-			'``Sink`` is a variable' - instantiation_error,
+			'``Sink`` or ``Options`` is a variable, or ``Options`` is a partial list or contains a variable element' - instantiation_error,
 			'``Sink`` is neither a variable nor a valid HTTP sink term' - domain_error(http_sink, 'Sink'),
-			'``Options`` is not a valid HTTP body options list' - domain_error(http_body_options, 'Options'),
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'``Option`` in ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Option`` is not a valid HTTP body option' - domain_error(option, 'Option'),
 			'No registered HTTP body codec exists for the body media type when codec-based encoding is required' - existence_error(http_body_codec, 'MediaType')
 		]
 	]).
@@ -175,7 +182,7 @@
 	:- public(file/6).
 	:- mode(file(+compound, -atom, -atom, -atom, -compound, -list(compound)), zero_or_one).
 	:- info(file/6, [
-		comment is 'True when the validated multipart part is a form-data file part, returning its field name, filename, media type, payload term, and additional disposition parameters.',
+		comment is 'True when the validated multipart part is a form-data file part, returning its field name, filename, media type, payload term, and additional disposition parameters. An empty part returns ``binary([])`` and defaults to ``application/octet-stream`` when it lacks a declared media type.',
 		argnames is ['Part', 'Name', 'Filename', 'MediaType', 'Payload', 'Parameters']
 	]).
 
@@ -230,14 +237,14 @@
 	is_body(Body) :-
 		catch(validate_multipart_body(Body), _, fail).
 
-	parse(Source, MediaType, Options, Body) :-
+	parse(Source, MediaType, Body, Options) :-
 		validate_multipart_media_type(MediaType),
-		http_core::parse_body(Source, MediaType, Options, Body),
+		http_core(_Representation_)::parse_body(Source, MediaType, Body, Options),
 		validate_multipart_body(Body).
 
 	generate(Sink, Body, Options) :-
 		validate_multipart_body(Body),
-		http_core::generate_body(Sink, Body, Options).
+		http_core(_Representation_)::generate_body(Sink, Body, Options).
 
 	media_type(Body, MediaType) :-
 		validate_multipart_body(Body),
@@ -286,7 +293,8 @@
 	file(Part, Name, Filename, MediaType, Payload, Parameters) :-
 		validate_multipart_part(Part),
 		part_form_data_disposition(Part, Name, yes(Filename), Parameters),
-		part_body(Part, content(MediaType, Payload)),
+		Part = part(Headers, Body, Properties),
+		file_body_payload(Body, Headers, Properties, MediaType, Payload),
 		!.
 
 	field_part(Name, Value, Parameters, Part) :-
@@ -409,9 +417,34 @@
 	reserved_form_data_parameter_name(name).
 	reserved_form_data_parameter_name(filename).
 
-	field_body_value(content(_MediaType, text(Value)), Value).
+	field_body_value(empty, Value) :-
+		^^validate_text_representation(_Representation_),
+		string(_Representation_)::string_codes(Value, []).
+	field_body_value(content(_MediaType, text(Text)), Value) :-
+		(	_Representation_ == atom ->
+			Value = Text
+		;	^^validate_text_representation(_Representation_),
+			text_to_codes(Text, Codes),
+			string(_Representation_)::string_codes(Value, Codes)
+		).
 	field_body_value(content('application/octet-stream', binary(Bytes)), Value) :-
-		atom_codes(Value, Bytes).
+		^^validate_text_representation(_Representation_),
+		string(_Representation_)::string_codes(Value, Bytes).
+
+	file_body_payload(content(MediaType, Payload), _Headers, _Properties, MediaType, Payload).
+	file_body_payload(empty, Headers, Properties, MediaType, binary([])) :-
+		(	memberchk(content_type-Value, Headers) ->
+			part_content_type(Value, MediaType)
+		;	memberchk(content_type(DeclaredMediaType, _), Properties) ->
+			MediaType = DeclaredMediaType
+		;	MediaType = 'application/octet-stream'
+		).
+
+	part_content_type(media_type(MediaType, _), MediaType) :-
+		!.
+	part_content_type(Value, MediaType) :-
+		http_core::generate_headers(codes(Codes), [content_type-Value]),
+		http_core::parse_headers(codes(Codes), [content_type-media_type(MediaType, _)]).
 
 	valid_multipart_media_type(MediaType) :-
 		catch(http_core::response(http(1, 1), status(200, 'OK'), [], content(MediaType, binary([])), [], _Response), _, fail),
@@ -652,10 +685,10 @@
 		codes_without_line_breaks(Codes).
 
 	text_to_codes(Text, Codes) :-
-		(	atom(Text) ->
-			atom_codes(Text, Codes)
-		;	valid(list(character), Text) ->
+		(	valid(list(character), Text) ->
 			chars_to_codes(Text, Codes)
+		;	atom(Text) ->
+			atom_codes(Text, Codes)
 		;	Codes = Text
 		).
 
@@ -673,5 +706,18 @@
 		normalize_atom_text(MediaType1, NormalizedMediaType1),
 		normalize_atom_text(MediaType2, NormalizedMediaType2),
 		NormalizedMediaType1 == NormalizedMediaType2.
+
+:- end_object.
+
+
+:- object(http_multipart,
+	extends(http_multipart(atom))).
+
+	:- info([
+		version is 2:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Multipart body predicates using atoms for decoded field values.'
+	]).
 
 :- end_object.

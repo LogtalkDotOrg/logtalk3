@@ -19,14 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_client,
-	imports([options, http_message_helpers, http_text_helpers, http_origin_site_helpers])).
+:- object(http_client(_Representation_),
+	imports((options, http_message_helpers, http_text_helpers, http_origin_site_helpers, http_transport_text))).
 
 	:- info([
-		version is 1:1:1,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-20,
-		comment is 'Request-oriented HTTP client facade built on top of the URL and HTTP transport libraries.'
+		date is 2026-12-14,
+		comment is 'Request-oriented HTTP client facade built on top of the URL and HTTP transport libraries.',
+		parameters is [
+			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		]
 	]).
 
 	:- public(request/4).
@@ -436,8 +439,8 @@
 		Transport::open_connection(Host, Port, Connection, ConnectionOptions),
 		catch(
 			(	Transport::connection_streams(Connection, Input, Output),
-				http_client_core::write_request(Output, Request),
-				http_client_core::read_response_head(Input, Response),
+				http_client_core(_Representation_)::write_request(Output, Request),
+				http_client_core(_Representation_)::read_response_head(Input, Response),
 				validate_sse_response(Response)
 			),
 			Error,
@@ -735,8 +738,10 @@
 
 	resolve_request_transport(Scheme, default, Transport) :-
 		!,
-		default_transport(Scheme, Transport).
-	resolve_request_transport(Scheme, Transport, Transport) :-
+		default_transport(Scheme, DefaultTransport),
+		^^text_transport(_Representation_, DefaultTransport, Transport).
+	resolve_request_transport(Scheme, Transport0, Transport) :-
+		^^text_transport(_Representation_, Transport0, Transport),
 		validate_transport(Transport),
 		(	Transport::supported_request_scheme(Scheme) ->
 			true
@@ -745,8 +750,10 @@
 
 	resolve_websocket_transport(Scheme, default, Transport) :-
 		!,
-		default_transport(Scheme, Transport).
-	resolve_websocket_transport(Scheme, Transport, Transport) :-
+		default_transport(Scheme, DefaultTransport),
+		^^text_transport(_Representation_, DefaultTransport, Transport).
+	resolve_websocket_transport(Scheme, Transport0, Transport) :-
+		^^text_transport(_Representation_, Transport0, Transport),
 		validate_transport(Transport),
 		(	Transport::supported_websocket_scheme(Scheme) ->
 			true
@@ -957,7 +964,7 @@
 		append_query_text(URLQuery, QueryFromOptions, Query).
 
 	encode_query_pairs(QueryPairs, Query) :-
-		http_core::encode_body('application/x-www-form-urlencoded', QueryPairs, [], Body),
+		http_core::encode_body('application/x-www-form-urlencoded', QueryPairs, Body, []),
 		http_core::generate_body(atom(Query), Body, []).
 
 	append_query_text('', Query, Query) :-
@@ -1014,5 +1021,18 @@
 
 	lowercase_ascii_codes(Codes, LowercaseCodes) :-
 		^^lowercase_ascii_codes(Codes, LowercaseCodes).
+
+:- end_object.
+
+
+:- object(http_client,
+	extends(http_client(atom))).
+
+	:- info([
+		version is 1:2:0,
+		author is 'Paulo Moura',
+		date is 2026-12-14,
+		comment is 'HTTP client facade using atoms for decoded body text.'
+	]).
 
 :- end_object.

@@ -35,6 +35,8 @@
 		logtalk_load(term_io(loader)),
 		logtalk_load(http_client(loader)),
 		logtalk_load(http_server_core(loader)),
+		logtalk_load(http_websocket_messages(loader)),
+		logtalk_load(http_websocket_session(loader)),
 		logtalk_load(http_websocket_service(loader)),
 		logtalk_load(http_websocket, [optimize(on)])
 	)).

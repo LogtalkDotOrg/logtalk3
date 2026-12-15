@@ -27,6 +27,15 @@ wire parsing and generation for the message start-lines, headers, and bodies,
 plus semantic normalization for a core set of frequently used headers.
 
 
+Use `http_core(Representation)` to select `atom`, `chars`, or `codes` for
+parsed `text(Text)` bodies and URL-encoded form values, including bodies in
+nested multipart parts. The plain `http_core` object selects `atom`. The
+`chars` and `codes` representations use bare lists. Form names, query
+parameters in the request target, headers, and structured JSON retain their
+existing representations. Constructors and generators accept all supported
+text representations.
+
+
 API documentation
 -----------------
 
@@ -148,6 +157,12 @@ Supported body terms are:
 - `content(MediaType, json(Term))`
 - `content(MediaType, form(Pairs))`
 - `content(MediaType, multipart(Parts))`
+
+When a URL-encoded form body has no declared charset, the parser tries UTF-8
+for each field name and value after percent-decoding. If UTF-8 decoding fails
+for a name or value, the parser uses its octets directly as character codes.
+Malformed text in a supported declared charset raises
+`syntax_error(http_form_text)`.
 
 Multipart parts use recursive normalized terms:
 

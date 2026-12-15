@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>http_websocket_session(Role,TextRepresentation) &mdash; Logtalk 3.104.0</title>
+  <title>http_websocket_session(Role,Representation) &mdash; Logtalk 3.104.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=0e9007aa" />
@@ -221,7 +221,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#http-websocket-session"><span class="xref std std-ref">http_websocket_session</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_client_session_0.html">http_websocket_client_session</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_server_session_0.html">http_websocket_server_session</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">http_websocket_session(Role,TextRepresentation)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">http_websocket_session(Role,Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_session_read_options_0.html">http_websocket_session_read_options</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_session_write_options_0.html">http_websocket_session_write_options</a></li>
 </ul>
@@ -497,7 +497,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="library_index.html">Libraries</a></li>
-      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">http_websocket_session(Role,TextRepresentation)</span></code></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">http_websocket_session(Role,Representation)</span></code></li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/http_websocket_session_2.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -508,11 +508,11 @@
            <div itemprop="articleBody">
              
   <p class="right" id="http-websocket-session-2"><span id="index-0"></span><strong>object</strong></p>
-<section id="http-websocket-session-role-textrepresentation">
-<h1><code class="docutils literal notranslate"><span class="pre">http_websocket_session(Role,TextRepresentation)</span></code><a class="headerlink" href="#http-websocket-session-role-textrepresentation" title="Link to this heading"></a></h1>
+<section id="http-websocket-session-role-representation">
+<h1><code class="docutils literal notranslate"><span class="pre">http_websocket_session(Role,Representation)</span></code><a class="headerlink" href="#http-websocket-session-role-representation" title="Link to this heading"></a></h1>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Role</span></code> - Peer role for masking policy. Possible values are <code class="docutils literal notranslate"><span class="pre">client</span></code> and <code class="docutils literal notranslate"><span class="pre">server</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">TextRepresentation</span></code> - Text representation to be used for text messages and close reasons. Possible values are <code class="docutils literal notranslate"><span class="pre">atom</span></code> (default), <code class="docutils literal notranslate"><span class="pre">chars</span></code>, and <code class="docutils literal notranslate"><span class="pre">codes</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Representation</span></code> - Text representation to be used for text messages and close reasons. Possible values are <code class="docutils literal notranslate"><span class="pre">atom</span></code> (default), <code class="docutils literal notranslate"><span class="pre">chars</span></code>, and <code class="docutils literal notranslate"><span class="pre">codes</span></code>.</p></li>
 </ul>
 <p>Stateful WebSocket session predicates that build on top of the message layer to surface interleaved control frames, apply role-aware masking policies, and track close-handshake state. The callback-driven session loops are provided by the http_websocket_service library.</p>
 <div class="line-block">
@@ -535,7 +535,7 @@
 <div class="line-block">
 <div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1"><span class="std std-ref">http_websocket_messages(TextRepresentation)</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1"><span class="std std-ref">http_websocket_messages(Representation)</span></a></div>
 </div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">

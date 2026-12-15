@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="http_websocket_server_service(HTTPTransport)" href="http_websocket_server_service_1.html" />
-    <link rel="prev" title="http_websocket_client_service(HTTPTransport)" href="http_websocket_client_service_1.html" />
+    <link rel="next" title="http_websocket_server_service(Transport)" href="http_websocket_server_service_1.html" />
+    <link rel="prev" title="http_websocket_client_service(HTTPTransport,Representation)" href="http_websocket_client_service_2.html" />
    
 </head>
 
@@ -219,13 +219,16 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-websocket-messages"><span class="xref std std-ref">http_websocket_messages</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#http-websocket-service"><span class="xref std std-ref">http_websocket_service</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_0.html">http_websocket_client_service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_1.html">http_websocket_client_service(HTTPTransport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_1.html">http_websocket_client_service(Transport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_2.html">http_websocket_client_service(HTTPTransport,Representation)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">http_websocket_server_service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_1.html">http_websocket_server_service(HTTPTransport)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_service_3.html">http_websocket_service(HTTPTransport,Role,TextRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_1.html">http_websocket_server_service(Transport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_2.html">http_websocket_server_service(HTTPTransport,Representation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_service_3.html">http_websocket_service(HTTPTransport,Role,Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_service_handler_protocol_0.html">http_websocket_service_handler_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_service_loop_options_0.html">http_websocket_service_loop_options</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_service_registry_0.html">http_websocket_service_registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_service_registry_1.html">http_websocket_service_registry(Representation)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-websocket-session"><span class="xref std std-ref">http_websocket_session</span></a></li>
@@ -522,8 +525,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-07-09</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-15</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -534,7 +537,7 @@
 <div class="line-block">
 <div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_service_3.html#http-websocket-service-3"><span class="std std-ref">http_websocket_service(http_socket_transport,server,atom)</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_server_service_2.html#http-websocket-server-service-2"><span class="std std-ref">http_websocket_server_service(http_socket_transport,atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -546,7 +549,7 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-initial-state-1"><span class="std std-ref">initial_state/1</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-is-message-1"><span class="std std-ref">is_message/1</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-is-state-1"><span class="std std-ref">is_state/1</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-message-3"><span class="std std-ref">message/3</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-payload-2"><span class="std std-ref">payload/2</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-read-message-2"><span class="std std-ref">read_message/2</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-read-message-4"><span class="std std-ref">read_message/4</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-read-message-5"><span class="std std-ref">read_message/5</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-read-message-6"><span class="std std-ref">read_message/6</span></a>  <a class="reference internal" href="http_websocket_service_3.html#http-websocket-service-3-run-session-3"><span class="std std-ref">run_session/3</span></a>  <a class="reference internal" href="http_websocket_service_3.html#http-websocket-service-3-run-session-4"><span class="std std-ref">run_session/4</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-type-2"><span class="std std-ref">type/2</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-write-message-2"><span class="std std-ref">write_message/2</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-write-message-3"><span class="std std-ref">write_message/3</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-write-message-4"><span class="std std-ref">write_message/4</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-write-message-5"><span class="std std-ref">write_message/5</span></a></div>
+<div class="line"> <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-initial-state-1"><span class="std std-ref">initial_state/1</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-is-message-1"><span class="std std-ref">is_message/1</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-is-state-1"><span class="std std-ref">is_state/1</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-message-3"><span class="std std-ref">message/3</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-payload-2"><span class="std std-ref">payload/2</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-read-message-2"><span class="std std-ref">read_message/2</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-read-message-4"><span class="std std-ref">read_message/4</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-read-message-5"><span class="std std-ref">read_message/5</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-read-message-6"><span class="std std-ref">read_message/6</span></a>  <a class="reference internal" href="http_websocket_server_service_2.html#http-websocket-server-service-2-request-shutdown-1"><span class="std std-ref">request_shutdown/1</span></a>  <a class="reference internal" href="http_websocket_service_3.html#http-websocket-service-3-run-session-3"><span class="std std-ref">run_session/3</span></a>  <a class="reference internal" href="http_websocket_service_3.html#http-websocket-service-3-run-session-4"><span class="std std-ref">run_session/4</span></a>  <a class="reference internal" href="http_websocket_server_service_2.html#http-websocket-server-service-2-serve-once-6"><span class="std std-ref">serve_once/6</span></a>  <a class="reference internal" href="http_websocket_server_service_2.html#http-websocket-server-service-2-serve-once-7"><span class="std std-ref">serve_once/7</span></a>  <a class="reference internal" href="http_websocket_server_service_2.html#http-websocket-server-service-2-serve-until-shutdown-5"><span class="std std-ref">serve_until_shutdown/5</span></a>  <a class="reference internal" href="http_websocket_server_service_2.html#http-websocket-server-service-2-serve-until-shutdown-6"><span class="std std-ref">serve_until_shutdown/6</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-type-2"><span class="std std-ref">type/2</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-write-message-2"><span class="std std-ref">write_message/2</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-write-message-3"><span class="std std-ref">write_message/3</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-write-message-4"><span class="std std-ref">write_message/4</span></a>  <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2-write-message-5"><span class="std std-ref">write_message/5</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
@@ -579,8 +582,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="http_websocket_client_service_1.html" class="btn btn-neutral float-left" title="http_websocket_client_service(HTTPTransport)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="http_websocket_server_service_1.html" class="btn btn-neutral float-right" title="http_websocket_server_service(HTTPTransport)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="http_websocket_client_service_2.html" class="btn btn-neutral float-left" title="http_websocket_client_service(HTTPTransport,Representation)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="http_websocket_server_service_1.html" class="btn btn-neutral float-right" title="http_websocket_server_service(Transport)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

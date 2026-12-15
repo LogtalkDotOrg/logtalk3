@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_client" library.',
 		parnames is ['HTTPTransport']
 	]).
@@ -39,12 +39,13 @@
 	]).
 
 	:- uses(user, [
-		atomic_list_concat/2
+		atomic_list_concat/2, setup_call_cleanup/3
 	]).
 
 	condition(current_object(_HTTPTransport_)).
 
 	cover(http_client).
+	cover(http_client(_)).
 
 	:- if(current_logtalk_flag(threads, supported)).
 
@@ -91,6 +92,25 @@
 		close_listener(Listener),
 		status(Response, status(200, 'OK')),
 		body(Response, content('text/plain', text(hello))).
+
+	test(http_client_server_text_representations, deterministic, [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		Codes = [0xE9, 0xA3],
+		atom_codes(Atom, Codes),
+		atom_chars(Atom, Chars),
+		Handler = text_representation_http_client_handler(Chars),
+		setup_call_cleanup(
+			http_server(chars)::open(Port, Server, [transport(_HTTPTransport_)]),
+			(	threaded_once(http_server(chars)::serve_once(Server, Handler, _), Tag),
+				local_http_url(Port, '/text', URL),
+				http_client(codes)::post(URL, content('text/plain', text(Codes)), Response, [transport(_HTTPTransport_), headers([content_type-media_type('text/plain', [charset-'utf-8'])])]),
+				threaded_exit(http_server(chars)::serve_once(Server, Handler, _), Tag)
+			),
+			http_server(chars)::close(Server)
+		),
+		status(Response, status(200, 'OK')),
+		body(Response, Body),
+		Body == content('text/plain', text(Codes)),
+		property(Response, content_length(4)).
 
 	test(http_client_query_4_01, deterministic) :-
 		open_listener('127.0.0.1', Port, Listener, []),
@@ -497,9 +517,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-26,
+		date is 2026-12-15,
 		comment is 'Regression tests for scheme-derived defaults in the "http_client" library.'
 	]).
 
@@ -508,6 +528,7 @@
 	]).
 
 	cover(http_client).
+	cover(http_client(_)).
 
 	test(http_client_get_https_3_01, deterministic) :-
 		http_client::get('https://example.com/profile', Response, [transport(probe_http_client_socket)]),

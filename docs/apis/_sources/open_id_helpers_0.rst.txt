@@ -14,8 +14,8 @@ Internal shared helpers for the open_id library.
 |    ``logtalk_load(open_id(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-06
+| **Version:** 1:0:1
+| **Date:** 2026-12-15
 
 | **Compilation flags:**
 |    ``static``
@@ -166,8 +166,6 @@ Encodes query parameters as a URL query atom.
 |        ``domain_error(http_sink,Sink)``
 |    ``Pairs`` cannot be represented as an HTTP form body:
 |        ``domain_error(http_body,Body)``
-|    The HTTP body options are invalid:
-|        ``domain_error(http_body_options,Options)``
 
 
 ------------

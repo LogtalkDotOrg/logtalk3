@@ -19,14 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_server_core,
+:- object(http_server_core(_Representation_),
 	imports(http_message_helpers)).
 
 	:- info([
-		version is 1:1:1,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-08-07,
-		comment is 'Portable stream-based HTTP server orchestration predicates.'
+		date is 2026-12-15,
+		comment is 'Portable stream-based HTTP server orchestration predicates.',
+		parameters is [
+			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		]
 	]).
 
 	:- public(read_request/2).
@@ -44,7 +47,8 @@
 		exceptions is [
 			'``Output`` is invalid for the delegated HTTP response generator' - domain_error(http_sink, stream('Output')),
 			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response'),
-			'The response body file range is outside the file contents' - domain_error(http_body_file_range, file('File', 'Offset', 'Length'))
+			'The response body file range is outside the file contents' - domain_error(http_body_file_range, file('File', 'Offset', 'Length')),
+			'The response cannot be serialized as wire bytes' - representation_error(byte)
 		]
 	]).
 
@@ -128,7 +132,8 @@
 		exceptions is [
 			'``Handler`` does not conform to the HTTP handler protocol' - domain_error(http_handler_protocol, 'Handler'),
 			'``Output`` is invalid for the delegated HTTP response generator' - domain_error(http_sink, stream('Output')),
-			'The generated response is not a valid normalized HTTP response term' - domain_error(http_response, 'Response')
+			'The generated response is not a valid normalized HTTP response term' - domain_error(http_response, 'Response'),
+			'The response cannot be serialized as wire bytes' - representation_error(byte)
 		]
 	]).
 
@@ -159,7 +164,7 @@
 
 	read_request(Input, Request) :-
 		read_request_bytes(Input, Bytes),
-		(	http_core::parse_request(bytes(Bytes), Request) ->
+		(	http_core(_Representation_)::parse_request(bytes(Bytes), Request) ->
 			true
 		;	domain_error(http_request_stream, malformed_request(Bytes))
 		).
@@ -172,7 +177,7 @@
 		write_file_bytes(Output, File, Offset, Length),
 		flush_output(Output).
 	write_response(Output, Response) :-
-		http_core::generate_response(bytes(Bytes), Response),
+		http_core(_Representation_)::generate_response(bytes(Bytes), Response),
 		write_bytes(Bytes, Output),
 		flush_output(Output).
 
@@ -388,7 +393,8 @@
 		Version =\= 13.
 
 	upgrade_required_response(Response) :-
-		http_core::response(http(1, 1), status(426, 'Upgrade Required'), [], content('text/plain', text('Upgrade Required')), [websocket_version(13)], Response).
+		error_body('Upgrade Required', Body),
+		http_core::response(http(1, 1), status(426, 'Upgrade Required'), [], Body, [websocket_version(13)], Response).
 
 	parse_accept_sse_options(Options, Headers, Properties) :-
 		check_accept_sse_options(Options),
@@ -482,6 +488,10 @@
 		http_core::generate_headers(codes(HeaderCodes), Headers),
 		append(StatusLineCodes, HeaderCodes, PrefixCodes),
 		append(PrefixCodes, [0'\r, 0'\n], Bytes),
+		(	type::valid(list(byte), Bytes) ->
+			true
+		;	representation_error(byte)
+		),
 		write_bytes(Bytes, Output),
 		flush_output(Output).
 
@@ -829,6 +839,24 @@
 		error_response(Version, 500, 'Internal Server Error', 'Internal Server Error', Response).
 
 	error_response(Version, Code, Reason, Message, Response) :-
-		http_core::response(Version, status(Code, Reason), [], content('text/plain', text(Message)), [], Response).
+		error_body(Message, Body),
+		http_core::response(Version, status(Code, Reason), [], Body, [], Response).
+
+	error_body(Message, content('text/plain', text(Text))) :-
+		^^validate_text_representation(_Representation_),
+		string(_Representation_)::atom_string(Message, Text).
+
+:- end_object.
+
+
+:- object(http_server_core,
+	extends(http_server_core(atom))).
+
+	:- info([
+		version is 1:2:1,
+		author is 'Paulo Moura',
+		date is 2026-12-14,
+		comment is 'Stream-based HTTP server predicates using atoms for decoded body text.'
+	]).
 
 :- end_object.

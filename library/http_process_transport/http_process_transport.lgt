@@ -19,15 +19,18 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_process_transport,
+:- object(http_process_transport(_Representation_),
 	implements(http_transport_protocol),
 	imports([options, http_message_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
-		date is 2026-11-12,
-		comment is 'Process-backed HTTP transport predicates using the process library and helper processes.'
+		date is 2026-12-15,
+		comment is 'Process-backed HTTP transport predicates using the process library and helper processes.',
+		parameters is [
+			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		]
 	]).
 
 	:- public(temporary_tls_credentials/3).
@@ -393,14 +396,14 @@
 		recycle_managed_connection(PoolId, Connection, Request, Response).
 	exchange(Connection, Request, Response) :-
 		connection_streams(Connection, Input, Output),
-		http_client_core::exchange(Input, Output, Request, Response).
+		http_client_core(_Representation_)::exchange(Input, Output, Request, Response).
 
 	exchange_sequence(http_connection_pool(Host, Port, PoolId), Requests, Responses) :-
 		!,
 		pool_exchange_sequence(PoolId, http_connection_pool(Host, Port, PoolId), Requests, Responses).
 	exchange_sequence(Connection, Requests, Responses) :-
 		connection_streams(Connection, Input, Output),
-		http_client_core::exchange_sequence(Input, Output, Requests, Responses).
+		http_client_core(_Representation_)::exchange_sequence(Input, Output, Requests, Responses).
 
 	exchange(Host, Port, Request, Response) :-
 		exchange(Host, Port, Request, Response, []).
@@ -481,18 +484,18 @@
 	serve_accepted_connection(Input, Output, Handler) :-
 		setup_call_cleanup(
 			adopt_connection_streams(Input, Output),
-			http_server_core::serve_connection(Input, Output, Handler),
+			http_server_core(_Representation_)::serve_connection(Input, Output, Handler),
 			close_stream_pair(Input, Output)
 		).
 
 	serve_accepted_websocket(Input, Output, Handler, Connection, Response, ClientInfo) :-
 		adopt_connection_streams(Input, Output),
-		http_server_core::serve_websocket(Input, Output, Handler, Outcome),
+		http_server_core(_Representation_)::serve_websocket(Input, Output, Handler, Outcome),
 		serve_websocket_outcome(Outcome, Input, Output, Connection, Response, ClientInfo).
 
 	serve_accepted_sse(Input, Output, Handler, Connection, Response, ClientInfo) :-
 		adopt_connection_streams(Input, Output),
-		http_server_core::serve_sse(Input, Output, Handler, Outcome),
+		http_server_core(_Representation_)::serve_sse(Input, Output, Handler, Outcome),
 		serve_sse_outcome(Outcome, Input, Output, Connection, Response, ClientInfo).
 
 	try_accept_bounded_listener_connection(Listener, Input, Output, ClientInfo, Outcome) :-
@@ -2116,5 +2119,18 @@
 		).
 	verify_commands_availability(unknown) :-
 		verify_commands_availability(unix).
+
+:- end_object.
+
+
+:- object(http_process_transport,
+	extends(http_process_transport(atom))).
+
+	:- info([
+		version is 1:6:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Process-backed HTTP transport using atoms for decoded body text.'
+	]).
 
 :- end_object.

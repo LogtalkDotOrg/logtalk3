@@ -19,13 +19,14 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_websocket_service_registry).
+:- object(http_websocket_service_registry(_Representation_)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-26,
-		comment is 'Session registry predicates for active WebSocket sessions and queued broadcast delivery.'
+		date is 2026-12-15,
+		comment is 'Session registry predicates for active WebSocket sessions and queued broadcast delivery.',
+		parnames is ['Representation']
 	]).
 
 	:- public(open/1).
@@ -162,20 +163,20 @@
 		argnames is ['RegistryId']
 	]).
 
-	:- private(registry_state_/2).
-	:- dynamic(registry_state_/2).
-	:- mode(registry_state_(?positive_integer, ?non_negative_integer), zero_or_more).
-	:- info(registry_state_/2, [
+	:- private(registry_state_/3).
+	:- dynamic(registry_state_/3).
+	:- mode(registry_state_(?positive_integer, ?atom, ?non_negative_integer), zero_or_more).
+	:- info(registry_state_/3, [
 		comment is 'Per-registry next session identifier state.',
-		argnames is ['RegistryId', 'NextSessionId']
+		argnames is ['RegistryId', 'Representation', 'NextSessionId']
 	]).
 
-	:- private(registry_session_/3).
-	:- dynamic(registry_session_/3).
-	:- mode(registry_session_(?positive_integer, ?positive_integer, ?list(compound)), zero_or_more).
-	:- info(registry_session_/3, [
+	:- private(registry_session_/4).
+	:- dynamic(registry_session_/4).
+	:- mode(registry_session_(?positive_integer, ?atom, ?positive_integer, ?list(compound)), zero_or_more).
+	:- info(registry_session_/4, [
 		comment is 'Registered sessions and their queued outbound messages indexed by registry identifier. Messages are stored in reverse order to make enqueue operations constant time.',
-		argnames is ['RegistryId', 'SessionId', 'QueuedMessagesReversed']
+		argnames is ['RegistryId', 'Representation', 'SessionId', 'QueuedMessagesReversed']
 	]).
 
 	:- if(current_logtalk_flag(threads, supported)).
@@ -196,7 +197,11 @@
 	]).
 
 	open(Registry) :-
-		open_registry(Registry).
+		Representation = _Representation_,
+		(	(Representation == atom; Representation == chars; Representation == codes) ->
+			open_registry(Registry)
+		;	domain_error(http_websocket_text_representation, Representation)
+		).
 
 	close(Registry) :-
 		close_registry(Registry).
@@ -236,7 +241,7 @@
 		take_pending_messages(Registry, Session, Messages).
 
 	validate_registry_message(Message) :-
-		(	http_websocket_messages::is_message(Message) ->
+		(	http_websocket_messages(_Representation_)::is_message(Message) ->
 			true
 		;	domain_error(http_websocket_service_registry_message, Message)
 		).
@@ -263,14 +268,14 @@
 
 	open_registry(session_registry(RegistryId)) :-
 		allocate_registry_id(RegistryId),
-		assertz(registry_state_(RegistryId, 0)).
+		assertz(registry_state_(RegistryId, _Representation_, 0)).
 
 	close_registry(Registry) :-
 		nonvar(Registry),
 		Registry = session_registry(RegistryId),
 		!,
-		(	retract(registry_state_(RegistryId, _NextSessionId)) ->
-			retractall(registry_session_(RegistryId, _SessionId, _Messages)),
+		(	retract(registry_state_(RegistryId, _Representation_, _NextSessionId)) ->
+			retractall(registry_session_(RegistryId, _Representation_, _SessionId, _Messages)),
 			true
 		;	existence_error(http_websocket_service_registry, session_registry(RegistryId))
 		).
@@ -284,10 +289,10 @@
 		nonvar(Registry),
 		Registry = session_registry(RegistryId),
 		!,
-		(	retract(registry_state_(RegistryId, CurrentSessionId)) ->
+		(	retract(registry_state_(RegistryId, _Representation_, CurrentSessionId)) ->
 			SessionId is CurrentSessionId + 1,
-			assertz(registry_state_(RegistryId, SessionId)),
-			assertz(registry_session_(RegistryId, SessionId, []))
+			assertz(registry_state_(RegistryId, _Representation_, SessionId)),
+			assertz(registry_session_(RegistryId, _Representation_, SessionId, []))
 		;	existence_error(http_websocket_service_registry, session_registry(RegistryId))
 		).
 	register_session(Registry, _Session) :-
@@ -302,7 +307,7 @@
 		Registry = session_registry(RegistryId),
 		Session = websocket_session(RegistryId, SessionId),
 		!,
-		(	retract(registry_session_(RegistryId, SessionId, _Messages)) ->
+		(	retract(registry_session_(RegistryId, _Representation_, SessionId, _Messages)) ->
 			true
 		;	existence_error(http_websocket_service_registry_session, websocket_session(RegistryId, SessionId))
 		).
@@ -320,8 +325,8 @@
 		Registry = session_registry(RegistryId),
 		Session = websocket_session(RegistryId, SessionId),
 		!,
-		(	retract(registry_session_(RegistryId, SessionId, Messages0)) ->
-			assertz(registry_session_(RegistryId, SessionId, [Message| Messages0]))
+		(	retract(registry_session_(RegistryId, _Representation_, SessionId, Messages0)) ->
+			assertz(registry_session_(RegistryId, _Representation_, SessionId, [Message| Messages0]))
 		;	existence_error(http_websocket_service_registry_session, websocket_session(RegistryId, SessionId))
 		).
 	queue_session_message(Registry, Session, _Message) :-
@@ -338,9 +343,9 @@
 		Registry = session_registry(RegistryId),
 		Session = websocket_session(RegistryId, SessionId),
 		!,
-		(	retract(registry_session_(RegistryId, SessionId, Messages0)) ->
+		(	retract(registry_session_(RegistryId, _Representation_, SessionId, Messages0)) ->
 			reverse(Messages0, Messages),
-			assertz(registry_session_(RegistryId, SessionId, []))
+			assertz(registry_session_(RegistryId, _Representation_, SessionId, []))
 		;	existence_error(http_websocket_service_registry_session, websocket_session(RegistryId, SessionId))
 		).
 	take_pending_messages(Registry, Session, _Messages) :-
@@ -355,8 +360,8 @@
 		nonvar(Registry),
 		Registry = session_registry(RegistryId),
 		!,
-		(	registry_state_(RegistryId, _NextSessionId) ->
-			findall(websocket_session(RegistryId, SessionId), registry_session_(RegistryId, SessionId, _Messages), Sessions)
+		(	registry_state_(RegistryId, _Representation_, _NextSessionId) ->
+			findall(websocket_session(RegistryId, SessionId), registry_session_(RegistryId, _Representation_, SessionId, _Messages), Sessions)
 		;	existence_error(http_websocket_service_registry, session_registry(RegistryId))
 		).
 	current_sessions(Registry, _Sessions) :-
@@ -364,5 +369,18 @@
 			instantiation_error
 		;	domain_error(http_websocket_service_registry, Registry)
 		).
+
+:- end_object.
+
+
+:- object(http_websocket_service_registry,
+	extends(http_websocket_service_registry(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'WebSocket session registry using atom text.'
+	]).
 
 :- end_object.

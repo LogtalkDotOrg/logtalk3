@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-10,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_server" library.'
 	]).
 
@@ -37,7 +37,7 @@
 		atomic_list_concat/2
 	]).
 
-	cover(http_server).
+	cover(http_server(_)).
 
 	test(http_server_open_close_3_01, deterministic) :-
 		http_server::open(Port, Server, []),

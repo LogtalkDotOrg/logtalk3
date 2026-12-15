@@ -1447,6 +1447,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_client <http_client_0>
+   http_client(Representation) <http_client_1>
 
 :ref:`http_client_core <library_http_client_core>`
 --------------------------------------------------
@@ -1455,6 +1456,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_client_core <http_client_core_0>
+   http_client_core(Representation) <http_client_core_1>
 
 :ref:`http_cookies <library_http_cookies>`
 ------------------------------------------
@@ -1473,6 +1475,7 @@ To load any library (including developer tools, ports, and contributions), use t
    http_authentication_helpers <http_authentication_helpers_0>
    http_body_codec_protocol <http_body_codec_protocol_0>
    http_core <http_core_0>
+   http_core(Representation) <http_core_1>
    http_docroot_paths <http_docroot_paths_0>
    http_form_body_codec <http_form_body_codec_0>
    http_handler_protocol <http_handler_protocol_0>
@@ -1531,6 +1534,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_multipart <http_multipart_0>
+   http_multipart(Representation) <http_multipart_1>
 
 :ref:`http_oauth <library_http_oauth>`
 --------------------------------------
@@ -1567,6 +1571,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_process_transport <http_process_transport_0>
+   http_process_transport(Representation) <http_process_transport_1>
 
 :ref:`http_router <library_http_router>`
 ----------------------------------------
@@ -1583,6 +1588,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_server <http_server_0>
+   http_server(Representation) <http_server_1>
 
 :ref:`http_server_core <library_http_server_core>`
 --------------------------------------------------
@@ -1591,6 +1597,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_server_core <http_server_core_0>
+   http_server_core(Representation) <http_server_core_1>
 
 :ref:`http_session <library_http_session>`
 ------------------------------------------
@@ -1612,7 +1619,9 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_socket_transport <http_socket_transport_0>
+   http_socket_transport(Representation) <http_socket_transport_1>
    http_transport_protocol <http_transport_protocol_0>
+   http_transport_text <http_transport_text_0>
 
 :ref:`http_sse <library_http_sse>`
 ----------------------------------
@@ -1621,6 +1630,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_sse <http_sse_0>
+   http_sse(Representation) <http_sse_1>
    http_sse_accept_handler(Options) <http_sse_accept_handler_1>
    http_sse_service_handler_protocol <http_sse_service_handler_protocol_0>
 
@@ -1639,6 +1649,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_websocket <http_websocket_0>
+   http_websocket(Representation) <http_websocket_1>
    http_websocket_accept_handler(Options) <http_websocket_accept_handler_1>
 
 :ref:`http_websocket_frames <library_http_websocket_frames>`
@@ -1664,7 +1675,7 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_websocket_messages <http_websocket_messages_0>
-   http_websocket_messages(TextRepresentation) <http_websocket_messages_1>
+   http_websocket_messages(Representation) <http_websocket_messages_1>
 
 :ref:`http_websocket_service <library_http_websocket_service>`
 --------------------------------------------------------------
@@ -1673,13 +1684,16 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    http_websocket_client_service <http_websocket_client_service_0>
-   http_websocket_client_service(HTTPTransport) <http_websocket_client_service_1>
+   http_websocket_client_service(Transport) <http_websocket_client_service_1>
+   http_websocket_client_service(HTTPTransport,Representation) <http_websocket_client_service_2>
    http_websocket_server_service <http_websocket_server_service_0>
-   http_websocket_server_service(HTTPTransport) <http_websocket_server_service_1>
-   http_websocket_service(HTTPTransport,Role,TextRepresentation) <http_websocket_service_3>
+   http_websocket_server_service(Transport) <http_websocket_server_service_1>
+   http_websocket_server_service(HTTPTransport,Representation) <http_websocket_server_service_2>
+   http_websocket_service(HTTPTransport,Role,Representation) <http_websocket_service_3>
    http_websocket_service_handler_protocol <http_websocket_service_handler_protocol_0>
    http_websocket_service_loop_options <http_websocket_service_loop_options_0>
    http_websocket_service_registry <http_websocket_service_registry_0>
+   http_websocket_service_registry(Representation) <http_websocket_service_registry_1>
 
 :ref:`http_websocket_session <library_http_websocket_session>`
 --------------------------------------------------------------
@@ -1689,7 +1703,7 @@ To load any library (including developer tools, ports, and contributions), use t
 
    http_websocket_client_session <http_websocket_client_session_0>
    http_websocket_server_session <http_websocket_server_session_0>
-   http_websocket_session(Role,TextRepresentation) <http_websocket_session_2>
+   http_websocket_session(Role,Representation) <http_websocket_session_2>
    http_websocket_session_read_options <http_websocket_session_read_options_0>
    http_websocket_session_write_options <http_websocket_session_write_options_0>
 

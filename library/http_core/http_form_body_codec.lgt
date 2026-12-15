@@ -23,9 +23,9 @@
 	implements(http_body_codec_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-05-23,
+		date is 2026-12-15,
 		comment is 'Concrete HTTP body codec for application/x-www-form-urlencoded payloads.'
 	]).
 
@@ -35,12 +35,12 @@
 
 	media_types(['application/x-www-form-urlencoded']).
 
-	encode_body(MediaType, form(Pairs), _Options, content(MediaType, form(Pairs))) :-
+	encode_body(MediaType, form(Pairs), content(MediaType, form(Pairs)), _Options) :-
 		valid(list(pair(atom, text)), Pairs).
-	encode_body(MediaType, Pairs, _Options, content(MediaType, form(Pairs))) :-
+	encode_body(MediaType, Pairs, content(MediaType, form(Pairs)), _Options) :-
 		valid(list(pair(atom, text)), Pairs).
 
-	decode_body(MediaType, content(MediaType, form(Pairs)), _Options, Pairs) :-
+	decode_body(MediaType, content(MediaType, form(Pairs)), Pairs, _Options) :-
 		valid(list(pair(atom, text)), Pairs).
 
 :- end_object.

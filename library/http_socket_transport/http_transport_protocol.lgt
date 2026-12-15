@@ -390,3 +390,34 @@
 	]).
 
 :- end_protocol.
+
+
+:- category(http_transport_text,
+	extends(http_text_helpers)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Selects the HTTP text representation of the built-in transports.'
+	]).
+
+	:- protected(text_transport/3).
+	:- mode(text_transport(+atom, @term, -term), one_or_error).
+	:- info(text_transport/3, [
+		comment is 'Specializes a built-in transport name for the requested representation.',
+		argnames is ['Representation', 'Transport', 'SelectedTransport']
+	]).
+
+	text_transport(Representation, Transport, SelectedTransport) :-
+		^^validate_text_representation(Representation),
+		(	Representation == atom ->
+			SelectedTransport = Transport
+		;	Transport == http_socket_transport ->
+			SelectedTransport = http_socket_transport(Representation)
+		;	Transport == http_process_transport ->
+			SelectedTransport = http_process_transport(Representation)
+		;	SelectedTransport = Transport
+		).
+
+:- end_category.

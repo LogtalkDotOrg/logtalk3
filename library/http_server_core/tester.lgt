@@ -26,8 +26,10 @@
 
 	:- initialization((
 		set_logtalk_flag(report, warnings),
+		logtalk_load(basic_types(loader)),
 		logtalk_load(crypto(loader)),
 		logtalk_load(hashes(loader)),
+		logtalk_load(strings(loader)),
 		logtalk_load(http_core(loader)),
 		logtalk_load(http_multipart(loader)),
 		logtalk_load(http_websocket_handshake(loader)),

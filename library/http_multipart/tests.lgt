@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-08,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_multipart" library.'
 	]).
 
@@ -34,6 +34,60 @@
 	]).
 
 	cover(http_multipart).
+	cover(http_multipart(_)).
+
+	test(http_multipart_nested_text_representation, deterministic(ParsedText == Text)) :-
+		Text = content('text/plain', text([0'A])),
+		InnerPart = part([content_type-media_type('text/plain', [charset-'utf-8'])], Text, []),
+		OuterPart = part([content_type-media_type('multipart/mixed', [boundary-inner])], content('multipart/mixed', multipart([InnerPart])), []),
+		Body = content('multipart/mixed', multipart([OuterPart])),
+		http_multipart::generate(bytes(Bytes), Body, [boundary(outer)]),
+		http_multipart(codes)::parse(bytes(Bytes), 'multipart/mixed', Parsed, [boundary(outer)]),
+		Parsed = content('multipart/mixed', multipart([part(_, content('multipart/mixed', multipart([part(_, ParsedText, _)])), _)])).
+
+	test(http_multipart_field_text_representations, deterministic(Chars-Codes == ['A']-[0'A])) :-
+		http_multipart::field_part(title, 'A', [], Part),
+		http_multipart(chars)::field(Part, title, Chars, []),
+		http_multipart(codes)::field(Part, title, Codes, []).
+
+	test(http_multipart_empty_list_field, deterministic(Chars-Codes == []-[])) :-
+		http_multipart(codes)::field_part(title, [], [], Part),
+		http_multipart(chars)::field(Part, title, Chars, []),
+		http_multipart(codes)::field(Part, title, Codes, []).
+
+	test(http_multipart_empty_fields_wire_roundtrip, deterministic) :-
+		Options = [boundary(empty_fields)],
+		http_multipart(codes)::form_data_body([field(title, [], []), field(name, [0'A], [])], Body),
+		http_multipart(codes)::generate(bytes(Bytes), Body, Options),
+		http_multipart(codes)::parse(bytes(Bytes), 'multipart/form-data', Parsed, Options),
+		http_multipart(codes)::fields(Parsed, CodeFields),
+		CodeFields == [field(title, [], []), field(name, [0'A], [])],
+		http_multipart(chars)::fields(Parsed, CharFields),
+		CharFields == [field(title, [], []), field(name, ['A'], [])],
+		http_multipart::parse(bytes(Bytes), 'multipart/form-data', AtomBody, Options),
+		http_multipart::fields(AtomBody, AtomFields),
+		AtomFields == [field(title, '', []), field(name, 'A', [])].
+
+	test(http_multipart_empty_file_wire_roundtrip, deterministic(Files == [File])) :-
+		Options = [boundary(empty_file)],
+		File = file(upload, 'empty.pdf', 'application/pdf', binary([]), [creation_date-'2026-12-14']),
+		http_multipart::form_data_body([File], Body),
+		http_multipart::generate(bytes(Bytes), Body, Options),
+		http_multipart(codes)::parse(bytes(Bytes), 'multipart/form-data', Parsed, Options),
+		http_multipart(codes)::files(Parsed, Files).
+
+	test(http_multipart_empty_file_without_content_type, deterministic(Files == [file(upload, 'empty.bin', 'application/octet-stream', binary([]), [])])) :-
+		http_multipart::parse(
+			atom('--abc\r\ncontent-disposition: form-data; name="upload"; filename="empty.bin"\r\n\r\n\r\n--abc--\r\n'),
+			'multipart/form-data',
+			Body,
+			[boundary(abc)]
+		),
+		http_multipart::files(Body, Files).
+
+	test(http_multipart_empty_file_with_text_content_type, deterministic(MediaType-Payload == 'text/plain'-binary([]))) :-
+		Headers = [content_disposition-'form-data; name="upload"; filename="empty.txt"', content_type-'text/plain; charset=UTF-8'],
+		http_multipart::file(part(Headers, empty, []), upload, 'empty.txt', MediaType, Payload, []).
 
 	test(http_multipart_body_3_01, deterministic(Body == content('multipart/form-data', multipart([Part])))) :-
 		http_multipart::part([], content('text/plain', text(hello)), [], Part),
@@ -77,8 +131,8 @@
 		http_multipart::parse(
 			atom('--abc\r\ncontent-type: text/plain\r\n\r\nhello\r\n--abc--\r\n'),
 			'multipart/form-data',
-			[boundary(abc)],
-			Body
+			Body,
+			[boundary(abc)]
 		),
 		Body = content('multipart/form-data', multipart([Part])),
 		Part = part(Headers, content('text/plain', text(hello)), Properties),
@@ -172,8 +226,8 @@
 		http_multipart::parse(
 			atom('--abc\r\ncontent-disposition: form-data; name="title"\r\n\r\nLogtalk\r\n--abc\r\ncontent-disposition: form-data; name="upload"; filename="notes.txt"\r\ncontent-type: text/plain\r\n\r\nhello\r\n--abc--\r\n'),
 			'multipart/form-data',
-			[boundary(abc)],
-			Body
+			Body,
+			[boundary(abc)]
 		),
 		http_multipart::fields(Body, [field(title, 'Logtalk', [])]),
 		http_multipart::files(Body, [file(upload, 'notes.txt', 'text/plain', text(hello), [])]).
@@ -184,7 +238,7 @@
 			file(upload, 'notes.txt', 'text/plain', text(hello), [creation_date-'2026-06-08'])
 		], Body),
 		http_multipart::generate(atom(BodyAtom), Body, [boundary(abc)]),
-		http_multipart::parse(atom(BodyAtom), 'multipart/form-data', [boundary(abc)], ParsedBody),
+		http_multipart::parse(atom(BodyAtom), 'multipart/form-data', ParsedBody, [boundary(abc)]),
 		http_multipart::fields(ParsedBody, [field(title, 'Logtalk', [charset-utf8])]),
 		http_multipart::files(ParsedBody, [file(upload, 'notes.txt', 'text/plain', text(hello), [creation_date-'2026-06-08'])]).
 

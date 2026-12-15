@@ -37,6 +37,26 @@
 :- end_object.
 
 
+:- object(text_representation_http_client_handler(_Expected_),
+	implements(http_handler_protocol)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Echo handler that checks the decoded HTTP body text representation.',
+		parnames is ['Expected']
+	]).
+
+	handle(Request, Response) :-
+		http_core::body(Request, content('text/plain', text(Text))),
+		Text == _Expected_,
+		http_core::version(Request, Version),
+		http_core::response(Version, status(200, 'OK'), [content_type-media_type('text/plain', [charset-'utf-8'])], content('text/plain', text(Text)), [], Response).
+
+:- end_object.
+
+
 :- object(target_http_client_handler,
 	implements(http_handler_protocol)).
 

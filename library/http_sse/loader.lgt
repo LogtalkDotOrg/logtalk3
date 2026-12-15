@@ -26,11 +26,13 @@
 
 	:- initialization((
 		logtalk_load(basic_types(loader)),
+		logtalk_load(strings(loader)),
 		logtalk_load(options(loader)),
 		logtalk_load(reader(loader)),
 		logtalk_load(json(loader)),
 		logtalk_load(term_io(loader)),
 		logtalk_load(character_sets(loader)),
+		logtalk_load(http_core(loader)),
 		logtalk_load(http_client(loader)),
 		logtalk_load(http_server_core(loader)),
 		logtalk_load(http_sse, [optimize(on)])

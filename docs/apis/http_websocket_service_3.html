@@ -4,7 +4,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>http_websocket_service(HTTPTransport,Role,TextRepresentation) &mdash; Logtalk 3.104.0</title>
+  <title>http_websocket_service(HTTPTransport,Role,Representation) &mdash; Logtalk 3.104.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
       <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=0e9007aa" />
@@ -33,7 +33,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="http_websocket_service_handler_protocol" href="http_websocket_service_handler_protocol_0.html" />
-    <link rel="prev" title="http_websocket_server_service(HTTPTransport)" href="http_websocket_server_service_1.html" />
+    <link rel="prev" title="http_websocket_server_service(HTTPTransport,Representation)" href="http_websocket_server_service_2.html" />
    
 </head>
 
@@ -219,13 +219,16 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-websocket-messages"><span class="xref std std-ref">http_websocket_messages</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#http-websocket-service"><span class="xref std std-ref">http_websocket_service</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_0.html">http_websocket_client_service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_1.html">http_websocket_client_service(HTTPTransport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_1.html">http_websocket_client_service(Transport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_client_service_2.html">http_websocket_client_service(HTTPTransport,Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_0.html">http_websocket_server_service</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_1.html">http_websocket_server_service(HTTPTransport)</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">http_websocket_service(HTTPTransport,Role,TextRepresentation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_1.html">http_websocket_server_service(Transport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_server_service_2.html">http_websocket_server_service(HTTPTransport,Representation)</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">http_websocket_service(HTTPTransport,Role,Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_service_handler_protocol_0.html">http_websocket_service_handler_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_service_loop_options_0.html">http_websocket_service_loop_options</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_service_registry_0.html">http_websocket_service_registry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_service_registry_1.html">http_websocket_service_registry(Representation)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-websocket-session"><span class="xref std std-ref">http_websocket_session</span></a></li>
@@ -500,7 +503,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="library_index.html">Libraries</a></li>
-      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">http_websocket_service(HTTPTransport,Role,TextRepresentation)</span></code></li>
+      <li class="breadcrumb-item active"><code class="docutils literal notranslate"><span class="pre">http_websocket_service(HTTPTransport,Role,Representation)</span></code></li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/http_websocket_service_3.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -511,12 +514,12 @@
            <div itemprop="articleBody">
              
   <p class="right" id="http-websocket-service-3"><span id="index-0"></span><strong>object</strong></p>
-<section id="http-websocket-service-httptransport-role-textrepresentation">
-<h1><code class="docutils literal notranslate"><span class="pre">http_websocket_service(HTTPTransport,Role,TextRepresentation)</span></code><a class="headerlink" href="#http-websocket-service-httptransport-role-textrepresentation" title="Link to this heading"></a></h1>
+<section id="http-websocket-service-httptransport-role-representation">
+<h1><code class="docutils literal notranslate"><span class="pre">http_websocket_service(HTTPTransport,Role,Representation)</span></code><a class="headerlink" href="#http-websocket-service-httptransport-role-representation" title="Link to this heading"></a></h1>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">HTTPTransport</span></code> - The object implementing <code class="docutils literal notranslate"><span class="pre">http_transport_protocol</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Role</span></code> - Peer role for masking policy. Possible values are <code class="docutils literal notranslate"><span class="pre">client</span></code> and <code class="docutils literal notranslate"><span class="pre">server</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">TextRepresentation</span></code> - Text representation to be used for text messages and close reasons. Possible values are <code class="docutils literal notranslate"><span class="pre">atom</span></code> (default), <code class="docutils literal notranslate"><span class="pre">chars</span></code>, and <code class="docutils literal notranslate"><span class="pre">codes</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Representation</span></code> - Text representation to be used for text messages and close reasons. Possible values are <code class="docutils literal notranslate"><span class="pre">atom</span></code> (default), <code class="docutils literal notranslate"><span class="pre">chars</span></code>, and <code class="docutils literal notranslate"><span class="pre">codes</span></code>.</p></li>
 </ul>
 <p>Callback-driven WebSocket session loops over upgraded WebSocket connections provided by a selected <code class="docutils literal notranslate"><span class="pre">http_transport_protocol</span></code> implementation, including automatic close-handshake orchestration, optional auto-pong, keepalive, and idle-timeout policies.</p>
 <div class="line-block">
@@ -527,8 +530,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-09-24</div>
+<div class="line"><strong>Version:</strong> 1:2:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-15</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -539,12 +542,12 @@
 <div class="line-block">
 <div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2"><span class="std std-ref">http_websocket_session(Role,TextRepresentation)</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2"><span class="std std-ref">http_websocket_session(Role,Representation)</span></a></div>
 </div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="http_websocket_service_loop_options_0.html#http-websocket-service-loop-options-0"><span class="std std-ref">http_websocket_service_loop_options</span></a></div>
-<div class="line"><a class="reference internal" href="http_websocket_service_registry_0.html#http-websocket-service-registry-0"><span class="std std-ref">http_websocket_service_registry</span></a></div>
+<div class="line"><a class="reference internal" href="http_websocket_service_registry_1.html#http-websocket-service-registry-1"><span class="std std-ref">http_websocket_service_registry(Representation)</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="os_0.html#os-0"><span class="std std-ref">os</span></a></div>
 <div class="line"><a class="reference internal" href="user_0.html#user-0"><span class="std std-ref">user</span></a></div>
@@ -780,7 +783,7 @@
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">auto_pong(on)</span></code>: Automatically writes pong replies while still forwarding ping messages to the handler.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">auto_pong(off)</span></code>: Disables automatic pong replies. This is the default.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">keepalive_interval(Seconds)</span></code>: When no inbound message is received for the given positive number of seconds, writes an empty ping message and continues the loop. This option requires backend thread support.</p></li>
-<li><p>Option <code class="docutils literal notranslate"><span class="pre">idle_timeout(Seconds)</span></code>: When no inbound message is received for the given positive number of seconds, writes <code class="docutils literal notranslate"><span class="pre">message(close,</span> <span class="pre">status(1001,</span> <span class="pre">idle_timeout))</span></code> and waits up to one additional idle-timeout interval for the peer to complete the close handshake before stopping. This option requires backend thread support.</p></li>
+<li><p>Option <code class="docutils literal notranslate"><span class="pre">idle_timeout(Seconds)</span></code>: When no inbound message is received for the given positive number of seconds, writes a close message with status code <code class="docutils literal notranslate"><span class="pre">1001</span></code> and the reason <code class="docutils literal notranslate"><span class="pre">idle_timeout</span></code> in the selected text representation. Waits up to one additional idle-timeout interval for the peer to complete the close handshake before stopping. This option requires backend thread support.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes)</span></code>: Rejects inbound frames whose declared payload length is greater than <code class="docutils literal notranslate"><span class="pre">Bytes</span></code> before allocating payload storage. Oversized frames are treated as <code class="docutils literal notranslate"><span class="pre">1009</span></code> close errors in the session loop. Use a non-negative integer.</p></li>
 </ul>
 </div></blockquote>
@@ -968,7 +971,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="http_websocket_server_service_1.html" class="btn btn-neutral float-left" title="http_websocket_server_service(HTTPTransport)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="http_websocket_server_service_2.html" class="btn btn-neutral float-left" title="http_websocket_server_service(HTTPTransport,Representation)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="http_websocket_service_handler_protocol_0.html" class="btn btn-neutral float-right" title="http_websocket_service_handler_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

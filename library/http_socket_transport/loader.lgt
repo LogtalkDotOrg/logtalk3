@@ -26,6 +26,7 @@
 
 	:- initialization((
 		logtalk_load(sockets(loader)),
+		logtalk_load(http_core(loader)),
 		logtalk_load(http_client_core(loader)),
 		logtalk_load(http_server_core(loader)),
 		logtalk_load([http_transport_protocol, http_socket_transport], [optimize(on)])

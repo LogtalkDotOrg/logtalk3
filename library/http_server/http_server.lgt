@@ -19,14 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_server,
-	imports(options)).
+:- object(http_server(_Representation_),
+	imports([options, http_transport_text])).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-08-12,
-		comment is 'User-facing HTTP(S) server facade built on top of the HTTP transport libraries.'
+		date is 2026-12-15,
+		comment is 'User-facing HTTP(S) server facade built on top of the HTTP transport libraries.',
+		parameters is [
+			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		]
 	]).
 
 	:- public(open/3).
@@ -573,8 +576,10 @@
 
 	resolve_transport(Scheme, default, Transport) :-
 		!,
-		default_transport(Scheme, Transport).
-	resolve_transport(Scheme, Transport, Transport) :-
+		default_transport(Scheme, DefaultTransport),
+		^^text_transport(_Representation_, DefaultTransport, Transport).
+	resolve_transport(Scheme, Transport0, Transport) :-
+		^^text_transport(_Representation_, Transport0, Transport),
 		validate_transport(Transport),
 		(	Transport::supported_request_scheme(Scheme) ->
 			true
@@ -747,5 +752,18 @@
 			instantiation_error
 		;	domain_error(http_server, Server)
 		).
+
+:- end_object.
+
+
+:- object(http_server,
+	extends(http_server(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-14,
+		comment is 'HTTP server facade using atoms for decoded body text.'
+	]).
 
 :- end_object.

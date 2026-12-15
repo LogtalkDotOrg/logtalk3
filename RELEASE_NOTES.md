@@ -28,6 +28,10 @@ RELEASE NOTES
 Library
 -------
 
+* CHANGED: The `http_core` predicates `parse_body/4`, `encode_body/4`, and
+`decode_body/4` now take the options list as their last argument. The same
+order applies to the body codec protocol and to `http_multipart::parse/4`.
+
 * ADDED: New `xpath` library implementing the XPath 2.0 regular expression
 functions `matches`, `replace`, and `tokenize`, with selectable text
 representations and tests adapted from the W3C QT3 test suite.
@@ -104,6 +108,46 @@ adjustment. Also improved single-precision rounding and XSD duration
 comparison, and expanded the tests for numeric and temporal operations.
 
 * IMPROVED: Portability of the `dates`, `dictionaries`, and `uuid` libraries.
+
+* IMPROVED: The HTTP core, client, server, socket and process transports, and
+multipart libraries now support selectable atom, character-list, and code-list
+representations for decoded body text and form values. The `http_sse` library
+provides the same choices for event data and outbound comments and validates
+each complete event before writing it. The existing non-parametric objects
+use atoms. Use ASCII text on backends without Unicode support.
+
+* IMPROVED: The `http_websocket` and `http_websocket_service` libraries now
+support selectable representations for text messages and close reasons in
+direct and callback-driven sessions, including registry-backed broadcasts.
+The `send_text/2` convenience accepts the selected payload representation.
+The existing convenience objects use atoms.
+
+* FIXED: The `http_core` library to use UTF-8 by default when percent-encoding
+and decoding URL-encoded form fields and when decoding the `query_pairs/1`
+property. When a form has no declared charset, each field name or value that
+fails UTF-8 decoding falls back to its percent-decoded octets. Unsupported
+declared charsets are rejected. Invalid or truncated percent escapes and
+malformed text in a supported declared charset raise a syntax error. Empty
+form values supplied as lists are preserved on backends that also treat the
+empty list as an atom.
+
+* FIXED: HTTP serialization to reject start lines, headers, and bodies that
+cannot be serialized as bytes before writing any part of the message to a
+connection. HTTP generation derives `Content-Length` from the serialized body
+when rewriting a parsed message. Standalone body generation to a byte sink
+also applies a recognized charset. Charset selection accepts registered aliases
+and matches names case-insensitively.
+
+* FIXED: The `http_sse` library to accept lone carriage returns as line
+endings and normalize outbound event data and comments to line feeds. When
+receiving malformed UTF-8, the library closes the handle and raises a syntax
+error.
+
+* FIXED: The `http_multipart` library to retain empty fields and zero-byte
+file uploads when extracting values from parsed multipart form data.
+
+* FIXED: The default WebSocket client and server service objects to expose
+their documented session-opening and serving predicates.
 
 * FIXED: The `http_core` library to interpret `application/n-triples`,
 `application/n-quads`, `application/trig`, and `application/rdf+xml` message

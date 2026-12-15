@@ -496,6 +496,12 @@ implementation.</p>
 <p>This library can be used with backend Prolog systems that support
 unbound integer arithmetic and the <code class="docutils literal notranslate"><span class="pre">sockets</span></code> library: ECLiPSe, SICStus
 Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">http_websocket(Representation)</span></code> to select text payloads and close
+reasons for both direct and callback-driven sessions. Use <code class="docutils literal notranslate"><span class="pre">atom</span></code> for
+atoms, <code class="docutils literal notranslate"><span class="pre">chars</span></code> for <code class="docutils literal notranslate"><span class="pre">chars(Chars)</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code> for
+<code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>. The plain <code class="docutils literal notranslate"><span class="pre">http_websocket</span></code> object selects <code class="docutils literal notranslate"><span class="pre">atom</span></code>.
+Use the same representation for all operations on an open handle. Peers
+can use different representations.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the

@@ -12,12 +12,8 @@ client- and server-side conveniences that collapse the opening handshake
 and the session loop into a single call, and a registry-backed broadcast
 helper for multi-session servers.
 
-By default, the convenience objects use the ``http_socket_transport``
-transport. The parametric
-``http_websocket_service(_HTTPSocket_, _Role_, _TextRepresentation_)``,
-``http_websocket_client_service(_HTTPSocket_)``, and
-``http_websocket_server_service(_HTTPSocket_)`` objects can also use
-alternative ``http_transport_protocol`` implementations such as
+The session loop and convenience objects accept any compatible
+``http_transport_protocol`` implementation, including
 ``http_process_transport``.
 
 This library can be used with backend Prolog systems that support
@@ -25,6 +21,16 @@ unbound integer arithmetic and the ``sockets`` library: ECLiPSe, SICStus
 Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM. On backends
 that don't support threads, only a subset of the library is usable; see
 the "Backends without thread support" section below for the details.
+
+Use ``http_websocket_client_service(Transport, Representation)`` or
+``http_websocket_server_service(Transport, Representation)`` to select
+``atom``, ``chars``, or ``codes`` for callback messages and close
+reasons. The latter two representations use ``chars(Chars)`` and
+``codes(Codes)`` payloads. The one-argument conveniences select atoms,
+and the plain objects additionally select ``http_socket_transport``.
+Open a broadcast registry with
+``http_websocket_service_registry(Representation)`` and use the same
+representation for the registry and its server sessions.
 
 API documentation
 -----------------
@@ -115,12 +121,13 @@ The ``run_session/4`` predicate accepts these loop options:
 
 When ``keepalive_interval(Seconds)`` is used, the loop sends empty ping
 messages after ``Seconds`` of inbound silence. When
-``idle_timeout(Seconds)`` is used, the loop sends
-``message(close, status(1001, idle_timeout))`` after ``Seconds`` of
-inbound silence and then waits one more idle interval for the peer close
-reply. These timed options require backend thread support. The keepalive
-and idle-timeout policies are tracked using absolute wall-clock
-deadlines, making the loop robust to scheduling jitter and slow reads.
+``idle_timeout(Seconds)`` is used, the loop sends a close message after
+``Seconds`` of inbound silence with status code ``1001`` and the reason
+``idle_timeout`` in the selected text representation. It then waits one
+more idle interval for the peer close reply. These timed options require
+backend thread support. The keepalive and idle-timeout policies are
+tracked using absolute wall-clock deadlines, making the loop robust to
+scheduling jitter and slow reads.
 
 A small server-side session handler can look like:
 

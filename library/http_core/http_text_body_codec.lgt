@@ -23,9 +23,9 @@
 	implements(http_body_codec_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-05-23,
+		date is 2026-12-15,
 		comment is 'Concrete HTTP body codec for text payloads.'
 	]).
 
@@ -35,12 +35,12 @@
 
 	media_types(['text/plain']).
 
-	encode_body(MediaType, text(Text), _Options, content(MediaType, text(Text))) :-
+	encode_body(MediaType, text(Text), content(MediaType, text(Text)), _Options) :-
 		valid(text, Text).
-	encode_body(MediaType, Text, _Options, content(MediaType, text(Text))) :-
+	encode_body(MediaType, Text, content(MediaType, text(Text)), _Options) :-
 		valid(text, Text).
 
-	decode_body(MediaType, content(MediaType, text(Text)), _Options, Text) :-
+	decode_body(MediaType, content(MediaType, text(Text)), Text, _Options) :-
 		valid(text, Text).
 
 :- end_object.

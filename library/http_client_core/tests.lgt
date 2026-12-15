@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-08,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_client_core" library.'
 	]).
 
@@ -33,7 +33,7 @@
 		body/2, parse_request/2, property/2, status/2, version/2
 	]).
 
-	cover(http_client_core).
+	cover(http_client_core(_)).
 
 	cleanup :-
 		^^clean_file('test_http_client_request.tmp'),
@@ -65,6 +65,32 @@
 		parse_request(file(File), ParsedRequest),
 		body(ParsedRequest, content('text/plain', text(hello))),
 		property(ParsedRequest, host('example.com')).
+
+	test(http_client_core_write_request_rejects_non_byte_before_writing, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
+		Request = request(post, origin('/echo'), http(1, 1), [host-host('example.com')], content('text/plain', text([0x1F600])), []),
+		check_request_rejected_without_writing(Request).
+
+	test(http_client_core_write_request_rejects_non_byte_header_before_writing, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
+		atom_codes(Value, [0x20AC]),
+		Request = request(get, origin('/'), http(1, 1), [host-host('example.com'), x_note-Value], empty, []),
+		check_request_rejected_without_writing(Request).
+
+	% auxiliary predicates
+
+	check_request_rejected_without_writing(Request) :-
+		^^file_path('test_http_client_request.tmp', File),
+		setup_call_cleanup(
+			open(File, write, Output, [type(binary)]),
+			catch(http_client_core(codes)::write_request(Output, Request), error(representation_error(byte), _), Rejected = true),
+			close(Output)
+		),
+		Rejected == true,
+		setup_call_cleanup(
+			open(File, read, Input, [type(binary)]),
+			get_byte(Input, Byte),
+			close(Input)
+		),
+		Byte == -1.
 
 	test(http_client_core_read_response_2_01, deterministic) :-
 		write_file_atom(

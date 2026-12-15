@@ -37,6 +37,13 @@ integer arithmetic and the `sockets` library: ECLiPSe, SICStus Prolog, Shumway
 Prolog, SWI-Prolog, Trealla Prolog, and XVM.
 
 
+Use `http_websocket(Representation)` to select text payloads and close
+reasons for both direct and callback-driven sessions. Use `atom` for atoms,
+`chars` for `chars(Chars)`, or `codes` for `codes(Codes)`. The plain
+`http_websocket` object selects `atom`. Use the same representation for all
+operations on an open handle. Peers can use different representations.
+
+
 API documentation
 -----------------
 

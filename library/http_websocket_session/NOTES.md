@@ -81,11 +81,11 @@ The current implementation provides:
 Role-aware objects
 ------------------
 
-The parameterized object `http_websocket_session(Role, TextRepresentation)`
+The parameterized object `http_websocket_session(Role, Representation)`
 accepts:
 
 - `Role` equal to `client` or `server`
-- `TextRepresentation` equal to `atom`, `chars`, or `codes`
+- `Representation` equal to `atom`, `chars`, or `codes`
 
 The library also provides two convenience objects using atom text:
 

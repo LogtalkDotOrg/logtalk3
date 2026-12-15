@@ -23,9 +23,9 @@
 	imports(http_json_term_helpers)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-09-12,
+		date is 2026-12-15,
 		comment is 'Typed HTTP query, form, path, header, and cookie parameter extraction helpers plus OpenAPI descriptor generation helpers.'
 	]).
 
@@ -691,7 +691,7 @@
 		http_core::target(Request, Target),
 		target_query(Target, Query),
 		Query \== '',
-		http_core::parse_body(atom(Query), 'application/x-www-form-urlencoded', [], content('application/x-www-form-urlencoded', form(Pairs))).
+		http_core::parse_body(atom(Query), 'application/x-www-form-urlencoded', content('application/x-www-form-urlencoded', form(Pairs)), []).
 
 	target_query(origin(_Path, Query), Query).
 	target_query(absolute(Components), Query) :-
