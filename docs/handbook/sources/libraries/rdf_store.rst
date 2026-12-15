@@ -212,26 +212,39 @@ Stores can be compared with graphs and datasets modulo blank node
 renaming using the ``rdf_isomorphism`` library, and canonicalized using
 the ``rdf_canonicalization`` library.
 
+Transactions
+~~~~~~~~~~~~
+
+The ``transaction/1`` predicate calls a closure with a working store
+containing the original quads and named graphs. It commits the working
+state if the closure succeeds and discards it if the closure fails or
+throws an exception. The working store is only available during the
+closure. The closure must use the supplied working store, not the
+original store. The ``snapshot/2`` predicate returns a consistent list
+of quads and named graph names, including empty graphs. The
+``apply_changes/2`` predicate applies a list of deletions followed by
+insertions with rollback on error.
+
 Concurrency
 ~~~~~~~~~~~
 
-All the predicates that update a store are declared synchronized using a
-single directive, which makes them share a mutex: updates made from
-several threads are serialized, and the checks for duplicated quads and
-the updates of the indexes are atomic. The query predicates are not
-synchronized and can run concurrently with updates (see the logical
-update view above).
+Store updates and deterministic ``rdf_store_protocol`` reads share a
+mutex. On backends supporting threads, the ``match/1`` predicate
+collects matching quads under the same synchronization and enumerates
+the snapshot after synchronization ends. On single-threaded backends, it
+enumerates the storage directly. Separate read calls can still observe
+different store states.
 
 Storages
 --------
 
-The ``rdf_store_common`` category implements the ``rdf_store_protocol``
-and ``rdf_handler_protocol`` protocols (validating the statements,
-discarding duplicates, creating named graphs, renaming blank nodes, and
-synchronizing the updates) on top of a small set of storage primitives
-specified by the ``rdf_store_backend_protocol`` protocol. A storage
-option is a category that extends ``rdf_store_common`` and defines these
-primitives:
+The ``rdf_store_common`` category implements the ``rdf_store_protocol``,
+``rdf_store_atomic_protocol``, and ``rdf_handler_protocol`` protocols
+(validating the statements, discarding duplicates, creating named
+graphs, renaming blank nodes, and synchronizing the updates) on top of a
+small set of storage primitives specified by the
+``rdf_store_backend_protocol`` protocol. A storage option is a category
+that extends ``rdf_store_common`` and defines these primitives:
 
 +----------------------------------+----------------------------------+
 | Primitive                        | Purpose                          |
@@ -282,7 +295,8 @@ atom) cost a few extra candidates but never wrong answers. The store
 maintains a count for each leading key and uses the smallest count to
 select an index. It implements the optional
 ``rdf_store_estimate_protocol``, allowing query engines to use these
-counts as approximate pattern cardinalities.
+counts as approximate pattern cardinalities. Estimates are not
+synchronized with updates and can reflect an intermediate state.
 
 Persistent data structures (e.g., the dictionaries of the ``rdf_graph``
 and ``rdf_dataset`` libraries or the ``tries`` library) are not good
@@ -295,8 +309,19 @@ dataset, and the ``rdf_store_dynamic`` storage when it cannot.
 Limitations
 -----------
 
-- Storage is in memory only: there is no persistence, transactions, or
-  rollback.
+- Storage is in memory only and does not provide persistence. The
+  ``transaction/1`` predicate evaluates a closure against a temporary
+  store and commits its contents under the store synchronization. If
+  commit and rollback both fail, it reports both errors and the original
+  state cannot be guaranteed.
+- The ``apply_changes/2`` predicate snapshots all quads and named graphs
+  before applying changes, using time and memory proportional to the
+  store size.
+- A transaction holds the store synchronization while its closure runs
+  and copies the store for its working state. Commit applies only the
+  changed statements and graph names. Avoid calling the original store
+  from the closure, which would attempt to reacquire the same
+  synchronization.
 - A store loads one document at a time (the blank node renaming state is
   kept in the store): concurrent loads into the same store must be
   serialized by the caller.
@@ -307,8 +332,9 @@ Limitations
   Counts are per leading key across all graphs and may overestimate a
   specific pattern. The size of a graph (``size/2``) is computed by
   enumerating its quads.
-- The indexes are updated one after the other: a concurrent reader can
-  observe them in transition (each lookup uses a single index).
+- On backends supporting threads, the ``match/1`` predicate collects its
+  matching quads before enumerating them, using memory proportional to
+  the matches.
 - Blank node labels, IRIs, and other terms are not validated lexically
   (only the term structure is checked, as in the ``rdf_graph`` and
   ``rdf_dataset`` libraries).

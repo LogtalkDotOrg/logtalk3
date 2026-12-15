@@ -14,8 +14,8 @@ Mutable RDF store protocol. A store holds a set of quads ``q(Subject, Predicate,
 |    ``logtalk_load(rdf_protocols(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-07
+| **Version:** 1:1:0
+| **Date:** 2026-12-15
 
 | **Compilation flags:**
 |    ``static``
@@ -28,7 +28,7 @@ Mutable RDF store protocol. A store holds a set of quads ``q(Subject, Predicate,
 | **Remarks:**
 
    - Update view: The logical update view is assumed: the solutions of a call to the ``match/1`` predicate are not affected by updates made after the call started, which allows removing the statements being enumerated.
-   - Concurrency: The predicates that update the store are synchronized (they share a single mutex). The query predicates are not synchronized.
+   - Concurrency: Store implementations document their synchronization and concurrent read guarantees.
 
 | **Inherited public predicates:**
 |    (none)

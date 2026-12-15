@@ -24,15 +24,15 @@
 	implements(rdf_store_estimate_protocol)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
+		date is 2026-12-15,
 		parameters is ['Representation' - 'Literal lexical form representation.'],
 		comment is 'Mutable RDF store using dynamic predicates of the importing object (which can be a static or a dynamic object) to store the quads. Import this category to define a store.',
 		remarks is [
 			'Indexes' - 'The quads are stored in four indexes (subject-predicate-object, predicate-object-subject, object-subject-predicate, and graph-subject-predicate-object) represented by dynamic predicates whose first argument is an atomic key derived from the leading term of the index: the atom inside an IRI or blank node term, the lexical form or a hash of a literal, ``default`` for the default graph, and a fixed atom for triple terms. The full terms are also stored and unified when matching, which makes the keys only an indexing hint: terms with the same key (e.g., an IRI and a blank node with the same atom) cost extra candidates but never wrong answers. Using atomic keys makes first-argument indexing effective on all backends, including those that do not index compound terms deeply.',
-			'Index selection' - 'Lookups select the bound leading key with the smallest recorded cardinality. The counts also support approximate pattern estimates for query planning.',
-			'Update view' - 'The indexes are updated one after the other and a concurrent reader may observe them in transition. Each lookup uses a single index and the logical update view of the backend applies to it.'
+			'Index selection' - 'Lookups select the bound leading key with the smallest recorded cardinality. The counts also support approximate pattern estimates for query planning. Estimates are not synchronized with updates and can reflect an intermediate state.',
+			'Update view' - 'The indexes are updated one after the other. The common category synchronizes store protocol reads with updates so that they do not observe a partially updated index.'
 		],
 		see_also is [rdf_store_common, rdf_store_protocol]
 	]).
@@ -301,9 +301,9 @@
 	extends(rdf_store_dynamic(atom))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
+		date is 2026-12-15,
 		comment is 'Dynamic RDF store using atom lexical forms.'
 	]).
 

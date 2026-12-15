@@ -1112,6 +1112,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``apply_changes/2``
+   -------------------
+
+   * :ref:`rdf_store_atomic_protocol <rdf_store_atomic_protocol/0::apply_changes/2>`
+
+.. only:: latex
+
+   * ``apply_changes/2`` - :ref:`rdf_store_atomic_protocol <rdf_store_atomic_protocol/0::apply_changes/2>`
+
+.. only:: not latex
+
    ``approximately_equal/2``
    -------------------------
 
@@ -35010,6 +35021,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``snapshot/2``
+   --------------
+
+   * :ref:`rdf_store_atomic_protocol <rdf_store_atomic_protocol/0::snapshot/2>`
+
+.. only:: latex
+
+   * ``snapshot/2`` - :ref:`rdf_store_atomic_protocol <rdf_store_atomic_protocol/0::snapshot/2>`
+
+.. only:: not latex
+
    ``softmax/2``
    -------------
 
@@ -38242,6 +38264,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``trace_event/2`` - :ref:`logtalk <logtalk/0::trace_event/2>`
+
+.. only:: not latex
+
+   ``transaction/1``
+   -----------------
+
+   * :ref:`rdf_store_atomic_protocol <rdf_store_atomic_protocol/0::transaction/1>`
+
+.. only:: latex
+
+   * ``transaction/1`` - :ref:`rdf_store_atomic_protocol <rdf_store_atomic_protocol/0::transaction/1>`
 
 .. only:: not latex
 

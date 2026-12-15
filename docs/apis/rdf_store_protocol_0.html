@@ -365,6 +365,7 @@
 <li class="toctree-l3"><a class="reference internal" href="rdf_handler_protocol_0.html">rdf_handler_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_parser_protocol_0.html">rdf_parser_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_serializer_protocol_0.html">rdf_serializer_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="rdf_store_atomic_protocol_0.html">rdf_store_atomic_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_store_backend_protocol_0.html">rdf_store_backend_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="rdf_store_estimate_protocol_0.html">rdf_store_estimate_protocol</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">rdf_store_protocol</a></li>
@@ -525,8 +526,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-07</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-15</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -546,7 +547,7 @@
 <blockquote>
 <div><ul class="simple">
 <li><p>Update view: The logical update view is assumed: the solutions of a call to the <code class="docutils literal notranslate"><span class="pre">match/1</span></code> predicate are not affected by updates made after the call started, which allows removing the statements being enumerated.</p></li>
-<li><p>Concurrency: The predicates that update the store are synchronized (they share a single mutex). The query predicates are not synchronized.</p></li>
+<li><p>Concurrency: Store implementations document their synchronization and concurrent read guarantees.</p></li>
 </ul>
 </div></blockquote>
 <div class="line-block">

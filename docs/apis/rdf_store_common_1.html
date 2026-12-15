@@ -512,7 +512,7 @@
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Representation</span></code> - Literal lexical form representation.</p></li>
 </ul>
-<p>Storage independent code of the mutable RDF stores: implements the <code class="docutils literal notranslate"><span class="pre">rdf_store_protocol</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf_handler_protocol</span></code> protocols on top of the primitives of the <code class="docutils literal notranslate"><span class="pre">rdf_store_backend_protocol</span></code> protocol. This category is abstract: stores import a storage category that extends it and defines the primitives (e.g., <code class="docutils literal notranslate"><span class="pre">rdf_store_dynamic</span></code>).</p>
+<p>Storage independent code of the mutable RDF stores: implements the <code class="docutils literal notranslate"><span class="pre">rdf_store_protocol</span></code>, <code class="docutils literal notranslate"><span class="pre">rdf_store_atomic_protocol</span></code>, and <code class="docutils literal notranslate"><span class="pre">rdf_handler_protocol</span></code> protocols on top of the primitives of the <code class="docutils literal notranslate"><span class="pre">rdf_store_backend_protocol</span></code> protocol. This category is abstract: stores import a storage category that extends it and defines the primitives (e.g., <code class="docutils literal notranslate"><span class="pre">rdf_store_dynamic</span></code>).</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -521,8 +521,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-13</div>
+<div class="line"><strong>Version:</strong> 1:2:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-15</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -534,6 +534,7 @@
 <div class="line"><strong>Implements:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0"><span class="std std-ref">rdf_store_protocol</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_store_atomic_protocol_0.html#rdf-store-atomic-protocol-0"><span class="std std-ref">rdf_store_atomic_protocol</span></a></div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_store_backend_protocol_0.html#rdf-store-backend-protocol-0"><span class="std std-ref">rdf_store_backend_protocol</span></a></div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0"><span class="std std-ref">rdf_handler_protocol</span></a></div>
 </div>
@@ -552,14 +553,14 @@
 <blockquote>
 <div><ul class="simple">
 <li><p>Validation: The statements are checked here (using the <code class="docutils literal notranslate"><span class="pre">rdf</span></code> library) before being passed to the storage, which only receives ground and well-formed quads. Duplicated quads are discarded, and the named graph of a quad added to the store is created if necessary.</p></li>
-<li><p>Synchronization: All the predicates that update the store (or the state of the handler interface) are declared synchronized using a single directive, which makes them share a single mutex. They only call unsynchronized predicates, which avoids relying on reentrant mutexes. The query predicates are not synchronized.</p></li>
+<li><p>Synchronization: Store updates and deterministic snapshot reads share a mutex. On threaded backends, the match predicate enumerates a snapshot collected under the same mutex; on single-threaded backends, it enumerates the storage directly. Synchronized predicates only call unsynchronized helpers.</p></li>
 <li><p>Handler interface: The <code class="docutils literal notranslate"><span class="pre">rdf_handler_protocol</span></code> predicates allow the parsers to stream the statements of a document into the store. Blank nodes in different documents are different blank nodes even if they have the same label: the blank nodes of a document whose label is already in use in the store are renamed by appending an underscore and a number to the label (as in the <code class="docutils literal notranslate"><span class="pre">rdf_graph</span></code> and <code class="docutils literal notranslate"><span class="pre">rdf_dataset</span></code> <code class="docutils literal notranslate"><span class="pre">merge/3</span></code> predicates). The statements are added when found and are not removed when a syntax error is found. One document at a time can be loaded into a store. The <code class="docutils literal notranslate"><span class="pre">version/1</span></code>, <code class="docutils literal notranslate"><span class="pre">base/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">prefix/2</span></code> events are ignored.</p></li>
 </ul>
 </div></blockquote>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-1"><span class="std std-ref">add/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-all-1"><span class="std std-ref">add_all/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-facts-1"><span class="std std-ref">add_facts/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-facts-2"><span class="std std-ref">add_facts/2</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-graph-1"><span class="std std-ref">add_graph/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-as-facts-1"><span class="std std-ref">as_facts/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-as-facts-2"><span class="std std-ref">as_facts/2</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-base-1"><span class="std std-ref">base/1</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-begin-0"><span class="std std-ref">begin/0</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-bnodes-1"><span class="std std-ref">bnodes/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-clear-0"><span class="std std-ref">clear/0</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-contains-1"><span class="std std-ref">contains/1</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-end-0"><span class="std std-ref">end/0</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-graph-1"><span class="std std-ref">graph/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-graph-names-1"><span class="std std-ref">graph_names/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-has-graph-1"><span class="std std-ref">has_graph/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-match-1"><span class="std std-ref">match/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-objects-1"><span class="std std-ref">objects/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-predicates-1"><span class="std std-ref">predicates/1</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-prefix-2"><span class="std std-ref">prefix/2</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-quads-1"><span class="std std-ref">quads/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-rdf-version-1"><span class="std std-ref">rdf_version/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-remove-1"><span class="std std-ref">remove/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-remove-all-1"><span class="std std-ref">remove_all/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-remove-graph-1"><span class="std std-ref">remove_graph/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-remove-matching-1"><span class="std std-ref">remove_matching/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-size-1"><span class="std std-ref">size/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-size-2"><span class="std std-ref">size/2</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-statement-1"><span class="std std-ref">statement/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-subjects-1"><span class="std std-ref">subjects/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-triples-2"><span class="std std-ref">triples/2</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-version-1"><span class="std std-ref">version/1</span></a></div>
+<div class="line"> <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-1"><span class="std std-ref">add/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-all-1"><span class="std std-ref">add_all/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-facts-1"><span class="std std-ref">add_facts/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-facts-2"><span class="std std-ref">add_facts/2</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-add-graph-1"><span class="std std-ref">add_graph/1</span></a>  <a class="reference internal" href="rdf_store_atomic_protocol_0.html#rdf-store-atomic-protocol-0-apply-changes-2"><span class="std std-ref">apply_changes/2</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-as-facts-1"><span class="std std-ref">as_facts/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-as-facts-2"><span class="std std-ref">as_facts/2</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-base-1"><span class="std std-ref">base/1</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-begin-0"><span class="std std-ref">begin/0</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-bnodes-1"><span class="std std-ref">bnodes/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-clear-0"><span class="std std-ref">clear/0</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-contains-1"><span class="std std-ref">contains/1</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-end-0"><span class="std std-ref">end/0</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-graph-1"><span class="std std-ref">graph/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-graph-names-1"><span class="std std-ref">graph_names/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-has-graph-1"><span class="std std-ref">has_graph/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-match-1"><span class="std std-ref">match/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-objects-1"><span class="std std-ref">objects/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-predicates-1"><span class="std std-ref">predicates/1</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-prefix-2"><span class="std std-ref">prefix/2</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-quads-1"><span class="std std-ref">quads/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-rdf-version-1"><span class="std std-ref">rdf_version/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-remove-1"><span class="std std-ref">remove/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-remove-all-1"><span class="std std-ref">remove_all/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-remove-graph-1"><span class="std std-ref">remove_graph/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-remove-matching-1"><span class="std std-ref">remove_matching/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-size-1"><span class="std std-ref">size/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-size-2"><span class="std std-ref">size/2</span></a>  <a class="reference internal" href="rdf_store_atomic_protocol_0.html#rdf-store-atomic-protocol-0-snapshot-2"><span class="std std-ref">snapshot/2</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-statement-1"><span class="std std-ref">statement/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-subjects-1"><span class="std std-ref">subjects/1</span></a>  <a class="reference internal" href="rdf_store_atomic_protocol_0.html#rdf-store-atomic-protocol-0-transaction-1"><span class="std std-ref">transaction/1</span></a>  <a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0-triples-2"><span class="std std-ref">triples/2</span></a>  <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0-version-1"><span class="std std-ref">version/1</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
@@ -568,11 +569,13 @@
 <li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p></li>
 <li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p>
 <ul>
-<li><p><a class="reference internal" href="#bnode-map-2" id="id4"><code class="docutils literal notranslate"><span class="pre">bnode_map_/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#bnode-image-1" id="id5"><code class="docutils literal notranslate"><span class="pre">bnode_image_/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#match-snapshot-2" id="id4"><code class="docutils literal notranslate"><span class="pre">match_snapshot/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#match-snapshot-quad-2" id="id5"><code class="docutils literal notranslate"><span class="pre">match_snapshot_quad/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#bnode-map-2" id="id6"><code class="docutils literal notranslate"><span class="pre">bnode_map_/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#bnode-image-1" id="id7"><code class="docutils literal notranslate"><span class="pre">bnode_image_/1</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#operators" id="id6">Operators</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id8">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -585,8 +588,50 @@
 </section>
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
+<section id="match-snapshot-2">
+<span id="rdf-store-common-1-match-snapshot-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">match_snapshot/2</span></code></a><a class="headerlink" href="#match-snapshot-2" title="Link to this heading"></a></h3>
+<p>Collects matching quads while excluding concurrent store updates.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static,</span> <span class="pre">synchronized</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">match_snapshot(Pattern,Quads)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">match_snapshot(+compound,-list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="match-snapshot-quad-2">
+<span id="rdf-store-common-1-match-snapshot-quad-2"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">match_snapshot_quad/2</span></code></a><a class="headerlink" href="#match-snapshot-quad-2" title="Link to this heading"></a></h3>
+<p>Enumerates the quads collected by a snapshot.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">match_snapshot_quad(Quads,Quad)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">match_snapshot_quad(+list(compound),?compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="bnode-map-2">
-<span id="rdf-store-common-1-bnode-map-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">bnode_map_/2</span></code></a><a class="headerlink" href="#bnode-map-2" title="Link to this heading"></a></h3>
+<span id="rdf-store-common-1-bnode-map-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">bnode_map_/2</span></code></a><a class="headerlink" href="#bnode-map-2" title="Link to this heading"></a></h3>
 <p>Blank node labels found in the document being loaded and the labels that they are mapped to.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -607,7 +652,7 @@
 <hr class="docutils" />
 </section>
 <section id="bnode-image-1">
-<span id="rdf-store-common-1-bnode-image-1"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">bnode_image_/1</span></code></a><a class="headerlink" href="#bnode-image-1" title="Link to this heading"></a></h3>
+<span id="rdf-store-common-1-bnode-image-1"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">bnode_image_/1</span></code></a><a class="headerlink" href="#bnode-image-1" title="Link to this heading"></a></h3>
 <p>Blank node labels that the labels of the document being loaded are mapped to.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -633,7 +678,7 @@
 <p>(none)</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
-<p><a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0"><span class="std std-ref">rdf_store_protocol</span></a>, <a class="reference internal" href="rdf_store_backend_protocol_0.html#rdf-store-backend-protocol-0"><span class="std std-ref">rdf_store_backend_protocol</span></a>, <a class="reference internal" href="rdf_store_dynamic_0.html#rdf-store-dynamic-0"><span class="std std-ref">rdf_store_dynamic</span></a>, <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0"><span class="std std-ref">rdf_handler_protocol</span></a>, <a class="reference internal" href="rdf_0.html#rdf-0"><span class="std std-ref">rdf</span></a></p>
+<p><a class="reference internal" href="rdf_store_protocol_0.html#rdf-store-protocol-0"><span class="std std-ref">rdf_store_protocol</span></a>, <a class="reference internal" href="rdf_store_atomic_protocol_0.html#rdf-store-atomic-protocol-0"><span class="std std-ref">rdf_store_atomic_protocol</span></a>, <a class="reference internal" href="rdf_store_backend_protocol_0.html#rdf-store-backend-protocol-0"><span class="std std-ref">rdf_store_backend_protocol</span></a>, <a class="reference internal" href="rdf_store_dynamic_0.html#rdf-store-dynamic-0"><span class="std std-ref">rdf_store_dynamic</span></a>, <a class="reference internal" href="rdf_handler_protocol_0.html#rdf-handler-protocol-0"><span class="std std-ref">rdf_handler_protocol</span></a>, <a class="reference internal" href="rdf_0.html#rdf-0"><span class="std std-ref">rdf</span></a></p>
 </div>
 </section>
 </section>

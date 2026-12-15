@@ -1152,10 +1152,11 @@ predicate when the callers are from the optimized meta-predicate goals
 workaround in this case would be creating a dedicated loader file that
 doesn’t load (and apply) the <code class="docutils literal notranslate"><span class="pre">meta_compiler</span></code> library when generating
 the diagrams.</p>
-<p>When generating diagrams in SVG format, a copy of the <code class="docutils literal notranslate"><span class="pre">diagrams.css</span></code>
-file must exist in any directory used for publishing diagrams using it.
-The <code class="docutils literal notranslate"><span class="pre">lgt2svg</span></code> scripts also take care of copying this file and adding a
-reference to it when converting d2 diagrams to SVG.</p>
+<p>By default, the <code class="docutils literal notranslate"><span class="pre">lgt2svg</span></code> scripts copy <code class="docutils literal notranslate"><span class="pre">diagrams.css</span></code> to the output
+directory when converting DOT and d2 diagrams to SVG. Publish the
+stylesheet alongside those SVGs, or use <code class="docutils literal notranslate"><span class="pre">lgt2svg.sh</span> <span class="pre">-e</span></code> or
+<code class="docutils literal notranslate"><span class="pre">lgt2svg.ps1</span> <span class="pre">-e</span></code> to embed the applicable styles and publish the SVGs
+on their own. PlantUML embeds its interactive styles by default.</p>
 <p>Hovering over a node or its label highlights the node, its incoming and
 outgoing edges, and their immediate neighbors. This works with DOT and
 d2 SVGs converted by <code class="docutils literal notranslate"><span class="pre">lgt2svg</span></code>, Mermaid HTML, the bundled Cytoscape

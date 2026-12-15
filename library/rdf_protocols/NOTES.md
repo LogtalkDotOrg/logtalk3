@@ -33,6 +33,8 @@ its concrete syntaxes:
   graphs)
 - `rdf_store_protocol` - mutable stores (quads kept in the predicates of an
   object)
+- `rdf_store_atomic_protocol` - synchronized store snapshots, grouped changes,
+  and transactions
 - `rdf_store_estimate_protocol` - optional cardinality estimates for store
   patterns
 - `rdf_store_backend_protocol` - storage primitives of the mutable stores

@@ -45,6 +45,11 @@ Also updated the `rdf_term_protocol` protocol to document and accept using the
 selected atom, character-list, or code-list representation for literal lexical
 forms.
 
+* ADDED: New `rdf_store_atomic_protocol` protocol to the `rdf_protocols`
+library and its implementation in the `rdf_store` library, providing
+consistent snapshots, grouped changes, and transactions with rollback and
+isolation from concurrent store protocol reads and updates.
+
 * IMPROVED: The RDF libraries with representation-parametric term, graph,
 dataset, store, syntax, isomorphism, and canonicalization implementations.
 Literal lexical forms can use atoms, character lists, or Unicode scalar code

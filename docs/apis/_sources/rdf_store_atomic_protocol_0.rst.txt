@@ -1,0 +1,122 @@
+.. index:: single: rdf_store_atomic_protocol
+.. _rdf_store_atomic_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``rdf_store_atomic_protocol``
+=============================
+
+Synchronized RDF store changes, snapshots, and transactions.
+
+| **Availability:** 
+|    ``logtalk_load(rdf_protocols(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-15
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: apply_changes/2
+.. _rdf_store_atomic_protocol/0::apply_changes/2:
+
+``apply_changes/2``
+^^^^^^^^^^^^^^^^^^^
+
+Deletes the first list of statements and then inserts the second list as one synchronized change. Restores the preceding store state on an update exception. If restoration fails, throws an error containing both exceptions.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``apply_changes(Deletes,Inserts)``
+| **Mode and number of proofs:**
+|    ``apply_changes(+list(compound),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The update and restoration both fail:
+|        ``rdf_store_rollback_error(UpdateError,RollbackError)``
+
+
+------------
+
+.. index:: snapshot/2
+.. _rdf_store_atomic_protocol/0::snapshot/2:
+
+``snapshot/2``
+^^^^^^^^^^^^^^
+
+Returns a consistent snapshot of all quads and named graph names, including empty named graphs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``snapshot(Quads,Graphs)``
+| **Mode and number of proofs:**
+|    ``snapshot(-list(compound),-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: transaction/1
+.. _rdf_store_atomic_protocol/0::transaction/1:
+
+``transaction/1``
+^^^^^^^^^^^^^^^^^
+
+Calls the closure with a temporary working store and commits its state if it succeeds. The working store is only available during the closure. Failure or an exception leaves the original store unchanged unless restoration itself fails. The closure must not call the original store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``transaction(Closure)``
+| **Meta-predicate template:**
+|    ``transaction(1)``
+| **Mode and number of proofs:**
+|    ``transaction(+callable)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The commit and restoration both fail:
+|        ``rdf_store_rollback_error(CommitError,RollbackError)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

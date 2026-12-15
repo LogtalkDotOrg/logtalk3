@@ -20,20 +20,25 @@
 
 
 :- category(rdf_store_common(_Representation_),
-	implements((rdf_store_protocol, rdf_store_backend_protocol, rdf_handler_protocol))).
+	implements((rdf_store_protocol, rdf_store_atomic_protocol, rdf_store_backend_protocol, rdf_handler_protocol))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
-		parameters is ['Representation' - 'Literal lexical form representation.'],
-		comment is 'Storage independent code of the mutable RDF stores: implements the ``rdf_store_protocol`` and ``rdf_handler_protocol`` protocols on top of the primitives of the ``rdf_store_backend_protocol`` protocol. This category is abstract: stores import a storage category that extends it and defines the primitives (e.g., ``rdf_store_dynamic``).',
+		date is 2026-12-15,
+		parameters is [
+			'Representation' - 'Literal lexical form representation.'
+		],
+		comment is 'Storage independent code of the mutable RDF stores: implements the ``rdf_store_protocol``, ``rdf_store_atomic_protocol``, and ``rdf_handler_protocol`` protocols on top of the primitives of the ``rdf_store_backend_protocol`` protocol. This category is abstract: stores import a storage category that extends it and defines the primitives (e.g., ``rdf_store_dynamic``).',
 		remarks is [
 			'Validation' - 'The statements are checked here (using the ``rdf`` library) before being passed to the storage, which only receives ground and well-formed quads. Duplicated quads are discarded, and the named graph of a quad added to the store is created if necessary.',
-			'Synchronization' - 'All the predicates that update the store (or the state of the handler interface) are declared synchronized using a single directive, which makes them share a single mutex. They only call unsynchronized predicates, which avoids relying on reentrant mutexes. The query predicates are not synchronized.',
+			'Synchronization' - 'Store updates and deterministic snapshot reads share a mutex. On threaded backends, the match predicate enumerates a snapshot collected under the same mutex; on single-threaded backends, it enumerates the storage directly. Synchronized predicates only call unsynchronized helpers.',
 			'Handler interface' - 'The ``rdf_handler_protocol`` predicates allow the parsers to stream the statements of a document into the store. Blank nodes in different documents are different blank nodes even if they have the same label: the blank nodes of a document whose label is already in use in the store are renamed by appending an underscore and a number to the label (as in the ``rdf_graph`` and ``rdf_dataset`` ``merge/3`` predicates). The statements are added when found and are not removed when a syntax error is found. One document at a time can be loaded into a store. The ``version/1``, ``base/1``, and ``prefix/2`` events are ignored.'
 		],
-		see_also is [rdf_store_protocol, rdf_store_backend_protocol, rdf_store_dynamic, rdf_handler_protocol, rdf]
+		see_also is [
+			rdf_store_protocol, rdf_store_atomic_protocol, rdf_store_backend_protocol, rdf_store_dynamic,
+			rdf_handler_protocol, rdf
+		]
 	]).
 
 	:- uses(list, [
@@ -55,7 +60,23 @@
 	% add_facts/2 must only call unsynchronized predicates
 	:- synchronized([
 		add/1, add_all/1, remove/1, remove_all/1, remove_matching/1, add_graph/1, remove_graph/1, clear/0,
-		add_facts/2, begin/0, statement/1, graph/1, end/0
+		add_facts/2, begin/0, statement/1, graph/1, end/0, apply_changes/2, snapshot/2, transaction/1,
+		contains/1, match_snapshot/2, quads/1, triples/2, graph_names/1, has_graph/1, size/1, size/2,
+		subjects/1, predicates/1, objects/1, bnodes/1, rdf_version/1
+	]).
+
+	:- private(match_snapshot/2).
+	:- mode(match_snapshot(+compound, -list(compound)), one_or_error).
+	:- info(match_snapshot/2, [
+		comment is 'Collects matching quads while excluding concurrent store updates.',
+		argnames is ['Pattern', 'Quads']
+	]).
+
+	:- private(match_snapshot_quad/2).
+	:- mode(match_snapshot_quad(+list(compound), ?compound), zero_or_more).
+	:- info(match_snapshot_quad/2, [
+		comment is 'Enumerates the quads collected by a snapshot.',
+		argnames is ['Quads', 'Quad']
 	]).
 
 	% blank node labels found in the document being loaded and the labels
@@ -91,6 +112,115 @@
 		check(list, Statements, Context),
 		statements_quads(Statements, Quads),
 		insert_quads(Quads).
+
+	apply_changes(Deletes, Inserts) :-
+		context(Context),
+		check(list, Deletes, Context),
+		check(list, Inserts, Context),
+		statements_quads(Deletes, DeleteQuads),
+		statements_quads(Inserts, InsertQuads),
+		findall(q(Subject, Predicate, Object, Graph), ::store_lookup(Subject, Predicate, Object, Graph), SavedQuads),
+		findall(Name, ::store_graph(Name), SavedGraphs),
+		catch(
+			(	delete_quads(DeleteQuads),
+				insert_quads(InsertQuads) ->
+				true
+			;	throw(error(rdf_store_update_failed, Context))
+			),
+			Error,
+			(	catch((restore_store(SavedQuads, SavedGraphs) -> true; throw(error(rdf_store_restore_failed, Context))), RollbackError,
+					throw(error(rdf_store_rollback_error(Error, RollbackError), Context))),
+				throw(Error)
+			)
+		).
+
+	snapshot(Quads, Graphs) :-
+		findall(q(Subject, Predicate, Object, Graph), ::store_lookup(Subject, Predicate, Object, Graph), UnsortedQuads),
+		sort(UnsortedQuads, Quads),
+		findall(Name, ::store_graph(Name), UnsortedGraphs),
+		sort(UnsortedGraphs, Graphs).
+
+	:- meta_predicate(transaction(1)).
+
+	transaction(Closure) :-
+		context(Context),
+		findall(q(Subject, Predicate, Object, Graph), ::store_lookup(Subject, Predicate, Object, Graph), OriginalQuads),
+		findall(Name, ::store_graph(Name), OriginalGraphs),
+		create_object(Working, [imports(rdf_store_dynamic(_Representation_))], [], []),
+		(	catch(
+			(	Working::add_all(OriginalQuads),
+				working_graphs(OriginalGraphs, Working),
+				call(Closure, Working),
+				Working::snapshot(UpdatedQuads, UpdatedGraphs)
+			),
+			Error,
+			(abolish_object(Working), throw(Error))
+		) ->
+			abolish_object(Working),
+			commit_working_store(OriginalQuads, OriginalGraphs, UpdatedQuads, UpdatedGraphs, Context)
+		;	abolish_object(Working),
+			fail
+		).
+
+	working_graphs([], _).
+	working_graphs([Graph| Graphs], Store) :-
+		Store::add_graph(Graph),
+		working_graphs(Graphs, Store).
+
+	commit_working_store(OriginalQuads, OriginalGraphs, UpdatedQuads, UpdatedGraphs, Context) :-
+		sort(OriginalQuads, SortedQuads),
+		sort(OriginalGraphs, SortedGraphs),
+		sorted_difference(SortedQuads, UpdatedQuads, DeletedQuads),
+		sorted_difference(UpdatedQuads, SortedQuads, InsertedQuads),
+		sorted_difference(SortedGraphs, UpdatedGraphs, DeletedGraphs),
+		sorted_difference(UpdatedGraphs, SortedGraphs, InsertedGraphs),
+		(	DeletedQuads == [], InsertedQuads == [], DeletedGraphs == [], InsertedGraphs == [] ->
+			true
+		;	catch(
+				(	delete_quads(DeletedQuads),
+					delete_graphs(DeletedGraphs),
+					restore_graphs(InsertedGraphs),
+					insert_quads(InsertedQuads) ->
+					true
+				;	throw(error(rdf_store_update_failed, Context))
+				),
+				Error,
+				(	catch((restore_store(OriginalQuads, OriginalGraphs) -> true; throw(error(rdf_store_restore_failed, Context))), RollbackError,
+						throw(error(rdf_store_rollback_error(Error, RollbackError), Context))),
+					throw(Error)
+				)
+			)
+		).
+
+	sorted_difference([], _, []).
+	sorted_difference([First| Rest], Other, Difference) :-
+		(	Other = [OtherFirst| OtherRest] ->
+			compare(Order, First, OtherFirst),
+			sorted_difference_order(Order, First, Rest, OtherFirst, OtherRest, Difference)
+		;	Difference = [First| Rest]
+		).
+
+	sorted_difference_order((<), First, Rest, OtherFirst, OtherRest, [First| Difference]) :-
+		sorted_difference(Rest, [OtherFirst| OtherRest], Difference).
+	sorted_difference_order((=), _, Rest, _, OtherRest, Difference) :-
+		sorted_difference(Rest, OtherRest, Difference).
+	sorted_difference_order((>), First, Rest, _, OtherRest, Difference) :-
+		sorted_difference([First| Rest], OtherRest, Difference).
+
+	delete_graphs([]).
+	delete_graphs([Graph| Graphs]) :-
+		::store_delete_graph(Graph),
+		delete_graphs(Graphs).
+
+	restore_store(Quads, Graphs) :-
+		::store_clear,
+		restore_graphs(Graphs),
+		insert_quads(Quads).
+
+	restore_graphs([]).
+	restore_graphs([Graph| Graphs]) :-
+		::store_insert_graph(Graph),
+		restore_graphs(Graphs).
 
 	remove(Statement) :-
 		(	ground(Statement),
@@ -145,8 +275,25 @@
 		!.
 
 	match(Pattern) :-
+		(	current_logtalk_flag(threads, supported) ->
+			match_snapshot(Pattern, Quads),
+			pattern_quad(Pattern, Quad),
+			match_snapshot_quad(Quads, Quad)
+		;	pattern_quad(Pattern, q(Subject, Predicate, Object, Graph)),
+			::store_lookup(Subject, Predicate, Object, Graph)
+		).
+
+	match_snapshot_quad([First| Rest], Quad) :-
+		(	Rest == [] ->
+			Quad = First
+		;	(	Quad = First
+			;	match_snapshot_quad(Rest, Quad)
+			)
+		).
+
+	match_snapshot(Pattern, Quads) :-
 		pattern_quad(Pattern, q(Subject, Predicate, Object, Graph)),
-		::store_lookup(Subject, Predicate, Object, Graph).
+		findall(q(Subject, Predicate, Object, Graph), ::store_lookup(Subject, Predicate, Object, Graph), Quads).
 
 	quads(Quads) :-
 		findall(q(Subject, Predicate, Object, Graph), ::store_lookup(Subject, Predicate, Object, Graph), Quads0),
@@ -218,8 +365,7 @@
 
 	as_facts(Facts, UserOptions) :-
 		facts_options(UserOptions, Options),
-		quads(Quads),
-		graph_names(Names),
+		snapshot(Quads, Names),
 		graph_markers(Names, Markers),
 		append(Markers, Quads, Statements),
 		statements_to_facts(Statements, Facts, Options).

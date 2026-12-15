@@ -876,10 +876,10 @@ doesn't load (and apply) the ``meta_compiler`` library when generating
 the diagrams.
 
 By default, the ``lgt2svg`` scripts copy ``diagrams.css`` to the output
-directory when converting DOT and d2 diagrams to SVG. Publish the stylesheet
-alongside those SVGs, or use ``lgt2svg.sh -e`` or ``lgt2svg.ps1 -e`` to embed
-the applicable styles and publish the SVGs on their own. PlantUML embeds its
-interactive styles by default.
+directory when converting DOT and d2 diagrams to SVG. Publish the
+stylesheet alongside those SVGs, or use ``lgt2svg.sh -e`` or
+``lgt2svg.ps1 -e`` to embed the applicable styles and publish the SVGs
+on their own. PlantUML embeds its interactive styles by default.
 
 Hovering over a node or its label highlights the node, its incoming and
 outgoing edges, and their immediate neighbors. This works with DOT and

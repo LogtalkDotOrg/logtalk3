@@ -22,13 +22,13 @@
 :- protocol(rdf_store_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-15,
 		comment is 'Mutable RDF store protocol. A store holds a set of quads ``q(Subject, Predicate, Object, Graph)`` where the graph is ``default`` for the default graph or an IRI or blank node term naming a graph (see the ``rdf_term_protocol`` protocol). A triple ``t(Subject, Predicate, Object)`` is accepted wherever a statement is expected and denotes the quad in the default graph. A store is an object, and its state is kept in the object predicates: there is no store term to thread, unlike in the ``rdf_graph_protocol`` and ``rdf_dataset_protocol`` protocols. Named graphs are first-class: a named graph can be empty and remains in the store when its last quad is removed (see the ``add_graph/1`` and ``remove_graph/1`` predicates).',
 		remarks is [
 			'Update view' - 'The logical update view is assumed: the solutions of a call to the ``match/1`` predicate are not affected by updates made after the call started, which allows removing the statements being enumerated.',
-			'Concurrency' - 'The predicates that update the store are synchronized (they share a single mutex). The query predicates are not synchronized.'
+			'Concurrency' - 'Store implementations document their synchronization and concurrent read guarantees.'
 		],
 		see_also is [rdf_term_protocol, rdf_graph_protocol, rdf_dataset_protocol, rdf_handler_protocol]
 	]).

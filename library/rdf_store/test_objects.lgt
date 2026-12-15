@@ -169,9 +169,9 @@
 	:- endif.
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-07,
+		date is 2026-12-15,
 		comment is 'Adds quads to a store from several concurrent threads (or sequentially when threads are not supported).'
 	]).
 
@@ -182,12 +182,19 @@
 		argnames is ['Store', 'Count']
 	]).
 
+	:- public(check_atomic_changes/2).
+	:- mode(check_atomic_changes(+object_identifier, +integer), one).
+	:- info(check_atomic_changes/2, [
+		comment is 'Checks snapshots while another worker replaces a statement.',
+		argnames is ['Store', 'Count']
+	]).
+
 	:- uses(integer, [
 		between/3
 	]).
 
 	:- uses(user, [
-		atomic_list_concat/2
+		atomic_concat/3
 	]).
 
 	:- if(current_logtalk_flag(threads, supported)).
@@ -200,6 +207,9 @@
 				add_quads(Store, 1000, Count)
 			)).
 
+		check_atomic_changes(Store, Count) :-
+			threaded((replace_repeatedly(Store, Count), check_snapshots(Store, Count))).
+
 	:- else.
 
 		add_concurrently(Store, Count) :-
@@ -208,15 +218,94 @@
 			add_quads(Store, 1000, Count),
 			add_quads(Store, 1000, Count).
 
+		check_atomic_changes(Store, Count) :-
+			replace_repeatedly(Store, Count),
+			check_snapshots(Store, Count).
+
 	:- endif.
 
 	add_quads(Store, Offset, Count) :-
 		forall(
 			between(1, Count, Index),
 			(	Number is Offset + Index,
-				atomic_list_concat([s, Number], Subject),
+				atomic_concat(s, Number, Subject),
 				Store::add(t(iri(Subject), iri(p), iri(o)))
 			)
 		).
+
+	replace_repeatedly(_, 0).
+	replace_repeatedly(Store, Count) :-
+		Count > 0,
+		First = t(iri('http://e/a'), iri('http://e/p'), iri('http://e/o')),
+		Second = t(iri('http://e/b'), iri('http://e/p'), iri('http://e/o')),
+		Store::apply_changes([First], [Second]),
+		Store::apply_changes([Second], [First]),
+		Remaining is Count - 1,
+		replace_repeatedly(Store, Remaining).
+
+	check_snapshots(_, 0).
+	check_snapshots(Store, Count) :-
+		Count > 0,
+		Store::snapshot(Quads, _),
+		Quads = [q(iri(Subject), iri('http://e/p'), iri('http://e/o'), default)],
+		(Subject == 'http://e/a'; Subject == 'http://e/b'),
+		findall(Matched, Store::match(t(iri(Matched), iri('http://e/p'), iri('http://e/o'))), Matches),
+		once((Matches == ['http://e/a']; Matches == ['http://e/b'])),
+		Remaining is Count - 1,
+		check_snapshots(Store, Remaining).
+
+:- end_object.
+
+
+:- category(failing_insert_storage,
+	extends(rdf_store_dynamic)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'Dynamic storage with an injected one-time insertion failure.'
+	]).
+
+	:- public(fail_next_insert/0).
+	:- mode(fail_next_insert, one).
+	:- info(fail_next_insert/0, [comment is 'Injects an error on the next insertion.']).
+
+	:- public(fail_inserts/1).
+	:- mode(fail_inserts(+integer), one).
+	:- info(fail_inserts/1, [comment is 'Injects errors on the given number of insertions.', argnames is ['Count']]).
+
+	:- private(fail_insert_/1).
+	:- dynamic(fail_insert_/1).
+	:- mode(fail_insert_(?integer), zero_or_one).
+	:- info(fail_insert_/1, [comment is 'Number of insertions to fail.', argnames is ['Count']]).
+
+	fail_next_insert :-
+		fail_inserts(1).
+
+	fail_inserts(Count) :-
+		::retractall(fail_insert_(_)),
+		::assertz(fail_insert_(Count)).
+
+	store_insert(Subject, Predicate, Object, Graph) :-
+		(	::retract(fail_insert_(Count)) ->
+			Remaining is Count - 1,
+			(	Remaining > 0 -> ::assertz(fail_insert_(Remaining)); true ),
+			throw(error(resource_error(test_insert), failing_insert_storage))
+		;	^^store_insert(Subject, Predicate, Object, Graph)
+		).
+
+:- end_category.
+
+
+:- object(failing_insert_store,
+	imports(failing_insert_storage)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-15,
+		comment is 'RDF store with an injectable insertion error.'
+	]).
 
 :- end_object.
