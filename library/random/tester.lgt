@@ -39,6 +39,9 @@
 	logtalk_load(term_io(loader)),
 	logtalk_load(tool_diagnostics(loader)),
 	logtalk_load(tutor(tutor_explanations), [optimize(on)]),
+	% define a flag to allow the logtalk_tester script to pass the
+	% option to suppress the test file and directory path prefix
+	create_logtalk_flag(suppress_path_prefix, '', [type(atom), keep(true)]),
 	logtalk_load([lgtunit(lgtunit_messages), lgtunit(lgtunit)], [optimize(on)]),
 	logtalk_load([tests, tests_sampling], [hook(lgtunit)]),
 	(	current_prolog_flag(bounded, false) ->

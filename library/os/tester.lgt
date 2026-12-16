@@ -28,13 +28,15 @@
 :- initialization((
 	set_logtalk_flag(report, warnings),
 	logtalk_load(arbitrary(loader)),
-	logtalk_load(basic_types(loader)),
 	logtalk_load(options(loader)),
 	logtalk_load(random(loader)),
 	logtalk_load(tool_diagnostics(loader)),
 	logtalk_load(tutor(tutor_explanations), [optimize(on)]),
 	logtalk_load([osp, os, os_types], [source_data(on), debug(on), portability(silent)]),
 	logtalk_load([term_io(term_io_protocol), term_io(term_io)], [optimize(on)]),
+	% define a flag to allow the logtalk_tester script to pass the
+	% option to suppress the test file and directory path prefix
+	create_logtalk_flag(suppress_path_prefix, '', [type(atom), keep(true)]),
 	logtalk_load([lgtunit(lgtunit_messages), lgtunit(lgtunit)], [optimize(on)]),
 	logtalk_load(tests, [hook(lgtunit)]),
 	tests::run

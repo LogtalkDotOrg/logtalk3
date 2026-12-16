@@ -19,11 +19,26 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+% to avoid problems with backend Prolog compilers such as ECLiPSe where
+% reloading a file defining clauses for a multifile predicate results in
+% the duplication of the clauses, below we load the required libraries
+% for the "lgtunit" tool separately so that we can load the "options"
+% library under testing in debug mode
+
 :- initialization((
 	set_logtalk_flag(report, warnings),
-	logtalk_load(basic_types(loader)),
-	logtalk_load(lgtunit(loader)),
+	logtalk_load(arbitrary(loader)),
+	% load "options" in debug mode to support collecting code coverage data
 	logtalk_load([options_protocol, options], [debug(on), source_data(on)]),
+	logtalk_load(os(loader)),
+	logtalk_load(random(loader)),
+	logtalk_load(term_io(loader)),
+	logtalk_load(tool_diagnostics(loader)),
+	logtalk_load(tutor(tutor_explanations), [optimize(on)]),
+	% define a flag to allow the logtalk_tester script to pass the
+	% option to suppress the test file and directory path prefix
+	create_logtalk_flag(suppress_path_prefix, '', [type(atom), keep(true)]),
+	logtalk_load([lgtunit(lgtunit_messages), lgtunit(lgtunit)], [optimize(on)]),
 	logtalk_load(test_object),
 	logtalk_load(tests, [hook(lgtunit)]),
 	tests::run

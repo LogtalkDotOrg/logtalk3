@@ -36,6 +36,9 @@
 	logtalk_load(tutor(tutor_explanations), [optimize(on)]),
 	% load the "arbitrary" category in debug mode to support collecting code coverage data
 	logtalk_load(arbitrary, [debug(on), source_data(on), clean(on)]),
+	% define a flag to allow the logtalk_tester script to pass the
+	% option to suppress the test file and directory path prefix
+	create_logtalk_flag(suppress_path_prefix, '', [type(atom), keep(true)]),
 	logtalk_load([lgtunit(lgtunit_messages), lgtunit(lgtunit)], [optimize(on)]),
 	logtalk_load(['test_files/binary_tree', 'test_files/odd', 'test_files/scoped']),
 	logtalk_load(tests, [hook(lgtunit)]),
