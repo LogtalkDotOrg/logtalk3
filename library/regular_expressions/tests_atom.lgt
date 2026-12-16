@@ -26,14 +26,15 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-11,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "regular_expressions" library using an atom representation for text.'
 	]).
 
 	:- uses(regular_expression(atom), [
-		 find_all/3, find_all/4, find_all_named/3, find_all_named/4, matches/2, matches/3, replace/4, replace/5, search/5, search/6, search_named/6, search_named/7, split/3, split/4
+		find_all/3, find_all/4, find_all_named/3, find_all_named/4, matches/2, matches/3, replace/4,
+		replace/5, search/5, search/6, search_named/6, search_named/7, split/3, split/4
 	]).
 
 	:- include(tests).

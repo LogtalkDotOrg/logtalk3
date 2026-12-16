@@ -38,9 +38,15 @@
 	], [
 		hook(lgtunit)
 	]),
+	(	\+ current_logtalk_flag(encoding_directive, unsupported) ->
+		UnicodeTests = [tests_unicode_atom, tests_unicode_chars, tests_unicode_codes],
+		logtalk_load(UnicodeTests, [hook(lgtunit)])
+	;	UnicodeTests = []
+	),
 	lgtunit::run_test_sets([
 		tests_atom,
 		tests_chars,
-		tests_codes
+		tests_codes|
+		UnicodeTests
 	])
 )).
