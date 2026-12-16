@@ -21,17 +21,17 @@ ________________________________________________________________________
 `http_server_core`
 ==================
 
-The `http_server_core` library provides a portable stream-oriented server layer on top
-of the `http_core` library. It is designed for the first orchestration step above
-the wire parser and generator: read exactly one request from an existing binary
-stream, dispatch it to a handler object implementing the `http_handler_protocol`
-protocol, and write exactly one response.
+The `http_server_core` library provides a portable stream-oriented server
+layer on top of the `http_core` library. It is designed for the first
+orchestration step above the wire parser and generator: read exactly one
+request from an existing binary stream, dispatch it to a handler object
+implementing the `http_handler_protocol` protocol, and write exactly one
+response.
 
 All stream predicates expect binary input and output streams.
 
-This library can be used with backend Prolog systems that support unbound
-integer arithmetic and the `sockets` library: ECLiPSe, SICStus Prolog, Shumway
-Prolog, SWI-Prolog, Trealla Prolog, and XVM.
+This library can be used with backend Prolog systems that support the
+`sockets` library.
 
 
 API documentation

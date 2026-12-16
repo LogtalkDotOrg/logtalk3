@@ -14,9 +14,8 @@ MQTT 5.0 CONNECT/CONNACK exchange, provides packet encoding and decoding
 predicates, and implements synchronous publish, subscribe, unsubscribe,
 receive, and ping operations.
 
-This library can be used with backend Prolog systems that support both
-unbound integer arithmetic and the sockets library: ECLiPSe, SICStus
-Prolog, SWI-Prolog, Trealla Prolog, and XVM.
+This library can be used with backend Prolog systems that support the
+sockets library.
 
 API documentation
 -----------------

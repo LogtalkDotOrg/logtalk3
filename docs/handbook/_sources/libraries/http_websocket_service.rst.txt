@@ -16,11 +16,10 @@ The session loop and convenience objects accept any compatible
 ``http_transport_protocol`` implementation, including
 ``http_process_transport``.
 
-This library can be used with backend Prolog systems that support
-unbound integer arithmetic and the ``sockets`` library: ECLiPSe, SICStus
-Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM. On backends
-that don't support threads, only a subset of the library is usable; see
-the "Backends without thread support" section below for the details.
+This library can be used with backend Prolog systems that support the
+``sockets`` library. On backends that don't support threads, only a
+subset of the library is usable; see the "Backends without thread
+support" section below for the details.
 
 Use ``http_websocket_client_service(Transport, Representation)`` or
 ``http_websocket_server_service(Transport, Representation)`` to select

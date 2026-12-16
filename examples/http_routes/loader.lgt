@@ -21,8 +21,7 @@
 
 :- if((
 	current_logtalk_flag(sockets, supported),
-	current_logtalk_flag(threads, supported),
-	current_prolog_flag(bounded, false)
+	current_logtalk_flag(threads, supported)
 )).
 
 	:- initialization((
@@ -34,6 +33,6 @@
 
 :- else.
 
-	:- initialization((write('(http_routes example requires a backend supporting sockets, threads, and unbounded integers)'), nl)).
+	:- initialization((write('(http_routes example requires a backend supporting sockets and threads)'), nl)).
 
 :- endif.

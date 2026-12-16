@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "http_client_core" library.'
 	]).
 
@@ -74,23 +74,6 @@
 		atom_codes(Value, [0x20AC]),
 		Request = request(get, origin('/'), http(1, 1), [host-host('example.com'), x_note-Value], empty, []),
 		check_request_rejected_without_writing(Request).
-
-	% auxiliary predicates
-
-	check_request_rejected_without_writing(Request) :-
-		^^file_path('test_http_client_request.tmp', File),
-		setup_call_cleanup(
-			open(File, write, Output, [type(binary)]),
-			catch(http_client_core(codes)::write_request(Output, Request), error(representation_error(byte), _), Rejected = true),
-			close(Output)
-		),
-		Rejected == true,
-		setup_call_cleanup(
-			open(File, read, Input, [type(binary)]),
-			get_byte(Input, Byte),
-			close(Input)
-		),
-		Byte == -1.
 
 	test(http_client_core_read_response_2_01, deterministic) :-
 		write_file_atom(
@@ -296,6 +279,21 @@
 		read_file_atom('test_http_client_merged_connection_request.tmp', RequestAtom).
 
 	% auxiliary predicates
+
+	check_request_rejected_without_writing(Request) :-
+		^^file_path('test_http_client_request.tmp', File),
+		setup_call_cleanup(
+			open(File, write, Output, [type(binary)]),
+			catch(http_client_core(codes)::write_request(Output, Request), error(representation_error(byte), _), Rejected = true),
+			close(Output)
+		),
+		Rejected == true,
+		setup_call_cleanup(
+			open(File, read, Input, [type(binary)]),
+			get_byte(Input, Byte),
+			close(Input)
+		),
+		Byte == -1.
 
 	write_file_atom(Name, Atom) :-
 		atom_codes(Atom, Bytes),

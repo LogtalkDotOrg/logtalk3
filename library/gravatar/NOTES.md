@@ -26,9 +26,8 @@ profile information using the Gravatar REST API. It uses `http_client` with
 the `http_process_transport` transport for HTTPS support and reuses the `crypto`,
 `options`, `os`, `json`, `url`, and `rest` libraries.
 
-This library can be used with backend Prolog systems that support unbound
-integer arithmetic and the `sockets` library: ECLiPSe, SICStus Prolog, Shumway
-Prolog, SWI-Prolog, Trealla Prolog, and XVM.
+This library can be used with backend Prolog systems that support the `sockets`
+library.
 
 
 API documentation

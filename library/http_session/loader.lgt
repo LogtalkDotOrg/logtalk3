@@ -19,10 +19,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- if((
-	current_logtalk_flag(sockets, supported),
-	current_prolog_flag(bounded, false)
-)).
+:- if(current_logtalk_flag(sockets, supported)).
 
 	:- initialization((
 		logtalk_load(dates(loader)),

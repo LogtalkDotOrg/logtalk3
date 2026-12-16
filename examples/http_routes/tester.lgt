@@ -21,8 +21,7 @@
 
 :- if((
 	current_logtalk_flag(sockets, supported),
-	current_logtalk_flag(threads, supported),
-	current_prolog_flag(bounded, false)
+	current_logtalk_flag(threads, supported)
 )).
 
 	:- initialization((

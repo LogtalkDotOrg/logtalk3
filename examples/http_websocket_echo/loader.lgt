@@ -19,10 +19,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- if((
-	current_logtalk_flag(sockets, supported),
-	current_prolog_flag(bounded, false)
-)).
+:- if(current_logtalk_flag(sockets, supported)).
 
 	:- initialization((
 		logtalk_load(http_server(loader)),
@@ -32,6 +29,6 @@
 
 :- else.
 
-	:- initialization((write('(http_websocket_echo example requires a backend supporting sockets and unbounded integers)'), nl)).
+	:- initialization((write('(http_websocket_echo example requires a backend supporting sockets)'), nl)).
 
 :- endif.

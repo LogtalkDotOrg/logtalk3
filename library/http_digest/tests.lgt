@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-11-06,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "http_digest" library.'
 	]).
 
@@ -72,7 +72,7 @@
 		property(VerifiedRequest, digest_nonce_count(1)),
 		property(VerifiedRequest, digest_ha1(_HA1)).
 
-	test(http_digest_03, deterministic) :-
+	test(http_digest_03, deterministic, [condition(current_prolog_flag(bounded, false))]) :-
 		authorized_request(sha512_256, '/protected', 1700000000, AuthorizedRequest),
 		protect_options(sha512_256, 1700000000, Options),
 		http_digest::protect_request(AuthorizedRequest, http_digest_test_verifier, continue(VerifiedRequest), Options),
@@ -238,7 +238,7 @@
 		response(http(1, 1), status(401, 'Unauthorized'), [www_authenticate-'Digest realm="test-realm", nonce="test-nonce",'], empty, [], Response),
 		http_digest::challenge(Response, _Challenge).
 
-	test(http_digest_test_verifier_01, deterministic) :-
+	test(http_digest_test_verifier_01, deterministic, [condition(current_prolog_flag(bounded, false))]) :-
 		http_digest_test_verifier::ha1(md5, 'test-realm', 'Mufasa', MD5HA1),
 		http_digest_test_verifier::ha1(sha256, 'test-realm', 'Mufasa', SHA256HA1),
 		http_digest_test_verifier::ha1(sha512_256, 'test-realm', 'Mufasa', SHA512256HA1),
@@ -317,7 +317,7 @@
 		http_digest::challenge(Response, digest_challenge(Fields)),
 		memberchk(stale(true), Fields).
 
-	test(http_router_digest_auth_05, deterministic) :-
+	test(http_router_digest_auth_05, deterministic, [condition(current_prolog_flag(bounded, false))]) :-
 		authorized_request(sha512_256, '/secret-sha512', 1700000000, Request),
 		http_digest_test_router::handle(Request, Response),
 		status(Response, status(200, 'OK')),

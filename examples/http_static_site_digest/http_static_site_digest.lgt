@@ -264,9 +264,9 @@
 	implements(http_digest_verifier_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-12,
+		date is 2026-12-16,
 		comment is 'Local Digest verifier used by the authenticated static-site example.'
 	]).
 
@@ -284,10 +284,14 @@
 		credential_material_codes(Username, Realm, Password, Codes),
 		sha256::hash(Codes, HA1).
 
+	:- if(current_prolog_flag(bounded, false)).
+
 	ha1(sha512_256, Realm, Username, HA1) :-
 		credential_password(Realm, Username, Password),
 		credential_material_codes(Username, Realm, Password, Codes),
 		sha512_256::hash(Codes, HA1).
+
+	:- endif.
 
 	credential_password(Realm, Username, Password) :-
 		static_site_digest_fixture::realm(Realm),

@@ -216,8 +216,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#api-documentation">API documentation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#current-scope">Current scope</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#current-workflow">Current workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scope">Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#usage">Usage</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="http_websocket_messages.html"><code class="docutils literal notranslate"><span class="pre">http_websocket_messages</span></code></a></li>
@@ -484,8 +484,7 @@
   <section id="http-websocket-handshake">
 <span id="library-http-websocket-handshake"></span><h1><code class="docutils literal notranslate"><span class="pre">http_websocket_handshake</span></code><a class="headerlink" href="#http-websocket-handshake" title="Link to this heading"></a></h1>
 <p>This library provides lower-level opening-handshake predicates in the
-<code class="docutils literal notranslate"><span class="pre">http_websocket_handshake</span></code> object that is used by other libraries.
-Requires a backend supporting unbound integer arithmetic.</p>
+<code class="docutils literal notranslate"><span class="pre">http_websocket_handshake</span></code> object that is used by other libraries.</p>
 <section id="api-documentation">
 <h2>API documentation<a class="headerlink" href="#api-documentation" title="Link to this heading"></a></h2>
 <p>Open the
@@ -506,8 +505,8 @@ link in a web browser.</p>
 </pre></div>
 </div>
 </section>
-<section id="current-scope">
-<h2>Current scope<a class="headerlink" href="#current-scope" title="Link to this heading"></a></h2>
+<section id="scope">
+<h2>Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h2>
 <p>The current implementation provides two predicates:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">websocket_opening_key/1</span></code> for generating canonical base64-encoded
@@ -516,8 +515,8 @@ opening keys.</p></li>
 <code class="docutils literal notranslate"><span class="pre">Sec-WebSocket-Accept</span></code> values from valid opening keys.</p></li>
 </ul>
 </section>
-<section id="current-workflow">
-<h2>Current workflow<a class="headerlink" href="#current-workflow" title="Link to this heading"></a></h2>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">websocket_opening_key/1</span></code> and <code class="docutils literal notranslate"><span class="pre">websocket_accept/2</span></code>
 predicates only when you need the raw opening-handshake values without
 opening a connection.</p>

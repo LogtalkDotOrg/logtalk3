@@ -23,9 +23,9 @@
 	imports((options, http_websocket_close_codes))).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Transport-neutral WebSocket frame predicates for constructing, parsing, generating, reading, and writing normalized frame terms.'
 	]).
 
@@ -700,19 +700,21 @@
 			Byte0 is (PayloadLength >> 8) /\ 0xFF,
 			Byte1 is PayloadLength /\ 0xFF,
 			ExtendedLengthBytes = [Byte0, Byte1]
-		;	PayloadLength =< 0x7FFFFFFFFFFFFFFF ->
+		;	encode_extended_payload_length(7, PayloadLength, LengthBytes, []) ->
 			LengthCode = 127,
-			Byte0 is (PayloadLength >> 56) /\ 0xFF,
-			Byte1 is (PayloadLength >> 48) /\ 0xFF,
-			Byte2 is (PayloadLength >> 40) /\ 0xFF,
-			Byte3 is (PayloadLength >> 32) /\ 0xFF,
-			Byte4 is (PayloadLength >> 24) /\ 0xFF,
-			Byte5 is (PayloadLength >> 16) /\ 0xFF,
-			Byte6 is (PayloadLength >> 8) /\ 0xFF,
-			Byte7 is PayloadLength /\ 0xFF,
-			ExtendedLengthBytes = [Byte0, Byte1, Byte2, Byte3, Byte4, Byte5, Byte6, Byte7]
+			ExtendedLengthBytes = LengthBytes
 		;	domain_error(http_websocket_frame_length, PayloadLength)
 		).
+
+	encode_extended_payload_length(0, HighByte, [HighByte| Bytes], Bytes) :-
+		!,
+		% RFC 6455 requires the high bit of the eight-byte length to be zero.
+		HighByte < 0x80.
+	encode_extended_payload_length(Count, Length, Bytes, Tail) :-
+		Byte is Length /\ 0xFF,
+		RemainingLength is Length >> 8,
+		RemainingCount is Count - 1,
+		encode_extended_payload_length(RemainingCount, RemainingLength, Bytes, [Byte| Tail]).
 
 	masking_encoding(no, PayloadBytes, 0x00, PayloadBytes).
 	masking_encoding([Byte0, Byte1, Byte2, Byte3], PayloadBytes, 0x80, EncodedPayloadBytes) :-
@@ -752,12 +754,29 @@
 			true
 		;	domain_error(http_websocket_frame_length, PayloadLength)
 		).
-	payload_length(127, [Byte0, Byte1, Byte2, Byte3, Byte4, Byte5, Byte6, Byte7], PayloadLength) :-
-		PayloadLength is (Byte0 << 56) \/ (Byte1 << 48) \/ (Byte2 << 40) \/ (Byte3 << 32) \/ (Byte4 << 24) \/ (Byte5 << 16) \/ (Byte6 << 8) \/ Byte7,
-		(	PayloadLength >= 65536, PayloadLength =< 0x7FFFFFFFFFFFFFFF ->
-			true
-		;	domain_error(http_websocket_frame_length, PayloadLength)
+	payload_length(127, LengthBytes, PayloadLength) :-
+		LengthBytes = [HighByte| _],
+		(	current_prolog_flag(bounded, true) ->
+			current_prolog_flag(max_integer, MaxInteger)
+		;	MaxInteger = unbounded
+		),
+		(	decode_extended_payload_length(LengthBytes, MaxInteger, 0, PayloadLength) ->
+			(	HighByte < 0x80, PayloadLength >= 65536 ->
+				true
+			;		domain_error(http_websocket_frame_length, PayloadLength)
+			)
+		;	domain_error(http_websocket_frame_length, LengthBytes)
 		).
+
+	decode_extended_payload_length([], _MaxInteger, Length, Length).
+	decode_extended_payload_length([Byte| Bytes], MaxInteger, Length0, Length) :-
+		% Check whether appending this byte would overflow a bounded integer.
+		(	MaxInteger == unbounded ->
+			true
+		;	Length0 =< (MaxInteger - Byte) >> 8
+		),
+		Length1 is (Length0 << 8) \/ Byte,
+		decode_extended_payload_length(Bytes, MaxInteger, Length1, Length).
 
 	read_masking_key(0, _Stream, no).
 	read_masking_key(1, Stream, MaskingKey) :-

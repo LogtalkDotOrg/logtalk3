@@ -498,11 +498,10 @@ helper for multi-session servers.</p>
 <p>The session loop and convenience objects accept any compatible
 <code class="docutils literal notranslate"><span class="pre">http_transport_protocol</span></code> implementation, including
 <code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code>.</p>
-<p>This library can be used with backend Prolog systems that support
-unbound integer arithmetic and the <code class="docutils literal notranslate"><span class="pre">sockets</span></code> library: ECLiPSe, SICStus
-Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM. On backends
-that don’t support threads, only a subset of the library is usable; see
-the “Backends without thread support” section below for the details.</p>
+<p>This library can be used with backend Prolog systems that support the
+<code class="docutils literal notranslate"><span class="pre">sockets</span></code> library. On backends that don’t support threads, only a
+subset of the library is usable; see the “Backends without thread
+support” section below for the details.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">http_websocket_client_service(Transport,</span> <span class="pre">Representation)</span></code> or
 <code class="docutils literal notranslate"><span class="pre">http_websocket_server_service(Transport,</span> <span class="pre">Representation)</span></code> to select
 <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code> for callback text payloads and close

@@ -19,10 +19,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- if((
-	current_logtalk_flag(sockets, supported),
-	current_prolog_flag(bounded, false)
-)).
+:- if(current_logtalk_flag(sockets, supported)).
 
 	:- initialization((
 		logtalk_load(http_parameters(loader)),
@@ -39,6 +36,6 @@
 
 :- else.
 
-	:- initialization((write('(products_api example requires a backend Prolog with sockets and unbounded-integer support)'), nl)).
+	:- initialization((write('(products_api example requires a backend Prolog with sockets support)'), nl)).
 
 :- endif.

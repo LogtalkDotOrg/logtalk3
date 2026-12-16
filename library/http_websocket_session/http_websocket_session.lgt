@@ -96,9 +96,9 @@
 	extends(http_websocket_messages(_Representation_))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Stateful WebSocket session predicates that build on top of the message layer to surface interleaved control frames, apply role-aware masking policies, and track close-handshake state. The callback-driven session loops are provided by the http_websocket_service library.',
 		parameters is [
 			'Role' - 'Peer role for masking policy. Possible values are ``client`` and ``server``.',
@@ -452,7 +452,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, memberchk/2, reverse/2
+		append/3, length/2, reverse/2
 	]).
 
 	:- uses(crypto, [
@@ -783,13 +783,13 @@
 		).
 
 	validate_incoming_frame(Frame, Properties) :-
-		(	memberchk(reserved_bits(_), Properties) ->
+		(	member(reserved_bits(_), Properties) ->
 			domain_error(http_websocket_session_extensions, Frame)
 		;	validate_incoming_frame_masking(Frame, Properties)
 		).
 
 	validate_incoming_frame_masking(Frame, Properties) :-
-		(	memberchk(masking_key(_), Properties) ->
+		(	member(masking_key(_), Properties) ->
 			PeerRole = server
 		;	PeerRole = client
 		),

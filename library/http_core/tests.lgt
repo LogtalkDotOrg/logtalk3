@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:4:2,
+		version is 1:5:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "http_core" library.'
 	]).
 
@@ -401,6 +401,10 @@
 		Wire == 'empty=&sign=%2B',
 		http_core(codes)::parse_body(atom(Wire), MediaType, Parsed, []),
 		Parsed == Body.
+
+	test(http_form_supplementary_code_point, deterministic(Bytes == [0'q, 0'=, 0'%, 0'F, 0'0, 0'%, 0'9, 0'F, 0'%, 0'9, 0'1, 0'%, 0'B, 0'E]), [condition(current_logtalk_flag(unicode, full))]) :-
+		Body = content('application/x-www-form-urlencoded', form([q-[0x1F47E]])),
+		http_core::generate_body(bytes(Bytes), Body, []).
 
 	test(http_form_utf8_roundtrip, deterministic, [condition(current_logtalk_flag(unicode, full))]) :-
 		MediaType = 'application/x-www-form-urlencoded',

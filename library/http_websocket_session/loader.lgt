@@ -19,18 +19,10 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- if(current_prolog_flag(bounded, false)).
-
-	:- initialization((
-		logtalk_load(crypto(loader)),
-		logtalk_load(options(loader)),
-		logtalk_load(http_websocket_frames(loader)),
-		logtalk_load(http_websocket_messages(loader)),
-		logtalk_load(http_websocket_session, [optimize(on)])
-	)).
-
-:- else.
-
-	:- initialization((write('(http_websocket_session library not available for your backend Prolog compiler)'), nl)).
-
-:- endif.
+:- initialization((
+	logtalk_load(crypto(loader)),
+	logtalk_load(options(loader)),
+	logtalk_load(http_websocket_frames(loader)),
+	logtalk_load(http_websocket_messages(loader)),
+	logtalk_load(http_websocket_session, [optimize(on)])
+)).

@@ -492,9 +492,9 @@ the request-oriented client-side entry point: it builds normalized
 requests from absolute URLs plus options and delegates transport to the
 selected <code class="docutils literal notranslate"><span class="pre">http_transport_protocol</span></code>-compatible layer, such as
 <code class="docutils literal notranslate"><span class="pre">http_socket_transport</span></code> or <code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code>.</p>
-<p>This library can be used with backend Prolog systems that support
-unbound integer arithmetic and the <code class="docutils literal notranslate"><span class="pre">sockets</span></code> library: ECLiPSe, SICStus
-Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.</p>
+<p>This library can be used with backend Prolog systems that support the
+<code class="docutils literal notranslate"><span class="pre">sockets</span></code> library: ECLiPSe, GNU Prolog, SICStus Prolog, Shumway
+Prolog, SWI-Prolog, Trealla Prolog, and XVM.</p>
 <p>By default, <code class="docutils literal notranslate"><span class="pre">transport(default)</span></code> selects <code class="docutils literal notranslate"><span class="pre">http_socket_transport</span></code> for
 <code class="docutils literal notranslate"><span class="pre">http://</span></code> and <code class="docutils literal notranslate"><span class="pre">ws://</span></code> URLs, and <code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code> for
 <code class="docutils literal notranslate"><span class="pre">https://</span></code> and <code class="docutils literal notranslate"><span class="pre">wss://</span></code> URLs. Applications can select a transport

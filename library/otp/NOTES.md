@@ -154,23 +154,3 @@ least 20 bytes.
 In practice, the standard RFC examples in this library use `sha1`, `sha256`,
 and `sha512` on unbounded-integer backends. Hashes such as `md5` are rejected
 because their digest size is too short for this library's validation rules.
-
-
-Bounded-backend limitation
---------------------------
-
-The current repository hash implementation only defines `sha1`, `sha256`, and
-`sha512` on unbounded-integer backends. On bounded-integer backends, the
-`hashes` library loads `hash_32.lgt`, which does not provide those digest
-objects.
-
-As a consequence:
-
-- the `otp` library itself still loads on bounded backends
-- standard HOTP/TOTP generation with `sha1`, `sha256`, or `sha512` is not
-	available there
-- calls such as `otp::hotp(sha1, Secret, Counter, Digits, OTP)` fail with
-  `domain_error(otp_hash, sha1)` on bounded-integer backends
-
-This is a limitation of the currently available hash objects in the repository,
-not of the OTP control-flow logic itself.

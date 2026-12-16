@@ -12,9 +12,8 @@ write exactly one response.
 
 All stream predicates expect binary input and output streams.
 
-This library can be used with backend Prolog systems that support
-unbound integer arithmetic and the ``sockets`` library: ECLiPSe, SICStus
-Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.
+This library can be used with backend Prolog systems that support the
+``sockets`` library.
 
 API documentation
 -----------------

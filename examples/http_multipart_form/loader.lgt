@@ -19,10 +19,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- if((
-	current_logtalk_flag(sockets, supported),
-	current_prolog_flag(bounded, false)
-)).
+:- if(current_logtalk_flag(sockets, supported)).
 
 	:- initialization((
 		logtalk_load(term_io(loader)),
@@ -35,6 +32,6 @@
 
 :- else.
 
-	:- initialization((write('(http_multipart_form example requires a backend supporting sockets and unbounded integers)'), nl)).
+	:- initialization((write('(http_multipart_form example requires a backend supporting sockets)'), nl)).
 
 :- endif.

@@ -23,7 +23,7 @@ ________________________________________________________________________
 
 This library provides lower-level opening-handshake predicates in the
 `http_websocket_handshake` object that is used by other libraries.
-Requires a backend supporting unbound integer arithmetic.
+
 
 API documentation
 -----------------
@@ -48,8 +48,8 @@ To test this library, load the `tester.lgt` file:
 	| ?- logtalk_load(http_websocket_handshake(tester)).
 
 
-Current scope
--------------
+Scope
+-----
 
 The current implementation provides two predicates:
 
@@ -57,8 +57,8 @@ The current implementation provides two predicates:
 - `websocket_accept/2` for computing canonical `Sec-WebSocket-Accept` values from valid opening keys.
 
 
-Current workflow
-----------------
+Usage
+-----
 
 Use the `websocket_opening_key/1` and `websocket_accept/2` predicates only
 when you need the raw opening-handshake values without opening a connection.

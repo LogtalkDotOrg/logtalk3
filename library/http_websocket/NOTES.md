@@ -32,10 +32,8 @@ listener default to `http_socket_transport`. Applications can select a
 transport explicitly with the `transport/1` option when they need lower-level
 control or a custom `http_transport_protocol` implementation.
 
-This library can be used with backend Prolog systems that support unbound
-integer arithmetic and the `sockets` library: ECLiPSe, SICStus Prolog, Shumway
-Prolog, SWI-Prolog, Trealla Prolog, and XVM.
-
+This library can be used with backend Prolog systems that support the `sockets`
+library.
 
 Use `http_websocket(Representation)` to select text payloads and close reasons
 for both direct and callback-driven sessions. Use `atom` for atoms, `chars`

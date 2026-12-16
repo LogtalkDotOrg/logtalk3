@@ -28,6 +28,9 @@ RELEASE NOTES
 Library
 -------
 
+* CHANGED: The Gravatar, HTTP, WebSockets, MQTT, OpenAI, OTP, REST, and S3
+libraries to also support backends with bounded integers.
+
 * CHANGED: The `http_core` predicates `parse_body/4`, `encode_body/4`, and
 `decode_body/4` now take the options list as their last argument. The same
 order applies to the body codec protocol and to `http_multipart::parse/4`.

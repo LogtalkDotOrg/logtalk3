@@ -22,17 +22,15 @@ ________________________________________________________________________
 =========
 
 The `open_ai` library provides a portable OpenAI-compatible public non-admin
-API surface. It uses the existing HTTP, REST, and OpenAPI libraries and defaults
-to the `http_process_transport` transport for HTTPS and WSS support.
+API surface. It uses the existing HTTP, REST, and OpenAPI libraries and
+defaults to the `http_process_transport` transport for HTTPS and WSS support.
 
 The library implements the OpenAI wire-format routing, client request
 construction, OpenAPI document generation, and validation hooks. Server-side
 model, file, eval, tool, realtime, and media behavior is supplied by an
 application backend object implementing `open_ai_backend_protocol`.
 
-Requires a backend supporting sockets and unbound integer arithmetic due to
-the library dependencies. Supported backends include ECLiPSe, SICStus Prolog,
-Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.
+Requires a backend supporting sockets due to the library dependencies.
 
 
 Loading

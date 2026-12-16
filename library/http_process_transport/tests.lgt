@@ -167,7 +167,7 @@
 			),
 			setup_call_cleanup(
 				open_pending_raw_connection('127.0.0.1', Port, OkRequest, Input, Output),
-				( http_process_transport::serve_once(Listener, failing_response_http_process_transport_handler, _ClientInfo2),
+				(	http_process_transport::serve_once(Listener, failing_response_http_process_transport_handler, _ClientInfo2),
 					http_client_core::read_response(Input, Response),
 					http_core::status(Response, status(200, 'OK')),
 					http_core::body(Response, content('text/plain', text(ok)))

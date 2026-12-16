@@ -324,7 +324,6 @@
 <li class="toctree-l3"><a class="reference internal" href="#generation">Generation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#verification">Verification</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#hash-support">Hash support</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#bounded-backend-limitation">Bounded-backend limitation</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="particle_swarm_optimization.html"><code class="docutils literal notranslate"><span class="pre">particle_swarm_optimization</span></code></a></li>
@@ -609,23 +608,6 @@ whose digest size is at least 20 bytes.</p>
 <code class="docutils literal notranslate"><span class="pre">sha256</span></code>, and <code class="docutils literal notranslate"><span class="pre">sha512</span></code> on unbounded-integer backends. Hashes such as
 <code class="docutils literal notranslate"><span class="pre">md5</span></code> are rejected because their digest size is too short for this
 library’s validation rules.</p>
-</section>
-<section id="bounded-backend-limitation">
-<h2>Bounded-backend limitation<a class="headerlink" href="#bounded-backend-limitation" title="Link to this heading"></a></h2>
-<p>The current repository hash implementation only defines <code class="docutils literal notranslate"><span class="pre">sha1</span></code>,
-<code class="docutils literal notranslate"><span class="pre">sha256</span></code>, and <code class="docutils literal notranslate"><span class="pre">sha512</span></code> on unbounded-integer backends. On
-bounded-integer backends, the <code class="docutils literal notranslate"><span class="pre">hashes</span></code> library loads <code class="docutils literal notranslate"><span class="pre">hash_32.lgt</span></code>,
-which does not provide those digest objects.</p>
-<p>As a consequence:</p>
-<ul class="simple">
-<li><p>the <code class="docutils literal notranslate"><span class="pre">otp</span></code> library itself still loads on bounded backends</p></li>
-<li><p>standard HOTP/TOTP generation with <code class="docutils literal notranslate"><span class="pre">sha1</span></code>, <code class="docutils literal notranslate"><span class="pre">sha256</span></code>, or <code class="docutils literal notranslate"><span class="pre">sha512</span></code>
-is not available there</p></li>
-<li><p>calls such as <code class="docutils literal notranslate"><span class="pre">otp::hotp(sha1,</span> <span class="pre">Secret,</span> <span class="pre">Counter,</span> <span class="pre">Digits,</span> <span class="pre">OTP)</span></code> fail
-with <code class="docutils literal notranslate"><span class="pre">domain_error(otp_hash,</span> <span class="pre">sha1)</span></code> on bounded-integer backends</p></li>
-</ul>
-<p>This is a limitation of the currently available hash objects in the
-repository, not of the OTP control-flow logic itself.</p>
 </section>
 </section>
 

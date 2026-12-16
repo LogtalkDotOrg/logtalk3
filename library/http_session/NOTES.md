@@ -42,15 +42,14 @@ persistence is scoped to explicit client-session handles, while server-side
 session state stays in an explicit in-memory manager keyed by opaque cookie
 identifiers.
 
-By default, `http_client_session` uses the `http_socket_transport` transport through the
-default `http_client` facade. The parametric `http_client_session(_HTTPSocket_)`
-object can also be parameterized with alternative `http_transport_protocol`
-implementations such as `http_process_transport`, which supports TLS-backed client
-transport.
+By default, `http_client_session` uses the `http_socket_transport` transport
+through the default `http_client` facade. The parametric
+`http_client_session(_HTTPSocket_)` object can also be parameterized with
+alternative `http_transport_protocol` implementations such as
+`http_process_transport`, which supports TLS-backed client transport.
 
-This library can be used with backend Prolog systems that support unbound
-integer arithmetic and the `sockets` library: ECLiPSe, SICStus Prolog, Shumway
-Prolog, SWI-Prolog, Trealla Prolog, and XVM.
+This library can be used with backend Prolog systems that support the `sockets`
+library.
 
 
 API documentation

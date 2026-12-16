@@ -30,9 +30,8 @@ transport through the default ``http_client`` facade. The parametric
 with alternative ``http_transport_protocol`` implementations such as
 ``http_process_transport``, which supports TLS-backed client transport.
 
-This library can be used with backend Prolog systems that support
-unbound integer arithmetic and the ``sockets`` library: ECLiPSe, SICStus
-Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.
+This library can be used with backend Prolog systems that support the
+``sockets`` library.
 
 API documentation
 -----------------

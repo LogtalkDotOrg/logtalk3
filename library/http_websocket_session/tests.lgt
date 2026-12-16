@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "http_websocket_session" library.'
 	]).
 
@@ -377,29 +377,23 @@
 		State0 = session_state(Pending, close_sent(status(1000))),
 		http_websocket_session(server, atom) << apply_session_read(unused_output, State0, off, Pending, message(close, status(1001, '')), State).
 
-	test(http_websocket_session_apply_read_echoes_close_payload, deterministic) :-
+	test(http_websocket_session_apply_read_echoes_close_payload, deterministic, [cleanup(catch(close(Output), _, true))]) :-
 		Pending = fragment(text, [[65]]),
 		Payload = status(1000, [b, y, e]),
 		^^file_path('test_http_websocket_session_reply.tmp', File),
-		setup_call_cleanup(
-			open(File, write, Output, [type(binary)]),
-			http_websocket_session(server, chars) << apply_session_read(Output, session_state(Pending), off, Pending, message(close, Payload), State),
-			close(Output)
-		),
+		open(File, write, Output, [type(binary)]),
+		http_websocket_session(server, chars) << apply_session_read(Output, session_state(Pending), off, Pending, message(close, Payload), State),
 		read_frames_file('test_http_websocket_session_reply.tmp', Frames),
 		^^assertion(Frames == [frame(final, close, [0x03, 0xE8, 0'b, 0'y, 0'e], [])]),
 		^^assertion(State == session_state(idle, closed(Payload, Payload))).
 
-	test(http_websocket_session_apply_read_replies_with_recorded_close_payload, deterministic) :-
+	test(http_websocket_session_apply_read_replies_with_recorded_close_payload, deterministic, [cleanup(catch(close(Output), _, true))]) :-
 		RecordedPayload = status(1001, [o, k]),
 		IncomingPayload = status(1001, [b, y, e]),
 		State0 = session_state(idle, close_received(RecordedPayload)),
 		^^file_path('test_http_websocket_session_reply.tmp', File),
-		setup_call_cleanup(
-			open(File, write, Output, [type(binary)]),
-			http_websocket_session(server, chars) << apply_session_read(Output, State0, off, idle, message(close, IncomingPayload), State),
-			close(Output)
-		),
+		open(File, write, Output, [type(binary)]),
+		http_websocket_session(server, chars) << apply_session_read(Output, State0, off, idle, message(close, IncomingPayload), State),
 		read_frames_file('test_http_websocket_session_reply.tmp', Frames),
 		^^assertion(Frames == [frame(final, close, [0x03, 0xE9, 0'o, 0'k], [])]),
 		^^assertion(State == session_state(idle, closed(RecordedPayload, RecordedPayload))).

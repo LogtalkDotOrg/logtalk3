@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "http_websocket_frames" library.'
 	]).
 
@@ -201,8 +201,14 @@
 	test(http_websocket_frames_invalid_extended_length, all(check_invalid_frame_bytes(Bytes, domain_error(http_websocket_frame_length, Length)))) :-
 		member(Bytes-Length, [
 			[0x82, 126, 0, 125]-125,
-			[0x82, 127, 0, 0, 0, 0, 0, 0, 0, 126]-126
+			[0x82, 127, 0, 0, 0, 0, 0, 0, 0, 126]-126,
+			[0x82, 127, 0x80, 0, 0, 0, 0, 0, 0, 0]-_
 		]).
+
+	test(http_websocket_frames_payload_length_overflow, true, [condition(current_prolog_flag(bounded, true))]) :-
+		% The maximum WebSocket payload length exceeds the supported bounded integer ranges.
+		LengthBytes = [0x7F, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF],
+		check_invalid_frame_bytes([0x82, 127| LengthBytes], domain_error(http_websocket_frame_length, LengthBytes)).
 
 	test(http_websocket_frames_invalid_control_header, all(check_invalid_frame_bytes(Bytes, domain_error(http_websocket_frame, frame(Final, Opcode, _, _))))) :-
 		member(Bytes-(Final-Opcode), [

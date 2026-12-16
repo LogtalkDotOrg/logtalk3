@@ -19,27 +19,17 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- if(current_prolog_flag(bounded, false)).
-
-	:- initialization((
-		set_logtalk_flag(report, warnings),
-		logtalk_load(crypto(loader)),
-		logtalk_load(options(loader)),
-		logtalk_load(http_websocket_frames(loader)),
-		logtalk_load(http_websocket_messages(loader)),
-		logtalk_load([http_websocket_session, test_objects], [
-			debug(on),
-			source_data(on)
-		]),
-		logtalk_load(lgtunit(loader)),
-		logtalk_load(tests, [hook(lgtunit)]),
-		tests::run
-	)).
-
-:- else.
-
-	:- initialization((
-		write('(not applicable)'), nl
-	)).
-
-:- endif.
+:- initialization((
+	set_logtalk_flag(report, warnings),
+	logtalk_load(crypto(loader)),
+	logtalk_load(options(loader)),
+	logtalk_load(http_websocket_frames(loader)),
+	logtalk_load(http_websocket_messages(loader)),
+	logtalk_load([http_websocket_session, test_objects], [
+		debug(on),
+		source_data(on)
+	]),
+	logtalk_load(lgtunit(loader)),
+	logtalk_load(tests, [hook(lgtunit)]),
+	tests::run
+)).

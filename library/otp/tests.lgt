@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-14,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "otp" library.'
 	]).
 
@@ -34,8 +34,6 @@
 	test(otp_md5_rejected, error(domain_error(otp_hash, md5))) :-
 		rfc4226_secret(Secret),
 		otp::hotp(md5, Secret, 0, 6, _).
-
-	:- if(current_prolog_flag(bounded, false)).
 
 	test(hotp_rfc4226_counter_0, deterministic(OTP == '755224')) :-
 		rfc4226_secret(Secret),
@@ -179,22 +177,6 @@
 	test(hotp_invalid_window, error(domain_error(non_negative_integer, -1))) :-
 		rfc4226_secret(Secret),
 		otp::hotp_verify(sha1, Secret, 0, -1, 6, '755224', _).
-
-	:- else.
-
-	test(otp_sha1_unavailable_on_bounded_backend, error(domain_error(otp_hash, sha1))) :-
-		rfc4226_secret(Secret),
-		otp::hotp(sha1, Secret, 0, 6, _).
-
-	test(otp_sha256_unavailable_on_bounded_backend, error(domain_error(otp_hash, sha256))) :-
-		rfc6238_sha256_secret(Secret),
-		otp::totp(sha256, Secret, 59, 8, _).
-
-	test(otp_sha512_unavailable_on_bounded_backend, error(domain_error(otp_hash, sha512))) :-
-		rfc6238_sha512_secret(Secret),
-		otp::totp(sha512, Secret, 59, 8, _).
-
-	:- endif.
 
 	% auxiliary predicates
 

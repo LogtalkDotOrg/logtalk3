@@ -29,9 +29,8 @@ The library depends on the contributed `xml_parser` parser to decode S3 XML
 responses and wraps it behind the `s3_xml` adapter so the public API exposes
 stable S3-specific terms instead of generic XML parse trees.
 
-This library can be used with backend Prolog systems that support unbound
-integer arithmetic and the `sockets` library: ECLiPSe, SICStus Prolog, Shumway
-Prolog, SWI-Prolog, Trealla Prolog, and XVM.
+This library can be used with backend Prolog systems that support the
+`sockets` library.
 
 
 API documentation
