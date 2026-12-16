@@ -14,8 +14,8 @@ Transport-neutral WebSocket frame predicates for constructing, parsing, generati
 |    ``logtalk_load(http_websocket_frames(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-10-22
+| **Version:** 1:2:0
+| **Date:** 2026-12-15
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -23,9 +23,11 @@ Transport-neutral WebSocket frame predicates for constructing, parsing, generati
 
 | **Imports:**
 |    ``public`` :ref:`options <options/0>`
+|    ``public`` :ref:`http_websocket_close_codes <http_websocket_close_codes/0>`
 | **Uses:**
 |    :ref:`list <list/0>`
 |    :ref:`reader <reader/0>`
+|    :ref:`type <type/0>`
 
 | **Remarks:**
 |    (none)
@@ -188,6 +190,8 @@ Reads one WebSocket frame from a binary stream without requiring end-of-file. Re
 |        ``instantiation_error``
 |    The inbound bytes are not a valid WebSocket byte sequence:
 |        ``domain_error(http_websocket_byte_sequence,Bytes)``
+|    The declared payload length has an invalid encoding:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
 |    The inbound payload length exceeds the configured limit:
 |        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
 |    The inbound bytes do not encode a valid normalized WebSocket frame:
@@ -225,8 +229,12 @@ Reads one WebSocket frame from a binary stream using the given read options. Ret
 |        ``domain_error(option,Option)``
 |    The inbound payload length exceeds the configured limit:
 |        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The inbound data payload length exceeds the configured data limit:
+|        ``domain_error(http_websocket_data_payload_length_limit,PayloadLength)``
 |    The inbound bytes are not a valid WebSocket byte sequence:
 |        ``domain_error(http_websocket_byte_sequence,Bytes)``
+|    The declared payload length has an invalid encoding:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
 |    The inbound bytes do not encode a valid normalized WebSocket frame:
 |        ``domain_error(http_websocket_frame,Frame)``
 
@@ -234,6 +242,7 @@ Reads one WebSocket frame from a binary stream using the given read options. Ret
 
     - Repeated options: When the same read option is given multiple times, the first occurrence is used.
     - Option ``max_payload_length(Bytes)``: Rejects frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Use a non-negative integer.
+    - Option ``max_data_payload_length(Bytes)``: Applies an additional payload limit to text, binary, and continuation frames. Use a non-negative integer.
 
 
 ------------
@@ -381,7 +390,123 @@ True when the validated WebSocket frame term contains the given property. When t
 Protected predicates
 --------------------
 
-(no local declarations; see entity ancestors if any)
+.. index:: read_frame_data/5
+.. _http_websocket_frames/0::read_frame_data/5:
+
+``read_frame_data/5``
+^^^^^^^^^^^^^^^^^^^^^
+
+Reads a frame using resolved payload limits and returns the decoded payload length. The length is zero at end of file.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_frame_data(Stream,FrameLimit,DataLimit,Frame,PayloadLength)``
+| **Mode and number of proofs:**
+|    ``read_frame_data(+stream_or_alias,+term,+term,-term,-integer)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The stream ends partway through a frame:
+|        ``domain_error(http_websocket_byte_sequence,end_of_file)``
+|    The inbound opcode is invalid:
+|        ``domain_error(http_websocket_opcode,Opcode)``
+|    The declared payload length has an invalid encoding:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
+|    The payload length exceeds ``FrameLimit``:
+|        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The data payload length exceeds ``DataLimit``:
+|        ``domain_error(http_websocket_data_payload_length_limit,PayloadLength)``
+|    The inbound control frame is invalid:
+|        ``domain_error(http_websocket_frame,Frame)``
+
+
+------------
+
+.. index:: write_frame_data/7
+.. _http_websocket_frames/0::write_frame_data/7:
+
+``write_frame_data/7``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Writes validated frame data to a stream buffer.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_frame_data(Stream,Final,Opcode,Payload,MaskingKey,ReservedBits,PayloadLength)``
+| **Mode and number of proofs:**
+|    ``write_frame_data(+stream_or_alias,+atom,+atom,+list(byte),+term,+list(atom),+integer)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``PayloadLength`` exceeds the maximum encodable frame length:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
+
+
+------------
+
+.. index:: normalize_frame/5
+.. _http_websocket_frames/0::normalize_frame/5:
+
+``normalize_frame/5``
+^^^^^^^^^^^^^^^^^^^^^
+
+Validates and normalizes a frame and returns the wire metadata. Pass ``none`` to omit the payload length.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``normalize_frame(Frame,NormalizedFrame,MaskingKey,ReservedBits,PayloadLength)``
+| **Mode and number of proofs:**
+|    ``normalize_frame(+compound,-compound,-term,-list(atom),?term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Frame`` is a variable, or its payload or properties are not ground:
+|        ``instantiation_error``
+|    ``Frame`` is not a frame term or violates WebSocket frame semantics:
+|        ``domain_error(http_websocket_frame,Frame)``
+|    The final flag is invalid:
+|        ``domain_error(http_websocket_final,Final)``
+|    The opcode is invalid:
+|        ``domain_error(http_websocket_opcode,Opcode)``
+|    The payload is not a byte list:
+|        ``domain_error(http_websocket_payload,Payload)``
+|    The frame properties do not form a valid property list:
+|        ``domain_error(http_websocket_properties,Properties)``
+|    A property is invalid or repeated:
+|        ``domain_error(http_websocket_property,Property)``
+|    A masking key is invalid:
+|        ``domain_error(http_websocket_masking_key,Key)``
+|    Reserved bits are invalid:
+|        ``domain_error(http_websocket_reserved_bits,Bits)``
+
+
+------------
+
+.. index:: validate_masking_key/1
+.. _http_websocket_frames/0::validate_masking_key/1:
+
+``validate_masking_key/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks that a masking key contains four bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validate_masking_key(Key)``
+| **Mode and number of proofs:**
+|    ``validate_masking_key(+term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Key`` does not contain exactly four bytes:
+|        ``domain_error(http_websocket_masking_key,Key)``
+
+
+------------
 
 Private predicates
 ------------------

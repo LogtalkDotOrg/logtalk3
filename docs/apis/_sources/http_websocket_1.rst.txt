@@ -8,7 +8,7 @@
 ``http_websocket(Representation)``
 ==================================
 
-* ``Representation`` - Representation of text payloads and close reasons: atom, chars(Chars), or codes(Codes), selected using atom, chars, or codes respectively.
+* ``Representation`` - Selects atoms (``atom``), lists of characters (``chars``), or lists of character codes (``codes``) for text payloads and close reasons.
 
 
 High-level WebSocket predicates for opening and closing connections, exchanging messages, and running common client and server session loops.
@@ -26,21 +26,26 @@ High-level WebSocket predicates for opening and closing connections, exchanging 
 
 | **Imports:**
 |    ``public`` :ref:`options <options/0>`
+| **Extends:**
+|    ``protected`` :ref:`http_websocket_client_service(default,Representation) <http_websocket_client_service/2>`
+|    ``protected`` :ref:`http_websocket_session(server,Representation) <http_websocket_session/2>`
 | **Uses:**
 |    :ref:`base64 <base64/0>`
 |    :ref:`http_client <http_client/0>`
 |    :ref:`http_core <http_core/0>`
-|    :ref:`http_websocket_client_service(HTTPTransport,Representation) <http_websocket_client_service/2>`
-|    :ref:`http_websocket_messages(Representation) <http_websocket_messages/1>`
 |    :ref:`http_websocket_server_service(HTTPTransport,Representation) <http_websocket_server_service/2>`
 |    :ref:`http_websocket_service_loop_options <http_websocket_service_loop_options/0>`
-|    :ref:`http_websocket_session(Role,Representation) <http_websocket_session/2>`
 |    :ref:`http_websocket_session_read_options <http_websocket_session_read_options/0>`
 |    :ref:`http_websocket_session_write_options <http_websocket_session_write_options/0>`
 |    :ref:`json <json/0>`
 |    :ref:`list <list/0>`
 |    :ref:`term_io <term_io/0>`
 |    :ref:`url(Representation) <url/1>`
+| **Aliases:**
+|    ``http_websocket_client_service(default,A)`` ``read_prepared_message/6`` as ``client_read_prepared_message/6``
+|    ``http_websocket_client_service(default,A)`` ``write_prepared_message/5`` as ``client_write_prepared_message/5``
+|    ``http_websocket_session(server,A)`` ``read_prepared_message/6`` as ``server_read_prepared_message/6``
+|    ``http_websocket_session(server,A)`` ``write_prepared_message/5`` as ``server_write_prepared_message/5``
 
 | **Remarks:**
 |    (none)
@@ -88,7 +93,7 @@ Opens a client WebSocket connection to the given ``ws://`` or ``wss://`` URL and
 ``open/3``
 ^^^^^^^^^^
 
-Opens a client WebSocket connection to the given URL, returning an opaque handle. Client handshake options are forwarded to ``http_client::open_websocket/4``. The direct API also accepts ``auto_pong(on|off)`` and ``max_payload_length(Bytes|none)`` options.
+Opens a client WebSocket connection to the given URL, returning an opaque handle. Client handshake options are forwarded to ``http_client::open_websocket/4``. The direct API also accepts ``auto_pong(on|off)``, ``max_payload_length(Bytes|none)``, and ``max_message_length(Bytes|none)`` options.
 
 | **Compilation flags:**
 |    ``static``
@@ -150,7 +155,7 @@ Accepts one incoming WebSocket connection on the given listener using the defaul
 ``accept/4``
 ^^^^^^^^^^^^
 
-Accepts one incoming WebSocket connection on the given listener and returns an opaque server-side handle. Server opening-handshake options are forwarded to ``http_server_core::accept_websocket/3``. The direct API also accepts ``auto_pong(on|off)`` and ``max_payload_length(Bytes|none)`` options.
+Accepts one incoming WebSocket connection on the given listener and returns an opaque server-side handle. Server opening-handshake options are forwarded to ``http_server_core::accept_websocket/3``. The direct API also accepts ``auto_pong(on|off)``, ``max_payload_length(Bytes|none)``, and ``max_message_length(Bytes|none)`` options.
 
 | **Compilation flags:**
 |    ``static``
@@ -276,7 +281,7 @@ Reads the next normalized WebSocket message using the opaque handle. Returns ``e
 ``receive/3``
 ^^^^^^^^^^^^^
 
-Reads the next normalized WebSocket message using the opaque handle and the given read options. The direct API accepts per-call ``auto_pong(on|off)`` and ``max_payload_length(Bytes|none)`` overrides.
+Reads the next normalized WebSocket message using the opaque handle and the given read options. The direct API accepts per-call ``auto_pong(on|off)``, ``max_payload_length(Bytes|none)``, and ``max_message_length(Bytes|none)`` overrides.
 
 | **Compilation flags:**
 |    ``static``
@@ -585,7 +590,7 @@ Reads the next text message and parses its payload as one Prolog term. Returns `
 ``open_session/4``
 ^^^^^^^^^^^^^^^^^^
 
-Convenience wrapper over ``http_websocket_client_service::open/4`` that keeps the user in the high-level ``http_websocket`` surface for callback-driven client sessions.
+Opens a callback-driven client session using the transport selected for the URL scheme and the default session options.
 
 | **Compilation flags:**
 |    ``static``
@@ -610,7 +615,7 @@ Convenience wrapper over ``http_websocket_client_service::open/4`` that keeps th
 ``open_session/5``
 ^^^^^^^^^^^^^^^^^^
 
-Convenience wrapper over ``http_websocket_client_service::open/5``.
+Opens a callback-driven client session using the given transport, handshake, initial message, and session options.
 
 | **Compilation flags:**
 |    ``static``
@@ -738,7 +743,7 @@ Stored opaque WebSocket handle state.
 |    ``dynamic``
 
 | **Template:**
-|    ``handle_state_(HandleId,Representation,Role,Transport,Connection,Response,ClientInfo,State,AutoPong,MaxPayloadLength)``
+|    ``handle_state_(HandleId,Representation,Role,Transport,Connection,Response,ClientInfo,State,AutoPong,Limits)``
 | **Mode and number of proofs:**
 |    ``handle_state_(?positive_integer,?atom,?atom,?object_identifier,?compound,?compound,?term,?compound,?atom,?term)`` - ``zero_or_more``
 

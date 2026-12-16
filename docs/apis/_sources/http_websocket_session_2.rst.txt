@@ -18,8 +18,8 @@ Stateful WebSocket session predicates that build on top of the message layer to 
 |    ``logtalk_load(http_websocket_session(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-06-26
+| **Version:** 1:1:0
+| **Date:** 2026-12-15
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -29,7 +29,6 @@ Stateful WebSocket session predicates that build on top of the message layer to 
 |    ``public`` :ref:`http_websocket_messages(Representation) <http_websocket_messages/1>`
 | **Uses:**
 |    :ref:`crypto <crypto/0>`
-|    :ref:`http_websocket_frames <http_websocket_frames/0>`
 |    :ref:`http_websocket_session_read_options <http_websocket_session_read_options/0>`
 |    :ref:`http_websocket_session_write_options <http_websocket_session_write_options/0>`
 |    :ref:`list <list/0>`
@@ -39,7 +38,7 @@ Stateful WebSocket session predicates that build on top of the message layer to 
    - Option precedence: When the same read or write option is given multiple times, the first occurrence is used.
 
 | **Inherited public predicates:**
-|     :ref:`http_websocket_messages/1::is_message/1`  :ref:`http_websocket_messages/1::message/3`  :ref:`http_websocket_messages/1::payload/2`  :ref:`http_websocket_messages/1::read_message/2`  :ref:`http_websocket_messages/1::type/2`  
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_websocket_messages/1::is_message/1`  :ref:`http_websocket_messages/1::message/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_websocket_messages/1::payload/2`  :ref:`http_websocket_messages/1::read_message/2`  :ref:`http_websocket_messages/1::read_message/3`  :ref:`http_websocket_messages/1::type/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:
@@ -209,12 +208,15 @@ Reads the next session-level WebSocket message from a binary input stream using 
 |        ``domain_error(http_websocket_session_extensions,Frame)``
 |    The inbound payload length exceeds the configured limit:
 |        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The inbound message length exceeds the configured limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
 
 | **Remarks:**
 
     - Option ``auto_pong(on)``: Automatically writes a pong message with the same payload when a ping message is read while still returning the ping message to the caller.
     - Option ``auto_pong(off)``: Disables automatic pong replies. This is the default.
     - Option ``max_payload_length(Bytes)``: Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Use a non-negative integer.
+    - Option ``max_message_length(Bytes)``: Limits the total wire payload of each text or binary message, including all fragments. A non-negative integer sets a limit and ``none`` disables it.
 
 
 ------------
@@ -424,13 +426,62 @@ Protected helper that validates the session role and state and reads the next se
 
 ------------
 
+.. index:: read_limited_session_message/5
+.. _http_websocket_session/2::read_limited_session_message/5:
+
+``read_limited_session_message/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reads the next session-level message with frame and message length limits, returning the updated pending-fragment bookkeeping term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_limited_session_message(Stream,State,Limits,Pending,Message)``
+| **Mode and number of proofs:**
+|    ``read_limited_session_message(+stream_or_alias,+compound,+compound,-compound,-term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The session role parameter is neither ``client`` nor ``server``:
+|        ``domain_error(http_websocket_session_role,_Role_)``
+|    ``Stream`` or ``State`` is a variable, or a retained fragment is not ground:
+|        ``instantiation_error``
+|    ``State`` is not a valid WebSocket session state:
+|        ``domain_error(http_websocket_session_state,State)``
+|    A retained fragment is not a byte list:
+|        ``domain_error(http_websocket_payload,Payload)``
+|    The inbound frame sequence is invalid:
+|        ``domain_error(http_websocket_session_sequence,Frame)``
+|    The inbound frame violates the peer masking policy:
+|        ``domain_error(http_websocket_session_masking,Frame)``
+|    The inbound frame uses unsupported extensions:
+|        ``domain_error(http_websocket_session_extensions,Frame)``
+|    The inbound frame is invalid:
+|        ``domain_error(http_websocket_frame,Frame)``
+|    The inbound opcode is invalid:
+|        ``domain_error(http_websocket_opcode,Opcode)``
+|    The stream ends partway through a frame:
+|        ``domain_error(http_websocket_byte_sequence,end_of_file)``
+|    The declared payload length has an invalid encoding:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
+|    The frame payload length exceeds the configured frame limit:
+|        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The cumulative data payload length exceeds the configured message limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
+|    The inbound text payload or close reason is invalid:
+|        ``domain_error(http_websocket_message_text,TextBytes)``
+
+
+------------
+
 .. index:: apply_session_read/6
 .. _http_websocket_session/2::apply_session_read/6:
 
 ``apply_session_read/6``
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Protected helper that applies the close-state and automatic control-message transitions for a message read outside this object and returns the updated session state.
+Validates an externally read message or accepts the ``end_of_file`` sentinel, applies close-state and automatic control-message transitions, and returns the updated session state.
 
 | **Compilation flags:**
 |    ``static``
@@ -445,8 +496,22 @@ Protected helper that applies the close-state and automatic control-message tran
 |        ``domain_error(http_websocket_session_state,State)``
 |    ``AutoPong`` is not a supported automatic pong setting:
 |        ``domain_error(http_websocket_session_read_option,auto_pong(AutoPong))``
-|    ``Message`` is not a valid normalized WebSocket message term:
+|    ``Message`` is not ground:
+|        ``instantiation_error``
+|    ``Message`` is neither a WebSocket message term nor ``end_of_file``:
 |        ``domain_error(http_websocket_message,Message)``
+|    ``Message`` has an unsupported message type:
+|        ``domain_error(http_websocket_message_type,Type)``
+|    ``Message`` has an invalid byte payload:
+|        ``domain_error(http_websocket_payload,Payload)``
+|    ``Message`` has an invalid close payload:
+|        ``domain_error(http_websocket_close_payload,Payload)``
+|    The close status code in ``Message`` is invalid:
+|        ``domain_error(http_websocket_close_code,Code)``
+|    The text payload or close reason is not valid text for the selected representation:
+|        ``domain_error(http_websocket_message_text,Text)``
+|    A ping, pong, or close payload exceeds 125 bytes:
+|        ``domain_error(http_websocket_frame,Frame)``
 
 
 ------------
@@ -504,6 +569,215 @@ Protected helper that writes a best-effort close message mapping the given proto
 |    ``best_effort_protocol_error_close(Output,State,Error)``
 | **Mode and number of proofs:**
 |    ``best_effort_protocol_error_close(+stream_or_alias,+compound,+callable)`` - ``one``
+
+
+------------
+
+.. index:: prepare_session_state/2
+.. _http_websocket_session/2::prepare_session_state/2:
+
+``prepare_session_state/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Validates a public session state and measures its retained data.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``prepare_session_state(State,PreparedState)``
+| **Mode and number of proofs:**
+|    ``prepare_session_state(+compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``State`` is a variable or a retained fragment is not ground:
+|        ``instantiation_error``
+|    ``State`` is not a valid WebSocket session state:
+|        ``domain_error(http_websocket_session_state,State)``
+|    A retained fragment is not a byte list:
+|        ``domain_error(http_websocket_payload,Payload)``
+
+
+------------
+
+.. index:: public_session_state/2
+.. _http_websocket_session/2::public_session_state/2:
+
+``public_session_state/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the public form of a prepared session state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``public_session_state(PreparedState,State)``
+| **Mode and number of proofs:**
+|    ``public_session_state(+compound,-compound)`` - ``one``
+
+
+------------
+
+.. index:: read_prepared_message/6
+.. _http_websocket_session/2::read_prepared_message/6:
+
+``read_prepared_message/6``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reads a message using prepared state and resolved read options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_prepared_message(Input,Output,State,UpdatedState,Message,ReadOptions)``
+| **Mode and number of proofs:**
+|    ``read_prepared_message(+stream_or_alias,+stream_or_alias,+compound,-compound,-term,+compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The read or automatic reply violates the current close-handshake state:
+|        ``domain_error(http_websocket_session_state,State)``
+|    The inbound frame sequence is invalid:
+|        ``domain_error(http_websocket_session_sequence,Frame)``
+|    The inbound frame violates the peer masking policy:
+|        ``domain_error(http_websocket_session_masking,Frame)``
+|    The inbound frame uses unsupported extensions:
+|        ``domain_error(http_websocket_session_extensions,Frame)``
+|    The inbound frame is invalid:
+|        ``domain_error(http_websocket_frame,Frame)``
+|    The inbound opcode is invalid:
+|        ``domain_error(http_websocket_opcode,Opcode)``
+|    The stream ends partway through a frame:
+|        ``domain_error(http_websocket_byte_sequence,end_of_file)``
+|    The declared payload length has an invalid encoding:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
+|    The frame payload length exceeds the configured frame limit:
+|        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The cumulative data payload length exceeds the configured message limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
+|    The inbound text payload or close reason is invalid:
+|        ``domain_error(http_websocket_message_text,TextBytes)``
+|    The masking-key hook returns a non-ground key for an automatic reply:
+|        ``instantiation_error``
+|    The masking-key hook returns an invalid key for an automatic reply:
+|        ``domain_error(http_websocket_masking_key,Key)``
+
+
+------------
+
+.. index:: read_prepared_session_message/5
+.. _http_websocket_session/2::read_prepared_session_message/5:
+
+``read_prepared_session_message/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reads a session message using prepared state and resolved limits.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_prepared_session_message(Input,State,Limits,Pending,Message)``
+| **Mode and number of proofs:**
+|    ``read_prepared_session_message(+stream_or_alias,+compound,+compound,-term,-term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The inbound frame sequence is invalid:
+|        ``domain_error(http_websocket_session_sequence,Frame)``
+|    The inbound frame violates the peer masking policy:
+|        ``domain_error(http_websocket_session_masking,Frame)``
+|    The inbound frame uses unsupported extensions:
+|        ``domain_error(http_websocket_session_extensions,Frame)``
+|    The inbound frame is invalid:
+|        ``domain_error(http_websocket_frame,Frame)``
+|    The inbound opcode is invalid:
+|        ``domain_error(http_websocket_opcode,Opcode)``
+|    The stream ends partway through a frame:
+|        ``domain_error(http_websocket_byte_sequence,end_of_file)``
+|    The declared payload length has an invalid encoding:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
+|    The frame payload length exceeds the configured frame limit:
+|        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The cumulative data payload length exceeds the configured message limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
+|    The inbound text payload or close reason is invalid:
+|        ``domain_error(http_websocket_message_text,TextBytes)``
+
+
+------------
+
+.. index:: apply_prepared_session_read/6
+.. _http_websocket_session/2::apply_prepared_session_read/6:
+
+``apply_prepared_session_read/6``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Applies the effects of a read to prepared session state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``apply_prepared_session_read(Output,State,AutoPong,Pending,Message,UpdatedState)``
+| **Mode and number of proofs:**
+|    ``apply_prepared_session_read(+stream_or_alias,+compound,+atom,+term,+term,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The automatic reply violates the current close-handshake state:
+|        ``domain_error(http_websocket_session_state,State)``
+|    The masking-key hook returns a non-ground key for an automatic reply:
+|        ``instantiation_error``
+|    The masking-key hook returns an invalid key for an automatic reply:
+|        ``domain_error(http_websocket_masking_key,Key)``
+
+
+------------
+
+.. index:: write_prepared_message/5
+.. _http_websocket_session/2::write_prepared_message/5:
+
+``write_prepared_message/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Writes a prepared outbound message using prepared session state and the resolved fragment size.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_prepared_message(Output,State,UpdatedState,PreparedMessage,FragmentSize)``
+| **Mode and number of proofs:**
+|    ``write_prepared_message(+stream_or_alias,+compound,-compound,+compound,+term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The write violates the current close-handshake state:
+|        ``domain_error(http_websocket_session_state,State)``
+|    The masking-key hook returns a non-ground key:
+|        ``instantiation_error``
+|    The masking-key hook returns an invalid key:
+|        ``domain_error(http_websocket_masking_key,Key)``
+|    The frame length exceeds the maximum encodable length:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
+
+
+------------
+
+.. index:: best_effort_prepared_error_close/3
+.. _http_websocket_session/2::best_effort_prepared_error_close/3:
+
+``best_effort_prepared_error_close/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Attempts a protocol-error close using prepared session state and ignores errors from preparing or writing the reply.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``best_effort_prepared_error_close(Output,State,Error)``
+| **Mode and number of proofs:**
+|    ``best_effort_prepared_error_close(+stream_or_alias,+compound,+term)`` - ``one``
 
 
 ------------

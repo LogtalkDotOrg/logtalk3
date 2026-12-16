@@ -29,7 +29,13 @@
 		logtalk_load(options(loader)),
 		logtalk_load(reader(loader)),
 		logtalk_load(hashes(loader)),
-		logtalk_load(http_websocket_frames, [debug(on), source_data(on)]),
+		logtalk_load([
+			http_websocket_close_codes,
+			http_websocket_frames
+		], [
+			debug(on),
+			source_data(on)
+		]),
 		logtalk_load(lgtunit(loader)),
 		logtalk_load(tests, [hook(lgtunit)]),
 		tests::run

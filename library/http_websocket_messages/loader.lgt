@@ -22,8 +22,11 @@
 :- if(current_prolog_flag(bounded, false)).
 
 	:- initialization((
+		logtalk_load(basic_types(loader)),
 		logtalk_load(character_sets(loader)),
 		logtalk_load(http_websocket_frames(loader)),
+		logtalk_load(options(loader)),
+		logtalk_load(strings(loader)),
 		logtalk_load(http_websocket_messages, [optimize(on)])
 	)).
 

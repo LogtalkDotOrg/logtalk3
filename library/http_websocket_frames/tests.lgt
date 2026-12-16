@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-22,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_websocket_frames" library.'
 	]).
 
@@ -55,6 +55,15 @@
 		properties(Frame, Properties),
 		property(Frame, reserved_bits([rsv1, rsv3])),
 		property(Frame, masking_key([1, 2, 3, 4])).
+
+	test(http_websocket_frames_frame_5_partial_payload, ball(error(instantiation_error, logtalk(frame(final, binary, [42| _], [], _), _)))) :-
+		http_websocket_frames::frame(final, binary, [42| _], [], _).
+
+	test(http_websocket_frames_frame_5_variable_payload_element, error(instantiation_error)) :-
+		frame(final, binary, [_], [], _).
+
+	test(http_websocket_frames_is_frame_1_partial_payload, fail) :-
+		is_frame(frame(final, binary, [42| _], [])).
 
 	test(http_websocket_frames_is_frame_1_01, fail) :-
 		is_frame(frame(more, ping, [], [])).
@@ -186,10 +195,26 @@
 			[0x82, 2, 85],
 			[0x82, 126, 0, 126, 85],
 			[0x82, 127, 0, 0, 0, 0, 0, 1, 0, 0],
-			[0x82, 0, 85],
-			[0x82, 126, 0, 125],
-			[0x82, 127, 0, 0, 0, 0, 0, 0, 0, 126]
+			[0x82, 0, 85]
 		]).
+
+	test(http_websocket_frames_invalid_extended_length, all(check_invalid_frame_bytes(Bytes, domain_error(http_websocket_frame_length, Length)))) :-
+		member(Bytes-Length, [
+			[0x82, 126, 0, 125]-125,
+			[0x82, 127, 0, 0, 0, 0, 0, 0, 0, 126]-126
+		]).
+
+	test(http_websocket_frames_invalid_control_header, all(check_invalid_frame_bytes(Bytes, domain_error(http_websocket_frame, frame(Final, Opcode, _, _))))) :-
+		member(Bytes-(Final-Opcode), [
+			[0x09, 1]-(more-ping),
+			[0x8A, 126]-(final-pong)
+		]).
+
+	test(http_websocket_frames_fragmented_control_before_extended_length, all(check_invalid_frame_bytes(Bytes, domain_error(http_websocket_frame, frame(more, ping, _, _))))) :-
+		member(Bytes, [[0x09, 126], [0x09, 127]]).
+
+	test(http_websocket_frames_one_byte_close_from_header, all(check_invalid_frame_bytes(Bytes, domain_error(http_websocket_frame, frame(final, close, _, _))))) :-
+		member(Bytes, [[0x88, 1], [0x88, 0x81]]).
 
 	test(http_websocket_frames_semantics_before_trailing_bytes, error(domain_error(http_websocket_frame, _))) :-
 		parse(bytes([0x88, 1, 3, 85]), _Frame).
@@ -203,6 +228,20 @@
 		open(File, read, Input, [type(binary)]),
 		read_frame(Input, ParsedFrame),
 		close(Input).
+
+	test(http_websocket_frames_stream_write_matches_generation, deterministic(Bytes == Expected)) :-
+		repeated_byte_list(126, 85, Payload),
+		Plain = frame(final, binary, Payload, []),
+		Masked = frame(final, binary, Payload, [reserved_bits([rsv3, rsv1]), masking_key([1, 2, 3, 4])]),
+		generate(bytes(PlainBytes), Plain),
+		generate(bytes(MaskedBytes), Masked),
+		append(PlainBytes, MaskedBytes, Expected),
+		^^file_path('test_http_websocket_frame.tmp', File),
+		open(File, write, Output, [type(binary)]),
+		write_frame(Output, Plain),
+		write_frame(Output, Masked),
+		close(Output),
+		reader::file_to_bytes(File, Bytes).
 
 	test(http_websocket_frames_write_raw_frame, deterministic(ParsedFrame == frame(final, binary, [0, 127, 255], [reserved_bits([rsv1, rsv3]), masking_key([1, 2, 3, 4])]))) :-
 		^^file_path('test_http_websocket_frame.tmp', File),
@@ -310,6 +349,20 @@
 		assertion(Bytes == ExpectedBytes),
 		parse(bytes(ExpectedBytes), ParsedFrame),
 		assertion(ParsedFrame == frame(final, binary, Payload, [])).
+
+	check_invalid_frame_bytes(Bytes, ExpectedError) :-
+		catch(parse(bytes(Bytes), _), ParseError, true),
+		assertion(nonvar(ParseError)),
+		assertion(ParseError = error(ExpectedError, _)),
+		^^file_path('test_http_websocket_frame.tmp', File),
+		open(File, write, Output, [type(binary)]),
+		forall(member(Byte, Bytes), put_byte(Output, Byte)),
+		close(Output),
+		open(File, read, Input, [type(binary)]),
+		catch(ignore(read_frame(Input, _)), ReadError, true),
+		close(Input),
+		assertion(nonvar(ReadError)),
+		assertion(ReadError = error(ExpectedError, _)).
 
 	reject_byte_sequence(Bytes) :-
 		catch(

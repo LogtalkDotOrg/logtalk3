@@ -23,7 +23,7 @@
 	extends(http_websocket_service(_HTTPTransport_, client, _Representation_))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
 		date is 2026-12-15,
 		comment is 'Client-side convenience for callback-driven WebSocket sessions, combining the opening handshake, optional initial outbound messages, and the higher-level session loop.',
@@ -37,7 +37,7 @@
 		argnames is ['URL', 'Handler', 'Response', 'State'],
 		exceptions is [
 			'``URL`` is a variable' - instantiation_error,
-			'``URL`` is not a supported absolute WebSocket URL' - domain_error(http_client_websocket_url, 'URL'),
+			'``URL`` is neither a variable nor a supported absolute WebSocket URL' - domain_error(http_client_websocket_url, 'URL'),
 			'``URL`` uses an unsupported WebSocket scheme' - domain_error(http_client_websocket_scheme, 'Scheme'),
 			'The WebSocket server rejects the opening handshake version' - domain_error(http_client_websocket_version_rejection, 'Response'),
 			'The WebSocket server rejects authentication' - domain_error(http_client_websocket_authentication_rejection, 'Response'),
@@ -59,7 +59,7 @@
 		argnames is ['URL', 'Handler', 'Response', 'State', 'Options'],
 		exceptions is [
 			'``URL`` is a variable' - instantiation_error,
-			'``URL`` is not a supported absolute WebSocket URL' - domain_error(http_client_websocket_url, 'URL'),
+			'``URL`` is neither a variable nor a supported absolute WebSocket URL' - domain_error(http_client_websocket_url, 'URL'),
 			'``URL`` uses an unsupported WebSocket scheme' - domain_error(http_client_websocket_scheme, 'Scheme'),
 			'``Options`` is a variable or a partial list' - instantiation_error,
 			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
@@ -90,7 +90,40 @@
 			'Session option ``initial_messages(Messages)``' - 'Writes the given list of normalized outbound messages before entering the session loop.',
 			'Session option ``keepalive_interval(Seconds)``' - 'Schedules empty ping messages when the peer stays silent for the given positive number of seconds. This option requires backend thread support.',
 			'Session option ``idle_timeout(Seconds)``' - 'Closes the session with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation after the given positive number of seconds without an inbound message. This option requires backend thread support.',
-			'Session option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.'
+			'Session option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.',
+			'Session option ``max_message_length(Bytes)``' - 'Limits the total wire payload of each text or binary message, including all fragments. Oversized messages are treated as ``1009`` close errors.'
+		]
+	]).
+
+	:- protected(open_prepared_session/7).
+	:- mode(open_prepared_session(+object_identifier, +atom, +object_identifier, -compound, -compound, +list, +list), one_or_error).
+	:- info(open_prepared_session/7, [
+		comment is 'Opens a client session with prepared initial messages using the given transport.',
+		argnames is ['Transport', 'URL', 'Handler', 'Response', 'State', 'InitialMessages', 'Options'],
+		exceptions is [
+			'``URL`` or ``Handler`` is a variable' - instantiation_error,
+			'``URL`` is not a supported absolute WebSocket URL' - domain_error(http_client_websocket_url, 'URL'),
+			'``URL`` uses an unsupported WebSocket scheme' - domain_error(http_client_websocket_scheme, 'Scheme'),
+			'``Transport`` does not support the scheme in ``URL``' - consistency_error(http_client_options, scheme('Scheme'), transport('Transport')),
+			'A client session option is invalid' - domain_error(http_websocket_client_service_option, 'Option'),
+			'A WebSocket handshake option is invalid' - domain_error(http_client_websocket_option, 'Option'),
+			'``Handler`` is neither a variable nor an object identifier' - type_error(object_identifier, 'Handler'),
+			'``Handler`` does not conform to the WebSocket service handler protocol' - domain_error(http_websocket_service_handler, 'Handler')
+		],
+		remarks is [
+			'Propagated exceptions' - 'Exceptions from the opening handshake, writing the initial messages, and the session loop are propagated to the caller.'
+		]
+	]).
+
+	:- protected(prepare_initial_messages/2).
+	:- mode(prepare_initial_messages(+list, -list), one_or_error).
+	:- info(prepare_initial_messages/2, [
+		comment is 'Validates an initial message list and prepares its wire payloads.',
+		argnames is ['Messages', 'Prepared'],
+		exceptions is [
+			'``Messages`` is a variable' - instantiation_error,
+			'``Messages`` is neither a variable nor a proper list' - type_error(list, 'Messages'),
+			'An element of ``Messages`` is not a valid WebSocket message' - domain_error(http_websocket_client_service_initial_message, 'Message')
 		]
 	]).
 
@@ -111,7 +144,19 @@
 
 	open(URL, Handler, Response, State, Options) :-
 		^^validate_text_representation,
-		parse_open_options(Options, InitialMessages, SessionOptions, WebSocketOptions),
+		check_open_options(Options),
+		(	member(initial_messages(InitialMessages0), Options) ->
+			prepare_initial_messages(InitialMessages0, InitialMessages)
+		;	InitialMessages = []
+		),
+		open_prepared_session(URL, Handler, Response, State, InitialMessages, Options).
+
+	open_prepared_session(Transport, URL, Handler, Response, State, InitialMessages, Options) :-
+		% Run the handler callbacks in the context of the selected service.
+		http_websocket_client_service(Transport, _Representation_)::open_prepared_session(URL, Handler, Response, State, InitialMessages, Options).
+
+	open_prepared_session(URL, Handler, Response, State, InitialMessages, Options) :-
+		parse_session_options(SessionOptions, WebSocketOptions, Options),
 		http_client::open_websocket(URL, Connection, Response, [transport(_HTTPTransport_)| WebSocketOptions]),
 		setup_call_cleanup(
 			^^initial_state(State0),
@@ -121,12 +166,7 @@
 			catch(close_connection(Connection), _, true)
 		).
 
-	parse_open_options(Options, InitialMessages, SessionOptions, WebSocketOptions) :-
-		check_open_options(Options),
-		(	member(initial_messages(InitialMessages0), Options) ->
-			validate_initial_messages(InitialMessages0, InitialMessages)
-		;	InitialMessages = []
-		),
+	parse_session_options(SessionOptions, WebSocketOptions, Options) :-
 		(	member(auto_pong(AutoPong0), Options) ->
 			validate_auto_pong(AutoPong0, AutoPong)
 		;	AutoPong = off
@@ -143,7 +183,12 @@
 			^^validate_non_negative_integer_option(http_websocket_client_service_option, max_payload_length, MaxPayloadLength0, MaxPayloadLength)
 		;	MaxPayloadLength = none
 		),
-		build_session_options(AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength, SessionOptions),
+		(	member(max_message_length(MaxMessageLength0), Options),
+			MaxMessageLength0 \== none ->
+			^^validate_non_negative_integer_option(http_websocket_client_service_option, max_message_length, MaxMessageLength0, MaxMessageLength)
+		;	MaxMessageLength = none
+		),
+		build_session_options(AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength, MaxMessageLength, SessionOptions),
 		filter_websocket_open_options(Options, WebSocketOptions).
 
 	check_open_options(Options) :-
@@ -154,22 +199,21 @@
 		;	type_error(list, Options)
 		).
 
-	validate_initial_messages(Messages0, Messages) :-
+	prepare_initial_messages(Messages0, Messages) :-
 		(	var(Messages0) ->
 			instantiation_error
 		;	proper_list(Messages0) ->
-			validate_initial_message_list(Messages0),
-			Messages = Messages0
+			prepare_initial_message_list(Messages0, Messages)
 		;	type_error(list, Messages0)
 		).
 
-	validate_initial_message_list([]).
-	validate_initial_message_list([Message| Messages]) :-
-		(	^^is_message(Message) ->
+	prepare_initial_message_list([], []).
+	prepare_initial_message_list([Message| Messages0], [Prepared| Messages]) :-
+		(	catch(^^prepare_message(Message, Prepared), _, fail) ->
 			true
 		;	domain_error(http_websocket_client_service_initial_message, Message)
 		),
-		validate_initial_message_list(Messages).
+		prepare_initial_message_list(Messages0, Messages).
 
 	validate_auto_pong(on, on) :-
 		!.
@@ -186,11 +230,13 @@
 		Option =.. [Name, Interval],
 		domain_error(http_websocket_client_service_option, Option).
 
-	build_session_options(AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength, SessionOptions) :-
+
+	build_session_options(AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength, MaxMessageLength, SessionOptions) :-
 		SessionOptions0 = [auto_pong(AutoPong)],
 		prepend_interval_option(keepalive_interval, KeepaliveInterval, SessionOptions0, SessionOptions1),
 		prepend_interval_option(idle_timeout, IdleTimeout, SessionOptions1, SessionOptions2),
-		prepend_interval_option(max_payload_length, MaxPayloadLength, SessionOptions2, SessionOptions).
+		prepend_interval_option(max_payload_length, MaxPayloadLength, SessionOptions2, SessionOptions3),
+		prepend_interval_option(max_message_length, MaxMessageLength, SessionOptions3, SessionOptions).
 
 	prepend_interval_option(_Name, none, SessionOptions, SessionOptions) :-
 		!.
@@ -213,6 +259,9 @@
 	filter_websocket_open_options([max_payload_length(_)| Options], FilteredOptions) :-
 		!,
 		filter_websocket_open_options(Options, FilteredOptions).
+	filter_websocket_open_options([max_message_length(_)| Options], FilteredOptions) :-
+		!,
+		filter_websocket_open_options(Options, FilteredOptions).
 	filter_websocket_open_options([Option| Options], [Option| FilteredOptions]) :-
 		filter_websocket_open_options(Options, FilteredOptions).
 
@@ -225,7 +274,7 @@
 	write_initial_message_list(_Output, State, State, []) :-
 		!.
 	write_initial_message_list(Output, State0, State, [Message| Messages]) :-
-		^^write_message(Output, State0, State1, Message),
+		^^write_prepared_message(Output, State0, State1, Message, none),
 		write_initial_message_list(Output, State1, State, Messages).
 
 :- end_object.

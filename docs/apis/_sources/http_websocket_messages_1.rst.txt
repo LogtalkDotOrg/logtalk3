@@ -8,7 +8,7 @@
 ``http_websocket_messages(Representation)``
 ===========================================
 
-* ``Representation`` - Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.
+* ``Representation`` - Selects atoms (``atom``), lists of characters (``chars``), or lists of character codes (``codes``) for text payloads and close reasons.
 
 
 Transport-neutral WebSocket message predicates built on top of the http_websocket frame layer.
@@ -24,9 +24,14 @@ Transport-neutral WebSocket message predicates built on top of the http_websocke
 |    ``static, context_switching_calls``
 
 
+| **Imports:**
+|    ``public`` :ref:`options <options/0>`
+| **Extends:**
+|    ``protected`` :ref:`http_websocket_frames <http_websocket_frames/0>`
 | **Uses:**
-|    :ref:`http_websocket_frames <http_websocket_frames/0>`
 |    :ref:`list <list/0>`
+|    :ref:`string(Representation) <string/1>`
+|    :ref:`type <type/0>`
 |    :ref:`utf_8 <utf_8/0>`
 
 | **Remarks:**
@@ -34,7 +39,7 @@ Transport-neutral WebSocket message predicates built on top of the http_websocke
    - Fragmentation model: This layer reassembles fragmented text and binary messages only when all continuation frames arrive contiguously. Interleaved control frames during fragmented messages raise ``http_websocket_message_sequence``. Use ``http_websocket_session`` for RFC 6455 live-stream processing that must surface interleaved control frames while reassembling data messages.
 
 | **Inherited public predicates:**
-|    (none)
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:
@@ -57,26 +62,30 @@ Constructs a validated normalized WebSocket message term from the message type a
 | **Template:**
 |    ``message(Type,Payload,Message)``
 | **Mode and number of proofs:**
-|    ``message(+atom,+term,-compound)`` - ``one_or_error``
+|    ``message(+atom,++term,-compound)`` - ``one_or_error``
 
 | **Exceptions:**
+|    ``Type`` or ``Payload`` is not ground:
+|        ``instantiation_error``
 |    ``Type`` is not a supported WebSocket message type:
 |        ``domain_error(http_websocket_message_type,Type)``
-|    ``Payload`` is not valid for the requested WebSocket message type:
-|        ``domain_error(http_websocket_message,Message)``
+|    ``Payload`` for a binary, ping, or pong message is not a valid byte list:
+|        ``domain_error(http_websocket_payload,Payload)``
 |    ``Payload`` is not a valid WebSocket close payload:
 |        ``domain_error(http_websocket_close_payload,Payload)``
-|    ``Payload`` contains an invalid WebSocket close code:
+|    The close status code in ``Payload`` is invalid:
 |        ``domain_error(http_websocket_close_code,Code)``
-|    ``Payload`` is not valid text for the selected text representation:
+|    The text payload or close reason is not valid text for the selected representation:
 |        ``domain_error(http_websocket_message_text,Text)``
+|    A ping, pong, or close payload exceeds 125 bytes:
+|        ``domain_error(http_websocket_frame,Frame)``
 
 | **Remarks:**
 
     - Type ``text``: Payload is text in the selected text representation.
     - Type ``binary``: Payload is a list of bytes.
     - Type ``ping`` or ``pong``: Payload is a list of bytes.
-    - Type ``close``: Payload is one of ``empty``, ``status(Code)``, or ``status(Code, Reason)``.
+    - Type ``close``: Payload is one of ``empty``, ``status(Code)``, or ``status(Code, Reason)``. An empty reason is normalized to ``status(Code)``.
 
 
 ------------
@@ -135,6 +144,33 @@ Reads one WebSocket message from a binary stream. Continuation frames are reasse
 
 ------------
 
+.. index:: read_message/3
+.. _http_websocket_messages/1::read_message/3:
+
+``read_message/3``
+^^^^^^^^^^^^^^^^^^
+
+Reads one WebSocket message, optionally limiting individual frame payloads and the total size of each text or binary message.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_message(Stream,Message,Options)``
+| **Mode and number of proofs:**
+|    ``read_message(+stream_or_alias,-term,+list)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The inbound message length exceeds the configured limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
+
+| **Remarks:**
+
+    - Limits: Use a non-negative integer or ``none`` (the default) for ``max_payload_length/1`` and ``max_message_length/1``. Limits are in wire payload bytes.
+
+
+------------
+
 .. index:: write_message/2
 .. _http_websocket_messages/1::write_message/2:
 
@@ -149,10 +185,10 @@ Writes one validated WebSocket message as a single final frame to a binary strea
 | **Template:**
 |    ``write_message(Stream,Message)``
 | **Mode and number of proofs:**
-|    ``write_message(+stream_or_alias,+compound)`` - ``one_or_error``
+|    ``write_message(+stream_or_alias,++compound)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Stream`` is a variable:
+|    ``Stream`` is a variable or ``Message`` is not ground:
 |        ``instantiation_error``
 |    ``Message`` is not a valid normalized WebSocket message term:
 |        ``domain_error(http_websocket_message,Message)``
@@ -180,9 +216,11 @@ Returns the type atom of a validated WebSocket message term.
 | **Template:**
 |    ``type(Message,Type)``
 | **Mode and number of proofs:**
-|    ``type(+compound,-atom)`` - ``one_or_error``
+|    ``type(++compound,-atom)`` - ``one_or_error``
 
 | **Exceptions:**
+|    ``Message`` is not ground:
+|        ``instantiation_error``
 |    ``Message`` is not a valid normalized WebSocket message term:
 |        ``domain_error(http_websocket_message,Message)``
 |    ``Message`` has an unsupported message type:
@@ -197,7 +235,7 @@ Returns the type atom of a validated WebSocket message term.
 ``payload/2``
 ^^^^^^^^^^^^^
 
-Returns the payload term of a validated WebSocket message term.
+Returns the normalized payload of a validated WebSocket message term.
 
 | **Compilation flags:**
 |    ``static``
@@ -205,9 +243,11 @@ Returns the payload term of a validated WebSocket message term.
 | **Template:**
 |    ``payload(Message,Payload)``
 | **Mode and number of proofs:**
-|    ``payload(+compound,-term)`` - ``one_or_error``
+|    ``payload(++compound,-term)`` - ``one_or_error``
 
 | **Exceptions:**
+|    ``Message`` is not ground:
+|        ``instantiation_error``
 |    ``Message`` is not a valid normalized WebSocket message term:
 |        ``domain_error(http_websocket_message,Message)``
 |    ``Message`` has an unsupported message type:
@@ -233,17 +273,58 @@ Protected helper that normalizes a WebSocket message term and returns the normal
 | **Template:**
 |    ``encode_message(Message,NormalizedMessage,Opcode,PayloadBytes)``
 | **Mode and number of proofs:**
-|    ``encode_message(+compound,-compound,-atom,-list(byte))`` - ``one_or_error``
+|    ``encode_message(++compound,-compound,-atom,-list(byte))`` - ``one_or_error``
 
 | **Exceptions:**
+|    ``Message`` is not ground:
+|        ``instantiation_error``
 |    ``Message`` is not a valid normalized WebSocket message term:
 |        ``domain_error(http_websocket_message,Message)``
 |    ``Message`` has an unsupported message type:
 |        ``domain_error(http_websocket_message_type,Type)``
 |    ``Message`` has an invalid close payload:
 |        ``domain_error(http_websocket_close_payload,Payload)``
+|    The close status code in ``Message`` is invalid:
+|        ``domain_error(http_websocket_close_code,Code)``
 |    ``Message`` has invalid text for the selected text representation:
 |        ``domain_error(http_websocket_message_text,Text)``
+
+
+------------
+
+.. index:: prepare_message/2
+.. _http_websocket_messages/1::prepare_message/2:
+
+``prepare_message/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Validates and prepares an outbound message, retaining the normalized message, payload bytes, and payload length.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``prepare_message(Message,Prepared)``
+| **Mode and number of proofs:**
+|    ``prepare_message(++compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Message`` is not ground:
+|        ``instantiation_error``
+|    ``Message`` is not a WebSocket message term:
+|        ``domain_error(http_websocket_message,Message)``
+|    ``Message`` has an unsupported message type:
+|        ``domain_error(http_websocket_message_type,Type)``
+|    The binary, ping, or pong payload is not a byte list:
+|        ``domain_error(http_websocket_payload,Payload)``
+|    The close payload is invalid:
+|        ``domain_error(http_websocket_close_payload,Payload)``
+|    The close status code is invalid:
+|        ``domain_error(http_websocket_close_code,Code)``
+|    The text payload or close reason is invalid for the selected text representation:
+|        ``domain_error(http_websocket_message_text,Text)``
+|    A ping, pong, or close payload exceeds 125 bytes:
+|        ``domain_error(http_websocket_frame,Frame)``
 
 
 ------------
@@ -265,14 +346,74 @@ Protected helper that decodes payload bytes for the given message type atom into
 |    ``decode_message(+atom,+list(byte),-compound)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Type`` is not a supported WebSocket message type:
+|    ``Type`` or ``PayloadBytes`` is a variable:
+|        ``instantiation_error``
+|    ``Type`` is neither a variable nor a supported WebSocket message type:
 |        ``domain_error(http_websocket_message_type,Type)``
-|    ``PayloadBytes`` is not a valid close payload:
-|        ``domain_error(http_websocket_close_payload,PayloadBytes)``
+|    ``PayloadBytes`` is neither a variable nor a valid byte list:
+|        ``domain_error(http_websocket_payload,PayloadBytes)``
+|    A close payload has just one byte, or a ping, pong, or close payload exceeds 125 bytes:
+|        ``domain_error(http_websocket_frame,Frame)``
 |    ``PayloadBytes`` contains an invalid close code:
 |        ``domain_error(http_websocket_close_code,Code)``
 |    ``PayloadBytes`` does not decode to valid text for the selected text representation:
 |        ``domain_error(http_websocket_message_text,PayloadBytes)``
+
+
+------------
+
+.. index:: decode_frame_payload/3
+.. _http_websocket_messages/1::decode_frame_payload/3:
+
+``decode_frame_payload/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Decodes a payload already validated by the frame reader.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``decode_frame_payload(Opcode,PayloadBytes,Message)``
+| **Mode and number of proofs:**
+|    ``decode_frame_payload(+atom,+list(byte),-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The text payload or close reason is invalid for the selected text representation:
+|        ``domain_error(http_websocket_message_text,TextBytes)``
+
+
+------------
+
+.. index:: read_message_frame/5
+.. _http_websocket_messages/1::read_message_frame/5:
+
+``read_message_frame/5``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reads a frame within the given frame and message limits. When a message limit is configured, tracks the cumulative length of its data frames.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_message_frame(Stream,Limits,PreviousLength,Frame,MessageLength)``
+| **Mode and number of proofs:**
+|    ``read_message_frame(+stream_or_alias,+compound,+integer,-term,-integer)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The stream ends partway through a frame:
+|        ``domain_error(http_websocket_byte_sequence,end_of_file)``
+|    The inbound opcode is invalid:
+|        ``domain_error(http_websocket_opcode,Opcode)``
+|    The declared payload length has an invalid encoding:
+|        ``domain_error(http_websocket_frame_length,PayloadLength)``
+|    The frame payload length exceeds the configured frame limit:
+|        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The cumulative data payload length exceeds the configured message limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
+|    The inbound control frame is invalid:
+|        ``domain_error(http_websocket_frame,Frame)``
 
 
 ------------
@@ -287,6 +428,15 @@ Checks the representation parameter before starting a session.
 
 | **Compilation flags:**
 |    ``static``
+
+| **Mode and number of proofs:**
+|    ``validate_text_representation`` - ``one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither ``atom``, ``chars``, nor ``codes``:
+|        ``domain_error(http_websocket_text_representation,Representation)``
 
 
 ------------

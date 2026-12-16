@@ -214,8 +214,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#api-documentation">API documentation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#current-scope">Current scope</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#current-workflow">Current workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scope">Scope</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#usage">Usage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#lower-level-layers">Lower-level layers</a></li>
 </ul>
 </li>
@@ -498,8 +498,8 @@ unbound integer arithmetic and the <code class="docutils literal notranslate"><s
 Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">http_websocket(Representation)</span></code> to select text payloads and close
 reasons for both direct and callback-driven sessions. Use <code class="docutils literal notranslate"><span class="pre">atom</span></code> for
-atoms, <code class="docutils literal notranslate"><span class="pre">chars</span></code> for <code class="docutils literal notranslate"><span class="pre">chars(Chars)</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code> for
-<code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code>. The plain <code class="docutils literal notranslate"><span class="pre">http_websocket</span></code> object selects <code class="docutils literal notranslate"><span class="pre">atom</span></code>.
+atoms, <code class="docutils literal notranslate"><span class="pre">chars</span></code> for lists of characters, or <code class="docutils literal notranslate"><span class="pre">codes</span></code> for lists of
+character codes. The plain <code class="docutils literal notranslate"><span class="pre">http_websocket</span></code> object selects <code class="docutils literal notranslate"><span class="pre">atom</span></code>.
 Use the same representation for all operations on an open handle. Peers
 can use different representations.</p>
 <section id="api-documentation">
@@ -510,20 +510,23 @@ link in a web browser.</p>
 </section>
 <section id="loading">
 <h2>Loading<a class="headerlink" href="#loading" title="Link to this heading"></a></h2>
-<p>To load the full library, load the <code class="docutils literal notranslate"><span class="pre">loader.lgt</span></code> file:</p>
+<p>To load this library, load its <code class="docutils literal notranslate"><span class="pre">loader.lgt</span></code> file:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(http_websocket(loader)).
 </pre></div>
 </div>
 </section>
 <section id="testing">
 <h2>Testing<a class="headerlink" href="#testing" title="Link to this heading"></a></h2>
-<p>To test this library, load the <code class="docutils literal notranslate"><span class="pre">tester.lgt</span></code> file:</p>
+<p>To test this library, load its <code class="docutils literal notranslate"><span class="pre">tester.lgt</span></code> file:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(http_websocket(tester)).
 </pre></div>
 </div>
+<p>The test suite exercises both <code class="docutils literal notranslate"><span class="pre">http_socket_transport</span></code> and
+<code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code> by passing the selected transport through the
+<code class="docutils literal notranslate"><span class="pre">transport/1</span></code> option.</p>
 </section>
-<section id="current-scope">
-<h2>Current scope<a class="headerlink" href="#current-scope" title="Link to this heading"></a></h2>
+<section id="scope">
+<h2>Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h2>
 <p>The current implementation provides the following predicates:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">open/2-3</span></code> for opening client WebSocket connections and returning
@@ -531,9 +534,9 @@ opaque handles. The <code class="docutils literal notranslate"><span class="pre"
 <code class="docutils literal notranslate"><span class="pre">transport(default)</span></code> derives it from the URL scheme.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">accept/3-4</span></code> for accepting one server-side WebSocket connection on
 an open listener and returning opaque handles. The listener must be
-created by the selected transport. Use <code class="docutils literal notranslate"><span class="pre">transport(Transport)</span></code> when
-accepting from a listener opened with a transport other than
-<code class="docutils literal notranslate"><span class="pre">http_socket_transport</span></code>.</p></li>
+created by the selected transport. Use the <code class="docutils literal notranslate"><span class="pre">transport(Transport)</span></code>
+option when accepting from a listener opened with a transport other
+than <code class="docutils literal notranslate"><span class="pre">http_socket_transport</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">send/2-3</span></code>, <code class="docutils literal notranslate"><span class="pre">receive/2-3</span></code>, and <code class="docutils literal notranslate"><span class="pre">close/1-2</span></code> for direct message
 exchange using those handles.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">property/2</span></code> for inspecting handle properties such as the handshake
@@ -546,12 +549,9 @@ common payload formats.</p></li>
 and server sessions built on top of the <code class="docutils literal notranslate"><span class="pre">http_websocket_service</span></code>
 layer.</p></li>
 </ul>
-<p>The test suite exercises both <code class="docutils literal notranslate"><span class="pre">http_socket_transport</span></code> and
-<code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code> by passing the selected transport through the
-<code class="docutils literal notranslate"><span class="pre">transport/1</span></code> option.</p>
 </section>
-<section id="current-workflow">
-<h2>Current workflow<a class="headerlink" href="#current-workflow" title="Link to this heading"></a></h2>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
 <p>For the common direct client case:</p>
 <p>| ?- http_websocket::open(‘ws://127.0.0.1:8080/echo’, WebSocket,
 [protocols([chat])]), http_websocket::send_text(WebSocket, hello),
@@ -579,6 +579,13 @@ hello)])]).</p>
 surface, use:</p>
 <p>| ?- http_websocket::serve_once(Listener, Handler, Response, State,
 ClientInfo, [transport(http_socket_transport), protocol(chat)]).</p>
+<p>Pass the <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes)</span></code> option to limit each inbound
+frame. Pass the <code class="docutils literal notranslate"><span class="pre">max_message_length(Bytes)</span></code> option to independently
+limit the total wire payload of each inbound text or binary message,
+including all fragments. Both limits are optional and accept
+non-negative integers. Direct handles can set the limits at open or
+accept time and override them in <code class="docutils literal notranslate"><span class="pre">receive/3</span></code>. Use <code class="docutils literal notranslate"><span class="pre">none</span></code> to disable
+an inherited limit.</p>
 </section>
 <section id="lower-level-layers">
 <h2>Lower-level layers<a class="headerlink" href="#lower-level-layers" title="Link to this heading"></a></h2>

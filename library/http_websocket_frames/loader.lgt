@@ -27,7 +27,12 @@
 		logtalk_load(crypto(loader)),
 		logtalk_load(options(loader)),
 		logtalk_load(reader(loader)),
-		logtalk_load(http_websocket_frames, [optimize(on)])
+		logtalk_load([
+			http_websocket_close_codes,
+			http_websocket_frames
+		], [
+			optimize(on)
+		])
 	)).
 
 :- else.

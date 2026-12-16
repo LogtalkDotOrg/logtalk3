@@ -19,7 +19,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_websocket_messages(_Representation_)).
+:- object(http_websocket_messages(_Representation_),
+	extends(protected::http_websocket_frames),
+	imports(options)).
 
 	:- info([
 		version is 1:1:0,
@@ -30,27 +32,29 @@
 			'Fragmentation model' - 'This layer reassembles fragmented text and binary messages only when all continuation frames arrive contiguously. Interleaved control frames during fragmented messages raise ``http_websocket_message_sequence``. Use ``http_websocket_session`` for RFC 6455 live-stream processing that must surface interleaved control frames while reassembling data messages.'
 		],
 		parameters is [
-			'Representation' - 'Text representation to be used for text messages and close reasons. Possible values are ``atom`` (default), ``chars``, and ``codes``.'
+			'Representation' - 'Selects atoms (``atom``), lists of characters (``chars``), or lists of character codes (``codes``) for text payloads and close reasons.'
 		]
 	]).
 
 	:- public(message/3).
-	:- mode(message(+atom, +term, -compound), one_or_error).
+	:- mode(message(+atom, ++term, -compound), one_or_error).
 	:- info(message/3, [
 		comment is 'Constructs a validated normalized WebSocket message term from the message type atom and payload term.',
 		argnames is ['Type', 'Payload', 'Message'],
 		exceptions is [
+			'``Type`` or ``Payload`` is not ground' - instantiation_error,
 			'``Type`` is not a supported WebSocket message type' - domain_error(http_websocket_message_type, 'Type'),
-			'``Payload`` is not valid for the requested WebSocket message type' - domain_error(http_websocket_message, 'Message'),
+			'``Payload`` for a binary, ping, or pong message is not a valid byte list' - domain_error(http_websocket_payload, 'Payload'),
 			'``Payload`` is not a valid WebSocket close payload' - domain_error(http_websocket_close_payload, 'Payload'),
-			'``Payload`` contains an invalid WebSocket close code' - domain_error(http_websocket_close_code, 'Code'),
-			'``Payload`` is not valid text for the selected text representation' - domain_error(http_websocket_message_text, 'Text')
+			'The close status code in ``Payload`` is invalid' - domain_error(http_websocket_close_code, 'Code'),
+			'The text payload or close reason is not valid text for the selected representation' - domain_error(http_websocket_message_text, 'Text'),
+			'A ping, pong, or close payload exceeds 125 bytes' - domain_error(http_websocket_frame, 'Frame')
 		],
 		remarks is [
 			'Type ``text``' - 'Payload is text in the selected text representation.',
 			'Type ``binary``' - 'Payload is a list of bytes.',
 			'Type ``ping`` or ``pong``' - 'Payload is a list of bytes.',
-			'Type ``close``' - 'Payload is one of ``empty``, ``status(Code)``, or ``status(Code, Reason)``.'
+			'Type ``close``' - 'Payload is one of ``empty``, ``status(Code)``, or ``status(Code, Reason)``. An empty reason is normalized to ``status(Code)``.'
 		]
 	]).
 
@@ -78,13 +82,26 @@
 		]
 	]).
 
+	:- public(read_message/3).
+	:- mode(read_message(+stream_or_alias, -term, +list), one_or_error).
+	:- info(read_message/3, [
+		comment is 'Reads one WebSocket message, optionally limiting individual frame payloads and the total size of each text or binary message.',
+		argnames is ['Stream', 'Message', 'Options'],
+		remarks is [
+			'Limits' - 'Use a non-negative integer or ``none`` (the default) for ``max_payload_length/1`` and ``max_message_length/1``. Limits are in wire payload bytes.'
+		],
+		exceptions is [
+			'The inbound message length exceeds the configured limit' - domain_error(http_websocket_message_length_limit, 'MessageLength')
+		]
+	]).
+
 	:- public(write_message/2).
-	:- mode(write_message(+stream_or_alias, +compound), one_or_error).
+	:- mode(write_message(+stream_or_alias, ++compound), one_or_error).
 	:- info(write_message/2, [
 		comment is 'Writes one validated WebSocket message as a single final frame to a binary stream and flushes the stream.',
 		argnames is ['Stream', 'Message'],
 		exceptions is [
-			'``Stream`` is a variable' - instantiation_error,
+			'``Stream`` is a variable or ``Message`` is not ground' - instantiation_error,
 			'``Message`` is not a valid normalized WebSocket message term' - domain_error(http_websocket_message, 'Message'),
 			'``Message`` has an unsupported message type' - domain_error(http_websocket_message_type, 'Type'),
 			'``Message`` has an invalid close payload' - domain_error(http_websocket_close_payload, 'Payload'),
@@ -93,37 +110,58 @@
 	]).
 
 	:- public(type/2).
-	:- mode(type(+compound, -atom), one_or_error).
+	:- mode(type(++compound, -atom), one_or_error).
 	:- info(type/2, [
 		comment is 'Returns the type atom of a validated WebSocket message term.',
 		argnames is ['Message', 'Type'],
 		exceptions is [
+			'``Message`` is not ground' - instantiation_error,
 			'``Message`` is not a valid normalized WebSocket message term' - domain_error(http_websocket_message, 'Message'),
 			'``Message`` has an unsupported message type' - domain_error(http_websocket_message_type, 'Type')
 		]
 	]).
 
 	:- public(payload/2).
-	:- mode(payload(+compound, -term), one_or_error).
+	:- mode(payload(++compound, -term), one_or_error).
 	:- info(payload/2, [
-		comment is 'Returns the payload term of a validated WebSocket message term.',
+		comment is 'Returns the normalized payload of a validated WebSocket message term.',
 		argnames is ['Message', 'Payload'],
 		exceptions is [
+			'``Message`` is not ground' - instantiation_error,
 			'``Message`` is not a valid normalized WebSocket message term' - domain_error(http_websocket_message, 'Message'),
 			'``Message`` has an unsupported message type' - domain_error(http_websocket_message_type, 'Type')
 		]
 	]).
 
 	:- protected(encode_message/4).
-	:- mode(encode_message(+compound, -compound, -atom, -list(byte)), one_or_error).
+	:- mode(encode_message(++compound, -compound, -atom, -list(byte)), one_or_error).
 	:- info(encode_message/4, [
 		comment is 'Protected helper that normalizes a WebSocket message term and returns the normalized term together with the corresponding frame opcode and payload bytes.',
 		argnames is ['Message', 'NormalizedMessage', 'Opcode', 'PayloadBytes'],
 		exceptions is [
+			'``Message`` is not ground' - instantiation_error,
 			'``Message`` is not a valid normalized WebSocket message term' - domain_error(http_websocket_message, 'Message'),
 			'``Message`` has an unsupported message type' - domain_error(http_websocket_message_type, 'Type'),
 			'``Message`` has an invalid close payload' - domain_error(http_websocket_close_payload, 'Payload'),
+			'The close status code in ``Message`` is invalid' - domain_error(http_websocket_close_code, 'Code'),
 			'``Message`` has invalid text for the selected text representation' - domain_error(http_websocket_message_text, 'Text')
+		]
+	]).
+
+	:- protected(prepare_message/2).
+	:- mode(prepare_message(++compound, -compound), one_or_error).
+	:- info(prepare_message/2, [
+		comment is 'Validates and prepares an outbound message, retaining the normalized message, payload bytes, and payload length.',
+		argnames is ['Message', 'Prepared'],
+		exceptions is [
+			'``Message`` is not ground' - instantiation_error,
+			'``Message`` is not a WebSocket message term' - domain_error(http_websocket_message, 'Message'),
+			'``Message`` has an unsupported message type' - domain_error(http_websocket_message_type, 'Type'),
+			'The binary, ping, or pong payload is not a byte list' - domain_error(http_websocket_payload, 'Payload'),
+			'The close payload is invalid' - domain_error(http_websocket_close_payload, 'Payload'),
+			'The close status code is invalid' - domain_error(http_websocket_close_code, 'Code'),
+			'The text payload or close reason is invalid for the selected text representation' - domain_error(http_websocket_message_text, 'Text'),
+			'A ping, pong, or close payload exceeds 125 bytes' - domain_error(http_websocket_frame, 'Frame')
 		]
 	]).
 
@@ -133,16 +171,48 @@
 		comment is 'Protected helper that decodes payload bytes for the given message type atom into a normalized WebSocket message term.',
 		argnames is ['Type', 'PayloadBytes', 'Message'],
 		exceptions is [
-			'``Type`` is not a supported WebSocket message type' - domain_error(http_websocket_message_type, 'Type'),
-			'``PayloadBytes`` is not a valid close payload' - domain_error(http_websocket_close_payload, 'PayloadBytes'),
+			'``Type`` or ``PayloadBytes`` is a variable' - instantiation_error,
+			'``Type`` is neither a variable nor a supported WebSocket message type' - domain_error(http_websocket_message_type, 'Type'),
+			'``PayloadBytes`` is neither a variable nor a valid byte list' - domain_error(http_websocket_payload, 'PayloadBytes'),
+			'A close payload has just one byte, or a ping, pong, or close payload exceeds 125 bytes' - domain_error(http_websocket_frame, 'Frame'),
 			'``PayloadBytes`` contains an invalid close code' - domain_error(http_websocket_close_code, 'Code'),
 			'``PayloadBytes`` does not decode to valid text for the selected text representation' - domain_error(http_websocket_message_text, 'PayloadBytes')
 		]
 	]).
 
+	:- protected(decode_frame_payload/3).
+	:- mode(decode_frame_payload(+atom, +list(byte), -compound), one_or_error).
+	:- info(decode_frame_payload/3, [
+		comment is 'Decodes a payload already validated by the frame reader.',
+		argnames is ['Opcode', 'PayloadBytes', 'Message'],
+		exceptions is [
+			'The text payload or close reason is invalid for the selected text representation' - domain_error(http_websocket_message_text, 'TextBytes')
+		]
+	]).
+
+	:- protected(read_message_frame/5).
+	:- mode(read_message_frame(+stream_or_alias, +compound, +integer, -term, -integer), one_or_error).
+	:- info(read_message_frame/5, [
+		comment is 'Reads a frame within the given frame and message limits. When a message limit is configured, tracks the cumulative length of its data frames.',
+		argnames is ['Stream', 'Limits', 'PreviousLength', 'Frame', 'MessageLength'],
+		exceptions is [
+			'The stream ends partway through a frame' - domain_error(http_websocket_byte_sequence, end_of_file),
+			'The inbound opcode is invalid' - domain_error(http_websocket_opcode, 'Opcode'),
+			'The declared payload length has an invalid encoding' - domain_error(http_websocket_frame_length, 'PayloadLength'),
+			'The frame payload length exceeds the configured frame limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The cumulative data payload length exceeds the configured message limit' - domain_error(http_websocket_message_length_limit, 'MessageLength'),
+			'The inbound control frame is invalid' - domain_error(http_websocket_frame, 'Frame')
+		]
+	]).
+
 	:- protected(validate_text_representation/0).
+	:- mode(validate_text_representation, one_or_error).
 	:- info(validate_text_representation/0, [
-		comment is 'Checks the representation parameter before starting a session.'
+		comment is 'Checks the representation parameter before starting a session.',
+		exceptions is [
+			'The ``Representation`` parameter is a variable' - instantiation_error,
+			'The ``Representation`` parameter is neither ``atom``, ``chars``, nor ``codes``' - domain_error(http_websocket_text_representation, 'Representation')
+		]
 	]).
 
 	:- protected(atom_text/2).
@@ -153,108 +223,225 @@
 	]).
 
 	:- uses(list, [
-		append/3, reverse/2
+		append/3, length/2, memberchk/2, reverse/2
 	]).
 
-	validate_text_representation :-
-		Representation = _Representation_,
-		(	(Representation == atom; Representation == chars; Representation == codes) ->
+	valid_option(max_payload_length(Length)) :-
+		valid_length_limit(Length).
+	valid_option(max_message_length(Length)) :-
+		valid_length_limit(Length).
+
+	valid_length_limit(Length) :-
+		(	Length == none ->
 			true
-		;	domain_error(http_websocket_text_representation, Representation)
+		;	integer(Length),
+			Length >= 0
+		).
+
+	default_option(max_payload_length(none)).
+	default_option(max_message_length(none)).
+
+	validate_text_representation :-
+		(	var(_Representation_) ->
+			instantiation_error
+		;	_Representation_ == atom ->
+			true
+		;	_Representation_ == chars ->
+			true
+		;	_Representation_ == codes ->
+			true
+		;	domain_error(http_websocket_text_representation, _Representation_)
 		).
 
 	atom_text(Atom, Text) :-
 		atom_codes(Atom, Codes),
-		codes_text(_Representation_, Codes, Text).
+		string(_Representation_)::string_codes(Text0, Codes),
+		Text = Text0.
 
-	message(Type, Payload0, Message) :-
-		encode_message(message(Type, Payload0), Message, _Opcode, _PayloadBytes).
+	message(Type, Payload, Message) :-
+		(	\+ ground(Type-Payload) ->
+			instantiation_error
+		;	message_frame(message(Type, Payload), NormalizedPayload, Frame, none),
+			(	Frame = invalid(Domain, Culprit) ->
+				domain_error(Domain, Culprit)
+			;	Message = message(Type, NormalizedPayload)
+			)
+		).
 
 	is_message(Message) :-
-		catch(encode_message(Message, _NormalizedMessage, _Opcode, _PayloadBytes), _, fail).
+		ground(Message),
+		catch(message_frame(Message, _, frame(_, _, _, _), none), _, fail).
 
 	read_message(Stream, Message) :-
 		(	var(Stream) ->
 			instantiation_error
-		;	http_websocket_frames::read_frame(Stream, Frame),
-			read_frame_message(Frame, Stream, Message)
+		;	read_limited_message(Stream, limits(none, none), Message)
 		).
 
-	write_message(Stream, Message) :-
+	read_message(Stream, Message, Options) :-
 		(	var(Stream) ->
 			instantiation_error
-		;	encode_message(Message, _NormalizedMessage, Opcode, PayloadBytes),
-			http_websocket_frames::frame(final, Opcode, PayloadBytes, [], Frame),
-			http_websocket_frames::write_frame(Stream, Frame)
+		;	^^check_options(Options),
+			^^merge_options(Options, MergedOptions),
+			^^option(max_payload_length(MaxPayloadLength), MergedOptions),
+			^^option(max_message_length(MaxMessageLength), MergedOptions),
+			read_limited_message(Stream, limits(MaxPayloadLength, MaxMessageLength), Message)
+		).
+
+	read_limited_message(Stream, Limits, Message) :-
+		read_message_frame(Stream, Limits, 0, Frame, Length),
+		read_frame_message(Frame, Stream, Limits, Length, Message).
+
+	write_message(Stream, Message) :-
+		(	(var(Stream); \+ ground(Message)) ->
+			instantiation_error
+		;	message_frame(Message, _NormalizedPayload, Frame, Length),
+			(	Frame = invalid(Domain, Culprit) ->
+				domain_error(Domain, Culprit)
+			;	Frame = frame(final, Opcode, Bytes, []),
+				^^write_frame_data(Stream, final, Opcode, Bytes, no, [], Length),
+				flush_output(Stream)
+			)
 		).
 
 	type(Message, Type) :-
-		encode_message(Message, message(Type, _Payload), _Opcode, _PayloadBytes).
+		(	\+ ground(Message) ->
+			instantiation_error
+		;	message_frame(Message, _NormalizedPayload, Frame, none),
+			(	Frame = invalid(Domain, Culprit) ->
+				domain_error(Domain, Culprit)
+			;	Frame = frame(final, Type, _, [])
+			)
+		).
 
 	payload(Message, Payload) :-
-		encode_message(Message, message(_Type, Payload), _Opcode, _PayloadBytes).
+		(	\+ ground(Message) ->
+			instantiation_error
+		;	message_frame(Message, NormalizedPayload, Frame, none),
+			(	Frame = invalid(Domain, Culprit) ->
+				domain_error(Domain, Culprit)
+			;	Payload = NormalizedPayload
+			)
+		).
 
 	encode_message(Message0, Message, Opcode, PayloadBytes) :-
-		normalize_message(Message0, Message, Opcode, PayloadBytes).
+		(	\+ ground(Message0) ->
+			instantiation_error
+		;	message_frame(Message0, NormalizedPayload, Frame, none),
+			(	Frame = invalid(Domain, Culprit) ->
+				domain_error(Domain, Culprit)
+			;	Frame = frame(final, Opcode, PayloadBytes, []),
+				Message = message(Opcode, NormalizedPayload)
+			)
+		).
 
+	prepare_message(Message0, prepared(Message, Bytes, Length)) :-
+		(	\+ ground(Message0) ->
+			instantiation_error
+		;	message_frame(Message0, Payload, Frame, Length),
+			(	Frame = invalid(Domain, Culprit) ->
+				domain_error(Domain, Culprit)
+			;	Frame = frame(final, Opcode, Bytes, []),
+				Message = message(Opcode, Payload)
+			)
+		).
+
+	decode_message(Type, _PayloadBytes, _Message) :-
+		var(Type),
+		instantiation_error.
+	decode_message(Type, _PayloadBytes, _Message) :-
+		\+ supported_message_type(Type),
+		domain_error(http_websocket_message_type, Type).
+	decode_message(_Type, PayloadBytes, _Message) :-
+		var(PayloadBytes),
+		instantiation_error.
+	decode_message(_Type, PayloadBytes, _Message) :-
+		\+ type::valid(list(byte), PayloadBytes),
+		domain_error(http_websocket_payload, PayloadBytes).
 	decode_message(text, PayloadBytes, Message) :-
 		!,
 		decode_data_message(text, PayloadBytes, Message).
 	decode_message(binary, PayloadBytes, Message) :-
 		!,
 		decode_data_message(binary, PayloadBytes, Message).
-	decode_message(ping, PayloadBytes, message(ping, PayloadBytes)) :-
+	decode_message(Type, PayloadBytes, Message) :-
+		(Type == ping; Type == pong),
 		!,
-		http_websocket_frames::frame(final, ping, PayloadBytes, [], _Frame).
-	decode_message(pong, PayloadBytes, message(pong, PayloadBytes)) :-
-		!,
-		http_websocket_frames::frame(final, pong, PayloadBytes, [], _Frame).
+		(	length(PayloadBytes, Length), Length > 125 ->
+			domain_error(http_websocket_frame, frame(final, Type, PayloadBytes, _))
+		;	Message = message(Type, PayloadBytes)
+		).
 	decode_message(close, PayloadBytes, Message) :-
 		!,
-		http_websocket_frames::frame(final, close, PayloadBytes, [], _Frame),
-		close_payload_message(PayloadBytes, Message).
-	decode_message(Type, _PayloadBytes, _Message) :-
-		domain_error(http_websocket_message_type, Type).
+		(	PayloadBytes == [] ->
+			Message = message(close, empty)
+		;	PayloadBytes = [Byte0, Byte1| ReasonBytes] ->
+			Code is (Byte0 << 8) \/ Byte1,
+			(	\+ ^^valid_close_code(Code) ->
+				domain_error(http_websocket_close_code, Code)
+			;	length(PayloadBytes, Length), Length =< 125 ->
+				close_status_message(Code, ReasonBytes, Message)
+			;	domain_error(http_websocket_frame, frame(final, close, PayloadBytes, _))
+			)
+		;	domain_error(http_websocket_frame, frame(final, close, PayloadBytes, _))
+		).
 
-	read_frame_message(end_of_file, _Stream, end_of_file) :-
+	read_frame_message(end_of_file, _Stream, _Limits, _Length, end_of_file) :-
 		!.
-	read_frame_message(Frame, Stream, Message) :-
-		http_websocket_frames::opcode(Frame, Opcode),
-		http_websocket_frames::final(Frame, Final),
-		http_websocket_frames::payload(Frame, PayloadBytes),
-		read_message_opcode(Opcode, Final, PayloadBytes, Frame, Stream, Message).
+	read_frame_message(Frame, Stream, Limits, Length, Message) :-
+		Frame = frame(Final, Opcode, PayloadBytes, _Properties),
+		(	Opcode == continuation ->
+			domain_error(http_websocket_message_sequence, Frame)
+		;	Final == final ->
+			decode_frame_payload(Opcode, PayloadBytes, Message)
+		;	read_continuation_payload(Stream, [PayloadBytes], Limits, Length, Bytes),
+			decode_frame_payload(Opcode, Bytes, Message)
+		).
 
-	read_message_opcode(continuation, _Final, _PayloadBytes, Frame, _Stream, _Message) :-
-		domain_error(http_websocket_message_sequence, Frame).
-	read_message_opcode(text, Final, PayloadBytes, _Frame, Stream, Message) :-
-		read_data_message(Final, text, PayloadBytes, Stream, Message).
-	read_message_opcode(binary, Final, PayloadBytes, _Frame, Stream, Message) :-
-		read_data_message(Final, binary, PayloadBytes, Stream, Message).
-	read_message_opcode(ping, _Final, PayloadBytes, _Frame, _Stream, message(ping, PayloadBytes)).
-	read_message_opcode(pong, _Final, PayloadBytes, _Frame, _Stream, message(pong, PayloadBytes)).
-	read_message_opcode(close, _Final, PayloadBytes, _Frame, _Stream, Message) :-
-		close_payload_message(PayloadBytes, Message).
-
-	read_data_message(final, Type, PayloadBytes, _Stream, Message) :-
-		decode_data_message(Type, PayloadBytes, Message).
-	read_data_message(more, Type, PayloadBytes0, Stream, Message) :-
-		read_continuation_payload(Stream, [PayloadBytes0], PayloadBytes),
-		decode_data_message(Type, PayloadBytes, Message).
-
-	read_continuation_payload(Stream, Chunks0, PayloadBytes) :-
-		http_websocket_frames::read_frame(Stream, Frame),
-		(	Frame == end_of_file ->
-			domain_error(http_websocket_message_sequence, end_of_file)
-		;	http_websocket_frames::opcode(Frame, continuation) ->
-			http_websocket_frames::payload(Frame, Chunk),
-			http_websocket_frames::final(Frame, Final),
+	read_continuation_payload(Stream, Chunks0, Limits, Length0, PayloadBytes) :-
+		read_message_frame(Stream, Limits, Length0, Frame, Length),
+		(	Frame = frame(Final, continuation, Chunk, _Properties) ->
+			(	Chunk == [] ->
+				Chunks1 = Chunks0
+			;	Chunks1 = [Chunk| Chunks0]
+			),
 			(	Final == final ->
-				reverse([Chunk| Chunks0], Chunks),
+				reverse(Chunks1, Chunks),
 				append_chunks(Chunks, PayloadBytes, [])
-			;	read_continuation_payload(Stream, [Chunk| Chunks0], PayloadBytes)
+			;	read_continuation_payload(Stream, Chunks1, Limits, Length, PayloadBytes)
 			)
 		;	domain_error(http_websocket_message_sequence, Frame)
 		).
+
+	read_message_frame(Stream, limits(MaxPayloadLength, none), Length0, Frame, Length) :-
+		!,
+		^^read_frame_data(Stream, MaxPayloadLength, none, Frame, FrameLength),
+		data_message_length(Frame, FrameLength, Length0, Length).
+	read_message_frame(Stream, limits(MaxPayloadLength, MaxMessageLength), Length0, Frame, Length) :-
+		Remaining is MaxMessageLength - Length0,
+		catch(
+			^^read_frame_data(Stream, MaxPayloadLength, Remaining, Frame, FrameLength),
+			error(domain_error(http_websocket_data_payload_length_limit, RejectedLength), _),
+			(	MessageLength is Length0 + RejectedLength,
+				domain_error(http_websocket_message_length_limit, MessageLength)
+			)
+		),
+		data_message_length(Frame, FrameLength, Length0, Length).
+
+	data_message_length(Frame, FrameLength, Length0, Length) :-
+		(	Frame = frame(_, Opcode, _, _),
+			(Opcode == text; Opcode == binary; Opcode == continuation) ->
+			Length is Length0 + FrameLength
+		;	Length = Length0
+		).
+
+	decode_frame_payload(text, Payload, Message) :-
+		!,
+		decode_data_message(text, Payload, Message).
+	decode_frame_payload(close, Payload, Message) :-
+		!,
+		close_payload_message(Payload, Message).
+	decode_frame_payload(Opcode, Payload, message(Opcode, Payload)).
 
 	append_chunks([], Bytes, Bytes).
 	append_chunks([Chunk| Chunks], Bytes0, Bytes) :-
@@ -267,113 +454,87 @@
 
 	close_payload_message([], message(close, empty)) :-
 		!.
-	close_payload_message([Byte0, Byte1], message(close, status(Code))) :-
-		!,
-		Code is (Byte0 << 8) \/ Byte1.
-	close_payload_message([Byte0, Byte1| ReasonBytes], message(close, status(Code, Reason))) :-
+	close_payload_message([Byte0, Byte1| ReasonBytes], Message) :-
 		Code is (Byte0 << 8) \/ Byte1,
+		close_status_message(Code, ReasonBytes, Message).
+
+	close_status_message(Code, [], Message) :-
+		!,
+		Message = message(close, status(Code)).
+	close_status_message(Code, ReasonBytes, message(close, status(Code, Reason))) :-
 		bytes_text(ReasonBytes, Reason).
 
-	normalize_message(Message0, Message, Opcode, PayloadBytes) :-
-		(	var(Message0) ->
-			instantiation_error
-		;	Message0 = message(Type, Payload0) ->
-			message_type_opcode(Type, Opcode),
-			normalize_message_payload(Type, Payload0, Payload, PayloadBytes),
-			Message = message(Type, Payload)
-		;	domain_error(http_websocket_message, Message0)
+	message_frame(Message, Payload, Frame, Length) :-
+		(	Message = message(Type, Payload0) ->
+			(	supported_message_type(Type) ->
+				message_payload_frame(Type, Payload0, Payload, Frame, Length)
+			;	Frame = invalid(http_websocket_message_type, Type)
+			)
+		;	Frame = invalid(http_websocket_message, Message)
 		).
 
-	message_type_opcode(text, text) :-
-		!.
-	message_type_opcode(binary, binary) :-
-		!.
-	message_type_opcode(ping, ping) :-
-		!.
-	message_type_opcode(pong, pong) :-
-		!.
-	message_type_opcode(close, close) :-
-		!.
-	message_type_opcode(Type, _Opcode) :-
-		domain_error(http_websocket_message_type, Type).
+	supported_message_type(Type) :-
+		memberchk(Type, [text, binary, ping, pong, close]).
 
-	normalize_message_payload(text, Text0, Text, PayloadBytes) :-
-		text_bytes(Text0, Text, PayloadBytes),
-		http_websocket_frames::frame(final, text, PayloadBytes, [], _Frame).
-	normalize_message_payload(binary, Payload, Payload, Payload) :-
-		http_websocket_frames::frame(final, binary, Payload, [], _Frame).
-	normalize_message_payload(ping, Payload, Payload, Payload) :-
-		http_websocket_frames::frame(final, ping, Payload, [], _Frame).
-	normalize_message_payload(pong, Payload, Payload, Payload) :-
-		http_websocket_frames::frame(final, pong, Payload, [], _Frame).
-	normalize_message_payload(close, Payload0, Payload, PayloadBytes) :-
-		(	normalize_close_payload(Payload0, Payload, PayloadBytes) ->
-			http_websocket_frames::frame(final, close, PayloadBytes, [], _Frame)
-		;	domain_error(http_websocket_close_payload, Payload0)
+	message_payload_frame(text, Text, Text, Frame, Length) :-
+		!,
+		(	text_bytes(Text, Bytes) ->
+			payload_frame(text, Bytes, Frame, Length)
+		;	Frame = invalid(http_websocket_message_text, Text)
+		).
+	message_payload_frame(close, Payload0, Payload, Frame, Length) :-
+		!,
+		close_message_frame(Payload0, Payload, Frame, Length).
+	message_payload_frame(Type, Payload, Payload, Frame, Length) :-
+		payload_frame(Type, Payload, Frame, Length).
+
+	close_message_frame(Payload, _NormalizedPayload, Frame, _Length) :-
+		(Payload = status(Code); Payload = status(Code, _)),
+		\+ ^^valid_close_code(Code),
+		!,
+		Frame = invalid(http_websocket_close_code, Code).
+	close_message_frame(empty, empty, Frame, Length) :-
+		!,
+		payload_frame(close, [], Frame, Length).
+	close_message_frame(status(Code), status(Code), Frame, Length) :-
+		!,
+		close_status_frame(Code, [], Frame, Length).
+	close_message_frame(status(Code, Reason), Payload, Frame, Length) :-
+		!,
+		(	text_bytes(Reason, ReasonBytes) ->
+			close_status_frame(Code, ReasonBytes, Frame, Length),
+			(	ReasonBytes == [] ->
+				Payload = status(Code)
+			;	Payload = status(Code, Reason)
+			)
+		;	Frame = invalid(http_websocket_message_text, Reason)
+		).
+	close_message_frame(Payload, _, invalid(http_websocket_close_payload, Payload), _Length).
+
+	close_status_frame(Code, ReasonBytes, Frame, Length) :-
+		Byte0 is Code >> 8,
+		Byte1 is Code /\ 0xFF,
+		payload_frame(close, [Byte0, Byte1| ReasonBytes], Frame, Length).
+
+	payload_frame(Type, Bytes, Frame, Length) :-
+		catch(
+			^^normalize_frame(frame(final, Type, Bytes, []), Frame, no, [], Length),
+			error(domain_error(Domain, Culprit), _),
+			Frame = invalid(Domain, Culprit)
 		).
 
-	normalize_close_payload(empty, empty, []).
-	normalize_close_payload(status(Code), status(Code), [Byte0, Byte1]) :-
-		close_code_bytes(Code, Byte0, Byte1).
-	normalize_close_payload(status(Code, Reason0), status(Code, Reason), [Byte0, Byte1| ReasonBytes]) :-
-		close_code_bytes(Code, Byte0, Byte1),
-		text_bytes(Reason0, Reason, ReasonBytes).
-
-	close_code_bytes(Code, Byte0, Byte1) :-
-		(	integer(Code) ->
-			Byte0 is (Code >> 8) /\ 0xFF,
-			Byte1 is Code /\ 0xFF
-		;	domain_error(http_websocket_close_code, Code)
-		).
-
-	text_bytes(Text0, Text, Bytes) :-
-		(	text_codes(_Representation_, Text0, Codes),
-		 	utf_8::codes_to_bytes(Codes, Bytes),
-			codes_text(_Representation_, Codes, Text) ->
-			true
-		;	domain_error(http_websocket_message_text, Text0)
-		).
+	text_bytes(Text, Bytes) :-
+		type::valid(_Representation_, Text),
+		string(_Representation_)::string_codes(Text, Codes),
+		utf_8::codes_to_bytes(Codes, Bytes).
 
 	bytes_text(Bytes, Text) :-
 		(	utf_8::bytes_to_codes(Bytes, Codes),
-			codes_text(_Representation_, Codes, Text) ->
+			string(_Representation_)::string_codes(Text0, Codes),
+			Text = Text0 ->
 			true
 		;	domain_error(http_websocket_message_text, Bytes)
 		).
-
-	text_codes(atom, Text, Codes) :-
-		(	atom(Text) ->
-			atom_codes(Text, Codes)
-		;	domain_error(http_websocket_message_text, Text)
-		).
-	text_codes(chars, Text, Codes) :-
-		(	Text = chars(Chars) ->
-			chars_to_codes(Chars, Codes)
-		;	domain_error(http_websocket_message_text, Text)
-		).
-	text_codes(codes, Text, Codes) :-
-		(	Text = codes(Codes) ->
-			true
-		;	domain_error(http_websocket_message_text, Text)
-		).
-
-	codes_text(atom, Codes, Text) :-
-		atom_codes(Text, Codes).
-	codes_text(chars, Codes, Text) :-
-		codes_to_chars(Codes, Chars),
-		Text = chars(Chars).
-	codes_text(codes, Codes, Text) :-
-		Text = codes(Codes).
-
-	chars_to_codes([], []).
-	chars_to_codes([Char| Chars], [Code| Codes]) :-
-		char_code(Char, Code),
-		chars_to_codes(Chars, Codes).
-
-	codes_to_chars([], []).
-	codes_to_chars([Code| Codes], [Char| Chars]) :-
-		char_code(Char, Code),
-		codes_to_chars(Codes, Chars).
 
 :- end_object.
 

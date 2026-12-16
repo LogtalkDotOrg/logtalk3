@@ -509,7 +509,7 @@
 <section id="http-websocket-representation">
 <h1><code class="docutils literal notranslate"><span class="pre">http_websocket(Representation)</span></code><a class="headerlink" href="#http-websocket-representation" title="Link to this heading"></a></h1>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">Representation</span></code> - Representation of text payloads and close reasons: atom, chars(Chars), or codes(Codes), selected using atom, chars, or codes respectively.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Representation</span></code> - Selects atoms (<code class="docutils literal notranslate"><span class="pre">atom</span></code>), lists of characters (<code class="docutils literal notranslate"><span class="pre">chars</span></code>), or lists of character codes (<code class="docutils literal notranslate"><span class="pre">codes</span></code>) for text payloads and close reasons.</p></li>
 </ul>
 <p>High-level WebSocket predicates for opening and closing connections, exchanging messages, and running common client and server session loops.</p>
 <div class="line-block">
@@ -534,22 +534,31 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="options_0.html#options-0"><span class="std std-ref">options</span></a></div>
 </div>
+<div class="line"><strong>Extends:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">protected</span></code> <a class="reference internal" href="http_websocket_client_service_2.html#http-websocket-client-service-2"><span class="std std-ref">http_websocket_client_service(default,Representation)</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">protected</span></code> <a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2"><span class="std std-ref">http_websocket_session(server,Representation)</span></a></div>
+</div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="base64_0.html#base64-0"><span class="std std-ref">base64</span></a></div>
 <div class="line"><a class="reference internal" href="http_client_0.html#http-client-0"><span class="std std-ref">http_client</span></a></div>
 <div class="line"><a class="reference internal" href="http_core_0.html#http-core-0"><span class="std std-ref">http_core</span></a></div>
-<div class="line"><a class="reference internal" href="http_websocket_client_service_2.html#http-websocket-client-service-2"><span class="std std-ref">http_websocket_client_service(HTTPTransport,Representation)</span></a></div>
-<div class="line"><a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1"><span class="std std-ref">http_websocket_messages(Representation)</span></a></div>
 <div class="line"><a class="reference internal" href="http_websocket_server_service_2.html#http-websocket-server-service-2"><span class="std std-ref">http_websocket_server_service(HTTPTransport,Representation)</span></a></div>
 <div class="line"><a class="reference internal" href="http_websocket_service_loop_options_0.html#http-websocket-service-loop-options-0"><span class="std std-ref">http_websocket_service_loop_options</span></a></div>
-<div class="line"><a class="reference internal" href="http_websocket_session_2.html#http-websocket-session-2"><span class="std std-ref">http_websocket_session(Role,Representation)</span></a></div>
 <div class="line"><a class="reference internal" href="http_websocket_session_read_options_0.html#http-websocket-session-read-options-0"><span class="std std-ref">http_websocket_session_read_options</span></a></div>
 <div class="line"><a class="reference internal" href="http_websocket_session_write_options_0.html#http-websocket-session-write-options-0"><span class="std std-ref">http_websocket_session_write_options</span></a></div>
 <div class="line"><a class="reference internal" href="json_0.html#json-0"><span class="std std-ref">json</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="term_io_0.html#term-io-0"><span class="std std-ref">term_io</span></a></div>
 <div class="line"><a class="reference internal" href="url_1.html#url-1"><span class="std std-ref">url(Representation)</span></a></div>
+</div>
+<div class="line"><strong>Aliases:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">http_websocket_client_service(default,A)</span></code> <code class="docutils literal notranslate"><span class="pre">read_prepared_message/6</span></code> as <code class="docutils literal notranslate"><span class="pre">client_read_prepared_message/6</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">http_websocket_client_service(default,A)</span></code> <code class="docutils literal notranslate"><span class="pre">write_prepared_message/5</span></code> as <code class="docutils literal notranslate"><span class="pre">client_write_prepared_message/5</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">http_websocket_session(server,A)</span></code> <code class="docutils literal notranslate"><span class="pre">read_prepared_message/6</span></code> as <code class="docutils literal notranslate"><span class="pre">server_read_prepared_message/6</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">http_websocket_session(server,A)</span></code> <code class="docutils literal notranslate"><span class="pre">write_prepared_message/5</span></code> as <code class="docutils literal notranslate"><span class="pre">server_write_prepared_message/5</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -645,7 +654,7 @@
 </section>
 <section id="open-3">
 <span id="http-websocket-1-open-3"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open/3</span></code></a><a class="headerlink" href="#open-3" title="Link to this heading"></a></h3>
-<p>Opens a client WebSocket connection to the given URL, returning an opaque handle. Client handshake options are forwarded to <code class="docutils literal notranslate"><span class="pre">http_client::open_websocket/4</span></code>. The direct API also accepts <code class="docutils literal notranslate"><span class="pre">auto_pong(on|off)</span></code> and <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes|none)</span></code> options.</p>
+<p>Opens a client WebSocket connection to the given URL, returning an opaque handle. Client handshake options are forwarded to <code class="docutils literal notranslate"><span class="pre">http_client::open_websocket/4</span></code>. The direct API also accepts <code class="docutils literal notranslate"><span class="pre">auto_pong(on|off)</span></code>, <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes|none)</span></code>, and <code class="docutils literal notranslate"><span class="pre">max_message_length(Bytes|none)</span></code> options.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -737,7 +746,7 @@
 </section>
 <section id="accept-4">
 <span id="http-websocket-1-accept-4"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">accept/4</span></code></a><a class="headerlink" href="#accept-4" title="Link to this heading"></a></h3>
-<p>Accepts one incoming WebSocket connection on the given listener and returns an opaque server-side handle. Server opening-handshake options are forwarded to <code class="docutils literal notranslate"><span class="pre">http_server_core::accept_websocket/3</span></code>. The direct API also accepts <code class="docutils literal notranslate"><span class="pre">auto_pong(on|off)</span></code> and <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes|none)</span></code> options.</p>
+<p>Accepts one incoming WebSocket connection on the given listener and returns an opaque server-side handle. Server opening-handshake options are forwarded to <code class="docutils literal notranslate"><span class="pre">http_server_core::accept_websocket/3</span></code>. The direct API also accepts <code class="docutils literal notranslate"><span class="pre">auto_pong(on|off)</span></code>, <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes|none)</span></code>, and <code class="docutils literal notranslate"><span class="pre">max_message_length(Bytes|none)</span></code> options.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -925,7 +934,7 @@
 </section>
 <section id="receive-3">
 <span id="http-websocket-1-receive-3"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">receive/3</span></code></a><a class="headerlink" href="#receive-3" title="Link to this heading"></a></h3>
-<p>Reads the next normalized WebSocket message using the opaque handle and the given read options. The direct API accepts per-call <code class="docutils literal notranslate"><span class="pre">auto_pong(on|off)</span></code> and <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes|none)</span></code> overrides.</p>
+<p>Reads the next normalized WebSocket message using the opaque handle and the given read options. The direct API accepts per-call <code class="docutils literal notranslate"><span class="pre">auto_pong(on|off)</span></code>, <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes|none)</span></code>, and <code class="docutils literal notranslate"><span class="pre">max_message_length(Bytes|none)</span></code> overrides.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1349,7 +1358,7 @@
 </section>
 <section id="open-session-4">
 <span id="http-websocket-1-open-session-4"></span><span id="index-20"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_session/4</span></code></a><a class="headerlink" href="#open-session-4" title="Link to this heading"></a></h3>
-<p>Convenience wrapper over <code class="docutils literal notranslate"><span class="pre">http_websocket_client_service::open/4</span></code> that keeps the user in the high-level <code class="docutils literal notranslate"><span class="pre">http_websocket</span></code> surface for callback-driven client sessions.</p>
+<p>Opens a callback-driven client session using the transport selected for the URL scheme and the default session options.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1383,7 +1392,7 @@
 </section>
 <section id="open-session-5">
 <span id="http-websocket-1-open-session-5"></span><span id="index-21"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_session/5</span></code></a><a class="headerlink" href="#open-session-5" title="Link to this heading"></a></h3>
-<p>Convenience wrapper over <code class="docutils literal notranslate"><span class="pre">http_websocket_client_service::open/5</span></code>.</p>
+<p>Opens a callback-driven client session using the given transport, handshake, initial message, and session options.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1563,7 +1572,7 @@
 <div class="line-block">
 <div class="line"><strong>Template:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">handle_state_(HandleId,Representation,Role,Transport,Connection,Response,ClientInfo,State,AutoPong,MaxPayloadLength)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">handle_state_(HandleId,Representation,Role,Transport,Connection,Response,ClientInfo,State,AutoPong,Limits)</span></code></div>
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">

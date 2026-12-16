@@ -21,8 +21,8 @@ Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.
 
 Use ``http_websocket(Representation)`` to select text payloads and close
 reasons for both direct and callback-driven sessions. Use ``atom`` for
-atoms, ``chars`` for ``chars(Chars)``, or ``codes`` for
-``codes(Codes)``. The plain ``http_websocket`` object selects ``atom``.
+atoms, ``chars`` for lists of characters, or ``codes`` for lists of
+character codes. The plain ``http_websocket`` object selects ``atom``.
 Use the same representation for all operations on an open handle. Peers
 can use different representations.
 
@@ -36,7 +36,7 @@ link in a web browser.
 Loading
 -------
 
-To load the full library, load the ``loader.lgt`` file:
+To load this library, load its ``loader.lgt`` file:
 
 ::
 
@@ -45,14 +45,18 @@ To load the full library, load the ``loader.lgt`` file:
 Testing
 -------
 
-To test this library, load the ``tester.lgt`` file:
+To test this library, load its ``tester.lgt`` file:
 
 ::
 
    | ?- logtalk_load(http_websocket(tester)).
 
-Current scope
--------------
+The test suite exercises both ``http_socket_transport`` and
+``http_process_transport`` by passing the selected transport through the
+``transport/1`` option.
+
+Scope
+-----
 
 The current implementation provides the following predicates:
 
@@ -61,9 +65,9 @@ The current implementation provides the following predicates:
   ``transport(default)`` derives it from the URL scheme.
 - ``accept/3-4`` for accepting one server-side WebSocket connection on
   an open listener and returning opaque handles. The listener must be
-  created by the selected transport. Use ``transport(Transport)`` when
-  accepting from a listener opened with a transport other than
-  ``http_socket_transport``.
+  created by the selected transport. Use the ``transport(Transport)``
+  option when accepting from a listener opened with a transport other
+  than ``http_socket_transport``.
 - ``send/2-3``, ``receive/2-3``, and ``close/1-2`` for direct message
   exchange using those handles.
 - ``property/2`` for inspecting handle properties such as the handshake
@@ -76,12 +80,8 @@ The current implementation provides the following predicates:
   and server sessions built on top of the ``http_websocket_service``
   layer.
 
-The test suite exercises both ``http_socket_transport`` and
-``http_process_transport`` by passing the selected transport through the
-``transport/1`` option.
-
-Current workflow
-----------------
+Usage
+-----
 
 For the common direct client case:
 
@@ -119,6 +119,14 @@ surface, use:
 
 \| ?- http_websocket::serve_once(Listener, Handler, Response, State,
 ClientInfo, [transport(http_socket_transport), protocol(chat)]).
+
+Pass the ``max_payload_length(Bytes)`` option to limit each inbound
+frame. Pass the ``max_message_length(Bytes)`` option to independently
+limit the total wire payload of each inbound text or binary message,
+including all fragments. Both limits are optional and accept
+non-negative integers. Direct handles can set the limits at open or
+accept time and override them in ``receive/3``. Use ``none`` to disable
+an inherited limit.
 
 Lower-level layers
 ------------------

@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:2,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-10-05,
+		date is 2026-12-15,
 		comment is 'Unit tests for the "http_websocket_session" library.'
 	]).
 
@@ -336,7 +336,115 @@
 		close(Output),
 		throw(Error).
 
+	test(http_websocket_session_message_length_across_control_at_limit, deterministic(Message == message(text, hi))) :-
+		read_message_after_ping(2, Message).
+
+	test(http_websocket_session_message_length_across_control_above_limit, error(domain_error(http_websocket_message_length_limit, 2))) :-
+		read_message_after_ping(1, _).
+
+	test(http_websocket_session_lower_limit_on_pending_state, error(domain_error(http_websocket_message_length_limit, 3))) :-
+		% The tighter limit rejects the pending data before a stream read.
+		State = session_state(fragment(binary, [[3], [1, 2]])),
+		http_websocket_server_session::read_message(unused_input, unused_output, State, _, _, [max_message_length(2)]).
+
+	test(http_websocket_session_public_write_checks_message, error(domain_error(http_websocket_message, prepared(message(binary, [256]), [256], 1)))) :-
+		http_websocket_server_session::write_message(unused_output, prepared(message(binary, [256]), [256], 1)).
+
+	test(http_websocket_session_apply_read_rejects_invalid_auto_pong, error(domain_error(http_websocket_session_read_option, auto_pong(invalid)))) :-
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), invalid, idle, end_of_file, _).
+
+	test(http_websocket_session_apply_read_rejects_variable_auto_pong, error(domain_error(http_websocket_session_read_option, auto_pong(_)))) :-
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), _, idle, message(ping, [256]), _).
+
+	test(http_websocket_session_apply_read_rejects_invalid_text_when_auto_pong_off, error(domain_error(http_websocket_message_text, 42))) :-
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), off, idle, message(text, 42), _).
+
+	test(http_websocket_session_apply_read_rejects_nonground_message, error(instantiation_error)) :-
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), off, idle, message(binary, [_]), _).
+
+	test(http_websocket_session_apply_read_rejects_variable_close_type, error(instantiation_error)) :-
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), off, idle, message(_, status(1000)), _).
+
+	test(http_websocket_session_apply_read_rejects_variable_ping_type, error(instantiation_error)) :-
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), on, idle, message(_, [65]), _).
+
+	test(http_websocket_session_apply_read_rejects_invalid_close_reply, error(domain_error(http_websocket_close_code, 1005))) :-
+		State = session_state(idle, close_sent(status(1000))),
+		http_websocket_session(server, atom) << apply_session_read(unused_output, State, off, idle, message(close, status(1005)), _).
+
+	test(http_websocket_session_apply_read_normalizes_close_reply, deterministic(State == session_state(idle, closed(status(1000), status(1001))))) :-
+		Pending = fragment(text, [[65]]),
+		State0 = session_state(Pending, close_sent(status(1000))),
+		http_websocket_session(server, atom) << apply_session_read(unused_output, State0, off, Pending, message(close, status(1001, '')), State).
+
+	test(http_websocket_session_apply_read_echoes_close_payload, deterministic) :-
+		Pending = fragment(text, [[65]]),
+		Payload = status(1000, [b, y, e]),
+		^^file_path('test_http_websocket_session_reply.tmp', File),
+		setup_call_cleanup(
+			open(File, write, Output, [type(binary)]),
+			http_websocket_session(server, chars) << apply_session_read(Output, session_state(Pending), off, Pending, message(close, Payload), State),
+			close(Output)
+		),
+		read_frames_file('test_http_websocket_session_reply.tmp', Frames),
+		^^assertion(Frames == [frame(final, close, [0x03, 0xE8, 0'b, 0'y, 0'e], [])]),
+		^^assertion(State == session_state(idle, closed(Payload, Payload))).
+
+	test(http_websocket_session_apply_read_replies_with_recorded_close_payload, deterministic) :-
+		RecordedPayload = status(1001, [o, k]),
+		IncomingPayload = status(1001, [b, y, e]),
+		State0 = session_state(idle, close_received(RecordedPayload)),
+		^^file_path('test_http_websocket_session_reply.tmp', File),
+		setup_call_cleanup(
+			open(File, write, Output, [type(binary)]),
+			http_websocket_session(server, chars) << apply_session_read(Output, State0, off, idle, message(close, IncomingPayload), State),
+			close(Output)
+		),
+		read_frames_file('test_http_websocket_session_reply.tmp', Frames),
+		^^assertion(Frames == [frame(final, close, [0x03, 0xE9, 0'o, 0'k], [])]),
+		^^assertion(State == session_state(idle, closed(RecordedPayload, RecordedPayload))).
+
+	test(http_websocket_session_apply_read_accepts_end_of_file, deterministic(State == session_state(idle))) :-
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), off, idle, end_of_file, State).
+
+	test(http_websocket_session_apply_read_rejects_non_byte_ping, error(domain_error(http_websocket_payload, [256]))) :-
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), on, idle, message(ping, [256]), _).
+
+	test(http_websocket_session_apply_read_rejects_oversized_ping, error(domain_error(http_websocket_frame, frame(final, pong, _, _)))) :-
+		length(Slots, 126),
+		findall(0, list::member(_, Slots), Bytes),
+		http_websocket_session(server, atom) << apply_session_read(unused_output, session_state(idle), on, idle, message(ping, Bytes), _).
+
 	% auxiliary predicates
+
+	read_message_after_ping(Limit, Message) :-
+		Key = [masking_key([1, 2, 3, 4])],
+		write_frames_file('test_http_websocket_session.tmp', [
+			frame(more, text, [0'h], Key),
+			frame(more, continuation, [], Key),
+			frame(final, ping, [1, 2, 3], Key),
+			frame(final, continuation, [0'i], Key)
+		]),
+		^^file_path('test_http_websocket_session.tmp', File),
+		^^file_path('test_http_websocket_session_reply.tmp', ReplyFile),
+		open(File, read, Input, [type(binary)]),
+		open(ReplyFile, write, Output, [type(binary)]),
+		Options = [max_payload_length(3), max_message_length(Limit)],
+		http_websocket_server_session::initial_state(State0),
+		catch(
+			(	http_websocket_server_session::read_message(Input, Output, State0, State1, message(ping, [1, 2, 3]), Options),
+				^^assertion(State1 == session_state(fragment(text, [[0'h]]))),
+				http_websocket_server_session::read_message(Input, Output, State1, _State, Message, Options)
+			),
+			Error,
+			true
+		),
+		close(Input),
+		close(Output),
+		(	var(Error) ->
+			true
+		;	throw(Error)
+		).
 
 	write_frames_file(Path, Frames) :-
 		^^file_path(Path, File),

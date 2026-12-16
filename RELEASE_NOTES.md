@@ -127,6 +127,15 @@ direct and callback-driven sessions, including registry-backed broadcasts.
 The `send_text/2` convenience accepts the selected payload representation.
 The existing convenience objects use atoms.
 
+* IMPROVED: WebSocket message, session, and service reads support an
+independent `max_message_length/1` option for the total payload of a text
+or binary message, including all fragments. Live reads reuse validated frame
+data and carry the byte count across interleaved control messages. Message
+reassembly skips empty continuation payloads. Outbound messages are validated
+and encoded once before writes or broadcasts. Frame writers stream validated
+payloads, and registry queues append entries without rewriting pending
+messages.
+
 * FIXED: The `http_core` library to use UTF-8 by default when percent-encoding
 and decoding URL-encoded form fields and when decoding the `query_pairs/1`
 property. When a form has no declared charset, each field name or value that
@@ -150,6 +159,18 @@ error.
 
 * FIXED: The `http_multipart` library to retain empty fields and zero-byte
 file uploads when extracting values from parsed multipart form data.
+
+* FIXED: WebSocket frame construction now rejects partial payload lists,
+and byte-list and stream readers consistently report invalid frame length
+encodings. The readers reject fragmented or oversized control frames and
+one-byte close frames from the base header. Message encoding rejects
+out-of-range close status codes before converting them to bytes, and both
+encoding and decoding report invalid or reserved codes. The protected session
+read helper rejects invalid automatic pong settings and validates externally
+supplied messages. Callback-driven sessions discard unfinished fragments on
+close. Registry broadcasts synchronize recipient selection with queueing.
+Session errors leave the registry-backed listener running, and completed
+workers no longer leave unused notifications in its queue.
 
 * FIXED: The default WebSocket client and server service objects to expose
 their documented session-opening and serving predicates.

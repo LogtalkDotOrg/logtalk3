@@ -14,7 +14,7 @@ Server-side convenience for callback-driven WebSocket sessions, including regist
 |    ``logtalk_load(http_websocket_service(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
+| **Version:** 1:2:0
 | **Date:** 2026-12-15
 
 | **Compilation flags:**
@@ -23,15 +23,18 @@ Server-side convenience for callback-driven WebSocket sessions, including regist
 
 | **Extends:**
 |    ``public`` :ref:`http_websocket_service(HTTPTransport,server,Representation) <http_websocket_service/3>`
+| **Provides:**
+|    :ref:`logtalk::message_tokens//2 <logtalk/0::message_tokens//2>`
 | **Uses:**
 |    :ref:`http_websocket_service_registry(Representation) <http_websocket_service_registry/1>`
+|    :ref:`logtalk <logtalk/0>`
 |    :ref:`user <user/0>`
 
 | **Remarks:**
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`http_websocket_session/2::initial_state/1`  :ref:`http_websocket_messages/1::is_message/1`  :ref:`http_websocket_session/2::is_state/1`  :ref:`http_websocket_messages/1::message/3`  :ref:`http_websocket_messages/1::payload/2`  :ref:`http_websocket_messages/1::read_message/2`  :ref:`http_websocket_session/2::read_message/4`  :ref:`http_websocket_session/2::read_message/5`  :ref:`http_websocket_session/2::read_message/6`  :ref:`http_websocket_service/3::run_session/3`  :ref:`http_websocket_service/3::run_session/4`  :ref:`http_websocket_messages/1::type/2`  :ref:`http_websocket_session/2::write_message/2`  :ref:`http_websocket_session/2::write_message/3`  :ref:`http_websocket_session/2::write_message/4`  :ref:`http_websocket_session/2::write_message/5`  
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_websocket_session/2::initial_state/1`  :ref:`http_websocket_messages/1::is_message/1`  :ref:`http_websocket_session/2::is_state/1`  :ref:`http_websocket_messages/1::message/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_websocket_messages/1::payload/2`  :ref:`http_websocket_messages/1::read_message/2`  :ref:`http_websocket_messages/1::read_message/3`  :ref:`http_websocket_session/2::read_message/4`  :ref:`http_websocket_session/2::read_message/5`  :ref:`http_websocket_session/2::read_message/6`  :ref:`http_websocket_service/3::run_session/3`  :ref:`http_websocket_service/3::run_session/4`  :ref:`http_websocket_messages/1::type/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  :ref:`http_websocket_session/2::write_message/2`  :ref:`http_websocket_session/2::write_message/3`  :ref:`http_websocket_session/2::write_message/4`  :ref:`http_websocket_session/2::write_message/5`  
 
 .. contents::
    :local:
@@ -130,6 +133,7 @@ Accepts one incoming socket connection on the given listener created by the sele
     - Option ``keepalive_interval(Seconds)``: Schedules empty ping messages when the peer stays silent for the given positive number of seconds. This option requires backend thread support.
     - Option ``idle_timeout(Seconds)``: Closes the session with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation after the given positive number of seconds without an inbound message. This option requires backend thread support.
     - Option ``max_payload_length(Bytes)``: Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.
+    - Option ``max_message_length(Bytes)``: Limits the total wire payload of each text or binary message, including all fragments. Oversized messages are treated as ``1009`` close errors.
 
 
 ------------
@@ -167,14 +171,11 @@ Accepts WebSocket opening handshakes on the given listener created by the select
 |        ``instantiation_error``
 |    ``SessionHandler`` is not a valid WebSocket service handler:
 |        ``domain_error(http_websocket_service_handler,SessionHandler)``
-|    The delegated session loop raises a WebSocket session error:
-|        ``domain_error(http_websocket_session_sequence,Frame)``
-|    ``SessionHandler`` returns an invalid registry action:
-|        ``domain_error(http_websocket_service_handler_action,Action)``
 
 | **Remarks:**
 
     - Thread support: This helper requires backend thread support so that multiple sessions can stay active concurrently.
+    - Session errors: Errors in a session are reported as warnings and close that connection. The listener continues accepting connections.
     - Handler actions: Plain normalized messages are written back to the originating session. ``broadcast(Message)`` queues ``Message`` for all registered sessions and ``broadcast_others(Message)`` queues it for all registered sessions except the originating one.
 
 
@@ -221,10 +222,6 @@ Accepts WebSocket opening handshakes on the given listener created by the select
 |        ``instantiation_error``
 |    ``SessionHandler`` is not a valid WebSocket service handler:
 |        ``domain_error(http_websocket_service_handler,SessionHandler)``
-|    The delegated session loop raises a WebSocket session error:
-|        ``domain_error(http_websocket_session_sequence,Frame)``
-|    ``SessionHandler`` returns an invalid registry action:
-|        ``domain_error(http_websocket_service_handler_action,Action)``
 
 | **Remarks:**
 
@@ -232,6 +229,8 @@ Accepts WebSocket opening handshakes on the given listener created by the select
     - Option ``keepalive_interval(Seconds)``: Schedules empty ping messages when a peer stays silent for the given positive number of seconds.
     - Option ``idle_timeout(Seconds)``: Closes a session with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation after the given positive number of seconds without an inbound message.
     - Option ``max_payload_length(Bytes)``: Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in each session loop. Use a non-negative integer.
+    - Option ``max_message_length(Bytes)``: Limits the total wire payload of each text or binary message, including all fragments. Oversized messages are treated as ``1009`` close errors.
+    - Session errors: Errors in a session are reported as warnings and close that connection. The listener continues accepting connections.
 
 
 ------------

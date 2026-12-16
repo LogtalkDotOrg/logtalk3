@@ -40,7 +40,7 @@ To test this library, load the ``tester.lgt`` file:
 Current scope
 -------------
 
-The current implementation provides:
+The current implementation provides the following predicates:
 
 - ``message/3`` for constructing validated normalized WebSocket message
   terms.
@@ -80,19 +80,23 @@ Where:
   - ``status(Code, Reason)``
 
 The parameterized object ``http_websocket_messages(Representation)``
-accepts ``atom``, ``chars``, or ``codes``. The plain
-``http_websocket_messages`` object uses atoms.
+uses ``atom`` for atoms, ``chars`` for lists of characters, or ``codes``
+for lists of character codes in text payloads and close reasons. The
+plain ``http_websocket_messages`` object uses atoms.
 
-Current workflow
-----------------
+Workflow
+--------
 
-- Complete the opening handshake with ``http_client::open_websocket/4``
-  or ``http_socket_transport::serve_websocket_once/5``.
-- Obtain the upgraded binary streams with
-  ``http_socket_transport::connection_streams/3``.
-- Use ``read_message/2`` and ``write_message/2`` when you want
-  UTF-8-aware text messages and continuation reassembly instead of raw
-  frame access.
+- Complete the opening handshake using either
+  ``http_client::open_websocket/4`` or
+  ``http_socket_transport::serve_websocket_once/5`` predicate.
+- Obtain the upgraded binary streams with the
+  ``http_socket_transport::connection_streams/3`` predicate.
+- Use the ``read_message/2`` and ``write_message/2`` predicates when you
+  want UTF-8-aware text messages and continuation reassembly instead of
+  raw frame access.
+- Use the
+  read_message/3\ ``predicate with the``\ max_payload_length(Bytes)\ ``option to limit each frame and the``\ max_message_length(Bytes)\ ``option to limit the total wire payload of each text or binary message. Both options accept non-negative integers or``\ none\ ``and default to``\ none\`.
 - Use the higher-level ``http_websocket_session`` library when
   fragmented data reads must coexist with interleaved control messages
   or when writes should apply client or server masking policy
@@ -100,8 +104,8 @@ Current workflow
 - Use the lower-level ``http_websocket`` predicates directly when you
   need raw frame properties such as masking keys or reserved bits.
 
-Current limitations
--------------------
+Limitations
+-----------
 
 - Outgoing messages are generated as a single final frame. This layer
   does not provide outgoing fragmentation policies.

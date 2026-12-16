@@ -547,7 +547,9 @@ session state, including close-handshake transitions.</p></li>
 <code class="docutils literal notranslate"><span class="pre">http_websocket_session(Role,</span> <span class="pre">Representation)</span></code> accepts:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Role</span></code> equal to <code class="docutils literal notranslate"><span class="pre">client</span></code> or <code class="docutils literal notranslate"><span class="pre">server</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">Representation</span></code> equal to <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Representation</span></code> equal to <code class="docutils literal notranslate"><span class="pre">atom</span></code> for atoms, <code class="docutils literal notranslate"><span class="pre">chars</span></code> for lists of
+characters, or <code class="docutils literal notranslate"><span class="pre">codes</span></code> for lists of character codes in text payloads
+and close reasons.</p></li>
 </ul>
 <p>The library also provides two convenience objects using atom text:</p>
 <ul class="simple">
@@ -587,12 +589,17 @@ close message has yet been sent.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">auto_pong(on)</span></code> or <code class="docutils literal notranslate"><span class="pre">auto_pong(off)</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_message_length(Bytes)</span></code></p></li>
 </ul>
 <p>When <code class="docutils literal notranslate"><span class="pre">auto_pong(on)</span></code> is used, incoming ping messages are still
 returned to the caller but a matching pong message is written
 automatically on the output stream. When <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes)</span></code>
 is used, inbound frames whose declared payload length is greater than
-<code class="docutils literal notranslate"><span class="pre">Bytes</span></code> are rejected before allocating payload storage.</p>
+<code class="docutils literal notranslate"><span class="pre">Bytes</span></code> are rejected before allocating payload storage. The
+independent <code class="docutils literal notranslate"><span class="pre">max_message_length(Bytes)</span></code> option limits the total wire
+payload of each text or binary message across all its frames, including
+when control frames arrive between fragments. Control messages use only
+the frame limit. Both limits default to <code class="docutils literal notranslate"><span class="pre">none</span></code>.</p>
 </section>
 <section id="outgoing-fragmentation">
 <h2>Outgoing fragmentation<a class="headerlink" href="#outgoing-fragmentation" title="Link to this heading"></a></h2>

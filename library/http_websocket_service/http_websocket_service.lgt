@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-08-12,
+		date is 2026-12-15,
 		comment is 'Auxiliary object defining the supported session-loop options and default values for callback-driven WebSocket services.'
 	]).
 
@@ -50,17 +50,23 @@
 		;	number(Timeout),
 			Timeout > 0
 		).
-	valid_option(max_payload_length(MaxPayloadLength)) :-
-		(	MaxPayloadLength == none ->
+	valid_option(max_payload_length(Length)) :-
+		valid_length_limit(Length).
+	valid_option(max_message_length(Length)) :-
+		valid_length_limit(Length).
+
+	valid_length_limit(Length) :-
+		(	Length == none ->
 			true
-		;	integer(MaxPayloadLength),
-			MaxPayloadLength >= 0
+		;	integer(Length),
+			Length >= 0
 		).
 
 	default_option(auto_pong(off)).
 	default_option(keepalive_interval(none)).
 	default_option(idle_timeout(none)).
 	default_option(max_payload_length(none)).
+	default_option(max_message_length(none)).
 
 	merged_options(UserOptions, MergedOptions) :-
 		^^merge_options(UserOptions, MergedOptions).
@@ -69,7 +75,7 @@
 
 
 :- object(http_websocket_service(_HTTPTransport_, _Role_, _Representation_),
-	extends(http_websocket_session(_Role_, _Representation_))).
+	extends((http_websocket_session(_Role_, _Representation_), private::http_websocket_service_registry(_Representation_)))).
 
 	:- info([
 		version is 1:2:0,
@@ -127,8 +133,8 @@
 			'``Connection`` is not a valid upgraded WebSocket connection handle' - domain_error(http_socket_transport_connection, 'Connection'),
 			'``Handler`` is a variable' - instantiation_error,
 			'``Handler`` is not a valid WebSocket service handler' - domain_error(http_websocket_service_handler, 'Handler'),
-			'``Options`` is a variable or a partial list' - instantiation_error,
-			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'``Options`` contains an invalid WebSocket service loop option' - domain_error(http_websocket_service_option, 'Option'),
@@ -148,7 +154,8 @@
 			'Option ``auto_pong(off)``' - 'Disables automatic pong replies. This is the default.',
 			'Option ``keepalive_interval(Seconds)``' - 'When no inbound message is received for the given positive number of seconds, writes an empty ping message and continues the loop. This option requires backend thread support.',
 			'Option ``idle_timeout(Seconds)``' - 'When no inbound message is received for the given positive number of seconds, writes a close message with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation. Waits up to one additional idle-timeout interval for the peer to complete the close handshake before stopping. This option requires backend thread support.',
-			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.'
+			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.',
+			'Option ``max_message_length(Bytes)``' - 'Limits the total wire payload of each text or binary message, including all fragments. Oversized messages are treated as ``1009`` close errors.'
 		]
 	]).
 
@@ -165,8 +172,8 @@
 			'The handler in ``HandlerDescriptor`` is not a valid WebSocket service handler' - domain_error(http_websocket_service_handler, 'Handler'),
 			'``State`` is a variable' - instantiation_error,
 			'``State`` is not a valid WebSocket session state' - domain_error(http_websocket_session_state, 'State'),
-			'``Options`` is a variable or a partial list' - instantiation_error,
-			'``Options`` is neither a variable nor a list' - type_error(list, 'Options'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'``Options`` contains an invalid WebSocket service loop option' - domain_error(http_websocket_service_option, 'Option'),
@@ -185,6 +192,31 @@
 			'The registry in ``HandlerDescriptor`` is not an open WebSocket service registry handle' - domain_error(http_websocket_service_registry, 'Registry'),
 			'The session in ``HandlerDescriptor`` is not a valid WebSocket service registry session handle' - domain_error(http_websocket_service_registry_session, 'Session'),
 			'The session in ``HandlerDescriptor`` is not registered in the registry' - existence_error(http_websocket_service_registry_session, websocket_session('RegistryId', 'SessionId'))
+		]
+	]).
+
+	:- protected(validate_session_handler/1).
+	:- mode(validate_session_handler(+object_identifier), one_or_error).
+	:- info(validate_session_handler/1, [
+		comment is 'Checks that the session handler conforms to the WebSocket service handler protocol.',
+		argnames is ['Handler'],
+		exceptions is [
+			'``Handler`` is a variable' - instantiation_error,
+			'``Handler`` is neither a variable nor an object identifier' - type_error(object_identifier, 'Handler'),
+			'``Handler`` does not conform to the WebSocket service handler protocol' - domain_error(http_websocket_service_handler, 'Handler')
+		]
+	]).
+
+	:- protected(check_loop_options/1).
+	:- mode(check_loop_options(+list), one_or_error).
+	:- info(check_loop_options/1, [
+		comment is 'Checks the options for a callback-driven WebSocket session.',
+		argnames is ['Options'],
+		exceptions is [
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid WebSocket service loop option' - domain_error(http_websocket_service_option, 'Option')
 		]
 	]).
 
@@ -228,21 +260,23 @@
 		^^validate_role,
 		^^validate_text_representation,
 		validate_handler_descriptor(HandlerDescriptor, HandlerMode, PollInterval),
-		parse_loop_options(Options, AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength),
-		validate_initial_loop_state(State0),
-		Context = loop_context(HandlerMode, AutoPong, KeepaliveInterval, IdleTimeout, PollInterval, MaxPayloadLength),
+		parse_loop_options(Options, AutoPong, KeepaliveInterval, IdleTimeout, Limits),
+		prepare_initial_loop_state(State0, Prepared0),
+		Context = loop_context(HandlerMode, AutoPong, KeepaliveInterval, IdleTimeout, PollInterval, Limits),
 		ensure_timed_session_support(Context),
 		initial_loop_timers(Context, Timers0),
 		setup_call_cleanup(
 			connection_streams(Connection, Input, Output),
-			run_session_loop(Input, Output, Context, Timers0, State0, none, Reader, State),
+			(	run_session_loop(Input, Output, Context, Timers0, Prepared0, none, Reader, Prepared),
+				^^public_session_state(Prepared, State)
+			),
 			cancel_session_reader(Reader)
 		).
 
-	validate_initial_loop_state(State0) :-
+	prepare_initial_loop_state(State0, Prepared) :-
 		(	var(State0) ->
 			instantiation_error
-		;	^^is_state(State0) ->
+		;	catch(^^prepare_session_state(State0, Prepared), _, fail) ->
 			true
 		;	domain_error(http_websocket_session_state, State0)
 		).
@@ -267,13 +301,15 @@
 
 	registry_poll_interval(0.05).
 
-	parse_loop_options(Options, AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength) :-
+	parse_loop_options(Options, AutoPong, KeepaliveInterval, IdleTimeout, Limits) :-
 		check_loop_options(Options),
 		http_websocket_service_loop_options::merged_options(Options, MergedOptions),
 		http_websocket_service_loop_options::option(auto_pong(AutoPong), MergedOptions),
 		http_websocket_service_loop_options::option(keepalive_interval(KeepaliveInterval), MergedOptions),
 		http_websocket_service_loop_options::option(idle_timeout(IdleTimeout), MergedOptions),
-		http_websocket_service_loop_options::option(max_payload_length(MaxPayloadLength), MergedOptions).
+		http_websocket_service_loop_options::option(max_payload_length(MaxPayloadLength), MergedOptions),
+		http_websocket_service_loop_options::option(max_message_length(MaxMessageLength), MergedOptions),
+		Limits = limits(MaxPayloadLength, MaxMessageLength).
 
 	check_loop_options(Options) :-
 		catch(
@@ -318,7 +354,7 @@
 	context_keepalive_interval(loop_context(_, _, KeepaliveInterval, _, _, _), KeepaliveInterval).
 	context_idle_timeout(loop_context(_, _, _, IdleTimeout, _, _), IdleTimeout).
 	context_poll_interval(loop_context(_, _, _, _, PollInterval, _), PollInterval).
-	context_max_payload_length(loop_context(_, _, _, _, _, MaxPayloadLength), MaxPayloadLength).
+	context_read_limits(loop_context(_, _, _, _, _, Limits), Limits).
 
 	% main session loop; timers hold absolute wall-clock deadlines (or the
 	% atom none) so that scheduling jitter and slow reads cannot skew the
@@ -346,11 +382,11 @@
 
 	continue_after_session_event(read(Pending, end_of_file), _Input, Output, Context, State0, _Timers0, Reader, Reader, State1) :-
 		context_auto_pong(Context, AutoPong),
-		^^apply_session_read(Output, State0, AutoPong, Pending, end_of_file, State1),
+		^^apply_prepared_session_read(Output, State0, AutoPong, Pending, end_of_file, State1),
 		!.
 	continue_after_session_event(read(Pending, Message), Input, Output, Context, State0, _Timers0, _Reader0, Reader, State) :-
 		context_auto_pong(Context, AutoPong),
-		^^apply_session_read(Output, State0, AutoPong, Pending, Message, State1),
+		^^apply_prepared_session_read(Output, State0, AutoPong, Pending, Message, State1),
 		reset_loop_timers(Context, State1, Timers1),
 		(	^^close_handshake_completed(State1) ->
 			Reader = none,
@@ -370,7 +406,7 @@
 		handle_session_timeout(Output, Context, State0, Timers0, State1, Timers1, Outcome),
 		continue_after_timeout(Outcome, Input, Output, Context, State1, Timers1, Reader0, Reader, State).
 	continue_after_session_event(error(Error), _Input, Output, _Context, State0, _Timers0, Reader, Reader, _State) :-
-		^^best_effort_protocol_error_close(Output, State0, Error),
+		^^best_effort_prepared_error_close(Output, State0, Error),
 		throw(Error).
 	continue_after_session_event(fail, _Input, _Output, _Context, _State0, _Timers0, Reader, Reader, _State) :-
 		fail.
@@ -497,7 +533,7 @@
 		context_keepalive_interval(Context, KeepaliveInterval),
 		(	Close == open,
 			KeepaliveInterval \== none ->
-			^^write_message(Output, State0, State1, message(ping, [])),
+			^^write_prepared_message(Output, State0, State1, prepared(message(ping, []), [], 0), none),
 			^^current_close_state(State1, Close1),
 			reset_keepalive_deadline(Close1, KeepaliveInterval, Now, KeepaliveDeadline),
 			preserve_idle_deadline(Close1, IdleDeadline, IdleDeadline1),
@@ -513,7 +549,8 @@
 
 	handle_idle_timeout_state(open, Output, Context, Now, State0, State, timers(none, IdleDeadline), Outcome) :-
 		^^atom_text(idle_timeout, Reason),
-		^^write_message(Output, State0, State1, message(close, status(1001, Reason))),
+		^^prepare_message(message(close, status(1001, Reason)), Prepared),
+		^^write_prepared_message(Output, State0, State1, Prepared, none),
 		State = State1,
 		(	^^close_handshake_completed(State1) ->
 			IdleDeadline = none,
@@ -532,8 +569,8 @@
 
 	read_session_event(Input, State0, Context, blocking, _Reader0, Event, none) :-
 		!,
-		context_max_payload_length(Context, MaxPayloadLength),
-		catch(reader_read(Input, State0, MaxPayloadLength, Pending, Message), Error, Event = error(Error)),
+		context_read_limits(Context, Limits),
+		catch(reader_read(Input, State0, Limits, Pending, Message), Error, Event = error(Error)),
 		(	var(Event) ->
 			Event = read(Pending, Message)
 		;	true
@@ -577,8 +614,8 @@
 
 		ensure_session_reader(Input, State0, Context, none, reader(Goal, Tag)) :-
 			!,
-			context_max_payload_length(Context, MaxPayloadLength),
-			Goal = reader_read(Input, State0, MaxPayloadLength, _Pending, _Message),
+			context_read_limits(Context, Limits),
+			Goal = reader_read(Input, State0, Limits, _Pending, _Message),
 			threaded_once(Goal, Tag).
 		ensure_session_reader(_Input, _State0, _Context, Reader, Reader).
 
@@ -623,7 +660,7 @@
 
 	:- endif.
 
-	reader_goal_event(reader_read(_Input, _State0, _MaxPayloadLength, Pending, Message), read(Pending, Message)).
+	reader_goal_event(reader_read(_Input, _State0, _Limits, Pending, Message), read(Pending, Message)).
 
 	cancel_session_reader(Reader) :-
 		var(Reader),
@@ -638,14 +675,14 @@
 
 	:- if(current_logtalk_flag(prolog_dialect, xvm)).
 
-		reader_read(Input, State0, MaxPayloadLength, Pending, Message) :-
+		reader_read(Input, State0, Limits, Pending, Message) :-
 			adopt_stream(Input),
-			^^read_session_message(Input, State0, MaxPayloadLength, Pending, Message).
+			^^read_prepared_session_message(Input, State0, Limits, Pending, Message).
 
 	:- else.
 
-		reader_read(Input, State0, MaxPayloadLength, Pending, Message) :-
-			^^read_session_message(Input, State0, MaxPayloadLength, Pending, Message).
+		reader_read(Input, State0, Limits, Pending, Message) :-
+			^^read_prepared_session_message(Input, State0, Limits, Pending, Message).
 
 	:- endif.
 
@@ -661,7 +698,7 @@
 
 	flush_pending_handler_messages(replies(_Handler), _Output, State, State).
 	flush_pending_handler_messages(registry(Registry, Session, _Handler), Output, State0, State) :-
-		http_websocket_service_registry(_Representation_)::take_pending(Registry, Session, Messages),
+		^^take_prepared(Registry, Session, Messages),
 		write_reply_messages(Output, State0, Messages, State).
 
 	% handler actions
@@ -680,18 +717,17 @@
 		(	var(Replies0) ->
 			instantiation_error
 		;	proper_list(Replies0) ->
-			validate_handler_reply_list(Replies0),
-			Replies = Replies0
+			prepare_handler_replies(Replies0, Replies)
 		;	type_error(list, Replies0)
 		).
 
-	validate_handler_reply_list([]).
-	validate_handler_reply_list([Reply| Replies]) :-
-		validate_handler_reply(Reply),
-		validate_handler_reply_list(Replies).
+	prepare_handler_replies([], []).
+	prepare_handler_replies([Reply| Replies0], [Prepared| Replies]) :-
+		prepare_handler_reply(Reply, Prepared),
+		prepare_handler_replies(Replies0, Replies).
 
-	validate_handler_reply(Reply) :-
-		(	catch(^^encode_message(Reply, _Message, _Opcode, _PayloadBytes), _, fail) ->
+	prepare_handler_reply(Reply, Prepared) :-
+		(	catch(^^prepare_message(Reply, Prepared), _, fail) ->
 			true
 		;	domain_error(http_websocket_service_handler_reply, Reply)
 		).
@@ -715,17 +751,17 @@
 		),
 		validate_registry_handler_action_list(Actions0, Replies0, Actions0b).
 
-	validate_registry_handler_action(reply(Message), Message, reply) :-
+	validate_registry_handler_action(reply(Message), Prepared, reply) :-
 		!,
-		validate_handler_reply(Message).
-	validate_registry_handler_action(broadcast(Message), broadcast(Message), action) :-
+		prepare_handler_reply(Message, Prepared).
+	validate_registry_handler_action(broadcast(Message), broadcast(queued(Message, Prepared)), action) :-
 		!,
-		validate_handler_reply(Message).
-	validate_registry_handler_action(broadcast_others(Message), broadcast_others(Message), action) :-
+		prepare_handler_reply(Message, Prepared).
+	validate_registry_handler_action(broadcast_others(Message), broadcast_others(queued(Message, Prepared)), action) :-
 		!,
-		validate_handler_reply(Message).
-	validate_registry_handler_action(Action, Action, reply) :-
-		validate_handler_reply(Action),
+		prepare_handler_reply(Message, Prepared).
+	validate_registry_handler_action(Action, Prepared, reply) :-
+		prepare_handler_reply(Action, Prepared),
 		!.
 	validate_registry_handler_action(Action, _Normalized, _Kind) :-
 		domain_error(http_websocket_service_handler_action, Action).
@@ -738,15 +774,15 @@
 		apply_registry_action(Action, Registry, Session),
 		apply_registry_actions(registry(Registry, Session, Handler), Actions).
 
-	apply_registry_action(broadcast(Message), Registry, _Session) :-
-		http_websocket_service_registry(_Representation_)::broadcast(Registry, Message).
-	apply_registry_action(broadcast_others(Message), Registry, Session) :-
-		http_websocket_service_registry(_Representation_)::broadcast_except(Registry, Session, Message).
+	apply_registry_action(broadcast(Entry), Registry, _Session) :-
+		^^broadcast_prepared(Registry, all, Entry).
+	apply_registry_action(broadcast_others(Entry), Registry, Session) :-
+		^^broadcast_prepared(Registry, except(Session), Entry).
 
 	write_reply_messages(_Output, State, [], State) :-
 		!.
 	write_reply_messages(Output, State0, [Reply| Replies], State) :-
-		^^write_message(Output, State0, State1, Reply),
+		^^write_prepared_message(Output, State0, State1, Reply, none),
 		write_reply_messages(Output, State1, Replies, State).
 
 :- end_object.

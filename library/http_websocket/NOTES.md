@@ -25,21 +25,21 @@ This library provides high-level WebSocket predicates for opening and
 closing connections, for exchanging messages, and for running common client
 and server session loops.
 
-By default, client predicates select a transport from the WebSocket URL scheme:
-`ws://` uses `http_socket_transport` and `wss://` uses
-`http_process_transport`. Server predicates that accept an already open listener
-default to `http_socket_transport`. Applications can select a transport
-explicitly with the `transport/1` option when they need lower-level control or a
-custom `http_transport_protocol` implementation.
+By default, client predicates select a transport from the WebSocket URL
+scheme: `ws://` uses `http_socket_transport` and `wss://` uses
+`http_process_transport`. Server predicates that accept an already open
+listener default to `http_socket_transport`. Applications can select a
+transport explicitly with the `transport/1` option when they need lower-level
+control or a custom `http_transport_protocol` implementation.
 
 This library can be used with backend Prolog systems that support unbound
 integer arithmetic and the `sockets` library: ECLiPSe, SICStus Prolog, Shumway
 Prolog, SWI-Prolog, Trealla Prolog, and XVM.
 
 
-Use `http_websocket(Representation)` to select text payloads and close
-reasons for both direct and callback-driven sessions. Use `atom` for atoms,
-`chars` for `chars(Chars)`, or `codes` for `codes(Codes)`. The plain
+Use `http_websocket(Representation)` to select text payloads and close reasons
+for both direct and callback-driven sessions. Use `atom` for atoms, `chars`
+for lists of characters, or `codes` for lists of character codes. The plain
 `http_websocket` object selects `atom`. Use the same representation for all
 operations on an open handle. Peers can use different representations.
 
@@ -54,7 +54,7 @@ link in a web browser.
 Loading
 -------
 
-To load the full library, load the `loader.lgt` file:
+To load this library, load its `loader.lgt` file:
 
 	| ?- logtalk_load(http_websocket(loader)).
 
@@ -62,13 +62,17 @@ To load the full library, load the `loader.lgt` file:
 Testing
 -------
 
-To test this library, load the `tester.lgt` file:
+To test this library, load its `tester.lgt` file:
 
 	| ?- logtalk_load(http_websocket(tester)).
 
+The test suite exercises both `http_socket_transport` and
+`http_process_transport` by passing the selected transport through the
+`transport/1` option.
 
-Current scope
--------------
+
+Scope
+-----
 
 The current implementation provides the following predicates:
 
@@ -77,12 +81,11 @@ The current implementation provides the following predicates:
   `transport(default)` derives it from the URL scheme.
 - `accept/3-4` for accepting one server-side WebSocket
   connection on an open listener and returning opaque handles. The listener
-  must be created by the selected transport. Use `transport(Transport)` when
-  accepting from a listener opened with a transport other than
+  must be created by the selected transport. Use the `transport(Transport)`
+  option when accepting from a listener opened with a transport other than
   `http_socket_transport`.
-- `send/2-3`, `receive/2-3`, and
-  `close/1-2` for direct message exchange using those
-  handles.
+- `send/2-3`, `receive/2-3`, and `close/1-2` for direct message exchange
+  using those handles.
 - `property/2` for inspecting handle properties such as the
   handshake response, selected subprotocol, or underlying upgraded
   connection.
@@ -93,13 +96,9 @@ The current implementation provides the following predicates:
   for callback-driven client and server sessions built on top of the
   `http_websocket_service` layer.
 
-The test suite exercises both `http_socket_transport` and
-`http_process_transport` by passing the selected transport through the
-`transport/1` option.
 
-
-Current workflow
-----------------
+Usage
+-----
 
 For the common direct client case:
 
@@ -111,17 +110,17 @@ For the common direct client case:
 For the common direct server case:
 
   | ?- http_socket_transport::open_listener('127.0.0.1', 8080, Listener, []),
-    http_websocket::accept(Listener, WebSocket, ClientInfo, [transport(http_socket_transport), protocol(chat)]),
+       http_websocket::accept(Listener, WebSocket, ClientInfo, [transport(http_socket_transport), protocol(chat)]),
        http_websocket::receive(WebSocket, Message),
        http_websocket::send(WebSocket, Message).
 
-  To use the process-backed transport instead, pair the matching listener and
-  `transport/1` option:
+To use the process-backed transport instead, pair the matching listener and
+`transport/1` option:
 
   | ?- http_process_transport::open_listener('127.0.0.1', 8080, Listener, []),
-    http_websocket::accept(Listener, WebSocket, ClientInfo, [transport(http_process_transport), protocol(chat)]),
-    http_websocket::receive(WebSocket, Message),
-    http_websocket::send(WebSocket, Message).
+       http_websocket::accept(Listener, WebSocket, ClientInfo, [transport(http_process_transport), protocol(chat)]),
+       http_websocket::receive(WebSocket, Message),
+       http_websocket::send(WebSocket, Message).
 
 For callback-driven client sessions that should stay on the high-level
 surface, use:
@@ -132,6 +131,14 @@ For callback-driven server sessions that should stay on the high-level
 surface, use:
 
   | ?- http_websocket::serve_once(Listener, Handler, Response, State, ClientInfo, [transport(http_socket_transport), protocol(chat)]).
+
+
+Pass the `max_payload_length(Bytes)` option to limit each inbound frame. Pass
+the `max_message_length(Bytes)` option to independently limit the total wire
+payload of each inbound text or binary message, including all fragments. Both
+limits are optional and accept non-negative integers. Direct handles can set
+the limits at open or accept time and override them in `receive/3`. Use `none`
+to disable an inherited limit.
 
 
 Lower-level layers

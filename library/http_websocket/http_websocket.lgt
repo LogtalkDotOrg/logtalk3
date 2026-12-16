@@ -20,6 +20,7 @@
 
 
 :- object(http_websocket(_Representation_),
+	extends((protected::http_websocket_client_service(default, _Representation_), protected::http_websocket_session(server, _Representation_))),
 	imports(options)).
 
 	:- info([
@@ -28,7 +29,7 @@
 		date is 2026-12-15,
 		comment is 'High-level WebSocket predicates for opening and closing connections, exchanging messages, and running common client and server session loops.',
 		parameters is [
-			'Representation' - 'Representation of text payloads and close reasons: atom, chars(Chars), or codes(Codes), selected using atom, chars, or codes respectively.'
+			'Representation' - 'Selects atoms (``atom``), lists of characters (``chars``), or lists of character codes (``codes``) for text payloads and close reasons.'
 		]
 	]).
 
@@ -47,7 +48,7 @@
 	:- public(open/3).
 	:- mode(open(+atom, -compound, +list), one_or_error).
 	:- info(open/3, [
-		comment is 'Opens a client WebSocket connection to the given URL, returning an opaque handle. Client handshake options are forwarded to ``http_client::open_websocket/4``. The direct API also accepts ``auto_pong(on|off)`` and ``max_payload_length(Bytes|none)`` options.',
+		comment is 'Opens a client WebSocket connection to the given URL, returning an opaque handle. Client handshake options are forwarded to ``http_client::open_websocket/4``. The direct API also accepts ``auto_pong(on|off)``, ``max_payload_length(Bytes|none)``, and ``max_message_length(Bytes|none)`` options.',
 		argnames is ['URL', 'WebSocket', 'Options'],
 		exceptions is [
 			'``URL`` is a variable' - instantiation_error,
@@ -75,7 +76,7 @@
 	:- public(accept/4).
 	:- mode(accept(+compound, -compound, -compound, +list), one_or_error).
 	:- info(accept/4, [
-		comment is 'Accepts one incoming WebSocket connection on the given listener and returns an opaque server-side handle. Server opening-handshake options are forwarded to ``http_server_core::accept_websocket/3``. The direct API also accepts ``auto_pong(on|off)`` and ``max_payload_length(Bytes|none)`` options.',
+		comment is 'Accepts one incoming WebSocket connection on the given listener and returns an opaque server-side handle. Server opening-handshake options are forwarded to ``http_server_core::accept_websocket/3``. The direct API also accepts ``auto_pong(on|off)``, ``max_payload_length(Bytes|none)``, and ``max_message_length(Bytes|none)`` options.',
 		argnames is ['Listener', 'WebSocket', 'ClientInfo', 'Options'],
 		exceptions is [
 			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
@@ -132,7 +133,7 @@
 	:- public(receive/3).
 	:- mode(receive(+compound, -term, +list), one_or_error).
 	:- info(receive/3, [
-		comment is 'Reads the next normalized WebSocket message using the opaque handle and the given read options. The direct API accepts per-call ``auto_pong(on|off)`` and ``max_payload_length(Bytes|none)`` overrides.',
+		comment is 'Reads the next normalized WebSocket message using the opaque handle and the given read options. The direct API accepts per-call ``auto_pong(on|off)``, ``max_payload_length(Bytes|none)``, and ``max_message_length(Bytes|none)`` overrides.',
 		argnames is ['WebSocket', 'Message', 'Options'],
 		exceptions is [
 			'``WebSocket`` is a variable' - instantiation_error,
@@ -269,7 +270,7 @@
 	:- mode(open_session(+atom, +object_identifier, -compound, -compound), one_or_error).
 
 	:- info(open_session/4, [
-		comment is 'Convenience wrapper over ``http_websocket_client_service::open/4`` that keeps the user in the high-level ``http_websocket`` surface for callback-driven client sessions.',
+		comment is 'Opens a callback-driven client session using the transport selected for the URL scheme and the default session options.',
 		argnames is ['URL', 'Handler', 'Response', 'State'],
 		exceptions is [
 			'``URL`` is not a supported absolute WebSocket URL' - domain_error(http_client_websocket_url, 'URL'),
@@ -281,7 +282,7 @@
 	:- mode(open_session(+atom, +object_identifier, -compound, -compound, +list), one_or_error).
 
 	:- info(open_session/5, [
-		comment is 'Convenience wrapper over ``http_websocket_client_service::open/5``.',
+		comment is 'Opens a callback-driven client session using the given transport, handshake, initial message, and session options.',
 		argnames is ['URL', 'Handler', 'Response', 'State', 'Options'],
 		exceptions is [
 			'``URL`` is not a supported absolute WebSocket URL' - domain_error(http_client_websocket_url, 'URL'),
@@ -336,7 +337,7 @@
 		comment is 'Stored opaque WebSocket handle state.',
 		argnames is [
 			'HandleId', 'Representation', 'Role', 'Transport', 'Connection', 'Response',
-			'ClientInfo', 'State', 'AutoPong', 'MaxPayloadLength'
+			'ClientInfo', 'State', 'AutoPong', 'Limits'
 		]
 	]).
 
@@ -346,25 +347,21 @@
 	]).
 
 	:- uses(list, [
-		length/2, member/2, memberchk/2, valid/1 as proper_list/1
+		length/2, member/2
 	]).
 
 	:- uses(http_core, [
 		property/2 as http_property/2
 	]).
 
-	:- uses(http_websocket_session(client, _Representation_), [
-		initial_state/1 as client_initial_state/1,
-		read_message/6 as client_read_message/6, write_message/5 as client_write_message/5
+	:- alias(http_websocket_client_service(default, _), [
+		read_prepared_message/6 as client_read_prepared_message/6,
+		write_prepared_message/5 as client_write_prepared_message/5
 	]).
 
-	:- uses(http_websocket_messages(_Representation_), [
-		is_message/1, message/3 as websocket_message/3
-	]).
-
-	:- uses(http_websocket_session(server, _Representation_), [
-		initial_state/1 as server_initial_state/1, read_message/6 as server_read_message/6,
-		write_message/5 as server_write_message/5
+	:- alias(http_websocket_session(server, _), [
+		read_prepared_message/6 as server_read_prepared_message/6,
+		write_prepared_message/5 as server_write_prepared_message/5
 	]).
 
 	:- uses(json, [
@@ -381,13 +378,13 @@
 
 	open(URL, WebSocket, Options) :-
 		validate_text_representation,
-		check_websocket_options([transport, auto_pong, max_payload_length, headers, query, version, protocols, key, connection_options], Options),
-		parse_direct_options(Transport0, AutoPong, MaxPayloadLength, WebSocketOptions, Options),
+		check_websocket_options([transport, auto_pong, max_payload_length, max_message_length, headers, query, version, protocols, key, connection_options], Options),
+		parse_direct_options(Transport0, AutoPong, Limits, WebSocketOptions, Options),
 		resolve_client_transport(URL, Transport0, Transport),
 		http_client::open_websocket(URL, Connection, Response, [transport(Transport)| WebSocketOptions]),
-		client_initial_state(State),
+		^^initial_state(State),
 		catch(
-			register_new_handle(client, Transport, Connection, Response, none, State, AutoPong, MaxPayloadLength, WebSocket),
+			register_new_handle(client, Transport, Connection, Response, none, State, AutoPong, Limits, WebSocket),
 			Error,
 			( 	catch(Transport::close_connection(Connection), _, true),
 				throw(Error)
@@ -399,13 +396,13 @@
 
 	accept(Listener, WebSocket, ClientInfo, Options) :-
 		validate_text_representation,
-		check_websocket_options([transport, auto_pong, max_payload_length, headers, properties, protocol], Options),
-		parse_direct_options(Transport0, AutoPong, MaxPayloadLength, AcceptOptions, Options),
+		check_websocket_options([transport, auto_pong, max_payload_length, max_message_length, headers, properties, protocol], Options),
+		parse_direct_options(Transport0, AutoPong, Limits, AcceptOptions, Options),
 		resolve_server_transport(Transport0, Transport),
 		Transport::serve_websocket_once(Listener, http_websocket_accept_handler(AcceptOptions), Connection, Response, ClientInfo),
-		server_initial_state(State),
+		^^initial_state(State),
 		catch(
-			register_new_handle(server, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength, WebSocket),
+			register_new_handle(server, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits, WebSocket),
 			Error,
 			( 	catch(Transport::close_connection(Connection), _, true),
 				throw(Error)
@@ -416,25 +413,26 @@
 		send(WebSocket, Message, []).
 
 	send(WebSocket, Message0, Options) :-
-		normalize_outbound_message(Message0, Message),
-		with_handle_state(WebSocket, Role, Transport, Connection, _Response, _ClientInfo, State0, _AutoPong, _MaxPayloadLength),
+		normalize_outbound_message(Message0, Prepared),
+		with_handle_state(WebSocket, Role, Transport, Connection, _Response, _ClientInfo, State0, _AutoPong, _Limits),
 		http_websocket_session_write_options::check_options(Options),
+		^^option(fragment_size(FragmentSize), Options, fragment_size(none)),
 		Transport::connection_streams(Connection, _Input, Output),
 		catch(
-			role_write_message(Role, Output, State0, State, Message, Options),
+			role_write_message(Role, Output, State0, State, Prepared, FragmentSize),
 			Error,
 			(	best_effort_close(WebSocket),
 				throw(Error)
 			)
 		),
-		update_or_close_handle(WebSocket, Transport, Connection, State).
+		update_or_close_handle(WebSocket, Transport, Connection, State0, State).
 
 	receive(WebSocket, Message) :-
 		receive(WebSocket, Message, []).
 
 	receive(WebSocket, Message, Options) :-
-		with_handle_state(WebSocket, Role, Transport, Connection, _Response, _ClientInfo, State0, AutoPong0, MaxPayloadLength0),
-		parse_read_override_options(AutoPong0, MaxPayloadLength0, ReadOptions, Options),
+		with_handle_state(WebSocket, Role, Transport, Connection, _Response, _ClientInfo, State0, AutoPong0, Limits0),
+		parse_read_override_options(AutoPong0, Limits0, ReadOptions, Options),
 		Transport::connection_streams(Connection, Input, Output),
 		catch(
 			role_read_message(Role, Input, Output, State0, State, Message, ReadOptions),
@@ -443,7 +441,7 @@
 				throw(Error)
 			)
 		),
-		update_or_close_after_receive(WebSocket, Transport, Connection, State, Message).
+		update_or_close_after_receive(WebSocket, Transport, Connection, State0, State, Message).
 
 	close(WebSocket) :-
 		close(WebSocket, empty).
@@ -456,19 +454,20 @@
 		property_(Property, WebSocket).
 
 	property_(role(Role), WebSocket) :-
-		with_handle_state(WebSocket, Role, _Transport, _Connection, _Response, _ClientInfo, _State, _AutoPong, _MaxPayloadLength).
+		with_handle_state(WebSocket, Role, _Transport, _Connection, _Response, _ClientInfo, _State, _AutoPong, _Limits).
 	property_(transport(Transport), WebSocket) :-
-		with_handle_state(WebSocket, _Role, Transport, _Connection, _Response, _ClientInfo, _State, _AutoPong, _MaxPayloadLength).
+		with_handle_state(WebSocket, _Role, Transport, _Connection, _Response, _ClientInfo, _State, _AutoPong, _Limits).
 	property_(response(Response), WebSocket) :-
-		with_handle_state(WebSocket, _Role, _Transport, _Connection, Response, _ClientInfo, _State, _AutoPong, _MaxPayloadLength).
+		with_handle_state(WebSocket, _Role, _Transport, _Connection, Response, _ClientInfo, _State, _AutoPong, _Limits).
 	property_(connection(Connection), WebSocket) :-
-		with_handle_state(WebSocket, _Role, _Transport, Connection, _Response, _ClientInfo, _State, _AutoPong, _MaxPayloadLength).
+		with_handle_state(WebSocket, _Role, _Transport, Connection, _Response, _ClientInfo, _State, _AutoPong, _Limits).
 	property_(state(State), WebSocket) :-
-		with_handle_state(WebSocket, _Role, _Transport, _Connection, _Response, _ClientInfo, State, _AutoPong, _MaxPayloadLength).
+		with_handle_state(WebSocket, _Role, _Transport, _Connection, _Response, _ClientInfo, PreparedState, _AutoPong, _Limits),
+		^^public_session_state(PreparedState, State).
 	property_(client_info(ClientInfo), WebSocket) :-
-		with_handle_state(WebSocket, server, _Transport, _Connection, _Response, ClientInfo, _State, _AutoPong, _MaxPayloadLength).
+		with_handle_state(WebSocket, server, _Transport, _Connection, _Response, ClientInfo, _State, _AutoPong, _Limits).
 	property_(subprotocol(Protocol), WebSocket) :-
-		with_handle_state(WebSocket, _Role, _Transport, _Connection, Response, _ClientInfo, _State, _AutoPong, _MaxPayloadLength),
+		with_handle_state(WebSocket, _Role, _Transport, _Connection, Response, _ClientInfo, _State, _AutoPong, _Limits),
 		http_property(Response, websocket_protocol([Protocol])).
 
 	send_text(WebSocket, Text) :-
@@ -503,9 +502,10 @@
 		open_session(URL, Handler, Response, State, []).
 
 	open_session(URL, Handler, Response, State, Options) :-
-		parse_transport_options(Transport0, SessionOptions, Options),
+		parse_transport_options(Transport0, InitialMessages, SessionOptions, Options),
 		resolve_client_transport(URL, Transport0, Transport),
-		http_websocket_client_service(Transport, _Representation_)::open(URL, Handler, Response, State, SessionOptions).
+		^^validate_text_representation,
+		^^open_prepared_session(Transport, URL, Handler, Response, State, InitialMessages, SessionOptions).
 
 	serve_once(Listener, Handler, Response, State, ClientInfo) :-
 		serve_once(Listener, Handler, Response, State, ClientInfo, []).
@@ -522,33 +522,33 @@
 		),
 		assertz(handle_seed_(HandleId)).
 
-	register_handle(HandleId, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength) :-
-		assertz(handle_state_(HandleId, _Representation_, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength)).
+	register_handle(HandleId, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits) :-
+		assertz(handle_state_(HandleId, _Representation_, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits)).
 
 	update_handle_state(HandleId, State) :-
-		retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, _OldState, AutoPong, MaxPayloadLength)),
-		assertz(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength)).
+		retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, _OldState, AutoPong, Limits)),
+		assertz(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits)).
 
 	retract_handle_state(HandleId, Outcome) :-
-		( 	retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength)) ->
-			Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength)
+		( 	retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits)) ->
+			Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits)
 		;	Outcome = missing
 		).
 
 	handle_id_outcome(HandleId, Outcome) :-
-		( 	handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength) ->
-			Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength)
+		( 	handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits) ->
+			Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits)
 		;	Outcome = missing
 		).
 
-	register_new_handle(Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength, http_websocket_handle(HandleId)) :-
+	register_new_handle(Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits, http_websocket_handle(HandleId)) :-
 		allocate_handle_id(HandleId),
-		register_handle(HandleId, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength).
+		register_handle(HandleId, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits).
 
-	with_handle_state(WebSocket, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength) :-
+	with_handle_state(WebSocket, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits) :-
 		handle_identifier(WebSocket, HandleId),
 		handle_id_outcome(HandleId, Outcome),
-		( 	Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, MaxPayloadLength) ->
+		( 	Outcome = handle(Representation, Role, Transport, Connection, Response, ClientInfo, State, AutoPong, Limits) ->
 			(	Representation == _Representation_ ->
 				true
 			;	domain_error(http_websocket_handle, WebSocket)
@@ -568,22 +568,20 @@
 	default_option(transport(default)).
 	default_option(auto_pong(on)).
 	default_option(max_payload_length(none)).
+	default_option(max_message_length(none)).
 
-	valid_option(Option) :-
-		ground(Option),
-		once(valid_websocket_option(Option)).
-
-	valid_websocket_option(transport(Transport)) :-
+	valid_option(transport(Transport)) :-
 		(	Transport == default ->
 			true
-		;	(atom(Transport); compound(Transport)),
+		;	callable(Transport),
 			current_object(Transport),
 			conforms_to_protocol(Transport, http_transport_protocol)
 		).
-	valid_websocket_option(protocol(Protocol)) :-
+	valid_option(protocol(Protocol)) :-
 		atom(Protocol).
-	valid_websocket_option(version(http(1, 1))).
-	valid_websocket_option(key(Key)) :-
+	valid_option(version(Version)) :-
+		Version == http(1, 1).
+	valid_option(key(Key)) :-
 		(	Key == none ->
 			true
 		;	atom(Key),
@@ -592,58 +590,102 @@
 			base64::generate(atom(CanonicalKey), Bytes),
 			Key == CanonicalKey
 		).
-	valid_websocket_option(initial_messages(Messages)) :-
-		proper_list(Messages),
-		forall(
-			member(Message, Messages),
-			http_websocket_messages(_Representation_)::is_message(Message)
-		).
-	valid_websocket_option(Option) :-
-		http_websocket_service_loop_options::valid_option(Option).
-	valid_websocket_option(Option) :-
-		http_websocket_session_write_options::valid_option(Option).
-	valid_websocket_option(Option) :-
-		functor(Option, Name, 1),
-		memberchk(Name, [headers, query, protocols, connection_options, properties]),
-		http_client::valid_option(Option).
+	valid_option(initial_messages(Messages)) :-
+		catch(^^prepare_initial_messages(Messages, _), _, fail).
+	valid_option(auto_pong(AutoPong)) :-
+		http_websocket_service_loop_options::valid_option(auto_pong(AutoPong)).
+	valid_option(keepalive_interval(Interval)) :-
+		http_websocket_service_loop_options::valid_option(keepalive_interval(Interval)).
+	valid_option(idle_timeout(Timeout)) :-
+		http_websocket_service_loop_options::valid_option(idle_timeout(Timeout)).
+	valid_option(max_payload_length(Length)) :-
+		http_websocket_service_loop_options::valid_option(max_payload_length(Length)).
+	valid_option(max_message_length(Length)) :-
+		http_websocket_service_loop_options::valid_option(max_message_length(Length)).
+	valid_option(fragment_size(Size)) :-
+		http_websocket_session_write_options::valid_option(fragment_size(Size)).
+	valid_option(headers(Headers)) :-
+		http_client::valid_option(headers(Headers)).
+	valid_option(query(Query)) :-
+		http_client::valid_option(query(Query)).
+	valid_option(protocols(Protocols)) :-
+		http_client::valid_option(protocols(Protocols)).
+	valid_option(connection_options(ConnectionOptions)) :-
+		http_client::valid_option(connection_options(ConnectionOptions)).
+	valid_option(properties(Properties)) :-
+		http_client::valid_option(properties(Properties)).
 
 	check_websocket_options(Names, Options) :-
 		^^check_options(Options),
+		check_websocket_option_names(Names, Options).
+
+	check_websocket_option_names(Names, Options) :-
 		forall(
-			(member(Option, Options), functor(Option, Name, _), \+ memberchk(Name, Names)),
+			(member(Option, Options), functor(Option, Name, _), \+ member(Name, Names)),
 			domain_error(option, Option)
 		).
 
-	parse_direct_options(Transport, AutoPong, MaxPayloadLength, ForwardedOptions, Options) :-
+	parse_direct_options(Transport, AutoPong, limits(MaxPayloadLength, MaxMessageLength), ForwardedOptions, Options) :-
 		^^merge_options(Options, MergedOptions),
 		^^option(transport(Transport), MergedOptions),
 		^^option(auto_pong(AutoPong), MergedOptions),
 		^^option(max_payload_length(MaxPayloadLength), MergedOptions),
+		^^option(max_message_length(MaxMessageLength), MergedOptions),
 		filter_direct_options(Options, ForwardedOptions).
 
-	parse_transport_options(Transport, FilteredOptions, Options) :-
-		check_websocket_options([
+	parse_transport_options(Transport, InitialMessages, FilteredOptions, Options) :-
+		prepare_client_session_options(Options, Options, none, InitialMessages, SessionOptions),
+		check_websocket_option_names([
 			transport, headers, query, version, protocols, key, connection_options,
-			initial_messages, auto_pong, keepalive_interval, idle_timeout, max_payload_length
-		], Options),
+			auto_pong, keepalive_interval, idle_timeout, max_payload_length, max_message_length
+		], SessionOptions),
 		forall(
-			(	member(Option, Options),
+			(	member(Option, SessionOptions),
 				(Option = keepalive_interval(none); Option = idle_timeout(none); Option = max_payload_length(none))
 			),
 			domain_error(option, Option)
 		),
-		transport_option(Transport, Options),
-		filter_transport_options(Options, FilteredOptions).
+		transport_option(Transport, SessionOptions),
+		filter_transport_options(SessionOptions, FilteredOptions).
 
-	parse_read_override_options(DefaultAutoPong, DefaultMaxPayloadLength, ReadOptions, Options) :-
+	prepare_client_session_options(Options, _, _, _, _) :-
+		var(Options),
+		instantiation_error.
+	prepare_client_session_options([Option| Options], AllOptions, Initial0, Initial, Filtered) :-
+		!,
+		(	nonvar(Option), Option = initial_messages(Messages) ->
+			(	catch(^^prepare_initial_messages(Messages, Prepared), _, fail) ->
+				true
+			;	domain_error(option, Option)
+			),
+			(	Initial0 == none ->
+				Initial1 = Prepared
+			;	Initial1 = Initial0
+			),
+			Filtered = Filtered0
+		;	^^check_option(Option),
+			Initial1 = Initial0,
+			Filtered = [Option| Filtered0]
+		),
+		prepare_client_session_options(Options, AllOptions, Initial1, Initial, Filtered0).
+	prepare_client_session_options([], _, Initial0, Initial, []) :-
+		!,
+		(	Initial0 == none ->
+			Initial = []
+		;	Initial = Initial0
+		).
+	prepare_client_session_options(_, Options, _, _, _) :-
+		type_error(list, Options).
+
+	parse_read_override_options(DefaultAutoPong, limits(DefaultMaxPayloadLength, DefaultMaxMessageLength), read_options(AutoPong, limits(MaxPayloadLength, MaxMessageLength)), Options) :-
 		http_websocket_session_read_options::check_options(Options),
 		^^option(auto_pong(AutoPong), Options, auto_pong(DefaultAutoPong)),
 		^^option(max_payload_length(MaxPayloadLength), Options, max_payload_length(DefaultMaxPayloadLength)),
-		ReadOptions = [auto_pong(AutoPong), max_payload_length(MaxPayloadLength)].
+		^^option(max_message_length(MaxMessageLength), Options, max_message_length(DefaultMaxMessageLength)).
 
 	parse_server_session_options(Transport, AcceptOptions, SessionOptions, Options) :-
 		check_websocket_options([
-			transport, headers, properties, protocol, auto_pong, keepalive_interval, idle_timeout, max_payload_length
+			transport, headers, properties, protocol, auto_pong, keepalive_interval, idle_timeout, max_payload_length, max_message_length
 		], Options),
 		transport_option(Transport, Options),
 		filter_server_session_options(Options, AcceptOptions, SessionOptions).
@@ -698,6 +740,9 @@
 	filter_direct_options([max_payload_length(_)| Options], FilteredOptions) :-
 		!,
 		filter_direct_options(Options, FilteredOptions).
+	filter_direct_options([max_message_length(_)| Options], FilteredOptions) :-
+		!,
+		filter_direct_options(Options, FilteredOptions).
 	filter_direct_options([transport(_)| Options], FilteredOptions) :-
 		!,
 		filter_direct_options(Options, FilteredOptions).
@@ -726,27 +771,30 @@
 	server_session_option(keepalive_interval(_)).
 	server_session_option(idle_timeout(_)).
 	server_session_option(max_payload_length(_)).
+	server_session_option(max_message_length(_)).
 
 	role_read_message(client, Input, Output, State0, State, Message, Options) :-
-		client_read_message(Input, Output, State0, State, Message, Options).
+		^^client_read_prepared_message(Input, Output, State0, State, Message, Options).
 	role_read_message(server, Input, Output, State0, State, Message, Options) :-
-		server_read_message(Input, Output, State0, State, Message, Options).
+		^^server_read_prepared_message(Input, Output, State0, State, Message, Options).
 
-	role_write_message(client, Output, State0, State, Message, Options) :-
-		client_write_message(Output, State0, State, Message, Options).
-	role_write_message(server, Output, State0, State, Message, Options) :-
-		server_write_message(Output, State0, State, Message, Options).
+	role_write_message(client, Output, State0, State, Prepared, FragmentSize) :-
+		^^client_write_prepared_message(Output, State0, State, Prepared, FragmentSize).
+	role_write_message(server, Output, State0, State, Prepared, FragmentSize) :-
+		^^server_write_prepared_message(Output, State0, State, Prepared, FragmentSize).
 
-	update_or_close_handle(WebSocket, Transport, Connection, State) :-
+	update_or_close_handle(WebSocket, Transport, Connection, State0, State) :-
 		(	terminal_state(State) ->
 			close_connection_and_unregister(WebSocket, Transport, Connection)
+		;	State0 == State ->
+			true
 		;	update_live_handle(WebSocket, State)
 		).
 
-	update_or_close_after_receive(WebSocket, Transport, Connection, State, Message) :-
+	update_or_close_after_receive(WebSocket, Transport, Connection, State0, State, Message) :-
 		(	Message == end_of_file ->
 			close_connection_and_unregister(WebSocket, Transport, Connection)
-		; 	update_or_close_handle(WebSocket, Transport, Connection, State)
+		;	update_or_close_handle(WebSocket, Transport, Connection, State0, State)
 		).
 
 	update_live_handle(WebSocket, State) :-
@@ -756,10 +804,10 @@
 	terminal_state(session_state(_Pending, closed(_SentPayload, _ReceivedPayload))).
 
 	close_handle(WebSocket, Message) :-
-		with_handle_state(WebSocket, Role, Transport, Connection, _Response, _ClientInfo, State0, _AutoPong, _MaxPayloadLength),
+		with_handle_state(WebSocket, Role, Transport, Connection, _Response, _ClientInfo, State0, _AutoPong, _Limits),
 		Transport::connection_streams(Connection, _Input, Output),
 		catch(
-			role_write_message(Role, Output, State0, _State, Message, []),
+			role_write_message(Role, Output, State0, _State, Message, none),
 			Error,
 			( 	close_connection_and_unregister(WebSocket, Transport, Connection),
 				throw(Error)
@@ -775,86 +823,86 @@
 	best_effort_close(WebSocket) :-
 		(	var(WebSocket) ->
 			true
-		; 	catch(with_handle_state(WebSocket, _Role, Transport, Connection, _Response, _ClientInfo, _State, _AutoPong, _MaxPayloadLength), _, fail) ->
+		; 	catch(with_handle_state(WebSocket, _Role, Transport, Connection, _Response, _ClientInfo, _State, _AutoPong, _Limits), _, fail) ->
 			close_connection_and_unregister(WebSocket, Transport, Connection)
 		;	true
 		).
 
-	normalize_outbound_message(Message0, Message) :-
-		(	is_message(Message0) ->
-			Message = Message0
-		;	normalize_outbound_message_(Message0, Message) ->
+	normalize_outbound_message(Message0, Prepared) :-
+		(	nonvar(Message0),
+			Message0 = message(_, _),
+			catch(^^prepare_message(Message0, Prepared), _, fail) ->
+			true
+		;	normalize_outbound_message_(Message0, Prepared) ->
 			true
 		;	domain_error(http_websocket_message, Message0)
 		).
 
 	normalize_outbound_message_(text(Text), Message) :-
-		websocket_message(text, Text, Message).
+		^^prepare_message(message(text, Text), Message).
 	normalize_outbound_message_(binary(Bytes), Message) :-
-		websocket_message(binary, Bytes, Message).
+		^^prepare_message(message(binary, Bytes), Message).
 	normalize_outbound_message_(ping(Bytes), Message) :-
-		websocket_message(ping, Bytes, Message).
+		^^prepare_message(message(ping, Bytes), Message).
 	normalize_outbound_message_(pong(Bytes), Message) :-
-		websocket_message(pong, Bytes, Message).
+		^^prepare_message(message(pong, Bytes), Message).
 	normalize_outbound_message_(close(Payload), Message) :-
-		websocket_message(close, Payload, Message).
+		^^prepare_message(message(close, Payload), Message).
 	normalize_outbound_message_(json(JSON), Message) :-
 		json_text(JSON, Text),
-		websocket_message(text, Text, Message).
+		^^prepare_message(message(text, Text), Message).
 	normalize_outbound_message_(term(Term), Message) :-
 		term_text(Term, Text),
-		websocket_message(text, Text, Message).
+		^^prepare_message(message(text, Text), Message).
 
 	normalize_close_message(Payload, Message) :-
-		websocket_message(close, Payload, Message).
+		^^prepare_message(message(close, Payload), Message).
 
 	validate_text_representation :-
 		Representation = _Representation_,
-		(	atom(Representation), text_source(Representation, _, _) ->
+		(	atom(Representation), json_text_source(Representation, _, _) ->
 			true
 		;	domain_error(http_websocket_text_representation, Representation)
 		).
 
-	text_source(atom, Atom, atom(Atom)).
-	text_source(chars, chars(Chars), chars(Chars)).
-	text_source(codes, codes(Codes), codes(Codes)).
+	json_text_source(atom, Atom, atom(Atom)).
+	json_text_source(chars, Chars, chars(Chars)).
+	json_text_source(codes, Codes, codes(Codes)).
 
 	json_text(JSON, Text) :-
-		text_source(_Representation_, Text, Source),
+		json_text_source(_Representation_, Text, Source),
 		json_encode(Source, JSON).
 
 	decode_json_text(end_of_file, end_of_file) :-
 		!.
 	decode_json_text(Text, JSON) :-
-		(	text_source(_Representation_, Text, Source),
+		(	json_text_source(_Representation_, Text, Source),
 			json_decode(Source, JSON) ->
 			true
 		;	domain_error(http_websocket_json_text, Text)
 		).
 
 	term_text(Term, Text) :-
-		text_source(_Representation_, Text, Source),
-		write_term_text(Source, Term, [quoted(true), ignore_ops(true), numbervars(true)]).
+		write_term_text(_Representation_, Term, Text, [quoted(true), ignore_ops(true), numbervars(true)]).
 
-	write_term_text(atom(Atom), Term, Options) :-
+	write_term_text(atom, Term, Atom, Options) :-
 		write_term_to_atom(Term, Atom, Options).
-	write_term_text(chars(Chars), Term, Options) :-
+	write_term_text(chars, Term, Chars, Options) :-
 		write_term_to_chars(Term, Chars, Options).
-	write_term_text(codes(Codes), Term, Options) :-
+	write_term_text(codes, Term, Codes, Options) :-
 		write_term_to_codes(Term, Codes, Options).
 
-	read_term_text(atom(Atom), Term) :-
+	read_term_text(atom, Atom, Term) :-
 		read_term_from_atom(Atom, Term, []).
-	read_term_text(chars(Chars), Term) :-
+	read_term_text(chars, Chars, Term) :-
 		read_term_from_chars(Chars, Term, []).
-	read_term_text(codes(Codes), Term) :-
+	read_term_text(codes, Codes, Term) :-
 		read_term_from_codes(Codes, Term, []).
 
 	decode_term_text(end_of_file, end_of_file) :-
 		!.
 	decode_term_text(Text, Term) :-
-		(	text_source(_Representation_, Text, Source),
-			catch(read_term_text(Source, Term0), _, fail) ->
+		(	catch(read_term_text(_Representation_, Text, Term0), _, fail) ->
 			(	Term0 == end_of_file ->
 				domain_error(http_websocket_term_text, Text)
 			;	Term = Term0

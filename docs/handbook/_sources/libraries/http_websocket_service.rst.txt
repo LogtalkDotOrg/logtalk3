@@ -24,11 +24,11 @@ the "Backends without thread support" section below for the details.
 
 Use ``http_websocket_client_service(Transport, Representation)`` or
 ``http_websocket_server_service(Transport, Representation)`` to select
-``atom``, ``chars``, or ``codes`` for callback messages and close
-reasons. The latter two representations use ``chars(Chars)`` and
-``codes(Codes)`` payloads. The one-argument conveniences select atoms,
-and the plain objects additionally select ``http_socket_transport``.
-Open a broadcast registry with
+``atom``, ``chars``, or ``codes`` for callback text payloads and close
+reasons. Use ``chars`` for lists of characters and ``codes`` for lists
+of character codes. The one-argument conveniences select atoms, and the
+plain objects additionally select ``http_socket_transport``. Open a
+broadcast registry with
 ``http_websocket_service_registry(Representation)`` and use the same
 representation for the registry and its server sessions.
 
@@ -112,22 +112,29 @@ normalized reply messages to write before the next read. The loop:
   stream, and
 - closes the upgraded connection automatically before returning.
 
-The ``run_session/4`` predicate accepts these loop options:
+The ``run_session/4`` predicate accepts the following loop options:
 
 - ``auto_pong(on)`` or ``auto_pong(off)``
 - ``keepalive_interval(Seconds)``
 - ``idle_timeout(Seconds)``
 - ``max_payload_length(Bytes)``
+- ``max_message_length(Bytes)``
 
-When ``keepalive_interval(Seconds)`` is used, the loop sends empty ping
-messages after ``Seconds`` of inbound silence. When
-``idle_timeout(Seconds)`` is used, the loop sends a close message after
-``Seconds`` of inbound silence with status code ``1001`` and the reason
-``idle_timeout`` in the selected text representation. It then waits one
-more idle interval for the peer close reply. These timed options require
-backend thread support. The keepalive and idle-timeout policies are
-tracked using absolute wall-clock deadlines, making the loop robust to
-scheduling jitter and slow reads.
+The ``max_payload_length(Bytes)`` option limits individual inbound
+frames. The ``max_message_length(Bytes)`` option independently limits a
+complete text or binary message, counting the wire payload of all its
+fragments. Both limits default to ``none``. Messages exceeding either
+limit cause a ``1009`` close.
+
+When the ``keepalive_interval(Seconds)`` option is used, the loop sends
+empty ping messages after ``Seconds`` of inbound silence. When the
+``idle_timeout(Seconds)`` option is used, the loop sends a close message
+after ``Seconds`` of inbound silence with status code ``1001`` and the
+reason ``idle_timeout`` in the selected text representation. It then
+waits one more idle interval for the peer close reply. These timed
+options require backend thread support. The keepalive and idle-timeout
+policies are tracked using absolute wall-clock deadlines, making the
+loop robust to scheduling jitter and slow reads.
 
 A small server-side session handler can look like:
 
@@ -193,10 +200,10 @@ and therefore accepts ``ws://`` URLs, while
 The ``initial_messages(Messages)`` option writes the given list of
 normalized outbound messages immediately after the handshake and before
 the first session read. The ``open/4-5`` predicates also accept the
-``keepalive_interval/1``, ``idle_timeout/1``, and
-``max_payload_length/1`` session-loop options. They take ownership of
-the upgraded connection and close it automatically when the session loop
-finishes.
+``keepalive_interval/1``, ``idle_timeout/1``, ``max_payload_length/1``,
+and ``max_message_length/1`` session-loop options. They take ownership
+of the upgraded connection and close it automatically when the session
+loop finishes.
 
 For a server that wants to collapse the opening handshake and the
 callback loop into a single call, the ``http_websocket_server_service``
@@ -216,7 +223,8 @@ These predicates accept one incoming socket connection, serve one valid
 opening handshake via the given HTTP handler, run the session loop via
 the given session handler, and then close the upgraded connection
 automatically. They also accept the ``keepalive_interval/1``,
-``idle_timeout/1``, and ``max_payload_length/1`` session-loop options.
+``idle_timeout/1``, ``max_payload_length/1``, and
+``max_message_length/1`` session-loop options.
 
 For server-side helpers, the ``Listener`` must come from the same
 selected transport parameterization as the service object, e.g.
@@ -247,7 +255,9 @@ This helper accepts opening handshakes until:
 
 Each accepted upgraded connection is registered in ``Registry`` and
 handled in its own session worker. The registry queues outbound messages
-so that each worker only writes to its own connection.
+so that each worker only writes to its own connection. A session error
+is reported as a warning and closes that session. The listener continues
+accepting connections.
 
 When used with ``serve_until_shutdown/5-6``, the session handler may
 still return plain normalized reply messages, but it may also return

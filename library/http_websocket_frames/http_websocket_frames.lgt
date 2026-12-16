@@ -20,12 +20,12 @@
 
 
 :- object(http_websocket_frames,
-	imports(options)).
+	imports((options, http_websocket_close_codes))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-22,
+		date is 2026-12-15,
 		comment is 'Transport-neutral WebSocket frame predicates for constructing, parsing, generating, reading, and writing normalized frame terms.'
 	]).
 
@@ -35,6 +35,10 @@
 
 	:- uses(reader, [
 		file_to_bytes/2
+	]).
+
+	:- uses(type, [
+		valid/2
 	]).
 
 	:- public(frame/5).
@@ -104,6 +108,7 @@
 		exceptions is [
 			'``Stream`` is a variable' - instantiation_error,
 			'The inbound bytes are not a valid WebSocket byte sequence' - domain_error(http_websocket_byte_sequence, 'Bytes'),
+			'The declared payload length has an invalid encoding' - domain_error(http_websocket_frame_length, 'PayloadLength'),
 			'The inbound payload length exceeds the configured limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
 			'The inbound bytes do not encode a valid normalized WebSocket frame' - domain_error(http_websocket_frame, 'Frame')
 		]
@@ -121,12 +126,15 @@
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'The inbound payload length exceeds the configured limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The inbound data payload length exceeds the configured data limit' - domain_error(http_websocket_data_payload_length_limit, 'PayloadLength'),
 			'The inbound bytes are not a valid WebSocket byte sequence' - domain_error(http_websocket_byte_sequence, 'Bytes'),
+			'The declared payload length has an invalid encoding' - domain_error(http_websocket_frame_length, 'PayloadLength'),
 			'The inbound bytes do not encode a valid normalized WebSocket frame' - domain_error(http_websocket_frame, 'Frame')
 		],
 		remarks is [
 			'Repeated options' - 'When the same read option is given multiple times, the first occurrence is used.',
-			'Option ``max_payload_length(Bytes)``' - 'Rejects frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Use a non-negative integer.'
+			'Option ``max_payload_length(Bytes)``' - 'Rejects frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Use a non-negative integer.',
+			'Option ``max_data_payload_length(Bytes)``' - 'Applies an additional payload limit to text, binary, and continuation frames. Use a non-negative integer.'
 		]
 	]).
 
@@ -191,18 +199,79 @@
 		]
 	]).
 
-	valid_option(max_payload_length(MaxPayloadLength)) :-
-		nonvar(MaxPayloadLength),
-		(	MaxPayloadLength == none ->
+	:- protected(read_frame_data/5).
+	:- mode(read_frame_data(+stream_or_alias, +term, +term, -term, -integer), one_or_error).
+	:- info(read_frame_data/5, [
+		comment is 'Reads a frame using resolved payload limits and returns the decoded payload length. The length is zero at end of file.',
+		argnames is ['Stream', 'FrameLimit', 'DataLimit', 'Frame', 'PayloadLength'],
+		exceptions is [
+			'The stream ends partway through a frame' - domain_error(http_websocket_byte_sequence, end_of_file),
+			'The inbound opcode is invalid' - domain_error(http_websocket_opcode, 'Opcode'),
+			'The declared payload length has an invalid encoding' - domain_error(http_websocket_frame_length, 'PayloadLength'),
+			'The payload length exceeds ``FrameLimit``' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The data payload length exceeds ``DataLimit``' - domain_error(http_websocket_data_payload_length_limit, 'PayloadLength'),
+			'The inbound control frame is invalid' - domain_error(http_websocket_frame, 'Frame')
+		]
+	]).
+
+	:- protected(write_frame_data/7).
+	:- mode(write_frame_data(+stream_or_alias, +atom, +atom, +list(byte), +term, +list(atom), +integer), one_or_error).
+	:- info(write_frame_data/7, [
+		comment is 'Writes validated frame data to a stream buffer.',
+		argnames is ['Stream', 'Final', 'Opcode', 'Payload', 'MaskingKey', 'ReservedBits', 'PayloadLength'],
+		exceptions is [
+			'``PayloadLength`` exceeds the maximum encodable frame length' - domain_error(http_websocket_frame_length, 'PayloadLength')
+		]
+	]).
+
+	:- protected(normalize_frame/5).
+	:- mode(normalize_frame(+compound, -compound, -term, -list(atom), ?term), one_or_error).
+	:- info(normalize_frame/5, [
+		comment is 'Validates and normalizes a frame and returns the wire metadata. Pass ``none`` to omit the payload length.',
+		argnames is ['Frame', 'NormalizedFrame', 'MaskingKey', 'ReservedBits', 'PayloadLength'],
+		exceptions is [
+			'``Frame`` is a variable, or its payload or properties are not ground' - instantiation_error,
+			'``Frame`` is not a frame term or violates WebSocket frame semantics' - domain_error(http_websocket_frame, 'Frame'),
+			'The final flag is invalid' - domain_error(http_websocket_final, 'Final'),
+			'The opcode is invalid' - domain_error(http_websocket_opcode, 'Opcode'),
+			'The payload is not a byte list' - domain_error(http_websocket_payload, 'Payload'),
+			'The frame properties do not form a valid property list' - domain_error(http_websocket_properties, 'Properties'),
+			'A property is invalid or repeated' - domain_error(http_websocket_property, 'Property'),
+			'A masking key is invalid' - domain_error(http_websocket_masking_key, 'Key'),
+			'Reserved bits are invalid' - domain_error(http_websocket_reserved_bits, 'Bits')
+		]
+	]).
+
+	:- protected(validate_masking_key/1).
+	:- mode(validate_masking_key(+term), one_or_error).
+	:- info(validate_masking_key/1, [
+		comment is 'Checks that a masking key contains four bytes.',
+		argnames is ['Key'],
+		exceptions is [
+			'``Key`` does not contain exactly four bytes' - domain_error(http_websocket_masking_key, 'Key')
+		]
+	]).
+
+	valid_option(max_payload_length(Length)) :-
+		valid_length_limit(Length).
+	valid_option(max_data_payload_length(Length)) :-
+		valid_length_limit(Length).
+
+	valid_length_limit(Length) :-
+		(	Length == none ->
 			true
-		;	integer(MaxPayloadLength),
-			MaxPayloadLength >= 0
+		;	integer(Length),
+			Length >= 0
 		).
 
 	default_option(max_payload_length(none)).
+	default_option(max_data_payload_length(none)).
 
 	frame(Final, Opcode, Payload, Properties0, Frame) :-
-		normalize_frame(frame(Final, Opcode, Payload, Properties0), Frame, _MaskingKey, _ReservedBits).
+		(	\+ ground(Payload) ->
+			instantiation_error
+		;	normalize_frame(frame(Final, Opcode, Payload, Properties0), Frame, _MaskingKey, _ReservedBits)
+		).
 
 	is_frame(Frame) :-
 		catch(normalize_frame(Frame, _NormalizedFrame, _MaskingKey, _ReservedBits), _, fail).
@@ -233,45 +302,84 @@
 	read_frame(Stream, Frame, Options) :-
 		(	var(Stream) ->
 			instantiation_error
-		; 	parse_read_frame_options(Options, MaxPayloadLength),
-			get_byte(Stream, Byte0),
-			(	Byte0 =:= -1 ->
-				Frame = end_of_file
-			;	read_required_byte(Stream, Byte1),
-				decode_first_byte(Byte0, Final, Opcode, ReservedBits),
-				MaskFlag is (Byte1 >> 7) /\ 0x01,
-				LengthCode is Byte1 /\ 0x7F,
-				read_payload_length(Stream, LengthCode, PayloadLength),
-				validate_payload_length_limit(MaxPayloadLength, PayloadLength),
-				read_masking_key(MaskFlag, Stream, MaskingKey),
-				read_required_bytes(PayloadLength, Stream, PayloadBytes0),
-				mask_or_unmask_payload(MaskingKey, PayloadBytes0, PayloadBytes),
-				properties_from_components(ReservedBits, MaskingKey, Properties),
-				frame(Final, Opcode, PayloadBytes, Properties, Frame)
-			)
+		;	parse_read_frame_options(Options, MaxPayloadLength, MaxDataPayloadLength),
+			read_frame_data(Stream, MaxPayloadLength, MaxDataPayloadLength, Frame, _PayloadLength)
 		).
 
-	parse_read_frame_options(Options, MaxPayloadLength) :-
+	read_frame_data(Stream, MaxPayloadLength, MaxDataPayloadLength, Frame, PayloadLength) :-
+		get_byte(Stream, Byte0),
+		(	Byte0 =:= -1 ->
+			Frame = end_of_file,
+			PayloadLength = 0
+		;	read_required_byte(Stream, Byte1),
+			decode_first_byte(Byte0, Final, Opcode, ReservedBits),
+			MaskFlag is (Byte1 >> 7) /\ 0x01,
+			LengthCode is Byte1 /\ 0x7F,
+			validate_frame_header(Final, Opcode, PayloadBytes, LengthCode),
+			read_payload_length(Stream, LengthCode, PayloadLength),
+			validate_payload_length_limit(http_websocket_payload_length_limit, MaxPayloadLength, PayloadLength),
+			validate_data_payload_length(Opcode, MaxDataPayloadLength, PayloadLength),
+			read_masking_key(MaskFlag, Stream, MaskingKey),
+			read_required_bytes(PayloadLength, Stream, PayloadBytes0),
+			mask_or_unmask_payload(MaskingKey, PayloadBytes0, PayloadBytes),
+			properties_from_components(ReservedBits, MaskingKey, Properties),
+			validate_frame_payload(Opcode, PayloadBytes),
+			Frame = frame(Final, Opcode, PayloadBytes, Properties)
+		).
+
+	parse_read_frame_options(Options, MaxPayloadLength, MaxDataPayloadLength) :-
 		^^check_options(Options),
 		^^merge_options(Options, MergedOptions),
-		^^option(max_payload_length(MaxPayloadLength), MergedOptions).
+		^^option(max_payload_length(MaxPayloadLength), MergedOptions),
+		^^option(max_data_payload_length(MaxDataPayloadLength), MergedOptions).
 
-	validate_payload_length_limit(none, _PayloadLength) :-
+	validate_data_payload_length(Opcode, MaxDataPayloadLength, PayloadLength) :-
+		(	control_opcode(Opcode) ->
+			true
+		;	validate_payload_length_limit(http_websocket_data_payload_length_limit, MaxDataPayloadLength, PayloadLength)
+		).
+
+	validate_payload_length_limit(_Domain, none, _PayloadLength) :-
 		!.
-	validate_payload_length_limit(MaxPayloadLength, PayloadLength) :-
+	validate_payload_length_limit(_Domain, MaxPayloadLength, PayloadLength) :-
 		PayloadLength =< MaxPayloadLength,
 		!.
-	validate_payload_length_limit(_MaxPayloadLength, PayloadLength) :-
-		domain_error(http_websocket_payload_length_limit, PayloadLength).
+	validate_payload_length_limit(Domain, _MaxPayloadLength, PayloadLength) :-
+		domain_error(Domain, PayloadLength).
 
 	write_frame(Stream, Frame) :-
 		(	var(Stream) ->
 			instantiation_error
-		; 	normalize_frame(Frame, NormalizedFrame, MaskingKey, ReservedBits, PayloadLength),
-			phrase(encode_frame(NormalizedFrame, MaskingKey, ReservedBits, PayloadLength), Bytes),
-			write_bytes(Bytes, Stream),
+		;	normalize_frame(Frame, frame(Final, Opcode, Payload, _), MaskingKey, ReservedBits, PayloadLength),
+			write_frame_data(Stream, Final, Opcode, Payload, MaskingKey, ReservedBits, PayloadLength),
 			flush_output(Stream)
 		).
+
+	write_frame_data(Stream, Final, Opcode, Payload, MaskingKey, ReservedBits, PayloadLength) :-
+		payload_length_encoding(PayloadLength, LengthCode, ExtendedLengthBytes),
+		first_byte(Final, Opcode, ReservedBits, Byte0),
+		(	MaskingKey == no ->
+			Byte1 = LengthCode,
+			MaskBytes = []
+		;	Byte1 is 0x80 \/ LengthCode,
+			MaskBytes = MaskingKey
+		),
+		put_byte(Stream, Byte0),
+		put_byte(Stream, Byte1),
+		write_bytes(ExtendedLengthBytes, Stream),
+		write_bytes(MaskBytes, Stream),
+		(	MaskingKey == no ->
+			write_bytes(Payload, Stream)
+		;	write_masked_bytes(Payload, MaskingKey, 0, Stream)
+		).
+
+	write_masked_bytes([], _Key, _Index, _Stream).
+	write_masked_bytes([Byte| Bytes], [Key0, Key1, Key2, Key3], Index, Stream) :-
+		masking_byte(Index, Key0, Key1, Key2, Key3, KeyByte),
+		MaskedByte is xor(Byte, KeyByte),
+		put_byte(Stream, MaskedByte),
+		NextIndex is (Index + 1) mod 4,
+		write_masked_bytes(Bytes, [Key0, Key1, Key2, Key3], NextIndex, Stream).
 
 	final(Frame, Final) :-
 		normalize_frame(Frame, frame(Final, _Opcode, _Payload, _Properties), _MaskingKey, _ReservedBits).
@@ -293,7 +401,7 @@
 		).
 
 	parse_bytes(Bytes, Frame) :-
-		(	valid_byte_list(Bytes) ->
+		(	valid(list(byte), Bytes) ->
 			parse_valid_bytes(Bytes, Frame)
 		;	domain_error(http_websocket_byte_sequence, Bytes)
 		).
@@ -318,7 +426,8 @@
 			validate_opcode(Opcode),
 			validate_payload(Payload, PayloadLength),
 			normalize_properties(Properties0, Properties, MaskingKey, ReservedBits),
-			validate_frame_semantics(Final, Opcode, Payload, PayloadLength),
+			validate_frame_header(Final, Opcode, Payload, PayloadLength),
+			validate_frame_payload(Opcode, Payload),
 			Frame = frame(Final, Opcode, Payload, Properties)
 		;	domain_error(http_websocket_frame, Frame0)
 		).
@@ -346,27 +455,19 @@
 		domain_error(http_websocket_opcode, Opcode).
 
 	validate_payload(Payload, PayloadLength) :-
-		(	var(Payload) ->
-			instantiation_error
-		; 	valid_payload_bytes(Payload, PayloadLength) ->
+		(	valid_payload_bytes(Payload, PayloadLength) ->
 			true
-		;	domain_error(http_websocket_payload, Payload)
+		;	ground(Payload) ->
+			domain_error(http_websocket_payload, Payload)
+		;	instantiation_error
 		).
 
 	valid_payload_bytes(Payload, PayloadLength) :-
 		PayloadLength == none,
 		!,
-		valid_byte_list(Payload).
+		valid(list(byte), Payload).
 	valid_payload_bytes(Payload, PayloadLength) :-
-		valid_byte_list_length(Payload, 0, PayloadLength).
-
-	valid_byte_list_length([], Length, Length).
-	valid_byte_list_length([Byte| Bytes], Length0, Length) :-
-		integer(Byte),
-		Byte >= 0,
-		Byte =< 255,
-		Length1 is Length0 + 1,
-		valid_byte_list_length(Bytes, Length1, Length).
+		valid(list(byte, PayloadLength), Payload).
 
 	normalize_properties(Properties0, Properties, MaskingKey, ReservedBits) :-
 		(	\+ ground(Properties0) ->
@@ -395,11 +496,7 @@
 		domain_error(http_websocket_property, Property).
 
 	validate_masking_key(Key) :-
-		(	Key = [Byte0, Byte1, Byte2, Byte3],
-			valid_byte(Byte0),
-			valid_byte(Byte1),
-			valid_byte(Byte2),
-			valid_byte(Byte3) ->
+		(	valid(list(byte, 4), Key) ->
 			true
 		;	domain_error(http_websocket_masking_key, Key)
 		).
@@ -439,47 +536,37 @@
 		),
 		Bits3 = [].
 
-	validate_frame_semantics(Final, Opcode, Payload, PayloadLength) :-
+	% An extended length code already exceeds the control-frame payload limit.
+	validate_frame_header(Final, Opcode, Payload, PayloadLength) :-
 		(	control_opcode(Opcode) ->
-			Final == final,
-			( 	PayloadLength == none ->
-				length(Payload, Length)
-			; 	Length = PayloadLength
-			),
-			Length =< 125,
-			validate_close_payload(Opcode, Payload)
+			(	Final == final,
+				(	PayloadLength == none ->
+					length(Payload, Length)
+				;	Length = PayloadLength
+				),
+				Length =< 125,
+				\+ (Opcode == close, Length =:= 1) ->
+				true
+			;	domain_error(http_websocket_frame, frame(Final, Opcode, Payload, _))
+			)
 		;	true
-		),
-		!.
-	validate_frame_semantics(Final, Opcode, Payload, _PayloadLength) :-
-		domain_error(http_websocket_frame, frame(Final, Opcode, Payload, _)).
+		).
 
 	control_opcode(close).
 	control_opcode(ping).
 	control_opcode(pong).
 
-	validate_close_payload(close, Payload) :-
+	validate_frame_payload(close, Payload) :-
 		!,
 		(	Payload == [] ->
 			true
 		;	Payload = [Byte0, Byte1| _],
 			Code is (Byte0 << 8) \/ Byte1,
-			valid_close_code(Code)
-		).
-	validate_close_payload(_Opcode, _Payload).
-
-	valid_close_code(Code) :-
-		Code >= 1000,
-		Code =< 4999,
-		Code =\= 1004,
-		Code =\= 1005,
-		Code =\= 1006,
-		Code =\= 1015,
-		(	Code =< 1014 ->
+			^^valid_close_code(Code) ->
 			true
-		;	Code >= 3000
-		),
-		!.
+		;	domain_error(http_websocket_frame, frame(final, close, Payload, _))
+		).
+	validate_frame_payload(_Opcode, _Payload).
 
 	properties_from_components(ReservedBits, MaskingKey, Properties) :-
 		(	ReservedBits == [] ->
@@ -495,12 +582,14 @@
 		decode_first_byte(Byte0, Final, Opcode, ReservedBits),
 		MaskFlag is (Byte1 >> 7) /\ 0x01,
 		LengthCode is Byte1 /\ 0x7F,
-		phrase(decode_payload_length(LengthCode, PayloadLength), Input, AfterLength),
+		validate_frame_header(Final, Opcode, PayloadBytes, LengthCode),
+		decode_payload_length(LengthCode, PayloadLength, Input, AfterLength),
 		phrase(decode_masking_key(MaskFlag, MaskingKey), AfterLength, AfterKey),
 		payload_bytes(PayloadLength, PayloadBytes0, AfterKey, Rest),
 		mask_or_unmask_payload(MaskingKey, PayloadBytes0, PayloadBytes),
 		properties_from_components(ReservedBits, MaskingKey, Properties),
-		frame(Final, Opcode, PayloadBytes, Properties, Frame).
+		validate_frame_payload(Opcode, PayloadBytes),
+		Frame = frame(Final, Opcode, PayloadBytes, Properties).
 
 	encode_frame(frame(Final, Opcode, PayloadBytes, _Properties), MaskingKey, ReservedBits, PayloadLength) -->
 		{ 	payload_length_encoding(PayloadLength, LengthCode, ExtendedLengthBytes),
@@ -513,22 +602,10 @@
 		masking_key_bytes(MaskingKey),
 		bytes(EncodedPayloadBytes).
 
-	decode_payload_length(LengthCode, PayloadLength) -->
-		{ 	LengthCode =< 125,
-			PayloadLength = LengthCode
-		},
-		!.
-	decode_payload_length(126, PayloadLength) -->
-		[Byte0, Byte1],
-		{ 	PayloadLength is (Byte0 << 8) \/ Byte1,
-			PayloadLength >= 126
-		}.
-	decode_payload_length(127, PayloadLength) -->
-		[Byte0, Byte1, Byte2, Byte3, Byte4, Byte5, Byte6, Byte7],
-		{ 	PayloadLength is (Byte0 << 56) \/ (Byte1 << 48) \/ (Byte2 << 40) \/ (Byte3 << 32) \/ (Byte4 << 24) \/ (Byte5 << 16) \/ (Byte6 << 8) \/ Byte7,
-			PayloadLength >= 65536,
-			PayloadLength =< 0x7FFFFFFFFFFFFFFF
-		}.
+	decode_payload_length(LengthCode, PayloadLength, Input, Rest) :-
+		extended_length_size(LengthCode, Size),
+		payload_bytes(Size, LengthBytes, Input, Rest),
+		payload_length(LengthCode, LengthBytes, PayloadLength).
 
 	decode_masking_key(0, no) -->
 		[].
@@ -657,24 +734,30 @@
 	masking_byte(2, _Key0, _Key1, Key2, _Key3, Key2).
 	masking_byte(3, _Key0, _Key1, _Key2, Key3, Key3).
 
-	read_payload_length(_Stream, LengthCode, PayloadLength) :-
-		LengthCode =< 125,
-		!,
-		PayloadLength = LengthCode.
-	read_payload_length(Stream, 126, PayloadLength) :-
-		!,
-		read_required_bytes(2, Stream, [Byte0, Byte1]),
+	read_payload_length(Stream, LengthCode, PayloadLength) :-
+		extended_length_size(LengthCode, Size),
+		read_required_bytes(Size, Stream, LengthBytes),
+		payload_length(LengthCode, LengthBytes, PayloadLength).
+
+	extended_length_size(126, 2) :-
+		!.
+	extended_length_size(127, 8) :-
+		!.
+	extended_length_size(_LengthCode, 0).
+
+	payload_length(LengthCode, [], LengthCode).
+	payload_length(126, [Byte0, Byte1], PayloadLength) :-
 		PayloadLength is (Byte0 << 8) \/ Byte1,
-		PayloadLength >= 126,
-		!.
-	read_payload_length(Stream, 127, PayloadLength) :-
-		read_required_bytes(8, Stream, [Byte0, Byte1, Byte2, Byte3, Byte4, Byte5, Byte6, Byte7]),
+		(	PayloadLength >= 126 ->
+			true
+		;	domain_error(http_websocket_frame_length, PayloadLength)
+		).
+	payload_length(127, [Byte0, Byte1, Byte2, Byte3, Byte4, Byte5, Byte6, Byte7], PayloadLength) :-
 		PayloadLength is (Byte0 << 56) \/ (Byte1 << 48) \/ (Byte2 << 40) \/ (Byte3 << 32) \/ (Byte4 << 24) \/ (Byte5 << 16) \/ (Byte6 << 8) \/ Byte7,
-		PayloadLength >= 65536,
-		PayloadLength =< 0x7FFFFFFFFFFFFFFF,
-		!.
-	read_payload_length(_Stream, _LengthCode, _PayloadLength) :-
-		domain_error(http_websocket_byte_sequence, end_of_file).
+		(	PayloadLength >= 65536, PayloadLength =< 0x7FFFFFFFFFFFFFFF ->
+			true
+		;	domain_error(http_websocket_frame_length, PayloadLength)
+		).
 
 	read_masking_key(0, _Stream, no).
 	read_masking_key(1, Stream, MaskingKey) :-
@@ -719,15 +802,5 @@
 	write_bytes([Byte| Bytes], Stream) :-
 		put_byte(Stream, Byte),
 		write_bytes(Bytes, Stream).
-
-	valid_byte(Byte) :-
-		integer(Byte),
-		Byte >= 0,
-		Byte =< 255.
-
-	valid_byte_list([]).
-	valid_byte_list([Byte| Bytes]) :-
-		valid_byte(Byte),
-		valid_byte_list(Bytes).
 
 :- end_object.

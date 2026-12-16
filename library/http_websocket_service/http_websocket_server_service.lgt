@@ -23,7 +23,7 @@
 	extends(http_websocket_service(_HTTPTransport_, server, _Representation_))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
 		date is 2026-12-15,
 		comment is 'Server-side convenience for callback-driven WebSocket sessions, including registry-backed broadcast helpers.',
@@ -73,7 +73,8 @@
 			'Option ``auto_pong(off)``' - 'Disables automatic pong replies. This is the default.',
 			'Option ``keepalive_interval(Seconds)``' - 'Schedules empty ping messages when the peer stays silent for the given positive number of seconds. This option requires backend thread support.',
 			'Option ``idle_timeout(Seconds)``' - 'Closes the session with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation after the given positive number of seconds without an inbound message. This option requires backend thread support.',
-			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.'
+			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.',
+			'Option ``max_message_length(Bytes)``' - 'Limits the total wire payload of each text or binary message, including all fragments. Oversized messages are treated as ``1009`` close errors.'
 		]
 	]).
 
@@ -90,12 +91,11 @@
 			'``Control`` is already registered for another open-ended WebSocket server loop' - permission_error(reuse, http_websocket_service_shutdown_control, 'Control'),
 			'The WebSocket opening response is invalid' - domain_error(http_socket_transport_websocket_response, 'Response'),
 			'``SessionHandler`` is a variable' - instantiation_error,
-			'``SessionHandler`` is not a valid WebSocket service handler' - domain_error(http_websocket_service_handler, 'SessionHandler'),
-			'The delegated session loop raises a WebSocket session error' - domain_error(http_websocket_session_sequence, 'Frame'),
-			'``SessionHandler`` returns an invalid registry action' - domain_error(http_websocket_service_handler_action, 'Action')
+			'``SessionHandler`` is not a valid WebSocket service handler' - domain_error(http_websocket_service_handler, 'SessionHandler')
 		],
 		remarks is [
 			'Thread support' - 'This helper requires backend thread support so that multiple sessions can stay active concurrently.',
+			'Session errors' - 'Errors in a session are reported as warnings and close that connection. The listener continues accepting connections.',
 			'Handler actions' - 'Plain normalized messages are written back to the originating session. ``broadcast(Message)`` queues ``Message`` for all registered sessions and ``broadcast_others(Message)`` queues it for all registered sessions except the originating one.'
 		]
 	]).
@@ -117,15 +117,15 @@
 			'Timed session-loop options are not available on this backend' - existence_error(http_websocket_service, timing),
 			'The WebSocket opening response is invalid' - domain_error(http_socket_transport_websocket_response, 'Response'),
 			'``SessionHandler`` is a variable' - instantiation_error,
-			'``SessionHandler`` is not a valid WebSocket service handler' - domain_error(http_websocket_service_handler, 'SessionHandler'),
-			'The delegated session loop raises a WebSocket session error' - domain_error(http_websocket_session_sequence, 'Frame'),
-			'``SessionHandler`` returns an invalid registry action' - domain_error(http_websocket_service_handler_action, 'Action')
+			'``SessionHandler`` is not a valid WebSocket service handler' - domain_error(http_websocket_service_handler, 'SessionHandler')
 		],
 		remarks is [
 			'Option ``auto_pong(on|off)``' - 'Controls automatic pong replies in each active session loop.',
 			'Option ``keepalive_interval(Seconds)``' - 'Schedules empty ping messages when a peer stays silent for the given positive number of seconds.',
 			'Option ``idle_timeout(Seconds)``' - 'Closes a session with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation after the given positive number of seconds without an inbound message.',
-			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in each session loop. Use a non-negative integer.'
+			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in each session loop. Use a non-negative integer.',
+			'Option ``max_message_length(Bytes)``' - 'Limits the total wire payload of each text or binary message, including all fragments. Oversized messages are treated as ``1009`` close errors.',
+			'Session errors' - 'Errors in a session are reported as warnings and close that connection. The listener continues accepting connections.'
 		]
 	]).
 
@@ -204,201 +204,200 @@
 
 	:- if(current_logtalk_flag(threads, supported)).
 
-	:- uses(user, [
-		setup_call_cleanup/3
-	]).
+		:- uses(user, [
+			setup_call_cleanup/3
+		]).
 
-	serve_until_shutdown(Listener, HandshakeHandler, SessionHandler, Registry, Control) :-
-		serve_until_shutdown(Listener, HandshakeHandler, SessionHandler, Registry, Control, []).
+		serve_until_shutdown(Listener, HandshakeHandler, SessionHandler, Registry, Control) :-
+			serve_until_shutdown(Listener, HandshakeHandler, SessionHandler, Registry, Control, []).
 
-	serve_until_shutdown(Listener, HandshakeHandler, SessionHandler, Registry, Control, Options) :-
-		validate_session_registry(Registry),
-		setup_call_cleanup(
-			register_shutdown_control(Control, Listener, RunId),
-			serve_until_shutdown_loop(Listener, HandshakeHandler, SessionHandler, Registry, Control, RunId, Options),
-			(	catch(close_listener(Listener), _, true),
-				cleanup_shutdown_control(Control, RunId)
-			)
-		).
+		serve_until_shutdown(Listener, HandshakeHandler, SessionHandler, Registry, Control, Options) :-
+			validate_session_registry(Registry),
+			^^validate_session_handler(SessionHandler),
+			^^check_loop_options(Options),
+			setup_call_cleanup(
+				register_shutdown_control(Control, Listener, RunId),
+				serve_until_shutdown_loop(Listener, HandshakeHandler, SessionHandler, Registry, Control, RunId, Options),
+				(	catch(close_listener(Listener), _, true),
+					cleanup_shutdown_control(Control, RunId)
+				)
+			).
 
-	request_shutdown(Control) :-
-		(	var(Control) ->
-			instantiation_error
-		;	shutdown_control_(Control, _Listener, RunId) ->
-			force_shutdown_control(Control, RunId)
-		;	existence_error(http_websocket_service_shutdown_control, Control)
-		).
+		request_shutdown(Control) :-
+			(	var(Control) ->
+				instantiation_error
+			;	shutdown_control_(Control, _Listener, RunId) ->
+				force_shutdown_control(Control, RunId)
+			;	existence_error(http_websocket_service_shutdown_control, Control)
+			).
 
-	validate_session_registry(Registry) :-
-		http_websocket_service_registry(_Representation_)::session_count(Registry, _Count).
+		validate_session_registry(Registry) :-
+			http_websocket_service_registry(_Representation_)::session_count(Registry, _Count).
 
-	register_shutdown_control(Control, Listener, RunId) :-
-		(	var(Control) ->
-			instantiation_error
-		;	\+ shutdown_control_(Control, _, _),
-			allocate_shutdown_run_id(RunId),
-			assertz(shutdown_control_(Control, Listener, RunId)) ->
-			true
-		;	permission_error(reuse, http_websocket_service_shutdown_control, Control)
-		).
+		register_shutdown_control(Control, Listener, RunId) :-
+			(	var(Control) ->
+				instantiation_error
+			;	\+ shutdown_control_(Control, _, _),
+				allocate_shutdown_run_id(RunId),
+				assertz(shutdown_control_(Control, Listener, RunId)) ->
+				true
+			;	permission_error(reuse, http_websocket_service_shutdown_control, Control)
+			).
 
-	allocate_shutdown_run_id(RunId) :-
-		(	retract(shutdown_seed_(CurrentRunId)) ->
-			RunId is CurrentRunId + 1
-		;	RunId = 1
-		),
-		assertz(shutdown_seed_(RunId)).
+		allocate_shutdown_run_id(RunId) :-
+			(	retract(shutdown_seed_(CurrentRunId)) ->
+				RunId is CurrentRunId + 1
+			;	RunId = 1
+			),
+			assertz(shutdown_seed_(RunId)).
 
-	cleanup_shutdown_control(Control, RunId) :-
-		retractall(active_worker_(Control, RunId, _Worker)),
-		retractall(shutdown_requested_(Control, RunId)),
-		retractall(shutdown_control_(Control, _Listener, RunId)).
+		cleanup_shutdown_control(Control, RunId) :-
+			retractall(active_worker_(Control, RunId, _Worker)),
+			retractall(shutdown_requested_(Control, RunId)),
+			retractall(shutdown_control_(Control, _Listener, RunId)).
 
-	force_shutdown_control(Control, RunId) :-
-		(	shutdown_requested_(Control, RunId) ->
-			true
-		;	assertz(shutdown_requested_(Control, RunId))
-		),
-		(	shutdown_control_(Control, Listener, RunId) ->
-			catch(request_listener_shutdown(Listener), _, true)
-		;	true
-		).
+		force_shutdown_control(Control, RunId) :-
+			(	shutdown_requested_(Control, RunId) ->
+				true
+			;	assertz(shutdown_requested_(Control, RunId))
+			),
+			(	shutdown_control_(Control, Listener, RunId) ->
+				catch(request_listener_shutdown(Listener), _, true)
+			;	true
+			).
 
-	shutdown_requested(Control, RunId) :-
-		shutdown_requested_(Control, RunId).
+		shutdown_requested(Control, RunId) :-
+			shutdown_requested_(Control, RunId).
 
-	serve_until_shutdown_loop(Listener, HandshakeHandler, SessionHandler, Registry, Control, RunId, Options) :-
-		check_finished_workers(Control, RunId),
-		(	shutdown_requested(Control, RunId) ->
-			wait_for_active_workers(Control, RunId)
-		;	accept_session_connection(Listener, HandshakeHandler, Control, RunId, Outcome),
-			(	Outcome = accepted(Connection) ->
-				spawn_session_worker(Control, RunId, Connection, Registry, SessionHandler, Options),
-				serve_until_shutdown_loop(Listener, HandshakeHandler, SessionHandler, Registry, Control, RunId, Options)
-			;	Outcome == recoverable ->
-				serve_until_shutdown_loop(Listener, HandshakeHandler, SessionHandler, Registry, Control, RunId, Options)
-			;	wait_for_active_workers(Control, RunId)
-			)
-		).
+		serve_until_shutdown_loop(Listener, HandshakeHandler, SessionHandler, Registry, Control, RunId, Options) :-
+			check_finished_workers(Control, RunId),
+			(	shutdown_requested(Control, RunId) ->
+				wait_for_active_workers(Control, RunId)
+			;	accept_session_connection(Listener, HandshakeHandler, Control, RunId, Outcome),
+				(	Outcome = accepted(Connection) ->
+					spawn_session_worker(Control, RunId, Connection, Registry, SessionHandler, Options),
+					serve_until_shutdown_loop(Listener, HandshakeHandler, SessionHandler, Registry, Control, RunId, Options)
+				;	Outcome == recoverable ->
+					serve_until_shutdown_loop(Listener, HandshakeHandler, SessionHandler, Registry, Control, RunId, Options)
+				;	wait_for_active_workers(Control, RunId)
+				)
+			).
 
-	accept_session_connection(Listener, HandshakeHandler, Control, RunId, Outcome) :-
-		catch(serve_websocket_once(Listener, HandshakeHandler, Connection, _Response, _ClientInfo), Error, true),
-		(	var(Error) ->
-			Outcome = accepted(Connection)
-		;	shutdown_requested(Control, RunId) ->
-			Outcome = shutdown
-		;	recoverable_accept_error(Error) ->
-			Outcome = recoverable
-		;	force_shutdown_control(Control, RunId),
-			throw(Error)
-		).
-
-	recoverable_accept_error(error(domain_error(http_socket_transport_websocket_response, _Response), _Context)).
-	recoverable_accept_error(error(existence_error(http_socket_transport_websocket_request, end_of_file), _Context)).
-
-	spawn_session_worker(Control, RunId, Connection, Registry, SessionHandler, Options) :-
-		Goal = serve_session_worker(Control, RunId, Connection, Registry, SessionHandler, Options),
-		catch(
-			threaded_once(Goal, Tag),
-			Error,
-			(	force_shutdown_control(Control, RunId),
-				catch(close_connection(Connection), _, true),
+		accept_session_connection(Listener, HandshakeHandler, Control, RunId, Outcome) :-
+			catch(serve_websocket_once(Listener, HandshakeHandler, Connection, _Response, _ClientInfo), Error, true),
+			(	var(Error) ->
+				Outcome = accepted(Connection)
+			;	shutdown_requested(Control, RunId) ->
+				Outcome = shutdown
+			;	recoverable_accept_error(Error) ->
+				Outcome = recoverable
+			;	force_shutdown_control(Control, RunId),
 				throw(Error)
-			)
-		),
-		register_active_worker(Control, RunId, worker(Tag, Goal)).
+			).
 
-	serve_session_worker(Control, RunId, Connection, Registry, SessionHandler, Options) :-
-		setup_call_cleanup(
-			true,
+		recoverable_accept_error(error(domain_error(http_socket_transport_websocket_response, _Response), _Context)).
+		recoverable_accept_error(error(existence_error(http_socket_transport_websocket_request, end_of_file), _Context)).
+
+		spawn_session_worker(Control, RunId, Connection, Registry, SessionHandler, Options) :-
+			Goal = serve_registered_session(Connection, Registry, SessionHandler, Options),
 			catch(
-				serve_registered_session(Connection, Registry, SessionHandler, Options),
+				threaded_once(Goal, Tag),
 				Error,
 				(	force_shutdown_control(Control, RunId),
+					catch(close_connection(Connection), _, true),
 					throw(Error)
 				)
 			),
-			threaded_notify(websocket_service_worker_finished(Control, RunId))
-		).
+			register_active_worker(Control, RunId, worker(Tag, Goal)).
 
-	serve_registered_session(Connection, Registry, SessionHandler, Options) :-
-		http_websocket_service_registry(_Representation_)::register(Registry, Session),
-		setup_call_cleanup(
-			^^initial_state(State0),
+		serve_registered_session(Connection, Registry, SessionHandler, Options) :-
 			setup_call_cleanup(
 				true,
-				^^run_session_connection(Connection, handler_registry(Registry, Session, SessionHandler), State0, _State, Options),
-				http_websocket_service_registry(_Representation_)::unregister(Registry, Session)
-			),
-			catch(close_connection(Connection), _, true)
-		).
+				setup_call_cleanup(
+					http_websocket_service_registry(_Representation_)::register(Registry, Session),
+					ignore(catch(
+						(	^^initial_state(State0),
+							^^run_session_connection(Connection, handler_registry(Registry, Session, SessionHandler), State0, _State, Options)
+						),
+						Error,
+						logtalk::print_message(warning, http_websocket_service, session_error(Error))
+					)),
+					http_websocket_service_registry(_Representation_)::unregister(Registry, Session)
+				),
+				catch(close_connection(Connection), _, true)
+			).
 
-	register_active_worker(Control, RunId, Worker) :-
-		assertz(active_worker_(Control, RunId, Worker)).
+		:- multifile(logtalk::message_tokens//2).
 
-	unregister_active_worker(Control, RunId, Worker) :-
-		retractall(active_worker_(Control, RunId, Worker)).
+		logtalk::message_tokens(session_error(Error), http_websocket_service) -->
+			['WebSocket session ended with error ~q'-[Error], nl].
 
-	current_active_workers(Control, RunId, Workers) :-
-		findall(Worker, active_worker_(Control, RunId, Worker), Workers).
+		register_active_worker(Control, RunId, Worker) :-
+			assertz(active_worker_(Control, RunId, Worker)).
 
-	check_finished_workers(Control, RunId) :-
-		collect_finished_workers(Control, RunId, no_error, Error),
-		(	Error == no_error ->
-			true
-		;	throw(Error)
-		).
+		unregister_active_worker(Control, RunId, Worker) :-
+			retractall(active_worker_(Control, RunId, Worker)).
 
-	wait_for_active_workers(Control, RunId) :-
-		current_active_workers(Control, RunId, Workers),
-		wait_for_workers(Workers, Control, RunId, no_error, Error),
-		(	Error == no_error ->
-			true
-		;	throw(Error)
-		).
+		current_active_workers(Control, RunId, Workers) :-
+			findall(Worker, active_worker_(Control, RunId, Worker), Workers).
 
-	wait_for_workers([], _Control, _RunId, Error, Error).
-	wait_for_workers([worker(Tag, Goal)| Workers], Control, RunId, Error0, Error) :-
-		wait_for_worker(Tag, Goal, Control, RunId, Error0, Error1),
-		wait_for_workers(Workers, Control, RunId, Error1, Error).
+		check_finished_workers(Control, RunId) :-
+			collect_finished_workers(Control, RunId, no_error, Error),
+			(	Error == no_error ->
+				true
+			;	throw(Error)
+			).
 
-	wait_for_worker(Tag, Goal, Control, RunId, Error0, Error) :-
-		unregister_active_worker(Control, RunId, worker(Tag, Goal)),
-		catch(threaded_exit(Goal, Tag), WorkerError, true),
-		remember_worker_error(Error0, WorkerError, Error).
+		wait_for_active_workers(Control, RunId) :-
+			current_active_workers(Control, RunId, Workers),
+			wait_for_workers(Workers, Control, RunId, no_error, Error),
+			(	Error == no_error ->
+				true
+			;	throw(Error)
+			).
 
-	collect_finished_workers(Control, RunId, Error0, Error) :-
-		current_active_workers(Control, RunId, Workers),
-		collect_finished_workers(Workers, Control, RunId, Error0, Error).
+		wait_for_workers([], _Control, _RunId, Error, Error).
+		wait_for_workers([worker(Tag, Goal)| Workers], Control, RunId, Error0, Error) :-
+			wait_for_worker(Tag, Goal, Control, RunId, Error0, Error1),
+			wait_for_workers(Workers, Control, RunId, Error1, Error).
 
-	collect_finished_workers([], _Control, _RunId, Error, Error).
-	collect_finished_workers([worker(Tag, Goal)| Workers], Control, RunId, Error0, Error) :-
-		collect_finished_worker(Tag, Goal, Control, RunId, Error0, Error1),
-		collect_finished_workers(Workers, Control, RunId, Error1, Error).
-
-	collect_finished_worker(Tag, Goal, Control, RunId, Error0, Error) :-
-		(	catch(threaded_peek(Goal, Tag), _, fail) ->
+		wait_for_worker(Tag, Goal, Control, RunId, Error0, Error) :-
 			unregister_active_worker(Control, RunId, worker(Tag, Goal)),
 			catch(threaded_exit(Goal, Tag), WorkerError, true),
-			remember_worker_error(Error0, WorkerError, Error)
-		;	Error = Error0
-		).
+			remember_worker_error(Error0, WorkerError, Error).
 
-	remember_worker_error(no_error, WorkerError, error(WorkerError)) :-
-		nonvar(WorkerError),
-		!.
-	remember_worker_error(Error, _WorkerError, Error).
+		collect_finished_workers(Control, RunId, Error0, Error) :-
+			current_active_workers(Control, RunId, Workers),
+			collect_finished_workers(Workers, Control, RunId, Error0, Error).
+
+		collect_finished_workers([], _Control, _RunId, Error, Error).
+		collect_finished_workers([worker(Tag, Goal)| Workers], Control, RunId, Error0, Error) :-
+			collect_finished_worker(Tag, Goal, Control, RunId, Error0, Error1),
+			collect_finished_workers(Workers, Control, RunId, Error1, Error).
+
+		collect_finished_worker(Tag, Goal, Control, RunId, Error0, Error) :-
+			(	catch(threaded_peek(Goal, Tag), _, fail) ->
+				unregister_active_worker(Control, RunId, worker(Tag, Goal)),
+				catch(threaded_exit(Goal, Tag), WorkerError, true),
+				remember_worker_error(Error0, WorkerError, Error)
+			;	Error = Error0
+			).
+
+		remember_worker_error(no_error, WorkerError, error(WorkerError)) :-
+			nonvar(WorkerError),
+			!.
+		remember_worker_error(Error, _WorkerError, Error).
 
 	:- else.
 
-	serve_until_shutdown(_Listener, _HandshakeHandler, _SessionHandler, _Registry, _Control) :-
-		existence_error(http_websocket_server_service, registry).
+		serve_until_shutdown(_Listener, _HandshakeHandler, _SessionHandler, _Registry, _Control) :-
+			existence_error(http_websocket_server_service, registry).
 
-	serve_until_shutdown(_Listener, _HandshakeHandler, _SessionHandler, _Registry, _Control, _Options) :-
-		existence_error(http_websocket_server_service, registry).
+		serve_until_shutdown(_Listener, _HandshakeHandler, _SessionHandler, _Registry, _Control, _Options) :-
+			existence_error(http_websocket_server_service, registry).
 
-	request_shutdown(_Control) :-
-		existence_error(http_websocket_server_service, registry).
+		request_shutdown(_Control) :-
+			existence_error(http_websocket_server_service, registry).
 
 	:- endif.
 
@@ -417,6 +416,7 @@
 	]).
 
 :- end_object.
+
 
 :- object(http_websocket_server_service,
 	extends(http_websocket_server_service(http_socket_transport, atom))).

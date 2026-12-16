@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:1,
+		version is 1:2:2,
 		author is 'Paulo Moura',
 		date is 2026-12-15,
 		comment is 'Unit tests for the "http_websocket" library.'
@@ -49,7 +49,8 @@
 		atomic_list_concat/2, setup_call_cleanup/3
 	]).
 
-	condition(current_object(_HTTPTransport_)).
+	condition :-
+		current_object(_HTTPTransport_).
 
 	cover(http_websocket).
 	cover(http_websocket(_)).
@@ -57,13 +58,15 @@
 	test(http_websocket_send_text_mode, true) :-
 		http_websocket(codes)::predicate_property(send_text(_, _), mode(send_text(+compound, +term), one_or_error)).
 
-	test(http_websocket_public_default_options, deterministic(Defaults == [transport(default), auto_pong(on), max_payload_length(none)])) :-
+	test(http_websocket_public_default_options, deterministic(Defaults == [transport(default), auto_pong(on), max_payload_length(none), max_message_length(none)])) :-
 		http_websocket::default_options(Defaults).
 
 	test(http_websocket_public_valid_options, deterministic) :-
 		http_websocket(codes)::check_options([
-			transport(default), initial_messages([message(text, codes([0'A]))]),
-			fragment_size(10), key('dGhlIHNhbXBsZSBub25jZQ==')
+			transport(default), initial_messages([message(text, [0'A])]),
+			auto_pong(on), keepalive_interval(10), idle_timeout(30),
+			fragment_size(10), max_payload_length(32), max_message_length(64),
+			key('dGhlIHNhbXBsZSBub25jZQ==')
 		]).
 
 	test(http_websocket_open_rejects_variable_option, error(instantiation_error)) :-
@@ -83,6 +86,25 @@
 
 	test(http_websocket_open_session_rejects_invalid_loop_option, error(domain_error(option, idle_timeout(none)))) :-
 		http_websocket::open_session('ws://127.0.0.1/chat', unused_handler, _, _, [idle_timeout(none)]).
+
+	test(http_websocket_open_session_prepares_first_initial_messages, deterministic) :-
+		Options = [
+			initial_messages([message(text, [65]), message(close, status(1000, []))]),
+			transport(default), auto_pong(off), initial_messages([message(text, [66])])
+		],
+		http_websocket(codes) << parse_transport_options(Transport, Prepared, Forwarded, Options),
+		assertion(Transport == default),
+		assertion(Prepared == [
+			prepared(message(text, [65]), [65], 1),
+			prepared(message(close, status(1000)), [3, 232], 2)
+		]),
+		assertion(Forwarded == [auto_pong(off)]).
+
+	test(http_websocket_open_session_rejects_invalid_initial_messages_before_url, error(domain_error(option, initial_messages([message(text, atom_payload)])))) :-
+		http_websocket(codes)::open_session(_, unused_handler, _, _, [initial_messages([message(text, atom_payload)])]).
+
+	test(http_websocket_open_session_checks_duplicate_initial_messages, error(domain_error(option, initial_messages([message(binary, [256])])))) :-
+		http_websocket::open_session(_, unused_handler, _, _, [initial_messages([]), initial_messages([message(binary, [256])])]).
 
 	:- if(current_logtalk_flag(threads, supported)).
 
@@ -188,7 +210,7 @@
 				),
 				catch(close_listener(Listener), _, true)
 			),
-			CloseMessage == message(close, status(1000, codes([0xE9, 0xA3]))).
+			CloseMessage == message(close, status(1000, [0xE9, 0xA3])).
 
 		test(http_websocket_callback_text_representations, deterministic, [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
 			atom_codes(Reason, [0xE9]),
@@ -197,13 +219,13 @@
 				open_listener('127.0.0.1', Port, Listener, []),
 				(	threaded_once(server_serve_codes(Listener, ServerState, []), Tag),
 					websocket_url(Port, URL),
-					http_websocket(chars)::open_session(URL, websocket_close_after_echo_handler(chars(Chars)), _, ClientState, [transport(_HTTPTransport_), initial_messages([message(text, chars(Chars))])]),
+					http_websocket(chars)::open_session(URL, websocket_close_after_echo_handler(Chars, _HTTPTransport_, chars), _, ClientState, [transport(_HTTPTransport_), initial_messages([message(text, Chars)])]),
 					threaded_exit(server_serve_codes(Listener, ServerState, []), Tag)
 				),
 				catch(close_listener(Listener), _, true)
 			),
-			ServerState == session_state(idle, closed(status(1000, codes([0xE9])), status(1000, codes([0xE9])))),
-			ClientState == session_state(idle, closed(status(1000, chars(Chars)), status(1000, chars(Chars)))).
+			ServerState == session_state(idle, closed(status(1000, [0xE9]), status(1000, [0xE9]))),
+			ClientState == session_state(idle, closed(status(1000, Chars), status(1000, Chars))).
 
 		test(http_websocket_codes_idle_timeout_reason, deterministic) :-
 			Options = [idle_timeout(0.1)],
@@ -221,7 +243,7 @@
 				catch(close_listener(Listener), _, true)
 			),
 			atom_chars(idle_timeout, Reason),
-			Close == message(close, status(1001, chars(Reason))).
+			Close == message(close, status(1001, Reason)).
 
 		% auxiliary predicates
 
@@ -229,8 +251,8 @@
 			http_websocket(codes)::accept(Listener, WebSocket, _, [transport(_HTTPTransport_)]),
 			setup_call_cleanup(
 				true,
-				(	http_websocket(codes)::receive_text(WebSocket, codes([0xE9, 0xA3])),
-					http_websocket(codes)::send_text(WebSocket, codes([0xE9, 0xA3])),
+				(	http_websocket(codes)::receive_text(WebSocket, [0xE9, 0xA3]),
+					http_websocket(codes)::send_text(WebSocket, [0xE9, 0xA3]),
 					http_websocket(codes)::receive_json(WebSocket, JSON),
 					http_websocket(codes)::send_json(WebSocket, JSON),
 					http_websocket(codes)::receive_term(WebSocket, Term),
@@ -246,9 +268,9 @@
 				http_websocket(chars)::open(URL, WebSocket, [transport(_HTTPTransport_)]),
 				(	catch(http_websocket(codes)::property(WebSocket, role(_)), error(domain_error(http_websocket_handle, WebSocket), _), WrongRepresentation = rejected),
 					WrongRepresentation == rejected,
-					http_websocket(chars)::send(WebSocket, text(chars(Chars)), [fragment_size(1)]),
+					http_websocket(chars)::send(WebSocket, text(Chars), [fragment_size(1)]),
 					http_websocket(chars)::receive_text(WebSocket, Echo),
-					Echo == chars(Chars),
+					Echo == Chars,
 					JSON = {message-Unicode},
 					http_websocket(chars)::send_json(WebSocket, JSON),
 					http_websocket(chars)::receive_json(WebSocket, ReplyJSON),
@@ -256,7 +278,7 @@
 					http_websocket(chars)::send_term(WebSocket, text(Unicode)),
 					http_websocket(chars)::receive_term(WebSocket, ReplyTerm),
 					ReplyTerm == text(Unicode),
-					http_websocket(chars)::close(WebSocket, status(1000, chars(Chars)))
+					http_websocket(chars)::close(WebSocket, status(1000, Chars))
 				),
 				catch(http_websocket(chars)::close(WebSocket), _, true)
 			).
@@ -277,7 +299,7 @@
 		client_direct_text_exchange(Port, session(Response, Role, Protocol, SentMessage, ReplyMessage)) :-
 			websocket_url(Port, URL),
 			normalized_message(text, hello, SentMessage),
-			http_websocket::open(URL, WebSocket, [transport(_HTTPTransport_), protocols([chat])]),
+			http_websocket::open(URL, WebSocket, [transport(_HTTPTransport_), protocols([chat]), max_message_length(1)]),
 			http_websocket::property(WebSocket, role(Role)),
 			http_websocket::property(WebSocket, response(Response)),
 			http_websocket::property(WebSocket, subprotocol(Protocol)),
@@ -286,7 +308,8 @@
 			catch(http_websocket::receive(WebSocket, _, [max_payload_length(-1)]), error(domain_error(option, max_payload_length(-1)), _), RejectedReceive = true),
 			RejectedReceive == true,
 			http_websocket::send(WebSocket, SentMessage),
-			http_websocket::receive(WebSocket, ReplyMessage),
+			http_websocket::receive(WebSocket, ReplyMessage, [max_message_length(11)]),
+			http_websocket::property(WebSocket, state(session_state(idle))),
 			http_websocket::close(WebSocket, status(1000, done)).
 
 		server_accept_json_exchange(Listener, ReceivedJSON) :-
@@ -325,7 +348,7 @@
 
 		client_open_session_exchange(Port, Response, State) :-
 			websocket_url(Port, URL),
-			http_websocket::open_session(URL, websocket_close_after_echo_handler, Response, State, [transport(_HTTPTransport_), protocols([chat]), initial_messages([message(text, hello)])]).
+			http_websocket::open_session(URL, websocket_close_after_echo_handler(done, _HTTPTransport_, atom), Response, State, [transport(_HTTPTransport_), protocols([chat]), initial_messages([message(text, hello)]), max_message_length(11)]).
 
 		server_serve_once_exchange(Listener, Response, State) :-
 			http_websocket::serve_once(Listener, websocket_echo_session_handler, Response, State, _ClientInfo, [transport(_HTTPTransport_), protocol(chat)]).

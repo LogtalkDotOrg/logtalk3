@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-08-12,
+		date is 2026-12-15,
 		comment is 'Auxiliary object defining the supported read options and default values for HTTP WebSocket sessions.'
 	]).
 
@@ -38,15 +38,21 @@
 
 	valid_option(auto_pong(AutoPong)) :-
 		once((AutoPong == on; AutoPong == off)).
-	valid_option(max_payload_length(MaxPayloadLength)) :-
-		(	MaxPayloadLength == none ->
+	valid_option(max_payload_length(Length)) :-
+		valid_length_limit(Length).
+	valid_option(max_message_length(Length)) :-
+		valid_length_limit(Length).
+
+	valid_length_limit(Length) :-
+		(	Length == none ->
 			true
-		;	integer(MaxPayloadLength),
-			MaxPayloadLength >= 0
+		;	integer(Length),
+			Length >= 0
 		).
 
 	default_option(auto_pong(off)).
 	default_option(max_payload_length(none)).
+	default_option(max_message_length(none)).
 
 	merged_options(UserOptions, MergedOptions) :-
 		^^merge_options(UserOptions, MergedOptions).
@@ -90,9 +96,9 @@
 	extends(http_websocket_messages(_Representation_))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-26,
+		date is 2026-12-15,
 		comment is 'Stateful WebSocket session predicates that build on top of the message layer to surface interleaved control frames, apply role-aware masking policies, and track close-handshake state. The callback-driven session loops are provided by the http_websocket_service library.',
 		parameters is [
 			'Role' - 'Peer role for masking policy. Possible values are ``client`` and ``server``.',
@@ -175,12 +181,14 @@
 			'The inbound frame/message sequence violates RFC 6455 session rules' - domain_error(http_websocket_session_sequence, 'Frame'),
 			'The inbound frame violates the current peer masking policy' - domain_error(http_websocket_session_masking, 'Frame'),
 			'The inbound frame uses unsupported extensions' - domain_error(http_websocket_session_extensions, 'Frame'),
-			'The inbound payload length exceeds the configured limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength')
+			'The inbound payload length exceeds the configured limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The inbound message length exceeds the configured limit' - domain_error(http_websocket_message_length_limit, 'MessageLength')
 		],
 		remarks is [
 			'Option ``auto_pong(on)``' - 'Automatically writes a pong message with the same payload when a ping message is read while still returning the ping message to the caller.',
 			'Option ``auto_pong(off)``' - 'Disables automatic pong replies. This is the default.',
-			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Use a non-negative integer.'
+			'Option ``max_payload_length(Bytes)``' - 'Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Use a non-negative integer.',
+			'Option ``max_message_length(Bytes)``' - 'Limits the total wire payload of each text or binary message, including all fragments. A non-negative integer sets a limit and ``none`` disables it.'
 		]
 	]).
 
@@ -281,15 +289,45 @@
 		]
 	]).
 
+	:- protected(read_limited_session_message/5).
+	:- mode(read_limited_session_message(+stream_or_alias, +compound, +compound, -compound, -term), one_or_error).
+	:- info(read_limited_session_message/5, [
+		comment is 'Reads the next session-level message with frame and message length limits, returning the updated pending-fragment bookkeeping term.',
+		argnames is ['Stream', 'State', 'Limits', 'Pending', 'Message'],
+		exceptions is [
+			'The session role parameter is neither ``client`` nor ``server``' - domain_error(http_websocket_session_role, '_Role_'),
+			'``Stream`` or ``State`` is a variable, or a retained fragment is not ground' - instantiation_error,
+			'``State`` is not a valid WebSocket session state' - domain_error(http_websocket_session_state, 'State'),
+			'A retained fragment is not a byte list' - domain_error(http_websocket_payload, 'Payload'),
+			'The inbound frame sequence is invalid' - domain_error(http_websocket_session_sequence, 'Frame'),
+			'The inbound frame violates the peer masking policy' - domain_error(http_websocket_session_masking, 'Frame'),
+			'The inbound frame uses unsupported extensions' - domain_error(http_websocket_session_extensions, 'Frame'),
+			'The inbound frame is invalid' - domain_error(http_websocket_frame, 'Frame'),
+			'The inbound opcode is invalid' - domain_error(http_websocket_opcode, 'Opcode'),
+			'The stream ends partway through a frame' - domain_error(http_websocket_byte_sequence, end_of_file),
+			'The declared payload length has an invalid encoding' - domain_error(http_websocket_frame_length, 'PayloadLength'),
+			'The frame payload length exceeds the configured frame limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The cumulative data payload length exceeds the configured message limit' - domain_error(http_websocket_message_length_limit, 'MessageLength'),
+			'The inbound text payload or close reason is invalid' - domain_error(http_websocket_message_text, 'TextBytes')
+		]
+	]).
+
 	:- protected(apply_session_read/6).
 	:- mode(apply_session_read(+stream_or_alias, +compound, +atom, +compound, +term, -compound), one_or_error).
 	:- info(apply_session_read/6, [
-		comment is 'Protected helper that applies the close-state and automatic control-message transitions for a message read outside this object and returns the updated session state.',
+		comment is 'Validates an externally read message or accepts the ``end_of_file`` sentinel, applies close-state and automatic control-message transitions, and returns the updated session state.',
 		argnames is ['Output', 'State', 'AutoPong', 'Pending', 'Message', 'UpdatedState'],
 		exceptions is [
 			'``State`` is not a valid WebSocket session state' - domain_error(http_websocket_session_state, 'State'),
 			'``AutoPong`` is not a supported automatic pong setting' - domain_error(http_websocket_session_read_option, auto_pong('AutoPong')),
-			'``Message`` is not a valid normalized WebSocket message term' - domain_error(http_websocket_message, 'Message')
+			'``Message`` is not ground' - instantiation_error,
+			'``Message`` is neither a WebSocket message term nor ``end_of_file``' - domain_error(http_websocket_message, 'Message'),
+			'``Message`` has an unsupported message type' - domain_error(http_websocket_message_type, 'Type'),
+			'``Message`` has an invalid byte payload' - domain_error(http_websocket_payload, 'Payload'),
+			'``Message`` has an invalid close payload' - domain_error(http_websocket_close_payload, 'Payload'),
+			'The close status code in ``Message`` is invalid' - domain_error(http_websocket_close_code, 'Code'),
+			'The text payload or close reason is not valid text for the selected representation' - domain_error(http_websocket_message_text, 'Text'),
+			'A ping, pong, or close payload exceeds 125 bytes' - domain_error(http_websocket_frame, 'Frame')
 		]
 	]).
 
@@ -314,6 +352,98 @@
 		argnames is ['Output', 'State', 'Error']
 	]).
 
+	:- protected(prepare_session_state/2).
+	:- mode(prepare_session_state(+compound, -compound), one_or_error).
+	:- info(prepare_session_state/2, [
+		comment is 'Validates a public session state and measures its retained data.',
+		argnames is ['State', 'PreparedState'],
+		exceptions is [
+			'``State`` is a variable or a retained fragment is not ground' - instantiation_error,
+			'``State`` is not a valid WebSocket session state' - domain_error(http_websocket_session_state, 'State'),
+			'A retained fragment is not a byte list' - domain_error(http_websocket_payload, 'Payload')
+		]
+	]).
+
+	:- protected(public_session_state/2).
+	:- mode(public_session_state(+compound, -compound), one).
+	:- info(public_session_state/2, [
+		comment is 'Returns the public form of a prepared session state.',
+		argnames is ['PreparedState', 'State']
+	]).
+
+	:- protected(read_prepared_message/6).
+	:- mode(read_prepared_message(+stream_or_alias, +stream_or_alias, +compound, -compound, -term, +compound), one_or_error).
+	:- info(read_prepared_message/6, [
+		comment is 'Reads a message using prepared state and resolved read options.',
+		argnames is ['Input', 'Output', 'State', 'UpdatedState', 'Message', 'ReadOptions'],
+		exceptions is [
+			'The read or automatic reply violates the current close-handshake state' - domain_error(http_websocket_session_state, 'State'),
+			'The inbound frame sequence is invalid' - domain_error(http_websocket_session_sequence, 'Frame'),
+			'The inbound frame violates the peer masking policy' - domain_error(http_websocket_session_masking, 'Frame'),
+			'The inbound frame uses unsupported extensions' - domain_error(http_websocket_session_extensions, 'Frame'),
+			'The inbound frame is invalid' - domain_error(http_websocket_frame, 'Frame'),
+			'The inbound opcode is invalid' - domain_error(http_websocket_opcode, 'Opcode'),
+			'The stream ends partway through a frame' - domain_error(http_websocket_byte_sequence, end_of_file),
+			'The declared payload length has an invalid encoding' - domain_error(http_websocket_frame_length, 'PayloadLength'),
+			'The frame payload length exceeds the configured frame limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The cumulative data payload length exceeds the configured message limit' - domain_error(http_websocket_message_length_limit, 'MessageLength'),
+			'The inbound text payload or close reason is invalid' - domain_error(http_websocket_message_text, 'TextBytes'),
+			'The masking-key hook returns a non-ground key for an automatic reply' - instantiation_error,
+			'The masking-key hook returns an invalid key for an automatic reply' - domain_error(http_websocket_masking_key, 'Key')
+		]
+	]).
+
+	:- protected(read_prepared_session_message/5).
+	:- mode(read_prepared_session_message(+stream_or_alias, +compound, +compound, -term, -term), one_or_error).
+	:- info(read_prepared_session_message/5, [
+		comment is 'Reads a session message using prepared state and resolved limits.',
+		argnames is ['Input', 'State', 'Limits', 'Pending', 'Message'],
+		exceptions is [
+			'The inbound frame sequence is invalid' - domain_error(http_websocket_session_sequence, 'Frame'),
+			'The inbound frame violates the peer masking policy' - domain_error(http_websocket_session_masking, 'Frame'),
+			'The inbound frame uses unsupported extensions' - domain_error(http_websocket_session_extensions, 'Frame'),
+			'The inbound frame is invalid' - domain_error(http_websocket_frame, 'Frame'),
+			'The inbound opcode is invalid' - domain_error(http_websocket_opcode, 'Opcode'),
+			'The stream ends partway through a frame' - domain_error(http_websocket_byte_sequence, end_of_file),
+			'The declared payload length has an invalid encoding' - domain_error(http_websocket_frame_length, 'PayloadLength'),
+			'The frame payload length exceeds the configured frame limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The cumulative data payload length exceeds the configured message limit' - domain_error(http_websocket_message_length_limit, 'MessageLength'),
+			'The inbound text payload or close reason is invalid' - domain_error(http_websocket_message_text, 'TextBytes')
+		]
+	]).
+
+	:- protected(apply_prepared_session_read/6).
+	:- mode(apply_prepared_session_read(+stream_or_alias, +compound, +atom, +term, +term, -compound), one_or_error).
+	:- info(apply_prepared_session_read/6, [
+		comment is 'Applies the effects of a read to prepared session state.',
+		argnames is ['Output', 'State', 'AutoPong', 'Pending', 'Message', 'UpdatedState'],
+		exceptions is [
+			'The automatic reply violates the current close-handshake state' - domain_error(http_websocket_session_state, 'State'),
+			'The masking-key hook returns a non-ground key for an automatic reply' - instantiation_error,
+			'The masking-key hook returns an invalid key for an automatic reply' - domain_error(http_websocket_masking_key, 'Key')
+		]
+	]).
+
+	:- protected(write_prepared_message/5).
+	:- mode(write_prepared_message(+stream_or_alias, +compound, -compound, +compound, +term), one_or_error).
+	:- info(write_prepared_message/5, [
+		comment is 'Writes a prepared outbound message using prepared session state and the resolved fragment size.',
+		argnames is ['Output', 'State', 'UpdatedState', 'PreparedMessage', 'FragmentSize'],
+		exceptions is [
+			'The write violates the current close-handshake state' - domain_error(http_websocket_session_state, 'State'),
+			'The masking-key hook returns a non-ground key' - instantiation_error,
+			'The masking-key hook returns an invalid key' - domain_error(http_websocket_masking_key, 'Key'),
+			'The frame length exceeds the maximum encodable length' - domain_error(http_websocket_frame_length, 'PayloadLength')
+		]
+	]).
+
+	:- protected(best_effort_prepared_error_close/3).
+	:- mode(best_effort_prepared_error_close(+stream_or_alias, +compound, +term), one).
+	:- info(best_effort_prepared_error_close/3, [
+		comment is 'Attempts a protocol-error close using prepared session state and ignores errors from preparing or writing the reply.',
+		argnames is ['Output', 'State', 'Error']
+	]).
+
 	:- protected(generate_masking_key/1).
 	:- mode(generate_masking_key(-list(byte)), one).
 	:- info(generate_masking_key/1, [
@@ -322,7 +452,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, reverse/2
+		append/3, length/2, memberchk/2, reverse/2
 	]).
 
 	:- uses(crypto, [
@@ -339,8 +469,9 @@
 			instantiation_error
 		;	validate_role,
 			validate_state(State0, Pending0, Close0),
-			read_message_state(Stream, Pending0, Close0, none, Pending, Close, Message),
-			output_state(Pending, Close, State)
+			read_message_state(Stream, Pending0, Close0, limits(none, none), Pending, Close, Message),
+			output_state(Pending, Close, PreparedState),
+			public_session_state(PreparedState, State)
 		).
 
 	read_message(Input, Output, State0, State, Message) :-
@@ -352,11 +483,10 @@
 		;	var(Output) ->
 			instantiation_error
 		;	validate_role,
-			parse_read_options(Options, AutoPong, MaxPayloadLength),
-			validate_state(State0, Pending0, Close0),
-			read_message_state(Input, Pending0, Close0, MaxPayloadLength, Pending1, Close1, Message),
-			maybe_auto_control_message(Output, Pending1, Close1, Message, AutoPong, Pending, Close),
-			output_state(Pending, Close, State)
+			parse_read_options(Options, AutoPong, Limits),
+			prepare_session_state(State0, Prepared0),
+			read_prepared_message(Input, Output, Prepared0, Prepared, Message, read_options(AutoPong, Limits)),
+			public_session_state(Prepared, State)
 		).
 
 	write_message(Stream, Message) :-
@@ -366,7 +496,9 @@
 		(	var(Stream) ->
 			instantiation_error
 		;	validate_role,
-			write_message_state(Stream, idle, open, Message, Options, _Pending, _Close)
+			parse_write_options(Options, FragmentSize),
+			^^prepare_message(Message, Prepared),
+			write_prepared_message(Stream, session_state(idle), _State, Prepared, FragmentSize)
 		).
 
 	write_message(Stream, State0, State, Message) :-
@@ -376,9 +508,11 @@
 		(	var(Stream) ->
 			instantiation_error
 		;	validate_role,
-			validate_state(State0, Pending0, Close0),
-			write_message_state(Stream, Pending0, Close0, Message, Options, Pending, Close),
-			output_state(Pending, Close, State)
+			prepare_session_state(State0, Prepared0),
+			parse_write_options(Options, FragmentSize),
+			^^prepare_message(Message, PreparedMessage),
+			write_prepared_message(Stream, Prepared0, PreparedState, PreparedMessage, FragmentSize),
+			public_session_state(PreparedState, State)
 		).
 
 	validate_role :-
@@ -406,16 +540,16 @@
 
 	validate_pending_state(idle, idle) :-
 		!.
-	validate_pending_state(fragment(Type, Chunks), fragment(Type, Chunks)) :-
+	validate_pending_state(fragment(Type, Chunks), fragment(Type, Chunks, Length)) :-
 		!,
-		validate_pending_fragment(Type, Chunks).
+		validate_pending_fragment(Type, Chunks, Length).
 	validate_pending_state(Pending0, _Pending) :-
 		domain_error(http_websocket_session_state, session_state(Pending0)).
 
-	validate_pending_fragment(Type, Chunks) :-
+	validate_pending_fragment(Type, Chunks, Length) :-
 		(	(Type == text; Type == binary),
 			Chunks = [_| _],
-			valid_pending_chunks(Chunks) ->
+			pending_chunks_length(Chunks, 0, Length) ->
 			true
 		;	domain_error(http_websocket_session_state, session_state(fragment(Type, Chunks)))
 		).
@@ -445,15 +579,70 @@
 		!.
 	output_state(Pending, Close, session_state(Pending, Close)).
 
+	prepare_session_state(State0, Prepared) :-
+		validate_state(State0, Pending, Close),
+		output_state(Pending, Close, Prepared).
+
+	public_session_state(Prepared, State) :-
+		session_state_parts(Prepared, Pending0, Close),
+		public_pending_state(Pending0, Pending),
+		output_state(Pending, Close, State).
+
+	public_pending_state(idle, idle).
+	public_pending_state(fragment(Type, Chunks), fragment(Type, Chunks)).
+	public_pending_state(fragment(Type, Chunks, _Length), fragment(Type, Chunks)).
+
+	session_state_parts(session_state(Pending), Pending, open) :-
+		!.
+	session_state_parts(session_state(Pending, Close), Pending, Close).
+
 	read_session_message(Stream, State0, MaxPayloadLength, Pending, Message) :-
+		read_limited_session_message(Stream, State0, limits(MaxPayloadLength, none), Pending, Message).
+
+	read_limited_session_message(Stream, State0, Limits, Pending, Message) :-
 		validate_role,
-		validate_state(State0, Pending0, _Close0),
-		read_pending_message(Stream, Pending0, MaxPayloadLength, Pending, Message).
+		prepare_session_state(State0, Prepared),
+		read_prepared_session_message(Stream, Prepared, Limits, Pending0, Message),
+		public_pending_state(Pending0, Pending).
+
+	read_prepared_message(Input, Output, State0, State, Message, read_options(AutoPong, Limits)) :-
+		session_state_parts(State0, Pending0, Close0),
+		read_message_state(Input, Pending0, Close0, Limits, Pending, Close1, Message),
+		maybe_auto_control_message(Output, Pending, Close1, Message, AutoPong, none, Close),
+		output_state(Pending, Close, State).
+
+	read_prepared_session_message(Stream, State, Limits, Pending, Message) :-
+		session_state_parts(State, Pending0, _Close),
+		read_pending_message(Stream, Pending0, Limits, Pending, Message).
 
 	apply_session_read(Output, State0, AutoPong, Pending0, Message, State) :-
 		validate_state(State0, _Pending, Close0),
+		(	http_websocket_session_read_options::valid_option(auto_pong(AutoPong)) ->
+			true
+		;	domain_error(http_websocket_session_read_option, auto_pong(AutoPong))
+		),
+		(	Message == end_of_file ->
+			output_state(Pending0, Close0, State)
+		;	AutoPong == on, nonvar(Message), Message = message(Type, Payload), Type == ping ->
+			^^prepare_message(message(pong, Payload), Prepared),
+			write_prepared_message_state(Output, Pending0, Close0, Prepared, none, Close),
+			output_state(Pending0, Close, State)
+		;	nonvar(Message), Message = message(Type, _), Type == close ->
+			^^prepare_message(Message, PreparedClose),
+			PreparedClose = prepared(Normalized, _, _),
+			apply_read_transition(Output, Close0, AutoPong, Pending0, Normalized, PreparedClose, State)
+		;	^^encode_message(Message, Normalized, _Opcode, _Bytes),
+			apply_read_transition(Output, Close0, AutoPong, Pending0, Normalized, none, State)
+		).
+
+	apply_prepared_session_read(Output, State0, AutoPong, Pending0, Message, State) :-
+		current_close_state(State0, Close0),
+		apply_read_transition(Output, Close0, AutoPong, Pending0, Message, none, State).
+
+	apply_read_transition(Output, Close0, AutoPong, Pending0, Message, PreparedClose, State) :-
+		pending_after_read(Pending0, Message, Pending),
 		update_close_state_after_read(Close0, Message, Close1),
-		maybe_auto_control_message(Output, Pending0, Close1, Message, AutoPong, Pending, Close),
+		maybe_auto_control_message(Output, Pending, Close1, Message, AutoPong, PreparedClose, Close),
 		output_state(Pending, Close, State).
 
 	current_close_state(session_state(_Pending), open) :-
@@ -463,12 +652,25 @@
 	close_handshake_completed(session_state(_Pending, closed(_SentPayload, _ReceivedPayload))).
 
 	best_effort_protocol_error_close(Output, State0, Error) :-
-		protocol_error_close_payload(Error, Payload),
-		validate_state(State0, Pending0, Close0),
-		protocol_error_close_state(Close0),
-		!,
-		catch(write_message_state(Output, Pending0, Close0, message(close, Payload), [], _Pending, _Close), _, true).
-	best_effort_protocol_error_close(_Output, _State0, _Error).
+		(	protocol_error_close_payload(Error, _) ->
+			prepare_session_state(State0, PreparedState),
+			best_effort_prepared_error_close(Output, PreparedState, Error)
+		;	true
+		).
+
+	best_effort_prepared_error_close(Output, State0, Error) :-
+		(	protocol_error_close_payload(Error, Payload),
+			current_close_state(State0, Close),
+			protocol_error_close_state(Close) ->
+			catch(
+				(	^^prepare_message(message(close, Payload), Prepared),
+					write_prepared_message(Output, State0, _State, Prepared, none)
+				),
+				_,
+				true
+			)
+		;	true
+		).
 
 	protocol_error_close_state(open).
 	protocol_error_close_state(close_received(_Payload)).
@@ -479,13 +681,15 @@
 	protocol_error_close_payload(error(domain_error(http_websocket_frame, _Frame), _Context), status(1002)).
 	protocol_error_close_payload(error(domain_error(http_websocket_opcode, _Opcode), _Context), status(1002)).
 	protocol_error_close_payload(error(domain_error(http_websocket_byte_sequence, _Bytes), _Context), status(1002)).
+	protocol_error_close_payload(error(domain_error(http_websocket_frame_length, _Length), _Context), status(1002)).
 	protocol_error_close_payload(error(domain_error(http_websocket_close_payload, _Payload), _Context), status(1002)).
 	protocol_error_close_payload(error(domain_error(http_websocket_message_text, _Payload), _Context), status(1007)).
 	protocol_error_close_payload(error(domain_error(http_websocket_payload_length_limit, _PayloadLength), _Context), status(1009)).
+	protocol_error_close_payload(error(domain_error(http_websocket_message_length_limit, _MessageLength), _Context), status(1009)).
 
-	read_message_state(Stream, Pending0, Close0, MaxPayloadLength, Pending, Close, Message) :-
+	read_message_state(Stream, Pending0, Close0, Limits, Pending, Close, Message) :-
 		validate_read_close_state(Pending0, Close0),
-		read_pending_message(Stream, Pending0, MaxPayloadLength, Pending0b, Message),
+		read_pending_message(Stream, Pending0, Limits, Pending0b, Message),
 		pending_after_read(Pending0b, Message, Pending),
 		update_close_state_after_read(Close0, Message, Close).
 
@@ -494,7 +698,8 @@
 	validate_read_close_state(_Pending0, close_sent(_Payload)) :-
 		!.
 	validate_read_close_state(Pending0, Close0) :-
-		output_state(Pending0, Close0, State),
+		output_state(Pending0, Close0, PreparedState),
+		public_session_state(PreparedState, State),
 		domain_error(http_websocket_session_state, State).
 
 	pending_after_read(_Pending0, message(close, _Payload), idle) :-
@@ -516,118 +721,89 @@
 		!.
 	next_close_state_after_read(closed(SentPayload, ReceivedPayload), _Payload, closed(SentPayload, ReceivedPayload)).
 
-	valid_pending_chunks([]).
-	valid_pending_chunks([Chunk| Chunks]) :-
-		http_websocket_frames::frame(final, binary, Chunk, [], _Frame),
-		valid_pending_chunks(Chunks).
+	pending_chunks_length(Chunks, Length0, Length) :-
+		(	Chunks == [] ->
+			Length = Length0
+		;	nonvar(Chunks),
+			Chunks = [Chunk| Rest],
+			^^normalize_frame(frame(final, binary, Chunk, []), _Frame, no, [], ChunkLength),
+			Length1 is Length0 + ChunkLength,
+			pending_chunks_length(Rest, Length1, Length)
+		).
 
-	read_pending_message(Stream, idle, MaxPayloadLength, Pending, Message) :-
+	read_pending_message(Stream, idle, Limits, Pending, Message) :-
 		!,
-		read_websocket_frame(Stream, MaxPayloadLength, Frame),
-		read_idle_frame(Frame, Stream, MaxPayloadLength, Pending, Message).
-	read_pending_message(Stream, fragment(Type, Chunks0), MaxPayloadLength, Pending, Message) :-
-		read_websocket_frame(Stream, MaxPayloadLength, Frame),
-		read_fragment_frame(Frame, Stream, Type, Chunks0, MaxPayloadLength, Pending, Message).
+		^^read_message_frame(Stream, Limits, 0, Frame, Length),
+		read_idle_frame(Frame, Stream, Limits, Length, Pending, Message).
+	read_pending_message(Stream, fragment(Type, Chunks, Length), Limits, Pending, Message) :-
+		Limits = limits(_, MaxMessageLength),
+		(	MaxMessageLength \== none, Length > MaxMessageLength ->
+			domain_error(http_websocket_message_length_limit, Length)
+		;	read_fragmented_message(Stream, Type, Chunks, Limits, Length, Pending, Message)
+		).
 
-	read_idle_frame(end_of_file, _Stream, _MaxPayloadLength, idle, end_of_file) :-
+	read_idle_frame(end_of_file, _Stream, _Limits, _Length, idle, end_of_file) :-
 		!.
-	read_idle_frame(Frame, Stream, MaxPayloadLength, Pending, Message) :-
-		validate_incoming_frame(Frame),
-		http_websocket_frames::opcode(Frame, Opcode),
-		http_websocket_frames::final(Frame, Final),
-		http_websocket_frames::payload(Frame, PayloadBytes),
-		read_idle_opcode(Opcode, Final, PayloadBytes, Frame, Stream, MaxPayloadLength, Pending, Message).
+	read_idle_frame(Frame, Stream, Limits, Length, Pending, Message) :-
+		Frame = frame(Final, Opcode, Payload, Properties),
+		validate_incoming_frame(Frame, Properties),
+		(	Opcode == continuation ->
+			domain_error(http_websocket_session_sequence, Frame)
+		;	Final == final ->
+			Pending = idle,
+			^^decode_frame_payload(Opcode, Payload, Message)
+		;	read_fragmented_message(Stream, Opcode, [Payload], Limits, Length, Pending, Message)
+		).
 
-	read_idle_opcode(continuation, _Final, _PayloadBytes, Frame, _Stream, _MaxPayloadLength, _Pending, _Message) :-
-		domain_error(http_websocket_session_sequence, Frame).
-	read_idle_opcode(text, final, PayloadBytes, _Frame, _Stream, _MaxPayloadLength, idle, Message) :-
-		!,
-		^^decode_message(text, PayloadBytes, Message).
-	read_idle_opcode(binary, final, PayloadBytes, _Frame, _Stream, _MaxPayloadLength, idle, Message) :-
-		!,
-		^^decode_message(binary, PayloadBytes, Message).
-	read_idle_opcode(text, more, PayloadBytes, _Frame, Stream, MaxPayloadLength, Pending, Message) :-
-		!,
-		read_fragmented_message(Stream, text, [PayloadBytes], MaxPayloadLength, Pending, Message).
-	read_idle_opcode(binary, more, PayloadBytes, _Frame, Stream, MaxPayloadLength, Pending, Message) :-
-		!,
-		read_fragmented_message(Stream, binary, [PayloadBytes], MaxPayloadLength, Pending, Message).
-	read_idle_opcode(ping, _Final, PayloadBytes, _Frame, _Stream, _MaxPayloadLength, idle, Message) :-
-		!,
-		^^decode_message(ping, PayloadBytes, Message).
-	read_idle_opcode(pong, _Final, PayloadBytes, _Frame, _Stream, _MaxPayloadLength, idle, Message) :-
-		!,
-		^^decode_message(pong, PayloadBytes, Message).
-	read_idle_opcode(close, _Final, PayloadBytes, _Frame, _Stream, _MaxPayloadLength, idle, Message) :-
-		^^decode_message(close, PayloadBytes, Message).
+	read_fragmented_message(Stream, Type, Chunks, Limits, Length0, Pending, Message) :-
+		^^read_message_frame(Stream, Limits, Length0, Frame, Length),
+		read_fragment_frame(Frame, Stream, Type, Chunks, Limits, Length, Pending, Message).
 
-	read_fragmented_message(Stream, Type, Chunks0, MaxPayloadLength, Pending, Message) :-
-		read_websocket_frame(Stream, MaxPayloadLength, Frame),
-		read_fragment_frame(Frame, Stream, Type, Chunks0, MaxPayloadLength, Pending, Message).
-
-	read_fragment_frame(end_of_file, _Stream, _Type, _Chunks0, _MaxPayloadLength, _Pending, _Message) :-
+	read_fragment_frame(end_of_file, _Stream, _Type, _Chunks, _Limits, _Length, _Pending, _Message) :-
 		domain_error(http_websocket_session_sequence, end_of_file).
-	read_fragment_frame(Frame, Stream, Type, Chunks0, MaxPayloadLength, Pending, Message) :-
-		validate_incoming_frame(Frame),
-		http_websocket_frames::opcode(Frame, Opcode),
-		http_websocket_frames::final(Frame, Final),
-		http_websocket_frames::payload(Frame, PayloadBytes),
-		read_fragment_opcode(Opcode, Final, PayloadBytes, Frame, Stream, Type, Chunks0, MaxPayloadLength, Pending, Message).
-
-	read_fragment_opcode(continuation, final, PayloadBytes, _Frame, _Stream, Type, Chunks0, _MaxPayloadLength, idle, Message) :-
-		!,
-		reverse([PayloadBytes| Chunks0], Chunks),
-		append_chunks(Chunks, Bytes, []),
-		^^decode_message(Type, Bytes, Message).
-	read_fragment_opcode(continuation, more, PayloadBytes, _Frame, Stream, Type, Chunks0, MaxPayloadLength, Pending, Message) :-
-		!,
-		read_fragmented_message(Stream, Type, [PayloadBytes| Chunks0], MaxPayloadLength, Pending, Message).
-	read_fragment_opcode(ping, _Final, PayloadBytes, _Frame, _Stream, Type, Chunks0, _MaxPayloadLength, fragment(Type, Chunks0), Message) :-
-		!,
-		^^decode_message(ping, PayloadBytes, Message).
-	read_fragment_opcode(pong, _Final, PayloadBytes, _Frame, _Stream, Type, Chunks0, _MaxPayloadLength, fragment(Type, Chunks0), Message) :-
-		!,
-		^^decode_message(pong, PayloadBytes, Message).
-	read_fragment_opcode(close, _Final, PayloadBytes, _Frame, _Stream, Type, Chunks0, _MaxPayloadLength, fragment(Type, Chunks0), Message) :-
-		!,
-		^^decode_message(close, PayloadBytes, Message).
-	read_fragment_opcode(_Opcode, _Final, _PayloadBytes, Frame, _Stream, _Type, _Chunks0, _MaxPayloadLength, _Pending, _Message) :-
-		domain_error(http_websocket_session_sequence, Frame).
-
-	read_websocket_frame(Stream, none, Frame) :-
-		!,
-		http_websocket_frames::read_frame(Stream, Frame).
-	read_websocket_frame(Stream, MaxPayloadLength, Frame) :-
-		http_websocket_frames::read_frame(Stream, Frame, [max_payload_length(MaxPayloadLength)]).
-
-	validate_incoming_frame(Frame) :-
-		validate_incoming_frame_extensions(Frame),
-		validate_incoming_frame_masking(Frame).
-
-	validate_incoming_frame_extensions(Frame) :-
-		(	\+ http_websocket_frames::property(Frame, reserved_bits(_Bits)) ->
-			true
-		;	domain_error(http_websocket_session_extensions, Frame)
+	read_fragment_frame(Frame, Stream, Type, Chunks, Limits, Length, Pending, Message) :-
+		Frame = frame(Final, Opcode, Payload, Properties),
+		validate_incoming_frame(Frame, Properties),
+		(	Opcode == continuation ->
+			(	Payload == [] ->
+				Chunks1 = Chunks
+			;	Chunks1 = [Payload| Chunks]
+			),
+			(	Final == final ->
+				reverse(Chunks1, OrderedChunks),
+				append_chunks(OrderedChunks, Bytes, []),
+				Pending = idle,
+				^^decode_frame_payload(Type, Bytes, Message)
+			;	read_fragmented_message(Stream, Type, Chunks1, Limits, Length, Pending, Message)
+			)
+		;	data_opcode(Opcode) ->
+			domain_error(http_websocket_session_sequence, Frame)
+		;	Pending = fragment(Type, Chunks, Length),
+			^^decode_frame_payload(Opcode, Payload, Message)
 		).
 
-	validate_incoming_frame_masking(Frame) :-
-		_Role_ == client,
-		!,
-		(	\+ http_websocket_frames::property(Frame, masking_key(_)) ->
-			true
-		;	domain_error(http_websocket_session_masking, Frame)
+	validate_incoming_frame(Frame, Properties) :-
+		(	memberchk(reserved_bits(_), Properties) ->
+			domain_error(http_websocket_session_extensions, Frame)
+		;	validate_incoming_frame_masking(Frame, Properties)
 		).
-	validate_incoming_frame_masking(Frame) :-
-		(	http_websocket_frames::property(Frame, masking_key(_)) ->
+
+	validate_incoming_frame_masking(Frame, Properties) :-
+		(	memberchk(masking_key(_), Properties) ->
+			PeerRole = server
+		;	PeerRole = client
+		),
+		(	_Role_ == PeerRole ->
 			true
 		;	domain_error(http_websocket_session_masking, Frame)
 		).
 
-	parse_read_options(Options, AutoPong, MaxPayloadLength) :-
+	parse_read_options(Options, AutoPong, limits(MaxPayloadLength, MaxMessageLength)) :-
 		check_read_options(Options),
 		http_websocket_session_read_options::merged_options(Options, MergedOptions),
 		http_websocket_session_read_options::option(auto_pong(AutoPong), MergedOptions),
-		http_websocket_session_read_options::option(max_payload_length(MaxPayloadLength), MergedOptions).
+		http_websocket_session_read_options::option(max_payload_length(MaxPayloadLength), MergedOptions),
+		http_websocket_session_read_options::option(max_message_length(MaxMessageLength), MergedOptions).
 
 	check_read_options(Options) :-
 		catch(
@@ -648,12 +824,16 @@
 			domain_error(http_websocket_session_write_option, Option)
 		).
 
-	write_message_state(Stream, Pending0, Close0, Message0, Options, Pending, Close) :-
-		parse_write_options(Options, FragmentSize),
-		^^encode_message(Message0, Message, Opcode, PayloadBytes),
-		validate_write_close_state(Pending0, Close0, Message),
-		write_encoded_message(Stream, Opcode, PayloadBytes, FragmentSize),
-		Pending = Pending0,
+	write_prepared_message(Stream, State0, State, Prepared, FragmentSize) :-
+		session_state_parts(State0, Pending, Close0),
+		write_prepared_message_state(Stream, Pending, Close0, Prepared, FragmentSize, Close),
+		output_state(Pending, Close, State).
+
+	write_prepared_message_state(Stream, Pending, Close0, prepared(Message, PayloadBytes, Length), FragmentSize, Close) :-
+		validate_write_close_state(Pending, Close0, Message),
+		Message = message(Opcode, _),
+		write_encoded_message(Stream, Opcode, PayloadBytes, Length, FragmentSize),
+		flush_output(Stream),
 		update_close_state_after_write(Close0, Message, Close).
 
 	validate_write_close_state(_Pending0, open, _Message) :-
@@ -664,7 +844,8 @@
 	validate_write_close_state(_Pending0, close_received(_ReceivedPayload), message(close, _Payload)) :-
 		!.
 	validate_write_close_state(Pending0, Close0, _Message) :-
-		output_state(Pending0, Close0, State),
+		output_state(Pending0, Close0, PreparedState),
+		public_session_state(PreparedState, State),
 		domain_error(http_websocket_session_state, State).
 
 	update_close_state_after_write(Close0, message(close, Payload), Close) :-
@@ -680,69 +861,57 @@
 		!.
 	next_close_state_after_write(closed(SentPayload, ReceivedPayload), _Payload, closed(SentPayload, ReceivedPayload)).
 
-	maybe_auto_control_message(Output, Pending0, close_received(Payload), message(close, _MessagePayload), _AutoPong, Pending, Close) :-
+	maybe_auto_control_message(Output, Pending, close_received(Payload), message(close, _MessagePayload), _AutoPong, PreparedClose, Close) :-
 		!,
-		write_message_state(Output, Pending0, close_received(Payload), message(close, Payload), [], Pending, Close).
-	maybe_auto_control_message(Output, Pending0, Close0, message(ping, Payload), on, Pending, Close) :-
+		(	PreparedClose = prepared(message(close, Payload), _, _) ->
+			Prepared = PreparedClose
+		;	^^prepare_message(message(close, Payload), Prepared)
+		),
+		write_prepared_message_state(Output, Pending, close_received(Payload), Prepared, none, Close).
+	maybe_auto_control_message(Output, Pending, Close0, message(ping, Payload), on, _PreparedClose, Close) :-
 		!,
-		write_message_state(Output, Pending0, Close0, message(pong, Payload), [], Pending, Close).
-	maybe_auto_control_message(_Output, Pending, Close, _Message, _AutoPong, Pending, Close).
+		length(Payload, Length),
+		write_prepared_message_state(Output, Pending, Close0, prepared(message(pong, Payload), Payload, Length), none, Close).
+	maybe_auto_control_message(_Output, _Pending, Close, _Message, _AutoPong, _PreparedClose, Close).
 
-	write_encoded_message(Stream, Opcode, PayloadBytes, FragmentSize) :-
+	write_encoded_message(Stream, Opcode, Payload, Length, FragmentSize) :-
 		(	data_opcode(Opcode),
-			FragmentSize \== none ->
-			split_payload_bytes(PayloadBytes, FragmentSize, Chunks),
-			write_chunk_frames(Stream, Opcode, Chunks)
-		;	write_session_frame(Stream, final, Opcode, PayloadBytes)
+			FragmentSize \== none,
+			Length > FragmentSize ->
+			take_payload_chunk(Payload, FragmentSize, Chunk, Rest),
+			write_session_frame(Stream, more, Opcode, Chunk, FragmentSize),
+			Remaining is Length - FragmentSize,
+			write_encoded_message_continuations(Stream, Rest, Remaining, FragmentSize)
+		;	write_session_frame(Stream, final, Opcode, Payload, Length)
+		).
+
+	write_encoded_message_continuations(Stream, Payload, Length, FragmentSize) :-
+		(	Length > FragmentSize ->
+			take_payload_chunk(Payload, FragmentSize, Chunk, Rest),
+			write_session_frame(Stream, more, continuation, Chunk, FragmentSize),
+			Remaining is Length - FragmentSize,
+			write_encoded_message_continuations(Stream, Rest, Remaining, FragmentSize)
+		;	write_session_frame(Stream, final, continuation, Payload, Length)
 		).
 
 	data_opcode(text).
 	data_opcode(binary).
 
-	write_chunk_frames(Stream, Opcode, []) :-
-		!,
-		write_session_frame(Stream, final, Opcode, []).
-	write_chunk_frames(Stream, Opcode, [Chunk]) :-
-		!,
-		write_session_frame(Stream, final, Opcode, Chunk).
-	write_chunk_frames(Stream, Opcode, [Chunk| Chunks]) :-
-		write_session_frame(Stream, more, Opcode, Chunk),
-		write_continuation_frames(Stream, Chunks).
-
-	write_continuation_frames(Stream, [Chunk]) :-
-		!,
-		write_session_frame(Stream, final, continuation, Chunk).
-	write_continuation_frames(Stream, [Chunk| Chunks]) :-
-		write_session_frame(Stream, more, continuation, Chunk),
-		write_continuation_frames(Stream, Chunks).
-
-	write_session_frame(Stream, Final, Opcode, PayloadBytes) :-
-		outgoing_frame_properties(Properties),
-		http_websocket_frames::frame(Final, Opcode, PayloadBytes, Properties, Frame),
-		http_websocket_frames::write_frame(Stream, Frame).
-
-	outgoing_frame_properties(Properties) :-
+	write_session_frame(Stream, Final, Opcode, Payload, Length) :-
 		(	_Role_ == client ->
 			::generate_masking_key(Key),
-			Properties = [masking_key(Key)]
-		;	Properties = []
-		).
+			(	ground(Key) ->
+				^^validate_masking_key(Key)
+			;	instantiation_error
+			)
+		;	Key = no
+		),
+		^^write_frame_data(Stream, Final, Opcode, Payload, Key, [], Length).
 
 	generate_masking_key(Key) :-
 		random_bytes(4, Key).
 
-	split_payload_bytes(Bytes, FragmentSize, Chunks) :-
-		take_payload_chunks(Bytes, FragmentSize, Chunks).
-
-	take_payload_chunks([], _FragmentSize, []) :-
-		!.
-	take_payload_chunks(Bytes, FragmentSize, [Chunk| Chunks]) :-
-		take_payload_chunk(Bytes, FragmentSize, Chunk, Rest),
-		take_payload_chunks(Rest, FragmentSize, Chunks).
-
 	take_payload_chunk(Rest, 0, [], Rest) :-
-		!.
-	take_payload_chunk([], _Remaining, [], []) :-
 		!.
 	take_payload_chunk([Byte| Bytes], Remaining, [Byte| Chunk], Rest) :-
 		NextRemaining is Remaining - 1,

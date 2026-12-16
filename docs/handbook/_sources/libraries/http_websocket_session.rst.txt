@@ -72,7 +72,9 @@ The parameterized object
 ``http_websocket_session(Role, Representation)`` accepts:
 
 - ``Role`` equal to ``client`` or ``server``
-- ``Representation`` equal to ``atom``, ``chars``, or ``codes``
+- ``Representation`` equal to ``atom`` for atoms, ``chars`` for lists of
+  characters, or ``codes`` for lists of character codes in text payloads
+  and close reasons.
 
 The library also provides two convenience objects using atom text:
 
@@ -117,12 +119,17 @@ The ``read_message/6`` predicate adds the options:
 
 - ``auto_pong(on)`` or ``auto_pong(off)``
 - ``max_payload_length(Bytes)``
+- ``max_message_length(Bytes)``
 
 When ``auto_pong(on)`` is used, incoming ping messages are still
 returned to the caller but a matching pong message is written
 automatically on the output stream. When ``max_payload_length(Bytes)``
 is used, inbound frames whose declared payload length is greater than
-``Bytes`` are rejected before allocating payload storage.
+``Bytes`` are rejected before allocating payload storage. The
+independent ``max_message_length(Bytes)`` option limits the total wire
+payload of each text or binary message across all its frames, including
+when control frames arrive between fragments. Control messages use only
+the frame limit. Both limits default to ``none``.
 
 Outgoing fragmentation
 ----------------------

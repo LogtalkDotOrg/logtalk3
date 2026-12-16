@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
 		date is 2026-12-15,
 		comment is 'Unit tests for the "http_websocket_service" library.'
@@ -63,7 +63,7 @@
 		http_websocket_service_registry(codes)::open(Registry),
 		http_websocket_service_registry(codes)::register(Registry, Session),
 		\+ catch(http_websocket_service_registry::session_count(Registry, _), error(existence_error(http_websocket_service_registry, Registry), _), fail),
-		Message = message(text, codes([0xE9])),
+		Message = message(text, [0'A]),
 		http_websocket_service_registry(codes)::broadcast(Registry, Message),
 		http_websocket_service_registry(codes)::take_pending(Registry, Session, Messages).
 
@@ -96,6 +96,19 @@
 		^^assertion(Messages == [message(text, first), message(text, second), message(text, third)]),
 		^^assertion(MessagesAfterDrain == []),
 		^^assertion(Count == 1).
+
+	test(http_websocket_service_registry_queue_preserves_original_messages, deterministic, [cleanup(catch(http_websocket_service_registry::close(Registry), _, true))]) :-
+		http_websocket_service_registry::open(Registry),
+		http_websocket_service_registry::register(Registry, Session),
+		http_websocket_service_registry::take_pending(Registry, Session, []),
+		Close = message(close, status(1000, '')),
+		http_websocket_service_registry::broadcast(Registry, message(text, first)),
+		http_websocket_service_registry::send(Registry, Session, Close),
+		http_websocket_service_registry::take_pending(Registry, Session, Messages),
+		^^assertion(Messages == [message(text, first), Close]),
+		http_websocket_service_registry::take_pending(Registry, Session, []),
+		http_websocket_service_registry::send(Registry, Session, message(text, last)),
+		http_websocket_service_registry::take_pending(Registry, Session, [message(text, last)]).
 
 	:- if(current_logtalk_flag(threads, supported)).
 
@@ -306,6 +319,29 @@
 		http_websocket_frames::payload(CloseFrame, [0x03, 0xF1]),
 		\+ http_websocket_frames::property(CloseFrame, masking_key(_)).
 
+	test(http_websocket_service_close_discards_pending_fragments, deterministic(State == session_state(idle, closed(status(1000), status(1000)))), [cleanup((safe_close_connection(ClientConnection), safe_close_listener(Listener), catch(threaded_cancel(ServerTag), _, true)))]) :-
+		open_listener('127.0.0.1', Port, Listener, []),
+		threaded_once(server_session_once(Listener, websocket_service_loop_handler, _Response, State, []), ServerTag),
+		websocket_client_exchange('127.0.0.1', Port, '/socket', [chat], 'dGhlIHNhbXBsZSBub25jZQ==', ClientConnection, _),
+		connection_streams(ClientConnection, Input, Output),
+		write_client_frame(more, text, [0'h], [1, 2, 3, 4], Output),
+		write_client_close(Output, status(1000)),
+		read_frame_with_timeout(2.0, Input, frame(final, close, [3, 232], [])),
+		threaded_exit(server_session_once(Listener, websocket_service_loop_handler, _Response, State, []), ServerTag).
+
+	test(http_websocket_service_message_length_closes_with_1009, deterministic, [cleanup((safe_close_connection(ClientConnection), safe_close_listener(Listener), catch(threaded_cancel(ServerTag), _, true)))]) :-
+		open_listener('127.0.0.1', Port, Listener, []),
+		Options = [max_payload_length(2), max_message_length(2)],
+		threaded_once(server_session_once(Listener, websocket_service_loop_handler, _Response, _State, Options), ServerTag),
+		websocket_client_exchange('127.0.0.1', Port, '/socket', [chat], 'dGhlIHNhbXBsZSBub25jZQ==', ClientConnection, _),
+		connection_streams(ClientConnection, Input, Output),
+		write_client_frame(more, text, [0'h, 0'e], [1, 2, 3, 4], Output),
+		write_client_frame(final, continuation, [0'y], [5, 6, 7, 8], Output),
+		read_frame_with_timeout(2.0, Input, frame(final, close, [3, 241], [])),
+		catch(threaded_exit(server_session_once(Listener, websocket_service_loop_handler, _Response, _State, Options), ServerTag), Error, true),
+		nonvar(Error),
+		Error = error(domain_error(http_websocket_message_length_limit, 3), _).
+
 	test(http_websocket_client_service_open_5_02, deterministic) :-
 		websocket_keepalive_close_handler::reset,
 		open_listener('127.0.0.1', Port, Listener, []),
@@ -389,6 +425,37 @@
 		http_websocket_frames::opcode(CloseFrame2, close),
 		http_websocket_frames::payload(CloseFrame2, [0x03, 0xE8]),
 		\+ http_websocket_frames::property(CloseFrame2, masking_key(_)).
+
+	test(http_websocket_server_service_isolates_session_error, deterministic, [cleanup((safe_close_connection(Connection1), safe_close_connection(Connection2), catch(request_shutdown(Control), _, true), safe_close_listener(Listener), catch(threaded_cancel(ServerTag), _, true), safe_close_registry(Registry)))]) :-
+		open_listener('127.0.0.1', Port, Listener, []),
+		http_websocket_service_registry::open(Registry),
+		Control = websocket_session_error_control(Port),
+		threaded_once(server_session_until_shutdown(Listener, websocket_service_loop_handler, Registry, Control, []), ServerTag),
+		websocket_client_exchange('127.0.0.1', Port, '/socket', [chat], 'dGhlIHNhbXBsZSBub25jZQ==', Connection1, _),
+		connection_streams(Connection1, Input1, Output1),
+		http_websocket_client_session::write_message(Output1, message(text, application_error)),
+		read_frame_with_timeout(2.0, Input1, end_of_file),
+		wait_for_registry_session_count(Registry, 0),
+		websocket_client_exchange('127.0.0.1', Port, '/socket', [chat], 'dGhlIHNhbXBsZSBub25jZQ==', Connection2, _),
+		connection_streams(Connection2, Input2, Output2),
+		http_websocket_client_session::write_message(Output2, message(text, hello)),
+		read_frame_with_timeout(2.0, Input2, frame(final, text, [0'o, 0'k], [])),
+		write_client_close(Output2, status(1000)),
+		read_frame_with_timeout(2.0, Input2, frame(final, close, [3, 232], [])),
+		request_shutdown(Control),
+		threaded_exit(server_session_until_shutdown(Listener, websocket_service_loop_handler, Registry, Control, []), ServerTag).
+
+	test(http_websocket_service_registry_broadcast_during_unregister, deterministic, [cleanup((catch(threaded_cancel(Tag), _, true), safe_close_registry(Registry)))]) :-
+		http_websocket_service_registry::open(Registry),
+		http_websocket_service_registry::register(Registry, Excluded),
+		http_websocket_service_registry::register(Registry, Recipient),
+		threaded_once(change_registry_membership(100, Registry), Tag),
+		broadcast_registry_messages(100, Registry, Excluded),
+		threaded_exit(change_registry_membership(100, Registry), Tag),
+		http_websocket_service_registry::take_pending(Registry, Excluded, []),
+		http_websocket_service_registry::take_pending(Registry, Recipient, Messages),
+		list::length(Messages, 100),
+		forall(list::member(Message, Messages), Message == message(text, hello)).
 
 	test(http_websocket_server_service_serve_until_shutdown_6_02, deterministic) :-
 		open_listener('127.0.0.1', Port, Listener, []),
@@ -519,6 +586,21 @@
 		serve_websocket_once(Listener, websocket_handshake_handler, Connection, Response, _ClientInfo),
 		run_session(Connection, SessionHandler, State, Options).
 
+	change_registry_membership(0, _Registry) :-
+		!.
+	change_registry_membership(Count, Registry) :-
+		http_websocket_service_registry::register(Registry, Session),
+		http_websocket_service_registry::unregister(Registry, Session),
+		Next is Count - 1,
+		change_registry_membership(Next, Registry).
+
+	broadcast_registry_messages(0, _Registry, _Excluded) :-
+		!.
+	broadcast_registry_messages(Count, Registry, Excluded) :-
+		http_websocket_service_registry::broadcast_except(Registry, Excluded, message(text, hello)),
+		Next is Count - 1,
+		broadcast_registry_messages(Next, Registry, Excluded).
+
 	server_session_until_shutdown(Listener, SessionHandler, Registry, Control, Options) :-
 		serve_until_shutdown(Listener, websocket_handshake_handler, SessionHandler, Registry, Control, Options).
 
@@ -601,5 +683,12 @@
 		write_bytes(Bytes, Output).
 
 	:- endif.
+
+	% suppress warning messages
+
+	:- multifile(logtalk::message_hook/4).
+	:- dynamic(logtalk::message_hook/4).
+
+	logtalk::message_hook(session_error(_), _, http_websocket_service, _).
 
 :- end_object.

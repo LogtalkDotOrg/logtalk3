@@ -1,0 +1,74 @@
+.. index:: single: http_websocket_close_codes
+.. _http_websocket_close_codes/0:
+
+.. rst-class:: right
+
+**category**
+
+``http_websocket_close_codes``
+==============================
+
+Internal validation shared by WebSocket frames and messages for close status codes.
+
+| **Availability:** 
+|    ``logtalk_load(http_websocket_frames(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-15
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(none)
+
+Protected predicates
+--------------------
+
+.. index:: valid_close_code/1
+.. _http_websocket_close_codes/0::valid_close_code/1:
+
+``valid_close_code/1``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Succeeds when the argument is a close status code allowed on the wire.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_close_code(Code)``
+| **Mode and number of proofs:**
+|    ``valid_close_code(@term)`` - ``zero_or_one``
+
+
+------------
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

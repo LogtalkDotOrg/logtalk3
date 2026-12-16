@@ -33,7 +33,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="http_websocket_handshake" href="http_websocket_handshake_0.html" />
-    <link rel="prev" title="http_websocket_accept_handler(Options)" href="http_websocket_accept_handler_1.html" />
+    <link rel="prev" title="http_websocket_close_codes" href="http_websocket_close_codes_0.html" />
    
 </head>
 
@@ -215,6 +215,7 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-static-files"><span class="xref std std-ref">http_static_files</span></a></li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#http-websocket"><span class="xref std std-ref">http_websocket</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#http-websocket-frames"><span class="xref std std-ref">http_websocket_frames</span></a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="http_websocket_close_codes_0.html">http_websocket_close_codes</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">http_websocket_frames</a></li>
 </ul>
 </li>
@@ -515,8 +516,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-10-22</div>
+<div class="line"><strong>Version:</strong> 1:2:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-15</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -528,11 +529,13 @@
 <div class="line"><strong>Imports:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="options_0.html#options-0"><span class="std std-ref">options</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_close_codes_0.html#http-websocket-close-codes-0"><span class="std std-ref">http_websocket_close_codes</span></a></div>
 </div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="reader_0.html#reader-0"><span class="std std-ref">reader</span></a></div>
+<div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -565,9 +568,16 @@
 <li><p><a class="reference internal" href="#property-2" id="id13"><code class="docutils literal notranslate"><span class="pre">property/2</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id14">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id15">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id16">Operators</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id14">Protected predicates</a></p>
+<ul>
+<li><p><a class="reference internal" href="#read-frame-data-5" id="id15"><code class="docutils literal notranslate"><span class="pre">read_frame_data/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#write-frame-data-7" id="id16"><code class="docutils literal notranslate"><span class="pre">write_frame_data/7</span></code></a></p></li>
+<li><p><a class="reference internal" href="#normalize-frame-5" id="id17"><code class="docutils literal notranslate"><span class="pre">normalize_frame/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#validate-masking-key-1" id="id18"><code class="docutils literal notranslate"><span class="pre">validate_masking_key/1</span></code></a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#private-predicates" id="id19">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id20">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -788,6 +798,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_byte_sequence,Bytes)</span></code></div>
 </div>
+<div class="line">The declared payload length has an invalid encoding:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_frame_length,PayloadLength)</span></code></div>
+</div>
 <div class="line">The inbound payload length exceeds the configured limit:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_payload_length_limit,PayloadLength)</span></code></div>
@@ -846,9 +860,17 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_payload_length_limit,PayloadLength)</span></code></div>
 </div>
+<div class="line">The inbound data payload length exceeds the configured data limit:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_data_payload_length_limit,PayloadLength)</span></code></div>
+</div>
 <div class="line">The inbound bytes are not a valid WebSocket byte sequence:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_byte_sequence,Bytes)</span></code></div>
+</div>
+<div class="line">The declared payload length has an invalid encoding:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_frame_length,PayloadLength)</span></code></div>
 </div>
 <div class="line">The inbound bytes do not encode a valid normalized WebSocket frame:</div>
 <div class="line-block">
@@ -863,6 +885,7 @@
 <div><ul class="simple">
 <li><p>Repeated options: When the same read option is given multiple times, the first occurrence is used.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">max_payload_length(Bytes)</span></code>: Rejects frames whose declared payload length is greater than <code class="docutils literal notranslate"><span class="pre">Bytes</span></code> before allocating payload storage. Use a non-negative integer.</p></li>
+<li><p>Option <code class="docutils literal notranslate"><span class="pre">max_data_payload_length(Bytes)</span></code>: Applies an additional payload limit to text, binary, and continuation frames. Use a non-negative integer.</p></li>
 </ul>
 </div></blockquote>
 <hr class="docutils" />
@@ -1054,8 +1077,179 @@
 <hr class="docutils" />
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
-<p>(no local declarations; see entity ancestors if any)</p>
+<section id="read-frame-data-5">
+<span id="http-websocket-frames-0-read-frame-data-5"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">read_frame_data/5</span></code></a><a class="headerlink" href="#read-frame-data-5" title="Link to this heading"></a></h3>
+<p>Reads a frame using resolved payload limits and returns the decoded payload length. The length is zero at end of file.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">read_frame_data(Stream,FrameLimit,DataLimit,Frame,PayloadLength)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">read_frame_data(+stream_or_alias,+term,+term,-term,-integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The stream ends partway through a frame:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_byte_sequence,end_of_file)</span></code></div>
+</div>
+<div class="line">The inbound opcode is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_opcode,Opcode)</span></code></div>
+</div>
+<div class="line">The declared payload length has an invalid encoding:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_frame_length,PayloadLength)</span></code></div>
+</div>
+<div class="line">The payload length exceeds <code class="docutils literal notranslate"><span class="pre">FrameLimit</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_payload_length_limit,PayloadLength)</span></code></div>
+</div>
+<div class="line">The data payload length exceeds <code class="docutils literal notranslate"><span class="pre">DataLimit</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_data_payload_length_limit,PayloadLength)</span></code></div>
+</div>
+<div class="line">The inbound control frame is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_frame,Frame)</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
 </section>
+<section id="write-frame-data-7">
+<span id="http-websocket-frames-0-write-frame-data-7"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">write_frame_data/7</span></code></a><a class="headerlink" href="#write-frame-data-7" title="Link to this heading"></a></h3>
+<p>Writes validated frame data to a stream buffer.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">write_frame_data(Stream,Final,Opcode,Payload,MaskingKey,ReservedBits,PayloadLength)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">write_frame_data(+stream_or_alias,+atom,+atom,+list(byte),+term,+list(atom),+integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PayloadLength</span></code> exceeds the maximum encodable frame length:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_frame_length,PayloadLength)</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="normalize-frame-5">
+<span id="http-websocket-frames-0-normalize-frame-5"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">normalize_frame/5</span></code></a><a class="headerlink" href="#normalize-frame-5" title="Link to this heading"></a></h3>
+<p>Validates and normalizes a frame and returns the wire metadata. Pass <code class="docutils literal notranslate"><span class="pre">none</span></code> to omit the payload length.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">normalize_frame(Frame,NormalizedFrame,MaskingKey,ReservedBits,PayloadLength)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">normalize_frame(+compound,-compound,-term,-list(atom),?term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Frame</span></code> is a variable, or its payload or properties are not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Frame</span></code> is not a frame term or violates WebSocket frame semantics:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_frame,Frame)</span></code></div>
+</div>
+<div class="line">The final flag is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_final,Final)</span></code></div>
+</div>
+<div class="line">The opcode is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_opcode,Opcode)</span></code></div>
+</div>
+<div class="line">The payload is not a byte list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_payload,Payload)</span></code></div>
+</div>
+<div class="line">The frame properties do not form a valid property list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_properties,Properties)</span></code></div>
+</div>
+<div class="line">A property is invalid or repeated:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_property,Property)</span></code></div>
+</div>
+<div class="line">A masking key is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_masking_key,Key)</span></code></div>
+</div>
+<div class="line">Reserved bits are invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_reserved_bits,Bits)</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="validate-masking-key-1">
+<span id="http-websocket-frames-0-validate-masking-key-1"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">validate_masking_key/1</span></code></a><a class="headerlink" href="#validate-masking-key-1" title="Link to this heading"></a></h3>
+<p>Checks that a masking key contains four bytes.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">validate_masking_key(Key)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">validate_masking_key(+term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> does not contain exactly four bytes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_masking_key,Key)</span></code></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
 <p>(no local declarations; see entity ancestors if any)</p>
@@ -1070,7 +1264,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="http_websocket_accept_handler_1.html" class="btn btn-neutral float-left" title="http_websocket_accept_handler(Options)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="http_websocket_close_codes_0.html" class="btn btn-neutral float-left" title="http_websocket_close_codes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="http_websocket_handshake_0.html" class="btn btn-neutral float-right" title="http_websocket_handshake" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

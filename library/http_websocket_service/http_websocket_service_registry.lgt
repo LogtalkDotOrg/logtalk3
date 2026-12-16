@@ -19,7 +19,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_websocket_service_registry(_Representation_)).
+:- object(http_websocket_service_registry(_Representation_),
+	extends(private::http_websocket_messages(_Representation_))).
 
 	:- info([
 		version is 1:1:0,
@@ -171,12 +172,44 @@
 		argnames is ['RegistryId', 'Representation', 'NextSessionId']
 	]).
 
-	:- private(registry_session_/4).
-	:- dynamic(registry_session_/4).
-	:- mode(registry_session_(?positive_integer, ?atom, ?positive_integer, ?list(compound)), zero_or_more).
-	:- info(registry_session_/4, [
-		comment is 'Registered sessions and their queued outbound messages indexed by registry identifier. Messages are stored in reverse order to make enqueue operations constant time.',
-		argnames is ['RegistryId', 'Representation', 'SessionId', 'QueuedMessagesReversed']
+	:- protected(broadcast_prepared/3).
+	:- mode(broadcast_prepared(+compound, +term, +compound), one_or_error).
+	:- info(broadcast_prepared/3, [
+		comment is 'Queues one already prepared outbound message for all recipients in the group.',
+		argnames is ['Registry', 'Recipients', 'Prepared'],
+		exceptions is [
+			'``Registry`` is a variable' - instantiation_error,
+			'``Registry`` is neither a variable nor a registry handle' - domain_error(http_websocket_service_registry, 'Registry'),
+			'``Registry`` does not identify an open registry for this representation' - existence_error(http_websocket_service_registry, 'Registry')
+		]
+	]).
+
+	:- protected(take_prepared/3).
+	:- mode(take_prepared(+compound, +compound, -list(compound)), one_or_error).
+	:- info(take_prepared/3, [
+		comment is 'Removes and returns the prepared messages queued for a session in FIFO order.',
+		argnames is ['Registry', 'Session', 'Messages'],
+		exceptions is [
+			'``Registry`` or ``Session`` is a variable' - instantiation_error,
+			'``Registry`` or ``Session`` has an unexpected handle shape, or their registry IDs differ' - domain_error(http_websocket_service_registry_session, 'Session'),
+			'``Session`` is not registered in ``Registry``' - existence_error(http_websocket_service_registry_session, 'Session')
+		]
+	]).
+
+	:- private(registry_session_/3).
+	:- dynamic(registry_session_/3).
+	:- mode(registry_session_(?positive_integer, ?atom, ?positive_integer), zero_or_more).
+	:- info(registry_session_/3, [
+		comment is 'Registered sessions indexed by registry identifier.',
+		argnames is ['RegistryId', 'Representation', 'SessionId']
+	]).
+
+	:- private(registry_message_/4).
+	:- dynamic(registry_message_/4).
+	:- mode(registry_message_(?positive_integer, ?atom, ?positive_integer, ?compound), zero_or_more).
+	:- info(registry_message_/4, [
+		comment is 'Queued entries in FIFO order, retaining the original message and its prepared wire payload.',
+		argnames is ['RegistryId', 'Representation', 'SessionId', 'Entry']
 	]).
 
 	:- if(current_logtalk_flag(threads, supported)).
@@ -187,13 +220,14 @@
 			register_session/2,
 			unregister_session/2,
 			queue_session_message/3,
-			take_pending_messages/3,
+			broadcast_prepared/3,
+			take_pending_messages/4,
 			current_sessions/2
 		]).
 	:- endif.
 
 	:- uses(list, [
-		length/2, member/2, reverse/2
+		length/2, member/2
 	]).
 
 	open(Registry) :-
@@ -224,40 +258,42 @@
 		length(Sessions, Count).
 
 	send(Registry, Session, Message) :-
-		validate_registry_message(Message),
-		queue_session_message(Registry, Session, Message).
+		prepare_registry_message(Message, Entry),
+		queue_session_message(Registry, Session, Entry).
 
 	broadcast(Registry, Message) :-
-		validate_registry_message(Message),
-		current_sessions(Registry, Sessions),
-		broadcast_message(Sessions, Registry, Message).
+		prepare_registry_message(Message, Entry),
+		broadcast_prepared(Registry, all, Entry).
 
 	broadcast_except(Registry, Session, Message) :-
-		validate_registry_message(Message),
-		current_sessions(Registry, Sessions),
-		broadcast_except_message(Sessions, Registry, Session, Message).
+		prepare_registry_message(Message, Entry),
+		broadcast_prepared(Registry, except(Session), Entry).
 
 	take_pending(Registry, Session, Messages) :-
-		take_pending_messages(Registry, Session, Messages).
+		take_pending_messages(Registry, Session, original, Messages).
 
-	validate_registry_message(Message) :-
-		(	http_websocket_messages(_Representation_)::is_message(Message) ->
+	take_prepared(Registry, Session, Messages) :-
+		take_pending_messages(Registry, Session, prepared, Messages).
+
+	prepare_registry_message(Message, queued(Message, Prepared)) :-
+		(	catch(^^prepare_message(Message, Prepared), _, fail) ->
 			true
 		;	domain_error(http_websocket_service_registry_message, Message)
 		).
 
-	broadcast_message([], _Registry, _Message).
-	broadcast_message([Session| Sessions], Registry, Message) :-
-		queue_session_message(Registry, Session, Message),
-		broadcast_message(Sessions, Registry, Message).
+	broadcast_prepared(Registry, Recipients, Entry) :-
+		find_sessions(Registry, Sessions),
+		Registry = session_registry(RegistryId),
+		broadcast_message(Sessions, RegistryId, Recipients, Entry).
 
-	broadcast_except_message([], _Registry, _ExceptSession, _Message).
-	broadcast_except_message([Session| Sessions], Registry, ExceptSession, Message) :-
-		(	Session == ExceptSession ->
+	broadcast_message([], _RegistryId, _Recipients, _Message).
+	broadcast_message([Session| Sessions], RegistryId, Recipients, Message) :-
+		(	Recipients == except(Session) ->
 			true
-		;	queue_session_message(Registry, Session, Message)
+		;	Session = websocket_session(RegistryId, SessionId),
+			enqueue_message(RegistryId, SessionId, Message)
 		),
-		broadcast_except_message(Sessions, Registry, ExceptSession, Message).
+		broadcast_message(Sessions, RegistryId, Recipients, Message).
 
 	allocate_registry_id(RegistryId) :-
 		(	retract(registry_seed_(CurrentRegistryId)) ->
@@ -275,8 +311,8 @@
 		Registry = session_registry(RegistryId),
 		!,
 		(	retract(registry_state_(RegistryId, _Representation_, _NextSessionId)) ->
-			retractall(registry_session_(RegistryId, _Representation_, _SessionId, _Messages)),
-			true
+			retractall(registry_session_(RegistryId, _Representation_, _SessionId)),
+			retractall(registry_message_(RegistryId, _Representation_, _SessionId, _Entry))
 		;	existence_error(http_websocket_service_registry, session_registry(RegistryId))
 		).
 	close_registry(Registry) :-
@@ -292,7 +328,7 @@
 		(	retract(registry_state_(RegistryId, _Representation_, CurrentSessionId)) ->
 			SessionId is CurrentSessionId + 1,
 			assertz(registry_state_(RegistryId, _Representation_, SessionId)),
-			assertz(registry_session_(RegistryId, _Representation_, SessionId, []))
+			assertz(registry_session_(RegistryId, _Representation_, SessionId))
 		;	existence_error(http_websocket_service_registry, session_registry(RegistryId))
 		).
 	register_session(Registry, _Session) :-
@@ -307,8 +343,8 @@
 		Registry = session_registry(RegistryId),
 		Session = websocket_session(RegistryId, SessionId),
 		!,
-		(	retract(registry_session_(RegistryId, _Representation_, SessionId, _Messages)) ->
-			true
+		(	retract(registry_session_(RegistryId, _Representation_, SessionId)) ->
+			retractall(registry_message_(RegistryId, _Representation_, SessionId, _Entry))
 		;	existence_error(http_websocket_service_registry_session, websocket_session(RegistryId, SessionId))
 		).
 	unregister_session(Registry, Session) :-
@@ -325,8 +361,8 @@
 		Registry = session_registry(RegistryId),
 		Session = websocket_session(RegistryId, SessionId),
 		!,
-		(	retract(registry_session_(RegistryId, _Representation_, SessionId, Messages0)) ->
-			assertz(registry_session_(RegistryId, _Representation_, SessionId, [Message| Messages0]))
+		(	registry_session_(RegistryId, _Representation_, SessionId) ->
+			enqueue_message(RegistryId, SessionId, Message)
 		;	existence_error(http_websocket_service_registry_session, websocket_session(RegistryId, SessionId))
 		).
 	queue_session_message(Registry, Session, _Message) :-
@@ -337,18 +373,24 @@
 		;	domain_error(http_websocket_service_registry_session, Session)
 		).
 
-	take_pending_messages(Registry, Session, Messages) :-
+	enqueue_message(RegistryId, SessionId, Entry) :-
+		assertz(registry_message_(RegistryId, _Representation_, SessionId, Entry)).
+
+	take_pending_messages(Registry, Session, View, Messages) :-
 		nonvar(Registry),
 		nonvar(Session),
 		Registry = session_registry(RegistryId),
 		Session = websocket_session(RegistryId, SessionId),
 		!,
-		(	retract(registry_session_(RegistryId, _Representation_, SessionId, Messages0)) ->
-			reverse(Messages0, Messages),
-			assertz(registry_session_(RegistryId, _Representation_, SessionId, []))
+		(	registry_session_(RegistryId, _Representation_, SessionId) ->
+			(	registry_message_(RegistryId, _Representation_, SessionId, _) ->
+				findall(Message, queued_message(RegistryId, SessionId, View, Message), Messages),
+				retractall(registry_message_(RegistryId, _Representation_, SessionId, _))
+			;	Messages = []
+			)
 		;	existence_error(http_websocket_service_registry_session, websocket_session(RegistryId, SessionId))
 		).
-	take_pending_messages(Registry, Session, _Messages) :-
+	take_pending_messages(Registry, Session, _View, _Messages) :-
 		(	var(Registry) ->
 			instantiation_error
 		;	var(Session) ->
@@ -356,15 +398,23 @@
 		;	domain_error(http_websocket_service_registry_session, Session)
 		).
 
+	queued_message(RegistryId, SessionId, original, Message) :-
+		registry_message_(RegistryId, _Representation_, SessionId, queued(Message, _)).
+	queued_message(RegistryId, SessionId, prepared, Prepared) :-
+		registry_message_(RegistryId, _Representation_, SessionId, queued(_, Prepared)).
+
 	current_sessions(Registry, Sessions) :-
+		find_sessions(Registry, Sessions).
+
+	find_sessions(Registry, Sessions) :-
 		nonvar(Registry),
 		Registry = session_registry(RegistryId),
 		!,
 		(	registry_state_(RegistryId, _Representation_, _NextSessionId) ->
-			findall(websocket_session(RegistryId, SessionId), registry_session_(RegistryId, _Representation_, SessionId, _Messages), Sessions)
+			findall(websocket_session(RegistryId, SessionId), registry_session_(RegistryId, _Representation_, SessionId), Sessions)
 		;	existence_error(http_websocket_service_registry, session_registry(RegistryId))
 		).
-	current_sessions(Registry, _Sessions) :-
+	find_sessions(Registry, _Sessions) :-
 		(	var(Registry) ->
 			instantiation_error
 		;	domain_error(http_websocket_service_registry, Registry)

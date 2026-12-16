@@ -39,12 +39,14 @@
 	implements(http_websocket_service_handler_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-15,
 		comment is 'Callback object used by the higher-level session-loop tests.'
 	]).
 
+	handle(message(text, application_error), _) :-
+		throw(websocket_test_application_error).
 	handle(message(text, hello), [message(text, ok)]) :-
 		!.
 	handle(message(ping, _Payload), []) :-

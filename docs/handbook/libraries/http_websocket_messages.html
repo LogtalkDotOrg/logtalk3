@@ -219,8 +219,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#current-scope">Current scope</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#normalized-terms">Normalized terms</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#current-workflow">Current workflow</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#current-limitations">Current limitations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#workflow">Workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="http_websocket_service.html"><code class="docutils literal notranslate"><span class="pre">http_websocket_service</span></code></a></li>
@@ -513,7 +513,7 @@ link in a web browser.</p>
 </section>
 <section id="current-scope">
 <h2>Current scope<a class="headerlink" href="#current-scope" title="Link to this heading"></a></h2>
-<p>The current implementation provides:</p>
+<p>The current implementation provides the following predicates:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">message/3</span></code> for constructing validated normalized WebSocket message
 terms.</p></li>
@@ -552,19 +552,23 @@ bytes.</p></li>
 </li>
 </ul>
 <p>The parameterized object <code class="docutils literal notranslate"><span class="pre">http_websocket_messages(Representation)</span></code>
-accepts <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>. The plain
-<code class="docutils literal notranslate"><span class="pre">http_websocket_messages</span></code> object uses atoms.</p>
+uses <code class="docutils literal notranslate"><span class="pre">atom</span></code> for atoms, <code class="docutils literal notranslate"><span class="pre">chars</span></code> for lists of characters, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>
+for lists of character codes in text payloads and close reasons. The
+plain <code class="docutils literal notranslate"><span class="pre">http_websocket_messages</span></code> object uses atoms.</p>
 </section>
-<section id="current-workflow">
-<h2>Current workflow<a class="headerlink" href="#current-workflow" title="Link to this heading"></a></h2>
+<section id="workflow">
+<h2>Workflow<a class="headerlink" href="#workflow" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Complete the opening handshake with <code class="docutils literal notranslate"><span class="pre">http_client::open_websocket/4</span></code>
-or <code class="docutils literal notranslate"><span class="pre">http_socket_transport::serve_websocket_once/5</span></code>.</p></li>
-<li><p>Obtain the upgraded binary streams with
-<code class="docutils literal notranslate"><span class="pre">http_socket_transport::connection_streams/3</span></code>.</p></li>
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">read_message/2</span></code> and <code class="docutils literal notranslate"><span class="pre">write_message/2</span></code> when you want
-UTF-8-aware text messages and continuation reassembly instead of raw
-frame access.</p></li>
+<li><p>Complete the opening handshake using either
+<code class="docutils literal notranslate"><span class="pre">http_client::open_websocket/4</span></code> or
+<code class="docutils literal notranslate"><span class="pre">http_socket_transport::serve_websocket_once/5</span></code> predicate.</p></li>
+<li><p>Obtain the upgraded binary streams with the
+<code class="docutils literal notranslate"><span class="pre">http_socket_transport::connection_streams/3</span></code> predicate.</p></li>
+<li><p>Use the <code class="docutils literal notranslate"><span class="pre">read_message/2</span></code> and <code class="docutils literal notranslate"><span class="pre">write_message/2</span></code> predicates when you
+want UTF-8-aware text messages and continuation reassembly instead of
+raw frame access.</p></li>
+<li><p>Use the
+read_message/3<code class="docutils literal notranslate"><span class="pre">predicate</span> <span class="pre">with</span> <span class="pre">the</span></code>max_payload_length(Bytes)<code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">to</span> <span class="pre">limit</span> <span class="pre">each</span> <span class="pre">frame</span> <span class="pre">and</span> <span class="pre">the</span></code>max_message_length(Bytes)<code class="docutils literal notranslate"><span class="pre">option</span> <span class="pre">to</span> <span class="pre">limit</span> <span class="pre">the</span> <span class="pre">total</span> <span class="pre">wire</span> <span class="pre">payload</span> <span class="pre">of</span> <span class="pre">each</span> <span class="pre">text</span> <span class="pre">or</span> <span class="pre">binary</span> <span class="pre">message.</span> <span class="pre">Both</span> <span class="pre">options</span> <span class="pre">accept</span> <span class="pre">non-negative</span> <span class="pre">integers</span> <span class="pre">or</span></code>none<code class="docutils literal notranslate"><span class="pre">and</span> <span class="pre">default</span> <span class="pre">to</span></code>none`.</p></li>
 <li><p>Use the higher-level <code class="docutils literal notranslate"><span class="pre">http_websocket_session</span></code> library when
 fragmented data reads must coexist with interleaved control messages
 or when writes should apply client or server masking policy
@@ -573,8 +577,8 @@ automatically.</p></li>
 need raw frame properties such as masking keys or reserved bits.</p></li>
 </ul>
 </section>
-<section id="current-limitations">
-<h2>Current limitations<a class="headerlink" href="#current-limitations" title="Link to this heading"></a></h2>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p>Outgoing messages are generated as a single final frame. This layer
 does not provide outgoing fragmentation policies.</p></li>

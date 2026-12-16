@@ -28,9 +28,9 @@ Callback-driven WebSocket session loops over upgraded WebSocket connections prov
 
 | **Extends:**
 |    ``public`` :ref:`http_websocket_session(Role,Representation) <http_websocket_session/2>`
+|    ``private`` :ref:`http_websocket_service_registry(Representation) <http_websocket_service_registry/1>`
 | **Uses:**
 |    :ref:`http_websocket_service_loop_options <http_websocket_service_loop_options/0>`
-|    :ref:`http_websocket_service_registry(Representation) <http_websocket_service_registry/1>`
 |    :ref:`list <list/0>`
 |    :ref:`os <os/0>`
 |    :ref:`user <user/0>`
@@ -41,7 +41,7 @@ Callback-driven WebSocket session loops over upgraded WebSocket connections prov
    - Timed policies: Keepalive and idle-timeout deadlines are tracked using wall-clock time, making the loop robust to scheduling jitter and slow reads.
 
 | **Inherited public predicates:**
-|     :ref:`http_websocket_session/2::initial_state/1`  :ref:`http_websocket_messages/1::is_message/1`  :ref:`http_websocket_session/2::is_state/1`  :ref:`http_websocket_messages/1::message/3`  :ref:`http_websocket_messages/1::payload/2`  :ref:`http_websocket_messages/1::read_message/2`  :ref:`http_websocket_session/2::read_message/4`  :ref:`http_websocket_session/2::read_message/5`  :ref:`http_websocket_session/2::read_message/6`  :ref:`http_websocket_messages/1::type/2`  :ref:`http_websocket_session/2::write_message/2`  :ref:`http_websocket_session/2::write_message/3`  :ref:`http_websocket_session/2::write_message/4`  :ref:`http_websocket_session/2::write_message/5`  
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_websocket_session/2::initial_state/1`  :ref:`http_websocket_messages/1::is_message/1`  :ref:`http_websocket_session/2::is_state/1`  :ref:`http_websocket_messages/1::message/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_websocket_messages/1::payload/2`  :ref:`http_websocket_messages/1::read_message/2`  :ref:`http_websocket_messages/1::read_message/3`  :ref:`http_websocket_session/2::read_message/4`  :ref:`http_websocket_session/2::read_message/5`  :ref:`http_websocket_session/2::read_message/6`  :ref:`http_websocket_messages/1::type/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  :ref:`http_websocket_session/2::write_message/2`  :ref:`http_websocket_session/2::write_message/3`  :ref:`http_websocket_session/2::write_message/4`  :ref:`http_websocket_session/2::write_message/5`  
 
 .. contents::
    :local:
@@ -127,9 +127,9 @@ Runs a higher-level session loop on an upgraded WebSocket connection produced by
 |        ``instantiation_error``
 |    ``Handler`` is not a valid WebSocket service handler:
 |        ``domain_error(http_websocket_service_handler,Handler)``
-|    ``Options`` is a variable or a partial list:
+|    ``Options`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
-|    ``Options`` is neither a variable nor a list:
+|    ``Options`` is neither a partial list nor a list:
 |        ``type_error(list,Options)``
 |    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
 |        ``type_error(compound,Option)``
@@ -165,6 +165,7 @@ Runs a higher-level session loop on an upgraded WebSocket connection produced by
     - Option ``keepalive_interval(Seconds)``: When no inbound message is received for the given positive number of seconds, writes an empty ping message and continues the loop. This option requires backend thread support.
     - Option ``idle_timeout(Seconds)``: When no inbound message is received for the given positive number of seconds, writes a close message with status code ``1001`` and the reason ``idle_timeout`` in the selected text representation. Waits up to one additional idle-timeout interval for the peer to complete the close handshake before stopping. This option requires backend thread support.
     - Option ``max_payload_length(Bytes)``: Rejects inbound frames whose declared payload length is greater than ``Bytes`` before allocating payload storage. Oversized frames are treated as ``1009`` close errors in the session loop. Use a non-negative integer.
+    - Option ``max_message_length(Bytes)``: Limits the total wire payload of each text or binary message, including all fragments. Oversized messages are treated as ``1009`` close errors.
 
 
 ------------
@@ -203,9 +204,9 @@ Protected helper that runs the callback-driven session loop on an upgraded WebSo
 |        ``instantiation_error``
 |    ``State`` is not a valid WebSocket session state:
 |        ``domain_error(http_websocket_session_state,State)``
-|    ``Options`` is a variable or a partial list:
+|    ``Options`` is a partial list or a list with an element which is a variable:
 |        ``instantiation_error``
-|    ``Options`` is neither a variable nor a list:
+|    ``Options`` is neither a partial list nor a list:
 |        ``type_error(list,Options)``
 |    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
 |        ``type_error(compound,Option)``
@@ -243,6 +244,62 @@ Protected helper that runs the callback-driven session loop on an upgraded WebSo
 |        ``domain_error(http_websocket_service_registry_session,Session)``
 |    The session in ``HandlerDescriptor`` is not registered in the registry:
 |        ``existence_error(http_websocket_service_registry_session,websocket_session(RegistryId,SessionId))``
+
+
+------------
+
+.. index:: validate_session_handler/1
+.. _http_websocket_service/3::validate_session_handler/1:
+
+``validate_session_handler/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks that the session handler conforms to the WebSocket service handler protocol.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validate_session_handler(Handler)``
+| **Mode and number of proofs:**
+|    ``validate_session_handler(+object_identifier)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Handler`` is a variable:
+|        ``instantiation_error``
+|    ``Handler`` is neither a variable nor an object identifier:
+|        ``type_error(object_identifier,Handler)``
+|    ``Handler`` does not conform to the WebSocket service handler protocol:
+|        ``domain_error(http_websocket_service_handler,Handler)``
+
+
+------------
+
+.. index:: check_loop_options/1
+.. _http_websocket_service/3::check_loop_options/1:
+
+``check_loop_options/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the options for a callback-driven WebSocket session.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_loop_options(Options)``
+| **Mode and number of proofs:**
+|    ``check_loop_options(+list)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid WebSocket service loop option:
+|        ``domain_error(http_websocket_service_option,Option)``
 
 
 ------------

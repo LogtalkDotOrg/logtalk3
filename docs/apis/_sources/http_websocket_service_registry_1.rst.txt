@@ -21,8 +21,9 @@ Session registry predicates for active WebSocket sessions and queued broadcast d
 |    ``static, context_switching_calls``
 
 
+| **Extends:**
+|    ``private`` :ref:`http_websocket_messages(Representation) <http_websocket_messages/1>`
 | **Uses:**
-|    :ref:`http_websocket_messages(Representation) <http_websocket_messages/1>`
 |    :ref:`list <list/0>`
 
 | **Remarks:**
@@ -330,7 +331,59 @@ Removes and returns the queued outbound messages for the specified registered se
 Protected predicates
 --------------------
 
-(no local declarations; see entity ancestors if any)
+.. index:: broadcast_prepared/3
+.. _http_websocket_service_registry/1::broadcast_prepared/3:
+
+``broadcast_prepared/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Queues one already prepared outbound message for all recipients in the group.
+
+| **Compilation flags:**
+|    ``static, synchronized``
+
+| **Template:**
+|    ``broadcast_prepared(Registry,Recipients,Prepared)``
+| **Mode and number of proofs:**
+|    ``broadcast_prepared(+compound,+term,+compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Registry`` is a variable:
+|        ``instantiation_error``
+|    ``Registry`` is neither a variable nor a registry handle:
+|        ``domain_error(http_websocket_service_registry,Registry)``
+|    ``Registry`` does not identify an open registry for this representation:
+|        ``existence_error(http_websocket_service_registry,Registry)``
+
+
+------------
+
+.. index:: take_prepared/3
+.. _http_websocket_service_registry/1::take_prepared/3:
+
+``take_prepared/3``
+^^^^^^^^^^^^^^^^^^^
+
+Removes and returns the prepared messages queued for a session in FIFO order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``take_prepared(Registry,Session,Messages)``
+| **Mode and number of proofs:**
+|    ``take_prepared(+compound,+compound,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Registry`` or ``Session`` is a variable:
+|        ``instantiation_error``
+|    ``Registry`` or ``Session`` has an unexpected handle shape, or their registry IDs differ:
+|        ``domain_error(http_websocket_service_registry_session,Session)``
+|    ``Session`` is not registered in ``Registry``:
+|        ``existence_error(http_websocket_service_registry_session,Session)``
+
+
+------------
 
 Private predicates
 ------------------
@@ -373,21 +426,40 @@ Per-registry next session identifier state.
 
 ------------
 
-.. index:: registry_session_/4
-.. _http_websocket_service_registry/1::registry_session_/4:
+.. index:: registry_session_/3
+.. _http_websocket_service_registry/1::registry_session_/3:
 
-``registry_session_/4``
+``registry_session_/3``
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Registered sessions and their queued outbound messages indexed by registry identifier. Messages are stored in reverse order to make enqueue operations constant time.
+Registered sessions indexed by registry identifier.
 
 | **Compilation flags:**
 |    ``dynamic``
 
 | **Template:**
-|    ``registry_session_(RegistryId,Representation,SessionId,QueuedMessagesReversed)``
+|    ``registry_session_(RegistryId,Representation,SessionId)``
 | **Mode and number of proofs:**
-|    ``registry_session_(?positive_integer,?atom,?positive_integer,?list(compound))`` - ``zero_or_more``
+|    ``registry_session_(?positive_integer,?atom,?positive_integer)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: registry_message_/4
+.. _http_websocket_service_registry/1::registry_message_/4:
+
+``registry_message_/4``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Queued entries in FIFO order, retaining the original message and its prepared wire payload.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``registry_message_(RegistryId,Representation,SessionId,Entry)``
+| **Mode and number of proofs:**
+|    ``registry_message_(?positive_integer,?atom,?positive_integer,?compound)`` - ``zero_or_more``
 
 
 ------------
