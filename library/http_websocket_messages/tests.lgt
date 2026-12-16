@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "http_websocket_messages" library.'
 	]).
 
@@ -334,6 +334,17 @@
 
 	test(http_websocket_messages_default_read_options, deterministic(Defaults == [max_payload_length(none), max_message_length(none)])) :-
 		http_websocket_messages::default_options(Defaults).
+
+	test(http_websocket_messages_read_message_2_default_payload_limit, error(domain_error(http_websocket_payload_length_limit, 3))) :-
+		write_frames_file('test_http_websocket_messages.tmp', [frame(final, binary, [1, 2, 3], [])]),
+		open_file_read_message('test_http_websocket_messages.tmp', limited_http_websocket_messages::read_message(Input, _), Input).
+
+	test(http_websocket_messages_read_message_2_default_message_limit, error(domain_error(http_websocket_message_length_limit, 4))) :-
+		write_frames_file('test_http_websocket_messages.tmp', [
+			frame(more, binary, [1, 2], []),
+			frame(final, continuation, [3, 4], [])
+		]),
+		open_file_read_message('test_http_websocket_messages.tmp', limited_http_websocket_messages::read_message(Input, _), Input).
 
 	test(http_websocket_messages_read_message_3_nonground_option, error(domain_error(option, max_message_length(_)))) :-
 		read_message(unused_stream, _, [max_message_length(_)]).

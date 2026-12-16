@@ -508,6 +508,25 @@ Checks that a masking key contains four bytes.
 
 ------------
 
+.. index:: valid_length_limit/1
+.. _http_websocket_frames/0::valid_length_limit/1:
+
+``valid_length_limit/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Succeeds if the length limit is a non-negative integer or ``none``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_length_limit(Length)``
+| **Mode and number of proofs:**
+|    ``valid_length_limit(@term)`` - ``zero_or_one``
+
+
+------------
+
 Private predicates
 ------------------
 

@@ -18,19 +18,19 @@ Stateful WebSocket session predicates that build on top of the message layer to 
 |    ``logtalk_load(http_websocket_session(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:1
+| **Version:** 1:2:0
 | **Date:** 2026-12-16
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
+| **Imports:**
+|    ``public`` :ref:`multioptions <multioptions/0>`
 | **Extends:**
 |    ``public`` :ref:`http_websocket_messages(Representation) <http_websocket_messages/1>`
 | **Uses:**
 |    :ref:`crypto <crypto/0>`
-|    :ref:`http_websocket_session_read_options <http_websocket_session_read_options/0>`
-|    :ref:`http_websocket_session_write_options <http_websocket_session_write_options/0>`
 |    :ref:`list <list/0>`
 
 | **Remarks:**
@@ -38,7 +38,7 @@ Stateful WebSocket session predicates that build on top of the message layer to 
    - Option precedence: When the same read or write option is given multiple times, the first occurrence is used.
 
 | **Inherited public predicates:**
-|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_websocket_messages/1::is_message/1`  :ref:`http_websocket_messages/1::message/3`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_websocket_messages/1::payload/2`  :ref:`http_websocket_messages/1::read_message/2`  :ref:`http_websocket_messages/1::read_message/3`  :ref:`http_websocket_messages/1::type/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+|     :ref:`options_protocol/0::check_option/1`  :ref:`multioptions_protocol/0::check_option/2`  :ref:`options_protocol/0::check_options/1`  :ref:`multioptions_protocol/0::check_options/2`  :ref:`options_protocol/0::default_option/1`  :ref:`multioptions_protocol/0::default_option/2`  :ref:`options_protocol/0::default_options/1`  :ref:`multioptions_protocol/0::default_options/2`  :ref:`http_websocket_messages/1::is_message/1`  :ref:`http_websocket_messages/1::message/3`  :ref:`options_protocol/0::option/2`  :ref:`multioptions_protocol/0::option/3`  :ref:`multioptions_protocol/0::option/4`  :ref:`http_websocket_messages/1::payload/2`  :ref:`http_websocket_messages/1::read_message/2`  :ref:`http_websocket_messages/1::read_message/3`  :ref:`http_websocket_messages/1::type/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`multioptions_protocol/0::valid_option/2`  :ref:`options_protocol/0::valid_options/1`  :ref:`multioptions_protocol/0::valid_options/2`  
 
 .. contents::
    :local:
@@ -118,9 +118,14 @@ Reads the next session-level WebSocket message from a binary stream using the gi
 |        ``domain_error(http_websocket_frame,Frame)``
 |    The inbound message text is invalid:
 |        ``domain_error(http_websocket_message_text,Payload)``
+|    The inbound payload length exceeds the default limit:
+|        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The inbound message length exceeds the default limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
 
 | **Remarks:**
 
+    - Read limits: Uses the default ``max_payload_length/1`` and ``max_message_length/1`` options from the ``read`` set.
     - End of file: Returns ``end_of_file`` only when the input state is idle and the stream is already exhausted.
     - Masking policy: Incoming frame masking is validated against the session role: client sessions expect unmasked inbound frames and server sessions expect masked inbound frames.
     - Peer close: When a close frame is read, any fragmented data message in progress is discarded. Subsequent reads from the resulting ``close_received/1`` or ``closed/2`` state are rejected.
@@ -422,6 +427,12 @@ Protected helper that validates the session role and state and reads the next se
 |        ``domain_error(http_websocket_session_masking,Frame)``
 |    The inbound frame uses unsupported extensions:
 |        ``domain_error(http_websocket_session_extensions,Frame)``
+|    The inbound message length exceeds the default limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
+
+| **Remarks:**
+
+    - Message length limit: Uses the default ``max_message_length/1`` option from the ``read`` set.
 
 
 ------------

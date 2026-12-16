@@ -19,68 +19,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_websocket_service_loop_options,
-	imports(options)).
-
-	:- info([
-		version is 1:1:0,
-		author is 'Paulo Moura',
-		date is 2026-12-15,
-		comment is 'Auxiliary object defining the supported session-loop options and default values for callback-driven WebSocket services.'
-	]).
-
-	:- public(merged_options/2).
-	:- mode(merged_options(+list(compound), -list(compound)), one).
-	:- info(merged_options/2, [
-		comment is 'Merges validated session-loop options with the declared default options.',
-		argnames is ['UserOptions', 'MergedOptions']
-	]).
-
-	valid_option(auto_pong(AutoPong)) :-
-		once((AutoPong == on; AutoPong == off)).
-	valid_option(keepalive_interval(Interval)) :-
-		(	Interval == none ->
-			true
-		;	number(Interval),
-			Interval > 0
-		).
-	valid_option(idle_timeout(Timeout)) :-
-		(	Timeout == none ->
-			true
-		;	number(Timeout),
-			Timeout > 0
-		).
-	valid_option(max_payload_length(Length)) :-
-		valid_length_limit(Length).
-	valid_option(max_message_length(Length)) :-
-		valid_length_limit(Length).
-
-	valid_length_limit(Length) :-
-		(	Length == none ->
-			true
-		;	integer(Length),
-			Length >= 0
-		).
-
-	default_option(auto_pong(off)).
-	default_option(keepalive_interval(none)).
-	default_option(idle_timeout(none)).
-	default_option(max_payload_length(none)).
-	default_option(max_message_length(none)).
-
-	merged_options(UserOptions, MergedOptions) :-
-		^^merge_options(UserOptions, MergedOptions).
-
-:- end_object.
-
-
 :- object(http_websocket_service(_HTTPTransport_, _Role_, _Representation_),
 	extends((http_websocket_session(_Role_, _Representation_), private::http_websocket_service_registry(_Representation_)))).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Callback-driven WebSocket session loops over upgraded WebSocket connections provided by a selected ``http_transport_protocol`` implementation, including automatic close-handshake orchestration, optional auto-pong, keepalive, and idle-timeout policies.',
 		parameters is [
 			'HTTPTransport' - 'The object implementing ``http_transport_protocol``.',
@@ -301,19 +246,58 @@
 
 	registry_poll_interval(0.05).
 
+	default_option(loop, Option) :-
+		default_loop_option(Option).
+	default_option(read, Option) :-
+		^^default_option(read, Option).
+	default_option(write, Option) :-
+		^^default_option(write, Option).
+
+	default_loop_option(auto_pong(AutoPong)) :-
+		^^default_option(read, auto_pong(AutoPong)).
+	default_loop_option(keepalive_interval(none)).
+	default_loop_option(idle_timeout(none)).
+	default_loop_option(max_payload_length(Length)) :-
+		^^default_option(read, max_payload_length(Length)).
+	default_loop_option(max_message_length(Length)) :-
+		^^default_option(read, max_message_length(Length)).
+
+	valid_option(loop, Option) :-
+		valid_loop_option(Option).
+	valid_option(read, Option) :-
+		^^valid_option(read, Option).
+	valid_option(write, Option) :-
+		^^valid_option(write, Option).
+
+	valid_loop_option(keepalive_interval(Interval)) :-
+		!,
+		valid_interval(Interval).
+	valid_loop_option(idle_timeout(Timeout)) :-
+		!,
+		valid_interval(Timeout).
+	valid_loop_option(Option) :-
+		^^valid_option(read, Option).
+
+	valid_interval(Interval) :-
+		(	Interval == none ->
+			true
+		;	number(Interval),
+			Interval > 0
+		).
+
 	parse_loop_options(Options, AutoPong, KeepaliveInterval, IdleTimeout, Limits) :-
 		check_loop_options(Options),
-		http_websocket_service_loop_options::merged_options(Options, MergedOptions),
-		http_websocket_service_loop_options::option(auto_pong(AutoPong), MergedOptions),
-		http_websocket_service_loop_options::option(keepalive_interval(KeepaliveInterval), MergedOptions),
-		http_websocket_service_loop_options::option(idle_timeout(IdleTimeout), MergedOptions),
-		http_websocket_service_loop_options::option(max_payload_length(MaxPayloadLength), MergedOptions),
-		http_websocket_service_loop_options::option(max_message_length(MaxMessageLength), MergedOptions),
+		^^merge_options(loop, Options, MergedOptions),
+		^^option(loop, auto_pong(AutoPong), MergedOptions),
+		^^option(loop, keepalive_interval(KeepaliveInterval), MergedOptions),
+		^^option(loop, idle_timeout(IdleTimeout), MergedOptions),
+		^^option(loop, max_payload_length(MaxPayloadLength), MergedOptions),
+		^^option(loop, max_message_length(MaxMessageLength), MergedOptions),
 		Limits = limits(MaxPayloadLength, MaxMessageLength).
 
 	check_loop_options(Options) :-
 		catch(
-			http_websocket_service_loop_options::check_options(Options),
+			^^check_options(loop, Options),
 			error(domain_error(option, Option), _),
 			domain_error(http_websocket_service_option, Option)
 		).
@@ -533,7 +517,8 @@
 		context_keepalive_interval(Context, KeepaliveInterval),
 		(	Close == open,
 			KeepaliveInterval \== none ->
-			^^write_prepared_message(Output, State0, State1, prepared(message(ping, []), [], 0), none),
+			::default_option(write, fragment_size(FragmentSize)),
+			^^write_prepared_message(Output, State0, State1, prepared(message(ping, []), [], 0), FragmentSize),
 			^^current_close_state(State1, Close1),
 			reset_keepalive_deadline(Close1, KeepaliveInterval, Now, KeepaliveDeadline),
 			preserve_idle_deadline(Close1, IdleDeadline, IdleDeadline1),
@@ -550,7 +535,8 @@
 	handle_idle_timeout_state(open, Output, Context, Now, State0, State, timers(none, IdleDeadline), Outcome) :-
 		^^atom_text(idle_timeout, Reason),
 		^^prepare_message(message(close, status(1001, Reason)), Prepared),
-		^^write_prepared_message(Output, State0, State1, Prepared, none),
+		::default_option(write, fragment_size(FragmentSize)),
+		^^write_prepared_message(Output, State0, State1, Prepared, FragmentSize),
 		State = State1,
 		(	^^close_handshake_completed(State1) ->
 			IdleDeadline = none,
@@ -782,7 +768,8 @@
 	write_reply_messages(_Output, State, [], State) :-
 		!.
 	write_reply_messages(Output, State0, [Reply| Replies], State) :-
-		^^write_prepared_message(Output, State0, State1, Reply, none),
+		::default_option(write, fragment_size(FragmentSize)),
+		^^write_prepared_message(Output, State0, State1, Reply, FragmentSize),
 		write_reply_messages(Output, State1, Replies, State).
 
 :- end_object.

@@ -17,8 +17,8 @@ Transport-neutral WebSocket message predicates built on top of the http_websocke
 |    ``logtalk_load(http_websocket_messages(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-15
+| **Version:** 1:2:0
+| **Date:** 2026-12-16
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -136,9 +136,14 @@ Reads one WebSocket message from a binary stream. Continuation frames are reasse
 |        ``domain_error(http_websocket_message,Message)``
 |    The inbound message text is invalid for the selected text representation:
 |        ``domain_error(http_websocket_message_text,Text)``
+|    The inbound payload length exceeds the default limit:
+|        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The inbound message length exceeds the default limit:
+|        ``domain_error(http_websocket_message_length_limit,MessageLength)``
 
 | **Remarks:**
 
+    - Read limits: Uses the declared ``max_payload_length/1`` and ``max_message_length/1`` defaults.
     - Interleaved control frames: Control frames interleaved in the middle of a fragmented data message are not surfaced by this simplified layer and instead raise ``http_websocket_message_sequence``. Use ``http_websocket_session`` when interleaved control frames must be handled while a fragmented message is in progress.
 
 
@@ -410,6 +415,8 @@ Reads a frame within the given frame and message limits. When a message limit is
 |        ``domain_error(http_websocket_frame_length,PayloadLength)``
 |    The frame payload length exceeds the configured frame limit:
 |        ``domain_error(http_websocket_payload_length_limit,PayloadLength)``
+|    The data frame payload length exceeds the default data limit:
+|        ``domain_error(http_websocket_data_payload_length_limit,PayloadLength)``
 |    The cumulative data payload length exceeds the configured message limit:
 |        ``domain_error(http_websocket_message_length_limit,MessageLength)``
 |    The inbound control frame is invalid:

@@ -252,6 +252,13 @@
 		]
 	]).
 
+	:- protected(valid_length_limit/1).
+	:- mode(valid_length_limit(@term), zero_or_one).
+	:- info(valid_length_limit/1, [
+		comment is 'Succeeds if the length limit is a non-negative integer or ``none``.',
+		argnames is ['Length']
+	]).
+
 	valid_option(max_payload_length(Length)) :-
 		valid_length_limit(Length).
 	valid_option(max_data_payload_length(Length)) :-

@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="http_websocket_session_read_options" href="http_websocket_session_read_options_0.html" />
+    <link rel="next" title="ica_projection" href="ica_projection_0.html" />
     <link rel="prev" title="http_websocket_server_session" href="http_websocket_server_session_0.html" />
    
 </head>
@@ -222,8 +222,6 @@
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_client_session_0.html">http_websocket_client_session</a></li>
 <li class="toctree-l3"><a class="reference internal" href="http_websocket_server_session_0.html">http_websocket_server_session</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">http_websocket_session(Role,Representation)</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_session_read_options_0.html">http_websocket_session_read_options</a></li>
-<li class="toctree-l3"><a class="reference internal" href="http_websocket_session_write_options_0.html">http_websocket_session_write_options</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#ica-projection"><span class="xref std std-ref">ica_projection</span></a></li>
@@ -524,7 +522,7 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:1</div>
+<div class="line"><strong>Version:</strong> 1:2:0</div>
 <div class="line"><strong>Date:</strong> 2026-12-16</div>
 </div>
 <div class="line-block">
@@ -534,6 +532,10 @@
 </div>
 </div>
 <div class="line-block">
+<div class="line"><strong>Imports:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="multioptions_0.html#multioptions-0"><span class="std std-ref">multioptions</span></a></div>
+</div>
 <div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1"><span class="std std-ref">http_websocket_messages(Representation)</span></a></div>
@@ -541,8 +543,6 @@
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="crypto_0.html#crypto-0"><span class="std std-ref">crypto</span></a></div>
-<div class="line"><a class="reference internal" href="http_websocket_session_read_options_0.html#http-websocket-session-read-options-0"><span class="std std-ref">http_websocket_session_read_options</span></a></div>
-<div class="line"><a class="reference internal" href="http_websocket_session_write_options_0.html#http-websocket-session-write-options-0"><span class="std std-ref">http_websocket_session_write_options</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 </div>
 </div>
@@ -557,7 +557,7 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-is-message-1"><span class="std std-ref">is_message/1</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-message-3"><span class="std std-ref">message/3</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-payload-2"><span class="std std-ref">payload/2</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-read-message-2"><span class="std std-ref">read_message/2</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-read-message-3"><span class="std std-ref">read_message/3</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-type-2"><span class="std std-ref">type/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a></div>
+<div class="line"> <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="multioptions_protocol_0.html#multioptions-protocol-0-check-option-2"><span class="std std-ref">check_option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="multioptions_protocol_0.html#multioptions-protocol-0-check-options-2"><span class="std std-ref">check_options/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="multioptions_protocol_0.html#multioptions-protocol-0-default-option-2"><span class="std std-ref">default_option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="multioptions_protocol_0.html#multioptions-protocol-0-default-options-2"><span class="std std-ref">default_options/2</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-is-message-1"><span class="std std-ref">is_message/1</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-message-3"><span class="std std-ref">message/3</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="multioptions_protocol_0.html#multioptions-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="multioptions_protocol_0.html#multioptions-protocol-0-option-4"><span class="std std-ref">option/4</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-payload-2"><span class="std std-ref">payload/2</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-read-message-2"><span class="std std-ref">read_message/2</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-read-message-3"><span class="std std-ref">read_message/3</span></a>  <a class="reference internal" href="http_websocket_messages_1.html#http-websocket-messages-1-type-2"><span class="std std-ref">type/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="multioptions_protocol_0.html#multioptions-protocol-0-valid-option-2"><span class="std std-ref">valid_option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a>  <a class="reference internal" href="multioptions_protocol_0.html#multioptions-protocol-0-valid-options-2"><span class="std std-ref">valid_options/2</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
@@ -696,6 +696,14 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_message_text,Payload)</span></code></div>
 </div>
+<div class="line">The inbound payload length exceeds the default limit:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_payload_length_limit,PayloadLength)</span></code></div>
+</div>
+<div class="line">The inbound message length exceeds the default limit:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_message_length_limit,MessageLength)</span></code></div>
+</div>
 </div>
 </div>
 <div class="line-block">
@@ -703,6 +711,7 @@
 </div>
 <blockquote>
 <div><ul class="simple">
+<li><p>Read limits: Uses the default <code class="docutils literal notranslate"><span class="pre">max_payload_length/1</span></code> and <code class="docutils literal notranslate"><span class="pre">max_message_length/1</span></code> options from the <code class="docutils literal notranslate"><span class="pre">read</span></code> set.</p></li>
 <li><p>End of file: Returns <code class="docutils literal notranslate"><span class="pre">end_of_file</span></code> only when the input state is idle and the stream is already exhausted.</p></li>
 <li><p>Masking policy: Incoming frame masking is validated against the session role: client sessions expect unmasked inbound frames and server sessions expect masked inbound frames.</p></li>
 <li><p>Peer close: When a close frame is read, any fragmented data message in progress is discarded. Subsequent reads from the resulting <code class="docutils literal notranslate"><span class="pre">close_received/1</span></code> or <code class="docutils literal notranslate"><span class="pre">closed/2</span></code> state are rejected.</p></li>
@@ -1168,8 +1177,20 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_session_extensions,Frame)</span></code></div>
 </div>
+<div class="line">The inbound message length exceeds the default limit:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_message_length_limit,MessageLength)</span></code></div>
 </div>
 </div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Remarks:</strong></div>
+</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Message length limit: Uses the default <code class="docutils literal notranslate"><span class="pre">max_message_length/1</span></code> option from the <code class="docutils literal notranslate"><span class="pre">read</span></code> set.</p></li>
+</ul>
+</div></blockquote>
 <hr class="docutils" />
 </section>
 <section id="read-limited-session-message-5">
@@ -1724,7 +1745,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="http_websocket_server_session_0.html" class="btn btn-neutral float-left" title="http_websocket_server_session" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="http_websocket_session_read_options_0.html" class="btn btn-neutral float-right" title="http_websocket_session_read_options" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="ica_projection_0.html" class="btn btn-neutral float-right" title="ica_projection" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -39,3 +39,16 @@
 	generate_masking_key([1, 2, 3, 4]).
 
 :- end_object.
+
+
+:- object(limited_http_websocket_server_session,
+	extends(http_websocket_session(server, atom))).
+
+	:- public(read_with_payload_limit/5).
+	read_with_payload_limit(Stream, State, MaxPayloadLength, Pending, Message) :-
+		^^read_session_message(Stream, State, MaxPayloadLength, Pending, Message).
+
+	default_option(read, max_payload_length(2)).
+	default_option(read, max_message_length(3)).
+
+:- end_object.

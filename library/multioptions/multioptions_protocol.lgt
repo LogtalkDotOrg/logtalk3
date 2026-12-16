@@ -73,9 +73,9 @@
 	]).
 
 	:- public(default_option/2).
-	:- mode(default_option(+atom, ?compound), zero_or_more).
+	:- mode(default_option(?atom, ?compound), zero_or_more).
 	:- info(default_option/2, [
-		comment is 'Hook predicate that enumerates, by backtracking, the default options for the named set.',
+		comment is 'Hook predicate that enumerates, by backtracking, the default options for a named set.',
 		argnames is ['Set', 'Option']
 	]).
 

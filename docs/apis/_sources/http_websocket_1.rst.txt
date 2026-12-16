@@ -17,8 +17,8 @@ High-level WebSocket predicates for opening and closing connections, exchanging 
 |    ``logtalk_load(http_websocket(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-15
+| **Version:** 1:2:0
+| **Date:** 2026-12-16
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -34,9 +34,8 @@ High-level WebSocket predicates for opening and closing connections, exchanging 
 |    :ref:`http_client <http_client/0>`
 |    :ref:`http_core <http_core/0>`
 |    :ref:`http_websocket_server_service(HTTPTransport,Representation) <http_websocket_server_service/2>`
-|    :ref:`http_websocket_service_loop_options <http_websocket_service_loop_options/0>`
-|    :ref:`http_websocket_session_read_options <http_websocket_session_read_options/0>`
-|    :ref:`http_websocket_session_write_options <http_websocket_session_write_options/0>`
+|    :ref:`http_websocket_service(HTTPTransport,Role,Representation) <http_websocket_service/3>`
+|    :ref:`http_websocket_session(Role,Representation) <http_websocket_session/2>`
 |    :ref:`json <json/0>`
 |    :ref:`list <list/0>`
 |    :ref:`term_io <term_io/0>`

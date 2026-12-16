@@ -520,8 +520,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-15</div>
+<div class="line"><strong>Version:</strong> 1:2:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-16</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -718,6 +718,14 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_message_text,Text)</span></code></div>
 </div>
+<div class="line">The inbound payload length exceeds the default limit:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_payload_length_limit,PayloadLength)</span></code></div>
+</div>
+<div class="line">The inbound message length exceeds the default limit:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_message_length_limit,MessageLength)</span></code></div>
+</div>
 </div>
 </div>
 <div class="line-block">
@@ -725,6 +733,7 @@
 </div>
 <blockquote>
 <div><ul class="simple">
+<li><p>Read limits: Uses the declared <code class="docutils literal notranslate"><span class="pre">max_payload_length/1</span></code> and <code class="docutils literal notranslate"><span class="pre">max_message_length/1</span></code> defaults.</p></li>
 <li><p>Interleaved control frames: Control frames interleaved in the middle of a fragmented data message are not surfaced by this simplified layer and instead raise <code class="docutils literal notranslate"><span class="pre">http_websocket_message_sequence</span></code>. Use <code class="docutils literal notranslate"><span class="pre">http_websocket_session</span></code> when interleaved control frames must be handled while a fragmented message is in progress.</p></li>
 </ul>
 </div></blockquote>
@@ -1118,6 +1127,10 @@
 <div class="line">The frame payload length exceeds the configured frame limit:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_payload_length_limit,PayloadLength)</span></code></div>
+</div>
+<div class="line">The data frame payload length exceeds the default data limit:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_websocket_data_payload_length_limit,PayloadLength)</span></code></div>
 </div>
 <div class="line">The cumulative data payload length exceeds the configured message limit:</div>
 <div class="line-block">

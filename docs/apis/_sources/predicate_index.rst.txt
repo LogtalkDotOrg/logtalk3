@@ -21525,19 +21525,6 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
-   ``merged_options/2``
-   --------------------
-
-   * :ref:`http_websocket_service_loop_options <http_websocket_service_loop_options/0::merged_options/2>`
-   * :ref:`http_websocket_session_read_options <http_websocket_session_read_options/0::merged_options/2>`
-   * :ref:`http_websocket_session_write_options <http_websocket_session_write_options/0::merged_options/2>`
-
-.. only:: latex
-
-   * ``merged_options/2`` - :ref:`http_websocket_service_loop_options <http_websocket_service_loop_options/0::merged_options/2>`, :ref:`http_websocket_session_read_options <http_websocket_session_read_options/0::merged_options/2>`, :ref:`http_websocket_session_write_options <http_websocket_session_write_options/0::merged_options/2>`
-
-.. only:: not latex
-
    ``message/3``
    -------------
 

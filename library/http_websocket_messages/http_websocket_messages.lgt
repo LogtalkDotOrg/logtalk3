@@ -24,9 +24,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Transport-neutral WebSocket message predicates built on top of the http_websocket frame layer.',
 		remarks is [
 			'Fragmentation model' - 'This layer reassembles fragmented text and binary messages only when all continuation frames arrive contiguously. Interleaved control frames during fragmented messages raise ``http_websocket_message_sequence``. Use ``http_websocket_session`` for RFC 6455 live-stream processing that must surface interleaved control frames while reassembling data messages.'
@@ -75,9 +75,12 @@
 			'The inbound frames do not form a valid normalized WebSocket message sequence' - domain_error(http_websocket_message_sequence, 'Frame'),
 			'The inbound frame is invalid' - domain_error(http_websocket_frame, 'Frame'),
 			'The inbound message payload is invalid' - domain_error(http_websocket_message, 'Message'),
-			'The inbound message text is invalid for the selected text representation' - domain_error(http_websocket_message_text, 'Text')
+			'The inbound message text is invalid for the selected text representation' - domain_error(http_websocket_message_text, 'Text'),
+			'The inbound payload length exceeds the default limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The inbound message length exceeds the default limit' - domain_error(http_websocket_message_length_limit, 'MessageLength')
 		],
 		remarks is [
+			'Read limits' - 'Uses the declared ``max_payload_length/1`` and ``max_message_length/1`` defaults.',
 			'Interleaved control frames' - 'Control frames interleaved in the middle of a fragmented data message are not surfaced by this simplified layer and instead raise ``http_websocket_message_sequence``. Use ``http_websocket_session`` when interleaved control frames must be handled while a fragmented message is in progress.'
 		]
 	]).
@@ -200,6 +203,7 @@
 			'The inbound opcode is invalid' - domain_error(http_websocket_opcode, 'Opcode'),
 			'The declared payload length has an invalid encoding' - domain_error(http_websocket_frame_length, 'PayloadLength'),
 			'The frame payload length exceeds the configured frame limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The data frame payload length exceeds the default data limit' - domain_error(http_websocket_data_payload_length_limit, 'PayloadLength'),
 			'The cumulative data payload length exceeds the configured message limit' - domain_error(http_websocket_message_length_limit, 'MessageLength'),
 			'The inbound control frame is invalid' - domain_error(http_websocket_frame, 'Frame')
 		]
@@ -227,18 +231,12 @@
 	]).
 
 	valid_option(max_payload_length(Length)) :-
-		valid_length_limit(Length).
+		^^valid_option(max_payload_length(Length)).
 	valid_option(max_message_length(Length)) :-
-		valid_length_limit(Length).
+		^^valid_length_limit(Length).
 
-	valid_length_limit(Length) :-
-		(	Length == none ->
-			true
-		;	integer(Length),
-			Length >= 0
-		).
-
-	default_option(max_payload_length(none)).
+	default_option(max_payload_length(Length)) :-
+		^^default_option(max_payload_length(Length)).
 	default_option(max_message_length(none)).
 
 	validate_text_representation :-
@@ -275,7 +273,9 @@
 	read_message(Stream, Message) :-
 		(	var(Stream) ->
 			instantiation_error
-		;	read_limited_message(Stream, limits(none, none), Message)
+		;	::default_option(max_payload_length(MaxPayloadLength)),
+			::default_option(max_message_length(MaxMessageLength)),
+			read_limited_message(Stream, limits(MaxPayloadLength, MaxMessageLength), Message)
 		).
 
 	read_message(Stream, Message, Options) :-
@@ -415,7 +415,8 @@
 
 	read_message_frame(Stream, limits(MaxPayloadLength, none), Length0, Frame, Length) :-
 		!,
-		^^read_frame_data(Stream, MaxPayloadLength, none, Frame, FrameLength),
+		^^default_option(max_data_payload_length(MaxDataPayloadLength)),
+		^^read_frame_data(Stream, MaxPayloadLength, MaxDataPayloadLength, Frame, FrameLength),
 		data_message_length(Frame, FrameLength, Length0, Length).
 	read_message_frame(Stream, limits(MaxPayloadLength, MaxMessageLength), Length0, Frame, Length) :-
 		Remaining is MaxMessageLength - Length0,

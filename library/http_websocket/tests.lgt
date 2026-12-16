@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:2,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "http_websocket" library.'
 	]).
 
@@ -60,6 +60,11 @@
 
 	test(http_websocket_public_default_options, deterministic(Defaults == [transport(default), auto_pong(on), max_payload_length(none), max_message_length(none)])) :-
 		http_websocket::default_options(Defaults).
+
+	test(http_websocket_public_valid_loop_options, deterministic) :-
+		http_websocket::valid_option(auto_pong(on)),
+		http_websocket::valid_option(keepalive_interval(1)),
+		http_websocket::valid_option(idle_timeout(1)).
 
 	test(http_websocket_public_valid_options, deterministic) :-
 		http_websocket(codes)::check_options([

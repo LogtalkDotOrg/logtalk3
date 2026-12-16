@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Unit tests for the "http_websocket_service" library.'
 	]).
 
@@ -58,6 +58,25 @@
 	test(http_websocket_service_atom_entry_points, true) :-
 		http_websocket_client_service::current_predicate(open/4),
 		http_websocket_server_service::current_predicate(serve_once/6).
+
+	test(http_websocket_service_loop_defaults, deterministic) :-
+		http_websocket_service(_HTTPTransport_, server, atom)::default_options(loop, Defaults),
+		^^assertion(Defaults == [
+			auto_pong(off), keepalive_interval(none), idle_timeout(none),
+			max_payload_length(none), max_message_length(none)
+		]).
+
+	test(http_websocket_service_loop_rejects_write_option, error(domain_error(option, fragment_size(2)))) :-
+		http_websocket_service(_HTTPTransport_, server, atom)::check_options(loop, [fragment_size(2)]).
+
+	test(http_websocket_service_inherits_session_option_sets, deterministic) :-
+		Service = http_websocket_server_service(_HTTPTransport_, atom),
+		Service::default_options(read, Read),
+		Service::default_options(write, Write),
+		^^assertion(Read == [auto_pong(off), max_payload_length(none), max_message_length(none)]),
+		^^assertion(Write == [fragment_size(none)]),
+		Service::check_options(read, [auto_pong(on)]),
+		Service::check_options(write, [fragment_size(2)]).
 
 	test(http_websocket_service_registry_codes, deterministic(Messages == [Message]), [cleanup(catch(http_websocket_service_registry(codes)::close(Registry), _, true))]) :-
 		http_websocket_service_registry(codes)::open(Registry),

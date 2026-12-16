@@ -146,7 +146,7 @@ Succeeds if all options in the list are valid for the named set.
 ``default_option/2``
 ^^^^^^^^^^^^^^^^^^^^
 
-Hook predicate that enumerates, by backtracking, the default options for the named set.
+Hook predicate that enumerates, by backtracking, the default options for a named set.
 
 | **Compilation flags:**
 |    ``static``
@@ -154,7 +154,7 @@ Hook predicate that enumerates, by backtracking, the default options for the nam
 | **Template:**
 |    ``default_option(Set,Option)``
 | **Mode and number of proofs:**
-|    ``default_option(+atom,?compound)`` - ``zero_or_more``
+|    ``default_option(?atom,?compound)`` - ``zero_or_more``
 
 
 ------------

@@ -19,84 +19,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(http_websocket_session_read_options,
-	imports(options)).
-
-	:- info([
-		version is 1:1:0,
-		author is 'Paulo Moura',
-		date is 2026-12-15,
-		comment is 'Auxiliary object defining the supported read options and default values for HTTP WebSocket sessions.'
-	]).
-
-	:- public(merged_options/2).
-	:- mode(merged_options(+list(compound), -list(compound)), one).
-	:- info(merged_options/2, [
-		comment is 'Merges validated read options with the declared default options.',
-		argnames is ['UserOptions', 'MergedOptions']
-	]).
-
-	valid_option(auto_pong(AutoPong)) :-
-		once((AutoPong == on; AutoPong == off)).
-	valid_option(max_payload_length(Length)) :-
-		valid_length_limit(Length).
-	valid_option(max_message_length(Length)) :-
-		valid_length_limit(Length).
-
-	valid_length_limit(Length) :-
-		(	Length == none ->
-			true
-		;	integer(Length),
-			Length >= 0
-		).
-
-	default_option(auto_pong(off)).
-	default_option(max_payload_length(none)).
-	default_option(max_message_length(none)).
-
-	merged_options(UserOptions, MergedOptions) :-
-		^^merge_options(UserOptions, MergedOptions).
-
-:- end_object.
-
-
-:- object(http_websocket_session_write_options,
-	imports(options)).
-
-	:- info([
-		version is 1:0:1,
-		author is 'Paulo Moura',
-		date is 2026-08-12,
-		comment is 'Auxiliary object defining the supported write options and default values for HTTP WebSocket sessions.'
-	]).
-
-	:- public(merged_options/2).
-	:- mode(merged_options(+list(compound), -list(compound)), one).
-	:- info(merged_options/2, [
-		comment is 'Merges validated write options with the declared default options.',
-		argnames is ['UserOptions', 'MergedOptions']
-	]).
-
-	valid_option(fragment_size(Size)) :-
-		(	Size == none ->
-			true
-		;	integer(Size),
-			Size > 0
-		).
-
-	default_option(fragment_size(none)).
-
-	merged_options(UserOptions, MergedOptions) :-
-		^^merge_options(UserOptions, MergedOptions).
-
-:- end_object.
-
-
 :- object(http_websocket_session(_Role_, _Representation_),
-	extends(http_websocket_messages(_Representation_))).
+	extends(http_websocket_messages(_Representation_)),
+	imports(multioptions)).
 
 	:- info([
-		version is 1:1:1,
+		version is 1:2:0,
 		author is 'Paulo Moura',
 		date is 2026-12-16,
 		comment is 'Stateful WebSocket session predicates that build on top of the message layer to surface interleaved control frames, apply role-aware masking policies, and track close-handshake state. The callback-driven session loops are provided by the http_websocket_service library.',
@@ -136,9 +64,12 @@
 			'The inbound frame violates the current peer masking policy' - domain_error(http_websocket_session_masking, 'Frame'),
 			'The inbound frame uses unsupported extensions' - domain_error(http_websocket_session_extensions, 'Frame'),
 			'The inbound frame is invalid' - domain_error(http_websocket_frame, 'Frame'),
-			'The inbound message text is invalid' - domain_error(http_websocket_message_text, 'Payload')
+			'The inbound message text is invalid' - domain_error(http_websocket_message_text, 'Payload'),
+			'The inbound payload length exceeds the default limit' - domain_error(http_websocket_payload_length_limit, 'PayloadLength'),
+			'The inbound message length exceeds the default limit' - domain_error(http_websocket_message_length_limit, 'MessageLength')
 		],
 		remarks is [
+			'Read limits' - 'Uses the default ``max_payload_length/1`` and ``max_message_length/1`` options from the ``read`` set.',
 			'End of file' - 'Returns ``end_of_file`` only when the input state is idle and the stream is already exhausted.',
 			'Masking policy' - 'Incoming frame masking is validated against the session role: client sessions expect unmasked inbound frames and server sessions expect masked inbound frames.',
 			'Peer close' - 'When a close frame is read, any fragmented data message in progress is discarded. Subsequent reads from the resulting ``close_received/1`` or ``closed/2`` state are rejected.'
@@ -285,7 +216,11 @@
 			'``State`` is not a valid WebSocket session state' - domain_error(http_websocket_session_state, 'State'),
 			'The inbound frame/message sequence violates RFC 6455 session rules' - domain_error(http_websocket_session_sequence, 'Frame'),
 			'The inbound frame violates the current peer masking policy' - domain_error(http_websocket_session_masking, 'Frame'),
-			'The inbound frame uses unsupported extensions' - domain_error(http_websocket_session_extensions, 'Frame')
+			'The inbound frame uses unsupported extensions' - domain_error(http_websocket_session_extensions, 'Frame'),
+			'The inbound message length exceeds the default limit' - domain_error(http_websocket_message_length_limit, 'MessageLength')
+		],
+		remarks is [
+			'Message length limit' - 'Uses the default ``max_message_length/1`` option from the ``read`` set.'
 		]
 	]).
 
@@ -452,7 +387,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, reverse/2
+		append/3, length/2, member/2, reverse/2
 	]).
 
 	:- uses(crypto, [
@@ -469,7 +404,9 @@
 			instantiation_error
 		;	validate_role,
 			validate_state(State0, Pending0, Close0),
-			read_message_state(Stream, Pending0, Close0, limits(none, none), Pending, Close, Message),
+			::default_option(read, max_payload_length(MaxPayloadLength)),
+			::default_option(read, max_message_length(MaxMessageLength)),
+			read_message_state(Stream, Pending0, Close0, limits(MaxPayloadLength, MaxMessageLength), Pending, Close, Message),
 			output_state(Pending, Close, PreparedState),
 			public_session_state(PreparedState, State)
 		).
@@ -597,7 +534,8 @@
 	session_state_parts(session_state(Pending, Close), Pending, Close).
 
 	read_session_message(Stream, State0, MaxPayloadLength, Pending, Message) :-
-		read_limited_session_message(Stream, State0, limits(MaxPayloadLength, none), Pending, Message).
+		::default_option(read, max_message_length(MaxMessageLength)),
+		read_limited_session_message(Stream, State0, limits(MaxPayloadLength, MaxMessageLength), Pending, Message).
 
 	read_limited_session_message(Stream, State0, Limits, Pending, Message) :-
 		validate_role,
@@ -617,7 +555,7 @@
 
 	apply_session_read(Output, State0, AutoPong, Pending0, Message, State) :-
 		validate_state(State0, _Pending, Close0),
-		(	http_websocket_session_read_options::valid_option(auto_pong(AutoPong)) ->
+		(	valid_option(read, auto_pong(AutoPong)) ->
 			true
 		;	domain_error(http_websocket_session_read_option, auto_pong(AutoPong))
 		),
@@ -625,7 +563,8 @@
 			output_state(Pending0, Close0, State)
 		;	AutoPong == on, nonvar(Message), Message = message(Type, Payload), Type == ping ->
 			^^prepare_message(message(pong, Payload), Prepared),
-			write_prepared_message_state(Output, Pending0, Close0, Prepared, none, Close),
+			::default_option(write, fragment_size(FragmentSize)),
+			write_prepared_message_state(Output, Pending0, Close0, Prepared, FragmentSize, Close),
 			output_state(Pending0, Close, State)
 		;	nonvar(Message), Message = message(Type, _), Type == close ->
 			^^prepare_message(Message, PreparedClose),
@@ -664,7 +603,8 @@
 			protocol_error_close_state(Close) ->
 			catch(
 				(	^^prepare_message(message(close, Payload), Prepared),
-					write_prepared_message(Output, State0, _State, Prepared, none)
+					::default_option(write, fragment_size(FragmentSize)),
+					write_prepared_message(Output, State0, _State, Prepared, FragmentSize)
 				),
 				_,
 				true
@@ -685,6 +625,7 @@
 	protocol_error_close_payload(error(domain_error(http_websocket_close_payload, _Payload), _Context), status(1002)).
 	protocol_error_close_payload(error(domain_error(http_websocket_message_text, _Payload), _Context), status(1007)).
 	protocol_error_close_payload(error(domain_error(http_websocket_payload_length_limit, _PayloadLength), _Context), status(1009)).
+	protocol_error_close_payload(error(domain_error(http_websocket_data_payload_length_limit, _PayloadLength), _Context), status(1009)).
 	protocol_error_close_payload(error(domain_error(http_websocket_message_length_limit, _MessageLength), _Context), status(1009)).
 
 	read_message_state(Stream, Pending0, Close0, Limits, Pending, Close, Message) :-
@@ -798,28 +739,45 @@
 		;	domain_error(http_websocket_session_masking, Frame)
 		).
 
+	default_option(read, auto_pong(off)).
+	default_option(read, Option) :-
+		^^default_option(Option).
+	default_option(write, fragment_size(none)).
+
+	valid_option(read, auto_pong(AutoPong)) :-
+		!,
+		once((AutoPong == on; AutoPong == off)).
+	valid_option(read, Option) :-
+		^^valid_option(Option).
+	valid_option(write, fragment_size(Size)) :-
+		(	Size == none ->
+			true
+		;	integer(Size),
+			Size > 0
+		).
+
 	parse_read_options(Options, AutoPong, limits(MaxPayloadLength, MaxMessageLength)) :-
 		check_read_options(Options),
-		http_websocket_session_read_options::merged_options(Options, MergedOptions),
-		http_websocket_session_read_options::option(auto_pong(AutoPong), MergedOptions),
-		http_websocket_session_read_options::option(max_payload_length(MaxPayloadLength), MergedOptions),
-		http_websocket_session_read_options::option(max_message_length(MaxMessageLength), MergedOptions).
+		^^merge_options(read, Options, MergedOptions),
+		^^option(read, auto_pong(AutoPong), MergedOptions),
+		^^option(read, max_payload_length(MaxPayloadLength), MergedOptions),
+		^^option(read, max_message_length(MaxMessageLength), MergedOptions).
 
 	check_read_options(Options) :-
 		catch(
-			http_websocket_session_read_options::check_options(Options),
+			^^check_options(read, Options),
 			error(domain_error(option, Option), _),
 			domain_error(http_websocket_session_read_option, Option)
 		).
 
 	parse_write_options(Options, FragmentSize) :-
 		check_write_options(Options),
-		http_websocket_session_write_options::merged_options(Options, MergedOptions),
-		http_websocket_session_write_options::option(fragment_size(FragmentSize), MergedOptions).
+		^^merge_options(write, Options, MergedOptions),
+		^^option(write, fragment_size(FragmentSize), MergedOptions).
 
 	check_write_options(Options) :-
 		catch(
-			http_websocket_session_write_options::check_options(Options),
+			^^check_options(write, Options),
 			error(domain_error(option, Option), _),
 			domain_error(http_websocket_session_write_option, Option)
 		).
@@ -867,11 +825,13 @@
 			Prepared = PreparedClose
 		;	^^prepare_message(message(close, Payload), Prepared)
 		),
-		write_prepared_message_state(Output, Pending, close_received(Payload), Prepared, none, Close).
+		::default_option(write, fragment_size(FragmentSize)),
+		write_prepared_message_state(Output, Pending, close_received(Payload), Prepared, FragmentSize, Close).
 	maybe_auto_control_message(Output, Pending, Close0, message(ping, Payload), on, _PreparedClose, Close) :-
 		!,
 		length(Payload, Length),
-		write_prepared_message_state(Output, Pending, Close0, prepared(message(pong, Payload), Payload, Length), none, Close).
+		::default_option(write, fragment_size(FragmentSize)),
+		write_prepared_message_state(Output, Pending, Close0, prepared(message(pong, Payload), Payload, Length), FragmentSize, Close).
 	maybe_auto_control_message(_Output, _Pending, Close, _Message, _AutoPong, _PreparedClose, Close).
 
 	write_encoded_message(Stream, Opcode, Payload, Length, FragmentSize) :-

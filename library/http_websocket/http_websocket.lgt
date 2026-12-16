@@ -24,9 +24,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'High-level WebSocket predicates for opening and closing connections, exchanging messages, and running common client and server session loops.',
 		parameters is [
 			'Representation' - 'Selects atoms (``atom``), lists of characters (``chars``), or lists of character codes (``codes``) for text payloads and close reasons.'
@@ -364,6 +364,17 @@
 		write_prepared_message/5 as server_write_prepared_message/5
 	]).
 
+	:- uses(http_websocket_session(server, _Representation_), [
+		check_options/2 as check_session_options/2,
+		default_option/2 as default_session_option/2,
+		valid_option/2 as valid_session_option/2,
+		option/4 as session_option/4
+	]).
+
+	:- uses(http_websocket_service(default, client, _Representation_), [
+		valid_option/2 as valid_service_option/2
+	]).
+
 	:- uses(json, [
 		parse/2 as json_decode/2, generate/2 as json_encode/2
 	]).
@@ -415,8 +426,9 @@
 	send(WebSocket, Message0, Options) :-
 		normalize_outbound_message(Message0, Prepared),
 		with_handle_state(WebSocket, Role, Transport, Connection, _Response, _ClientInfo, State0, _AutoPong, _Limits),
-		http_websocket_session_write_options::check_options(Options),
-		^^option(fragment_size(FragmentSize), Options, fragment_size(none)),
+		check_session_options(write, Options),
+		default_session_option(write, fragment_size(DefaultFragmentSize)),
+		session_option(write, fragment_size(FragmentSize), Options, fragment_size(DefaultFragmentSize)),
 		Transport::connection_streams(Connection, _Input, Output),
 		catch(
 			role_write_message(Role, Output, State0, State, Prepared, FragmentSize),
@@ -567,8 +579,10 @@
 
 	default_option(transport(default)).
 	default_option(auto_pong(on)).
-	default_option(max_payload_length(none)).
-	default_option(max_message_length(none)).
+	default_option(max_payload_length(Length)) :-
+		default_session_option(read, max_payload_length(Length)).
+	default_option(max_message_length(Length)) :-
+		default_session_option(read, max_message_length(Length)).
 
 	valid_option(transport(Transport)) :-
 		(	Transport == default ->
@@ -593,17 +607,17 @@
 	valid_option(initial_messages(Messages)) :-
 		catch(^^prepare_initial_messages(Messages, _), _, fail).
 	valid_option(auto_pong(AutoPong)) :-
-		http_websocket_service_loop_options::valid_option(auto_pong(AutoPong)).
+		valid_service_option(loop, auto_pong(AutoPong)).
 	valid_option(keepalive_interval(Interval)) :-
-		http_websocket_service_loop_options::valid_option(keepalive_interval(Interval)).
+		valid_service_option(loop, keepalive_interval(Interval)).
 	valid_option(idle_timeout(Timeout)) :-
-		http_websocket_service_loop_options::valid_option(idle_timeout(Timeout)).
+		valid_service_option(loop, idle_timeout(Timeout)).
 	valid_option(max_payload_length(Length)) :-
-		http_websocket_service_loop_options::valid_option(max_payload_length(Length)).
+		valid_service_option(loop, max_payload_length(Length)).
 	valid_option(max_message_length(Length)) :-
-		http_websocket_service_loop_options::valid_option(max_message_length(Length)).
+		valid_service_option(loop, max_message_length(Length)).
 	valid_option(fragment_size(Size)) :-
-		http_websocket_session_write_options::valid_option(fragment_size(Size)).
+		valid_session_option(write, fragment_size(Size)).
 	valid_option(headers(Headers)) :-
 		http_client::valid_option(headers(Headers)).
 	valid_option(query(Query)) :-
@@ -678,10 +692,10 @@
 		type_error(list, Options).
 
 	parse_read_override_options(DefaultAutoPong, limits(DefaultMaxPayloadLength, DefaultMaxMessageLength), read_options(AutoPong, limits(MaxPayloadLength, MaxMessageLength)), Options) :-
-		http_websocket_session_read_options::check_options(Options),
-		^^option(auto_pong(AutoPong), Options, auto_pong(DefaultAutoPong)),
-		^^option(max_payload_length(MaxPayloadLength), Options, max_payload_length(DefaultMaxPayloadLength)),
-		^^option(max_message_length(MaxMessageLength), Options, max_message_length(DefaultMaxMessageLength)).
+		check_session_options(read, Options),
+		session_option(read, auto_pong(AutoPong), Options, auto_pong(DefaultAutoPong)),
+		session_option(read, max_payload_length(MaxPayloadLength), Options, max_payload_length(DefaultMaxPayloadLength)),
+		session_option(read, max_message_length(MaxMessageLength), Options, max_message_length(DefaultMaxMessageLength)).
 
 	parse_server_session_options(Transport, AcceptOptions, SessionOptions, Options) :-
 		check_websocket_options([
@@ -805,9 +819,10 @@
 
 	close_handle(WebSocket, Message) :-
 		with_handle_state(WebSocket, Role, Transport, Connection, _Response, _ClientInfo, State0, _AutoPong, _Limits),
+		default_session_option(write, fragment_size(FragmentSize)),
 		Transport::connection_streams(Connection, _Input, Output),
 		catch(
-			role_write_message(Role, Output, State0, _State, Message, none),
+			role_write_message(Role, Output, State0, _State, Message, FragmentSize),
 			Error,
 			( 	close_connection_and_unregister(WebSocket, Transport, Connection),
 				throw(Error)

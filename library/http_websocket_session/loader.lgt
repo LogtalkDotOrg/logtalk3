@@ -21,7 +21,7 @@
 
 :- initialization((
 	logtalk_load(crypto(loader)),
-	logtalk_load(options(loader)),
+	logtalk_load(multioptions(loader)),
 	logtalk_load(http_websocket_frames(loader)),
 	logtalk_load(http_websocket_messages(loader)),
 	logtalk_load(http_websocket_session, [optimize(on)])

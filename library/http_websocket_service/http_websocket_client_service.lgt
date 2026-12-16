@@ -23,9 +23,9 @@
 	extends(http_websocket_service(_HTTPTransport_, client, _Representation_))).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-16,
 		comment is 'Client-side convenience for callback-driven WebSocket sessions, combining the opening handshake, optional initial outbound messages, and the higher-level session loop.',
 		parnames is ['HTTPTransport', 'Representation']
 	]).
@@ -169,26 +169,31 @@
 	parse_session_options(SessionOptions, WebSocketOptions, Options) :-
 		(	member(auto_pong(AutoPong0), Options) ->
 			validate_auto_pong(AutoPong0, AutoPong)
-		;	AutoPong = off
+		;	once(::default_option(loop, auto_pong(AutoPong)))
 		),
 		(	member(keepalive_interval(Keepalive0), Options) ->
 			validate_interval_option(keepalive_interval, Keepalive0, KeepaliveInterval)
-		;	KeepaliveInterval = none
+		;	::default_option(loop, keepalive_interval(KeepaliveInterval))
 		),
 		(	member(idle_timeout(IdleTimeout0), Options) ->
 			validate_interval_option(idle_timeout, IdleTimeout0, IdleTimeout)
-		;	IdleTimeout = none
+		;	::default_option(loop, idle_timeout(IdleTimeout))
 		),
 		(	member(max_payload_length(MaxPayloadLength0), Options) ->
 			^^validate_non_negative_integer_option(http_websocket_client_service_option, max_payload_length, MaxPayloadLength0, MaxPayloadLength)
-		;	MaxPayloadLength = none
+		;	::default_option(loop, max_payload_length(MaxPayloadLength))
 		),
-		(	member(max_message_length(MaxMessageLength0), Options),
-			MaxMessageLength0 \== none ->
-			^^validate_non_negative_integer_option(http_websocket_client_service_option, max_message_length, MaxMessageLength0, MaxMessageLength)
-		;	MaxMessageLength = none
+		(	member(max_message_length(MaxMessageLength), Options) ->
+			(	MaxMessageLength == none ->
+				true
+			;	^^validate_non_negative_integer_option(http_websocket_client_service_option, max_message_length, MaxMessageLength, _)
+			)
+		;	::default_option(loop, max_message_length(MaxMessageLength))
 		),
-		build_session_options(AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength, MaxMessageLength, SessionOptions),
+		SessionOptions = [
+			max_message_length(MaxMessageLength), max_payload_length(MaxPayloadLength),
+			idle_timeout(IdleTimeout), keepalive_interval(KeepaliveInterval), auto_pong(AutoPong)
+		],
 		filter_websocket_open_options(Options, WebSocketOptions).
 
 	check_open_options(Options) :-
@@ -230,19 +235,6 @@
 		Option =.. [Name, Interval],
 		domain_error(http_websocket_client_service_option, Option).
 
-
-	build_session_options(AutoPong, KeepaliveInterval, IdleTimeout, MaxPayloadLength, MaxMessageLength, SessionOptions) :-
-		SessionOptions0 = [auto_pong(AutoPong)],
-		prepend_interval_option(keepalive_interval, KeepaliveInterval, SessionOptions0, SessionOptions1),
-		prepend_interval_option(idle_timeout, IdleTimeout, SessionOptions1, SessionOptions2),
-		prepend_interval_option(max_payload_length, MaxPayloadLength, SessionOptions2, SessionOptions3),
-		prepend_interval_option(max_message_length, MaxMessageLength, SessionOptions3, SessionOptions).
-
-	prepend_interval_option(_Name, none, SessionOptions, SessionOptions) :-
-		!.
-	prepend_interval_option(Name, Interval, SessionOptions, [Option| SessionOptions]) :-
-		Option =.. [Name, Interval].
-
 	filter_websocket_open_options([], []).
 	filter_websocket_open_options([initial_messages(_)| Options], FilteredOptions) :-
 		!,
@@ -274,7 +266,8 @@
 	write_initial_message_list(_Output, State, State, []) :-
 		!.
 	write_initial_message_list(Output, State0, State, [Message| Messages]) :-
-		^^write_prepared_message(Output, State0, State1, Message, none),
+		::default_option(write, fragment_size(FragmentSize)),
+		^^write_prepared_message(Output, State0, State1, Message, FragmentSize),
 		write_initial_message_list(Output, State1, State, Messages).
 
 :- end_object.
