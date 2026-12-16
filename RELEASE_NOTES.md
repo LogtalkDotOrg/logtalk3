@@ -32,6 +32,9 @@ Library
 `decode_body/4` now take the options list as their last argument. The same
 order applies to the body codec protocol and to `http_multipart::parse/4`.
 
+* ADDED: New `multioptions` library for handling multiple named sets of
+options for object predicates.
+
 * ADDED: New `xpath` library implementing the XPath 2.0 regular expression
 functions `matches`, `replace`, and `tokenize`, with selectable text
 representations and tests adapted from the W3C QT3 test suite.

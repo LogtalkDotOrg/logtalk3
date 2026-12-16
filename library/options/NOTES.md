@@ -18,11 +18,12 @@ limitations under the License.
 ________________________________________________________________________
 
 
-``options``
-===========
+`options`
+=========
 
-This library provides useful predicates for managing developer tool and
-application options.
+This library provides useful predicates for handling predicates that use
+a single set of common options. See the `multioptions` library if your
+predicates require distinct sets of options.
 
 API documentation
 -----------------
@@ -47,21 +48,21 @@ To test this library, load its `tester.lgt` file:
 Usage
 -----
 
-The ``options`` category is usually imported by the root object of the
+The `options` category is usually imported by the root object of the
 developer tool or application. The importing object should define the
-``default_option/1`` predicate and, if option type-checking is required,
-the ``valid_option/1`` predicate must be defined for each option. This
+`default_option/1` predicate and, if option type-checking is required,
+the `valid_option/1` predicate must be defined for each option. This
 library requires options to be represented by compound terms where the
-functor is the option name (e.g., ``trim(true)`` or (``box(0,2)``)).
-The ``option/2-3`` can be used to get or test an option given a list of
-options. When an option appears multiple times in a list, the ``option/2-3``
+functor is the option name (e.g., `trim(true)` or (`box(0,2)`)).
+The `option/2-3` can be used to get or test an option given a list of
+options. When an option appears multiple times in a list, the `option/2-3`
 predicates get or test the first (leftmost) occurrence.
 
-The library also supports a user-defined ``fix_option/2`` predicate.
+The library also supports a user-defined `fix_option/2` predicate.
 A usage example is when an option value can be a relative file path
 that should be expanded before use. Another usage example would be
 converting from a user-friendly option to a form more suitable for
-internal processing. When a call to the ``fix_option/2`` predicate
+internal processing. When a call to the `fix_option/2` predicate
 fails, the option is used as-is.
 
 A simple example:
@@ -99,6 +100,6 @@ A simple example:
 
 	:- end_object.
 
-Note that you can use protected or private import of the ``options``
+Note that you can use protected or private import of the `options`
 category if you don't want to add its public predicates to the object
 protocol.

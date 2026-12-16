@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 13, 2026
+##   Last updated on December 16, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -301,6 +301,7 @@ sed '1,19d' ../../../library/mqtt/NOTES.md | pandoc -f gfm -t rst -o libraries/m
 sed '1,19d' ../../../library/n_quads/NOTES.md | pandoc -f gfm -t rst -o libraries/n_quads.rst
 sed '1,19d' ../../../library/n_triples/NOTES.md | pandoc -f gfm -t rst -o libraries/n_triples.rst
 sed '1,19d' ../../../library/mrmr_feature_selector/NOTES.md | pandoc -f gfm -t rst -o libraries/mrmr_feature_selector.rst
+sed '1,19d' ../../../library/multioptions/NOTES.md | pandoc -f gfm -t rst -o libraries/multioptions.rst
 sed '1,19d' ../../../library/multisets/NOTES.md | pandoc -f gfm -t rst -o libraries/multisets.rst
 sed '1,19d' ../../../library/multivariate_distributions/NOTES.md | pandoc -f gfm -t rst -o libraries/multivariate_distributions.rst
 sed '1,19d' ../../../library/mutations/NOTES.md | pandoc -f gfm -t rst -o libraries/mutations.rst

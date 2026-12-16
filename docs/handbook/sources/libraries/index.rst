@@ -249,6 +249,7 @@ directory in the ``NOTES.md`` file.
    modified_z_score_anomaly_detector
    mqtt
    mrmr_feature_selector
+   multioptions
    multisets
    multivariate_distributions
    mutations

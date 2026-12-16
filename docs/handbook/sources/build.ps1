@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 13, 2026
+##   Last updated on December 16, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -301,6 +301,7 @@ Foreach-Object {
 (Get-Content ../../../library/n_quads/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/n_quads.rst
 (Get-Content ../../../library/n_triples/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/n_triples.rst
 (Get-Content ../../../library/mrmr_feature_selector/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/mrmr_feature_selector.rst
+(Get-Content ../../../library/multioptions/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/multioptions.rst
 (Get-Content ../../../library/multisets/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/multisets.rst
 (Get-Content ../../../library/multivariate_distributions/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/multivariate_distributions.rst
 (Get-Content ../../../library/mutations/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/mutations.rst

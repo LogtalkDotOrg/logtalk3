@@ -10,7 +10,7 @@ Library groups
 
 - Application metadata, configuration, and logging: ``application``,
   ``expand_library_alias_paths``, ``command_line_options``, ``logging``,
-  and ``options``.
+  ``multioptions``, and ``options``.
 - Types, collections and generic data processing: ``basic_types``,
   ``types``, ``assignvars``, ``deques``, ``dictionaries``,
   ``nested_dictionaries``, ``flow_networks``, ``graphs``, ``heaps``,

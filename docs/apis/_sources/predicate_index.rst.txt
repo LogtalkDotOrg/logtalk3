@@ -3948,6 +3948,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``check_option/2``
+   ------------------
+
+   * :ref:`multioptions_protocol <multioptions_protocol/0::check_option/2>`
+
+.. only:: latex
+
+   * ``check_option/2`` - :ref:`multioptions_protocol <multioptions_protocol/0::check_option/2>`
+
+.. only:: not latex
+
    ``check_options/1``
    -------------------
 
@@ -3956,6 +3967,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``check_options/1`` - :ref:`options_protocol <options_protocol/0::check_options/1>`
+
+.. only:: not latex
+
+   ``check_options/2``
+   -------------------
+
+   * :ref:`multioptions_protocol <multioptions_protocol/0::check_options/2>`
+
+.. only:: latex
+
+   * ``check_options/2`` - :ref:`multioptions_protocol <multioptions_protocol/0::check_options/2>`
 
 .. only:: not latex
 
@@ -7563,6 +7585,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``default_option/2``
+   --------------------
+
+   * :ref:`multioptions_protocol <multioptions_protocol/0::default_option/2>`
+
+.. only:: latex
+
+   * ``default_option/2`` - :ref:`multioptions_protocol <multioptions_protocol/0::default_option/2>`
+
+.. only:: not latex
+
    ``default_options/1``
    ---------------------
 
@@ -7572,6 +7605,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``default_options/1`` - :ref:`options_protocol <options_protocol/0::default_options/1>`, :ref:`wrapper <wrapper/0::default_options/1>`
+
+.. only:: not latex
+
+   ``default_options/2``
+   ---------------------
+
+   * :ref:`multioptions_protocol <multioptions_protocol/0::default_options/2>`
+
+.. only:: latex
+
+   * ``default_options/2`` - :ref:`multioptions_protocol <multioptions_protocol/0::default_options/2>`
 
 .. only:: not latex
 
@@ -25183,11 +25227,23 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``option/3``
    ------------
 
+   * :ref:`multioptions_protocol <multioptions_protocol/0::option/3>`
    * :ref:`options_protocol <options_protocol/0::option/3>`
 
 .. only:: latex
 
-   * ``option/3`` - :ref:`options_protocol <options_protocol/0::option/3>`
+   * ``option/3`` - :ref:`multioptions_protocol <multioptions_protocol/0::option/3>`, :ref:`options_protocol <options_protocol/0::option/3>`
+
+.. only:: not latex
+
+   ``option/4``
+   ------------
+
+   * :ref:`multioptions_protocol <multioptions_protocol/0::option/4>`
+
+.. only:: latex
+
+   * ``option/4`` - :ref:`multioptions_protocol <multioptions_protocol/0::option/4>`
 
 .. only:: not latex
 
@@ -39761,6 +39817,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``valid_option/2``
+   ------------------
+
+   * :ref:`multioptions_protocol <multioptions_protocol/0::valid_option/2>`
+
+.. only:: latex
+
+   * ``valid_option/2`` - :ref:`multioptions_protocol <multioptions_protocol/0::valid_option/2>`
+
+.. only:: not latex
+
    ``valid_options/1``
    -------------------
 
@@ -39769,6 +39836,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``valid_options/1`` - :ref:`options_protocol <options_protocol/0::valid_options/1>`
+
+.. only:: not latex
+
+   ``valid_options/2``
+   -------------------
+
+   * :ref:`multioptions_protocol <multioptions_protocol/0::valid_options/2>`
+
+.. only:: latex
+
+   * ``valid_options/2`` - :ref:`multioptions_protocol <multioptions_protocol/0::valid_options/2>`
 
 .. only:: not latex
 

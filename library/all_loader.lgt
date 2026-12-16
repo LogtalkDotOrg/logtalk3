@@ -100,6 +100,7 @@
 		recorded_database(loader),
 		optionals(loader),
 		options(loader),
+		multioptions(loader),
 		expecteds(loader),
 		validations(loader),
 		expand_library_alias_paths(loader),

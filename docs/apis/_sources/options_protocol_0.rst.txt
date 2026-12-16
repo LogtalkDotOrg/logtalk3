@@ -14,8 +14,8 @@ Options protocol.
 |    ``logtalk_load(options(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:2:1
-| **Date:** 2026-12-06
+| **Version:** 1:3:0
+| **Date:** 2026-12-16
 
 | **Compilation flags:**
 |    ``static``
@@ -280,5 +280,5 @@ Operators
 
 .. seealso::
 
-   :ref:`options <options/0>`
+   :ref:`options <options/0>`, :ref:`multioptions_protocol <multioptions_protocol/0>`
 

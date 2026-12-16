@@ -3,8 +3,9 @@
 ``options``
 ===========
 
-This library provides useful predicates for managing developer tool and
-application options.
+This library provides useful predicates for handling predicates that use
+a single set of common options. See the ``multioptions`` library if your
+predicates require distinct sets of options.
 
 API documentation
 -----------------

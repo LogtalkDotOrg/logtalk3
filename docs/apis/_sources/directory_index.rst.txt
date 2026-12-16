@@ -4458,6 +4458,22 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`mrmr_feature_selector <mrmr_feature_selector_0>`
 
+``library/multioptions/``
+-------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      multioptions <multioptions_0>
+      multioptions_protocol <multioptions_protocol_0>
+
+.. only:: latex
+
+   * :doc:`multioptions <multioptions_0>`
+   * :doc:`multioptions_protocol <multioptions_protocol_0>`
+
 ``library/multisets/``
 ----------------------
 

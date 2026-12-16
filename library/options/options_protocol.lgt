@@ -22,11 +22,11 @@
 :- protocol(options_protocol).
 
 	:- info([
-		version is 1:2:1,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
+		date is 2026-12-16,
 		comment is 'Options protocol.',
-		see_also is [options]
+		see_also is [options, multioptions_protocol]
 	]).
 
 	:- public(check_option/1).
