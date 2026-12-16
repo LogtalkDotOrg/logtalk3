@@ -78,3 +78,12 @@
 		Limit > 0.
 
 :- end_object.
+
+
+:- object(multioptions_linter_warnings,
+	imports(multioptions)).
+
+	foo(Option) :-
+		^^option(bar, a(1), Option, a(2,3)).
+
+:- end_object.

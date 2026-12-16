@@ -39,7 +39,7 @@
 	% option to suppress the test file and directory path prefix
 	create_logtalk_flag(suppress_path_prefix, '', [type(atom), keep(true)]),
 	logtalk_load([lgtunit(lgtunit_messages), lgtunit(lgtunit)], [optimize(on)]),
-	logtalk_load(test_object),
+	logtalk_load(test_object, [suspicious_calls(silent)]),
 	logtalk_load(tests, [hook(lgtunit)]),
 	tests::run
 )).

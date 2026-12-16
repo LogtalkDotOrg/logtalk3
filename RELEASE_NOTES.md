@@ -139,6 +139,9 @@ and encoded once before writes or broadcasts. Frame writers stream validated
 payloads, and registry queues append entries without rewriting pending
 messages.
 
+* IMPROVED: The `options` library linter check to only apply when the
+`options` category is imported or extended.
+
 * FIXED: The `http_core` library to use UTF-8 by default when percent-encoding
 and decoding URL-encoded form fields and when decoding the `query_pairs/1`
 property. When a form has no declared charset, each field name or value that

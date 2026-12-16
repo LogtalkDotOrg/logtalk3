@@ -23,9 +23,9 @@
 	implements(options_protocol)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-09-08,
+		date is 2026-12-16,
 		comment is 'Options processing predicates. Options are represented by compound terms where the functor is the option name.'
 	]).
 
@@ -64,7 +64,7 @@
 		fail.
 	valid_options([Option| Options]) :-
 		nonvar(Option),
-		::valid_option(Option),
+		once(::valid_option(Option)),
 		valid_options(Options).
 	valid_options([]).
 
@@ -119,6 +119,10 @@
 		callable(Option),
 		callable(Default),
 		functor(Option, Functor, Arity),
-		\+ functor(Default, Functor, Arity).
+		\+ functor(Default, Functor, Arity),
+		once((
+			logtalk_load_context(entity_relation, imports_category(_, options, _))
+		;	logtalk_load_context(entity_relation, extends_category(_, options, _))
+		)).
 
 :- end_category.

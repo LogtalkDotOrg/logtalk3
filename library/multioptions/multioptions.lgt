@@ -143,10 +143,13 @@
 		File, Lines, Type, Entity,
 		suspicious_call(File, Lines, Type, Entity, ^^option(Set, Option, Options, Default), reason(as('default option has a different indicator than queried option')))
 	) :-
-		logtalk_load_context(entity_relation, imports_category(_, multioptions, _)),
-		compound(Option),
+		callable(Option),
 		callable(Default),
 		functor(Option, Functor, Arity),
-		\+ functor(Default, Functor, Arity).
+		\+ functor(Default, Functor, Arity),
+		once((
+			logtalk_load_context(entity_relation, imports_category(_, multioptions, _))
+		;	logtalk_load_context(entity_relation, extends_category(_, multioptions, _))
+		)).
 
 :- end_category.

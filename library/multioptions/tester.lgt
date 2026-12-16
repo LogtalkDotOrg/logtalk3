@@ -24,12 +24,12 @@
 	logtalk_load(basic_types(loader)),
 	logtalk_load([
 		multioptions_protocol,
-		multioptions,
-		test_objects
+		multioptions
 	], [
 		debug(on),
 		source_data(on)
 	]),
+	logtalk_load(test_objects, [suspicious_calls(silent)]),
 	logtalk_load(lgtunit(loader)),
 	logtalk_load(tests, [hook(lgtunit)]),
 	tests::run

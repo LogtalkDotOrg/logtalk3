@@ -19,7 +19,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(test_object,
+:- object(options_test_object,
 	imports(options)).
 
 	:- public(merge/2).
@@ -36,5 +36,14 @@
 		float(X).
 	valid_option(c(A)) :-
 		atom(A).
+
+:- end_object.
+
+
+:- object(options_linter_warnings,
+	imports(options)).
+
+	foo(Option) :-
+		^^option(a(1), Option, a(2,3)).
 
 :- end_object.
