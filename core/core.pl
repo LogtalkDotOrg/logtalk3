@@ -9123,6 +9123,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 '$lgt_clean_lookup_caches_unguarded'(Pred) :-
+	retractall('$lgt_send_to_obj_static_binding_'(_, Pred, _, _)),
 	% only cache entries (whose body starts with a cut) are deleted; the catchall
 	% clauses are never deleted as concurrent callers (which do not acquire the
 	% '$lgt_caches' mutex) would otherwise fail when finding no clauses
