@@ -1,0 +1,114 @@
+.. index:: single: http_router_template_cache
+.. _http_router_template_cache/0:
+
+.. rst-class:: right
+
+**object**
+
+``http_router_template_cache``
+==============================
+
+Internal bounded cache of parsed HTTP route template atoms.
+
+| **Availability:** 
+|    ``logtalk_load(http_router(loader))``
+
+| **Version:** 1:0:0
+| **Date:** 2026-12-17
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: lookup/2
+.. _http_router_template_cache/0::lookup/2:
+
+``lookup/2``
+^^^^^^^^^^^^
+
+Looks up the parsed segments of a route template atom.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``lookup(Template,Segments)``
+| **Mode and number of proofs:**
+|    ``lookup(+atom,-list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: remember/2
+.. _http_router_template_cache/0::remember/2:
+
+``remember/2``
+^^^^^^^^^^^^^^
+
+Adds a parsed template to the cache when space is available.
+
+| **Compilation flags:**
+|    ``static, synchronized``
+
+| **Template:**
+|    ``remember(Template,Segments)``
+| **Mode and number of proofs:**
+|    ``remember(+atom,+list(compound))`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+.. index:: cached_template_/2
+.. _http_router_template_cache/0::cached_template_/2:
+
+``cached_template_/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+| **Compilation flags:**
+|    ``dynamic``
+
+
+------------
+
+.. index:: cache_size_/1
+.. _http_router_template_cache/0::cache_size_/1:
+
+``cache_size_/1``
+^^^^^^^^^^^^^^^^^
+
+| **Compilation flags:**
+|    ``dynamic``
+
+
+------------
+
+Operators
+---------
+
+(none)
+
