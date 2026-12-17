@@ -6284,7 +6284,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 			(	'$lgt_execution_context'(ExCtx, _, Sender, Obj, Obj, _, []),
 				% lookup predicate definition
 				call(Def, Pred, ExCtx, Call, _, _) ->
-				'$lgt_guarded_method_call'(Obj, Pred, Sender, Call)
+				call(Call)
 			;	% no definition found; fail as per closed-world assumption
 				fail
 			)

@@ -57,6 +57,10 @@ hook or another thread sent a message before the old runtime clauses were
 retracted, the lookup could cache a binding to the old predicate definition;
 sending the same message after loading completed could then reuse that binding.
 
+* FIXED: Sending a dynamically bound message to a protected or private
+predicate could call each matching `before/3` and `after/3` event handler
+twice.
+
 Library
 -------
 

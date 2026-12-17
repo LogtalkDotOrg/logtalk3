@@ -59,13 +59,47 @@ test_object(2).
 send_to_object_test_object(2).
 
 
+:- object(send_to_object_monitor,
+	implements(monitoring)).
+
+	:- set_logtalk_flag(events, allow).
+
+	:- initialization(define_events(_, send_to_object_monitor, _, send_to_object_monitor, send_to_object_monitor)).
+
+	:- private(step_/1).
+	:- dynamic(step_/1).
+
+	:- public(trace_message/2).
+	trace_message(Message, Steps) :-
+		retractall(step_(_)),
+		this(This),
+		This::Message,
+		findall(Step, step_(Step), Steps).
+
+	:- protected(protected_message/0).
+	protected_message :-
+		assertz(step_(method)).
+
+	:- private(private_message/0).
+	private_message :-
+		assertz(step_(method)).
+
+	before(_, _, _) :-
+		assertz(step_(before)).
+
+	after(_, _, _) :-
+		assertz(step_(after)).
+
+:- end_object.
+
+
 :- object(tests,
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:4:0,
+		version is 1:5:0,
 		author is 'Paulo Moura',
-		date is 2021-11-27,
+		date is 2026-12-17,
 		comment is 'Unit tests for the (::)/2 built-in control construct.'
 	]).
 
@@ -210,6 +244,12 @@ send_to_object_test_object(2).
 
 	succeeds(send_to_object_2_38) :-
 		user::once(foo42).
+
+	test(send_to_object_2_39, true(Steps == [before, method, after])) :-
+		send_to_object_monitor::trace_message(protected_message, Steps).
+
+	test(send_to_object_2_40, true(Steps == [before, method, after])) :-
+		send_to_object_monitor::trace_message(private_message, Steps).
 
 	% auxiliary predicates
 
