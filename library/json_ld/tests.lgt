@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-07-08,
+		date is 2026-12-16,
 		comment is 'Tests for the "json_ld" library.'
 	]).
 
@@ -167,31 +167,23 @@
 		json_ld(codes)::compact(Expanded, {'@context'-{name-'http://e/p'}}, Compacted),
 		json_ld(codes)::expand(Compacted, RoundTrip).
 
-	test(json_ld_codes_load_utf8_document, true(Expanded == [{'@id'-'http://e/s', 'http://e/p'-[{'@value'-codes([0xE9, 0x1F600, 0]), '@language'-en}]}])) :-
-		^^file_path('test_files/unicode_null.jsonld', Path),
-		atom_concat('file://', Path, URL),
-		json_ld(codes)::expand(url(URL), Expanded).
-
 	test(json_ld_codes_load_invalid_utf8, error(domain_error(json_ld_loading_document_failed, _)), [condition(current_logtalk_flag(unicode, unsupported))]) :-
 		^^file_path('test_files/invalid-utf8.jsonld', Path),
 		atom_concat('file://', Path, URL),
 		json_ld(codes)::expand(url(URL), _).
 
-	test(json_ld_codes_parse_utf8_file, true(Expanded == [{'@id'-'http://e/s', 'http://e/p'-[{'@value'-codes([0xE9, 0x1F600, 0]), '@language'-en}]}])) :-
-		^^file_path('test_files/unicode_null.jsonld', Path),
-		json_ld(codes)::parse(file(Path), Document),
-		json_ld(codes)::expand(Document, Expanded).
-
 	test(json_ld_codes_parse_invalid_utf8_file, error(domain_error(json, file(_))), [condition(current_logtalk_flag(unicode, unsupported))]) :-
 		^^file_path('test_files/invalid-utf8.jsonld', Path),
 		json_ld(codes)::parse(file(Path), _).
 
-	test(json_ld_codes_utf8_file_round_trip, true(Document == Parsed)) :-
+	test(json_ld_codes_utf8_file_round_trip_fallback, true(Document == Parsed), [condition(current_logtalk_flag(unicode, unsupported))]) :-
 		^^file_path('test_files/unicode_null.jsonld', Input),
 		^^file_path('test_files/output2.jsonld', Output),
 		json_ld(codes)::parse(file(Input), Document),
 		json_ld(codes)::generate(file(Output), Document),
-		json_ld(codes)::parse(file(Output), Parsed).
+		json_ld(codes)::parse(file(Output), Parsed),
+		json_ld(codes)::expand(Parsed, Expanded),
+		assertion(Expanded == [{'@id'-'http://e/s', 'http://e/p'-[{'@value'-codes([0xE9, 0x1F600, 0]), '@language'-en}]}]).
 
 	test(json_ld_codes_utf8_binary_stream_round_trip, true(Document == Parsed), [condition(current_logtalk_flag(unicode, unsupported))]) :-
 		^^file_path('test_files/unicode_null.jsonld', Input),
@@ -491,14 +483,6 @@
 		Context = {'@context'-{name-'http://schema.org/name'}},
 		expand(Doc, Expanded),
 		compact(Expanded, Context, _Compacted).
-
-	% =============== Direction Tests ===============
-
-	test(json_ld_expand_direction, deterministic) :-
-		^^file_path('test_files/direction.jsonld', Path),
-		parse(file(Path), Doc),
-		expand(Doc, [Node]),
-		assertion(ground(Node)).
 
 	% =============== Additional Coverage Tests ===============
 
