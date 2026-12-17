@@ -9086,10 +9086,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 % '$lgt_clean_lookup_caches'
 %
-% cleans all entries for all dynamic binding lookup caches
+% clears the static and dynamic binding lookup caches
 %
-% this also have the side-effect of removing the catchall clauses
-% that generate the cache entries which we must then re-assert
+% preserves the catchall clauses so concurrent callers can resolve cache misses
 
 '$lgt_clean_lookup_caches' :-
 	(	'$lgt_prolog_feature'(threads, supported) ->
@@ -9108,11 +9107,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 % '$lgt_clean_lookup_caches'(@callable)
 %
-% cleans all entries for a given predicate for all dynamic
-% binding lookup caches
+% clears the static and dynamic binding lookup caches for a given predicate
 %
-% this also have the side-effect of removing the catchall clauses
-% that generate the cache entries which we must then re-assert
+% preserves the catchall clauses so concurrent callers can resolve cache misses
 
 '$lgt_clean_lookup_caches'(Pred) :-
 	(	'$lgt_prolog_feature'(threads, supported) ->
