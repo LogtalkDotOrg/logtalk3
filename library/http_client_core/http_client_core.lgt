@@ -23,9 +23,9 @@
 	imports(http_message_helpers)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Portable stream-based HTTP client core predicates.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -75,7 +75,7 @@
 	:- public(exchange/4).
 	:- mode(exchange(+stream, +stream, +compound, --compound), one_or_error).
 	:- info(exchange/4, [
-		comment is 'Writes one normalized request to a binary output stream and then reads one normalized response from a binary input stream.',
+		comment is 'Writes one normalized request to a binary output stream and then reads its final response or protocol switch, skipping interim responses.',
 		argnames is ['Input', 'Output', 'Request', 'Response'],
 		exceptions is [
 			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
@@ -104,7 +104,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, member/2, memberchk/2
+		append/2, append/3, member/2, memberchk/2
 	]).
 
 	write_request(Output, Request) :-
@@ -113,10 +113,14 @@
 		flush_output(Output).
 
 	read_response(Input, Response) :-
-		read_response_bytes(Input, Bytes, BodyFraming),
-		(	http_core(_Representation_)::parse_response(bytes(Bytes), Response0) ->
+		read_status_line(Input, LineBytes, StatusLine),
+		StatusLine = status_line(_, Status),
+		read_header_block(Input, HeaderBytes, Headers),
+		read_response_body(Input, Status, Headers, BodyBytes, Trailers, BodyFraming, WireBody),
+		(	http_core(_Representation_)::parse_response(parts(StatusLine, Headers, BodyBytes, Trailers), Response0) ->
 			attach_body_framing_property(BodyFraming, Response0, Response)
-		;	domain_error(http_response_stream, malformed_response(Bytes))
+		;	append([LineBytes, [0'\r,0'\n], HeaderBytes, [0'\r,0'\n]| WireBody], Bytes),
+			domain_error(http_response_stream, malformed_response(Bytes))
 		).
 
 	exchange(Input, Output, Request, Response) :-
@@ -159,20 +163,21 @@
 
 	read_response_for_request(Input, Request, Response) :-
 		http_core::method(Request, Method),
+		read_exchange_response(Input, Method, Response).
+
+	read_exchange_response(Input, Method, Response) :-
 		(	Method == head ->
-			read_head_response(Input, Response)
-		;	read_response(Input, Response)
+			read_head_response(Input, Candidate)
+		;	read_response(Input, Candidate)
+		),
+		(	^^interim_response(Candidate) ->
+			read_exchange_response(Input, Method, Response)
+		;	Response = Candidate
 		).
 
 	read_head_response(Input, Response) :-
-		read_line_bytes(Input, LineResult),
-		LineResult = line(StatusLineBytes),
-		append(StatusLineBytes, [0'\r, 0'\n], StatusLineBytesCRLF),
-		(	http_core::parse_status_line(codes(StatusLineBytesCRLF), status_line(Version, Status)) ->
-			true
-		;	domain_error(http_response_stream, malformed_status_line(StatusLineBytesCRLF))
-		),
-		read_header_block(Input, _HeaderBytes, Headers),
+		read_status_line(Input, _, status_line(Version, Status)),
+		read_header_block(Input, _, Headers),
 		build_head_response(Version, Status, Headers, Response).
 
 	build_head_response(Version, Status, Headers0, Response) :-
@@ -187,40 +192,25 @@
 		strip_head_content_length_headers(Headers0, Headers, Properties).
 
 	read_response_head(Input, Response) :-
-		read_line_bytes(Input, LineResult),
-		(	LineResult == end_of_file ->
-			domain_error(http_response_stream, unexpected_end_of_file)
-		;	LineResult = line(StatusLineBytes)
-		),
-		append(StatusLineBytes, [0'\r, 0'\n], StatusLineBytesCRLF),
-		(	http_core::parse_status_line(codes(StatusLineBytesCRLF), status_line(Version, Status)) ->
+		(	read_status_line(Input, _, status_line(Version, Status)) ->
 			true
-		;	domain_error(http_response_stream, malformed_status_line(StatusLineBytesCRLF))
+		;	domain_error(http_response_stream, unexpected_end_of_file)
 		),
-		read_header_block(Input, _HeaderBytes, Headers),
+		read_header_block(Input, _, Headers),
 		http_core::response(Version, Status, Headers, empty, [], Response).
 
-	read_response_bytes(Input, Bytes, BodyFraming) :-
-		read_line_bytes(Input, LineResult),
-		LineResult = line(StatusLineBytes),
-		append(StatusLineBytes, [0'\r, 0'\n], StatusLineBytesCRLF),
-		(	http_core::parse_status_line(codes(StatusLineBytesCRLF), status_line(_Version, Status)) ->
+	read_status_line(Input, Bytes, StatusLine) :-
+		read_line_bytes(Input, line(Bytes)),
+		(	http_core::parse_status_line(codes(Bytes), StatusLine) ->
 			true
-		;	domain_error(http_response_stream, malformed_status_line(StatusLineBytesCRLF))
-		),
-		read_header_block(Input, HeaderBytes, Headers),
-		read_response_body_bytes(Input, Status, Headers, BodyBytes, BodyFraming),
-		append(StatusLineBytesCRLF, HeaderBytes, HeadBytes),
-		append(HeadBytes, [0'\r, 0'\n| BodyBytes], Bytes).
+		;	append(Bytes, [0'\r,0'\n], LineWithCRLF),
+			domain_error(http_response_stream, malformed_status_line(LineWithCRLF))
+		).
 
 	attach_body_framing_property(none, Response, Response) :-
 		!.
-	attach_body_framing_property(close_delimited, response(Version, Status, Headers, Body, Properties0), Response) :-
-		(	member(body_framing(close_delimited), Properties0) ->
-			Properties = Properties0
-		;	Properties = [body_framing(close_delimited)| Properties0]
-		),
-		http_core::response(Version, Status, Headers, Body, Properties, Response).
+	attach_body_framing_property(close_delimited, response(Version, Status, Headers, Body, Properties), Response) :-
+		Response = response(Version, Status, Headers, Body, [body_framing(close_delimited)| Properties]).
 
 	read_header_block(Input, HeaderBytes, Headers) :-
 		read_header_block_bytes(Input, HeaderBytes, []),
@@ -240,49 +230,53 @@
 		append(LineBytes, [0'\r, 0'\n| Bytes1], Bytes0),
 		read_header_block_bytes(Input, Bytes1, Bytes).
 
-	read_response_body_bytes(_Input, Status, _Headers, [], none) :-
+	read_response_body(_Input, Status, _Headers, [], [], none, []) :-
 		status_without_body(Status),
 		!.
-	read_response_body_bytes(Input, _Status, Headers, BodyBytes, none) :-
+	read_response_body(Input, _Status, Headers, BodyBytes, Trailers, none, WireBody) :-
 		member(transfer_encoding-Encodings, Headers),
 		!,
-		read_transfer_body_bytes(Input, Encodings, BodyBytes).
-	read_response_body_bytes(Input, _Status, Headers, BodyBytes, none) :-
+		read_transfer_body(Input, Encodings, BodyBytes, Trailers, WireBody).
+	read_response_body(Input, _Status, Headers, BodyBytes, [], none, [BodyBytes]) :-
 		member(content_length-Length, Headers),
 		!,
 		read_exact_bytes(Input, Length, BodyBytes).
-	read_response_body_bytes(Input, _Status, Headers, BodyBytes, close_delimited) :-
-		\+ member(transfer_encoding-_, Headers),
-		\+ member(content_length-_, Headers),
+	read_response_body(Input, _Status, _Headers, BodyBytes, [], close_delimited, [BodyBytes]) :-
 		read_remaining_bytes(Input, BodyBytes).
 
 	status_without_body(status(Code, _Reason)) :-
 		(	Code >= 100, Code < 200 ->
 			true
-		;	memberchk(Code, [204, 205, 304])
+		;	memberchk(Code, [204, 304])
 		).
 
-	read_transfer_body_bytes(Input, [chunked], BodyBytes) :-
+	read_transfer_body(Input, [chunked], BodyBytes, Trailers, WireBody) :-
 		!,
-		read_chunked_body_bytes(Input, BodyBytes, []).
-	read_transfer_body_bytes(_Input, Encodings, _BodyBytes) :-
+		read_chunks(Input, Chunks, Trailers, WireBody),
+		append(Chunks, BodyBytes).
+	read_transfer_body(_Input, Encodings, _BodyBytes, _Trailers, _WireBody) :-
 		domain_error(http_response_stream, unsupported_transfer_encoding(Encodings)).
 
-	read_chunked_body_bytes(Input, Bytes0, Bytes) :-
-		read_line_bytes(Input, LineResult),
-		(	LineResult == end_of_file ->
-			domain_error(http_response_stream, unexpected_end_of_file)
-		;	LineResult = line(SizeLineBytes),
-			^^chunk_size_line_size(SizeLineBytes, Size),
-			append(SizeLineBytes, [0'\r, 0'\n| Bytes1], Bytes0),
-			(	Size =:= 0 ->
-				read_header_block(Input, TrailerBytes, _),
-				append(TrailerBytes, [0'\r, 0'\n| Bytes], Bytes1)
-			;	read_exact_bytes(Input, Size, DataBytes),
-				append(DataBytes, [0'\r, 0'\n| Bytes2], Bytes1),
-				read_crlf(Input),
-				read_chunked_body_bytes(Input, Bytes2, Bytes)
-			)
+	read_chunks(Input, Chunks, Trailers, WireBody) :-
+		(	read_line_bytes(Input, line(SizeLineBytes)) ->
+			true
+		;	domain_error(http_response_stream, unexpected_end_of_file)
+		),
+		(	http_core::parse_chunk_size_line(SizeLineBytes, Size) ->
+			true
+		;	domain_error(http_response_stream, malformed_chunk_size(SizeLineBytes))
+		),
+		% Keep the original framing in pieces for diagnostics without copying the payload.
+		WireBody = [SizeLineBytes, [0'\r,0'\n]| Remainder],
+		(	Size =:= 0 ->
+			Chunks = [],
+			read_header_block(Input, TrailerBytes, Trailers),
+			Remainder = [TrailerBytes, [0'\r,0'\n]]
+		;	read_exact_bytes(Input, Size, Chunk),
+			read_crlf(Input),
+			Chunks = [Chunk| Rest],
+			Remainder = [Chunk, [0'\r,0'\n]| Next],
+			read_chunks(Input, Rest, Trailers, Next)
 		).
 
 	read_exact_bytes(Input, Length, Bytes) :-
@@ -355,9 +349,9 @@
 	extends(http_client_core(atom))).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Stream-based HTTP client predicates using atoms for decoded body text.'
 	]).
 

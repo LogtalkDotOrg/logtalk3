@@ -17,8 +17,8 @@ Sockets-backed HTTP transport predicates built on top of the ``sockets``, ``http
 |    ``logtalk_load(http_socket_transport(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:2:0
-| **Date:** 2026-12-15
+| **Version:** 1:2:1
+| **Date:** 2026-12-17
 
 | **Compilation flags:**
 |    ``static, context_switching_calls, threaded``
@@ -124,7 +124,7 @@ Reusable idle client connections indexed by pool identifier.
 ``connection_pool_in_use_/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Checked-out client connections indexed by pool identifier.
+Checked-out client connections and reserved opening slots indexed by pool identifier.
 
 | **Compilation flags:**
 |    ``dynamic``

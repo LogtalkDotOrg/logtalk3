@@ -19,14 +19,61 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
+:- object(http_router_template_cache).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-17,
+		comment is 'Internal bounded cache of parsed HTTP route template atoms.'
+	]).
+
+	:- public(lookup/2).
+	:- mode(lookup(+atom, -list(compound)), zero_or_one).
+	:- info(lookup/2, [
+		comment is 'Looks up the parsed segments of a route template atom.',
+		argnames is ['Template', 'Segments']
+	]).
+
+	:- public(remember/2).
+	:- mode(remember(+atom, +list(compound)), one).
+	:- info(remember/2, [
+		comment is 'Adds a parsed template to the cache when space is available.',
+		argnames is ['Template', 'Segments']
+	]).
+	:- synchronized(remember/2).
+
+	:- private(cached_template_/2).
+	:- dynamic(cached_template_/2).
+
+	:- private(cache_size_/1).
+	:- dynamic(cache_size_/1).
+
+	cache_size_(0).
+
+	lookup(Template, Segments) :-
+		cached_template_(Template, Segments),
+		!.
+
+	remember(Template, Segments) :-
+		(	cache_size_(Size), Size < 4096, \+ cached_template_(Template, _) ->
+			assertz(cached_template_(Template, Segments)),
+			NextSize is Size + 1,
+			retract(cache_size_(Size)),
+			assertz(cache_size_(NextSize))
+		;	true
+		).
+
+:- end_object.
+
+
 :- category(http_router,
 	implements(http_handler_protocol),
 	extends([http_json_term_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:4:0,
+		version is 1:4:1,
 		author is 'Paulo Moura',
-		date is 2026-09-24,
+		date is 2026-12-17,
 		comment is 'Declarative HTTP router category for objects implementing the http_handler_protocol protocol.'
 	]).
 
@@ -865,13 +912,14 @@
 	handle_middleware_outcome(respond(Request, Response), Request, Response).
 	handle_middleware_outcome(continue(Request), EffectiveRequest, Response) :-
 		(	routable_path(Request, Path) ->
-			(	matched_route(Request, Path, RouteId, Handler, PathParams) ->
+			path_segments(Path, Segments),
+			(	matched_route(Request, Segments, RouteId, Handler, PathParams) ->
 				annotate_request(RouteId, PathParams, Request, RoutedRequest),
 				call_route_authorizer(RoutedRequest, AuthorizationAction),
 				handle_route_authorization_action(AuthorizationAction, RouteId, Handler, RoutedRequest, EffectiveRequest, Response)
-			;	automatic_options_response(Request, Path, EffectiveRequest, Response) ->
+			;	automatic_options_response(Request, Segments, EffectiveRequest, Response) ->
 				true
-			;	allowed_route_methods(Path, AllowedMethods) ->
+			;	allowed_route_methods(Segments, AllowedMethods) ->
 				annotate_method_not_allowed_request(Request, AllowedMethods, EffectiveRequest),
 				method_not_allowed_response(EffectiveRequest, AllowedMethods, Response)
 			;	EffectiveRequest = Request,
@@ -1075,11 +1123,11 @@
 		Properties = [response_media_type(MediaType)| Properties1],
 		http_core::request(Method, Target, Version, Headers, Body, Properties, Request).
 
-	matched_route(Request, Path, RouteId, Handler, PathParams) :-
+	matched_route(Request, Segments, RouteId, Handler, PathParams) :-
 		http_core::method(Request, Method),
 		preferred_route_method(Method, RouteMethod),
 		::route(RouteId, RouteMethod, Template, Handler),
-		template_matches(Template, Path, PathParams),
+		template_matches(Template, Segments, PathParams),
 		!.
 
 	preferred_route_method(head, head).
@@ -1087,11 +1135,11 @@
 	preferred_route_method(Method, Method) :-
 		Method \== head.
 
-	allowed_route_methods(Path, AllowedMethods) :-
+	allowed_route_methods(Segments, AllowedMethods) :-
 		findall(
 			RouteAllowedMethods,
 			(	::route(_RouteId, RouteMethod, Template, _Handler),
-				template_matches(Template, Path, _PathParams),
+				template_matches(Template, Segments, _PathParams),
 				route_allowed_methods(RouteMethod, RouteAllowedMethods)
 			),
 			RouteAllowedMethodLists
@@ -1119,11 +1167,11 @@
 		),
 		append_new_methods(Methods0, Methods2, Methods).
 
-	automatic_options_response(Request0, Path, Request, Response) :-
+	automatic_options_response(Request0, Segments, Request, Response) :-
 		http_core::method(Request0, options),
-		allowed_route_methods(Path, AllowedMethods0),
+		allowed_route_methods(Segments, AllowedMethods0),
 		effective_allowed_methods(AllowedMethods0, AllowedMethods),
-		annotate_automatic_options_request(Path, Request0, AllowedMethods, Request),
+		annotate_automatic_options_request(Segments, Request0, AllowedMethods, Request),
 		(	::route_automatic_options_response(Request, AllowedMethods, Response) ->
 			true
 		;	default_automatic_options_response(Request, AllowedMethods, Response)
@@ -1146,19 +1194,19 @@
 		;	Path = ''
 		).
 
-	annotate_automatic_options_request(Path, Request0, AllowedMethods, Request) :-
-		automatic_options_route_matches(Path, RouteMatches),
+	annotate_automatic_options_request(Segments, Request0, AllowedMethods, Request) :-
+		automatic_options_route_matches(Segments, RouteMatches),
 		annotate_automatic_options_route_matches(RouteMatches, Request0, Request1),
 		annotate_request_property(effective_methods(AllowedMethods), Request1, Request2),
 		annotate_request_property(automatic_options(true), Request2, Request).
 
-	automatic_options_route_matches(Path, RouteMatches) :-
-		findall(route_match(RouteId, PathParams, Metadata), automatic_options_route_match(Path, RouteId, PathParams, Metadata), RouteMatches).
+	automatic_options_route_matches(Segments, RouteMatches) :-
+		findall(route_match(RouteId, PathParams, Metadata), automatic_options_route_match(Segments, RouteId, PathParams, Metadata), RouteMatches).
 
-	automatic_options_route_match(Path, RouteId, PathParams, Metadata) :-
+	automatic_options_route_match(Segments, RouteId, PathParams, Metadata) :-
 		::route(RouteId, RouteMethod, Template, _Handler),
 		RouteMethod \== options,
-		template_matches(Template, Path, PathParams),
+		template_matches(Template, Segments, PathParams),
 		automatic_options_route_metadata(RouteId, Metadata).
 
 	automatic_options_route_metadata(RouteId, Metadata) :-
@@ -1304,16 +1352,19 @@
 	call_route_handler(Handler, _Request, _Response) :-
 		domain_error(http_router_handler, Handler).
 
-	template_matches(Template, Path, PathParams) :-
+	template_matches(Template, PathSegments, PathParams) :-
 		template_path_segments(Template, TemplateSegments),
-		path_segments(Path, PathSegments),
 		template_segments_path_params(TemplateSegments, PathSegments, PathParams).
 
 	template_path_segments(Template, TemplateSegments) :-
 		atom(Template),
 		!,
-		path_segments(Template, Segments),
-		template_segment_terms(Segments, TemplateSegments).
+		(	http_router_template_cache::lookup(Template, TemplateSegments) ->
+			true
+		;	path_segments(Template, Segments),
+			template_segment_terms(Segments, TemplateSegments),
+			http_router_template_cache::remember(Template, TemplateSegments)
+		).
 	template_path_segments(Template, _TemplateSegments) :-
 		domain_error(http_router_path_template, Template).
 

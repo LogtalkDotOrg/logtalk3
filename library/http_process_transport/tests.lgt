@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Unit tests for the "http_process_transport" library.'
 	]).
 
@@ -54,6 +54,15 @@
 			http_process_transport::connection_pool_stats(Pool, Stats),
 			http_process_transport::close_connection_pool(Pool)
 		).
+
+	test(http_process_transport_pool_releases_failed_open, deterministic) :-
+		Options = [max_size(1), connection_options([connection_transport(tls), openssl_executable(logtalk_missing_test_openssl)])],
+		http_process_transport::open_connection_pool('127.0.0.1', 443, Pool, Options),
+		Request = request(get, origin('/'), http(1, 1), [host-host('127.0.0.1')], empty, []),
+		\+ http_process_transport::exchange(Pool, Request, _),
+		\+ http_process_transport::exchange(Pool, Request, _),
+		http_process_transport::connection_pool_stats(Pool, stats(0, 0, 0, 0, 1)),
+		http_process_transport::close_connection_pool(Pool).
 
 	test(http_process_transport_exchange_sequence_pool_3_01, true((Responses == [], StatsBefore == stats(0, 0, 0, 0, 2), StatsAfter == stats(0, 0, 0, 0, 2)))) :-
 		http_process_transport::open_connection_pool('example.com', 443, Pool, [min_size(0), max_size(2), connection_options([type(text)])]),

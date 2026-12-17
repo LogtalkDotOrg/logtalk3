@@ -24,9 +24,9 @@
 	imports([options, http_message_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:6:1,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Process-backed HTTP transport predicates using the process library and helper processes.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -92,7 +92,7 @@
 	:- dynamic(connection_pool_in_use_/2).
 	:- mode(connection_pool_in_use_(?positive_integer, ?compound), zero_or_more).
 	:- info(connection_pool_in_use_/2, [
-		comment is 'Checked-out client connections indexed by pool identifier.',
+		comment is 'Checked-out client connections and reserved opening slots indexed by pool identifier.',
 		argnames is ['PoolId', 'Connection']
 	]).
 
@@ -182,7 +182,7 @@
 
 	:- synchronized([
 		register_process_connection/4, take_process_connection/2, allocate_connection_pool_id/1,
-		register_connection_pool/7, acquire_pool_connection/2, release_pool_connection/3,
+		register_connection_pool/7, acquire_pool_connection/2, finish_pool_open/2, release_pool_connection/3,
 		discard_pool_connection/2, close_connection_pool_state/2, connection_pool_id_outcome/2,
 		allocate_listener_id/1, register_process_listener/5, request_process_listener_shutdown/2,
 		clear_process_listener_shutdown_request/1, register_listener_temporary_tls_credentials/2,
@@ -1511,12 +1511,22 @@
 
 	acquire_managed_connection(Pool, PoolId, Connection) :-
 		acquire_pool_connection(PoolId, Outcome),
-		acquire_pool_connection_outcome(Outcome, Pool, Connection).
+		acquire_pool_connection_outcome(Outcome, PoolId, Pool, Connection).
 
-	acquire_pool_connection_outcome(connection(Connection), _Pool, Connection).
-	acquire_pool_connection_outcome(exhausted, _Pool, _Connection) :-
+	acquire_pool_connection_outcome(connection(Connection), _PoolId, _Pool, Connection).
+	acquire_pool_connection_outcome(open(Host, Port, Options), PoolId, _Pool, Connection) :-
+		(	catch(
+				open_connection(Host, Port, Connection, Options),
+				Error,
+				(finish_pool_open(PoolId, _), throw(Error))
+			) ->
+			finish_pool_open(PoolId, Connection)
+		;	finish_pool_open(PoolId, _),
+			fail
+		).
+	acquire_pool_connection_outcome(exhausted, _PoolId, _Pool, _Connection) :-
 		resource_error(http_socket_transport_connection_pool).
-	acquire_pool_connection_outcome(missing, Pool, _Connection) :-
+	acquire_pool_connection_outcome(missing, _PoolId, Pool, _Connection) :-
 		existence_error(http_socket_transport_connection_pool, Pool).
 
 	recycle_managed_connection(PoolId, Connection, Request, Response) :-
@@ -2019,18 +2029,24 @@
 		retract(connection_pool_available_(PoolId, Connection)),
 		!,
 		assertz(connection_pool_in_use_(PoolId, Connection)).
-	acquire_pool_connection(PoolId, connection(Connection)) :-
+	acquire_pool_connection(PoolId, open(Host, Port, ConnectionOptions)) :-
 		connection_pool_config_(PoolId, Host, Port, _MinSize, MaxSize, ConnectionOptions),
-		connection_pool_connection_counts_(PoolId, Available, InUse),
-		Total is Available + InUse,
-		Total < MaxSize,
+		findall(1, connection_pool_in_use_(PoolId, _), OccupiedSlots),
+		length(OccupiedSlots, Occupied),
+		Occupied < MaxSize,
 		!,
-		open_connection(Host, Port, Connection, ConnectionOptions),
-		assertz(connection_pool_in_use_(PoolId, Connection)).
+		assertz(connection_pool_in_use_(PoolId, opening(pending))).
 	acquire_pool_connection(PoolId, exhausted) :-
 		connection_pool_config_(PoolId, _Host, _Port, _MinSize, _MaxSize, _ConnectionOptions),
 		!.
 	acquire_pool_connection(_PoolId, missing).
+
+	finish_pool_open(PoolId, Connection) :-
+		retract(connection_pool_in_use_(PoolId, opening(pending))),
+		(	nonvar(Connection) ->
+			assertz(connection_pool_in_use_(PoolId, Connection))
+		;	true
+		).
 
 	release_pool_connection(PoolId, Connection, reused) :-
 		retract(connection_pool_in_use_(PoolId, Connection)),
@@ -2063,9 +2079,13 @@
 	connection_pool_id_outcome(_PoolId, missing).
 
 	connection_pool_connection_counts_(PoolId, Available, InUse) :-
-		findall(Connection, connection_pool_available_(PoolId, Connection), AvailableConnections),
+		findall(1, connection_pool_available_(PoolId, _), AvailableConnections),
 		length(AvailableConnections, Available),
-		findall(Connection, connection_pool_in_use_(PoolId, Connection), InUseConnections),
+		findall(
+			1,
+			(connection_pool_in_use_(PoolId, Connection), Connection \== opening(pending)),
+			InUseConnections
+		),
 		length(InUseConnections, InUse).
 
 	:- if(predicate_property(atom_number(_, _), built_in)).
@@ -2127,9 +2147,9 @@
 	extends(http_process_transport(atom))).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:6:1,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Process-backed HTTP transport using atoms for decoded body text.'
 	]).
 

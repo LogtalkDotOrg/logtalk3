@@ -17,8 +17,8 @@ Process-backed HTTP transport predicates using the process library and helper pr
 |    ``logtalk_load(http_process_transport(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:6:0
-| **Date:** 2026-12-15
+| **Version:** 1:6:1
+| **Date:** 2026-12-17
 
 | **Compilation flags:**
 |    ``static, context_switching_calls, threaded``
@@ -197,7 +197,7 @@ Reusable idle client connections indexed by pool identifier.
 ``connection_pool_in_use_/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Checked-out client connections indexed by pool identifier.
+Checked-out client connections and reserved opening slots indexed by pool identifier.
 
 | **Compilation flags:**
 |    ``dynamic``

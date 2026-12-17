@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Unit tests for the "http_client" library.',
 		parnames is ['HTTPTransport']
 	]).
@@ -318,6 +318,21 @@
 
 	test(http_client_open_websocket_4_17, error(domain_error(http_client_websocket_url, 'ws://example.com/socket#frag'))) :-
 		client_open_websocket('ws://example.com/socket#frag', _Connection, _Response, []).
+
+	test(http_client_open_sse_skips_interim_response, deterministic) :-
+		open_listener('127.0.0.1', Port, Listener, []),
+		Wire = 'HTTP/1.1 103 Early Hints\r\n\r\nHTTP/1.1 200 OK\r\ncontent-type: text/event-stream\r\n\r\ndata: ready\n\n',
+		threaded_once(raw_server_once(Listener, Wire), Tag),
+		local_http_url(Port, '/events', URL),
+		client_options([], Options),
+		http_client::open_sse(URL, Connection, Response, Options),
+		_HTTPTransport_::connection_streams(Connection, Input, _),
+		get_byte(Input, FirstByte),
+		close_connection(Connection),
+		threaded_exit(raw_server_once(Listener, Wire), Tag),
+		close_listener(Listener),
+		status(Response, status(200, 'OK')),
+		FirstByte =:= 0'd.
 
 	test(http_client_get_4_01, deterministic) :-
 		open_listener('127.0.0.1', Port, Listener, []),

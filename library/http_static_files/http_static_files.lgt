@@ -23,9 +23,9 @@
 	imports([options, http_docroot_paths])).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-08-07,
+		date is 2026-12-17,
 		comment is 'Router-agnostic static file response helper built on the normalized ``http_core`` library.'
 	]).
 
@@ -671,6 +671,7 @@
 		!,
 		not_modified_response(Request, Resource, Response).
 	resource_response(Request, Resource, Response) :-
+		http_core::method(Request, get),
 		request_header_value(Request, range, RangeValue),
 		!,
 		range_response(Request, RangeValue, Resource, Response).
@@ -745,14 +746,11 @@
 	if_range_matches(Request, _Resource) :-
 		\+ request_header_value(Request, if_range, _),
 		!.
-	if_range_matches(Request, resource(_File, _MediaType, _Headers, _Size, ModifiedTime, ETag, _LastModified)) :-
+	if_range_matches(Request, resource(_File, _MediaType, _Headers, _Size, _ModifiedTime, ETag, _LastModified)) :-
 		request_header_value(Request, if_range, Value),
 		trim_ows_atom(Value, TrimmedValue),
-		(	strong_entity_tag_match(TrimmedValue, ETag) ->
-			true
-		;	http_date_seconds(TrimmedValue, Seconds),
-			ModifiedTime =< Seconds
-		).
+		% File timestamps have one-second resolution on the wire and are weak validators.
+		strong_entity_tag_match(TrimmedValue, ETag).
 
 	request_header_value(Request, Name, Value) :-
 		http_core::header(Request, Name, Value),

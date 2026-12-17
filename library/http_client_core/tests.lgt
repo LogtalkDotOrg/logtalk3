@@ -23,14 +23,14 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:1,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-16,
+		date is 2026-12-17,
 		comment is 'Unit tests for the "http_client_core" library.'
 	]).
 
 	:- uses(http_core, [
-		body/2, parse_request/2, property/2, status/2, version/2
+		body/2, header/3, parse_request/2, property/2, status/2, version/2
 	]).
 
 	cover(http_client_core(_)).
@@ -128,6 +128,35 @@
 		body(Response, content('text/plain', text(hello))),
 		property(Response, body_framing(close_delimited)).
 
+	test(http_client_core_read_304_with_representation_length, deterministic) :-
+		write_file_atom(
+			'test_http_client_response.tmp',
+			'HTTP/1.1 304 Not Modified\r\ncontent-length: 123\r\n\r\nHTTP/1.1 200 OK\r\ncontent-length: 0\r\n\r\n'
+		),
+		^^file_path('test_http_client_response.tmp', File),
+		open(File, read, Input, [type(binary)]),
+		http_client_core::read_response(Input, Response),
+		http_client_core::read_response(Input, Next),
+		close(Input),
+		status(Response, status(304, 'Not Modified')),
+		body(Response, empty),
+		header(Response, content_length, 123),
+		status(Next, status(200, 'OK')).
+
+	test(http_client_core_read_chunked_205_consumes_framing, deterministic) :-
+		write_file_atom(
+			'test_http_client_response.tmp',
+			'HTTP/1.1 205 Reset Content\r\ntransfer-encoding: chunked\r\n\r\n0\r\n\r\nHTTP/1.1 200 OK\r\ncontent-length: 0\r\n\r\n'
+		),
+		^^file_path('test_http_client_response.tmp', File),
+		open(File, read, Input, [type(binary)]),
+		http_client_core::read_response(Input, Response),
+		http_client_core::read_response(Input, Next),
+		close(Input),
+		status(Response, status(205, 'Reset Content')),
+		body(Response, empty),
+		status(Next, status(200, 'OK')).
+
 	test(http_client_core_exchange_4_01, deterministic) :-
 		Request = request(post, origin('/echo'), http(1, 1), [host-host('example.com')], content('text/plain', text(hello)), []),
 		write_file_atom(
@@ -163,6 +192,36 @@
 		body(Response, empty),
 		property(Response, body_omitted(head)),
 		property(Response, omitted_body_length(5)).
+
+	test(http_client_core_exchange_skips_interim_responses, deterministic) :-
+		Request = request(get, origin('/'), http(1, 1), [host-host('example.com')], empty, []),
+		exchange_from_wire(
+			Request,
+			'HTTP/1.1 100 Continue\r\n\r\nHTTP/1.1 103 Early Hints\r\n\r\nHTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ncontent-length: 5\r\n\r\nready',
+			Response
+		),
+		status(Response, status(200, 'OK')),
+		body(Response, content('text/plain', text(ready))).
+
+	test(http_client_core_head_exchange_skips_interim_responses, deterministic) :-
+		Request = request(head, origin('/'), http(1, 1), [host-host('example.com')], empty, []),
+		exchange_from_wire(
+			Request,
+			'HTTP/1.1 103 Early Hints\r\n\r\nHTTP/1.1 200 OK\r\ncontent-length: 5\r\n\r\n',
+			Response
+		),
+		status(Response, status(200, 'OK')),
+		body(Response, empty),
+		property(Response, omitted_body_length(5)).
+
+	test(http_client_core_exchange_preserves_switching_protocols, deterministic) :-
+		Request = request(get, origin('/'), http(1, 1), [host-host('example.com')], empty, []),
+		exchange_from_wire(
+			Request,
+			'HTTP/1.1 103 Early Hints\r\n\r\nHTTP/1.1 101 Switching Protocols\r\nconnection: upgrade\r\nupgrade: websocket\r\n\r\n',
+			Response
+		),
+		status(Response, status(101, 'Switching Protocols')).
 
 	test(http_client_core_exchange_sequence_4_01, deterministic) :-
 		Requests = [
@@ -279,6 +338,16 @@
 		read_file_atom('test_http_client_merged_connection_request.tmp', RequestAtom).
 
 	% auxiliary predicates
+
+	exchange_from_wire(Request, Wire, Response) :-
+		write_file_atom('test_http_client_exchange_response.tmp', Wire),
+		^^file_path('test_http_client_exchange_response.tmp', InputFile),
+		^^file_path('test_http_client_exchange_request.tmp', OutputFile),
+		open(InputFile, read, Input, [type(binary)]),
+		open(OutputFile, write, Output, [type(binary)]),
+		http_client_core::exchange(Input, Output, Request, Response),
+		close(Input),
+		close(Output).
 
 	check_request_rejected_without_writing(Request) :-
 		^^file_path('test_http_client_request.tmp', File),

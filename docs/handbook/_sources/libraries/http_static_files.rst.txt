@@ -174,9 +174,9 @@ Current validator and date handling is intentionally conservative:
 - ``If-Match`` entity-tag evaluation uses strong comparison semantics,
   so the generated weak ``ETag`` values only satisfy the wildcard ``*``
   precondition
-- ``If-Range`` entity-tag evaluation uses strong comparison semantics,
-  so the generated weak ``ETag`` values never authorize partial
-  responses; matching ``Last-Modified`` dates can still do so
+- ``If-Range`` requires a strong validator. The generated ``ETag``
+  values and one-second ``Last-Modified`` timestamps are weak, so these
+  requests receive the full representation
 - ``If-Range`` mismatches fall back to the full ``200 OK`` response
   before range validation, so malformed or unsupported range syntax is
   ignored in that case

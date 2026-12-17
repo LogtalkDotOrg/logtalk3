@@ -8,14 +8,14 @@
 ``http_message_helpers``
 ========================
 
-Internal shared helpers for HTTP transport persistence rules, connection token normalization, and chunk-size line parsing.
+Internal shared helpers for HTTP transport persistence rules, connection token normalization, and interim responses.
 
 | **Availability:** 
 |    ``logtalk_load(http_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-05-23
+| **Version:** 1:1:0
+| **Date:** 2026-12-17
 
 | **Compilation flags:**
 |    ``static``
@@ -44,6 +44,25 @@ Public predicates
 
 Protected predicates
 --------------------
+
+.. index:: interim_response/1
+.. _http_message_helpers/0::interim_response/1:
+
+``interim_response/1``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Succeeds when an informational response is followed by a final HTTP response. A 101 response hands over the connection to the upgraded protocol.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``interim_response(Response)``
+| **Mode and number of proofs:**
+|    ``interim_response(+compound)`` - ``zero_or_one``
+
+
+------------
 
 .. index:: connection_persistent/2
 .. _http_message_helpers/0::connection_persistent/2:
@@ -174,25 +193,6 @@ Returns the stored header values for the given header name in message order.
 |    ``message_header_values(Message,Name,Values)``
 | **Mode and number of proofs:**
 |    ``message_header_values(+compound,+atom,-list)`` - ``one``
-
-
-------------
-
-.. index:: chunk_size_line_size/2
-.. _http_message_helpers/0::chunk_size_line_size/2:
-
-``chunk_size_line_size/2``
-^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Parses a chunk-size line into its hexadecimal size, ignoring optional whitespace and chunk extensions.
-
-| **Compilation flags:**
-|    ``static``
-
-| **Template:**
-|    ``chunk_size_line_size(LineBytes,Size)``
-| **Mode and number of proofs:**
-|    ``chunk_size_line_size(+list(integer),-integer)`` - ``one``
 
 
 ------------

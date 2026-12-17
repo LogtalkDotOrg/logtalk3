@@ -23,9 +23,9 @@
 	imports((options, http_websocket_close_codes))).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:3:1,
 		author is 'Paulo Moura',
-		date is 2026-12-16,
+		date is 2026-12-17,
 		comment is 'Transport-neutral WebSocket frame predicates for constructing, parsing, generating, reading, and writing normalized frame terms.'
 	]).
 
@@ -754,7 +754,8 @@
 		!.
 	extended_length_size(_LengthCode, 0).
 
-	payload_length(LengthCode, [], LengthCode).
+	payload_length(LengthCode, [], LengthCode) :-
+		!.
 	payload_length(126, [Byte0, Byte1], PayloadLength) :-
 		PayloadLength is (Byte0 << 8) \/ Byte1,
 		(	PayloadLength >= 126 ->

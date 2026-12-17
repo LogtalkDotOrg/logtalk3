@@ -23,10 +23,17 @@
 	extends(http_text_helpers)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-05-23,
-		comment is 'Internal shared helpers for HTTP transport persistence rules, connection token normalization, and chunk-size line parsing.'
+		date is 2026-12-17,
+		comment is 'Internal shared helpers for HTTP transport persistence rules, connection token normalization, and interim responses.'
+	]).
+
+	:- protected(interim_response/1).
+	:- mode(interim_response(+compound), zero_or_one).
+	:- info(interim_response/1, [
+		comment is 'Succeeds when an informational response is followed by a final HTTP response. A 101 response hands over the connection to the upgraded protocol.',
+		argnames is ['Response']
 	]).
 
 	:- protected(connection_persistent/2).
@@ -78,13 +85,6 @@
 		argnames is ['Message', 'Name', 'Values']
 	]).
 
-	:- protected(chunk_size_line_size/2).
-	:- mode(chunk_size_line_size(+list(integer), -integer), one).
-	:- info(chunk_size_line_size/2, [
-		comment is 'Parses a chunk-size line into its hexadecimal size, ignoring optional whitespace and chunk extensions.',
-		argnames is ['LineBytes', 'Size']
-	]).
-
 	:- uses(list, [
 		member/2, memberchk/2, reverse/2
 	]).
@@ -94,6 +94,11 @@
 		version/2 as http_version/2,
 		property/2 as http_property/2
 	]).
+
+	interim_response(response(_, status(Code, _), _, _, _)) :-
+		Code >= 100,
+		Code < 200,
+		Code =\= 101.
 
 	connection_persistent(Request, Response) :-
 		request_persistent(Request),
@@ -172,20 +177,5 @@
 		;	Tokens1 = [Token| Tokens0]
 		),
 		merge_unique_token_list(TokenList, Tokens1, Tokens).
-
-	chunk_size_line_size(LineBytes, Size) :-
-		chunk_size_codes(LineBytes, SizeBytes0),
-		trim_ows(SizeBytes0, SizeBytes),
-		SizeBytes \== [],
-		number_codes(Size, [0'0, 0'x| SizeBytes]).
-
-	chunk_size_codes([], []).
-	chunk_size_codes([0';| _], []) :-
-		!.
-	chunk_size_codes([Byte| Bytes], [Byte| SizeBytes]) :-
-		chunk_size_codes(Bytes, SizeBytes).
-
-	trim_ows(Bytes0, Bytes) :-
-		^^trim_ows_codes(Bytes0, Bytes).
 
 :- end_category.

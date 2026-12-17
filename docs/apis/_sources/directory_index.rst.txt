@@ -2727,10 +2727,12 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       http_router <http_router_0>
+      http_router_template_cache <http_router_template_cache_0>
 
 .. only:: latex
 
    * :doc:`http_router <http_router_0>`
+   * :doc:`http_router_template_cache <http_router_template_cache_0>`
 
 ``library/http_server/``
 ------------------------

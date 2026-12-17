@@ -23,7 +23,14 @@
 :- object(mock_open_meteo_rest_client,
 	extends(open_meteo_rest_client)).
 
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-17,
+		comment is 'Mock client for the Open-Meteo forecast test.'
+	]).
+
 	http_get('http://geocoding-api.open-meteo.com/v1/search?name=New%20York&count=1&language=en&format=json', Response) :-
+		!,
 		http_core::response(
 			http(1, 1),
 			status(200, 'OK'),
@@ -41,7 +48,17 @@
 			[],
 			Response
 		).
-	http_get('http://api.open-meteo.com/v1/forecast?latitude=40.71427&longitude=-74.00597&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=3', Response) :-
+	http_get(URL, Response) :-
+		url(atom)::parse(URL, [scheme(http), authority('api.open-meteo.com'), path('/v1/forecast'), query(Query), fragment('')]),
+		atom::split(Query, '&', [
+			Latitude, Longitude,
+			'current=temperature_2m,weather_code',
+			'daily=weather_code,temperature_2m_max,temperature_2m_min',
+			'timezone=auto',
+			'forecast_days=3'
+		]),
+		coordinate(Latitude, 'latitude=', 40.71427),
+		coordinate(Longitude, 'longitude=', -74.00597),
 		http_core::response(
 			http(1, 1),
 			status(200, 'OK'),
@@ -65,6 +82,12 @@
 			[],
 			Response
 		).
+
+	coordinate(Parameter, Prefix, Expected) :-
+		atom_concat(Prefix, Atom, Parameter),
+		atom_codes(Atom, Codes),
+		number_codes(Value, Codes),
+		Value =:= Expected.
 
 :- end_object.
 

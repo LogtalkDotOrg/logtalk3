@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
-		date is 2026-12-16,
+		date is 2026-12-17,
 		comment is 'Unit tests for the "http_core" library.'
 	]).
 
@@ -764,6 +764,29 @@
 		property(ParsedResponse, upgrade([websocket])),
 		property(ParsedResponse, websocket_accept('s3pPLMBiTxaQ9kYGzzhZRbK+xOo=')),
 		property(ParsedResponse, websocket_protocol([chat])).
+
+	test(http_generate_informational_response_without_content_length, deterministic) :-
+		response(http(1, 1), status(103, 'Early Hints'), [], empty, [], Response),
+		generate_response(atom('HTTP/1.1 103 Early Hints\r\n\r\n'), Response).
+
+	test(http_generate_204_without_content_length, deterministic(Message == 'HTTP/1.1 204 No Content\r\n\r\n')) :-
+		response(http(1, 1), status(204, 'No Content'), [content_length-0], empty, [], Response),
+		generate_response(atom(Message), Response),
+		generate_response_headers(atom(Message), Response).
+
+	test(http_generate_304_without_representation_length, deterministic(Message == 'HTTP/1.1 304 Not Modified\r\n\r\n')) :-
+		response(http(1, 1), status(304, 'Not Modified'), [], empty, [], Response),
+		generate_response(atom(Message), Response),
+		generate_response_headers(atom(Message), Response).
+
+	test(http_generate_304_preserves_representation_length, deterministic(Message == 'HTTP/1.1 304 Not Modified\r\ncontent-length: 123\r\n\r\n')) :-
+		response(http(1, 1), status(304, 'Not Modified'), [content_length-123], empty, [], Response),
+		generate_response(atom(Message), Response),
+		generate_response_headers(atom(Message), Response),
+		parse_response(atom(Message), Parsed),
+		is_response(Parsed),
+		header(Parsed, content_length, 123),
+		body(Parsed, empty).
 
 	test(http_generate_response_2_04, deterministic) :-
 		Response = response(

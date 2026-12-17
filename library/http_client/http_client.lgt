@@ -23,9 +23,9 @@
 	imports((options, http_message_helpers, http_text_helpers, http_origin_site_helpers, http_transport_text))).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-14,
+		date is 2026-12-17,
 		comment is 'Request-oriented HTTP client facade built on top of the URL and HTTP transport libraries.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -440,13 +440,20 @@
 		catch(
 			(	Transport::connection_streams(Connection, Input, Output),
 				http_client_core(_Representation_)::write_request(Output, Request),
-				http_client_core(_Representation_)::read_response_head(Input, Response),
+				read_sse_response_head(Input, Response),
 				validate_sse_response(Response)
 			),
 			Error,
 			(	catch(Transport::close_connection(Connection), _, true),
 				throw(Error)
 			)
+		).
+
+	read_sse_response_head(Input, Response) :-
+		http_client_core(_Representation_)::read_response_head(Input, Candidate),
+		(	^^interim_response(Candidate) ->
+			read_sse_response_head(Input, Response)
+		;	Response = Candidate
 		).
 
 	parse_request_options(Options, Transport, Headers, Body, QueryPairs, Version, Properties, ConnectionOptions) :-
@@ -1029,9 +1036,9 @@
 	extends(http_client(atom))).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-14,
+		date is 2026-12-17,
 		comment is 'HTTP client facade using atoms for decoded body text.'
 	]).
 

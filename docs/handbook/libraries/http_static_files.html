@@ -644,9 +644,9 @@ the IMF-fixdate form generated for <code class="docutils literal notranslate"><s
 <li><p><code class="docutils literal notranslate"><span class="pre">If-Match</span></code> entity-tag evaluation uses strong comparison semantics,
 so the generated weak <code class="docutils literal notranslate"><span class="pre">ETag</span></code> values only satisfy the wildcard <code class="docutils literal notranslate"><span class="pre">*</span></code>
 precondition</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">If-Range</span></code> entity-tag evaluation uses strong comparison semantics,
-so the generated weak <code class="docutils literal notranslate"><span class="pre">ETag</span></code> values never authorize partial
-responses; matching <code class="docutils literal notranslate"><span class="pre">Last-Modified</span></code> dates can still do so</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">If-Range</span></code> requires a strong validator. The generated <code class="docutils literal notranslate"><span class="pre">ETag</span></code>
+values and one-second <code class="docutils literal notranslate"><span class="pre">Last-Modified</span></code> timestamps are weak, so these
+requests receive the full representation</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">If-Range</span></code> mismatches fall back to the full <code class="docutils literal notranslate"><span class="pre">200</span> <span class="pre">OK</span></code> response
 before range validation, so malformed or unsupported range syntax is
 ignored in that case</p></li>

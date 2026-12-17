@@ -133,6 +133,21 @@ provides the same choices for event data and outbound comments and validates
 each complete event before writing it. The existing non-parametric objects
 use atoms. Use ASCII text on backends without Unicode support.
 
+* IMPROVED: The `http_client_core` and `http_server_core` stream readers
+parse start lines, headers, and chunk framing once and pass the body bytes
+and trailers to `http_core`. Fixed-length bodies reuse their byte lists.
+
+* IMPROVED: The `http_core` library parses quoted `Accept-Query` fields in
+linear time and computes multipart boundary separators once per message.
+
+* IMPROVED: The `http_router` library splits each request path once and
+caches parsed route templates while preserving route order.
+
+* IMPROVED: The socket and process transports reserve a pool slot before
+opening a connection outside the pool lock and release the reservation if
+the open fails. Socket listener pools accept the next connection as soon as
+any worker finishes.
+
 * IMPROVED: The `http_websocket` and `http_websocket_service` libraries now
 support selectable representations for text messages and close reasons in
 direct and callback-driven sessions, including registry-backed broadcasts.
@@ -167,6 +182,19 @@ when rewriting a parsed message. Standalone body generation to a byte sink
 also applies a recognized charset. Charset selection accepts registered aliases
 and matches names case-insensitively.
 
+* FIXED: HTTP client exchanges and Server-Sent Events setup now skip interim
+responses. HTTP exchanges recognize `101 Switching Protocols` as the handoff
+to the upgraded protocol.
+
+* FIXED: HTTP writers omit framing headers on `1xx` and `204` responses and
+preserve an explicitly supplied representation length on `304` responses.
+Readers accept that length on bodyless `304` responses and consume the
+terminating chunk on chunked `205` responses.
+
+* FIXED: The `http_static_files` library ignores `Range` on `HEAD` requests
+and serves the full representation when `If-Range` supplies a weak validator,
+including the generated `Last-Modified` timestamp.
+
 * FIXED: The `http_sse` library to accept lone carriage returns as line
 endings and normalize outbound event data and comments to line feeds. When
 receiving malformed UTF-8, the library closes the handle and raises a syntax
@@ -189,6 +217,9 @@ workers no longer leave unused notifications in its queue.
 
 * FIXED: The default WebSocket client and server service objects to expose
 their documented session-opening and serving predicates.
+
+* FIXED: WebSocket frame reads and rolling socket listener shutdown to
+complete deterministically on XVM.
 
 * FIXED: The `http_core` library to interpret `application/n-triples`,
 `application/n-quads`, `application/trig`, and `application/rdf+xml` message
@@ -214,6 +245,13 @@ without requiring the `diagrams.css` file.
 * UPDATED: The `lgt2svg.sh` and `lgt2svg.ps1` to also convert PlantUML `.puml`
 files using PlantUML 1.2026.3 or later. SVG is interactive by default, and the
 `-f` option selects other formats supported by PlantUML.
+
+Examples
+--------
+
+* FIXED: The `http_rest_open_meteo` example test compares coordinates
+numerically so it accepts equivalent decimal spellings on XVM and other
+backends.
 
 
 3.104.0 - December 9, 2026

@@ -20395,10 +20395,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ------------
 
    * :ref:`dictionaryp <dictionaryp/0::lookup/2>`
+   * :ref:`http_router_template_cache <http_router_template_cache/0::lookup/2>`
 
 .. only:: latex
 
-   * ``lookup/2`` - :ref:`dictionaryp <dictionaryp/0::lookup/2>`
+   * ``lookup/2`` - :ref:`dictionaryp <dictionaryp/0::lookup/2>`, :ref:`http_router_template_cache <http_router_template_cache/0::lookup/2>`
 
 .. only:: not latex
 
@@ -26149,6 +26150,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``parse_chunk_size_line/2``
+   ---------------------------
+
+   * :ref:`http_core(Representation) <http_core/1::parse_chunk_size_line/2>`
+
+.. only:: latex
+
+   * ``parse_chunk_size_line/2`` - :ref:`http_core(Representation) <http_core/1::parse_chunk_size_line/2>`
+
+.. only:: not latex
+
    ``parse_cookie/2``
    ------------------
 
@@ -31088,6 +31100,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``relevance/3`` - :ref:`ranking_dataset_protocol <ranking_dataset_protocol/0::relevance/3>`
+
+.. only:: not latex
+
+   ``remember/2``
+   --------------
+
+   * :ref:`http_router_template_cache <http_router_template_cache/0::remember/2>`
+
+.. only:: latex
+
+   * ``remember/2`` - :ref:`http_router_template_cache <http_router_template_cache/0::remember/2>`
 
 .. only:: not latex
 

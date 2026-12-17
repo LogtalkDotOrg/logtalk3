@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Unit tests for the "http_socket_transport" library.'
 	]).
 
@@ -434,6 +434,26 @@
 		body(Response2, content('text/plain', text(beta))),
 		client_connection_state('127.0.0.1', Port, closed).
 
+	test(http_socket_transport_pool_reclaims_first_finished_worker, deterministic(Ready == true)) :-
+		Control = first_finished_listener_control,
+		Request = request(get, origin('/worker-slot'), http(1, 1), [host-host('example.com')], empty, []),
+		http_socket_transport::open_listener('127.0.0.1', Port, Listener, []),
+		ServerGoal = http_socket_transport::serve_until_shutdown(Listener, echo_http_socket_transport_handler, Control, [workers(pool(2))]),
+		threaded_once(ServerGoal, ServeTag),
+		http_socket_transport::open_connection('127.0.0.1', Port, First, []),
+		http_socket_transport::exchange(First, Request, _),
+		http_socket_transport::open_connection('127.0.0.1', Port, Second, []),
+		http_socket_transport::exchange(Second, Request, _),
+		ClientGoal = client_exchange_response('127.0.0.1', Port, Request, Response),
+		threaded_once(ClientGoal, ClientTag),
+		http_socket_transport::close_connection(Second),
+		poll_client_exchange(ClientGoal, ClientTag, 200, Ready),
+		http_socket_transport::close_connection(First),
+		threaded_exit(ClientGoal, ClientTag),
+		http_socket_transport::request_shutdown(Control),
+		threaded_exit(ServerGoal, ServeTag),
+		status(Response, status(200, 'OK')).
+
 	test(http_socket_transport_serve_until_shutdown_4_05, deterministic) :-
 		Control = serial_connection_error_control,
 		ErrorRequest = request(get, origin('/error'), http(1, 1), [host-host('example.com')], empty, []),
@@ -565,6 +585,16 @@
 		websocket_client_exchange(Host, Port, Path, Protocols, Key, Connection, Response),
 		threaded_notify(websocket_client_ready(Control, Connection, Response)),
 		threaded_wait(websocket_client_release(Control)).
+
+	poll_client_exchange(Goal, Tag, Retries, Ready) :-
+		(	threaded_peek(Goal, Tag) ->
+			Ready = true
+		;	Retries =:= 0 ->
+			Ready = false
+		;	os::sleep(0.01),
+			Remaining is Retries - 1,
+			poll_client_exchange(Goal, Tag, Remaining, Ready)
+		).
 
 	:- endif.
 

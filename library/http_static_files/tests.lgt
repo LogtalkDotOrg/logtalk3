@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-09-08,
+		date is 2026-12-17,
 		comment is 'Unit tests for the "http_static_files" library.'
 	]).
 
@@ -220,7 +220,7 @@
 		status(Response, status(200, 'OK')),
 		body(Response, content('text/plain', file(File, 0, 5))).
 
-	test(http_static_files_serve_4_16, deterministic) :-
+	test(http_static_files_if_range_rejects_matching_weak_date, deterministic) :-
 		ensure_docroot(Root),
 		os::path_concat(Root, 'hello.txt', File),
 		write_file_atom(File, 'hello'),
@@ -230,9 +230,30 @@
 		memberchk(last_modified-LastModified, Headers0),
 		request(get, origin('/hello.txt'), http(1, 1), [range-'bytes=1-3', if_range-LastModified], empty, [], Request),
 		http_static_files::serve('hello.txt', Request, Root, Response),
-		status(Response, status(206, 'Partial Content')),
-		header(Response, content_range, 'bytes 1-3/5'),
-		body(Response, content('text/plain', file(File, 1, 3))).
+		status(Response, status(200, 'OK')),
+		\+ header(Response, content_range, _),
+		body(Response, content('text/plain', file(File, 0, 5))).
+
+	test(http_static_files_ignores_range_on_head, deterministic) :-
+		ensure_docroot(Root),
+		os::path_concat(Root, 'hello.txt', File),
+		write_file_atom(File, 'hello'),
+		request(head, origin('/hello.txt'), http(1, 1), [range-'bytes=1-3'], empty, [], Request),
+		http_static_files::serve('hello.txt', Request, Root, Response),
+		status(Response, status(200, 'OK')),
+		\+ header(Response, content_range, _),
+		body(Response, content('text/plain', file(File, 0, 5))).
+
+	test(http_static_files_if_range_rejects_later_date, deterministic) :-
+		ensure_docroot(Root),
+		os::path_concat(Root, 'hello.txt', File),
+		write_file_atom(File, 'hello'),
+		format_date_time(date_time(2100, 1, 1, 0, 0, 0), 0, http_date, LaterDate),
+		request(get, origin('/hello.txt'), http(1, 1), [range-'bytes=1-3', if_range-LaterDate], empty, [], Request),
+		http_static_files::serve('hello.txt', Request, Root, Response),
+		status(Response, status(200, 'OK')),
+		\+ header(Response, content_range, _),
+		body(Response, content('text/plain', file(File, 0, 5))).
 
 	test(http_static_files_serve_4_17, deterministic) :-
 		ensure_docroot(Root),

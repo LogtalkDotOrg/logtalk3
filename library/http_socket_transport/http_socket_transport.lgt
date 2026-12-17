@@ -24,9 +24,9 @@
 	imports([options, http_message_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Sockets-backed HTTP transport predicates built on top of the ``sockets``, ``http_client_core``, and ``http_server_core`` libraries.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -61,7 +61,7 @@
 	:- dynamic(connection_pool_in_use_/2).
 	:- mode(connection_pool_in_use_(?positive_integer, ?compound), zero_or_more).
 	:- info(connection_pool_in_use_/2, [
-		comment is 'Checked-out client connections indexed by pool identifier.',
+		comment is 'Checked-out client connections and reserved opening slots indexed by pool identifier.',
 		argnames is ['PoolId', 'Connection']
 	]).
 
@@ -109,6 +109,7 @@
 		allocate_connection_pool_id/1,
 		register_connection_pool/7,
 		acquire_pool_connection/2,
+		finish_pool_open/2,
 		release_pool_connection/3,
 		discard_pool_connection/2,
 		close_connection_pool_state/2,
@@ -143,7 +144,6 @@
 		:- meta_predicate(spawn_connection_worker(*, *, *, *)).
 		:- meta_predicate(spawn_notifying_connection_worker(*, *, *, *, *)).
 		:- meta_predicate(collect_finished_connection_worker(*, 0, *, *)).
-		:- meta_predicate(collect_finished_worker(*, 0, *, *, *, *)).
 		:- meta_predicate(wait_for_workers(*, *)).
 	:- endif.
 
@@ -479,12 +479,22 @@
 
 	acquire_managed_connection(Pool, PoolId, Connection) :-
 		acquire_pool_connection(PoolId, Outcome),
-		acquire_pool_connectionoutcome(Outcome, Pool, Connection).
+		acquire_pool_connectionoutcome(Outcome, PoolId, Pool, Connection).
 
-	acquire_pool_connectionoutcome(connection(Connection), _Pool, Connection).
-	acquire_pool_connectionoutcome(exhausted, _Pool, _Connection) :-
+	acquire_pool_connectionoutcome(connection(Connection), _PoolId, _Pool, Connection).
+	acquire_pool_connectionoutcome(open(Host, Port, Options), PoolId, _Pool, Connection) :-
+		(	catch(
+				open_connection(Host, Port, Connection, Options),
+				Error,
+				(finish_pool_open(PoolId, _), throw(Error))
+			) ->
+			finish_pool_open(PoolId, Connection)
+		;	finish_pool_open(PoolId, _),
+			fail
+		).
+	acquire_pool_connectionoutcome(exhausted, _PoolId, _Pool, _Connection) :-
 		resource_error(http_socket_transport_connection_pool).
-	acquire_pool_connectionoutcome(missing, Pool, _Connection) :-
+	acquire_pool_connectionoutcome(missing, _PoolId, Pool, _Connection) :-
 		existence_error(http_socket_transport_connection_pool, Pool).
 
 	recycle_managed_connection(PoolId, Connection, Request, Response) :-
@@ -874,18 +884,24 @@
 		retract(connection_pool_available_(PoolId, Connection)),
 		!,
 		assertz(connection_pool_in_use_(PoolId, Connection)).
-	acquire_pool_connection(PoolId, connection(Connection)) :-
+	acquire_pool_connection(PoolId, open(Host, Port, ConnectionOptions)) :-
 		connection_pool_config_(PoolId, Host, Port, _MinSize, MaxSize, ConnectionOptions),
-		connection_pool_connection_counts_(PoolId, Available, InUse),
-		Total is Available + InUse,
-		Total < MaxSize,
+		findall(1, connection_pool_in_use_(PoolId, _), OccupiedSlots),
+		length(OccupiedSlots, Occupied),
+		Occupied < MaxSize,
 		!,
-		open_connection(Host, Port, Connection, ConnectionOptions),
-		assertz(connection_pool_in_use_(PoolId, Connection)).
+		assertz(connection_pool_in_use_(PoolId, opening(pending))).
 	acquire_pool_connection(PoolId, exhausted) :-
 		connection_pool_config_(PoolId, _Host, _Port, _MinSize, _MaxSize, _ConnectionOptions),
 		!.
 	acquire_pool_connection(_PoolId, missing).
+
+	finish_pool_open(PoolId, Connection) :-
+		retract(connection_pool_in_use_(PoolId, opening(pending))),
+		(	nonvar(Connection) ->
+			assertz(connection_pool_in_use_(PoolId, Connection))
+		;	true
+		).
 
 	release_pool_connection(PoolId, Connection, reused) :-
 		retract(connection_pool_in_use_(PoolId, Connection)),
@@ -918,9 +934,13 @@
 	connection_pool_id_outcome(_PoolId, missing).
 
 	connection_pool_connection_counts_(PoolId, Available, InUse) :-
-		findall(Connection, connection_pool_available_(PoolId, Connection), AvailableConnections),
+		findall(1, connection_pool_available_(PoolId, _), AvailableConnections),
 		length(AvailableConnections, Available),
-		findall(Connection, connection_pool_in_use_(PoolId, Connection), InUseConnections),
+		findall(
+			1,
+			(connection_pool_in_use_(PoolId, Connection), Connection \== opening(pending)),
+			InUseConnections
+		),
 		length(InUseConnections, InUse).
 
 	:- if(current_logtalk_flag(threads, supported)).
@@ -987,23 +1007,25 @@
 		).
 
 	serve_until_shutdown_pool(Listener, Handler, Control, RunId, Size) :-
-		check_finished_workers(Control, RunId),
+		serve_until_shutdown_pool(Listener, Handler, Control, RunId, Size, 0).
+
+	serve_until_shutdown_pool(Listener, Handler, Control, RunId, Size, Count) :-
 		(	shutdown_requested(Control, RunId) ->
 			wait_for_active_workers(Control, RunId)
-		;	active_worker_count(Control, RunId, Count),
-			(	Count < Size ->
-				(	try_server_accept(Listener, Control, RunId, Input, Output) ->
-					(	shutdown_requested(Control, RunId) ->
-						catch(socket::close(Input, Output), _, true),
-						wait_for_active_workers(Control, RunId)
-					;	spawn_open_connection_worker(Control, RunId, Input, Output, Handler),
-						serve_until_shutdown_pool(Listener, Handler, Control, RunId, Size)
-					)
-				;	wait_for_active_workers(Control, RunId)
+		;	Count < Size ->
+			(	try_server_accept(Listener, Control, RunId, Input, Output) ->
+				(	shutdown_requested(Control, RunId) ->
+					catch(socket::close(Input, Output), _, true),
+					wait_for_active_workers(Control, RunId)
+				;	spawn_open_connection_worker(Control, RunId, Input, Output, Handler),
+					NextCount is Count + 1,
+					serve_until_shutdown_pool(Listener, Handler, Control, RunId, Size, NextCount)
 				)
-			;	wait_for_one_active_worker(Control, RunId),
-				serve_until_shutdown_pool(Listener, Handler, Control, RunId, Size)
+			;	wait_for_active_workers(Control, RunId)
 			)
+		;	wait_for_one_active_worker(Control, RunId),
+			NextCount is Count - 1,
+			serve_until_shutdown_pool(Listener, Handler, Control, RunId, Size, NextCount)
 		).
 
 	try_server_accept(Listener, Control, RunId, Input, Output) :-
@@ -1025,10 +1047,11 @@
 		throw(Error).
 
 	spawn_open_connection_worker(Control, RunId, Input, Output, Handler) :-
+		allocate_shutdown_run_id(WorkerId),
 		Goal = setup_call_cleanup(
 			true,
 			catch(serve_accepted_connection(Input, Output, Handler), _, true),
-			threaded_notify(listener_worker_finished(Control, RunId))
+			threaded_notify(listener_worker_finished(Control, RunId, WorkerId))
 		),
 		catch(
 			threaded_once(Goal, Tag),
@@ -1038,7 +1061,7 @@
 				throw(Error)
 			)
 		),
-		register_active_worker(Control, RunId, worker(Tag, Goal)).
+		register_active_worker(Control, RunId, worker(WorkerId, Tag, Goal)).
 
 	register_active_worker(Control, RunId, Worker) :-
 		assertz(listener_active_worker_(Control, RunId, Worker)).
@@ -1048,10 +1071,6 @@
 
 	current_active_workers(Control, RunId, Workers) :-
 		findall(Worker, listener_active_worker_(Control, RunId, Worker), Workers).
-
-	active_worker_count(Control, RunId, Count) :-
-		current_active_workers(Control, RunId, Workers),
-		length(Workers, Count).
 
 	check_finished_workers(Control, RunId) :-
 		collect_finished_workers(Control, RunId, no_error, Error),
@@ -1069,8 +1088,10 @@
 		).
 
 	wait_for_one_active_worker(Control, RunId) :-
-		current_active_workers(Control, RunId, Workers),
-		wait_for_one_worker(Workers, Control, RunId, no_error, Error),
+		threaded_wait(listener_worker_finished(Control, RunId, WorkerId)),
+		listener_active_worker_(Control, RunId, worker(WorkerId, Tag, Goal)),
+		!,
+		finish_active_worker(worker(WorkerId, Tag, Goal), Control, RunId, no_error, Error),
 		(	Error == no_error ->
 			true
 		;	throw(Error)
@@ -1081,14 +1102,14 @@
 		wait_for_worker(Worker, Control, RunId, Error0, Error1),
 		wait_for_workers(Workers, Control, RunId, Error1, Error).
 
-	wait_for_one_worker([], _Control, _RunId, Error, Error).
-	wait_for_one_worker([Worker| _Workers], Control, RunId, Error0, Error) :-
-		wait_for_worker(Worker, Control, RunId, Error0, Error).
+	wait_for_worker(Worker, Control, RunId, Error0, Error) :-
+		Worker = worker(WorkerId, _, _),
+		threaded_wait(listener_worker_finished(Control, RunId, WorkerId)),
+		finish_active_worker(Worker, Control, RunId, Error0, Error).
 
-	:- meta_predicate(wait_for_worker(::, *, *, *, *)).
-
-	wait_for_worker(worker(Tag, Goal), Control, RunId, Error0, Error) :-
-		unregister_active_worker(Control, RunId, worker(Tag, Goal)),
+	finish_active_worker(Worker, Control, RunId, Error0, Error) :-
+		Worker = worker(_, Tag, Goal),
+		unregister_active_worker(Control, RunId, Worker),
 		catch(threaded_exit(Goal, Tag), WorkerError, true),
 		remember_worker_error(Error0, WorkerError, Error).
 
@@ -1097,17 +1118,13 @@
 		collect_finished_workers(Workers, Control, RunId, Error0, Error).
 
 	collect_finished_workers([], _Control, _RunId, Error, Error).
-	collect_finished_workers([worker(Tag, Goal)| Workers], Control, RunId, Error0, Error) :-
-		collect_finished_worker(Tag, Goal, Control, RunId, Error0, Error1),
-		collect_finished_workers(Workers, Control, RunId, Error1, Error).
-
-	collect_finished_worker(Tag, Goal, Control, RunId, Error0, Error) :-
+	collect_finished_workers([Worker| Workers], Control, RunId, Error0, Error) :-
+		Worker = worker(_, Tag, Goal),
 		(	catch(threaded_peek(Goal, Tag), _, fail) ->
-			unregister_active_worker(Control, RunId, worker(Tag, Goal)),
-			catch(threaded_exit(Goal, Tag), WorkerError, true),
-			remember_worker_error(Error0, WorkerError, Error)
-		;	Error = Error0
-		).
+			wait_for_worker(Worker, Control, RunId, Error0, Error1)
+		;	Error1 = Error0
+		),
+		collect_finished_workers(Workers, Control, RunId, Error1, Error).
 
 	normalize_reversed_list(Reversed, List) :-
 		(	var(Reversed) ->
@@ -1171,9 +1188,9 @@
 	extends(http_socket_transport(atom))).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-17,
 		comment is 'Sockets-backed HTTP transport using atoms for decoded body text.'
 	]).
 
