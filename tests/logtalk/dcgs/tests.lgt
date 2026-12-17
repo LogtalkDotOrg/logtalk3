@@ -26,8 +26,8 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:0:1,
-		date is 2020-06-03,
+		version is 0:1:0,
+		date is 2026-12-17,
 		author is 'Paulo Moura',
 		comment is 'Test cases for the Logtalk DCG translator.'
 	]).
@@ -73,6 +73,14 @@
 		expand_term((p --> fail, c), _).
 	test(dcgs_conjunction_04, true) :-
 		expand_term((p(X) --> call(X), c), _).
+	test(dcgs_conjunction_05, variant(Clause, (p(S0, S) :- guard, S0 = [a| S1], q(S1, S)))) :-
+		expand_term((p --> {guard}, [a], q), Clause).
+	test(dcgs_conjunction_06, variant(Clause, (p(S0, S) :- q(S0, S1), r(S1, S)))) :-
+		expand_term((p --> q, [], {}, r), Clause).
+	test(dcgs_conjunction_07, variant(Clause, (p(G, S0, S) :- call(G), q(S0, S)))) :-
+		expand_term((p(Goal) --> {Goal}, q), Clause).
+	test(dcgs_conjunction_08, variant(Clause, (p(G, S0, S) :- phrase(G, S0, S1), q(S1, S)))) :-
+		expand_term((p(NonTerminal) --> NonTerminal, q), Clause).
 
 	% disjunction tests
 
@@ -119,6 +127,12 @@
 		expand_term((p(a), [X] --> !, [X, a], q), _).
 	test(dcgs_cut_06, true) :-
 		expand_term((p --> a, ! ; b), _).
+	test(dcgs_cut_07, variant(Clause, (p(S0, S) :- !, S0 = S))) :-
+		expand_term((p --> !, []), Clause).
+	test(dcgs_cut_08, false) :-
+		phrase(cut_remainder(_), [a], []).
+	test(dcgs_cut_09, true(Which == first)) :-
+		phrase(cut_remainder(Which), [a], [a]).
 
 	% {}/1 tests
 
@@ -184,5 +198,10 @@
 		expand_term(([t], p --> b), _).
 	test(dcgs_push_back_list_12, error(_)) :-
 		expand_term(([t1], p, [t2] --> b), _).
+
+	% the cut must commit before the final unification checks the remainder
+
+	cut_remainder(first) --> !, [].
+	cut_remainder(second) --> [a].
 
 :- end_object.

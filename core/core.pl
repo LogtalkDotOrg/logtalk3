@@ -26631,6 +26631,25 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
+% '$lgt_dcg_non_consuming_construct'(@dcgbody, @goal, -goal)
+%
+% translates a grammar construct that consumes no input so that Next can use
+% the same input position. This avoids generating a chain of unifications
+% through an intermediate variable. For example, !, [] translates to !, S0 = S,
+% instead of !, S0 = S1, S1 = S, keeping the remainder check after the cut
+
+'$lgt_dcg_non_consuming_construct'([], Next, Next).
+'$lgt_dcg_non_consuming_construct'('{}', Next, Next).
+'$lgt_dcg_non_consuming_construct'(!, Next, (!, Next)).
+'$lgt_dcg_non_consuming_construct'({Goal}, Next, (CompiledGoal, Next)) :-
+	(	var(Goal) ->
+		CompiledGoal = call(Goal)
+	;	'$lgt_check'(callable, Goal),
+		CompiledGoal = Goal
+	).
+
+
+
 % '$lgt_dcg_body'(@dcgbody, @var, @var, -body, @compilation_context)
 %
 % translates a grammar rule body into a Prolog clause body
@@ -26761,24 +26780,19 @@ create_logtalk_flag(Flag, Value, Options) :-
 	'$lgt_dcg_body'(GRIf, S0, S1, If, Ctx),
 	'$lgt_dcg_body'(GRThen, S1, S, Then, Ctx).
 
-'$lgt_dcg_body'((GRFirst, GRSecond), S0, S, (First, Second), Ctx) :-
+'$lgt_dcg_body'((GRFirst, GRSecond), S0, S, Body, Ctx) :-
 	!,
-	'$lgt_dcg_body'(GRFirst, S0, S1, First, Ctx),
+	(	nonvar(GRFirst),
+		'$lgt_dcg_non_consuming_construct'(GRFirst, Second, Body) ->
+		S1 = S0
+	;	Body = (First, Second),
+		'$lgt_dcg_body'(GRFirst, S0, S1, First, Ctx)
+	),
 	'$lgt_dcg_body'(GRSecond, S1, S, Second, Ctx).
 
-'$lgt_dcg_body'(!, S0, S, (!, (S0 = S)), _) :-
+'$lgt_dcg_body'(GRBody, S0, S, Goal, _) :-
+	'$lgt_dcg_non_consuming_construct'(GRBody, (S0 = S), Goal),
 	!.
-
-'$lgt_dcg_body'('{}', S0, S, (S0 = S), _) :-
-	!.
-
-'$lgt_dcg_body'({Goal}, S0, S, (call(Goal), (S0 = S)), _) :-
-	var(Goal),
-	!.
-
-'$lgt_dcg_body'({Goal}, S0, S, (Goal, (S0 = S)), _) :-
-	!,
-	'$lgt_check'(callable, Goal).
 
 '$lgt_dcg_body'(\+ GRBody, _, _, _, Ctx) :-
 	nonvar(GRBody),
@@ -26818,9 +26832,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 	% translate to the internal '$lgt_callN'/2 predicate instead of the call/N control
 	% construct to avoid lint warnings about redundant uses of the control construct
 	Goal = '$lgt_callN'(Closure, FullArgs).
-
-'$lgt_dcg_body'([], S0, S, (S0 = S), _) :-
-	!.
 
 '$lgt_dcg_body'([T| Ts], S0, S, Goal, _) :-
 	!,
