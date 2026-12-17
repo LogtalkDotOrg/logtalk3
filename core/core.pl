@@ -1416,7 +1416,7 @@ create_object(Obj, Relations, Directives, Clauses) :-
 	'$lgt_assert_dynamic_entity'(object),
 	'$lgt_restore_global_operator_table',
 	'$lgt_clean_pp_cc_clauses',
-	'$lgt_clean_pp_object_clauses',
+	'$lgt_clean_pp_entity_clauses'(object),
 	'$lgt_clean_pp_runtime_clauses'.
 
 
@@ -1479,7 +1479,7 @@ create_category(Ctg, Relations, Directives, Clauses) :-
 	'$lgt_assert_dynamic_entity'(category),
 	'$lgt_restore_global_operator_table',
 	'$lgt_clean_pp_cc_clauses',
-	'$lgt_clean_pp_category_clauses',
+	'$lgt_clean_pp_entity_clauses'(category),
 	'$lgt_clean_pp_runtime_clauses',
 	% complementing categories can invalidate dynamic binding cache entries
 	(	'$lgt_member'(Relation, Relations),
@@ -1538,7 +1538,7 @@ create_protocol(Ptc, Relations, Directives) :-
 	'$lgt_assert_dynamic_entity'(protocol),
 	'$lgt_restore_global_operator_table',
 	'$lgt_clean_pp_cc_clauses',
-	'$lgt_clean_pp_protocol_clauses',
+	'$lgt_clean_pp_entity_clauses'(protocol),
 	'$lgt_clean_pp_runtime_clauses'.
 
 
@@ -8929,7 +8929,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 	retractall('$lgt_pp_file_entity_initialization_'(_, _, _, _)),
 	retractall('$lgt_pp_file_encoding_'(_, _, _, _)),
 	retractall('$lgt_pp_file_bom_'(_, _)),
-	retractall('$lgt_pp_file_compiler_flag_'(_, _)),
 	retractall('$lgt_pp_term_source_data_'(_, _, _, _, _)),
 	% a Logtalk source file may contain only plain Prolog terms
 	% instead of plain Prolog terms intermixed between entities
@@ -8967,16 +8966,23 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_clean_pp_entity_clauses' :-
 	'$lgt_clean_pp_object_clauses',
 	'$lgt_clean_pp_protocol_clauses',
-	'$lgt_clean_pp_category_clauses'.
+	'$lgt_clean_pp_category_clauses',
+	'$lgt_clean_pp_common_object_category_clauses',
+	'$lgt_clean_pp_common_entity_clauses'.
 
 '$lgt_clean_pp_entity_clauses'(object) :-
-	'$lgt_clean_pp_object_clauses'.
+	'$lgt_clean_pp_object_clauses',
+	'$lgt_clean_pp_common_object_category_clauses',
+	'$lgt_clean_pp_common_entity_clauses'.
 
 '$lgt_clean_pp_entity_clauses'(protocol) :-
-	'$lgt_clean_pp_protocol_clauses'.
+	'$lgt_clean_pp_protocol_clauses',
+	'$lgt_clean_pp_common_entity_clauses'.
 
 '$lgt_clean_pp_entity_clauses'(category) :-
-	'$lgt_clean_pp_category_clauses'.
+	'$lgt_clean_pp_category_clauses',
+	'$lgt_clean_pp_common_object_category_clauses',
+	'$lgt_clean_pp_common_entity_clauses'.
 
 '$lgt_clean_pp_object_clauses' :-
 	retractall('$lgt_pp_object_'(_, _, _, _, _, _, _, _, _, _, _)),
@@ -8987,22 +8993,17 @@ create_logtalk_flag(Flag, Value, Options) :-
 	retractall('$lgt_pp_extended_object_'(_, _, _, _, _, _, _, _, _, _, _)),
 	retractall('$lgt_pp_instantiated_class_'(_, _, _, _, _, _, _, _, _, _, _)),
 	retractall('$lgt_pp_specialized_class_'(_, _, _, _, _, _, _, _, _, _, _)),
-	retractall('$lgt_pp_threaded_'),
-	'$lgt_clean_pp_common_object_category_clauses',
-	'$lgt_clean_pp_common_entity_clauses'.
+	retractall('$lgt_pp_threaded_').
 
 '$lgt_clean_pp_protocol_clauses' :-
 	retractall('$lgt_pp_protocol_'(_, _, _, _, _)),
-	retractall('$lgt_pp_extended_protocol_'(_, _, _, _, _)),
-	'$lgt_clean_pp_common_entity_clauses'.
+	retractall('$lgt_pp_extended_protocol_'(_, _, _, _, _)).
 
 '$lgt_clean_pp_category_clauses' :-
 	retractall('$lgt_pp_category_'(_, _, _, _, _, _)),
 	retractall('$lgt_pp_final_category_initialization_'(_, _)),
 	retractall('$lgt_pp_complemented_object_'(_, _, _, _, _)),
-	retractall('$lgt_pp_extended_category_'(_, _, _, _, _, _)),
-	'$lgt_clean_pp_common_object_category_clauses',
-	'$lgt_clean_pp_common_entity_clauses'.
+	retractall('$lgt_pp_extended_category_'(_, _, _, _, _, _)).
 
 '$lgt_clean_pp_common_object_category_clauses' :-
 	retractall('$lgt_pp_implemented_protocol_'(_, _, _, _, _)),

@@ -41,6 +41,11 @@ the input position after `!`, `{Goal}`, `{}`, or `[]`, which consume no input.
 This avoids generating chains such as `S0 = S1, S1 = S` after the cut in
 `!, []` and `S0 = S1, S1 = [T| S]` after the call to `Goal` in `{Goal}, [T]`.
 
+* IMPROVED: Reduced the cost of cleaning up compilation artifacts. A full
+entity cleanup now clears shared compiler tables only once. File cleanup
+also avoids clearing file-specific flags twice. In a run of all distribution
+tests, elapsed time improved by ~13% when using the SWI-Prolog backend.
+
 Library
 -------
 
