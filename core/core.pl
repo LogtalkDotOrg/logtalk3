@@ -20461,12 +20461,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 % '$lgt_remove_redundant_calls'(+callable, -callable)
 %
-% removes redundant calls to true/0 from a compiled clause body (we must
-% be careful with control constructs that are opaque to cuts such as call/1
-% and once/1) and folds pairs of consecutive variable unifications
-% (Var1 = Var2, Var2 = Var3) that are usually generated as a by-product of
-% the compilation of grammar rules; only standard or de facto standard control
-% constructs and meta-predicates are traversed
+% removes redundant calls to true/0 from a compiled clause body, preserving
+% the scope of cuts in control constructs such as call/1 and once/1.
+% only standard or de facto standard control constructs and meta-predicates are traversed
 
 '$lgt_remove_redundant_calls'(Goal, Goal) :-
 	var(Goal),
@@ -20572,15 +20569,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 	var(Goal2),
 	!,
 	'$lgt_remove_redundant_calls'(Goal1, SGoal1).
-
-'$lgt_remove_redundant_calls'((Var1 = Var2a, Var2b = Var3, Goal), SGoal) :-
-	Var2a == Var2b,
-	'$lgt_remove_redundant_calls'((Var1 = Var3, Goal), SGoal),
-	!.
-
-'$lgt_remove_redundant_calls'((Var1 = Var2a, Var2b = Var3), (Var1 = Var3)) :-
-	Var2a == Var2b,
-	!.
 
 '$lgt_remove_redundant_calls'((Var1 = Var2, Goal), (Var1 = Var2, SGoal)) :-
 	!,
