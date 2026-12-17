@@ -38,7 +38,12 @@
 		]),
 		logtalk_load(lgtunit(loader)),
 		logtalk_load(tests, [hook(lgtunit)]),
-		tests::run
+		(	current_logtalk_flag(unicode, full) ->
+			logtalk_load(tests_unicode, [hook(lgtunit)]),
+			TestSets = [tests, tests_unicode]
+		;	TestSets = [tests]
+		),
+		lgtunit::run_test_sets(TestSets)
 	)).
 
 :- else.

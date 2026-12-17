@@ -67,11 +67,9 @@
 			^^file_path('test_files/unicode_null_bom.jsonld', Path).
 
 		generate_utf8_file(Path, Document) :-
-			setup_call_cleanup(
-				open(Path, write, Stream, [encoding('UTF-8'), encoding_signature(true)]),
-				json_ld(codes)::generate(stream(Stream), Document),
-				close(Stream)
-			).
+			open(Path, write, Stream, [encoding('UTF-8'), encoding_signature(true)]),
+			json_ld(codes)::generate(stream(Stream), Document),
+			close(Stream).
 
 	:- else.
 
