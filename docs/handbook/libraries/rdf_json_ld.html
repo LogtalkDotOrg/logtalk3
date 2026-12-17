@@ -534,6 +534,18 @@ link in a web browser.</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(rdf_json_ld(tester)).
 </pre></div>
 </div>
+<p>To run the bundled W3C <code class="docutils literal notranslate"><span class="pre">toRdf</span></code> and <code class="docutils literal notranslate"><span class="pre">fromRdf</span></code> suites, load the
+separate <code class="docutils literal notranslate"><span class="pre">tester_w3c.lgt</span></code> driver on a backend with full Unicode
+support:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(rdf_json_ld(tester_w3c)).
+</pre></div>
+</div>
+<p>The driver shares the manifests, fixture loader, and JSON comparison
+code in the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> library. It resolves fixture IRIs locally and
+skips cases that require JSON-LD 1.0 mode. The <code class="docutils literal notranslate"><span class="pre">toRdf</span></code> evaluation
+cases compare RDF datasets by isomorphism. The
+<code class="docutils literal notranslate"><span class="pre">rdf_json_ld_w3c::run/2</span></code> predicate returns individual results for
+<code class="docutils literal notranslate"><span class="pre">toRdf</span></code> or <code class="docutils literal notranslate"><span class="pre">fromRdf</span></code>.</p>
 </section>
 <section id="usage">
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>

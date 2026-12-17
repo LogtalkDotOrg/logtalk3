@@ -56,6 +56,21 @@ To test this library, load its ``tester.lgt`` file:
 
    | ?- logtalk_load(rdf_json_ld(tester)).
 
+To run the bundled W3C ``toRdf`` and ``fromRdf`` suites, load the
+separate ``tester_w3c.lgt`` driver on a backend with full Unicode
+support:
+
+::
+
+   | ?- logtalk_load(rdf_json_ld(tester_w3c)).
+
+The driver shares the manifests, fixture loader, and JSON comparison
+code in the ``json_ld`` library. It resolves fixture IRIs locally and
+skips cases that require JSON-LD 1.0 mode. The ``toRdf`` evaluation
+cases compare RDF datasets by isomorphism. The
+``rdf_json_ld_w3c::run/2`` predicate returns individual results for
+``toRdf`` or ``fromRdf``.
+
 Usage
 -----
 

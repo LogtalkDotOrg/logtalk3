@@ -24,9 +24,9 @@
 	imports(options)).
 
 	:- info([
-		version is 2:1:1,
+		version is 2:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
+		date is 2026-12-17,
 		comment is 'JSON-LD 1.1 parser, generator, and processor. Builds on top of the ``json`` library for JSON parsing and generation.',
 		parameters is [
 			'ObjectRepresentation' - 'Object representation to be used when decoding JSON objects. Possible values are ``curly`` (default) and ``list``.',
@@ -177,10 +177,10 @@
 		prepare_document(Document, Input, ProcessingOptions, Base, Options),
 		prepare_context(Context, Base, ContextInput, ContextBase, ProcessingOptions),
 		json_ld_expansion::expand_document(Input, Base, Expanded, ProcessingOptions),
-		compact_expanded(Expanded, ContextInput, ContextBase, Base, Result, ProcessingOptions),
+		compact_expanded(Expanded, ContextInput, ContextBase, Base, Result, _, ProcessingOptions),
 		from_canonical_form(Result, Compacted).
 
-	compact_expanded(Expanded, ContextInput, ContextBase, Base, Result, Options) :-
+	compact_expanded(Expanded, ContextInput, ContextBase, Base, Result, CompactionContext, Options) :-
 		context_value(ContextInput, ContextValue),
 		json_ld_contexts::initial_context(Base, Initial),
 		json_ld_contexts::process_context(Initial, ContextValue, ContextBase, [], false, true, false, Active, Options),
@@ -188,7 +188,7 @@
 			ContextOutput = none
 		;	ContextOutput = ContextValue
 		),
-		json_ld_compaction::compact_document(Expanded, Active, ContextOutput, Result, Options).
+		json_ld_compaction::compact_document(Expanded, Active, ContextOutput, Result, CompactionContext, Options).
 
 	context_value(Context, Value) :-
 		(	is_object(Context),
@@ -217,18 +217,14 @@
 		(	Context == @null ->
 			from_canonical_form(Nodes, Flattened)
 		;	prepare_context(Context, Base, ContextInput, ContextBase, ProcessingOptions),
-			compact_expanded(Nodes, ContextInput, ContextBase, Base, Result0, ProcessingOptions),
-			ensure_graph(Result0, ContextInput, ContextBase, Base, Result, ProcessingOptions),
+			compact_expanded(Nodes, ContextInput, ContextBase, Base, Result0, CompactionContext, ProcessingOptions),
+			ensure_graph(Result0, CompactionContext, Result, ProcessingOptions),
 			from_canonical_form(Result, Flattened)
 		).
 
 	% flattened output is always an object with a graph entry
 
-	ensure_graph(Result0, ContextInput, ContextBase, Base, Result, Options) :-
-		context_value(ContextInput, ContextValue),
-		json_ld_contexts::initial_context(Base, Initial),
-		json_ld_contexts::process_context(Initial, ContextValue, ContextBase, [], false, true, false, Active, Options),
-		json_ld_compaction::make_compaction_context(Active, CompactionContext),
+	ensure_graph(Result0, CompactionContext, Result, Options) :-
 		json_ld_compaction::compact_iri(CompactionContext, '@graph', none, true, false, Alias, Options),
 		(	is_object(Result0),
 			Result0 = json_object(Pairs),
@@ -241,7 +237,12 @@
 		;	Result0 = json_object(Pairs0),
 			lookup_pair_value('@context', Pairs0, ContextEntry) ->
 			delete_pair('@context', Pairs0, Pairs1),
-			Result = json_object(['@context'-ContextEntry, Alias-[json_object(Pairs1)]])
+			(	Pairs1 == [] ->
+				Result = json_object(['@context'-ContextEntry, Alias-[]])
+			;	Result = json_object(['@context'-ContextEntry, Alias-[json_object(Pairs1)]])
+			)
+		;	Result0 == json_object([]) ->
+			Result = json_object([Alias-[]])
 		;	Result = json_object([Alias-[Result0]])
 		).
 

@@ -531,6 +531,18 @@ link in a web browser.</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(json_ld(tester)).
 </pre></div>
 </div>
+<p>To run the bundled W3C expansion, compaction, flattening, and framing
+suites, load the separate <code class="docutils literal notranslate"><span class="pre">tester_w3c.lgt</span></code> driver on a backend with
+full Unicode support:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(json_ld(tester_w3c)).
+</pre></div>
+</div>
+<p>The driver reads the manifests and fixtures from <code class="docutils literal notranslate"><span class="pre">test_files/w3c</span></code> and
+resolves remote fixture IRIs locally. It checks JSON-LD 1.1 mode and
+skips tests that require 1.0 mode. The <code class="docutils literal notranslate"><span class="pre">json_ld_w3c::run/2</span></code> predicate
+returns the individual results for <code class="docutils literal notranslate"><span class="pre">expand</span></code>, <code class="docutils literal notranslate"><span class="pre">compact</span></code>, <code class="docutils literal notranslate"><span class="pre">flatten</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">frame</span></code>. The upstream revisions and license notice are recorded
+alongside the fixtures.</p>
 </section>
 <section id="parsing">
 <h2>Parsing<a class="headerlink" href="#parsing" title="Link to this heading"></a></h2>

@@ -14,8 +14,8 @@ Internal JSON-LD 1.1 expansion algorithm. Not part of the public API of the ``js
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-08
+| **Version:** 1:1:0
+| **Date:** 2026-12-17
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -63,6 +63,25 @@ Expands a document given its base IRI (``none`` if there is none) and the proces
 |        ``domain_error(json_ld_Code,Culprit)``
 |    A remote context cannot be loaded:
 |        ``domain_error(json_ld_loading_remote_context_failed,URL)``
+
+
+------------
+
+.. index:: expand_document/5
+.. _json_ld_expansion/0::expand_document/5:
+
+``expand_document/5``
+^^^^^^^^^^^^^^^^^^^^^
+
+Expands a document and returns the active contexts before and after processing the outer object local context, or ``none`` for a document without an outer object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``expand_document(Document,Base,Expanded,LocalContexts,Options)``
+| **Mode and number of proofs:**
+|    ``expand_document(+term,+term,-list,-term,+list)`` - ``one_or_error``
 
 
 ------------

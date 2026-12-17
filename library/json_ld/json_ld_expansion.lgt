@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-17,
 		comment is 'Internal JSON-LD 1.1 expansion algorithm. Not part of the public API of the ``json_ld`` library.'
 	]).
 
@@ -55,6 +55,13 @@
 		]
 	]).
 
+	:- public(expand_document/5).
+	:- mode(expand_document(+term, +term, -list, -term, +list), one_or_error).
+	:- info(expand_document/5, [
+		comment is 'Expands a document and returns the active contexts before and after processing the outer object local context, or ``none`` for a document without an outer object.',
+		argnames is ['Document', 'Base', 'Expanded', 'LocalContexts', 'Options']
+	]).
+
 	:- public(expand_element/7).
 	:- mode(expand_element(+compound, +term, +term, +term, +atom, -term, +list), one_or_error).
 	:- info(expand_element/7, [
@@ -67,6 +74,9 @@
 	]).
 
 	expand_document(Input, Base, Expanded, Options) :-
+		expand_document(Input, Base, Expanded, _, Options).
+
+	expand_document(Input, Base, Expanded, LocalContexts, Options) :-
 		initial_context(Base, Initial),
 		(	^^option(expand_context(ExpandContext), Options, expand_context(none)),
 			ExpandContext \== none ->
@@ -83,7 +93,12 @@
 			process_context(Active0, ContextURL, Base, [], false, true, false, Active, Options)
 		;	Active = Active0
 		),
-		expand_element(Active, none, Input, Base, false, Result0, Options),
+		(	is_object(Input) ->
+			expand_object(Input, Active, none, none, Base, false, Result0, Before, After, Options),
+			LocalContexts = local_contexts(Before, After)
+		;	expand_element(Active, none, Input, Base, false, Result0, Options),
+			LocalContexts = none
+		),
 		(	is_object(Result0),
 			Result0 = json_object([Key-Graph]),
 			Key == '@graph' ->
@@ -111,7 +126,7 @@
 		(	is_array(Element) ->
 			expand_array(Element, Active, Property, PropertyScoped, Base, Result, Options)
 		;	is_object(Element) ->
-			expand_object(Element, Active, Property, PropertyScoped, Base, FromMap, Result, Options)
+			expand_object(Element, Active, Property, PropertyScoped, Base, FromMap, Result, _, _, Options)
 		;	(	Property == none
 			;	Property == '@graph'
 			) ->
@@ -220,7 +235,7 @@
 
 	% object expansion
 
-	expand_object(Element, Active0, Property, PropertyScoped, Base, FromMap, Result, Options) :-
+	expand_object(Element, Active0, Property, PropertyScoped, Base, FromMap, Result, Active2, Active3, Options) :-
 		Element = json_object(Pairs),
 		% revert to the previous context if not propagated
 		(	context_previous(Active0, Previous),

@@ -22,23 +22,23 @@
 :- object(json_ld_node_maps).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-17,
 		comment is 'Internal JSON-LD 1.1 node map generation and flattening algorithms. Node maps are AVL trees of graph names to AVL trees of node identifiers to node pairs. Not part of the public API of the ``json_ld`` library.'
 	]).
 
 	:- uses(json_ld_utils, [
 		throw_json_ld_error/2, is_keyword/1, is_object/1, is_array/1, ensure_array/2, lookup_pair_value/3,
-		set_pair_value/4, is_blank_node_identifier/1, append_missing_values/3
+		set_pair_value/4, is_blank_node_identifier/1, canonical_form/2
 	]).
 
 	:- uses(avltree, [
-		as_list/2 as tree_list/2, insert/4 as tree_insert/4, lookup/3 as tree_lookup/3
+		as_list/2 as tree_list/2, insert/4 as tree_insert/4, lookup/3 as tree_lookup/3, values/2 as tree_values/2
 	]).
 
 	:- uses(list, [
-		append/3
+		append/3, member/2, reverse/2
 	]).
 
 	:- public(generate_node_map/2).
@@ -84,7 +84,22 @@
 
 	generate_node_map(Expanded, NodeMap) :-
 		tree_insert(t, '@default', t, NodeMap0),
-		node_map_top_level(Expanded, '@default', node_map_state(NodeMap0, 0, t), node_map_state(NodeMap, _, _)).
+		node_map_top_level(Expanded, '@default', node_map_state(NodeMap0, 0, t), node_map_state(Accumulated, _, _)),
+		avltree::map(finish_graph, Accumulated, NodeMap).
+
+	finish_graph(Graph-Nodes0, Graph-Nodes) :-
+		avltree::map(finish_node, Nodes0, Nodes).
+
+	finish_node(Id-Pairs0, Id-Pairs) :-
+		finish_node_pairs(Pairs0, Pairs).
+
+	finish_node_pairs([], []).
+	finish_node_pairs([Key-Value0| Pairs0], [Key-Value| Pairs]) :-
+		(	Value0 = node_values(Reversed, _) ->
+			reverse(Reversed, Value)
+		;	Value = Value0
+		),
+		finish_node_pairs(Pairs0, Pairs).
 
 	flatten_expanded(Expanded, Flattened) :-
 		generate_node_map(Expanded, NodeMap),
@@ -105,57 +120,36 @@
 		graph_name_keys(Pairs, Names).
 
 	flatten_node_map(NodeMap, Flattened) :-
-		tree_lookup('@default', DefaultTree, NodeMap),
+		tree_lookup('@default', DefaultNodes0, NodeMap),
 		tree_list(NodeMap, Graphs),
-		tree_list(DefaultTree, DefaultNodes0),
 		add_graph_entries(Graphs, DefaultNodes0, DefaultNodes),
 		flat_nodes(DefaultNodes, Flattened).
 
 	add_graph_entries([], Nodes, Nodes).
-	add_graph_entries([Name-Tree| Graphs], Nodes0, Nodes) :-
+	add_graph_entries([Name-GraphNodes| Graphs], Nodes0, Nodes) :-
 		(	Name == '@default' ->
 			Nodes1 = Nodes0
-		;	tree_list(Tree, GraphNodes),
-			flat_nodes(GraphNodes, GraphObjects),
-			(	select_node(Name, Nodes0, Pairs0, Rest) ->
+		;	flat_nodes(GraphNodes, GraphObjects),
+			(	tree_lookup(Name, Pairs0, Nodes0) ->
 				true
-			;	Pairs0 = ['@id'-Name],
-				Rest = Nodes0
+			;	Pairs0 = ['@id'-Name]
 			),
 			set_pair_value('@graph', GraphObjects, Pairs0, Pairs),
-			insert_sorted(Name-Pairs, Rest, Nodes1)
+			tree_insert(Nodes0, Name, Pairs, Nodes1)
 		),
 		add_graph_entries(Graphs, Nodes1, Nodes).
 
-	select_node(Id, Nodes0, Pairs, Nodes) :-
-		select_node_(Nodes0, Id, Pairs, Nodes).
+	flat_nodes(Tree, Objects) :-
+		tree_values(Tree, Nodes),
+		flat_node_objects(Nodes, Objects).
 
-	select_node_([Id0-Pairs0| Nodes0], Id, Pairs, Nodes) :-
-		(	Id0 == Id ->
-			Pairs = Pairs0,
-			Nodes = Nodes0
-		;	Nodes = [Id0-Pairs0| Rest],
-			select_node_(Nodes0, Id, Pairs, Rest)
-		).
-
-	insert_sorted(Node, Nodes0, Nodes) :-
-		insert_sorted_(Nodes0, Node, Nodes).
-
-	insert_sorted_([], Node, [Node]).
-	insert_sorted_([Id0-Pairs0| Nodes], Id-Pairs, Sorted) :-
-		(	Id @< Id0 ->
-			Sorted = [Id-Pairs, Id0-Pairs0| Nodes]
-		;	Sorted = [Id0-Pairs0| Sorted1],
-			insert_sorted_(Nodes, Id-Pairs, Sorted1)
-		).
-
-	flat_nodes([], []).
-	flat_nodes([_-Pairs| Nodes], Objects) :-
+	flat_node_objects([], []).
+	flat_node_objects([Pairs| Nodes], Objects) :-
 		(	Pairs = [_] ->
 			Objects = Objects1
 		;	Objects = [json_object(Pairs)| Objects1]
 		),
-		flat_nodes(Nodes, Objects1).
+		flat_node_objects(Nodes, Objects1).
 
 	% node map generation; the state is node_map_state(NodeMap, Counter, BlankNodeMap)
 
@@ -249,16 +243,8 @@
 		ensure_property(Graph, Id, Property, S1, S2),
 		ensure_array(Values0, Values),
 		node_map_values(Values, Graph, S2, S3, Results),
-		add_results(Results, Graph, Id, Property, S3, S4),
+		add_values(Graph, Id, Property, Results, S3, S4),
 		node_map_properties(Properties, Graph, Id, S4, S).
-
-	add_results([], _, _, _, S, S).
-	add_results([Result| Results], Graph, Id, Property, S0, S) :-
-		(	list_result(Result) ->
-			append_value(Graph, Id, Property, Result, S0, S1)
-		;	add_values(Graph, Id, Property, [Result], S0, S1)
-		),
-		add_results(Results, Graph, Id, Property, S1, S).
 
 	list_result(json_object(Pairs)) :-
 		lookup_pair_value('@list', Pairs, _).
@@ -338,7 +324,7 @@
 		node_pairs(Graph, Id, S0, Pairs0),
 		(	lookup_pair_value(Property, Pairs0, _) ->
 			S = S0
-		;	append(Pairs0, [Property-[]], Pairs),
+		;	append(Pairs0, [Property-node_values([], t)], Pairs),
 			set_node_pairs(Graph, Id, Pairs, S0, S)
 		).
 
@@ -347,21 +333,35 @@
 	add_values(Graph, Id, Property, Values, S0, S) :-
 		node_pairs(Graph, Id, S0, Pairs0),
 		(	lookup_pair_value(Property, Pairs0, Existing) ->
-			append_missing_values(Existing, Values, All),
-			set_pair_value(Property, All, Pairs0, Pairs)
-		;	append_missing_values([], Values, All),
-			append(Pairs0, [Property-All], Pairs)
+			true
+		;	Existing = node_values([], t)
 		),
+		accumulate_values(Values, Existing, All),
+		set_pair_value(Property, All, Pairs0, Pairs),
 		set_node_pairs(Graph, Id, Pairs, S0, S).
 
-	append_value(Graph, Id, Property, Value, S0, S) :-
-		node_pairs(Graph, Id, S0, Pairs0),
-		(	lookup_pair_value(Property, Pairs0, Existing) ->
-			append(Existing, [Value], All),
-			set_pair_value(Property, All, Pairs0, Pairs)
-		;	append(Pairs0, [Property-[Value]], Pairs)
+	% Keep first-seen order and index each value by its JSON equality key.
+	% List objects represent distinct lists even when their contents are equal.
+
+	accumulate_values([], Values, Values).
+	accumulate_values([Value| Values], node_values(Reversed0, Seen0), Result) :-
+		(	list_result(Value) ->
+			Seen = Seen0,
+			Reversed = [Value| Reversed0]
+		;	canonical_form(Value, Key),
+			(	tree_lookup(Key, Keys, Seen0) ->
+				true
+			;	Keys = []
+			),
+			% Some backends order distinct numeric terms as equal.
+			(	member(Key, Keys) ->
+				Seen = Seen0,
+				Reversed = Reversed0
+			;	tree_insert(Seen0, Key, [Key| Keys], Seen),
+				Reversed = [Value| Reversed0]
+			)
 		),
-		set_node_pairs(Graph, Id, Pairs, S0, S).
+		accumulate_values(Values, node_values(Reversed, Seen), Result).
 
 	set_index(Graph, Id, Index, S0, S) :-
 		node_pairs(Graph, Id, S0, Pairs0),

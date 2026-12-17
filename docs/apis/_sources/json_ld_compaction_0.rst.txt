@@ -8,14 +8,14 @@
 ``json_ld_compaction``
 ======================
 
-Internal JSON-LD 1.1 compaction algorithms: inverse context creation, term selection, IRI compaction, value compaction, and the compaction algorithm. Compaction contexts are ``compaction_context(Active, Inverse)`` terms. Not part of the public API of the ``json_ld`` library.
+Internal JSON-LD 1.1 compaction algorithms: inverse context creation, term selection, IRI compaction, value compaction, and the compaction algorithm. Compaction contexts are ``compaction_context(Active, Inverse, Prefixes)`` terms. Not part of the public API of the ``json_ld`` library.
 
 | **Availability:** 
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-08
+| **Version:** 1:1:0
+| **Date:** 2026-12-17
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -66,13 +66,32 @@ Compacts an expanded document given the active context (result of processing the
 
 ------------
 
+.. index:: compact_document/6
+.. _json_ld_compaction/0::compact_document/6:
+
+``compact_document/6``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Compacts an expanded document and returns the compaction context used for the document.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``compact_document(Expanded,Active,Context,Compacted,CompactionContext,Options)``
+| **Mode and number of proofs:**
+|    ``compact_document(+list,+compound,+term,-term,-compound,+list)`` - ``one_or_error``
+
+
+------------
+
 .. index:: compact_element/5
 .. _json_ld_compaction/0::compact_element/5:
 
 ``compact_element/5``
 ^^^^^^^^^^^^^^^^^^^^^
 
-Compaction algorithm. The arguments are the compaction context ``compaction_context(Active, Inverse)``, the active property, the expanded element, the compacted result, and the options.
+Compaction algorithm. The arguments are the compaction context ``compaction_context(Active, Inverse, Prefixes)``, the active property, the expanded element, the compacted result, and the options.
 
 | **Compilation flags:**
 |    ``static``
@@ -95,7 +114,7 @@ Compaction algorithm. The arguments are the compaction context ``compaction_cont
 ``make_compaction_context/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Creates a compaction context from an active context by building its inverse context.
+Creates a compaction context from an active context by building its inverse context and collecting its eligible prefixes.
 
 | **Compilation flags:**
 |    ``static``

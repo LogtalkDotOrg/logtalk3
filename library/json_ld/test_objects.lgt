@@ -31,6 +31,29 @@
 
 :- end_object.
 
+:- object(json_ld_test_context_loader).
+
+	:- public([load/3, reset/0, calls/1]).
+	:- private(loaded_/1).
+	:- dynamic(loaded_/1).
+
+	reset :-
+		retractall(loaded_(_)).
+
+	calls(URLs) :-
+		findall(URL, loaded_(URL), URLs).
+
+	load(URL, Document, Metadata) :-
+		document(URL, Document, Metadata),
+		assertz(loaded_(URL)).
+
+	document('http://example.org/frames/context.jsonld', {'@context'-{name-'http://schema.org/name', g-'@graph'}}, []).
+	document('http://example.org/frame-redirect', {'@context'-'context.jsonld', '@id'-'http://example.org/data/alice'}, [
+		document_url('http://example.org/frames/frame.jsonld')
+	]).
+
+:- end_object.
+
 
 :- object(json_ld_test_loader).
 

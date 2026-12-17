@@ -65,6 +65,18 @@ To test this library, load its `tester.lgt` file:
 
 	| ?- logtalk_load(json_ld(tester)).
 
+To run the bundled W3C expansion, compaction, flattening, and framing suites,
+load the separate `tester_w3c.lgt` driver on a backend with full Unicode
+support:
+
+	| ?- logtalk_load(json_ld(tester_w3c)).
+
+The driver reads the manifests and fixtures from `test_files/w3c` and resolves
+remote fixture IRIs locally. It checks JSON-LD 1.1 mode and skips tests that
+require 1.0 mode. The `json_ld_w3c::run/2` predicate returns the individual
+results for `expand`, `compact`, `flatten`, or `frame`. The upstream revisions
+and license notice are recorded alongside the fixtures.
+
 
 Parsing
 -------

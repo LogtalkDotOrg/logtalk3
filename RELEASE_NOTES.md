@@ -56,6 +56,8 @@ library and its implementation in the `rdf_store` library, providing
 consistent snapshots, grouped changes, and transactions with rollback and
 isolation from concurrent store protocol reads and updates.
 
+* ADDED: Support for running W3C tests to the `rdf_json_ld` library.
+
 * IMPROVED: The RDF libraries with representation-parametric term, graph,
 dataset, store, syntax, isomorphism, and canonicalization implementations.
 Literal lexical forms can use atoms, character lists, or Unicode scalar code
@@ -100,7 +102,11 @@ these cases and syntax error columns.
 
 * IMPROVED: The `json_ld` library to preserve code-list string values that
 cannot be represented as atoms during JSON-LD processing, and to decode UTF-8
-explicitly when loading documents on backends without Unicode support.
+explicitly when loading documents on backends without Unicode support. Fixed
+JSON literal handling, empty flattened graphs, and framing nodes with indexes
+across graphs. Optimized value accumulation, graph assembly, prefix lookup,
+and context reuse. Added W3C test suites and separate `tester_w3c.lgt` drivers
+for the `json_ld` and `rdf_json_ld` libraries.
 
 * IMPROVED: The `hashes` library to support SHA-1, SHA-224, SHA-256, SHA-384,
 and SHA-512 on bounded-integer backends with sufficient integer range. The

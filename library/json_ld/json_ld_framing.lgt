@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-17,
 		comment is 'Internal JSON-LD 1.1 framing algorithm. Not part of the public API of the ``json_ld`` library.'
 	]).
 
@@ -39,7 +39,8 @@
 	]).
 
 	:- uses(avltree, [
-		lookup/3 as tree_lookup/3, as_list/2 as tree_list/2
+		as_list/2 as tree_list/2, empty/1 as tree_empty/1, insert/4 as tree_insert/4,
+		keys/2 as tree_keys/2, lookup/3 as tree_lookup/3
 	]).
 
 	:- uses(list, [
@@ -72,7 +73,7 @@
 			FrameExpansionOptions = [frame_expansion(true), context_url(FrameContextURL), ordered(false)| Options]
 		;	FrameExpansionOptions = [frame_expansion(true), context_url(none), ordered(false)| Options]
 		),
-		json_ld_expansion::expand_document(Frame, FrameBase, ExpandedFrames, FrameExpansionOptions),
+		json_ld_expansion::expand_document(Frame, FrameBase, ExpandedFrames, ExpandedContext, FrameExpansionOptions),
 		(	ExpandedFrames = [FrameObject| Rest] ->
 			(	Rest == [] ->
 				true
@@ -87,33 +88,30 @@
 		validate_frame(FrameObject),
 		json_ld_node_maps::generate_node_map(Expanded, NodeMap),
 		top_flags(Flags, Options),
-		frame_graph_selection(Frame, FrameBase, GraphSelection, Options),
+		initial_context(FrameBase, FrameInitial),
+		(	object_context(Frame, ContextOutput) ->
+			frame_context(FrameInitial, ContextOutput, FrameBase, ExpandedContext, GraphActive, Options)
+		;	ContextOutput = none,
+			GraphActive = FrameInitial
+		),
+		frame_graph_selection(Frame, GraphActive, GraphSelection),
 		frame_top(FrameObject, GraphSelection, NodeMap, Flags, Results0),
 		(	^^option(prune_blank_node_identifiers(false), Options) ->
 			Results = Results0
 		;	prune_blank_nodes(Results0, Results)
 		),
-		(	is_object(Frame),
-			object_context(Frame, ContextValue) ->
-			true
-		;	ContextValue = none
+		(	ContextOutput == none ->
+			initial_context(Base, Active)
+		;	Base == FrameBase ->
+			Active = GraphActive
+		;	initial_context(Base, Initial),
+			frame_context(Initial, ContextOutput, FrameBase, ExpandedContext, Active, Options)
 		),
-		initial_context(Base, Initial),
-		(	ContextValue == none ->
-			Active = Initial
-		;	process_context(Initial, ContextValue, FrameBase, [], false, true, false, Active, Options)
-		),
-		(	ContextValue == none ->
-			ContextOutput = none
-		;	ContextOutput = ContextValue
-		),
-		json_ld_compaction::compact_document(Results, Active, ContextOutput, Compacted0, Options),
-		unpreserve(Compacted0, Compacted1),
-		json_ld_compaction::make_compaction_context(Active, CompactionContext),
-		json_ld_compaction::compact_iri(CompactionContext, '@graph', none, true, false, GraphAlias, Options),
+		json_ld_compaction::compact_document(Results, Active, ContextOutput, Compacted, CompactionContext, [frame_compaction(true)| Options]),
 		(	^^option(omit_graph(false), Options) ->
-			ensure_graph(Compacted1, GraphAlias, Framed)
-		;	Framed = Compacted1
+			json_ld_compaction::compact_iri(CompactionContext, '@graph', none, true, false, GraphAlias, Options),
+			ensure_graph(Compacted, GraphAlias, Framed)
+		;	Framed = Compacted
 		).
 
 	validate_frame(Value) :-
@@ -150,6 +148,14 @@
 
 	object_context(json_object(Pairs), Context) :-
 		lookup_pair_value('@context', Pairs, Context).
+
+	% Frame expansion can start with additional terms from an expand context or a linked context.
+	frame_context(Initial, Context, FrameBase, ExpandedContext, Active, Options) :-
+		(	ExpandedContext = local_contexts(Before, After),
+			Before == Initial ->
+			Active = After
+		;	process_context(Initial, Context, FrameBase, [], false, true, false, Active, Options)
+		).
 
 	ensure_graph(Result0, GraphAlias, Result) :-
 		(	is_object(Result0),
@@ -248,35 +254,22 @@
 
 	graph_ids(Graph, NodeMap, Ids) :-
 		(	tree_lookup(Graph, Nodes, NodeMap) ->
-			tree_list(Nodes, Pairs),
-			pair_keys(Pairs, Ids)
+			tree_keys(Nodes, Ids)
 		;	Ids = []
 		).
-
-	pair_keys([], []).
-	pair_keys([Key-_| Pairs], [Key| Keys]) :-
-		pair_keys(Pairs, Keys).
 
 	% framing algorithm; the state is framing_state(Graph, NodeMap, Flags, Stack, Uniques)
 
 	% the default graph is framed when the frame has a top-level key that expands to @graph;
 	% otherwise the merged graph is framed
-	frame_graph_selection(Frame, Base, GraphSelection, Options) :-
+	frame_graph_selection(Frame, Active, GraphSelection) :-
 		(	is_object(Frame),
 			Frame = json_object(Pairs),
-			frame_context_expansion(Pairs, Base, Active, Options),
 			member(Key-_, Pairs),
 			atom(Key),
 			expand_iri(Active, Key, false, true, '@graph') ->
 			GraphSelection = default_graph
 		;	GraphSelection = merged_graph
-		).
-
-	frame_context_expansion(Pairs, Base, Active, Options) :-
-		initial_context(Base, Initial),
-		(	lookup_pair_value('@context', Pairs, ContextValue) ->
-			process_context(Initial, ContextValue, Base, [], false, true, false, Active, Options)
-		;	Active = Initial
 		).
 
 	frame_top(Frame, GraphSelection, NodeMap, Flags0, Results) :-
@@ -292,32 +285,35 @@
 		matching_ids(Ids, Graph, NodeMap1, Frame, Flags, Matches),
 		frame_top_nodes(Matches, Frame, Graph, NodeMap1, Flags0, Results).
 
-	% merges the nodes of all the graphs into a single graph
+	% Merge graphs in graph name order, sharing the first nonempty node tree.
 	merge_graphs(NodeMap0, NodeMap) :-
-		tree_list(NodeMap0, Graphs),
-		merge_graph_list(Graphs, [], Merged),
-		avltree::as_dictionary(Merged, MergedTree),
-		avltree::insert(NodeMap0, '@merged', MergedTree, NodeMap).
+		tree_list(NodeMap0, [_-FirstTree| Graphs]),
+		merge_graph_list(Graphs, FirstTree, Merged),
+		tree_insert(NodeMap0, '@merged', Merged, NodeMap).
 
 	merge_graph_list([], Nodes, Nodes).
 	merge_graph_list([_-Tree| Graphs], Nodes0, Nodes) :-
-		tree_list(Tree, GraphNodes),
-		merge_nodes(GraphNodes, Nodes0, Nodes1),
+		(	tree_empty(Nodes0) ->
+			Nodes1 = Tree
+		;	tree_list(Tree, GraphNodes),
+			merge_nodes(GraphNodes, Nodes0, Nodes1)
+		),
 		merge_graph_list(Graphs, Nodes1, Nodes).
 
 	merge_nodes([], Nodes, Nodes).
 	merge_nodes([Id-Pairs| GraphNodes], Nodes0, Nodes) :-
-		(	lookup_pair_value(Id, Nodes0, Pairs0) ->
-			merge_node_pairs(Pairs, Pairs0, Pairs1),
-			set_pair_value(Id, Pairs1, Nodes0, Nodes1)
-		;	append(Nodes0, [Id-Pairs], Nodes1)
+		(	tree_lookup(Id, Pairs0, Nodes0) ->
+			merge_node_pairs(Pairs, Pairs0, Merged)
+		;	Merged = Pairs
 		),
+		tree_insert(Nodes0, Id, Merged, Nodes1),
 		merge_nodes(GraphNodes, Nodes1, Nodes).
 
 	merge_node_pairs([], Pairs, Pairs).
 	merge_node_pairs([Key-Values| Pairs], Pairs0, Merged) :-
-		(	Key == '@id' ->
-			Pairs1 = Pairs0
+		(	is_keyword(Key),
+			Key \== '@type' ->
+			set_pair_value(Key, Values, Pairs0, Pairs1)
 		;	lookup_pair_value(Key, Pairs0, Values0) ->
 			json_ld_utils::append_missing_values(Values0, Values, Values1),
 			set_pair_value(Key, Values1, Pairs0, Pairs1)
@@ -336,7 +332,7 @@
 	frame_subjects([], _, State, State, []).
 	frame_subjects([Id| Ids], Frame, State0, State, Outputs) :-
 		State0 = framing_state(_, _, _, _, Uniques),
-		(	memberchk(Id, Uniques) ->
+		(	member(Id, Uniques) ->
 			State1 = State0,
 			Outputs = Outputs1
 		;	frame_node(Id, Frame, State0, State1, Output),
@@ -866,7 +862,10 @@
 	count_blank_node_identifiers(Value, Counts0, Counts) :-
 		(	is_object(Value) ->
 			Value = json_object(Pairs),
-			count_blank_node_identifiers_pairs(Pairs, Counts0, Counts)
+			(	lookup_pair_value('@value', Pairs, _) ->
+				Counts = Counts0
+			;	count_blank_node_identifiers_pairs(Pairs, Counts0, Counts)
+			)
 		;	is_list(Value) ->
 			count_blank_node_identifiers_list(Value, Counts0, Counts)
 		;	Counts = Counts0
@@ -909,8 +908,11 @@
 	prune_unique_blank_node_identifiers(Value, Counts, Pruned) :-
 		(	is_object(Value) ->
 			Value = json_object(Pairs),
-			prune_unique_blank_node_identifiers_pairs(Pairs, Counts, PrunedPairs),
-			Pruned = json_object(PrunedPairs)
+			(	lookup_pair_value('@value', Pairs, _) ->
+				Pruned = Value
+			;	prune_unique_blank_node_identifiers_pairs(Pairs, Counts, PrunedPairs),
+				Pruned = json_object(PrunedPairs)
+			)
 		;	is_list(Value) ->
 			prune_unique_blank_node_identifiers_list(Value, Counts, Pruned)
 		;	Pruned = Value
@@ -932,44 +934,5 @@
 			PrunedPairs = [Key-PrunedValue| PrunedPairs1]
 		),
 		prune_unique_blank_node_identifiers_pairs(Pairs, Counts, PrunedPairs1).
-
-	unpreserve(Value, Result) :-
-		(	is_object(Value) ->
-			Value = json_object(Pairs),
-			(	Pairs = [Key-Preserved],
-				Key == '@preserve' ->
-				preserved_value(Preserved, Result)
-			;	unpreserve_pairs(Pairs, ResultPairs),
-				Result = json_object(ResultPairs)
-			)
-		;	is_list(Value) ->
-			unpreserve_list(Value, Result0),
-			(	Result0 == [json_literal(null)] ->
-				Result = []
-			;	Result = Result0
-			)
-		;	Result = Value
-		).
-
-	preserved_value(Preserved0, Result) :-
-		(	is_list(Preserved0),
-			Preserved0 = [First| _] ->
-			Preserved = First
-		;	Preserved = Preserved0
-		),
-		(	Preserved == '@null' ->
-			Result = json_literal(null)
-		;	unpreserve(Preserved, Result)
-		).
-
-	unpreserve_list([], []).
-	unpreserve_list([Value| Values], [Result| Results]) :-
-		unpreserve(Value, Result),
-		unpreserve_list(Values, Results).
-
-	unpreserve_pairs([], []).
-	unpreserve_pairs([Key-Value| Pairs], [Key-Result| Results]) :-
-		unpreserve(Value, Result),
-		unpreserve_pairs(Pairs, Results).
 
 :- end_object.
