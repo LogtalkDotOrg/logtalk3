@@ -7434,10 +7434,14 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_load_compiled_file'(Basename, Directory, SourceFile, ObjectFile) :-
 	% retrieve the backend Prolog specific file loading options
 	'$lgt_compiler_flag'(prolog_loader, DefaultOptions),
-	% loading a file can result in the redefinition of existing
-	% entities thus potentially invalidating cache entries
+	% check for built-in entity clashes and save the source locations before retracting any runtime clauses
+	findall(Redefinition, '$lgt_redefined_entity'(Redefinition), Redefinitions),
+	'$lgt_retract_old_runtime_clauses'(Redefinitions),
+	% loading a file can result in the redefinition of existing entities thus
+	% potentially invalidating cache entries; clear them after retraction and
+	% before reporting can invoke message hooks which can run any user code
 	'$lgt_clean_lookup_caches',
-	'$lgt_report_redefined_entities',
+	'$lgt_report_redefined_entities'(Redefinitions),
 	(	'$lgt_pp_file_encoding_'(SourceFile, _, Encoding, _) ->
 		% use the same encoding as the original source file but do not use the inferred
 		% bom/1 option as it would only work with some backend Prolog compilers
@@ -7493,31 +7497,15 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_report_redefined_entities'
+% '$lgt_redefined_entity'(-compound)
 %
-% prints a warning for all entities that are about to be redefined
-%
-% also retracts old runtime clauses for the entity being redefined for safety
+% enumerates entities in the file that are already loaded and rejects built-in entity redefinitions
 
-'$lgt_report_redefined_entities' :-
+'$lgt_redefined_entity'(entity(Type, Entity, OldFile, NewFile, Lines)) :-
 	(	'$lgt_pp_runtime_clause_'('$lgt_current_protocol_'(Entity, _, _, _, _))
 	;	'$lgt_pp_runtime_clause_'('$lgt_current_category_'(Entity, _, _, _, _, _))
 	;	'$lgt_pp_runtime_clause_'('$lgt_current_object_'(Entity, _, _, _, _, _, _, _, _, _, _))
 	),
-	'$lgt_redefined_entity'(Entity, Type, OldFile, NewFile, Lines),
-	'$lgt_report_redefined_entity'(Type, Entity, OldFile, NewFile, Lines),
-	'$lgt_retract_old_runtime_clauses'(Type, Entity),
-	fail.
-
-'$lgt_report_redefined_entities'.
-
-
-
-% '$lgt_redefined_entity'(@entity_identifier, -atom, -atom, -atom, -pair(integer))
-%
-% true if an entity of the same name is already loaded; returns entity type
-
-'$lgt_redefined_entity'(Entity, Type, OldFile, NewFile, Lines) :-
 	% check that an entity with the same identifier is already loaded
 	(	'$lgt_current_object_'(Entity, _, _, _, _, _, _, _, _, _, Flags) ->
 		Type = object
@@ -7529,9 +7517,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	(	Flags /\ 1 =:= 1 ->
 		% built-in entity; no redefinition allowed
 		throw(permission_error(modify, Type, Entity))
-	;	% redefinable entity but, in the presence of entity dynamic predicates, when
-		% using some backend Prolog compilers, some old dynamic clauses may persist
-		true
+	;	true
 	),
 	(	% check file information using the file_lines/4 entity property, if available
 		'$lgt_entity_property_'(Entity, file_lines(OldBasename, OldDirectory, _, _)),
@@ -7547,25 +7533,34 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_report_redefined_entity'(+atom, @entity_identifier, +atom, +atom, +pair(integer))
+% '$lgt_report_redefined_entities'(+list)
 %
-% prints an informative message or a warning for a redefined entity
+% prints an informative message or a warning for each redefined entity
 
-'$lgt_report_redefined_entity'(Type, Entity, OldFile, NewFile, Lines) :-
+'$lgt_report_redefined_entities'([]).
+'$lgt_report_redefined_entities'([entity(Type, Entity, OldFile, NewFile, Lines)| Redefinitions]) :-
 	(	OldFile == NewFile ->
 		% either reloading the same source file or no source file data is available; assume entity redefinition normal
 		'$lgt_print_message'(comment(loading), redefining_entity(Type, Entity))
 	;	% we've conflicting entity definitions coming from different source files
 		'$lgt_increment_loading_warnings_counter',
 		'$lgt_print_message'(warning(loading), redefining_entity_from_file(NewFile, Lines, Type, Entity, OldFile))
-	).
+	),
+	'$lgt_report_redefined_entities'(Redefinitions).
 
 
 
+% '$lgt_retract_old_runtime_clauses'(+list)
 % '$lgt_retract_old_runtime_clauses'(+atom, @entity_identifier)
 %
 % cleans all references to an entity that is about to be redefined
-% from the runtime tables
+% from the runtime tables, as some backends may otherwise retain old dynamic clauses
+
+'$lgt_retract_old_runtime_clauses'([]).
+'$lgt_retract_old_runtime_clauses'([entity(Type, Entity, _, _, _)| Redefinitions]) :-
+	'$lgt_retract_old_runtime_clauses'(Type, Entity),
+	'$lgt_retract_old_runtime_clauses'(Redefinitions).
+
 
 '$lgt_retract_old_runtime_clauses'(object, Entity) :-
 	retractall('$lgt_before_event_'(_, _, _, Entity, _)),

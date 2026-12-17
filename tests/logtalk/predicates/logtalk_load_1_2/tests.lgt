@@ -23,15 +23,18 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2018-02-09,
+		date is 2026-12-17,
 		comment is 'Unit tests for the logtalk_load/1-2 built-in predicates.'
 	]).
 
 	:- discontiguous([
 		succeeds/1, throws/2
 	]).
+
+	:- private(reported_/1).
+	:- dynamic(reported_/1).
 
 	% logtalk_load/1
 
@@ -177,5 +180,46 @@
 
 	succeeds(logtalk_load_2_27) :-
 		logtalk_load(a10, []).
+
+	% recompiling the caller must bind the inherited message to its new definition
+	test(logtalk_load_2_28, true(After == second)) :-
+		create_logtalk_flag(static_binding_parent, first, []),
+		Flags = [optimize(on), complements(deny), reload(always), clean(on)],
+		logtalk_load(static_binding_parents, Flags),
+		logtalk_load(static_binding_hierarchy, [static_binding_parent(first)| Flags]),
+		logtalk_load(static_binding_client, Flags),
+		{static_binding_client::value(Before)},
+		Before == first,
+		logtalk_load(static_binding_hierarchy, [static_binding_parent(second)| Flags]),
+		logtalk_load(static_binding_client, Flags),
+		{static_binding_client::value(After)}.
+
+	% both old objects must be gone when the first redefinition is reported
+	test(logtalk_load_2_29, true(Reported == [first_parent, second_parent])) :-
+		Flags = [reload(always), clean(on)],
+		logtalk_load(static_binding_parents, Flags),
+		retractall(reported_(_)),
+		logtalk_load(static_binding_parents, Flags),
+		setof(Parent, reported_(Parent), Reported).
+
+	% a clash later in the file must leave the earlier object's registration intact
+	succeeds(logtalk_load_2_30) :-
+		Flags = [reload(always), clean(on)],
+		logtalk_load(static_binding_parents, Flags),
+		catch(
+			(logtalk_load(clashing_entities, Flags), fail),
+			permission_error(modify, protocol, monitoring),
+			true
+		),
+		current_object(first_parent).
+
+	:- multifile(logtalk::message_hook/4).
+	:- dynamic(logtalk::message_hook/4).
+
+	logtalk::message_hook(redefining_entity(object, Parent), comment(loading), core, _) :-
+		(Parent == first_parent; Parent == second_parent),
+		\+ current_object(first_parent),
+		\+ current_object(second_parent),
+		assertz(reported_(Parent)).
 
 :- end_object.

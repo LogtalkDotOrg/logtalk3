@@ -49,6 +49,14 @@ cases `Y` is usually local to the chain.
 * FIXED: Cleanup of lookup caches for a predicate now also clears the static
 binding cache for the predicate.
 
+* FIXED: When compiling and loading a source file, the loader now checks for
+clashes with built-in entities before retracting any old runtime clauses. It
+then retracts the old runtime clauses for all redefined entities and clears
+the lookup caches before reporting any redefinition. Previously, if a message
+hook or another thread sent a message before the old runtime clauses were
+retracted, the lookup could cache a binding to the old predicate definition;
+sending the same message after loading completed could then reuse that binding.
+
 Library
 -------
 
