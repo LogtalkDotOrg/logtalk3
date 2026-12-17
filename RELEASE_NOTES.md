@@ -61,6 +61,11 @@ sending the same message after loading completed could then reuse that binding.
 predicate could call each matching `before/3` and `after/3` event handler
 twice.
 
+* FIXED: In an object or category defining local operators, calls to the
+`write_term/2-3` predicates could fail when the options list, an individual
+option, or the list tail was only bound at runtime. The compiler could bind
+that variable prematurely while looking for the `ignore_ops/1` option.
+
 Library
 -------
 

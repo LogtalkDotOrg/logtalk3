@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2023-08-17,
+		date is 2026-12-17,
 		comment is 'Unit tests for the op/3 built-in directive.'
 	]).
 
@@ -63,6 +63,26 @@
 	test(op_3_08, true(Term == <=>(1,2))) :-
 		^^set_text_input('1<=>2. '),
 		obj::r(Term).
+
+	test(op_3_09, true(Assertion)) :-
+		^^set_text_output(''),
+		obj::wt(<=>(1,2), []),
+		^^text_output_assertion('1<=>2', Assertion).
+
+	test(op_3_10, true(Assertion)) :-
+		^^set_text_output(out, ''),
+		obj::wt_options(out, <=>(1,2), [quoted(false), numbervars(false), ignore_ops(false)]),
+		^^text_output_assertion(out, '1<=>2', Assertion).
+
+	test(op_3_11, true(Assertion)) :-
+		^^set_text_output(out, ''),
+		obj::wt_tail(out, <=>(1,2), []),
+		^^text_output_assertion(out, '1<=>2', Assertion).
+
+	test(op_3_12, true(Assertion)) :-
+		^^set_text_output(''),
+		obj::wt(<=>(1,2), [ignore_ops(true)]),
+		^^text_output_assertion('<=>(1,2)', Assertion).
 
 	cleanup :-
 		^^clean_text_input,

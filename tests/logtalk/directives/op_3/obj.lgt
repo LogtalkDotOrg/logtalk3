@@ -27,6 +27,18 @@
 	wt(X) :-
     	write_term(X, []).
 
+	:- public(wt/2).
+	wt(X, Options) :-
+		write_term(X, Options).
+
+	:- public(wt_options/3).
+	wt_options(Stream, X, [First, Second, Third]) :-
+		write_term(Stream, X, [First, Second, Third]).
+
+	:- public(wt_tail/3).
+	wt_tail(Stream, X, Tail) :-
+		write_term(Stream, X, [quoted(false)| Tail]).
+
 	:- public(wq/1).
 	wq(X) :-
     	writeq(X).

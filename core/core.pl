@@ -16836,14 +16836,14 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_body'(write_term(Stream, Term, Options), _, '$lgt_iso_write_term'(Stream, Term, Options, Ops), '$lgt_debug'(goal(write_term(Stream, Term, Options), '$lgt_iso_write_term'(Stream, Term, Options, Ops)), ExCtx), Ctx) :-
 	'$lgt_comp_ctx'(Ctx, _, _, _, _, _, _, _, _, _, ExCtx, Mode, _, _, _),
 	'$lgt_check_write_term_options'(Mode, write_term/3, Options),
-	('$lgt_member'(ignore_ops(Value), Options) -> Value \== true; true),
+	\+ '$lgt_write_term_ignores_ops'(Options),
 	bagof(op(Pr, Spec, Op), Scope^File^Lines^'$lgt_pp_entity_operator_'(Pr, Spec, Op, Scope, File, Lines), Ops),
 	!.
 
 '$lgt_compile_body'(write_term(Term, Options), _, '$lgt_iso_write_term'(Term, Options, Ops), '$lgt_debug'(goal(write_term(Term, Options), '$lgt_iso_write_term'(Term, Options, Ops)), ExCtx), Ctx) :-
 	'$lgt_comp_ctx'(Ctx, _, _, _, _, _, _, _, _, _, ExCtx, Mode, _, _, _),
 	'$lgt_check_write_term_options'(Mode, write_term/2, Options),
-	('$lgt_member'(ignore_ops(Value), Options) -> Value \== true; true),
+	\+ '$lgt_write_term_ignores_ops'(Options),
 	bagof(op(Pr, Spec, Op), Scope^File^Lines^'$lgt_pp_entity_operator_'(Pr, Spec, Op, Scope, File, Lines), Ops),
 	!.
 
@@ -17855,6 +17855,21 @@ create_logtalk_flag(Flag, Value, Options) :-
 			non_standard_predicate_option(File, Lines, Type, Entity, Predicate, Option)
 		)
 	;	true
+	).
+
+
+
+% '$lgt_write_term_ignores_ops'(@term)
+%
+% skip local operator handling only for a proper list of known options
+% where ignore_ops(true) is explicit and no option can override it
+
+'$lgt_write_term_ignores_ops'(Options) :-
+	'$lgt_is_list'(Options),
+	'$lgt_memberchk_var'(ignore_ops(true), Options),
+	forall(
+		'$lgt_member'(Option, Options),
+		(nonvar(Option), Option \= ignore_ops(false))
 	).
 
 
