@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:1,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-08-24,
+		date is 2026-12-18,
 		comment is 'Unit tests for the "inlining" example.'
 	]).
 
@@ -124,5 +124,8 @@
 		:- endif.
 
 	:- endif.
+
+	test(inlining_15, false) :-
+		inlining::predicate_property(same_integer(_,_), inline).
 
 :- end_object.

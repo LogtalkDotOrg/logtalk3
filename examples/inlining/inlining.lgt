@@ -22,14 +22,14 @@
 :- object(inlining).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2019-01-05,
+		date is 2026-12-18,
 		comment is 'Simple object for illustrating and testing inlining of predicate definitions.'
 	]).
 
 	:- public([
-		integer/1, map/2, a/2, any/2, member/2
+		integer/1, same_integer/2, map/2, a/2, any/2, member/2
 	]).
 
 	:- uses(user, [
@@ -48,6 +48,10 @@
 	% the "optimize" flag turned on)
 
 	integer(Term) :-
+		user::integer(Term).
+
+	% inlining this definition could unify a caller's arguments too early
+	same_integer(Term, Term) :-
 		user::integer(Term).
 
 	% a common case occurs with meta-predicate definitions like map/N
