@@ -70,6 +70,11 @@ that variable prematurely while looking for the `ignore_ops/1` option.
 only the first non-standard option in calls to the `open/4`, `read_term/2-3`,
 and `write_term/2-3` predicates would be reported.
 
+* FIXED: Runtime bug where a failed call a term input or output predicate from
+an entity defining local operators could leave those operators in effect, and
+an exception could remove a pre-existing operator declaration. The runtime now
+restores the previous operator declarations in both cases.
+
 Library
 -------
 

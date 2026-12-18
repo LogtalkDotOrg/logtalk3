@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-18,
 		comment is 'Unit tests for the op/3 built-in directive.'
 	]).
 
@@ -83,6 +83,30 @@
 		^^set_text_output(''),
 		obj::wt(<=>(1,2), [ignore_ops(true)]),
 		^^text_output_assertion('<=>(1,2)', Assertion).
+
+	test(op_3_13, true(Term == op_3_local(a,b)), [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		^^set_text_input('a op_3_local b. '),
+		op_3_io::read_input(Term),
+		check_global_operators.
+
+	test(op_3_14, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		^^set_text_input('a op_3_local b. '),
+		\+ op_3_io::read_input(other),
+		check_global_operators.
+
+	test(op_3_15, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
+		catch((op_3_io::write_output(_, term), fail), error(instantiation_error, _), true),
+		check_global_operators.
+
+	set_global_operator :-
+		op(500, xfy, op_3_shadowed).
+
+	check_global_operators :-
+		findall(P-S, {current_op(P, S, op_3_shadowed)}, [500-xfy]),
+		\+ {current_op(_, _, op_3_local)}.
+
+	clear_global_operators :-
+		op(0, xfx, [op_3_shadowed, op_3_local]).
 
 	cleanup :-
 		^^clean_text_input,

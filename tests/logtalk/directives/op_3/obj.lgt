@@ -56,3 +56,18 @@
     	read(X).
 
 :- end_object.
+
+
+:- object(op_3_io).
+
+	:- op(700, xfx, [op_3_shadowed, op_3_local]).
+
+	:- public(read_input/1).
+	read_input(Term) :-
+		read(Term).
+
+	:- public(write_output/2).
+	write_output(Stream, Term) :-
+		write_term(Stream, Term, []).
+
+:- end_object.

@@ -20153,16 +20153,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps read_term/3 call with the necessary operator settings
 
 '$lgt_iso_read_term'(Stream, Term, Options, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			read_term(Stream, Term, Options),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	read_term(Stream, Term, Options) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20171,16 +20171,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps read_term/2 call with the necessary operator settings
 
 '$lgt_iso_read_term'(Term, Options, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			read_term(Term, Options),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	read_term(Term, Options) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20189,16 +20189,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps read/2 call with the necessary operator settings
 
 '$lgt_iso_read'(Stream, Term, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			read(Stream, Term),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	read(Stream, Term) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20207,16 +20207,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps read/1 call with the necessary operator settings
 
 '$lgt_iso_read'(Term, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			read(Term),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	read(Term) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20225,16 +20225,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps write_term/3 call with the necessary operator settings
 
 '$lgt_iso_write_term'(Stream, Term, Options, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			write_term(Stream, Term, Options),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	write_term(Stream, Term, Options) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20243,16 +20243,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps write_term/2 call with the necessary operator settings
 
 '$lgt_iso_write_term'(Term, Options, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			write_term(Term, Options),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	write_term(Term, Options) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20261,16 +20261,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps write/2 call with the necessary operator settings
 
 '$lgt_iso_write'(Stream, Term, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			write(Stream, Term),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	write(Stream, Term) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20279,16 +20279,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps write/1 call with the necessary operator settings
 
 '$lgt_iso_write'(Term, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			write(Term),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	write(Term) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20297,16 +20297,16 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps writeq/2 call with the necessary operator settings
 
 '$lgt_iso_writeq'(Stream, Term, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			writeq(Stream, Term),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	writeq(Stream, Term) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
-	).
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
@@ -20315,69 +20315,65 @@ create_logtalk_flag(Flag, Value, Options) :-
 % wraps writeq/1 call with the necessary operator settings
 
 '$lgt_iso_writeq'(Term, Operators) :-
+	'$lgt_install_operators'(Operators, [], Saved),
 	catch(
-		(	'$lgt_save_operators'(Operators, Saved),
-			'$lgt_add_operators'(Operators),
-			writeq(Term),
-			'$lgt_remove_operators'(Operators),
-			'$lgt_add_operators'(Saved)
+		(	writeq(Term) ->
+			Result = success
+		;	Result = failure
 		),
 		Error,
-		'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error)
+		Result = exception(Error)
+	),
+	'$lgt_restore_operators'(Saved, Result).
+
+
+
+% '$lgt_install_operators'(@list, +list, -list)
+%
+% save each declaration as it is replaced so that a later failure or
+% exception during installation only undoes the changes already made
+
+'$lgt_install_operators'([], Saved, Saved).
+
+'$lgt_install_operators'([Operator| Operators], Saved0, Saved) :-
+	(	catch(
+			'$lgt_install_operator'(Operator, Previous),
+			Error,
+			'$lgt_restore_operators'(Saved0, exception(Error))
+		) ->
+		'$lgt_install_operators'(Operators, [Previous| Saved0], Saved)
+	;	'$lgt_restore_operators'(Saved0, failure)
 	).
 
 
 
-% '$lgt_save_operators'(@list, -list)
-%
-% saves currently defined operators that might be
-% redefined when a list of operators is added
+% '$lgt_install_operator'(+compound, -compound)
 
-'$lgt_save_operators'([], []).
-
-'$lgt_save_operators'([op(_, Specifier, Operator)| Operators], Saved) :-
-	(	current_op(Priority, SCSpecifier, Operator),
-		'$lgt_same_operator_class'(Specifier, SCSpecifier) ->
-		Saved = [op(Priority, SCSpecifier, Operator)| Saved2]
-	;	Saved = Saved2
+'$lgt_install_operator'(op(Priority, Specifier, Operator), op(OldPriority, OldSpecifier, Operator)) :-
+	(	current_op(OldPriority, OldSpecifier, Operator),
+		'$lgt_same_operator_class'(Specifier, OldSpecifier) ->
+		true
+	;	OldPriority = 0,
+		OldSpecifier = Specifier
 	),
-	'$lgt_save_operators'(Operators, Saved2).
+	op(Priority, Specifier, Operator).
 
 
 
-% '$lgt_add_operators'(@list)
+% '$lgt_restore_operators'(@list, +nonvar)
 %
-% adds operators to the global operator table
+% restore the declarations in reverse installation order before
+% propagating the result of the I/O or operator declaration
 
-'$lgt_add_operators'([]).
+'$lgt_restore_operators'([], Result) :-
+	(	Result = exception(Error) ->
+		throw(Error)
+	;	Result == success
+	).
 
-'$lgt_add_operators'([op(Priority, Specifier, Operator)| Operators]) :-
+'$lgt_restore_operators'([op(Priority, Specifier, Operator)| Saved], Result) :-
 	op(Priority, Specifier, Operator),
-	'$lgt_add_operators'(Operators).
-
-
-
-% '$lgt_remove_operators'(@list)
-%
-% removes operators from the global operator table
-
-'$lgt_remove_operators'([]).
-
-'$lgt_remove_operators'([op(_, Specifier, Operator)| Operators]) :-
-	op(0, Specifier, Operator),
-	'$lgt_remove_operators'(Operators).
-
-
-
-% '$lgt_iso_stream_input_output_error_handler'(@list, @list, @nonvar)
-%
-% restores operator table to its state before the call
-% to one of the '$lgt_iso_read...' that raised an error
-
-'$lgt_iso_stream_input_output_error_handler'(Operators, Saved, Error) :-
-	'$lgt_remove_operators'(Operators),
-	'$lgt_add_operators'(Saved),
-	throw(Error).
+	'$lgt_restore_operators'(Saved, Result).
 
 
 
