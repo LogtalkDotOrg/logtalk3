@@ -101,7 +101,12 @@ sets them for the enclosing file or entity as expected.
 * FIXED: Singleton variable warnings for terms in an included file now use
 the flags and entity scope in effect where each term occurs. Previously, the
 compiler checked for singletons while reading the file, which could suppress
-valid warnings or report singletons in clauses skipped by conditional compilation.
+valid warnings or report singletons in clauses skipped by conditional
+compilation.
+
+* FIXED: Bug where messages would be missing from a log file when the
+`logtalk::message_prefix_file/6` hook predicate specified a different line
+prefix from the one used for console output.
 
 Library
 -------
@@ -323,6 +328,9 @@ without requiring the `diagrams.css` file.
 * UPDATED: The `lgt2svg.sh` and `lgt2svg.ps1` to also convert PlantUML `.puml`
 files using PlantUML 1.2026.3 or later. SVG is interactive by default, and the
 `-f` option selects other formats supported by PlantUML.
+
+* FIXED: Bug where the `tutor` tool would omit a message and its explanation
+from a log file when the file prefix differed from the console prefix.
 
 Examples
 --------

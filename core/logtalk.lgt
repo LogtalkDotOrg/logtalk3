@@ -28,9 +28,9 @@
 :- object(logtalk).
 
 	:- info([
-		version is 3:5:0,
+		version is 3:5:1,
 		author is 'Paulo Moura',
-		date is 2026-05-04,
+		date is 2026-12-18,
 		comment is 'Built-in object providing message printing, debugging, library, source file, halt predicates, and hacking methods.',
 		remarks is [
 			'Default message kinds' - '``silent``, ``silent(Key)``, ``banner``, ``help``, ``comment``, ``comment(Key)``, ``information``, ``information(Key)``, ``warning``, ``warning(Key)``, ``error``, ``error(Key)``, ``debug``, ``debug(Key)``, ``question``, and ``question(Key)``.',
@@ -440,9 +440,9 @@
 			default_message_prefix_stream(information, Prefix, Stream),
 			default_print_message_tokens(Kind, Tokens, Stream, Prefix)
 		),
-		(	message_prefix_file(Kind, Component, Prefix, File, Mode, Options) ->
+		(	message_prefix_file(Kind, Component, FilePrefix, File, Mode, Options) ->
 			open(File, Mode, FileStream, Options),
-			default_print_message_tokens(Kind, Tokens, FileStream, Prefix),
+			default_print_message_tokens(Kind, Tokens, FileStream, FilePrefix),
 			close(FileStream)
 		;	true
 		).

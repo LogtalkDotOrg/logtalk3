@@ -23,9 +23,9 @@
 	imports(tutor_explanations)).
 
 	:- info([
-		version is 0:86:0,
+		version is 0:86:1,
 		author is 'Paulo Moura',
-		date is 2026-03-28,
+		date is 2026-12-18,
 		comment is 'This object adds explanations and suggestions to selected compiler and developer tool warning and error messages.',
 		remarks is [
 			'Usage' - 'Simply load this object at startup using the goal ``logtalk_load(tutor(loader))``.'
@@ -59,9 +59,9 @@
 		logtalk::message_prefix_stream(Kind, Component, Prefix, Stream),
 		logtalk::print_message_tokens(Stream, Prefix, ExtendedTokens),
 		% take into account tools such as VSCode that require copying messages to a file for parsing
-		(	logtalk::message_prefix_file(Kind, Component, Prefix, File, Mode, Options) ->
+		(	logtalk::message_prefix_file(Kind, Component, FilePrefix, File, Mode, Options) ->
 			open(File, Mode, FileStream, Options),
-			logtalk::print_message_tokens(FileStream, Prefix, ExtendedTokens),
+			logtalk::print_message_tokens(FileStream, FilePrefix, ExtendedTokens),
 			close(FileStream)
 		;	true
 		).

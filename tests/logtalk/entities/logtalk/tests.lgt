@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:11:0,
+		version is 1:12:0,
 		author is 'Paulo Moura',
 		date is 2026-12-18,
 		comment is 'Unit tests for the "logtalk" built-in object.'
@@ -220,6 +220,24 @@
 			SourceExtensions
 		),
 		LogtalkPrologExtensions == SourceExtensions.
+
+	% print_message/3 tests
+
+	test(logtalk_32, true(Assertion), [cleanup((^^clean_text_output, ^^clean_file('message_log.txt')))]) :-
+		^^file_path('message_log.txt', File),
+		^^create_text_file(File, ''),
+		^^set_text_output(message_output, ''),
+		logtalk::print_message(information, file_prefix_test(File), [first, second]),
+		^^check_text_output(message_output, '% - first\n% - second\n'),
+		^^text_file_assertion(File, 'FILE - first\nFILE - second\n', Assertion).
+
+	:- multifile(logtalk::message_prefix_stream/4).
+	:- dynamic(logtalk::message_prefix_stream/4).
+	logtalk::message_prefix_stream(information, file_prefix_test(_), '% ', message_output).
+
+	:- multifile(logtalk::message_prefix_file/6).
+	:- dynamic(logtalk::message_prefix_file/6).
+	logtalk::message_prefix_file(information, file_prefix_test(File), 'FILE ', File, append, []).
 
 	% auxiliary predicates
 
