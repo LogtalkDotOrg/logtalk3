@@ -3452,15 +3452,19 @@ logtalk_make(Target) :-
 '$lgt_file_topological_sort'(Files, TopSorted) :-
 	sort(Files, FilesSorted),
 	ground(FilesSorted),
-	findall(
-		File-Dependency,
-		(	'$lgt_select'(File, FilesSorted, Rest),
-			'$lgt_member'(Dependency, Rest),
-			'$lgt_file_dependency'(File, Dependency)
+	(	FilesSorted = [_,_| _] ->
+		findall(
+			File-Dependency,
+			(	'$lgt_member'(File, FilesSorted),
+				'$lgt_file_dependency'(File, Dependency),
+				'$lgt_memberchk'(Dependency, FilesSorted)
+			),
+			Dependencies0
 		),
-		Dependencies
-	),
-	'$lgt_topological_sort'(FilesSorted, Dependencies, TopSorted).
+		sort(Dependencies0, Dependencies),
+		'$lgt_topological_sort'(FilesSorted, Dependencies, TopSorted)
+	;	TopSorted = FilesSorted
+	).
 
 
 '$lgt_topological_sort'(Files, Dependencies, Sorted) :-
@@ -3546,10 +3550,16 @@ logtalk_make(Target) :-
 '$lgt_file_dependency'(File, Dependency) :-
 	'$lgt_decompose_file_name'(File, Directory, Name, Extension),
 	atom_concat(Name, Extension, Basename),
-	'$lgt_file_dependency'(Basename, Directory, Dependency).
+	'$lgt_file_referenced_entity'(Basename, Directory, Other),
+	'$lgt_entity_property_'(Other, file_lines(OtherBasename, OtherDirectory, _, _)),
+	(	OtherDirectory \== Directory ->
+		true
+	;	OtherBasename \== Basename
+	),
+	atom_concat(OtherDirectory, OtherBasename, Dependency).
 
 
-'$lgt_file_dependency'(Basename, Directory, Dependency) :-
+'$lgt_file_referenced_entity'(Basename, Directory, Other) :-
 	'$lgt_current_object_'(Object, _, _, _, _, _, _, _, _, _, _),
 	'$lgt_entity_property_'(Object, file_lines(Basename, Directory, _, _)),
 	(	'$lgt_implements_protocol_'(Object, Other, _)
@@ -3564,16 +3574,9 @@ logtalk_make(Target) :-
 			true
 		;	'$lgt_current_category_'(Other, _, _, _, _, _)
 		)
-	),
-	'$lgt_entity_property_'(Other, file_lines(OtherBasename, OtherDirectory, _, _)),
-	(	OtherDirectory \== Directory ->
-		true
-	;	OtherBasename \== Basename
-	),
-	atom_concat(OtherDirectory, OtherBasename, Dependency),
-	!.
+	).
 
-'$lgt_file_dependency'(Basename, Directory, Dependency) :-
+'$lgt_file_referenced_entity'(Basename, Directory, Other) :-
 	'$lgt_current_category_'(Category, _, _, _, _, _),
 	'$lgt_entity_property_'(Category, file_lines(Basename, Directory, _, _)),
 	(	'$lgt_implements_protocol_'(Category, Other, _)
@@ -3585,26 +3588,12 @@ logtalk_make(Target) :-
 			true
 		;	'$lgt_current_category_'(Other, _, _, _, _, _)
 		)
-	),
-	'$lgt_entity_property_'(Other, file_lines(OtherBasename, OtherDirectory, _, _)),
-	(	OtherDirectory \== Directory ->
-		true
-	;	OtherBasename \== Basename
-	),
-	atom_concat(OtherDirectory, OtherBasename, Dependency),
-	!.
+	).
 
-'$lgt_file_dependency'(Basename, Directory, Dependency) :-
+'$lgt_file_referenced_entity'(Basename, Directory, Other) :-
 	'$lgt_current_protocol_'(Protocol, _, _, _, _),
 	'$lgt_entity_property_'(Protocol, file_lines(Basename, Directory, _, _)),
-	'$lgt_extends_protocol_'(Protocol, Other, _),
-	'$lgt_entity_property_'(Other, file_lines(OtherBasename, OtherDirectory, _, _)),
-	(	OtherDirectory \== Directory ->
-		true
-	;	OtherBasename \== Basename
-	),
-	atom_concat(OtherDirectory, OtherBasename, Dependency),
-	!.
+	'$lgt_extends_protocol_'(Protocol, Other, _).
 
 
 % with the exeption of GNU Prolog, which represents a file modification time

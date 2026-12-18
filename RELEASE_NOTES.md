@@ -42,6 +42,9 @@ This avoids generating chains such as `S0 = S1, S1 = S` after the cut in
 compiler now skips a pairwise scan of the clause head arguments. An existing
 early check already requires all head arguments to be distinct variables.
 
+* IMPROVED: Performance of the `logtalk_make` and `logtalk_make(all)` goals by
+using a faster file dependency order sorter.
+
 * FIXED: Removed an optimal-mode rewrite of an `X = Y, Y = Z` chain as `X = Z`
 in the middle or at the end of a clause body as `Y` was not guaranteed to be
 local to the chain, thus risking changes to the clause semantics (the cost of

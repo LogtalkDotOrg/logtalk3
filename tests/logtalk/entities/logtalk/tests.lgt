@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:10:0,
+		version is 1:11:0,
 		author is 'Paulo Moura',
-		date is 2025-11-11,
+		date is 2026-12-18,
 		comment is 'Unit tests for the "logtalk" built-in object.'
 	]).
 
@@ -145,6 +145,24 @@
 		findall(File, logtalk::loaded_file_property(File, library(core)), Files),
 		sort(Files, Sorted),
 		logtalk::loaded_files_topological_sort(Sorted, _TopSorted).
+
+	test(logtalk_29, true(Sorted == [B, A])) :-
+		object_property(sort_a, file(A)),
+		object_property(sort_b, file(B)),
+		logtalk::loaded_files_topological_sort([A, B, A], Sorted).
+
+	test(logtalk_30, true(Sorted == [C, A])) :-
+		object_property(sort_a, file(A)),
+		object_property(sort_c, file(C)),
+		logtalk::loaded_files_topological_sort([A, C], Sorted).
+
+	test(logtalk_31, true(Sorted == [Tester, A, B, C])) :-
+		object_property(sort_a, file(A)),
+		object_property(sort_b, file(B)),
+		object_property(sort_c, file(C)),
+		^^file_path('tester.lgt', Tester),
+		% B and C depend on each other and A depends on both
+		logtalk::loaded_files_topological_sort([C, B, Tester, A], Sorted).
 
 	% expand_library_path/2 tests
 
