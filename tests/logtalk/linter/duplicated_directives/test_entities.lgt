@@ -33,6 +33,25 @@
 
 
 
+:- object(duplicated_operator_scope_directive).
+
+	:- op(500, xfx, op_a).
+	:- public(op(500, xfx, op_a)).
+	:- public(op(500, xfx, op_a)).
+
+	:- protected(op(500, xfx, [op_b, op_c])).
+	:- protected(op(500, xfx, [op_b, op_d, op_c])).
+
+	:- private(op(500, xfx, op_e)).
+	:- private(op(500, xfx, op_e)).
+
+	:- set_logtalk_flag(duplicated_directives, silent).
+	:- public(op(500, xfx, op_a)).
+
+:- end_object.
+
+
+
 :- object(duplicated_multifile_directive).
 
 	:- public(foo/1).

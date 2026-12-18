@@ -113,6 +113,12 @@ ignore the first compiler option and `logtalk_load/2` omitted it from the
 file's `flags/1` property. A file with `optimize(on)` as its first option
 could thus be compiled or reloaded in normal mode.
 
+* FIXED: The compiler mistook a repeated operator scope declaration for a
+scope change because it compared the scope name with its internal
+representation. It therefore raised a permission error before checking the
+`duplicated_directives` flag. The compiler now also checks the remaining
+operators in a list after finding a duplicate.
+
 Library
 -------
 

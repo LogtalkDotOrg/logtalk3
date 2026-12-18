@@ -11178,9 +11178,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_scope_directive_resource'(op(Priority, Specifier, Operators), Scope, File, Lines, Ctx) :-
 	'$lgt_check'(operator_specification, op(Priority, Specifier, Operators)),
 	!,
-	'$lgt_check_for_duplicated_scope_directives'(op(Priority, Specifier, Operators), Scope),
 	'$lgt_scope'(Scope, InternalScope),
 	'$lgt_comp_ctx_mode'(Ctx, Mode),
+	'$lgt_check_operator_scope'(Priority, Specifier, Operators, Scope, InternalScope, Mode),
 	'$lgt_activate_entity_operators'(Priority, Specifier, Operators, InternalScope, File, Lines, Mode).
 
 '$lgt_compile_scope_directive_resource'(Functor/Arity, Scope, File, StartLine-EndLine, _) :-
@@ -11226,49 +11226,36 @@ create_logtalk_flag(Flag, Value, Options) :-
 	assertz('$lgt_pp_private_'(Functor, Arity, File, Lines)).
 
 
-'$lgt_check_for_duplicated_scope_directives'(op(_, _, []), _) :-
+'$lgt_check_operator_scope'(_, _, [], _, _, _) :-
 	!.
 
-'$lgt_check_for_duplicated_scope_directives'(op(Priority, Specifier, [Operator| Operators]), Scope) :-
+'$lgt_check_operator_scope'(Priority, Specifier, [Operator| Operators], Scope, InternalScope, Mode) :-
 	!,
-	(	'$lgt_pp_entity_operator_'(Priority, Specifier, Operator, Scope, OriginalFile, OriginalLines) ->
-		(	'$lgt_compiler_flag'(duplicated_directives, warning) ->
-			'$lgt_source_file_context'(File, Lines, Type, Entity),
-			Directive =.. [Scope, op(Priority, Specifier, Operator)],
-			'$lgt_increment_compiling_warnings_counter',
-			'$lgt_print_message'(
-				warning(duplicated_directives),
-				duplicated_directive(File, Lines, Type, Entity, Directive, OriginalFile, OriginalLines)
-			)
-		;	true
-		)
-	;	% allow a local operator to also be declared in a scope directive to simplify
-		% compilation of included files and compilation of modules as objects
-		'$lgt_pp_entity_operator_'(Priority, Specifier, Operator, OriginalScope, _, _),
-		OriginalScope \== l ->
-		throw(permission_error(modify, operator_scope, op(Priority, Specifier, Operator)))
-	;	'$lgt_check_for_duplicated_scope_directives'(op(Priority, Specifier, Operators), Scope)
-	).
+	'$lgt_check_operator_scope'(Priority, Specifier, Operator, Scope, InternalScope, Mode),
+	'$lgt_check_operator_scope'(Priority, Specifier, Operators, Scope, InternalScope, Mode).
 
-'$lgt_check_for_duplicated_scope_directives'(op(Priority, Specifier, Operator), Scope) :-
-	(	'$lgt_pp_entity_operator_'(Priority, Specifier, Operator, Scope, OriginalFile, OriginalLines) ->
-		(	'$lgt_compiler_flag'(duplicated_directives, warning) ->
-			'$lgt_source_file_context'(File, Lines, Type, Entity),
-			Directive =.. [Scope, op(Priority, Specifier, Operator)],
-			'$lgt_increment_compiling_warnings_counter',
-			'$lgt_print_message'(
-				warning(duplicated_directives),
-				duplicated_directive(File, Lines, Type, Entity, Directive, OriginalFile, OriginalLines)
-			)
-		;	true
-		)
-	;	% allow a local operator to also be declared in a scope directive to simplify
-		% compilation of included files and compilation of modules as objects
-		'$lgt_pp_entity_operator_'(Priority, Specifier, Operator, OriginalScope, _, _),
-		OriginalScope \== l ->
+'$lgt_check_operator_scope'(Priority, Specifier, Operator, Scope, InternalScope, Mode) :-
+	% allow a local operator to also be declared in a scope directive to simplify
+	% compilation of included files and compilation of modules as objects
+	'$lgt_pp_entity_operator_'(Priority, Specifier, Operator, OriginalScope, OriginalFile, OriginalLines),
+	OriginalScope \== l,
+	!,
+	(	OriginalScope \== InternalScope ->
 		throw(permission_error(modify, operator_scope, op(Priority, Specifier, Operator)))
+	;	Mode = compile(_,_,_),
+		'$lgt_compiler_flag'(duplicated_directives, warning) ->
+		'$lgt_source_file_context'(File, Lines, Type, Entity),
+		Directive =.. [Scope, op(Priority, Specifier, Operator)],
+		'$lgt_increment_compiling_warnings_counter',
+		'$lgt_print_message'(
+			warning(duplicated_directives),
+			duplicated_directive(File, Lines, Type, Entity, Directive, OriginalFile, OriginalLines)
+		)
 	;	true
 	).
+
+'$lgt_check_operator_scope'(_, _, _, _, _, _).
+
 
 '$lgt_check_for_duplicated_scope_directives'(Functor/Arity, Scope) :-
 	(	(	Scope == (public), '$lgt_pp_public_'(Functor, Arity, OriginalFile, OriginalLines)

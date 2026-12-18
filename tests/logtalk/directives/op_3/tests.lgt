@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:4:0,
+		version is 1:5:0,
 		author is 'Paulo Moura',
 		date is 2026-12-18,
 		comment is 'Unit tests for the op/3 built-in directive.'
@@ -97,6 +97,23 @@
 	test(op_3_15, true, [setup(set_global_operator), cleanup(clear_global_operators)]) :-
 		catch((op_3_io::write_output(_, term), fail), error(instantiation_error, _), true),
 		check_global_operators.
+
+	test(op_3_16, true(Operators == [500-xfx])) :-
+		create_object(Object, [], [
+			set_logtalk_flag(duplicated_directives, warning),
+			public(op(500, xfx, op_3_public)),
+			public(op(500, xfx, op_3_public))
+		], []),
+		findall(P-S, Object::current_op(P, S, op_3_public), Operators),
+		abolish_object(Object).
+
+	test(op_3_17, error(permission_error(modify, operator_scope, op(500, xfx, op_3_private)))) :-
+		create_object(_, [], [
+			set_logtalk_flag(duplicated_directives, silent),
+			public(op(500, xfx, op_3_public)),
+			private(op(500, xfx, op_3_private)),
+			public(op(500, xfx, [op_3_public, op_3_private]))
+		], []).
 
 	set_global_operator :-
 		op(500, xfy, op_3_shadowed).
