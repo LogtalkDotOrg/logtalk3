@@ -119,6 +119,11 @@ representation. It therefore raised a permission error before checking the
 `duplicated_directives` flag. The compiler now also checks the remaining
 operators in a list after finding a duplicate.
 
+* FIXED: When using the `duplicated_clauses(warning)` option, compiled clauses
+could be attributed to the line of a later duplicate or lose their source
+location altogether. This affected tools such as the SWI-Prolog tracer when
+source location output was enabled.
+
 Library
 -------
 

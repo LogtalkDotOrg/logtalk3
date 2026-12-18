@@ -23283,15 +23283,15 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_predicate_calls'(warning, Optimize) :-
 	% user-defined terms; as SourceData may be nil, we cannot perform the
 	% unification in the retract/1 goal otherwise we could skip terms
-	retract('$lgt_pp_entity_term_'(Term, SourceData, _)),
+	retract('$lgt_pp_entity_term_'(Term, SourceData, TermLines)),
 	(	SourceData = sd(Original, _, _, OriginalFile, OriginalLines),
 		% exclude directives
 		Original \= (:- _),
 		'$lgt_internal_term_template'(Term, Template),
-		'$lgt_pp_entity_term_'(Template, sd(Duplicate, _, _, File, Lines), _),
+		'$lgt_pp_entity_term_'(Template, sd(Duplicate, _, _, DuplicateFile, DuplicateLines), _),
 		% logical update semantics can enumerate the entity clause we just retracted
-		(	File == OriginalFile ->
-			Lines \== OriginalLines
+		(	DuplicateFile == OriginalFile ->
+			DuplicateLines \== OriginalLines
 		;	true
 		),
 		'$lgt_variant'(Original, Duplicate) ->
@@ -23300,17 +23300,17 @@ create_logtalk_flag(Flag, Value, Options) :-
 		(	Original = (_ --> _) ->
 			'$lgt_print_message'(
 				warning(duplicated_clauses),
-				duplicated_grammar_rule(File, Lines, Type, Entity, Original, OriginalFile, OriginalLines)
+				duplicated_grammar_rule(DuplicateFile, DuplicateLines, Type, Entity, Original, OriginalFile, OriginalLines)
 			)
 		;	'$lgt_print_message'(
 				warning(duplicated_clauses),
-				duplicated_clause(File, Lines, Type, Entity, Original, OriginalFile, OriginalLines)
+				duplicated_clause(DuplicateFile, DuplicateLines, Type, Entity, Original, OriginalFile, OriginalLines)
 			)
 		)
 	;	true
 	),
 	'$lgt_compile_predicate_calls'(Term, SourceData, Optimize, TTerm),
-	assertz('$lgt_pp_final_entity_term_'(TTerm, Lines)),
+	assertz('$lgt_pp_final_entity_term_'(TTerm, TermLines)),
 	fail.
 
 '$lgt_compile_predicate_calls'(silent, Optimize) :-
