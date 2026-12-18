@@ -2728,16 +2728,20 @@ logtalk_compile(Files, Flags) :-
 % sets the compiler flags
 
 '$lgt_set_compiler_flags'(Flags) :-
+	% individual flags in the options list override the linter group setting
+	(	'$lgt_member'(linter(Linter), Flags) ->
+		forall(
+			'$lgt_linter_flag_value'(Linter, Name, Value),
+			'$lgt_set_file_compiler_flag'(Name, Value)
+		)
+	;	true
+	),
 	'$lgt_assert_compiler_flags'(Flags),
 	% only one of the optimize and debug flags can be turned on at the same time
 	(	'$lgt_member'(optimize(on), Flags) ->
-		retractall('$lgt_pp_file_compiler_flag_'(debug, _)),
-		assertz('$lgt_pp_file_compiler_flag_'(debug, off))
+		'$lgt_set_file_compiler_flag'(debug, off)
 	;	'$lgt_member'(debug(on), Flags) ->
-		retractall('$lgt_pp_file_compiler_flag_'(optimize, _)),
-		assertz('$lgt_pp_file_compiler_flag_'(optimize, off))
-	;	'$lgt_member'(linter(Linter), Flags) ->
-		'$lgt_set_compiler_linter_flag'(Linter)
+		'$lgt_set_file_compiler_flag'(optimize, off)
 	;	true
 	),
 	(	'$lgt_pp_file_compiler_flag_'(hook, HookEntity) ->
@@ -2810,9 +2814,18 @@ logtalk_compile(Files, Flags) :-
 
 '$lgt_assert_compiler_flags'([Flag| Flags]) :-
 	Flag =.. [Name, Value],
-	retractall('$lgt_pp_file_compiler_flag_'(Name, _)),
-	assertz('$lgt_pp_file_compiler_flag_'(Name, Value)),
+	'$lgt_set_file_compiler_flag'(Name, Value),
 	'$lgt_assert_compiler_flags'(Flags).
+
+
+'$lgt_set_file_compiler_flag'(Name, Value) :-
+	retractall('$lgt_pp_file_compiler_flag_'(Name, _)),
+	assertz('$lgt_pp_file_compiler_flag_'(Name, Value)).
+
+
+'$lgt_set_entity_compiler_flag'(Name, Value) :-
+	retractall('$lgt_pp_entity_compiler_flag_'(Name, _)),
+	assertz('$lgt_pp_entity_compiler_flag_'(Name, Value)).
 
 
 
@@ -3857,34 +3870,27 @@ set_logtalk_flag(Flag, Value) :-
 	% pre-compile hook calls for better performance when compiling files
 	'$lgt_compile_hooks'(Value).
 
-'$lgt_set_compiler_flag'(linter, Value) :-
+'$lgt_set_compiler_flag'(linter, Linter) :-
 	!,
-	'$lgt_set_compiler_linter_flag'(Value).
+	forall(
+		'$lgt_linter_flag_value'(Linter, Flag, Value),
+		'$lgt_set_compiler_flag'(Flag, Value)
+	).
 
 '$lgt_set_compiler_flag'(Flag, Value) :-
 	retractall('$lgt_current_flag_'(Flag, _)),
 	assertz('$lgt_current_flag_'(Flag, Value)).
 
 
-'$lgt_set_compiler_linter_flag'(on) :-
-	forall(
-		'$lgt_linter_flag'(Flag),
-		'$lgt_set_compiler_flag'(Flag, warning)
-	).
+'$lgt_linter_flag_value'(on, Flag, warning) :-
+	'$lgt_linter_flag'(Flag).
 
-'$lgt_set_compiler_linter_flag'(default) :-
-	forall(
-		'$lgt_linter_flag'(Flag),
-		(	'$lgt_default_flag'(Flag, Default),
-			'$lgt_set_compiler_flag'(Flag, Default)
-		)
-	).
+'$lgt_linter_flag_value'(default, Flag, Value) :-
+	'$lgt_linter_flag'(Flag),
+	'$lgt_default_flag'(Flag, Value).
 
-'$lgt_set_compiler_linter_flag'(off) :-
-	forall(
-		'$lgt_linter_flag'(Flag),
-		'$lgt_set_compiler_flag'(Flag, silent)
-	).
+'$lgt_linter_flag_value'(off, Flag, silent) :-
+	'$lgt_linter_flag'(Flag).
 
 
 
@@ -10631,8 +10637,14 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_compile_logtalk_directive'(set_logtalk_flag(Flag, Value), _) :-
 	'$lgt_check'(read_write_flag, Flag),
 	'$lgt_check'(flag_value, Flag+Value),
-	retractall('$lgt_pp_entity_compiler_flag_'(Flag, _)),
-	assertz('$lgt_pp_entity_compiler_flag_'(Flag, Value)).
+	'$lgt_set_entity_compiler_flag'(Flag, Value),
+	(	Flag == linter ->
+		forall(
+			'$lgt_linter_flag_value'(Value, Name, Setting),
+			'$lgt_set_entity_compiler_flag'(Name, Setting)
+		)
+	;	true
+	).
 
 % declare an entity as built-in
 

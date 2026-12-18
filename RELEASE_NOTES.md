@@ -79,6 +79,12 @@ an entity defining local operators could leave those operators in effect, and
 an exception could remove a pre-existing operator declaration. The runtime now
 restores the previous operator declarations in both cases.
 
+* FIXED: Passing a `linter/1` option to `logtalk_compile/2` or `logtalk_load/2`
+goals could change the session's linter flags or be ignored when combined with
+`debug(on)` or `optimize(on)`. The option now sets the individual linter flags
+for the files being compiled. A `set_logtalk_flag(linter, Value)` directive
+sets them for the enclosing file or entity as expected.
+
 Library
 -------
 
