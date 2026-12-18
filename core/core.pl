@@ -8512,20 +8512,9 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_report_singleton_variables'(+compilation_mode, @list, @term, +atom, @pair(integer))
-%
-% reports the singleton variables found while compiling an entity term in the given mode
-
-'$lgt_report_singleton_variables'(runtime, _, _, _, _).
-
-'$lgt_report_singleton_variables'(compile(_,_,_), Singletons, Term, File, Lines) :-
-	'$lgt_report_singleton_variables'(Singletons, Term, File, Lines).
-
-
-
 % '$lgt_report_singleton_variables'(@list, @term, +atom, @pair(integer))
 %
-% reports the singleton variables found while compiling an entity term
+% reports the singleton variables found while compiling a source term
 
 '$lgt_report_singleton_variables'([], _, _, _).
 
@@ -9544,6 +9533,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 	retractall('$lgt_pp_term_source_data_'(_, _, _, _, _)),
 	assertz('$lgt_pp_term_source_data_'(Term, VariableNames, Singletons, File, Lines)),
 	'$lgt_check'(nonvar, Term, term),
+	'$lgt_report_singleton_variables'(Singletons, Term, File, Lines),
 	% only the compilation context mode should be shared between different terms
 	'$lgt_comp_ctx'(Ctx, _, _, _, _, _, _, _, _, _, _, Mode, _, _, _),
 	'$lgt_comp_ctx'(NewCtx, _, _, _, _, _, _, _, _, _, _, Mode, _, Lines, _),
@@ -29388,7 +29378,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 	'$lgt_read_term'(Stream, NextTerm, [variable_names(NextVariableNames), singletons(NextSingletons)], NextLines),
 	'$lgt_read_stream_to_terms'(NextTerm, NextVariableNames, NextSingletons, NextLines, File, Stream, Terms, Mode).
 '$lgt_read_stream_to_terms'(Term, VariableNames, Singletons, Lines, File, Stream, [Term-sd(VariableNames,Singletons,Lines)| Terms], Mode) :-
-	'$lgt_report_singleton_variables'(Mode, Singletons, Term, File, Lines),
 	'$lgt_read_term'(Stream, NextTerm, [variable_names(NextVariableNames), singletons(NextSingletons)], NextLines),
 	'$lgt_read_stream_to_terms'(NextTerm, NextVariableNames, NextSingletons, NextLines, File, Stream, Terms, Mode).
 

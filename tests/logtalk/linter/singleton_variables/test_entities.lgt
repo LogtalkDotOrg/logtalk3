@@ -34,3 +34,6 @@
 		write(C).
 
 :- end_object.
+
+
+:- include(included_singletons).

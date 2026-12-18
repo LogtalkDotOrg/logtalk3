@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2024-08-13,
+		date is 2026-12-18,
 		comment is 'Unit tests for the ``singleton_variables`` linter flag.'
 	]).
 
@@ -41,7 +41,7 @@
 
 	setup :-
 		cleanup,
-		logtalk_compile(test_entities, [singleton_variables(warning)]).
+		logtalk_compile(test_entities, [singleton_variables(warning), clean(on)]).
 
 	cleanup :-
 		retractall(singleton_variables(_, _, _, _)),
@@ -64,6 +64,14 @@
 
 	test(singleton_variables_linter_flag_06, true(type::valid(ground(list), Tokens))) :-
 		phrase(logtalk::message_tokens(singleton_variables(file, 1-2, object, singleton_variables, [foo], foo), core), Tokens).
+
+	test(singleton_variables_linter_flag_07, true(Warnings == [['FileSingleton']])) :-
+		^^file_path('included_singletons.lgt', File),
+		findall(Names, singleton_variables(File, _, Names, _), Warnings).
+
+	test(singleton_variables_linter_flag_08, true(Warnings == [['Reported']])) :-
+		^^file_path('included_singletons.lgt', File),
+		findall(Names, singleton_variables(File, _, object, included_singletons, Names, _), Warnings).
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).

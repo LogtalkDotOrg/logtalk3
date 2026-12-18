@@ -85,6 +85,11 @@ goals could change the session's linter flags or be ignored when combined with
 for the files being compiled. A `set_logtalk_flag(linter, Value)` directive
 sets them for the enclosing file or entity as expected.
 
+* FIXED: Singleton variable warnings for terms in an included file now use
+the flags and entity scope in effect where each term occurs. Previously, the
+compiler checked for singletons while reading the file, which could suppress
+valid warnings or report singletons in clauses skipped by conditional compilation.
+
 Library
 -------
 
