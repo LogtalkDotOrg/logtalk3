@@ -2491,7 +2491,7 @@ logtalk_compile(Files) :-
 '$lgt_logtalk_compile_files'(Files, Directory) :-
 	'$lgt_init_warnings_counter'(logtalk_compile(Files)),
 	'$lgt_check_and_expand_source_files'(Files, ExpandedFiles),
-	'$lgt_compile_files'(ExpandedFiles, ['$relative_to'(Directory)]),
+	'$lgt_compile_files'(ExpandedFiles, [], Directory),
 	'$lgt_report_warning_numbers'(logtalk_compile(Files)),
 	'$lgt_clean_pp_file_clauses'.
 
@@ -2538,10 +2538,8 @@ logtalk_compile(Files, Flags) :-
 	'$lgt_init_warnings_counter'(logtalk_compile(Files, Flags)),
 	'$lgt_check_and_expand_source_files'(Files, ExpandedFiles),
 	'$lgt_check_compiler_flags'(Flags),
-	(	'$lgt_member'(relative_to(_), Flags) ->
-		'$lgt_compile_files'(ExpandedFiles, Flags)
-	;	'$lgt_compile_files'(ExpandedFiles, ['$relative_to'(Directory)| Flags])
-	),
+	'$lgt_base_directory'(Flags, Directory, BaseDirectory),
+	'$lgt_compile_files'(ExpandedFiles, Flags, BaseDirectory),
 	'$lgt_report_warning_numbers'(logtalk_compile(Files, Flags)),
 	'$lgt_clean_pp_file_clauses'.
 
@@ -2722,6 +2720,13 @@ logtalk_compile(Files, Flags) :-
 	throw(error(type_error(list, Flags), _)).
 
 
+'$lgt_base_directory'(Flags, DefaultDirectory, BaseDirectory) :-
+	(	'$lgt_member'(relative_to(BaseDirectory), Flags) ->
+		true
+	;	BaseDirectory = DefaultDirectory
+	).
+
+
 
 % '$lgt_set_compiler_flags'(@list)
 %
@@ -2859,7 +2864,7 @@ logtalk_load(Files) :-
 '$lgt_logtalk_load_files'(Files, Directory) :-
 	'$lgt_init_warnings_counter'(logtalk_load(Files)),
 	'$lgt_check_and_expand_source_files'(Files, ExpandedFiles),
-	'$lgt_load_files'(ExpandedFiles, ['$relative_to'(Directory)]),
+	'$lgt_load_files'(ExpandedFiles, [], Directory),
 	'$lgt_report_warning_numbers'(logtalk_load(Files)),
 	'$lgt_clean_pp_file_clauses'.
 
@@ -2908,10 +2913,8 @@ logtalk_load(Files, Flags) :-
 	'$lgt_init_warnings_counter'(logtalk_load(Files, Flags)),
 	'$lgt_check_and_expand_source_files'(Files, ExpandedFiles),
 	'$lgt_check_compiler_flags'(Flags),
-	(	'$lgt_member'(relative_to(_), Flags) ->
-		'$lgt_load_files'(ExpandedFiles, Flags)
-	;	'$lgt_load_files'(ExpandedFiles, ['$relative_to'(Directory)| Flags])
-	),
+	'$lgt_base_directory'(Flags, Directory, BaseDirectory),
+	'$lgt_load_files'(ExpandedFiles, Flags, BaseDirectory),
 	'$lgt_report_warning_numbers'(logtalk_load(Files, Flags)),
 	'$lgt_clean_pp_file_clauses'.
 
@@ -7295,35 +7298,35 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_load_files'(@source_file_name, @list(compiler_flag))
-% '$lgt_load_files'(@list(source_file_name), @list(compiler_flag))
+% '$lgt_load_files'(@source_file_name, @list(compiler_flag), +atom)
+% '$lgt_load_files'(@list(source_file_name), @list(compiler_flag), +atom)
 %
 % compiles to disk and then loads to memory a source file or a list of source files
 %
 % a call to this predicate can trigger other calls to it, therefore we *must* clean
 % the compilation auxiliary predicates *before* compiling a file
 
-'$lgt_load_files'([], _) :-
+'$lgt_load_files'([], _, _) :-
 	!.
 
-'$lgt_load_files'([File| Files], Flags) :-
+'$lgt_load_files'([File| Files], Flags, BaseDirectory) :-
 	!,
 	'$lgt_clean_pp_file_clauses',
 	'$lgt_set_compiler_flags'(Flags),
-	'$lgt_load_file'(File, Flags),
-	'$lgt_load_files'(Files, Flags).
+	'$lgt_load_file'(File, Flags, BaseDirectory),
+	'$lgt_load_files'(Files, Flags, BaseDirectory).
 
-'$lgt_load_files'(File, Flags) :-
-	'$lgt_load_files'([File], Flags).
+'$lgt_load_files'(File, Flags, BaseDirectory) :-
+	'$lgt_load_files'([File], Flags, BaseDirectory).
 
 
 
-% '$lgt_load_file'(@source_file_name, @list)
+% '$lgt_load_file'(@source_file_name, @list(compiler_flag), +atom)
 %
 % compiles to disk and then loads to memory a source file
 
-'$lgt_load_file'(File, [RelativeTo| Flags]) :-
-	(	'$lgt_source_file_name'(File, [RelativeTo| Flags], Directory, Name, Extension, SourceFile),
+'$lgt_load_file'(File, Flags, BaseDirectory) :-
+	(	'$lgt_source_file_name'(File, BaseDirectory, Directory, Name, Extension, SourceFile),
 		\+ '$lgt_file_loading_stack_'(SourceFile, Directory),
 		atom_concat(Name, Extension, Basename),
 		(	'$lgt_loaded_file_'(Basename, Directory, _, _, _, _, _)
@@ -7333,7 +7336,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 		;	'$lgt_file_exists'(SourceFile)
 		) ->
 		true
-	;	'$lgt_source_file_name'(File, [RelativeTo| Flags], Directory, Name, Extension, SourceFile),
+	;	'$lgt_source_file_name'(File, BaseDirectory, Directory, Name, Extension, SourceFile),
 		'$lgt_file_loading_stack_'(SourceFile, Directory) ->
 		% file trying to recursively load itself
 		throw(error(permission_error(load, file, File), _))
@@ -7579,23 +7582,23 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_compile_files'(@source_file_name, @list(compiler_flag))
-% '$lgt_compile_files'(@list(source_file_name), @list(compiler_flag))
+% '$lgt_compile_files'(@source_file_name, @list(compiler_flag), +atom)
+% '$lgt_compile_files'(@list(source_file_name), @list(compiler_flag), +atom)
 %
 % compiles to disk a source file or a list of source files
 %
 % a call to this predicate can trigger other calls to it, therefore we *must*
 % clean the compilation auxiliary predicates *before* compiling a file
 
-'$lgt_compile_files'([], _) :-
+'$lgt_compile_files'([], _, _) :-
 	!,
 	retractall('$lgt_pp_file_paths_flags_'(_, _, _, _, _)).
 
-'$lgt_compile_files'([File| Files], [RelativeTo| Flags]) :-
+'$lgt_compile_files'([File| Files], Flags, BaseDirectory) :-
 	!,
 	'$lgt_clean_pp_file_clauses',
 	'$lgt_set_compiler_flags'(Flags),
-	(	'$lgt_source_file_name'(File, [RelativeTo| Flags], Directory, Name, Extension, SourceFile),
+	(	'$lgt_source_file_name'(File, BaseDirectory, Directory, Name, Extension, SourceFile),
 		'$lgt_file_exists'(SourceFile) ->
 		true
 	;	throw(error(existence_error(file, File), _))
@@ -7609,10 +7612,10 @@ create_logtalk_flag(Flag, Value, Options) :-
 	),
 	assertz('$lgt_pp_file_paths_flags_'(Basename, Directory, SourceFile, ObjectFile, Flags)),
 	'$lgt_compile_file'(SourceFile, Flags, ObjectFile, compiling),
-	'$lgt_compile_files'(Files, [RelativeTo| Flags]).
+	'$lgt_compile_files'(Files, Flags, BaseDirectory).
 
-'$lgt_compile_files'(File, Flags) :-
-	'$lgt_compile_files'([File], Flags).
+'$lgt_compile_files'(File, Flags, BaseDirectory) :-
+	'$lgt_compile_files'([File], Flags, BaseDirectory).
 
 
 
@@ -7705,7 +7708,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 
 
-% '$lgt_source_file_name'(+atom, +list(callable), -atom, -atom, -atom, -atom)
+% '$lgt_source_file_name'(+atom, +atom, -atom, -atom, -atom, -atom)
 %
 % converts a source file specification into a source file directory, basename,
 % and full path
@@ -7718,7 +7721,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 % file extension; callers should test if the returned full path exists and
 % commit to that solution when not simply generating all possible solutions
 
-'$lgt_source_file_name'(FilePath, Flags, Directory, Name, Extension, SourceFile) :-
+'$lgt_source_file_name'(FilePath, BaseDirectory, Directory, Name, Extension, SourceFile) :-
 	(	(	sub_atom(FilePath, 0, 1, _, '/')
 			% this covers the case of embedded applications created in a POSIX system
 			% and being run on a Windows system where a path starting with a slash
@@ -7731,13 +7734,11 @@ create_logtalk_flag(Flag, Value, Options) :-
 		(	once('$lgt_file_loading_stack_'(_, ParentDirectory)),
 			% parent file exists; try first a path relative to its directory
 			atom_concat(ParentDirectory, FilePath, SourceFile0)
-		;	(	'$lgt_member'(relative_to(BasePath), Flags)
-			;	'$lgt_member'('$relative_to'(BasePath), Flags)
-			),
-			(	sub_atom(BasePath, _, 1, 0, '/') ->
-				atom_concat(BasePath, FilePath, SourceFile0)
-			;	atom_concat(BasePath, '/', BasePathSlash),
-				atom_concat(BasePathSlash, FilePath, SourceFile0)
+		;	BaseDirectory \== '.',	% the working directory is searched below
+			(	sub_atom(BaseDirectory, _, 1, 0, '/') ->
+				atom_concat(BaseDirectory, FilePath, SourceFile0)
+			;	atom_concat(BaseDirectory, '/', BaseDirectorySlash),
+				atom_concat(BaseDirectorySlash, FilePath, SourceFile0)
 			)
 		;	% we may have a relative file path without any parent file
 			% (e.g., when the user changes the working directory to the
@@ -10342,7 +10343,7 @@ create_logtalk_flag(Flag, Value, Options) :-
 '$lgt_expand_module_file_specification'(FileSpec, ExpandedFile) :-
 	(	atom(FileSpec),
 		% try to expand to an existing Prolog file
-		'$lgt_source_file_name'(FileSpec, [], _, _, Extension, ExpandedFile),
+		'$lgt_source_file_name'(FileSpec, '.', _, _, Extension, ExpandedFile),
 		'$lgt_file_extension'(prolog, Extension),
 		'$lgt_file_exists'(ExpandedFile) ->
 		true
@@ -25919,8 +25920,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 % backend Prolog compiler and loader options
 '$lgt_valid_flag'(prolog_compiler).
 '$lgt_valid_flag'(prolog_loader).
-% internal flags
-'$lgt_valid_flag'('$relative_to').
 
 
 
@@ -26089,12 +26088,6 @@ create_logtalk_flag(Flag, Value, Options) :-
 
 '$lgt_valid_flag_value'(source_data, on) :- !.
 '$lgt_valid_flag_value'(source_data, off) :- !.
-
-% internal flags
-
-'$lgt_valid_flag_value'('$relative_to', Directory) :-
-	% internal flag; just for documenting value type
-	atom(Directory).
 
 % backend Prolog compiler and loader options
 
@@ -29259,13 +29252,13 @@ create_logtalk_flag(Flag, Value, Options) :-
 		throw(FileError)
 	),
 	% find the full file name as the extension may be missing
-	(	'$lgt_source_file_name'(ExpandedFile, [], Directory, _, _, SourceFile),
+	(	'$lgt_source_file_name'(ExpandedFile, '.', Directory, _, _, SourceFile),
 		% avoid a loading loop by checking that the file name is different
 		% from the name of the file containing the include/1 directive
 		\+ '$lgt_pp_file_paths_flags_'(_, _, SourceFile, _, _),
 		'$lgt_file_exists'(SourceFile) ->
 		true
-	;	'$lgt_source_file_name'(ExpandedFile, [], Directory, _, _, SourceFile),
+	;	'$lgt_source_file_name'(ExpandedFile, '.', Directory, _, _, SourceFile),
 		'$lgt_pp_file_paths_flags_'(_, _, SourceFile, _, _) ->
 		throw(permission_error(include, file, File))
 	;	throw(existence_error(file, File))

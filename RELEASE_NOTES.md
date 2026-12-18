@@ -108,6 +108,11 @@ compilation.
 `logtalk::message_prefix_file/6` hook predicate specified a different line
 prefix from the one used for console output.
 
+* FIXED: With an explicit `relative_to/1` option, `logtalk_compile/2` could
+ignore the first compiler option and `logtalk_load/2` omitted it from the
+file's `flags/1` property. A file with `optimize(on)` as its first option
+could thus be compiled or reloaded in normal mode.
+
 Library
 -------
 

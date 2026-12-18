@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2018-02-09,
+		date is 2026-12-18,
 		comment is 'Unit tests for the logtalk_compile/1-2 built-in predicates.'
 	]).
 
@@ -177,5 +177,23 @@
 
 	succeeds(logtalk_compile_2_27) :-
 		logtalk_compile(a10, []).
+
+	test(logtalk_compile_2_28, true(Optimize-Flags == on-Options)) :-
+		^^file_path(relative, Directory),
+		Options = [optimize(on), relative_to(Directory), clean(on)],
+		logtalk_compile(relative_source, Options),
+		retract(compilation_(Optimize, Flags)).
+
+	:- private(compilation_/2).
+	:- dynamic(compilation_/2).
+
+	:- multifile(logtalk::message_hook/4).
+	:- dynamic(logtalk::message_hook/4).
+
+	logtalk::message_hook(compiling_file(_, _), silent(compiling), core, _) :-
+		logtalk_load_context(basename, 'relative_source.lgt'),
+		current_logtalk_flag(optimize, Optimize),
+		logtalk_load_context(flags, Flags),
+		assertz(compilation_(Optimize, Flags)).
 
 :- end_object.

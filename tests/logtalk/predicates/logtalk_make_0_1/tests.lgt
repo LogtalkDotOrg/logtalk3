@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:9:0,
+		version is 0:10:0,
 		author is 'Paulo Moura',
 		date is 2026-12-18,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
@@ -69,12 +69,16 @@
 
 	test(logtalk_make_1_all_03, true({foo(4)})) :-
 		main_file(Main),
-		logtalk_load(Main, [reload(changed)]),
+		object_property(tests, file(_, Directory)),
+		Flags = [optimize(on), reload(changed), relative_to(Directory)],
+		logtalk_load(Main, Flags),
 		% pause for two seconds to try to ensure that the updated
 		% main file will have a different modification time
 		os::sleep(2),
 		update_main_file(_),
-		logtalk_make(all).
+		logtalk_make(all),
+		logtalk::loaded_file_property(Main, mode(optimal)),
+		logtalk::loaded_file_property(Main, flags(Flags)).
 
 	test(logtalk_make_1_all_04, true({bar(4)})) :-
 		% pause for two seconds to try to ensure that the updated
