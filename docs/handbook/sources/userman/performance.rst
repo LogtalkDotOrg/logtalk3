@@ -200,12 +200,11 @@ an application footprint.
 Circular references
 -------------------
 
-Circular references, i.e. two objects sending messages to each other, are
-relatively costly and should be avoided if possible as they prevent using
-static binding for the messages sent from the first loaded object to the
-second object. The :ref:`logtalk_make(circular) <predicates_logtalk_make_1>`
-goal (or its ``{@}`` top-level abbreviation) can be used to scan for circular
-entity dependencies.
+Circular references arise when a chain of message sends leads back to the
+first object. They can prevent static binding for messages sent to objects
+loaded later. The :ref:`logtalk_make(circular) <predicates_logtalk_make_1>`
+goal (or its ``{@}`` top-level abbreviation) reports cycles involving two,
+three, or four distinct objects.
 
 Debug mode overhead
 -------------------

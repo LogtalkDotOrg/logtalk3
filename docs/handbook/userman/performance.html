@@ -310,12 +310,11 @@ an application footprint.</p>
 </section>
 <section id="circular-references">
 <h2>Circular references<a class="headerlink" href="#circular-references" title="Link to this heading"></a></h2>
-<p>Circular references, i.e. two objects sending messages to each other, are
-relatively costly and should be avoided if possible as they prevent using
-static binding for the messages sent from the first loaded object to the
-second object. The <a class="reference internal" href="../refman/predicates/logtalk_make_1.html#predicates-logtalk-make-1"><span class="std std-ref">logtalk_make(circular)</span></a>
-goal (or its <code class="docutils literal notranslate"><span class="pre">{&#64;}</span></code> top-level abbreviation) can be used to scan for circular
-entity dependencies.</p>
+<p>Circular references arise when a chain of message sends leads back to the
+first object. They can prevent static binding for messages sent to objects
+loaded later. The <a class="reference internal" href="../refman/predicates/logtalk_make_1.html#predicates-logtalk-make-1"><span class="std std-ref">logtalk_make(circular)</span></a>
+goal (or its <code class="docutils literal notranslate"><span class="pre">{&#64;}</span></code> top-level abbreviation) reports cycles involving two,
+three, or four distinct objects.</p>
 </section>
 <section id="debug-mode-overhead">
 <h2>Debug mode overhead<a class="headerlink" href="#debug-mode-overhead" title="Link to this heading"></a></h2>

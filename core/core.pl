@@ -3164,7 +3164,10 @@ logtalk_make(Target) :-
 
 '$lgt_logtalk_make'(circular) :-
 	'$lgt_print_message'(comment(make), scanning_for_circular_dependencies),
-	setof(CircularReference, '$lgt_circular_reference'(CircularReference), CircularReferences),
+	findall(Calls, '$lgt_object_calls'(Calls), Graph),
+	findall(CircularReference, '$lgt_circular_reference'(Graph, CircularReference), References),
+	References \== [],
+	sort(References, CircularReferences),
 	'$lgt_print_message'(warning(make), circular_references(CircularReferences)),
 	fail.
 '$lgt_logtalk_make'(circular) :-
@@ -3391,58 +3394,48 @@ logtalk_make(Target) :-
 	).
 
 
-% find circular dependencies for logtalk_make(circular); we only check
-% for mutual and triangular dependencies due to the computational cost
+% find directed cycles of two, three, or four distinct objects for logtalk_make(circular)
 
-% mutual dependency
-'$lgt_circular_reference'((Object1-Object2)-references([Path1-Line1,Path2-Line2])) :-
-	'$lgt_current_object_'(Object1, _, _, _, _, _, _, _, _, _, _),
-	'$lgt_current_object_'(Object2, _, _, _, _, _, _, _, _, _, _),
-	Object1 \== Object2,
-	functor(Object1, Functor1, Arity1),
-	functor(Object2, Functor2, Arity2),
-	Functor1-Arity1 @< Functor2-Arity2,
-	(	'$lgt_entity_property_'(Object1, calls(Entity2::_, _, _, _, Line1)),
-		nonvar(Entity2), Entity2 = Object2,
-		'$lgt_entity_property_'(Object2, calls(Entity1::_, _, _, _, Line2)),
-		nonvar(Entity1), Entity1 = Object1 ->
-		true
-	;	fail
-	),
-	'$lgt_circular_reference_object_path'(Object1, Path1),
-	'$lgt_circular_reference_object_path'(Object2, Path2).
-% triangular dependency
-'$lgt_circular_reference'((Object1-Object2-Object3)-references([Path1-Line1,Path2-Line2,Path3-Line3])) :-
-	'$lgt_current_object_'(Object1, _, _, _, _, _, _, _, _, _, _),
-	'$lgt_current_object_'(Object2, _, _, _, _, _, _, _, _, _, _),
-	Object1 \== Object2,
-	'$lgt_current_object_'(Object3, _, _, _, _, _, _, _, _, _, _),
-	Object1 \== Object3,
-	Object2 \== Object3,
-	functor(Object1, Functor1, Arity1),
-	functor(Object2, Functor2, Arity2),
-	Functor1-Arity1 @< Functor2-Arity2,
-	functor(Object3, Functor3, Arity3),
-	Functor2-Arity2 @< Functor3-Arity3,
-	(	'$lgt_entity_property_'(Object1, calls(Entity2::_, _, _, _, Line1)),
-		nonvar(Entity2), Entity2 = Object2,
-		'$lgt_entity_property_'(Object2, calls(Entity3::_, _, _, _, Line2)),
-		nonvar(Entity3), Entity3 = Object3,
-		'$lgt_entity_property_'(Object3, calls(Entity1::_, _, _, _, Line3)),
-		nonvar(Entity1), Entity1 = Object1 ->
-		true
-	;	fail
-	),
-	'$lgt_circular_reference_object_path'(Object1, Path1),
-	'$lgt_circular_reference_object_path'(Object2, Path2),
-	'$lgt_circular_reference_object_path'(Object3, Path3).
+'$lgt_circular_reference'(Graph, CircularReference) :-
+	'$lgt_member'(calls(Key1, Object1, Path1, Calls1), Graph),
+	'$lgt_member'(Key2-Line1, Calls1),
+	% start at the smallest identifier to report each cycle once in its call direction
+	Key1 @< Key2,
+	'$lgt_memberchk'(calls(Key2, Object2, Path2, Calls2), Graph),
+	(	'$lgt_memberchk'(Key1-Line2, Calls2),
+		CircularReference = (Object1-Object2)-references([Path1-Line1,Path2-Line2])
+	;	'$lgt_member'(Key3-Line2, Calls2),
+		Key1 @< Key3,
+		Key2 \== Key3,
+		'$lgt_memberchk'(calls(Key3, Object3, Path3, Calls3), Graph),
+		(	'$lgt_memberchk'(Key1-Line3, Calls3),
+			CircularReference = (Object1-Object2-Object3)-references([Path1-Line1,Path2-Line2,Path3-Line3])
+		;	'$lgt_member'(Key4-Line3, Calls3),
+			Key1 @< Key4,
+			Key2 \== Key4,
+			Key3 \== Key4,
+			'$lgt_memberchk'(calls(Key4, Object4, Path4, Calls4), Graph),
+			'$lgt_memberchk'(Key1-Line4, Calls4),
+			CircularReference = (Object1-Object2-Object3-Object4)-references([Path1-Line1,Path2-Line2,Path3-Line3,Path4-Line4])
+		)
+	).
 
 
-'$lgt_circular_reference_object_path'(Object, Path) :-
+'$lgt_object_calls'(calls(Functor/Arity, Object, Path, Calls)) :-
+	'$lgt_current_object_'(Object, _, _, _, _, _, _, _, _, _, _),
+	% group calls by receiver and keep the first call site for each directed edge
+	findall(Callee-Line, bagof(Site, '$lgt_object_call_site'(Object, Callee, Site), [Line| _]), Calls),
+	Calls \== [],
+	functor(Object, Functor, Arity),
 	(	'$lgt_entity_property_'(Object, file_lines(File, Directory, _, _)) ->
 		atom_concat(Directory, File, Path)
 	;	Path = ''
 	).
+
+'$lgt_object_call_site'(Object, Functor/Arity, Site) :-
+	'$lgt_entity_property_'(Object, calls(Callee::_, _, _, _, Site)),
+	nonvar(Callee),
+	functor(Callee, Functor, Arity).
 
 
 % '$lgt_file_topological_sort'(+list(atom), --list(atom))

@@ -23,14 +23,17 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:8:0,
+		version is 0:9:0,
 		author is 'Paulo Moura',
-		date is 2026-10-24,
+		date is 2026-12-18,
 		comment is 'Unit tests for the logtalk_make/0-1 built-in predicates.'
 	]).
 
 	:- private(target_action_/1).
 	:- dynamic(target_action_/1).
+
+	:- private(circular_references_/1).
+	:- dynamic(circular_references_/1).
 
 	setup :-
 		create_main_file(_),
@@ -41,7 +44,8 @@
 		^^clean_file(Main),
 		included_file(Included),
 		^^clean_file(Included),
-		retractall(target_action_(_)).
+		retractall(target_action_(_)),
+		retractall(circular_references_(_)).
 
 	% logtalk_make/0 tests
 
@@ -107,6 +111,49 @@
 		target_action_(Action),
 		Action == circular.
 
+	test(logtalk_make_1_circular_03, true(^^variant(Reported, Expected))) :-
+		^^file_path('cycles.lgt', Path),
+		logtalk_load(Path, [source_data(on), unknown_entities(silent)]),
+		logtalk_make(circular),
+		circular_references_(References),
+		findall(
+			Cycle-references([Path-Line| Sites]),
+			list::member(Cycle-references([Path-Line| Sites]), References),
+			Reported
+		),
+		call_site(cycle_a, cycle_b(_), AB),
+		call_site(cycle_a, cycle_c, AC),
+		call_site(cycle_b(_), cycle_a, BA),
+		call_site(cycle_b(_), cycle_c, BC),
+		call_site(cycle_c, cycle_a, CA),
+		call_site(cycle_c, cycle_b(_), CB),
+		sort([
+			(cycle_a-cycle_b(_))-references([AB, BA]),
+			(cycle_a-cycle_c)-references([AC, CA]),
+			(cycle_b(_)-cycle_c)-references([BC, CB]),
+			(cycle_a-cycle_b(_)-cycle_c)-references([AB, BC, CA]),
+			(cycle_a-cycle_c-cycle_b(_))-references([AC, CB, BA])
+		], Expected).
+
+	test(logtalk_make_1_circular_04, true(Reported == Expected)) :-
+		four_object_cycles(References),
+		findall(Cycle, list::member(Cycle-_, References), Reported),
+		% the two diagonals allow the middle cycle in only one direction
+		Expected = [ring_a-ring_b-ring_c-ring_d, ring_a-ring_c-ring_b-ring_d, ring_a-ring_d-ring_c-ring_b].
+
+	test(logtalk_make_1_circular_05) :-
+		four_object_cycles(References),
+		References \== [],
+		forall(
+			list::member((A-B-C-D)-Sites, References),
+			(	call_site(A, B, AB),
+				call_site(B, C, BC),
+				call_site(C, D, CD),
+				call_site(D, A, DA),
+				Sites == [AB, BC, CD, DA]
+			)
+		).
+
 	test(logtalk_make_1_documentation_01) :-
 		logtalk_make(documentation).
 
@@ -125,6 +172,27 @@
 		logtalk_make(optimal).
 
 	% auxiliary predicates
+
+	four_object_cycles(References) :-
+		^^file_path('ring_ac.lgt', FileAC),
+		^^file_path('ring_bd.lgt', FileBD),
+		logtalk_load([FileAC, FileBD], [source_data(on), unknown_entities(silent)]),
+		retractall(circular_references_(_)),
+		logtalk_make(circular),
+		circular_references_(AllReferences),
+		findall(
+			(A-B-C-D)-Sites,
+			(	list::member((A-B-C-D)-references(Sites), AllReferences),
+				list::member(A, [ring_a, ring_b, ring_c, ring_d])
+			),
+			References
+		).
+
+	call_site(Caller, Callee, Path-(Start-End)) :-
+		object_property(Caller, file(Path)),
+		object_property(Caller, calls(Callee::p/0, Properties)),
+		list::member(caller(p/0), Properties),
+		list::member(lines(Start, End), Properties).
 
 	main_file(Main) :-
 		^^file_path('main_file.lgt', Main).
@@ -185,6 +253,9 @@
 	:- dynamic(logtalk::message_hook/4).
 
 	logtalk::message_hook(_Message, comment(make), core, _Tokens).
+	logtalk::message_hook(circular_references(References), warning(make), core, _Tokens) :-
+		retractall(circular_references_(_)),
+		assertz(circular_references_(References)).
 	logtalk::message_hook(_Message, warning(make), core, _Tokens).
 
 :- end_object.

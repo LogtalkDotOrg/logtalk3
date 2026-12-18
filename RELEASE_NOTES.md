@@ -28,6 +28,11 @@ RELEASE NOTES
 Logtalk compiler and runtime
 ----------------------------
 
+* ADDED: Support for `logtalk_make(circular)` to also report any circular
+dependencies involving four distinct objects, with the call site for each
+step in the cycle. When calls form a cycle in both directions, it reports
+each direction separately.
+
 * IMPROVED: Reduced the cost of cleaning up compilation artifacts. A full
 entity cleanup now clears shared compiler tables only once. File cleanup
 also avoids clearing file-specific flags twice. In a run of all distribution
@@ -44,6 +49,11 @@ early check already requires all head arguments to be distinct variables.
 
 * IMPROVED: Performance of the `logtalk_make` and `logtalk_make(all)` goals by
 using a faster file dependency order sorter.
+
+* FIXED: Bug where running `logtalk_make(circular)` could miss a triangular
+dependency when the three objects called each other in reverse identifier
+order. The check now follows recorded calls and reports each directed cycle
+starting at its smallest object identifier.
 
 * FIXED: Removed an optimal-mode rewrite of an `X = Y, Y = Z` chain as `X = Z`
 in the middle or at the end of a clause body as `Y` was not guaranteed to be
