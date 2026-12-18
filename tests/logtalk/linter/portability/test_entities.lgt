@@ -30,11 +30,21 @@
 
 :- object(portability).
 
+	% Use test-specific option names so the warnings are independent of backend extensions.
 	foo :-
-		open(file, read, _, [encoding('UTF-16')]).
+		open(file, read, _, [option_a(1), type(text), _, option_b(2)]).
 
-	bar :-
-		read_term(_, [lines(_, _)]).
+	read_options(Term) :-
+		read_term(Term, [option_a(_), variables(_), option_b(2)]).
+
+	read_options(Stream, Term) :-
+		read_term(Stream, Term, [option_b(2), singletons(_), _, option_a(1)]).
+
+	write_options(Term) :-
+		write_term(Term, [option_a(1), quoted(true), option_b(2)]).
+
+	write_options(Stream, Term) :-
+		write_term(Stream, Term, [option_b(2), numbervars(true), _, option_a(1)]).
 
 	baz :-
 		current_prolog_flag(encoding, _).

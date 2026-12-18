@@ -17825,12 +17825,13 @@ create_logtalk_flag(Flag, Value, Options) :-
 		'$lgt_source_file_context'(File, Lines, Type, Entity),
 		'$lgt_member'(Option, Options),
 		nonvar(Option),
-		\+ '$lgt_iso_spec_read_term_option'(Option) ->
+		\+ '$lgt_iso_spec_read_term_option'(Option),
 		'$lgt_increment_compiling_warnings_counter',
 		'$lgt_print_message'(
 			warning(portability),
 			non_standard_predicate_option(File, Lines, Type, Entity, Predicate, Option)
-		)
+		),
+		fail
 	;	true
 	).
 
@@ -17848,12 +17849,13 @@ create_logtalk_flag(Flag, Value, Options) :-
 		'$lgt_source_file_context'(File, Lines, Type, Entity),
 		'$lgt_member'(Option, Options),
 		nonvar(Option),
-		\+ '$lgt_iso_spec_write_term_option'(Option) ->
+		\+ '$lgt_iso_spec_write_term_option'(Option),
 		'$lgt_increment_compiling_warnings_counter',
 		'$lgt_print_message'(
 			warning(portability),
 			non_standard_predicate_option(File, Lines, Type, Entity, Predicate, Option)
-		)
+		),
+		fail
 	;	true
 	).
 
@@ -17886,12 +17888,13 @@ create_logtalk_flag(Flag, Value, Options) :-
 	'$lgt_source_file_context'(File, Lines, Type, Entity),
 	(	'$lgt_member'(Option, Options),
 		nonvar(Option),
-		\+ '$lgt_iso_spec_open_stream_option'(Option) ->
+		\+ '$lgt_iso_spec_open_stream_option'(Option),
 		'$lgt_increment_compiling_warnings_counter',
 		'$lgt_print_message'(
 			warning(portability),
 			non_standard_predicate_option(File, Lines, Type, Entity, Predicate, Option)
-		)
+		),
+		fail
 	;	true
 	).
 

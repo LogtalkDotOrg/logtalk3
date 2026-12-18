@@ -66,6 +66,10 @@ twice.
 option, or the list tail was only bound at runtime. The compiler could bind
 that variable prematurely while looking for the `ignore_ops/1` option.
 
+* FIXED: Compiler bug where, with the `portability` flag is set to `warning`,
+only the first non-standard option in calls to the `open/4`, `read_term/2-3`,
+and `write_term/2-3` predicates would be reported.
+
 Library
 -------
 

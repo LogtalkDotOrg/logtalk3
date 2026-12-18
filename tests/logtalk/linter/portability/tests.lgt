@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2024-08-20,
+		date is 2026-12-17,
 		comment is 'Unit tests for the ``portability`` linter flag.'
 	]).
 
@@ -116,11 +116,11 @@
 	test(portability_linter_flag_03, exists(Directive == write(hello))) :-
 		non_standard_file_directive(_, _, Directive).
 
-	test(portability_linter_flag_04, exists(Predicate-Option == (open/4)-encoding('UTF-16'))) :-
-		non_standard_predicate_option(_, _, object, portability, Predicate, Option).
+	test(portability_linter_flag_04, true(Options == [option_a(1), option_b(2)])) :-
+		findall(Option, non_standard_predicate_option(_, _, object, portability, open/4, Option), Options).
 
-	test(portability_linter_flag_05, exists(variant(Predicate-Option, (read_term/2)-lines(_, _)))) :-
-		non_standard_predicate_option(_, _, object, portability, Predicate, Option).
+	test(portability_linter_flag_05, true(variant(Options, [option_a(_), option_b(2)]))) :-
+		findall(Option, non_standard_predicate_option(_, _, object, portability, read_term/2, Option), Options).
 
 	test(portability_linter_flag_06, exists(Flag == encoding)) :-
 		non_standard_prolog_flag(_, _, object, portability, Flag).
@@ -184,6 +184,15 @@
 
 	test(portability_linter_flag_26, true(type::valid(ground(list), Tokens))) :-
 		phrase(logtalk::message_tokens(missing_function(file, 1-2, object, portability, foo/1), core), Tokens).
+
+	test(portability_linter_flag_27, true(Options == [option_b(2), option_a(1)])) :-
+		findall(Option, non_standard_predicate_option(_, _, object, portability, read_term/3, Option), Options).
+
+	test(portability_linter_flag_28, true(Options == [option_a(1), option_b(2)])) :-
+		findall(Option, non_standard_predicate_option(_, _, object, portability, write_term/2, Option), Options).
+
+	test(portability_linter_flag_29, true(Options == [option_b(2), option_a(1)])) :-
+		findall(Option, non_standard_predicate_option(_, _, object, portability, write_term/3, Option), Options).
 
 	:- multifile(logtalk::message_hook/4).
 	:- dynamic(logtalk::message_hook/4).
