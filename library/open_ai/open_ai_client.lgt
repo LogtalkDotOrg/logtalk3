@@ -19,32 +19,51 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(open_ai_client).
+:- object(open_ai_client,
+	imports(http_origin_site_helpers)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-19,
 		comment is 'OpenAI-compatible client facade using the ``http_client`` library.'
 	]).
 
 	:- public(request/5).
 	:- mode(request(+atom, +list(pair), +compound, --compound, +list(compound)), one_or_error).
 	:- info(request/5, [
-		comment is 'Calls an OpenAI operation by operation identifier. Path parameters are supplied as ``Name-Value`` pairs. The body is ignored for methods without a request body. Options include ``base_url/1``, ``api_key/1``, ``organization/1``, ``project/1``, and ordinary ``http_client`` request options.',
+		comment is 'Calls an OpenAI operation by identifier. Supply path parameters as ``Name-Value`` pairs of atoms. The body is ignored for operations without a request body. Options are ``base_url/1``, ``api_key/1``, ``organization/1``, ``project/1``, ``headers/1``, ``query/1``, ``version/1``, ``properties/1``, ``connection_options/1``, ``transport/1``, and ``response_file(Path)`` to stream a successful response body to a file.',
 		argnames is ['OperationId', 'PathParameters', 'Body', 'Response', 'Options'],
 		exceptions is [
-			'The catalog operation method ``Method`` is unsupported by the client facade' - domain_error(open_ai_operation_method, 'Method'),
+			'``OperationId`` is not a catalog operation' - existence_error(open_ai_operation, 'OperationId'),
 			'An element ``Parameter`` of the list ``PathParameters`` is not a ``Name-Value`` pair of atoms' - domain_error(open_ai_path_parameter, 'Parameter'),
 			'``Options`` contains an invalid OpenAI client option' - domain_error(open_ai_client_option, 'Option'),
 			'The delegated HTTP client rejects the response stream' - domain_error(http_response_stream, 'Error')
 		]
 	]).
 
+	:- public(open_stream/5).
+	:- mode(open_stream(+atom, +list(pair), +compound, --compound, +list(compound)), one_or_error).
+	:- info(open_stream/5, [
+		comment is 'Opens an incremental Server-Sent Events response for a catalog operation. Supply the streaming flag in the body or query when the operation requires it. Use the http_sse receive and close predicates with the returned handle.',
+		argnames is ['OperationId', 'PathParameters', 'Body', 'SSE', 'Options'],
+		exceptions is [
+			'The catalog operation does not declare a Server-Sent Events response' - domain_error(open_ai_stream_operation, 'OperationId'),
+			'The server rejects the stream. HTTP error responses include the response body' - domain_error(http_client_sse_response, 'Response')
+		]
+	]).
+
+	:- public(request/6).
+	:- mode(request(+compound, +atom, +list(pair), +compound, --compound, +list(compound)), one_or_error).
+	:- info(request/6, [
+		comment is 'Calls an OpenAI operation over a caller-managed HTTP connection or connection pool.',
+		argnames is ['ConnectionOrPool', 'OperationId', 'PathParameters', 'Body', 'Response', 'Options']
+	]).
+
 	:- public(operation_url/4).
 	:- mode(operation_url(+atom, +list(pair), -atom, +list(compound)), one_or_error).
 	:- info(operation_url/4, [
-		comment is 'Builds the absolute request URL for an operation and path parameters.',
+		comment is 'Builds an absolute request URL, encoding each supplied path parameter as one path segment.',
 		argnames is ['OperationId', 'PathParameters', 'URL', 'Options'],
 		exceptions is [
 			'An element ``Parameter`` of the list ``PathParameters`` is not a ``Name-Value`` pair of atoms' - domain_error(open_ai_path_parameter, 'Parameter')
@@ -52,60 +71,99 @@
 	]).
 
 	:- uses(list, [
-		member/2, reverse/2, select/3
+		member/2, select/3, valid/1 as proper_list/1
 	]).
 
 	request(OperationId, PathParameters, Body, Response, Options) :-
-		open_ai_catalog::operation(OperationId, _Tag, Method, _Path, _Summary, _Parameters, RequestBody, _Responses),
-		valid_operation_method(Method),
-		operation_url(OperationId, PathParameters, URL, Options),
-		http_request_options(Options, HTTPOptions0),
-		request_body_options(RequestBody, Body, HTTPOptions0, HTTPOptions),
-		request_method(Method, URL, Body, Response, HTTPOptions).
+		operation_request(OperationId, PathParameters, Body, Options, Method, URL, HTTPOptions),
+		http_client::request(Method, URL, Response, HTTPOptions).
+
+	request(ConnectionOrPool, OperationId, PathParameters, Body, Response, Options) :-
+		operation_request(OperationId, PathParameters, Body, Options, Method, URL, HTTPOptions),
+		http_client::request(ConnectionOrPool, Method, URL, Response, HTTPOptions).
+
+	open_stream(OperationId, PathParameters, Body, SSE, Options) :-
+		operation_descriptor(OperationId, Method, Path, RequestBody, Responses),
+		(	member(response(_, _, Media), Responses),
+			member(media('text/event-stream', _), Media) ->
+			true
+		;	domain_error(open_ai_stream_operation, OperationId)
+		),
+		check_client_options(Options),
+		path_url(Path, PathParameters, Options, URL),
+		http_request_options(Options, HTTPOptions),
+		(	RequestBody == none -> RequestContent = empty ; RequestContent = Body ),
+		http_sse::open(Method, URL, RequestContent, SSE, HTTPOptions).
 
 	operation_url(OperationId, PathParameters, URL, Options) :-
-		open_ai_catalog::operation(OperationId, _Tag, _Method, Path, _Summary, _Parameters, _RequestBody, _Responses),
+		operation_descriptor(OperationId, _Method, Path, _RequestBody, _Responses),
+		check_client_options(Options),
+		path_url(Path, PathParameters, Options, URL).
+
+	operation_request(OperationId, PathParameters, Body, Options, Method, URL, HTTPOptions) :-
+		operation_descriptor(OperationId, Method, Path, RequestBody, _Responses),
+		check_client_options(Options),
+		path_url(Path, PathParameters, Options, URL),
+		http_request_options(Options, HTTPOptions0),
+		request_body_options(RequestBody, Body, HTTPOptions0, HTTPOptions).
+
+	operation_descriptor(Id, Method, Path, RequestBody, Responses) :-
+		type::check(atom, Id),
+		(	open_ai_catalog::operation(Id, _Tag, Method, Path, _Summary, _Parameters, RequestBody, Responses) ->
+			true
+		;		existence_error(open_ai_operation, Id)
+		).
+
+	path_url(Path, PathParameters, Options, URL) :-
 		base_url(Options, BaseURL),
 		expand_path_parameters(PathParameters, Path, ExpandedPath),
 		atom_concat(BaseURL, ExpandedPath, URL).
 
-	request_method(get, URL, _Body, Response, Options) :-
-		http_client::get(URL, Response, Options).
-	request_method(delete, URL, _Body, Response, Options) :-
-		http_client::delete(URL, Response, Options).
-	request_method(post, URL, Body, Response, Options) :-
-		http_client::post(URL, Body, Response, Options).
-
-	valid_operation_method(Method) :-
-		(	operation_method(Method) ->
-			true
-		;	domain_error(open_ai_operation_method, Method)
-		).
-
-	operation_method(get).
-	operation_method(delete).
-	operation_method(post).
-
 	request_body_options(none, _Body, Options, Options).
-	request_body_options(request_body(_, _, _), _Body, Options, Options).
+	request_body_options(request_body(_, _, _), Body, Options, [body(Body)| Options]).
 
 	base_url(Options, BaseURL) :-
-		(	select(base_url(BaseURL), Options, _) ->
-			true
+		(	member(base_url(URL), Options) ->
+			(	\+ sub_atom(URL, _, _, _, '?'),
+				\+ sub_atom(URL, _, _, _, '#'),
+				url(atom)::parse(URL, [scheme(Scheme), authority(Authority), path(_), query(''), fragment('')]),
+				atom_concat('://', Authority, Suffix),
+				atom_concat(Scheme, Suffix, Origin),
+				^^origin_endpoint(Origin, _) ->
+				strip_trailing_slashes(URL, BaseURL)
+			;		domain_error(open_ai_base_url, URL)
+			)
 		;	BaseURL = 'https://api.openai.com/v1'
 		).
 
-	http_request_options(Options, HTTPOptions) :-
-		request_headers(Options, Headers),
-		http_request_options(Options, [headers(Headers)], HTTPOptions).
-
-	http_request_options([], Acc, HTTPOptions) :-
-		reverse(Acc, HTTPOptions).
-	http_request_options([Option| Options], Acc, HTTPOptions) :-
-		(	http_request_option(Option, Acc, Acc2) ->
-			http_request_options(Options, Acc2, HTTPOptions)
-		;	domain_error(open_ai_client_option, Option)
+	strip_trailing_slashes(URL, BaseURL) :-
+		(	sub_atom(URL, _, 1, 0, '/') ->
+			sub_atom(URL, 0, _, 1, Prefix),
+			strip_trailing_slashes(Prefix, BaseURL)
+		;		BaseURL = URL
 		).
+
+	check_client_options(Options) :-
+		type::check(list, Options),
+		check_client_options_(Options).
+
+	check_client_options_([]).
+	check_client_options_([Option| Options]) :-
+		(	nonvar(Option), valid_client_option(Option) ->
+			check_client_options_(Options)
+		;		domain_error(open_ai_client_option, Option)
+		).
+
+	valid_client_option(base_url(URL)) :- atom(URL).
+	valid_client_option(api_key(Key)) :- atom(Key), Key \== ''.
+	valid_client_option(organization(Organization)) :- atom(Organization), Organization \== ''.
+	valid_client_option(project(Project)) :- atom(Project), Project \== ''.
+	valid_client_option(headers(Headers)) :- proper_list(Headers).
+	valid_client_option(Option) :- forwarded_option(Option).
+
+	http_request_options(Options, [headers(Headers)| Forwarded]) :-
+		request_headers(Options, Headers),
+		findall(Option, (member(Option, Options), forwarded_option(Option)), Forwarded).
 
 	request_headers(Options, Headers) :-
 		(	member(headers(Headers0), Options) ->
@@ -114,7 +172,16 @@
 		),
 		api_key_headers(Options, Headers0, Headers1),
 		organization_headers(Options, Headers1, Headers2),
-		project_headers(Options, Headers2, Headers).
+		project_headers(Options, Headers2, Headers),
+		unique_header(authorization, Headers),
+		unique_header(openai_organization, Headers),
+		unique_header(openai_project, Headers).
+
+	unique_header(Name, Headers) :-
+		(	findall(Value, member(Name-Value, Headers), [_,_| _]) ->
+			domain_error(open_ai_duplicate_header, Name)
+		;		true
+		).
 
 	api_key_headers(Options, Headers0, [authorization-Authorization| Headers0]) :-
 		member(api_key(APIKey), Options),
@@ -132,36 +199,29 @@
 		!.
 	project_headers(_, Headers, Headers).
 
-	http_request_option(base_url(_), Acc, Acc).
-	http_request_option(api_key(_), Acc, Acc).
-	http_request_option(organization(_), Acc, Acc).
-	http_request_option(project(_), Acc, Acc).
-	http_request_option(headers(_), Acc, Acc).
-	http_request_option(query(Query), Acc, [query(Query)| Acc]).
-	http_request_option(version(Version), Acc, [version(Version)| Acc]).
-	http_request_option(properties(Properties), Acc, [properties(Properties)| Acc]).
-	http_request_option(connection_options(ConnectionOptions), Acc, [connection_options(ConnectionOptions)| Acc]).
+	forwarded_option(query(_)).
+	forwarded_option(version(_)).
+	forwarded_option(properties(_)).
+	forwarded_option(connection_options(_)).
+	forwarded_option(transport(_)).
+	forwarded_option(response_file(_)).
 
-	expand_path_parameters([], Path, Path).
-	expand_path_parameters([Name-Value| Parameters], Path0, Path) :-
-		atom(Name),
-		atom(Value),
-		!,
-		atom_concat('{', Name, Prefix),
-		atom_concat(Prefix, '}', Placeholder),
-		replace_placeholder(Path0, Placeholder, Value, Path1),
-		expand_path_parameters(Parameters, Path1, Path).
-	expand_path_parameters([Parameter| _], _, _) :-
-		domain_error(open_ai_path_parameter, Parameter).
+	expand_path_parameters(Parameters, Template, Path) :-
+		type::check(list, Parameters),
+		uri_template(atom)::variables(Template, Names),
+		path_bindings(Parameters, Names, Bindings),
+		uri_template(atom)::expand(Template, Bindings, Path).
 
-	replace_placeholder(Path0, Placeholder, Value, Path) :-
-		sub_atom(Path0, Before, _Length, After, Placeholder),
-		!,
-		sub_atom(Path0, 0, Before, _, Prefix),
-		sub_atom(Path0, _, After, 0, Suffix),
-		atom_concat(Prefix, Value, PrefixValue),
-		atom_concat(PrefixValue, Suffix, Path1),
-		replace_placeholder(Path1, Placeholder, Value, Path).
-	replace_placeholder(Path, _, _, Path).
+	path_bindings([], [], []) :-
+		!.
+	path_bindings([], [Name| _], _) :-
+		existence_error(open_ai_path_parameter, Name).
+	path_bindings([Parameter| Parameters], Names, [Name-string(Value)| Bindings]) :-
+		(	Parameter = Name-Value, atom(Name), atom(Value),
+			Value \== '', Value \== '.', Value \== '..',
+			select(Name, Names, Remaining) ->
+			path_bindings(Parameters, Remaining, Bindings)
+		;		domain_error(open_ai_path_parameter, Parameter)
+		).
 
 :- end_object.

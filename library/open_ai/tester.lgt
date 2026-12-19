@@ -27,7 +27,10 @@
 		logtalk_load(open_api(loader)),
 		logtalk_load(rest(loader)),
 		logtalk_load(http_client(loader)),
+		logtalk_load(http_oauth(loader)),
+		logtalk_load(http_sse(loader)),
 		logtalk_load(http_websocket(loader)),
+		logtalk_load(uri_template(loader)),
 		logtalk_load([
 			open_ai_catalog,
 			open_ai_protocols,

@@ -23,9 +23,9 @@
 	imports(http_json_term_helpers)).
 
 	:- info([
-		version is 1:1:1,
+		version is 1:1:2,
 		author is 'Paulo Moura',
-		date is 2026-10-07,
+		date is 2026-12-19,
 		comment is 'OpenAPI 3.1.0 document derivation, parsing, generation, and validation built on top of the ``json`` and ``json_schema`` libraries.',
 		see_also is [json, json_schema, application_protocol, open_api_provider_protocol]
 	]).
@@ -259,9 +259,8 @@
 
 	:- uses(http_core, [
 		parse_request/2 as http_parse_request/2, parse_response/2 as http_parse_response/2,
-		is_request/1 as http_is_request/1, is_response/1 as http_is_response/1, method/2 as http_method/2,
-		target/2 as http_target/2, headers/2 as http_headers/2, body/2 as http_body/2,
-		property/2 as http_property/2, status/2 as http_status/2
+		is_request/1 as http_is_request/1, is_response/1 as http_is_response/1,
+		body/2 as http_body/2, status/2 as http_status/2
 	]).
 
 	:- uses(list, [
@@ -423,7 +422,7 @@
 		validate_allowed_object_pairs(Pairs, Context, Allowed, Errors1, Errors).
 
 	allowed_object_key(Name, Allowed) :-
-		memberchk(Name, Allowed),
+		member(Name, Allowed),
 		!.
 	allowed_object_key(Name, _) :-
 		extension_key(Name).
@@ -772,7 +771,7 @@
 		!.
 	validate_document_parameter_array_definitions([Parameter| Parameters], Context, Seen0, Errors) :-
 		(	document_parameter_key(Parameter, Name-In) ->
-			(	memberchk(Name-In, Seen0) ->
+			(	member(Name-In, Seen0) ->
 				CurrentErrors = [error(Context, duplicate_parameter(Name, In))],
 				Seen1 = Seen0
 			;	CurrentErrors = [],
@@ -853,14 +852,14 @@
 		append(Context, [Name], Path).
 
 	validate_document_path_parameter_name(Name, TemplateNames, _, []) :-
-		memberchk(Name, TemplateNames),
+		member(Name, TemplateNames),
 		!.
 	validate_document_path_parameter_name(Name, _, Context, [error(Path, not_in_path_template)]) :-
 		append(Context, [Name], Path).
 
 	validate_document_path_parameter_coverage([], _, _, []).
 	validate_document_path_parameter_coverage([Name| Names], DeclaredNames, Context, Errors) :-
-		(	memberchk(Name, DeclaredNames) ->
+		(	member(Name, DeclaredNames) ->
 			CurrentErrors = []
 		;	CurrentErrors = [error(Context, missing_path_parameter(Name))]
 		),
@@ -879,7 +878,7 @@
 		merge_unique_names(Names, Names1, MergedNames).
 
 	insert_unique_name(Name, Names, Names) :-
-		memberchk(Name, Names),
+		member(Name, Names),
 		!.
 	insert_unique_name(Name, Names, [Name| Names]).
 
@@ -1030,12 +1029,19 @@
 		check_unique_operation_ids(Operations),
 		operation_descriptor_by_id(Operations, OperationId, Operation).
 
+	operation_for_validation(Provider, OperationId, Operation) :-
+		(	Provider::predicate_property(validation_operations(_, _), defined_in(_)),
+			Provider::validation_operations(OperationId, Operations) ->
+			operation_descriptor_by_id(Operations, OperationId, Operation)
+		;	operation(Provider, OperationId, Operation)
+		).
+
 	validate_request(Provider, OperationId, Request) :-
 		validate_request(Provider, OperationId, Request, Errors),
 		Errors == [].
 
 	validate_request(Provider, OperationId, Request, Errors) :-
-		operation(Provider, OperationId, Operation),
+		operation_for_validation(Provider, OperationId, Operation),
 		validate_request_against_operation(Provider, Operation, Request, Errors).
 
 	validate_http_request(Provider, OperationId, Source) :-
@@ -1051,7 +1057,7 @@
 		Errors == [].
 
 	validate_response(Provider, OperationId, Response, Errors) :-
-		operation(Provider, OperationId, Operation),
+		operation_for_validation(Provider, OperationId, Operation),
 		validate_response_against_operation(Provider, Operation, Response, Errors).
 
 	validate_http_response(Provider, OperationId, Source) :-
@@ -1181,7 +1187,7 @@
 	validate_open_api_parameter_location(In) :-
 		(	var(In) ->
 			instantiation_error
-		;	memberchk(In, [path, query, header, cookie]) ->
+		;	member(In, [path, query, header, cookie]) ->
 			true
 		;	domain_error(open_api_parameter_location, In)
 		).
@@ -1243,17 +1249,13 @@
 
 	request_message_data(Request, Method, Target, Headers, Body, Properties) :-
 		(	http_is_request(Request) ->
-			http_method(Request, Method),
-			http_target(Request, Target),
-			http_headers(Request, Headers),
-			http_body(Request, Body),
-			findall(Property, http_property(Request, Property), Properties)
+			Request = request(Method, Target, _, Headers, Body, Properties)
 		;	(	catch(conforms_to_protocol(Request, http_request_protocol), _, fail) ->
 				Request::method(Method),
 				Request::target(Target),
 				Request::headers(Headers),
 				Request::body(Body),
-				findall(Property, Request::property(Property), Properties)
+				findall(Property, (Request::property(Property), Property \= entity_body_bytes(_)), Properties)
 			;	fail
 			)
 		).
@@ -1374,6 +1376,9 @@
 		).
 	validate_request_body(_, _, Body, [invalid_request_body_term(Body)]).
 
+	validate_request_payload(_Provider, MediaType, multipart(_), @true, []) :-
+		media_type_signature(MediaType, multipart, _),
+		!.
 	validate_request_payload(Provider, MediaType, Payload, Schema, Errors) :-
 		(	payload_json_value(Payload, JsonValue) ->
 			resolve_schema_for_validation(Provider, Schema, ValidationSchema),
@@ -1401,6 +1406,10 @@
 		).
 	validate_response_body(_, StatusCode, _, Body, [invalid_response_body_term(StatusCode, Body)]).
 
+	validate_response_payload(_Provider, _StatusCode, _MediaType, file(_, _, _), @true, []) :-
+		!.
+	validate_response_payload(_Provider, _StatusCode, _MediaType, stream(_, _), @true, []) :-
+		!.
 	validate_response_payload(Provider, StatusCode, MediaType, Payload, Schema, Errors) :-
 		(	payload_json_value(Payload, JsonValue) ->
 			resolve_schema_for_validation(Provider, Schema, ValidationSchema),
@@ -1544,9 +1553,8 @@
 	payload_json_value(text(Text), JsonValue) :-
 		!,
 		^^normalize_json_value(Text, JsonValue).
-	payload_json_value(binary(Bytes), JsonValue) :-
-		!,
-		^^normalize_json_value(Bytes, JsonValue).
+	payload_json_value(binary(Bytes), Bytes) :-
+		!.
 	payload_json_value(form(Pairs), JsonValue) :-
 		!,
 		^^normalize_json_pairs(Pairs, JsonPairs),
@@ -1589,7 +1597,7 @@
 	path_segments_template_parameter_names([], Names, Names).
 	path_segments_template_parameter_names([Segment| Segments], Names0, Names) :-
 		(	template_parameter_name(Segment, Name),
-			\+ memberchk(Name, Names0) ->
+			\+ member(Name, Names0) ->
 			Names1 = [Name| Names0]
 		;	Names1 = Names0
 		),
@@ -1798,7 +1806,7 @@
 		validate_operation_parameter_definitions(Parameters, Path, Method, TemplateNames, Seen0, DeclaredNames0, DeclaredNames).
 
 	validate_operation_parameter_uniqueness(Path, Method, Name, In, Seen, Seen) :-
-		memberchk(Name-In, Seen),
+		member(Name-In, Seen),
 		!,
 		(	In == path ->
 			domain_error(open_api_path_parameter(Path, Method, Name), duplicate)
@@ -1812,14 +1820,14 @@
 		domain_error(open_api_path_parameter(Path, Method, Name), missing_required(true)).
 
 	validate_operation_path_parameter_name(_, _, Name, TemplateNames) :-
-		memberchk(Name, TemplateNames),
+		member(Name, TemplateNames),
 		!.
 	validate_operation_path_parameter_name(Path, Method, Name, _) :-
 		domain_error(open_api_path_parameter(Path, Method, Name), not_in_path_template).
 
 	validate_operation_path_parameter_coverage([], _, _, _).
 	validate_operation_path_parameter_coverage([Name| Names], DeclaredNames, Path, Method) :-
-		(	memberchk(Name, DeclaredNames) ->
+		(	member(Name, DeclaredNames) ->
 			true
 		;	domain_error(open_api_path_parameter(Path, Method, Name), missing_from_operation_parameters)
 		),

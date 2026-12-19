@@ -327,6 +327,7 @@
 <li class="toctree-l3"><a class="reference internal" href="open_ai_client_0.html">open_ai_client</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_ai_event_stream_0.html">open_ai_event_stream</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_ai_server_1.html">open_ai_server(Backend)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_ai_server_2.html">open_ai_server(Backend,Authentication)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#open-api"><span class="xref std std-ref">open_api</span></a></li>
@@ -522,8 +523,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-07-13</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-19</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -565,7 +566,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="handle-open-ai-3">
 <span id="open-ai-backend-protocol-0-handle-open-ai-3"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">handle_open_ai/3</span></code></a><a class="headerlink" href="#handle-open-ai-3" title="Link to this heading"></a></h3>
-<p>Handles an OpenAI operation selected by operation identifier for the normalized HTTP request and returns a REST result term accepted by the <code class="docutils literal notranslate"><span class="pre">rest</span></code> library. The predicate is expected to succeed once for both successful and application error outcomes; plain failure or error is a backend contract violation handled by the server facade as an unexpected server error.</p>
+<p>Handles an OpenAI operation selected by operation identifier for the normalized HTTP request and returns a REST result or <code class="docutils literal notranslate"><span class="pre">event_stream(Handler,</span> <span class="pre">InitialState)</span></code> for a Server-Sent Events response. The stream handler implements <code class="docutils literal notranslate"><span class="pre">next/4</span></code> from <code class="docutils literal notranslate"><span class="pre">http_sse_service_handler_protocol</span></code>. The predicate is expected to succeed once for both successful and application error outcomes. The server facade treats plain failure or error as an unexpected server error.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">

@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-08,
+		date is 2026-12-19,
 		comment is 'Unit tests for the "open_api" library.'
 	]).
 
@@ -938,6 +938,24 @@
 			}
 		}, Errors),
 		memberchk(error([components, securitySchemes, user_http, description], expected_type(string)), Errors).
+
+	test(open_api_validation_reuses_request_properties, deterministic) :-
+		% A variable in an application property makes a findall/3 copy observable.
+		Properties = [entity_body_bytes([97, 98, 99]), context(_Token)],
+		Request = request(post, origin('/upload'), http(1, 1), [], content('application/octet-stream', binary([97, 98, 99])), Properties),
+		open_api << request_message_data(Request, _, _, _, _, Extracted),
+		lgtunit::assertion(Extracted == Properties).
+
+	test(open_api_validation_skips_protocol_entity_bytes, deterministic) :-
+		open_api << request_message_data(http_request_protocol_fixture, _, _, _, _, Properties),
+		lgtunit::assertion(Properties == [query_pairs([verbose-true])]).
+
+	test(open_api_validation_reuses_binary_payload, deterministic) :-
+		% Probe the projection with a placeholder to detect JSON normalization of individual bytes.
+		Bytes = [0, Byte, 255],
+		open_api << payload_json_value(binary(Bytes), Projected),
+		lgtunit::assertion(var(Byte)),
+		lgtunit::assertion(Projected == Bytes).
 
 	test(open_api_validate_request_3_01, deterministic) :-
 		validate_request(

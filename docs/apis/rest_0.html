@@ -516,8 +516,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:1</div>
-<div class="line"><strong>Date:</strong> 2026-09-03</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-19</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -535,6 +535,7 @@
 <div class="line"><a class="reference internal" href="http_core_0.html#http-core-0"><span class="std std-ref">http_core</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="open_api_0.html#open-api-0"><span class="std std-ref">open_api</span></a></div>
+<div class="line"><a class="reference internal" href="type_0.html#type-0"><span class="std std-ref">type</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -573,24 +574,25 @@
 <li><p><a class="reference internal" href="#protected-predicates" id="id17">Protected predicates</a></p>
 <ul>
 <li><p><a class="reference internal" href="#endpoint-5" id="id18"><code class="docutils literal notranslate"><span class="pre">endpoint/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-validate-request-1" id="id19"><code class="docutils literal notranslate"><span class="pre">open_api_validate_request/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-request-validation-error-response-4" id="id20"><code class="docutils literal notranslate"><span class="pre">open_api_request_validation_error_response/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-validate-response-1" id="id21"><code class="docutils literal notranslate"><span class="pre">open_api_validate_response/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-response-validation-error-response-5" id="id22"><code class="docutils literal notranslate"><span class="pre">open_api_response_validation_error_response/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#rest-action-failure-response-3" id="id23"><code class="docutils literal notranslate"><span class="pre">rest_action_failure_response/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#rest-action-error-response-4" id="id24"><code class="docutils literal notranslate"><span class="pre">rest_action_error_response/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#dispatch-rest-endpoint-2" id="id25"><code class="docutils literal notranslate"><span class="pre">dispatch_rest_endpoint/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#endpoint-route-3" id="id19"><code class="docutils literal notranslate"><span class="pre">endpoint_route/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-validate-request-1" id="id20"><code class="docutils literal notranslate"><span class="pre">open_api_validate_request/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-request-validation-error-response-4" id="id21"><code class="docutils literal notranslate"><span class="pre">open_api_request_validation_error_response/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-validate-response-1" id="id22"><code class="docutils literal notranslate"><span class="pre">open_api_validate_response/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-response-validation-error-response-5" id="id23"><code class="docutils literal notranslate"><span class="pre">open_api_response_validation_error_response/5</span></code></a></p></li>
+<li><p><a class="reference internal" href="#rest-action-failure-response-3" id="id24"><code class="docutils literal notranslate"><span class="pre">rest_action_failure_response/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#rest-action-error-response-4" id="id25"><code class="docutils literal notranslate"><span class="pre">rest_action_error_response/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#dispatch-rest-endpoint-2" id="id26"><code class="docutils literal notranslate"><span class="pre">dispatch_rest_endpoint/2</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#private-predicates" id="id26">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id27">Operators</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id27">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id28">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="path-parameter-3">
 <span id="rest-0-path-parameter-3"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">path_parameter/3</span></code></a><a class="headerlink" href="#path-parameter-3" title="Link to this heading"></a></h3>
-<p>Returns a named path parameter extracted by the router from the current request using deterministic lookup.</p>
+<p>Returns the first named path parameter extracted by the router from the current request.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1062,8 +1064,29 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="endpoint-route-3">
+<span id="rest-0-endpoint-route-3"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">endpoint_route/3</span></code></a><a class="headerlink" href="#endpoint-route-3" title="Link to this heading"></a></h3>
+<p>Enumerates endpoint identifiers, methods, and path templates in endpoint order. The default derives routes from endpoint/5 and checks identifier uniqueness. Applications with a separate, validated route source can override this hook.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">endpoint_route(Id,Method,Path)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">endpoint_route(-atom,?atom,?atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_more</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="open-api-validate-request-1">
-<span id="rest-0-open-api-validate-request-1"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_validate_request/1</span></code></a><a class="headerlink" href="#open-api-validate-request-1" title="Link to this heading"></a></h3>
+<span id="rest-0-open-api-validate-request-1"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_validate_request/1</span></code></a><a class="headerlink" href="#open-api-validate-request-1" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that enables automatic OpenAPI request contract validation for the given endpoint identifier before its action predicate is called.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1084,7 +1107,7 @@
 <hr class="docutils" />
 </section>
 <section id="open-api-request-validation-error-response-4">
-<span id="rest-0-open-api-request-validation-error-response-4"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_request_validation_error_response/4</span></code></a><a class="headerlink" href="#open-api-request-validation-error-response-4" title="Link to this heading"></a></h3>
+<span id="rest-0-open-api-request-validation-error-response-4"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_request_validation_error_response/4</span></code></a><a class="headerlink" href="#open-api-request-validation-error-response-4" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes the response returned when OpenAPI request contract validation fails. The default implementation preserves the distinction between generic <code class="docutils literal notranslate"><span class="pre">400</span></code> request failures, <code class="docutils literal notranslate"><span class="pre">415</span> <span class="pre">Unsupported</span> <span class="pre">Media</span> <span class="pre">Type</span></code>, and <code class="docutils literal notranslate"><span class="pre">422</span> <span class="pre">Unprocessable</span> <span class="pre">Content</span></code> for invalid request bodies. The arguments are the current request, the endpoint identifier, the validation errors, and the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1105,7 +1128,7 @@
 <hr class="docutils" />
 </section>
 <section id="open-api-validate-response-1">
-<span id="rest-0-open-api-validate-response-1"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_validate_response/1</span></code></a><a class="headerlink" href="#open-api-validate-response-1" title="Link to this heading"></a></h3>
+<span id="rest-0-open-api-validate-response-1"></span><span id="index-20"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_validate_response/1</span></code></a><a class="headerlink" href="#open-api-validate-response-1" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that enables automatic OpenAPI response contract validation for the given endpoint identifier after its action result is normalized into an HTTP response.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1126,7 +1149,7 @@
 <hr class="docutils" />
 </section>
 <section id="open-api-response-validation-error-response-5">
-<span id="rest-0-open-api-response-validation-error-response-5"></span><span id="index-20"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_response_validation_error_response/5</span></code></a><a class="headerlink" href="#open-api-response-validation-error-response-5" title="Link to this heading"></a></h3>
+<span id="rest-0-open-api-response-validation-error-response-5"></span><span id="index-21"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_response_validation_error_response/5</span></code></a><a class="headerlink" href="#open-api-response-validation-error-response-5" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes the response returned when OpenAPI response contract validation fails. The arguments are the current request, the endpoint identifier, the candidate response, the validation errors, and the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1147,7 +1170,7 @@
 <hr class="docutils" />
 </section>
 <section id="rest-action-failure-response-3">
-<span id="rest-0-rest-action-failure-response-3"></span><span id="index-21"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">rest_action_failure_response/3</span></code></a><a class="headerlink" href="#rest-action-failure-response-3" title="Link to this heading"></a></h3>
+<span id="rest-0-rest-action-failure-response-3"></span><span id="index-22"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">rest_action_failure_response/3</span></code></a><a class="headerlink" href="#rest-action-failure-response-3" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes the response returned when the matched endpoint action fails without throwing an exception. The arguments are the current request, the endpoint identifier, and the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1168,7 +1191,7 @@
 <hr class="docutils" />
 </section>
 <section id="rest-action-error-response-4">
-<span id="rest-0-rest-action-error-response-4"></span><span id="index-22"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">rest_action_error_response/4</span></code></a><a class="headerlink" href="#rest-action-error-response-4" title="Link to this heading"></a></h3>
+<span id="rest-0-rest-action-error-response-4"></span><span id="index-23"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">rest_action_error_response/4</span></code></a><a class="headerlink" href="#rest-action-error-response-4" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes the response returned when the matched endpoint action throws an unsupported exception. The arguments are the current request, the endpoint identifier, the thrown term, and the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1189,7 +1212,7 @@
 <hr class="docutils" />
 </section>
 <section id="dispatch-rest-endpoint-2">
-<span id="rest-0-dispatch-rest-endpoint-2"></span><span id="index-23"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">dispatch_rest_endpoint/2</span></code></a><a class="headerlink" href="#dispatch-rest-endpoint-2" title="Link to this heading"></a></h3>
+<span id="rest-0-dispatch-rest-endpoint-2"></span><span id="index-24"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">dispatch_rest_endpoint/2</span></code></a><a class="headerlink" href="#dispatch-rest-endpoint-2" title="Link to this heading"></a></h3>
 <p>Runs the action associated with the matched endpoint and normalizes any supported returned or thrown result term into an HTTP response.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>

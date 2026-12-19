@@ -4795,6 +4795,7 @@ To load an entity, always load the library that includes it using the goal ``log
       open_ai_client <open_ai_client_0>
       open_ai_event_stream <open_ai_event_stream_0>
       open_ai_server(Backend) <open_ai_server_1>
+      open_ai_server(Backend,Authentication) <open_ai_server_2>
 
 .. only:: latex
 
@@ -4805,6 +4806,7 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`open_ai_client <open_ai_client_0>`
    * :doc:`open_ai_event_stream <open_ai_event_stream_0>`
    * :doc:`open_ai_server(Backend) <open_ai_server_1>`
+   * :doc:`open_ai_server(Backend,Authentication) <open_ai_server_2>`
 
 ``library/open_api/``
 ---------------------

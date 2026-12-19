@@ -1091,6 +1091,8 @@
 	body(content('application/json', json({name-'Alice Example', active-true}))).
 
 	property(query_pairs([verbose-true])).
+	property(entity_body_bytes(Bytes)) :-
+		atom_codes('{"name":"Alice Example","active":true}', Bytes).
 
 :- end_object.
 

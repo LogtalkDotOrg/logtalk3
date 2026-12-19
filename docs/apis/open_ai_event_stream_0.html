@@ -327,6 +327,7 @@
 <li class="toctree-l3"><a class="reference internal" href="open_ai_client_0.html">open_ai_client</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">open_ai_event_stream</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_ai_server_1.html">open_ai_server(Backend)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_ai_server_2.html">open_ai_server(Backend,Authentication)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#open-api"><span class="xref std std-ref">open_api</span></a></li>
@@ -522,8 +523,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-07-09</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-19</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -532,9 +533,9 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Dependencies:</strong></div>
+<div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
-<div class="line">(none)</div>
+<div class="line"><a class="reference internal" href="http_sse_0.html#http-sse-0"><span class="std std-ref">http_sse</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -566,7 +567,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="event-2">
 <span id="open-ai-event-stream-0-event-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">event/2</span></code></a><a class="headerlink" href="#event-2" title="Link to this heading"></a></h3>
-<p>Parses a single OpenAI event-stream frame atom into <code class="docutils literal notranslate"><span class="pre">event(Name,</span> <span class="pre">Data)</span></code>. Unknown fields are ignored.</p>
+<p>Parses a single OpenAI event-stream frame atom into <code class="docutils literal notranslate"><span class="pre">event(Name,</span> <span class="pre">Data)</span></code>. Unknown fields are ignored. Fails if the frame dispatches no event or is followed by additional records.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -580,13 +581,13 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">event(+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">event(+atom,-compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Frame</span></code> is not an event-stream frame atom:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Frame</span></code> is not an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_ai_event_stream_frame,Frame)</span></code></div>
 </div>
@@ -627,11 +628,11 @@
 <hr class="docutils" />
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
-<p>(none)</p>
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
 <section id="private-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Private predicates</a><a class="headerlink" href="#private-predicates" title="Link to this heading"></a></h2>
-<p>(none)</p>
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
 <section id="operators">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Operators</a><a class="headerlink" href="#operators" title="Link to this heading"></a></h2>

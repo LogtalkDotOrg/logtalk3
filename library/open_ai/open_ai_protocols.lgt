@@ -22,16 +22,16 @@
 :- protocol(open_ai_backend_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-13,
+		date is 2026-12-19,
 		comment is 'Protocol implemented by OpenAI-compatible server backends.'
 	]).
 
 	:- public(handle_open_ai/3).
 	:- mode(handle_open_ai(+atom, +compound, --term), one).
 	:- info(handle_open_ai/3, [
-		comment is 'Handles an OpenAI operation selected by operation identifier for the normalized HTTP request and returns a REST result term accepted by the ``rest`` library. The predicate is expected to succeed once for both successful and application error outcomes; plain failure or error is a backend contract violation handled by the server facade as an unexpected server error.',
+		comment is 'Handles an OpenAI operation selected by operation identifier for the normalized HTTP request and returns a REST result or ``event_stream(Handler, InitialState)`` for a Server-Sent Events response. The stream handler implements ``next/4`` from ``http_sse_service_handler_protocol``. The predicate is expected to succeed once for both successful and application error outcomes. The server facade treats plain failure or error as an unexpected server error.',
 		argnames is ['OperationId', 'Request', 'Result']
 	]).
 

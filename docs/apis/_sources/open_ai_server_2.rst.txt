@@ -1,0 +1,315 @@
+.. index:: single: open_ai_server(Backend,Authentication)
+.. _open_ai_server/2:
+
+.. rst-class:: right
+
+**object**
+
+``open_ai_server(Backend,Authentication)``
+==========================================
+
+* ``Backend`` - Application object implementing ``open_ai_backend_protocol``.
+* ``Authentication`` - Either ``none`` for application-managed authentication or ``bearer(Verifier, Options)`` using the ``http_oauth`` library.
+
+
+OpenAI-compatible REST server facade backed by an application object.
+
+| **Availability:** 
+|    ``logtalk_load(open_ai(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-19
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`http_handler_protocol <http_handler_protocol/0>`
+|    ``public`` :ref:`open_api_provider_protocol <open_api_provider_protocol/0>`
+| **Imports:**
+|    ``public`` :ref:`rest <rest/0>`
+| **Uses:**
+|    :ref:`http_core <http_core/0>`
+|    :ref:`http_oauth <http_oauth/0>`
+|    :ref:`http_sse <http_sse/0>`
+|    :ref:`list <list/0>`
+|    :ref:`open_ai_api <open_ai_api/0>`
+|    :ref:`open_ai_catalog <open_ai_catalog/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`open_api_provider_protocol/0::api_info/1`  :ref:`rest/0::binary_body/2`  :ref:`rest/0::created_response/4`  :ref:`rest/0::form_body/2`  :ref:`http_handler_protocol/0::handle/2`  :ref:`rest/0::json_array_body/2`  :ref:`rest/0::json_body/2`  :ref:`rest/0::json_object_body/2`  :ref:`rest/0::json_response/4`  :ref:`rest/0::json_response/5`  :ref:`rest/0::no_content_response/2`  :ref:`open_api_provider_protocol/0::operations/1`  :ref:`rest/0::path_parameter/3`  :ref:`rest/0::problem_response/6`  :ref:`rest/0::query_parameter/3`  :ref:`rest/0::request_body/2`  :ref:`rest/0::request_header/3`  :ref:`open_api_provider_protocol/0::schema/2`  :ref:`open_api_provider_protocol/0::security/1`  :ref:`open_api_provider_protocol/0::security_scheme/2`  :ref:`open_api_provider_protocol/0::servers/1`  :ref:`rest/0::text_body/2`  :ref:`open_api_provider_protocol/0::validation_operations/2`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: open_api_info/1
+.. _open_ai_server/2::open_api_info/1:
+
+``open_api_info/1``
+^^^^^^^^^^^^^^^^^^^
+
+Hook returning the OpenAPI information object for the server facade.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_api_info(Info)``
+| **Mode and number of proofs:**
+|    ``open_api_info(-compound)`` - ``one``
+
+
+------------
+
+.. index:: open_api_servers/1
+.. _open_ai_server/2::open_api_servers/1:
+
+``open_api_servers/1``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Hook returning the OpenAPI server list for the local server facade.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_api_servers(Servers)``
+| **Mode and number of proofs:**
+|    ``open_api_servers(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: open_api_security/1
+.. _open_ai_server/2::open_api_security/1:
+
+``open_api_security/1``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Hook returning the OpenAPI security requirements for the server facade.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_api_security(Security)``
+| **Mode and number of proofs:**
+|    ``open_api_security(-list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: open_api_security_scheme/2
+.. _open_ai_server/2::open_api_security_scheme/2:
+
+``open_api_security_scheme/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hook enumerating OpenAPI security schemes for the server facade.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_api_security_scheme(Name,Scheme)``
+| **Mode and number of proofs:**
+|    ``open_api_security_scheme(?atom,?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: authorize_routed_request/2
+.. _open_ai_server/2::authorize_routed_request/2:
+
+``authorize_routed_request/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Applies the configured Bearer authentication policy before dispatching to the backend.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authorize_routed_request(Request,Action)``
+| **Mode and number of proofs:**
+|    ``authorize_routed_request(+compound,-compound)`` - ``one_or_error``
+
+
+------------
+
+.. index:: open_api_schema/2
+.. _open_ai_server/2::open_api_schema/2:
+
+``open_api_schema/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Hook enumerating named OpenAPI schemas for the server facade.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_api_schema(Name,Schema)``
+| **Mode and number of proofs:**
+|    ``open_api_schema(?atom,?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: endpoint/5
+.. _open_ai_server/2::endpoint/5:
+
+``endpoint/5``
+^^^^^^^^^^^^^^
+
+Hook enumerating REST endpoint descriptors derived from the generated OpenAI catalog.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``endpoint(Id,Method,Path,Action,Options)``
+| **Mode and number of proofs:**
+|    ``endpoint(?atom,?atom,?atom,?atom,?list(compound))`` - ``zero_or_more``
+
+
+------------
+
+.. index:: endpoint_route/3
+.. _open_ai_server/2::endpoint_route/3:
+
+``endpoint_route/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Enumerates routes directly from the validated OpenAI catalog when the server uses its catalog endpoints.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``endpoint_route(Id,Method,Path)``
+| **Mode and number of proofs:**
+|    ``endpoint_route(-atom,?atom,?atom)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: open_api_validate_request/1
+.. _open_ai_server/2::open_api_validate_request/1:
+
+``open_api_validate_request/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hook selecting operations whose requests should be validated against the OpenAPI contract.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_api_validate_request(Id)``
+| **Mode and number of proofs:**
+|    ``open_api_validate_request(?atom)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: open_api_validate_response/1
+.. _open_ai_server/2::open_api_validate_response/1:
+
+``open_api_validate_response/1``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Hook selecting operations whose responses should be validated against the OpenAPI contract.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_api_validate_response(Id)``
+| **Mode and number of proofs:**
+|    ``open_api_validate_response(?atom)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: open_api_response_validation_error_response/5
+.. _open_ai_server/2::open_api_response_validation_error_response/5:
+
+``open_api_response_validation_error_response/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Preserves normalized HTTP client and server error responses from REST dispatch when they fall outside the generated OpenAPI response contract.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_api_response_validation_error_response(Request,Id,CandidateResponse,Errors,Response)``
+| **Mode and number of proofs:**
+|    ``open_api_response_validation_error_response(+compound,+atom,+compound,+list,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: dispatch_rest_endpoint/2
+.. _open_ai_server/2::dispatch_rest_endpoint/2:
+
+``dispatch_rest_endpoint/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Dispatches the REST endpoint and enforces a negotiated Server-Sent Events media type on successful responses.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``dispatch_rest_endpoint(Request,Response)``
+| **Mode and number of proofs:**
+|    ``dispatch_rest_endpoint(+compound,--compound)`` - ``one``
+
+
+------------
+
+.. index:: dispatch_open_ai/2
+.. _open_ai_server/2::dispatch_open_ai/2:
+
+``dispatch_open_ai/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Dispatches a routed OpenAI request to the backend object and returns a REST result. Backend application errors should be returned as REST result terms; unexpected backend failure or error is left to the ``rest`` action failure handling.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``dispatch_open_ai(Request,Result)``
+| **Mode and number of proofs:**
+|    ``dispatch_open_ai(+compound,--term)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

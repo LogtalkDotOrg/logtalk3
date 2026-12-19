@@ -102,6 +102,13 @@ Endpoint identifiers must be unique within the importing object. When
 the object also exposes OpenAPI operations through ``http_router``,
 those same identifiers are reused as operation identifiers.
 
+By default, route enumeration checks identifier uniqueness across the
+current catalog and preserves endpoint order. Lookups by identifier
+check only the matching descriptors. Applications with a validated route
+source can override the protected ``endpoint_route/3`` hook to enumerate
+routes in the same order as ``endpoint/5``. The two predicates must
+describe the same identifiers, methods, and paths.
+
 The ``Action`` argument is the name of a declared local predicate with
 arity 2, typically a protected predicate. The action predicate receives
 the annotated request and returns or throws one of the currently
@@ -175,6 +182,12 @@ OpenAPI operation descriptor before calling the endpoint action. When
 ``open_api_validate_response/1`` succeeds for a matched endpoint, the
 category validates the normalized response after action result
 normalization.
+
+Validation looks up the matched operation using route metadata and any
+registered examples. When neither supplies a body or response
+descriptor, validation uses the router defaults. Declare request or
+response metadata, or provide examples, to validate schemas that
+documentation generation infers from an action.
 
 By default, request validation failures preserve three classes of client
 error: unsupported request media types return

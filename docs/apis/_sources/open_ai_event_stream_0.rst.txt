@@ -14,16 +14,15 @@ Small Server-Sent Events helpers used by OpenAI streaming endpoints.
 |    ``logtalk_load(open_ai(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-09
+| **Version:** 1:0:1
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
-| **Dependencies:**
-|   (none)
-
+| **Uses:**
+|    :ref:`http_sse <http_sse/0>`
 
 | **Remarks:**
 |    (none)
@@ -44,7 +43,7 @@ Public predicates
 ``event/2``
 ^^^^^^^^^^^
 
-Parses a single OpenAI event-stream frame atom into ``event(Name, Data)``. Unknown fields are ignored.
+Parses a single OpenAI event-stream frame atom into ``event(Name, Data)``. Unknown fields are ignored. Fails if the frame dispatches no event or is followed by additional records.
 
 | **Compilation flags:**
 |    ``static``
@@ -52,10 +51,10 @@ Parses a single OpenAI event-stream frame atom into ``event(Name, Data)``. Unkno
 | **Template:**
 |    ``event(Frame,Event)``
 | **Mode and number of proofs:**
-|    ``event(+atom,-compound)`` - ``one_or_error``
+|    ``event(+atom,-compound)`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
-|    ``Frame`` is not an event-stream frame atom:
+|    ``Frame`` is not an atom:
 |        ``domain_error(open_ai_event_stream_frame,Frame)``
 
 
@@ -87,12 +86,12 @@ Generates an event-stream frame atom from ``event(Name, Data)``.
 Protected predicates
 --------------------
 
-(none)
+(no local declarations; see entity ancestors if any)
 
 Private predicates
 ------------------
 
-(none)
+(no local declarations; see entity ancestors if any)
 
 Operators
 ---------

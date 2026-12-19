@@ -114,6 +114,25 @@ Returns a list of operation descriptors exposed by this API. Each descriptor mus
 
 ------------
 
+.. index:: validation_operations/2
+.. _open_api_provider_protocol/0::validation_operations/2:
+
+``validation_operations/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Optional lookup of operation descriptors for HTTP contract validation. Succeeds with an empty list for an unknown operation identifier. When this predicate is absent or fails, validation uses ``operations/1``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validation_operations(OperationId,Operations)``
+| **Mode and number of proofs:**
+|    ``validation_operations(+atom,-list(compound))`` - ``zero_or_one``
+
+
+------------
+
 .. index:: schema/2
 .. _open_api_provider_protocol/0::schema/2:
 

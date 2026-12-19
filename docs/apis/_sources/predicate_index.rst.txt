@@ -25168,6 +25168,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``open_stream/5``
+   -----------------
+
+   * :ref:`open_ai_client <open_ai_client/0::open_stream/5>`
+
+.. only:: latex
+
+   * ``open_stream/5`` - :ref:`open_ai_client <open_ai_client/0::open_stream/5>`
+
+.. only:: not latex
+
    ``open_websocket/4``
    --------------------
 
@@ -31718,11 +31729,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``request/6``
    -------------
 
+   * :ref:`open_ai_client <open_ai_client/0::request/6>`
    * :ref:`s3_endpoints <s3_endpoints/0::request/6>`
 
 .. only:: latex
 
-   * ``request/6`` - :ref:`s3_endpoints <s3_endpoints/0::request/6>`
+   * ``request/6`` - :ref:`open_ai_client <open_ai_client/0::request/6>`, :ref:`s3_endpoints <s3_endpoints/0::request/6>`
 
 .. only:: not latex
 
@@ -40604,14 +40616,26 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``validation_descriptors/2``
+   ----------------------------
+
+   * :ref:`open_ai_catalog <open_ai_catalog/0::validation_descriptors/2>`
+
+.. only:: latex
+
+   * ``validation_descriptors/2`` - :ref:`open_ai_catalog <open_ai_catalog/0::validation_descriptors/2>`
+
+.. only:: not latex
+
    ``validation_operations/2``
    ---------------------------
 
    * :ref:`http_router <http_router/0::validation_operations/2>`
+   * :ref:`open_api_provider_protocol <open_api_provider_protocol/0::validation_operations/2>`
 
 .. only:: latex
 
-   * ``validation_operations/2`` - :ref:`http_router <http_router/0::validation_operations/2>`
+   * ``validation_operations/2`` - :ref:`http_router <http_router/0::validation_operations/2>`, :ref:`open_api_provider_protocol <open_api_provider_protocol/0::validation_operations/2>`
 
 .. only:: not latex
 

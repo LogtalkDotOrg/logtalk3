@@ -313,6 +313,8 @@
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#current-scope">Current scope</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#basic-client-usage">Basic client usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#file-transfers">File transfers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#server-sent-events">Server-Sent Events</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#basic-server-usage">Basic server usage</a></li>
 </ul>
 </li>
@@ -489,8 +491,8 @@ libraries and defaults to the <code class="docutils literal notranslate"><span c
 HTTPS and WSS support.</p>
 <p>The library implements the OpenAI wire-format routing, client request
 construction, OpenAPI document generation, and validation hooks.
-Server-side model, file, eval, tool, realtime, and media behavior is
-supplied by an application backend object implementing
+Server-side model, file, tool, realtime, and media behavior is supplied
+by an application backend object implementing
 <code class="docutils literal notranslate"><span class="pre">open_ai_backend_protocol</span></code>.</p>
 <p>Requires a backend supporting sockets due to the library dependencies.</p>
 <section id="loading">
@@ -510,14 +512,18 @@ supplied by an application backend object implementing
 <section id="current-scope">
 <h2>Current scope<a class="headerlink" href="#current-scope" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Public non-admin endpoints from the pinned official OpenAI OpenAPI
-<code class="docutils literal notranslate"><span class="pre">2.3.0</span></code> document.</p></li>
-<li><p>Organization and project administration paths are excluded.</p></li>
-<li><p>The generated catalog currently covers 161 operations.</p></li>
-<li><p>Request and response schemas are intentionally permissive in this
-first catalog pass; endpoint coverage, routing, OpenAPI document
-generation, and client URL/header construction are the primary
-compatibility surface.</p></li>
+<li><p>The catalog covers 103 operations from the pinned OpenAI OpenAPI
+<code class="docutils literal notranslate"><span class="pre">2.3.0</span></code> document. It excludes organization and project
+administration paths and the retired Assistants, Evals, Videos, and
+self-serve fine-tuning endpoints. <a class="reference external" href="https://developers.openai.com/api/docs/deprecations#past-deprecations">OpenAI
+deprecations</a></p></li>
+<li><p>Validation covers required request bodies, declared request and
+response media types, and the required <code class="docutils literal notranslate"><span class="pre">model</span></code> and <code class="docutils literal notranslate"><span class="pre">messages</span></code>
+fields for Chat Completions. Other payload schemas are permissive.
+Applications validate operation-specific data in their backend.</p></li>
+<li><p>Generated OpenAPI documents describe the query parameters declared in
+the pinned specification. Backends interpret and validate the query
+values in the <code class="docutils literal notranslate"><span class="pre">query_pairs/1</span></code> request property.</p></li>
 </ul>
 </section>
 <section id="basic-client-usage">
@@ -535,6 +541,53 @@ compatibility surface.</p></li>
 </pre></div>
 </div>
 <p>See the <code class="docutils literal notranslate"><span class="pre">ollama_client</span></code> for a complete example of using this library.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">request/6</span></code>, pass a caller-managed HTTP connection or pool as the
+first argument to reuse it on subsequent calls. Configure connection
+options when opening the connection or pool and use its transport for
+each request. Use one source for each of the authorization,
+organization, and project headers. A <code class="docutils literal notranslate"><span class="pre">base_url/1</span></code> override accepts an
+HTTP or HTTPS origin with an optional path prefix. Use <code class="docutils literal notranslate"><span class="pre">query/1</span></code> to
+append query parameters.</p>
+</section>
+<section id="file-transfers">
+<h2>File transfers<a class="headerlink" href="#file-transfers" title="Link to this heading"></a></h2>
+<p>Pass a local file as <code class="docutils literal notranslate"><span class="pre">file(Path)</span></code> in a multipart file descriptor to
+upload it directly from disk. For example, the body for a <code class="docutils literal notranslate"><span class="pre">createFile</span></code>
+request is the following term.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>form_data([
+    field(purpose, user_data, []),
+    file(file, <span class="s">&#39;data.jsonl&#39;</span>, <span class="s">&#39;application/octet-stream&#39;</span>, file(<span class="nv">Path</span>), [])
+])
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">file(Path,</span> <span class="pre">Offset,</span> <span class="pre">Length)</span></code> as the payload to upload a range of
+bytes.</p>
+<p>For downloads, pass <code class="docutils literal notranslate"><span class="pre">response_file(Path)</span></code> with <code class="docutils literal notranslate"><span class="pre">request/5</span></code> or
+<code class="docutils literal notranslate"><span class="pre">request/6</span></code>. A successful download is published at <code class="docutils literal notranslate"><span class="pre">Path</span></code> after the
+transfer completes. Its response body is
+<code class="docutils literal notranslate"><span class="pre">content(MediaType,</span> <span class="pre">file(Path,</span> <span class="pre">0,</span> <span class="pre">Length))</span></code>. HTTP error responses are
+returned with their decoded bodies, and failed transfers leave any
+existing destination file intact.</p>
+</section>
+<section id="server-sent-events">
+<h2>Server-Sent Events<a class="headerlink" href="#server-sent-events" title="Link to this heading"></a></h2>
+<p>For operations that return Server-Sent Events, use <code class="docutils literal notranslate"><span class="pre">open_stream/5</span></code>. A
+Responses request uses a JSON body containing <code class="docutils literal notranslate"><span class="pre">stream-</span> <span class="pre">&#64;true</span></code>.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> open_ai_client<span class="o">::</span>open_stream(
+        createResponse,
+        [],
+        content(<span class="s">&#39;application/json&#39;</span>, json(<span class="k">{</span>model<span class="o">-</span><span class="nv">Model</span>, input<span class="o">-</span><span class="s">&#39;Hello&#39;</span>, stream<span class="o">-</span> <span class="o">@</span><span class="k">true}</span>)),
+        <span class="nv">SSE</span>,
+        [api_key(<span class="nv">Key</span>)]
+     ).
+</pre></div>
+</div>
+<p>Call <code class="docutils literal notranslate"><span class="pre">http_sse::receive(SSE,</span> <span class="pre">Event)</span></code> for each event. An
+<code class="docutils literal notranslate"><span class="pre">end_of_file</span></code> result closes the handle. Call <code class="docutils literal notranslate"><span class="pre">http_sse::close(SSE)</span></code>
+to stop reading early. If the server returns a <code class="docutils literal notranslate"><span class="pre">4xx</span></code> or <code class="docutils literal notranslate"><span class="pre">5xx</span></code> status
+while opening the stream, the
+<code class="docutils literal notranslate"><span class="pre">domain_error(http_client_sse_response,</span> <span class="pre">Response)</span></code> exception carries
+the status, headers, and body.</p>
 </section>
 <section id="basic-server-usage">
 <h2>Basic server usage<a class="headerlink" href="#basic-server-usage" title="Link to this heading"></a></h2>
@@ -554,10 +607,64 @@ return a REST result term for both successful and application error
 outcomes. Plain failure is treated as a backend contract violation by
 the server facade and is converted by the REST dispatch layer into an
 unexpected server error response.</p>
+<p>The server preserves the status, headers, and body of normalized <code class="docutils literal notranslate"><span class="pre">4xx</span></code>
+and <code class="docutils literal notranslate"><span class="pre">5xx</span></code> responses from REST dispatch, including application errors
+returned as <code class="docutils literal notranslate"><span class="pre">problem/4</span></code> or JSON results.</p>
 <p>Then dispatch normalized HTTP requests through:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>open_ai_server(my_backend)<span class="o">::</span>handle(<span class="nv">Request</span>, <span class="nv">Response</span>).
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">open_ai_server/1</span></code> leaves authentication to the application or
+deployment. To have the facade enforce Bearer authentication before
+calling the backend, use <code class="docutils literal notranslate"><span class="pre">open_ai_server/2</span></code> with a verifier
+implementing <code class="docutils literal notranslate"><span class="pre">http_oauth_verifier_protocol</span></code> and the options for
+<code class="docutils literal notranslate"><span class="pre">http_oauth::protect_request/4</span></code>.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="nv">Policy</span> <span class="o">=</span> bearer(my_verifier, [protected_resource(<span class="s">&#39;https://api.example.com/v1&#39;</span>)]),
+open_ai_server(my_backend, <span class="nv">Policy</span>)<span class="o">::</span>handle(<span class="nv">Request</span>, <span class="nv">Response</span>).
+</pre></div>
+</div>
+<p>The local OpenAPI document advertises Bearer authentication when this
+policy is configured. Generate the document with
+<code class="docutils literal notranslate"><span class="pre">open_api::document/2</span></code> using the same server object that handles
+requests.</p>
+<p>The server validates multipart uploads and negotiates the declared
+response media types. A backend can read the negotiated
+<code class="docutils literal notranslate"><span class="pre">response_media_type/1</span></code> request property when the operation declares
+concrete response media types. It can return a normalized HTTP response
+with binary, file-backed, audio, or event-stream content. When the
+negotiated type is <code class="docutils literal notranslate"><span class="pre">text/event-stream</span></code>, successful responses must use
+that type. The server also checks successful response media types
+against the client’s <code class="docutils literal notranslate"><span class="pre">Accept</span></code> header. The backend receives decoded
+values in the <code class="docutils literal notranslate"><span class="pre">path_params/1</span></code> request property.</p>
+<p>To produce an SSE response incrementally, return
+<code class="docutils literal notranslate"><span class="pre">event_stream(Handler,</span> <span class="pre">InitialState)</span></code> from <code class="docutils literal notranslate"><span class="pre">handle_open_ai/3</span></code>. The
+handler implements <code class="docutils literal notranslate"><span class="pre">next/4</span></code> from
+<code class="docutils literal notranslate"><span class="pre">http_sse_service_handler_protocol</span></code>. Each call returns the next state,
+a list of SSE records accepted by <code class="docutils literal notranslate"><span class="pre">http_sse::send/2</span></code>, and either
+<code class="docutils literal notranslate"><span class="pre">continue</span></code> or <code class="docutils literal notranslate"><span class="pre">stop</span></code>. The server writes and flushes those records
+before asking for another batch. For example, a backend can return
+<code class="docutils literal notranslate"><span class="pre">event_stream(my_response_events,</span> <span class="pre">start)</span></code> for the following handler.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="p">:- </span><span class="k">object</span>(my_response_events,
+    <span class="k">implements</span>(http_sse_service_handler_protocol)).
+
+    next(start, complete, [event(<span class="s">&#39;response.output_text.delta&#39;</span>, <span class="s">&#39;{&quot;delta&quot;:&quot;Hello&quot;}&#39;</span>)], continue).
+    next(complete, done, [event(<span class="s">&#39;response.completed&#39;</span>, <span class="s">&#39;{}&#39;</span>)], stop).
+
+<span class="p">:- </span><span class="k">end_object</span>.
+</pre></div>
+</div>
+<p>The HTTP server calls <code class="docutils literal notranslate"><span class="pre">next/4</span></code> after sending the response headers.
+Return an application error from <code class="docutils literal notranslate"><span class="pre">handle_open_ai/3</span></code> if it needs its
+own HTTP status. Once streaming starts, a producer error ends the
+connection. HTTP/1.1 uses chunked transfer encoding and HTTP/1.0 uses
+close delimiting.</p>
+<p>A handler that holds resources between batches can implement
+<code class="docutils literal notranslate"><span class="pre">close_stream(State)</span></code> and return those resources in the updated state.
+The server calls it with the latest state on completion or after a
+producer or write error, including when a client disconnects. HEAD
+requests and responses discarded during validation call it with the
+initial state. A handler can acquire resources in its first <code class="docutils literal notranslate"><span class="pre">next/4</span></code>
+call so acquisition starts only when the server writes the body.</p>
 </section>
 </section>
 

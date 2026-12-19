@@ -23,16 +23,16 @@
 	extends(http_router)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-09-03,
+		date is 2026-12-19,
 		comment is 'REST authoring layer built on top of the HTTP router category.'
 	]).
 
 	:- public(path_parameter/3).
 	:- mode(path_parameter(+compound, ?atom, ?term), zero_or_one).
 	:- info(path_parameter/3, [
-		comment is 'Returns a named path parameter extracted by the router from the current request using deterministic lookup.',
+		comment is 'Returns the first named path parameter extracted by the router from the current request.',
 		argnames is ['Request', 'Name', 'Value']
 	]).
 
@@ -183,6 +183,13 @@
 		argnames is ['Id', 'Method', 'Path', 'Action', 'Options']
 	]).
 
+	:- protected(endpoint_route/3).
+	:- mode(endpoint_route(-atom, ?atom, ?atom), zero_or_more).
+	:- info(endpoint_route/3, [
+		comment is 'Enumerates endpoint identifiers, methods, and path templates in endpoint order. The default derives routes from endpoint/5 and checks identifier uniqueness. Applications with a separate, validated route source can override this hook.',
+		argnames is ['Id', 'Method', 'Path']
+	]).
+
 	:- protected(open_api_validate_request/1).
 	:- mode(open_api_validate_request(?atom), zero_or_more).
 	:- info(open_api_validate_request/1, [
@@ -238,12 +245,20 @@
 	]).
 
 	:- uses(list, [
-		member/2, memberchk/2, msort/2
+		keysort/2, member/2, memberchk/2, valid/1 as proper_list/1
 	]).
 
 	route(Id, Method, Path, dispatch_rest_endpoint) :-
-		validate_unique_endpoint_ids,
-		::endpoint(Id, Method, Path, _Action, _Options).
+		(	var(Id) ->
+			::endpoint_route(Id, Method, Path)
+		;	endpoint_descriptors(Id, Matches),
+			Matches \== [],
+			endpoint_descriptor_match(Id, Matches, Method, Path, _Action, _Options)
+		).
+
+	endpoint_route(Id, Method, Path) :-
+		endpoint_routes(Routes),
+		member(Id-(Method-Path), Routes).
 
 	route_metadata(Id, Metadata) :-
 		endpoint_descriptor(Id, _Method, _Path, _Action, Options),
@@ -256,11 +271,13 @@
 
 	path_parameter(Request, Name, Value) :-
 		http_core::property(Request, path_params(Pairs)),
-		memberchk(Name-Value, Pairs).
+		memberchk(Name-FirstValue, Pairs),
+		Value = FirstValue.
 
 	query_parameter(Request, Name, Value) :-
 		http_core::property(Request, query_pairs(Pairs)),
-		memberchk(Name-Value, Pairs).
+		memberchk(Name-FirstValue, Pairs),
+		Value = FirstValue.
 
 	request_header(Request, Name, Value) :-
 		http_core::header(Request, Name, Value).
@@ -272,12 +289,10 @@
 		request_body_payload(Request, json, JSON).
 
 	json_object_body(Request, JSONObject) :-
-		json_body(Request, JSON),
-		json_body_shape(object, JSON, JSONObject).
+		json_body_with_shape(Request, object, JSONObject).
 
 	json_array_body(Request, JSONArray) :-
-		json_body(Request, JSON),
-		json_body_shape(array, JSON, JSONArray).
+		json_body_with_shape(Request, array, JSONArray).
 
 	form_body(Request, Pairs) :-
 		request_body_payload(Request, form, Pairs).
@@ -303,23 +318,70 @@
 	request_body_payload_(PayloadType, _Body, _Payload) :-
 		request_body_payload_error(PayloadType).
 
-	json_body_shape(object, JSON, JSON) :-
-		nonvar(JSON),
-		^^json_object_pairs(JSON, _Pairs),
-		!.
-	json_body_shape(array, JSON, JSON) :-
-		json_array(JSON),
-		!.
-	json_body_shape(Shape, _JSON, _Payload) :-
-		json_body_shape_error(Shape).
+	json_body_with_shape(Request, Shape, Payload) :-
+		json_body(Request, JSON),
+		% an OpenAPI probe leaves the payload open for the action to describe
+		(	var(JSON),
+			http_core::property(Request, open_api_probe(true)) ->
+			JSON = Payload
+		;	true
+		),
+		(	acyclic_term(JSON),
+			json_payload_shape(Shape, JSON),
+			Payload = JSON ->
+			true
+		;	json_body_shape_error(Shape)
+		).
 
-	json_array(JSON) :-
+	json_payload_shape(object, JSON) :-
 		nonvar(JSON),
-		json_array_(JSON).
+		json_object_shape(JSON).
+	json_payload_shape(array, JSON) :-
+		proper_list(JSON).
 
-	json_array_([]).
-	json_array_([_Value| Values]) :-
-		json_array_(Values).
+	json_object_shape({}) :-
+		!.
+	json_object_shape({Members}) :-
+		!,
+		(	Members == [] ->
+			true
+		;	json_curly_members(Members)
+		).
+	json_object_shape(json(Members)) :-
+		json_list_members(Members).
+
+	json_curly_members(Members) :-
+		nonvar(Members),
+		(	Members = (Member, Rest) ->
+			json_object_member(Member),
+			json_curly_members(Rest)
+		;	Members = [_| _] ->
+			json_list_members(Members)
+		;	json_object_member(Members)
+		).
+
+	json_list_members(Members) :-
+		nonvar(Members),
+		(	Members == [] ->
+			true
+		;	Members = [Member| Rest],
+			json_object_member(Member),
+			json_list_members(Rest)
+		).
+
+	json_object_member(Member) :-
+		nonvar(Member),
+		^^pair_key_value(Member, Key, _Value),
+		(	atom(Key) ->
+			true
+		;	nonvar(Key),
+			json_string_key(Key)
+		).
+
+	json_string_key(chars(Chars)) :-
+		type::valid(chars, Chars).
+	json_string_key(codes(Codes)) :-
+		type::valid(codes, Codes).
 
 	json_body_shape_error(object) :-
 		throw(problem(400, 'urn:logtalk:invalid-request-body', 'Bad Request', 'Expected JSON object request body.')).
@@ -379,7 +441,7 @@
 		;	validate_open_api_request(Id, Request, ValidationResponse),
 			(	var(ValidationResponse) ->
 				run_rest_endpoint(Id, Request, CandidateResponse),
-				validate_open_api_response(Id, Request, CandidateResponse, Response)
+				validate_and_release_response(Id, Request, CandidateResponse, Response)
 			;	Response = ValidationResponse
 			)
 		).
@@ -393,29 +455,33 @@
 		).
 
 	endpoint_descriptor(Id, Method, Path, Action, Options) :-
-		validate_unique_endpoint_ids,
-		findall(
-			Method0-Path0-Action0-Options0,
-			::endpoint(Id, Method0, Path0, Action0, Options0),
-			Matches
+		(	var(Id) ->
+			endpoint_routes(_Routes)
+		;	true
 		),
+		endpoint_descriptors(Id, Matches),
 		endpoint_descriptor_match(Id, Matches, Method, Path, Action, Options).
 
-	validate_unique_endpoint_ids :-
-		findall(Id, ::endpoint(Id, _Method, _Path, _Action, _Options), Ids),
-		(	duplicate_endpoint_id(Ids, DuplicateId) ->
+	endpoint_descriptors(Id, Matches) :-
+		findall(
+			Method-Path-Action-Options,
+			::endpoint(Id, Method, Path, Action, Options),
+			Matches
+		).
+
+	endpoint_routes(Routes) :-
+		findall(Id-(Method-Path), ::endpoint(Id, Method, Path, _Action, _Options), Routes),
+		keysort(Routes, SortedRoutes),
+		(	SortedRoutes = [FirstId-_| Rest],
+			duplicate_endpoint_id_sorted(Rest, FirstId, DuplicateId) ->
 			domain_error(rest_endpoint_id, duplicate(DuplicateId))
 		;	true
 		).
 
-	duplicate_endpoint_id(Ids, DuplicateId) :-
-		msort(Ids, [Id| SortedIds]),
-		duplicate_endpoint_id_sorted(SortedIds, Id, DuplicateId).
-
-	duplicate_endpoint_id_sorted([Id| Ids], PreviousId, DuplicateId) :-
+	duplicate_endpoint_id_sorted([Id-_| Routes], PreviousId, DuplicateId) :-
 		(	Id == PreviousId ->
 			DuplicateId = Id
-		;	duplicate_endpoint_id_sorted(Ids, Id, DuplicateId)
+		;	duplicate_endpoint_id_sorted(Routes, Id, DuplicateId)
 		).
 
 	endpoint_descriptor_match(_Id, [Method-Path-Action-Options], Method, Path, Action, Options) :-
@@ -432,13 +498,17 @@
 	metadata_options([Option| Options], [Option| Metadata]) :-
 		metadata_options(Options, Metadata).
 
+	normalize_rest_result(_Request, Result, _Response) :-
+		var(Result),
+		domain_error(rest_result, Result).
 	normalize_rest_result(_Request, Result, Response) :-
-		http_core::is_response(Result),
+		rest_result_response(Result, Candidate),
 		!,
-		Response = Result.
-	normalize_rest_result(_Request, response(Response), Response) :-
-		http_core::is_response(Response),
-		!.
+		(	http_core::is_response(Candidate) ->
+			Response = Candidate
+		;	http_core::close_replaced_response(Candidate, none),
+			domain_error(rest_result, Result)
+		).
 	normalize_rest_result(Request, ok(JSON), Response) :-
 		!,
 		json_response(Request, 200, JSON, Response).
@@ -460,11 +530,21 @@
 	normalize_rest_result(_Request, Result, _Response) :-
 		domain_error(rest_result, Result).
 
+	rest_result_response(Result, Response) :-
+		nonvar(Result),
+		(	Result = response(Response) ->
+			true
+		;	Result = response(_, _, _, _, _),
+			Response = Result
+		).
+
 	validate_open_api_request(Id, Request, Response) :-
 		(	::open_api_validate_request(Id) ->
 			self(Self),
 			catch(
-				open_api::validate_request(Self, Id, Request, Errors),
+				(	open_api_request_for_validation(Id, Request, ValidationRequest),
+					open_api::validate_request(Self, Id, ValidationRequest, Errors)
+				),
 				Error,
 				open_api_validation_exception_response(request, Request, Error, Response)
 			),
@@ -477,6 +557,12 @@
 			)
 		;	true
 		).
+
+	% A HEAD fallback uses the GET contract while the action still receives HEAD.
+	open_api_request_for_validation(Id, request(head, Target, Version, Headers, Body, Properties), request(get, Target, Version, Headers, Body, Properties)) :-
+		::endpoint(Id, get, _Path, _Action, _Options),
+		!.
+	open_api_request_for_validation(_Id, Request, Request).
 
 	open_api_request_validation_error_response_(Request, Id, Errors, Response) :-
 		(	::open_api_request_validation_error_response(Request, Id, Errors, Response) ->
@@ -499,6 +585,19 @@
 		!.
 	default_open_api_request_validation_problem(_Errors, 400, 'urn:logtalk:open-api:invalid-request', 'Invalid Request', 'Request does not conform to the OpenAPI contract.').
 
+	validate_and_release_response(Id, Request, CandidateResponse, Response) :-
+		(	catch(
+				validate_open_api_response(Id, Request, CandidateResponse, Response),
+				Error,
+				(	http_core::close_replaced_response(CandidateResponse, none),
+					throw(Error)
+				)
+			) ->
+			http_core::close_replaced_response(CandidateResponse, Response)
+		;	http_core::close_replaced_response(CandidateResponse, none),
+			fail
+		).
+
 	validate_open_api_response(Id, Request, CandidateResponse, Response) :-
 		(	::open_api_validate_response(Id) ->
 			self(Self),
@@ -519,7 +618,11 @@
 
 	open_api_response_validation_error_response_(Request, Id, CandidateResponse, Errors, Response) :-
 		(	::open_api_response_validation_error_response(Request, Id, CandidateResponse, Errors, Response) ->
-			true
+			(	http_core::is_response(Response) ->
+				true
+			;	http_core::close_replaced_response(Response, CandidateResponse),
+				domain_error(rest_result, Response)
+			)
 		;	default_open_api_response_validation_error_response(Request, Id, CandidateResponse, Errors, Response)
 		).
 
@@ -546,12 +649,24 @@
 		!,
 		normalize_rest_result(Request, Term, Response).
 	normalize_rest_caught_term(Request, Id, Error, Response) :-
+		rest_result_response(Error, Candidate),
+		!,
+		(	catch(
+				normalize_rest_error(Request, Id, Error, Response),
+				HookError,
+				(	http_core::close_replaced_response(Candidate, none),
+					throw(HookError)
+				)
+			) ->
+			http_core::close_replaced_response(Candidate, Response)
+		;	http_core::close_replaced_response(Candidate, none),
+			fail
+		).
+	normalize_rest_caught_term(Request, Id, Error, Response) :-
 		normalize_rest_error(Request, Id, Error, Response).
 
 	rest_result_term(Result) :-
-		http_core::is_response(Result),
-		!.
-	rest_result_term(response(Response)) :-
+		rest_result_response(Result, Response),
 		http_core::is_response(Response),
 		!.
 	rest_result_term(ok(_JSON)).

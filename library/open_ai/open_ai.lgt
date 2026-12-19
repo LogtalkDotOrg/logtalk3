@@ -22,9 +22,9 @@
 :- object(open_ai).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-19,
 		comment is 'Facade predicates for the OpenAI-compatible public non-admin API library.'
 	]).
 

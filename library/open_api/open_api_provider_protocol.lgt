@@ -56,6 +56,13 @@
 		argnames is ['Operations']
 	]).
 
+	:- public(validation_operations/2).
+	:- mode(validation_operations(+atom, -list(compound)), zero_or_one).
+	:- info(validation_operations/2, [
+		comment is 'Optional lookup of operation descriptors for HTTP contract validation. Succeeds with an empty list for an unknown operation identifier. When this predicate is absent or fails, validation uses ``operations/1``.',
+		argnames is ['OperationId', 'Operations']
+	]).
+
 	:- public(schema/2).
 	:- mode(schema(?atom, ?compound), zero_or_more).
 	:- info(schema/2, [

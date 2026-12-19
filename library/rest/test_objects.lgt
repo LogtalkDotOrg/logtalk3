@@ -224,9 +224,9 @@
 	imports(rest)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-03,
+		date is 2026-12-19,
 		comment is 'REST application object used by the rest library tests to exercise additional result and error normalization branches.'
 	]).
 
@@ -262,6 +262,13 @@
 	:- mode(invalid_result(+compound, -term), one_or_error).
 	:- info(invalid_result/2, [
 		comment is 'Action used by the result variants REST application for the ``GET /variants/invalid`` endpoint.',
+		argnames is ['Request', 'Result']
+	]).
+
+	:- protected(unset_result/2).
+	:- mode(unset_result(+compound, @var), one).
+	:- info(unset_result/2, [
+		comment is 'Succeeds without binding the result for the ``GET /variants/unset`` test endpoint.',
 		argnames is ['Request', 'Result']
 	]).
 
@@ -311,6 +318,7 @@
 	endpoint(accepted_json, get, '/variants/accepted', accepted_json, [produces(['application/json'])]).
 	endpoint(header_json, get, '/variants/unauthorized', header_json, [produces(['application/json'])]).
 	endpoint(invalid_result, get, '/variants/invalid', invalid_result, []).
+	endpoint(unset_result, get, '/variants/unset', unset_result, []).
 	endpoint(context_problem_error, get, '/variants/unprocessable', context_problem_error, [produces(['application/problem+json'])]).
 	endpoint(generic_error, get, '/variants/error', generic_error, [produces(['application/problem+json'])]).
 	endpoint(thrown_ok_result, get, '/variants/thrown/ok', thrown_ok_result, [produces(['application/json'])]).
@@ -338,6 +346,8 @@
 		throw(json(202, [x_thrown-yes], {accepted- @true})).
 
 	invalid_result(_Request, unexpected_result).
+
+	unset_result(_Request, _Result).
 
 	context_problem_error(_Request, _Result) :-
 		throw(error(problem(422, 'urn:logtalk:unprocessable', 'Unprocessable Content', 'Payload rejected'), context(result_variants_rest_application, context_problem_error/2))).
@@ -552,9 +562,9 @@
 	imports(rest)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-06-03,
+		date is 2026-12-19,
 		comment is 'REST application object used by the rest library tests to exercise automatic OpenAPI request and response contract validation hooks.'
 	]).
 
@@ -590,6 +600,13 @@
 	:- mode(show_contract_item(+compound, -term), one_or_error).
 	:- info(show_contract_item/2, [
 		comment is 'Action used by the validated REST application for the ``GET /contract/items/{id}`` endpoint.',
+		argnames is ['Request', 'Result']
+	]).
+
+	:- protected(contract_request_method/2).
+	:- mode(contract_request_method(+compound, -term), zero_or_one).
+	:- info(contract_request_method/2, [
+		comment is 'Returns the request method and selected route for the validated GET and HEAD test endpoints.',
 		argnames is ['Request', 'Result']
 	]).
 
@@ -641,8 +658,20 @@
 		produces(['application/json'])
 	]).
 
+	endpoint(get_contract_method, get, '/contract/method/{id}', contract_request_method, [
+		parameters([parameter(name, query, 'Name', true, {type-string})]),
+		request_body(none),
+		responses([response(200, 'OK', [media('application/json', @true)])])
+	]).
+	endpoint(head_contract_method, head, '/contract/method/exact', contract_request_method, [
+		request_body(none),
+		responses([response(200, 'OK', [media('application/json', @true)])])
+	]).
+
 	open_api_validate_request(create_contract_item).
 	open_api_validate_request(show_contract_item).
+	open_api_validate_request(get_contract_method).
+	open_api_validate_request(head_contract_method).
 
 	open_api_validate_response(show_contract_item).
 
@@ -651,6 +680,159 @@
 
 	show_contract_item(Request, ok({id-Id})) :-
 		::path_parameter(Request, id, Id).
+
+	contract_request_method(Request, ok({method-Method, route-Id})) :-
+		http_core::method(Request, Method),
+		http_core::property(Request, route(Id)).
+
+:- end_object.
+
+
+:- object(validation_action_log_rest_application,
+	implements([http_handler_protocol, open_api_provider_protocol]),
+	imports(rest)).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'REST fixture that records action calls during OpenAPI validation.'
+	]).
+
+	:- public(take_action_calls/1).
+	:- mode(take_action_calls(-list(atom)), one).
+	:- info(take_action_calls/1, [
+		comment is 'Returns and clears the recorded endpoint identifiers.',
+		argnames is ['Calls']
+	]).
+
+	:- protected(record_action/2).
+	:- mode(record_action(+compound, -term), zero_or_one).
+	:- info(record_action/2, [
+		comment is 'Records a call to the selected endpoint and returns a JSON response.',
+		argnames is ['Request', 'Result']
+	]).
+
+	:- protected(route_open_api_request_body_example/2).
+	:- mode(route_open_api_request_body_example(?atom, ?compound), zero_or_one).
+	:- info(route_open_api_request_body_example/2, [
+		comment is 'Provides the example request body for the update endpoint.',
+		argnames is ['Id', 'Body']
+	]).
+
+	:- private(action_call_/1).
+	:- dynamic(action_call_/1).
+
+	endpoint(show, get, '/validation-log/show', record_action, [produces(['application/json'])]).
+	endpoint(update, post, '/validation-log/update', record_action, []).
+
+	open_api_validate_request(show).
+	open_api_validate_response(show).
+
+	route_open_api_request_body_example(update, content('application/json', json({message-example}))).
+
+	record_action(Request, ok({route-Id})) :-
+		http_core::property(Request, route(Id)),
+		assertz(action_call_(Id)).
+
+	take_action_calls(Calls) :-
+		findall(Id, retract(action_call_(Id)), Calls).
+
+:- end_object.
+
+
+:- object(custom_operations_rest_application,
+	extends(validation_action_log_rest_application)).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'REST fixture that supplies its own OpenAPI operation descriptors.'
+	]).
+
+	operations([
+		operation(show, get, '/validation-log/show', 'Custom operation', [
+			parameter(name, query, 'Name', true, {type-string})
+		], none, [response(200, 'OK', [media('application/json', @true)])], [])
+	]).
+
+:- end_object.
+
+
+:- object(counted_endpoint_rest_application,
+	implements([http_handler_protocol, open_api_provider_protocol]),
+	imports(rest)).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'REST fixture that counts unfiltered endpoint enumerations.'
+	]).
+
+	:- public(take_catalog_scans/1).
+	:- mode(take_catalog_scans(-integer), one).
+	:- info(take_catalog_scans/1, [
+		comment is 'Returns and resets the number of unfiltered endpoint enumerations.',
+		argnames is ['Scans']
+	]).
+
+	:- protected(endpoint_path/3).
+	:- mode(endpoint_path(?atom, ?atom, ?atom), zero_or_more).
+	:- info(endpoint_path/3, [
+		comment is 'Enumerates the fixture endpoint identifiers, methods, and paths.',
+		argnames is ['Id', 'Method', 'Path']
+	]).
+
+	:- protected(show/2).
+	:- mode(show(+compound, -term), one).
+	:- info(show/2, [
+		comment is 'Returns a JSON result for the endpoint lookup tests.',
+		argnames is ['Request', 'Result']
+	]).
+
+	:- private(catalog_scan_/0).
+	:- dynamic(catalog_scan_/0).
+
+	endpoint(Id, Method, Path, show, Options) :-
+		(	var(Id), var(Method), var(Path) ->
+			assertz(catalog_scan_)
+		;	true
+		),
+		endpoint_path(Id, Method, Path),
+		Options = [request_body(none), responses([response(200, 'OK', [media('application/json', @true)])]), produces(['application/json'])].
+
+	endpoint_path(first, get, '/catalog/first').
+	endpoint_path(second, get, '/catalog/second').
+
+	open_api_validate_request(first).
+	open_api_validate_response(first).
+
+	show(_Request, ok({result-ok})).
+
+	take_catalog_scans(Scans) :-
+		findall(true, retract(catalog_scan_), Calls),
+		list::length(Calls, Scans).
+
+:- end_object.
+
+
+:- object(indexed_endpoint_rest_application,
+	extends(counted_endpoint_rest_application)).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'REST fixture that routes directly from its validated endpoint paths.'
+	]).
+
+	:- protected(endpoint_route/3).
+	:- mode(endpoint_route(-atom, ?atom, ?atom), zero_or_more).
+	:- info(endpoint_route/3, [
+		comment is 'Enumerates routes without scanning the endpoint descriptors.',
+		argnames is ['Id', 'Method', 'Path']
+	]).
+
+	endpoint_route(Id, Method, Path) :-
+		^^endpoint_path(Id, Method, Path).
 
 :- end_object.
 
@@ -917,3 +1099,45 @@
 			http_core::property(Request, digest_username(Username)).
 
 	:- end_object.
+:- object(rest_invalid_stream_result_application(_Path_, _Form_),
+	implements(http_response_stream_protocol),
+	imports(rest)).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'Returns a malformed deferred response directly, wrapped, or by throwing it.',
+		parameters is [
+			'Path' - 'Path to open for the deferred body.',
+			'Form' - 'The result form under test.'
+		]
+	]).
+
+	:- protected(invalid_stream/2).
+	:- mode(invalid_stream(+compound, -term), one_or_error).
+	:- info(invalid_stream/2, [
+		comment is 'Opens a deferred body and returns or throws a response with invalid framing.',
+		argnames is ['Request', 'Result']
+	]).
+
+	endpoint(invalid_stream, get, '/invalid-stream', invalid_stream, []).
+
+	invalid_stream(Request, Result) :-
+		http_core::version(Request, Version),
+		open(_Path_, read, Input, [type(binary), alias(rest_invalid_stream_source)]),
+		Body = content('text/plain', stream(rest_invalid_stream_result_application(_Path_, _Form_), Input)),
+		Response = response(Version, status(200, 'OK'), [], Body, []),
+		(	_Form_ == raw ->
+			Result = Response
+		;	_Form_ == wrapped ->
+			Result = response(Response)
+		;	throw(response(Response))
+		).
+
+	next_chunk(_, _) :-
+		throw(unexpected_invalid_body_production).
+
+	close_stream(Input) :-
+		close(Input).
+
+:- end_object.

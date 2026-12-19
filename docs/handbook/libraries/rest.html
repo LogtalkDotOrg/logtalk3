@@ -575,6 +575,12 @@ descriptors using:</p>
 <p>Endpoint identifiers must be unique within the importing object. When
 the object also exposes OpenAPI operations through <code class="docutils literal notranslate"><span class="pre">http_router</span></code>,
 those same identifiers are reused as operation identifiers.</p>
+<p>By default, route enumeration checks identifier uniqueness across the
+current catalog and preserves endpoint order. Lookups by identifier
+check only the matching descriptors. Applications with a validated route
+source can override the protected <code class="docutils literal notranslate"><span class="pre">endpoint_route/3</span></code> hook to enumerate
+routes in the same order as <code class="docutils literal notranslate"><span class="pre">endpoint/5</span></code>. The two predicates must
+describe the same identifiers, methods, and paths.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">Action</span></code> argument is the name of a declared local predicate with
 arity 2, typically a protected predicate. The action predicate receives
 the annotated request and returns or throws one of the currently
@@ -641,6 +647,11 @@ OpenAPI operation descriptor before calling the endpoint action. When
 <code class="docutils literal notranslate"><span class="pre">open_api_validate_response/1</span></code> succeeds for a matched endpoint, the
 category validates the normalized response after action result
 normalization.</p>
+<p>Validation looks up the matched operation using route metadata and any
+registered examples. When neither supplies a body or response
+descriptor, validation uses the router defaults. Declare request or
+response metadata, or provide examples, to validate schemas that
+documentation generation infers from an action.</p>
 <p>By default, request validation failures preserve three classes of client
 error: unsupported request media types return
 <code class="docutils literal notranslate"><span class="pre">415</span> <span class="pre">Unsupported</span> <span class="pre">Media</span> <span class="pre">Type</span></code>, schema-invalid request bodies return

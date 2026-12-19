@@ -14,16 +14,15 @@ Generated catalog for the public non-admin OpenAI API endpoint surface.
 |    ``logtalk_load(open_ai(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-09
+| **Version:** 1:1:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
-| **Dependencies:**
-|   (none)
-
+| **Uses:**
+|    :ref:`list <list/0>`
 
 | **Remarks:**
 |    (none)
@@ -114,15 +113,34 @@ Enumerates additional generated OpenAPI properties for an operation.
 
 ------------
 
+.. index:: validation_descriptors/2
+.. _open_ai_catalog/0::validation_descriptors/2:
+
+``validation_descriptors/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Derives validation descriptors leaving the catalog query parameters for the application backend to interpret.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validation_descriptors(Operations,ValidationOperations)``
+| **Mode and number of proofs:**
+|    ``validation_descriptors(+list(compound),-list(compound))`` - ``one``
+
+
+------------
+
 Protected predicates
 --------------------
 
-(none)
+(no local declarations; see entity ancestors if any)
 
 Private predicates
 ------------------
 
-(none)
+(no local declarations; see entity ancestors if any)
 
 Operators
 ---------

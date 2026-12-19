@@ -14,8 +14,8 @@ REST authoring layer built on top of the HTTP router category.
 |    ``logtalk_load(rest(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:1
-| **Date:** 2026-09-03
+| **Version:** 1:1:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static``
@@ -27,6 +27,7 @@ REST authoring layer built on top of the HTTP router category.
 |    :ref:`http_core <http_core/0>`
 |    :ref:`list <list/0>`
 |    :ref:`open_api <open_api/0>`
+|    :ref:`type <type/0>`
 
 | **Remarks:**
 |    (none)
@@ -47,7 +48,7 @@ Public predicates
 ``path_parameter/3``
 ^^^^^^^^^^^^^^^^^^^^
 
-Returns a named path parameter extracted by the router from the current request using deterministic lookup.
+Returns the first named path parameter extracted by the router from the current request.
 
 | **Compilation flags:**
 |    ``static``
@@ -406,6 +407,25 @@ Hook predicate that enumerates REST endpoint descriptors. ``Id`` is the endpoint
 |    ``endpoint(Id,Method,Path,Action,Options)``
 | **Mode and number of proofs:**
 |    ``endpoint(?atom,?atom,?atom,?atom,?list(compound))`` - ``zero_or_more``
+
+
+------------
+
+.. index:: endpoint_route/3
+.. _rest/0::endpoint_route/3:
+
+``endpoint_route/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Enumerates endpoint identifiers, methods, and path templates in endpoint order. The default derives routes from endpoint/5 and checks identifier uniqueness. Applications with a separate, validated route source can override this hook.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``endpoint_route(Id,Method,Path)``
+| **Mode and number of proofs:**
+|    ``endpoint_route(-atom,?atom,?atom)`` - ``zero_or_more``
 
 
 ------------

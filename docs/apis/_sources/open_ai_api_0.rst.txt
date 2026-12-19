@@ -14,8 +14,8 @@ OpenAPI provider for the public non-admin OpenAI-compatible API surface.
 |    ``logtalk_load(open_ai(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-09
+| **Version:** 1:0:1
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -30,7 +30,7 @@ OpenAPI provider for the public non-admin OpenAI-compatible API surface.
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`open_api_provider_protocol/0::api_info/1`  :ref:`open_api_provider_protocol/0::operations/1`  :ref:`open_api_provider_protocol/0::schema/2`  :ref:`open_api_provider_protocol/0::security/1`  :ref:`open_api_provider_protocol/0::security_scheme/2`  :ref:`open_api_provider_protocol/0::servers/1`  
+|     :ref:`open_api_provider_protocol/0::api_info/1`  :ref:`open_api_provider_protocol/0::operations/1`  :ref:`open_api_provider_protocol/0::schema/2`  :ref:`open_api_provider_protocol/0::security/1`  :ref:`open_api_provider_protocol/0::security_scheme/2`  :ref:`open_api_provider_protocol/0::servers/1`  :ref:`open_api_provider_protocol/0::validation_operations/2`  
 
 .. contents::
    :local:

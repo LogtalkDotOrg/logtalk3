@@ -14,17 +14,23 @@ OpenAI-compatible client facade using the ``http_client`` library.
 |    ``logtalk_load(open_ai(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-09
+| **Version:** 1:1:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
+| **Imports:**
+|    ``public`` :ref:`http_origin_site_helpers <http_origin_site_helpers/0>`
 | **Uses:**
 |    :ref:`http_client <http_client/0>`
+|    :ref:`http_sse <http_sse/0>`
 |    :ref:`list <list/0>`
 |    :ref:`open_ai_catalog <open_ai_catalog/0>`
+|    :ref:`type <type/0>`
+|    :ref:`uri_template(Representation) <uri_template/1>`
+|    :ref:`url(Representation) <url/1>`
 
 | **Remarks:**
 |    (none)
@@ -45,7 +51,7 @@ Public predicates
 ``request/5``
 ^^^^^^^^^^^^^
 
-Calls an OpenAI operation by operation identifier. Path parameters are supplied as ``Name-Value`` pairs. The body is ignored for methods without a request body. Options include ``base_url/1``, ``api_key/1``, ``organization/1``, ``project/1``, and ordinary ``http_client`` request options.
+Calls an OpenAI operation by identifier. Supply path parameters as ``Name-Value`` pairs of atoms. The body is ignored for operations without a request body. Options are ``base_url/1``, ``api_key/1``, ``organization/1``, ``project/1``, ``headers/1``, ``query/1``, ``version/1``, ``properties/1``, ``connection_options/1``, ``transport/1``, and ``response_file(Path)`` to stream a successful response body to a file.
 
 | **Compilation flags:**
 |    ``static``
@@ -56,8 +62,8 @@ Calls an OpenAI operation by operation identifier. Path parameters are supplied 
 |    ``request(+atom,+list(pair),+compound,--compound,+list(compound))`` - ``one_or_error``
 
 | **Exceptions:**
-|    The catalog operation method ``Method`` is unsupported by the client facade:
-|        ``domain_error(open_ai_operation_method,Method)``
+|    ``OperationId`` is not a catalog operation:
+|        ``existence_error(open_ai_operation,OperationId)``
 |    An element ``Parameter`` of the list ``PathParameters`` is not a ``Name-Value`` pair of atoms:
 |        ``domain_error(open_ai_path_parameter,Parameter)``
 |    ``Options`` contains an invalid OpenAI client option:
@@ -68,13 +74,57 @@ Calls an OpenAI operation by operation identifier. Path parameters are supplied 
 
 ------------
 
+.. index:: open_stream/5
+.. _open_ai_client/0::open_stream/5:
+
+``open_stream/5``
+^^^^^^^^^^^^^^^^^
+
+Opens an incremental Server-Sent Events response for a catalog operation. Supply the streaming flag in the body or query when the operation requires it. Use the http_sse receive and close predicates with the returned handle.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open_stream(OperationId,PathParameters,Body,SSE,Options)``
+| **Mode and number of proofs:**
+|    ``open_stream(+atom,+list(pair),+compound,--compound,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The catalog operation does not declare a Server-Sent Events response:
+|        ``domain_error(open_ai_stream_operation,OperationId)``
+|    The server rejects the stream. HTTP error responses include the response body:
+|        ``domain_error(http_client_sse_response,Response)``
+
+
+------------
+
+.. index:: request/6
+.. _open_ai_client/0::request/6:
+
+``request/6``
+^^^^^^^^^^^^^
+
+Calls an OpenAI operation over a caller-managed HTTP connection or connection pool.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``request(ConnectionOrPool,OperationId,PathParameters,Body,Response,Options)``
+| **Mode and number of proofs:**
+|    ``request(+compound,+atom,+list(pair),+compound,--compound,+list(compound))`` - ``one_or_error``
+
+
+------------
+
 .. index:: operation_url/4
 .. _open_ai_client/0::operation_url/4:
 
 ``operation_url/4``
 ^^^^^^^^^^^^^^^^^^^
 
-Builds the absolute request URL for an operation and path parameters.
+Builds an absolute request URL, encoding each supplied path parameter as one path segment.
 
 | **Compilation flags:**
 |    ``static``
