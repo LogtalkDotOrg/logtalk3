@@ -265,6 +265,10 @@ messages.
 * IMPROVED: The `options` library linter check to only apply when the
 `options` category is imported or extended.
 
+* FIXED: The `gravatar` library now hashes the UTF-8 bytes of email addresses,
+producing the correct hashes for addresses with non-ASCII characters. Email
+normalization trims ASCII whitespace and lowercases only ASCII letters.
+
 * FIXED: The `http_core` library to use UTF-8 by default when percent-encoding
 and decoding URL-encoded form fields and when decoding the `query_pairs/1`
 property. When a form has no declared charset, each field name or value that

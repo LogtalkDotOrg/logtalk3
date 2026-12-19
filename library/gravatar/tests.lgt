@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-18,
 		comment is 'Unit tests for the "gravatar" library.'
 	]).
 
@@ -45,6 +45,21 @@
 
 	test(gravatar_email_hash_2_02, error(type_error(atom, 42))) :-
 		gravatar::email_hash(42, _Hash).
+
+	test(gravatar_email_hash_2_03, deterministic(Hash == '94c66910d907fce6dc0757dbb3f4cfb86b16c609bb49a59df6e6095fd28b2e96'), [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		atom_codes(Prefix, [32, 9, 0xC9]),
+		atom_concat(Prefix, '@EXAMPLE.COM ', Email),
+		gravatar::email_hash(Email, Hash).
+
+	test(gravatar_email_hash_2_04, deterministic(Hash == '6fe1f917fe705f9138b7279cee1629890e359a6171d81f1c5b5fbe75c7a2ef94'), [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
+		atom_codes(Local, [0x674E]),
+		atom_concat(Local, '@EXAMPLE.COM', Email),
+		gravatar::email_hash(Email, Hash).
+
+	test(gravatar_email_hash_2_05, deterministic(Hash == '6e8600e824e3242efaa1f3834953573fcd55bab41b2396ad537fa448f2d774f3'), [condition(current_logtalk_flag(unicode, full))]) :-
+		atom_codes(Local, [0x10400]),
+		atom_concat(Local, '@EXAMPLE.COM', Email),
+		gravatar::email_hash(Email, Hash).
 
 	test(gravatar_api_profile_path_2_01, deterministic(Path == '/profiles/abc')) :-
 		gravatar_api::profile_path(abc, Path).

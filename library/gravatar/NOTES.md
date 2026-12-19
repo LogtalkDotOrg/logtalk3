@@ -91,3 +91,11 @@ The supported helpers are `hash/2`, `display_name/2`, `profile_url/2`,
 `description/2`, `pronouns/2`, `verified_accounts/2`, and
 `section_visibility/2`. The generic `field/3` predicate can be used for any
 top-level profile field.
+
+
+Limitations
+-----------
+
+Email normalization trims leading and trailing ASCII whitespace and lowercases
+only ASCII letters. Non-ASCII characters retain their original form and are
+encoded as UTF-8 before hashing.

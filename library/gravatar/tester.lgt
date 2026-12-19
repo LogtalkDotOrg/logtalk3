@@ -24,6 +24,7 @@
 	:- initialization((
 		set_logtalk_flag(report, warnings),
 		logtalk_load(crypto(loader)),
+		logtalk_load(character_sets(loader)),
 		logtalk_load(options(loader)),
 		logtalk_load(os(loader)),
 		logtalk_load(json(loader)),

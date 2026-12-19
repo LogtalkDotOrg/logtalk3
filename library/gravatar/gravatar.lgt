@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-13,
+		date is 2026-12-18,
 		comment is 'Portable Gravatar profile client using the Gravatar REST API.'
 	]).
 
@@ -80,11 +80,12 @@
 	:- public(email_hash/2).
 	:- mode(email_hash(+atom, -atom), one_or_error).
 	:- info(email_hash/2, [
-		comment is 'Computes the Gravatar SHA-256 email hash after trimming leading and trailing whitespace and lowercasing ASCII letters.',
+		comment is 'Computes the SHA-256 hash of the UTF-8 bytes of the email address after trimming leading and trailing ASCII whitespace and lowercasing ASCII letters.',
 		argnames is ['Email', 'Hash'],
 		exceptions is [
 			'``Email`` is a variable' - instantiation_error,
-			'``Email`` is neither a variable nor an atom' - type_error(atom, 'Email')
+			'``Email`` is neither a variable nor an atom' - type_error(atom, 'Email'),
+			'``Email`` contains a character code that cannot be encoded as UTF-8' - representation_error(character_code)
 		]
 	]).
 
@@ -210,9 +211,11 @@
 		http_client::get(URL, Response, HTTPOptions).
 
 	email_hash(Email, Hash) :-
-		normalized_email(Email, NormalizedEmail),
-		atom_codes(NormalizedEmail, Bytes),
-		sha256::hash(Bytes, Hash).
+		normalized_email_codes(Email, Codes),
+		(	utf_8::codes_to_bytes(Codes, Bytes) ->
+			sha256::hash(Bytes, Hash)
+		;	representation_error(character_code)
+		).
 
 	field({Pairs}, Field, Value) :-
 		!,
@@ -337,15 +340,14 @@
 		),
 		BaseURL = BaseURL1.
 
-	normalized_email(Email, NormalizedEmail) :-
+	normalized_email_codes(Email, Codes) :-
 		(	var(Email) ->
 			instantiation_error
 		;	\+ atom(Email) ->
 			type_error(atom, Email)
 		;	atom_codes(Email, Codes0),
 			trim_ascii_whitespace(Codes0, Codes1),
-			lowercase_ascii_codes(Codes1, Codes),
-			atom_codes(NormalizedEmail, Codes)
+			lowercase_ascii_codes(Codes1, Codes)
 		).
 
 	trim_ascii_whitespace(Codes0, Codes) :-

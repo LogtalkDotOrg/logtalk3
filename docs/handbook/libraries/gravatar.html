@@ -182,6 +182,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#basic-usage">Basic usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">Limitations</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="gsp_pattern_miner.html"><code class="docutils literal notranslate"><span class="pre">gsp_pattern_miner</span></code></a></li>
@@ -547,6 +548,12 @@ are available for common profile fields:</p>
 <code class="docutils literal notranslate"><span class="pre">pronouns/2</span></code>, <code class="docutils literal notranslate"><span class="pre">verified_accounts/2</span></code>, and <code class="docutils literal notranslate"><span class="pre">section_visibility/2</span></code>.
 The generic <code class="docutils literal notranslate"><span class="pre">field/3</span></code> predicate can be used for any top-level profile
 field.</p>
+</section>
+<section id="limitations">
+<h2>Limitations<a class="headerlink" href="#limitations" title="Link to this heading"></a></h2>
+<p>Email normalization trims leading and trailing ASCII whitespace and
+lowercases only ASCII letters. Non-ASCII characters retain their
+original form and are encoded as UTF-8 before hashing.</p>
 </section>
 </section>
 
