@@ -2576,6 +2576,7 @@ Protocols
       http_oauth_verifier_protocol <http_oauth_verifier_protocol_0>
       http_request_protocol <http_request_protocol_0>
       http_response_protocol <http_response_protocol_0>
+      http_response_stream_protocol <http_response_stream_protocol_0>
       http_sse_service_handler_protocol <http_sse_service_handler_protocol_0>
       http_transport_protocol <http_transport_protocol_0>
       http_websocket_service_handler_protocol <http_websocket_service_handler_protocol_0>
@@ -2856,6 +2857,7 @@ Protocols
    * :doc:`http_oauth_verifier_protocol <http_oauth_verifier_protocol_0>`
    * :doc:`http_request_protocol <http_request_protocol_0>`
    * :doc:`http_response_protocol <http_response_protocol_0>`
+   * :doc:`http_response_stream_protocol <http_response_stream_protocol_0>`
    * :doc:`http_sse_service_handler_protocol <http_sse_service_handler_protocol_0>`
    * :doc:`http_transport_protocol <http_transport_protocol_0>`
    * :doc:`http_websocket_service_handler_protocol <http_websocket_service_handler_protocol_0>`

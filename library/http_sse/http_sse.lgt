@@ -22,9 +22,9 @@
 :- protocol(http_sse_service_handler_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-08-08,
+		date is 2026-12-19,
 		comment is 'Protocol implemented by callback-driven http_sse client and server session handlers.'
 	]).
 
@@ -38,20 +38,28 @@
 	:- public(next/4).
 	:- mode(next(+term, -term, -list, -atom), one).
 	:- info(next/4, [
-		comment is 'Called by ``serve_once/5-6`` to obtain the next batch of outbound SSE records to write on a server session. The first call is made with ``State0`` bound to ``[]``. ``Messages`` must be a list of terms valid for ``send/2``. ``Continue`` must be unified with ``continue`` to have ``Messages`` written and ``next/4`` called again with the updated state, or with ``stop`` to have ``Messages`` written and the session and connection closed.',
+		comment is 'Returns the next batch of outbound SSE records for ``serve_once/5-6`` or a body built using ``response_body/3``. The initial state is ``[]`` for ``serve_once/5-6``. ``Messages`` must be a list of terms valid for ``send/2``. Set ``Continue`` to ``continue`` to write the records and request another batch with the updated state, or to ``stop`` to write the records and finish the response.',
 		argnames is ['State0', 'State', 'Messages', 'Continue']
+	]).
+
+	:- public(close_stream/1).
+	:- mode(close_stream(+term), one_or_error).
+	:- info(close_stream/1, [
+		comment is 'Optional cleanup callback for deferred bodies built using ``response_body/3``. Releases resources held by the latest handler state when the HTTP response finishes, aborts, or is discarded. May receive the initial state, including for HEAD.',
+		argnames is ['State']
 	]).
 
 :- end_protocol.
 
 
 :- object(http_sse(_Representation_),
+	implements(http_response_stream_protocol),
 	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-19,
 		comment is 'High-level Server-Sent Events (SSE) predicates for opening client connections, accepting server connections, exchanging events, and running common client and server session loops.',
 		parameters is [
 			'Representation' - 'Representation of event data and outbound comments. Valid values are atom, chars, and codes.'
@@ -89,6 +97,34 @@
 			'``Option`` is not valid for this operation' - domain_error(option, 'Option'),
 			'The SSE server response is not a ``200`` ``text/event-stream`` response' - domain_error(http_client_sse_response, 'Response')
 		]
+	]).
+
+	:- public(open/5).
+	:- mode(open(+atom, +atom, +compound, --compound, +list), one_or_error).
+	:- info(open/5, [
+		comment is 'Opens a client SSE connection using the specified HTTP method and request body. Uses the same options as open/3 and also accepts request properties.',
+		argnames is ['Method', 'URL', 'Body', 'SSE', 'Options']
+	]).
+
+	:- public(parse_event/2).
+	:- mode(parse_event(+text, --compound), zero_or_one).
+	:- info(parse_event/2, [
+		comment is 'Parses one complete SSE event from text in the configured representation. Fails if the text dispatches no event or contains bytes after the event.',
+		argnames is ['Text', 'Event']
+	]).
+
+	:- public(generate_event/2).
+	:- mode(generate_event(+compound, --text), one_or_error).
+	:- info(generate_event/2, [
+		comment is 'Generates one SSE record as text in the configured representation using the same event forms as send/2.',
+		argnames is ['Event', 'Text']
+	]).
+
+	:- public(response_body/3).
+	:- mode(response_body(+object_identifier, +term, --compound), one_or_error).
+	:- info(response_body/3, [
+		comment is 'Builds a deferred ``text/event-stream`` response body. The given handler is called only while the HTTP server is writing the body. For HTTP/1.1, construct the response with the ``transfer_encoding([chunked])`` property.',
+		argnames is ['Handler', 'InitialState', 'Body']
 	]).
 
 	:- public(accept/3).
@@ -454,10 +490,13 @@
 		open(URL, SSE, []).
 
 	open(URL, SSE, Options) :-
+		open(get, URL, empty, SSE, Options).
+
+	open(Method, URL, Body, SSE, Options) :-
 		^^validate_text_representation(_Representation_),
 		parse_direct_client_options(Transport0, MaxFieldLength, LastEventIdSeed, ClientOptions, Options),
 		resolve_client_transport(URL, Transport0, Transport),
-		http_client::open_sse(URL, Connection, Response, [transport(Transport)| ClientOptions]),
+		http_client::open_sse(Method, URL, Body, Connection, Response, [transport(Transport)| ClientOptions]),
 		::default_option(retry(Retry)),
 		catch(
 			register_new_handle(client, Transport, Connection, Response, none, LastEventIdSeed, Retry, MaxFieldLength, SSE),
@@ -465,6 +504,48 @@
 			(	catch(Transport::close_connection(Connection), _, true),
 				throw(Error)
 			)
+		).
+
+	parse_event(Text, Event) :-
+		text_to_utf8_bytes(Text, Bytes),
+		read_sse_record(none, none, read_state(none, none, false, first(bytes(Bytes))), State, Event),
+		Event \== end_of_file,
+		(	State = read_state(_, _, _, bytes([])) ->
+			true
+		;	State = read_state(_, _, true, bytes([10]))
+		).
+
+	generate_event(Event, Text) :-
+		encode_outbound_event(Event, _, Bytes),
+		bytes_to_codes(Bytes, Codes),
+		string(_Representation_)::string_codes(Text, Codes).
+
+	response_body(Handler, InitialState, content('text/event-stream', stream(http_sse(_Representation_), event_stream(Handler, InitialState, records([], continue))))) :-
+		^^validate_text_representation(_Representation_),
+		validate_service_handler(Handler).
+
+	next_chunk(event_stream(Handler, State, batch(Messages, Continue)), Result) :-
+		!,
+		(	list::valid(Messages), (Continue == continue; Continue == stop) ->
+			next_chunk(event_stream(Handler, State, records(Messages, Continue)), Result)
+		;	domain_error(http_sse_batch, Handler)
+		).
+	next_chunk(event_stream(Handler, State, records([Message| Messages], Continue)), chunk(Bytes, event_stream(Handler, State, records(Messages, Continue)))) :-
+		!,
+		encode_outbound_event(Message, _, Bytes).
+	next_chunk(event_stream(_Handler, _State, records([], stop)), end_of_file) :-
+		!.
+	next_chunk(event_stream(Handler, State0, records([], continue)), chunk([], event_stream(Handler, State, batch(Messages, Continue)))) :-
+		% Publish the updated state before encoding any records from the batch.
+		(	Handler::next(State0, State, Messages, Continue) ->
+			true
+		;	domain_error(http_sse_batch, Handler)
+		).
+
+	close_stream(event_stream(Handler, State, _)) :-
+		(	Handler::predicate_property(close_stream(_), defined_in(_)) ->
+			Handler::close_stream(State)
+		;	true
 		).
 
 	accept(Listener, SSE, ClientInfo) :-
@@ -554,9 +635,9 @@
 	property_(client_info(ClientInfo), SSE) :-
 		with_handle_state(SSE, server, _Transport, _Connection, _Response, ClientInfo, _ReadState, _MaxFieldLength).
 	property_(last_event_id(LastEventId), SSE) :-
-		with_handle_state(SSE, _Role, _Transport, _Connection, _Response, _ClientInfo, read_state(LastEventId, _Retry, _SkipLF), _MaxFieldLength).
+		with_handle_state(SSE, _Role, _Transport, _Connection, _Response, _ClientInfo, read_state(LastEventId, _Retry, _SkipLF, _Cursor), _MaxFieldLength).
 	property_(retry(Retry), SSE) :-
-		with_handle_state(SSE, _Role, _Transport, _Connection, _Response, _ClientInfo, read_state(_LastEventId, Retry, _SkipLF), _MaxFieldLength).
+		with_handle_state(SSE, _Role, _Transport, _Connection, _Response, _ClientInfo, read_state(_LastEventId, Retry, _SkipLF, _Cursor), _MaxFieldLength).
 
 	% convenience predicates implementation
 
@@ -691,15 +772,19 @@
 		assertz(handle_seed_(HandleId)).
 
 	register_handle(HandleId, Role, Transport, Connection, Response, ClientInfo, LastEventId, Retry, MaxFieldLength) :-
-		assertz(handle_state_(HandleId, _Representation_, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, Retry, false), MaxFieldLength)).
+		(	Role == client ->
+			http_client_core(_Representation_)::response_body_cursor(Response, Cursor)
+		;	Cursor = close_delimited
+		),
+		assertz(handle_state_(HandleId, _Representation_, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, Retry, false, first(Cursor)), MaxFieldLength)).
 
 	update_handle_read_state(HandleId, ReadState) :-
 		retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, _OldReadState, MaxFieldLength)),
 		assertz(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength)).
 
 	update_handle_retry(HandleId, Retry) :-
-		retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, _OldRetry, SkipLF), MaxFieldLength)),
-		assertz(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, Retry, SkipLF), MaxFieldLength)).
+		retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, _OldRetry, SkipLF, Cursor), MaxFieldLength)),
+		assertz(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, read_state(LastEventId, Retry, SkipLF, Cursor), MaxFieldLength)).
 
 	retract_handle_state(HandleId, Outcome) :-
 		(	retract(handle_state_(HandleId, Representation, Role, Transport, Connection, Response, ClientInfo, ReadState, MaxFieldLength)) ->
@@ -816,7 +901,7 @@
 		).
 
 	parse_direct_client_options(Transport, MaxFieldLength, LastEventIdSeed, ClientOptions, Options) :-
-		check_sse_options([transport, max_field_length, last_event_id, headers, query, version, connection_options], Options),
+		check_sse_options([transport, max_field_length, last_event_id, headers, query, version, connection_options, properties], Options),
 		^^merge_options(Options, MergedOptions),
 		^^option(transport(Transport), MergedOptions),
 		^^option(max_field_length(MaxFieldLength), MergedOptions),
@@ -1104,21 +1189,21 @@
 	% wire-level reading (the WHATWG event stream interpretation algorithm)
 
 	read_sse_record(Input, MaxFieldLength, ReadState0, ReadState, Message) :-
-		read_sse_record_(Input, MaxFieldLength, none, [], ReadState0, ReadState, Message).
+		read_sse_record_(Input, MaxFieldLength, '', [], ReadState0, ReadState, Message).
 
-	read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(LastEventId, Retry, SkipLF0), ReadState, Message) :-
-		read_sse_line(Input, MaxFieldLength, SkipLF0, SkipLF, LineResult),
-		State = read_state(LastEventId, Retry, SkipLF),
+	read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(LastEventId, Retry, SkipLF0, Cursor0), ReadState, Message) :-
+		read_sse_line(Input, MaxFieldLength, SkipLF0, SkipLF, Cursor0, Cursor, LineResult),
+		State = read_state(LastEventId, Retry, SkipLF, Cursor),
 		(	LineResult == eof ->
 			ReadState = State,
 			Message = end_of_file
 		;	LineResult == blank ->
 			(	Data0 == [] ->
-				read_sse_record_(Input, MaxFieldLength, none, [], State, ReadState, Message)
+				read_sse_record_(Input, MaxFieldLength, '', [], State, ReadState, Message)
 			;	reverse(Data0, Lines),
 				join_sse_data_lines(Lines, Codes),
 				string(_Representation_)::string_codes(Data, Codes),
-				(	Type0 == none -> Type = message ; Type = Type0 ),
+				(	Type0 == '' -> Type = message ; Type = Type0 ),
 				ReadState = State,
 				Message = event(Type, Data, LastEventId)
 			)
@@ -1131,14 +1216,14 @@
 		;	LineResult = field(id, Value) ->
 			(	contains_null(Value) ->
 				read_sse_record_(Input, MaxFieldLength, Type0, Data0, State, ReadState, Message)
-			;	read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(Value, Retry, SkipLF), ReadState, Message)
+			;	read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(Value, Retry, SkipLF, Cursor), ReadState, Message)
 			)
 		;	LineResult = field(retry, Value) ->
 			atom_codes(Value, Codes),
 			(	Codes \== [],
 				all_digits(Codes),
 				number_codes(Retry1, Codes) ->
-				read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(LastEventId, Retry1, SkipLF), ReadState, Message)
+				read_sse_record_(Input, MaxFieldLength, Type0, Data0, read_state(LastEventId, Retry1, SkipLF, Cursor), ReadState, Message)
 			;	read_sse_record_(Input, MaxFieldLength, Type0, Data0, State, ReadState, Message)
 			)
 		;	LineResult = field(_OtherField, _Value) ->
@@ -1163,8 +1248,8 @@
 		Code =< 0'9,
 		all_digits(Codes).
 
-	read_sse_line(Input, MaxFieldLength, SkipLF0, SkipLF, LineResult) :-
-		read_sse_raw_line(Input, MaxFieldLength, SkipLF0, SkipLF, Codes, AtEof),
+	read_sse_line(Input, MaxFieldLength, SkipLF0, SkipLF, Cursor0, Cursor, LineResult) :-
+		read_sse_raw_line(Input, MaxFieldLength, SkipLF0, SkipLF, Cursor0, Cursor, Codes, AtEof),
 		(	AtEof == true,
 			Codes == [] ->
 			LineResult = eof
@@ -1207,41 +1292,44 @@
 		!.
 	strip_leading_space_codes(Codes, Codes).
 
-	read_sse_raw_line(Input, MaxFieldLength, SkipLF0, SkipLF, Codes, AtEof) :-
-		get_byte(Input, Byte0),
+	read_sse_raw_line(Input, MaxFieldLength, SkipLF0, SkipLF, Cursor0, Cursor, Codes, AtEof) :-
+		read_sse_byte(Input, Cursor0, Cursor1, Byte0),
 		(	SkipLF0 == true, Byte0 == 0'\n ->
-			get_byte(Input, Byte)
-		;	Byte = Byte0
+			read_sse_byte(Input, Cursor1, Cursor2, Byte)
+		;	Byte = Byte0,
+			Cursor2 = Cursor1
 		),
-		read_sse_raw_line_(Byte, Input, MaxFieldLength, 0, SkipLF, Codes, AtEof).
+		catch(
+			http_client_core(_Representation_)::read_body_line(Input, prefetched([Byte], Cursor2), MaxFieldLength, Cursor, Codes, Terminator),
+			error(domain_error(http_response_body_line_length, Limit), _),
+			domain_error(http_sse_field_length, Limit)
+		),
+		% Consume any LF following a CR on the next read.
+		(	Terminator == 0'\r -> SkipLF = true ; SkipLF = false ),
+		(	Terminator == -1 -> AtEof = true ; AtEof = false ).
 
-	read_sse_raw_line_(Byte, Input, MaxFieldLength, Count, SkipLF, Codes, AtEof) :-
-		(	Byte == -1 ->
-			Codes = [],
-			SkipLF = false,
-			AtEof = true
-		;	Byte == 0'\n ->
-			Codes = [],
-			SkipLF = false,
-			AtEof = false
-		;	Byte == 0'\r ->
-			% Return the line now and consume any following LF on the next read.
-			Codes = [],
-			SkipLF = true,
-			AtEof = false
-		;	check_max_field_length(MaxFieldLength, Count),
-			Count1 is Count + 1,
-			Codes = [Byte| Bytes],
-			get_byte(Input, NextByte),
-			read_sse_raw_line_(NextByte, Input, MaxFieldLength, Count1, SkipLF, Bytes, AtEof)
+	read_sse_byte(Input, first(Cursor0), Cursor, Byte) :-
+		!,
+		http_client_core(_Representation_)::read_body_byte(Input, Cursor0, Cursor1, FirstByte),
+		(	FirstByte == 239 ->
+			read_sse_bom_tail(Input, Cursor1, Cursor, Byte)
+		;	Byte = FirstByte,
+			Cursor = Cursor1
 		).
+	read_sse_byte(Input, Cursor0, Cursor, Byte) :-
+		http_client_core(_Representation_)::read_body_byte(Input, Cursor0, Cursor, Byte).
 
-	check_max_field_length(none, _Count) :-
-		!.
-	check_max_field_length(MaxFieldLength, Count) :-
-		(	Count >= MaxFieldLength ->
-			domain_error(http_sse_field_length, Count)
-		;	true
+	read_sse_bom_tail(Input, Cursor0, Cursor, Byte) :-
+		http_client_core(_Representation_)::read_body_byte(Input, Cursor0, Cursor1, SecondByte),
+		(	SecondByte == 187 ->
+			http_client_core(_Representation_)::read_body_byte(Input, Cursor1, Cursor2, ThirdByte),
+			(	ThirdByte == 191 ->
+				http_client_core(_Representation_)::read_body_byte(Input, Cursor2, Cursor, Byte)
+			;	Byte = 239,
+				Cursor = prefetched([187, ThirdByte], Cursor2)
+			)
+		;	Byte = 239,
+			Cursor = prefetched([SecondByte], Cursor1)
 		).
 
 :- end_object.
@@ -1251,9 +1339,9 @@
 	extends(http_sse(atom))).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-19,
 		comment is 'Server-Sent Events API using atoms for event data and outbound comments.'
 	]).
 

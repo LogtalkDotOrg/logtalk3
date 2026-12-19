@@ -14,8 +14,8 @@ HTTP client facade using atoms for decoded body text.
 |    ``logtalk_load(http_client(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:2:1
-| **Date:** 2026-12-17
+| **Version:** 1:3:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -28,7 +28,7 @@ HTTP client facade using atoms for decoded body text.
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_client/1::delete/3`  :ref:`http_client/1::delete/4`  :ref:`http_client/1::get/3`  :ref:`http_client/1::get/4`  :ref:`http_client/1::head/3`  :ref:`http_client/1::head/4`  :ref:`http_client/1::open_sse/4`  :ref:`http_client/1::open_websocket/4`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_client/1::patch/4`  :ref:`http_client/1::patch/5`  :ref:`http_client/1::post/4`  :ref:`http_client/1::post/5`  :ref:`http_client/1::put/4`  :ref:`http_client/1::put/5`  :ref:`http_client/1::query/4`  :ref:`http_client/1::query/5`  :ref:`http_client/1::request/4`  :ref:`http_client/1::request/5`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_client/1::delete/3`  :ref:`http_client/1::delete/4`  :ref:`http_client/1::get/3`  :ref:`http_client/1::get/4`  :ref:`http_client/1::head/3`  :ref:`http_client/1::head/4`  :ref:`http_client/1::open_sse/4`  :ref:`http_client/1::open_sse/6`  :ref:`http_client/1::open_websocket/4`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_client/1::patch/4`  :ref:`http_client/1::patch/5`  :ref:`http_client/1::post/4`  :ref:`http_client/1::post/5`  :ref:`http_client/1::put/4`  :ref:`http_client/1::put/5`  :ref:`http_client/1::query/4`  :ref:`http_client/1::query/5`  :ref:`http_client/1::request/4`  :ref:`http_client/1::request/5`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:

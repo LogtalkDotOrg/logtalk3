@@ -71,9 +71,9 @@
 	extends([http_json_term_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:4:1,
+		version is 1:5:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-19,
 		comment is 'Declarative HTTP router category for objects implementing the http_handler_protocol protocol.'
 	]).
 
@@ -128,6 +128,13 @@
 		argnames is ['Operations']
 	]).
 
+	:- public(validation_operations/2).
+	:- mode(validation_operations(+atom, -list(compound)), zero_or_one).
+	:- info(validation_operations/2, [
+		comment is 'Derives the matching OpenAPI operation descriptors for validation from route metadata, examples, and defaults without calling route handlers. Fails when the importing object supplies its own ``operations/1`` implementation.',
+		argnames is ['OperationId', 'Operations']
+	]).
+
 	:- public(schema/2).
 	:- mode(schema(?atom, ?compound), zero_or_more).
 	:- info(schema/2, [
@@ -154,6 +161,13 @@
 	:- info(response_middleware/2, [
 		comment is 'Optional hook predicate that enumerates ordered response middleware descriptors. ``Id`` is the middleware identifier and ``Handler`` is the name of a declared local predicate with arity 3, typically protected, that receives the request used to produce the current response and returns the transformed response. Routed requests preserve their route metadata annotations and negotiated media type, when applicable.',
 		argnames is ['Id', 'Handler']
+	]).
+
+	:- protected(close_replaced_response/2).
+	:- mode(close_replaced_response(+term, +term), one).
+	:- info(close_replaced_response/2, [
+		comment is 'Releases a deferred body discarded by a replacement response. Use ``none`` if there is no replacement. Ignores cleanup errors to preserve the replacement or original error.',
+		argnames is ['Original', 'Replacement']
 	]).
 
 	:- protected(route/4).
@@ -190,7 +204,7 @@
 	:- protected(route_open_api_response_example/2).
 	:- mode(route_open_api_response_example(?atom, ?compound), zero_or_more).
 	:- info(route_open_api_response_example/2, [
-		comment is 'Optional hook predicate that enumerates example normalized HTTP responses for OpenAPI inference. These examples are only consulted when explicit ``responses/1`` route metadata is absent.',
+		comment is 'Optional hook predicate that enumerates example normalized HTTP responses for OpenAPI inference. These examples are only consulted when explicit ``responses/1`` route metadata is absent. Deferred bodies supplied as examples are closed when read.',
 		argnames is ['Id', 'Response']
 	]).
 
@@ -234,6 +248,13 @@
 	:- info(route_produces/2, [
 		comment is 'Optional hook predicate that declares the response media types produced by a route. When defined, ``MediaTypes`` must be a non-empty list of media type atoms. The router negotiates the request ``Accept`` header against this list, annotates successful matches with ``response_media_type(MediaType)``, and returns ``406 Not Acceptable`` when no produced type matches.',
 		argnames is ['Id', 'MediaTypes']
+	]).
+
+	:- protected(negotiated_response_media_type/3).
+	:- mode(negotiated_response_media_type(+compound, +list(atom), -atom), zero_or_one).
+	:- info(negotiated_response_media_type/3, [
+		comment is 'Selects the best response media type from the given list using the request Accept header. A singleton list tests whether the request accepts that media type.',
+		argnames is ['Request', 'MediaTypes', 'MediaType']
 	]).
 
 	:- protected(path_template_parameters/2).
@@ -301,7 +322,12 @@
 		::open_api_security(Security).
 
 	operations(Operations) :-
-		findall(Operation, open_api_operation(Operation), Operations).
+		findall(Operation, open_api_operation(documentation, _Id, Operation), Operations).
+
+	validation_operations(Id, Operations) :-
+		::predicate_property(operations(_), defined_in(Definition)),
+		Definition == http_router,
+		findall(Operation, open_api_operation(validation, Id, Operation), Operations).
 
 	schema(Name, Schema) :-
 		::open_api_schema(Name, Schema).
@@ -309,14 +335,14 @@
 	security_scheme(Name, SecurityScheme) :-
 		::open_api_security_scheme(Name, SecurityScheme).
 
-	open_api_operation(operation(RouteId, Method, OpenAPIPathTemplate, Summary, Parameters, RequestBody, Responses, Properties)) :-
+	open_api_operation(Use, RouteId, operation(RouteId, Method, OpenAPIPathTemplate, Summary, Parameters, RequestBody, Responses, Properties)) :-
 		::route(RouteId, Method, PathTemplate, Handler),
 		route_open_api_path_template(PathTemplate, OpenAPIPathTemplate),
 		route_open_api_metadata(RouteId, Metadata),
 		route_open_api_summary(RouteId, Metadata, Summary),
 		route_open_api_parameters(PathTemplate, Metadata, Parameters),
-		route_open_api_request_body(RouteId, Method, PathTemplate, Handler, Metadata, RequestBody),
-		route_open_api_responses(Method, RouteId, PathTemplate, Handler, Metadata, Responses),
+		route_open_api_request_body(Use, RouteId, Method, PathTemplate, Handler, Metadata, RequestBody),
+		route_open_api_responses(Use, Method, RouteId, PathTemplate, Handler, Metadata, Responses),
 		route_open_api_properties(Metadata, Properties).
 
 	route_open_api_path_template(PathTemplate, OpenAPIPathTemplate) :-
@@ -429,35 +455,38 @@
 	select_open_api_parameter(Name, In, [Parameter| Parameters0], SelectedParameter, [Parameter| Parameters]) :-
 		select_open_api_parameter(Name, In, Parameters0, SelectedParameter, Parameters).
 
-	route_open_api_request_body(RouteId, Method, PathTemplate, Handler, Metadata, RequestBody) :-
+	route_open_api_request_body(Use, RouteId, Method, PathTemplate, Handler, Metadata, RequestBody) :-
 		(	route_metadata_property_value(request_body, Metadata, RequestBody) ->
 			true
 		;	inferred_open_api_request_body_examples(RouteId, RequestBody) ->
 			true
-		;	inferred_open_api_request_body(RouteId, Method, PathTemplate, Handler, RequestBody) ->
+		;	Use == documentation,
+			inferred_open_api_request_body(RouteId, Method, PathTemplate, Handler, RequestBody) ->
 			true
 		;	RequestBody = none
 		).
 
-	route_open_api_responses(Method, RouteId, PathTemplate, Handler, Metadata, Responses) :-
+	route_open_api_responses(Use, Method, RouteId, PathTemplate, Handler, Metadata, Responses) :-
 		(	route_metadata_property_value(responses, Metadata, MetadataResponses) ->
-			route_open_api_metadata_responses(Method, RouteId, PathTemplate, Handler, MetadataResponses, Responses)
+			route_open_api_metadata_responses(Use, Method, RouteId, PathTemplate, Handler, MetadataResponses, Responses)
 		;	inferred_open_api_responses_examples(RouteId, Responses) ->
 			true
-		;	inferred_open_api_responses(Method, RouteId, PathTemplate, Handler, Responses) ->
+		;	Use == documentation,
+			inferred_open_api_responses(Method, RouteId, PathTemplate, Handler, Responses) ->
 			true
 		;	default_open_api_responses(Method, RouteId, Responses)
 		).
 
-	route_open_api_metadata_responses(_Method, _RouteId, _PathTemplate, _Handler, MetadataResponses, MetadataResponses) :-
+	route_open_api_metadata_responses(_Use, _Method, _RouteId, _PathTemplate, _Handler, MetadataResponses, MetadataResponses) :-
 		open_api_responses_include_success(MetadataResponses),
 		!.
-	route_open_api_metadata_responses(Method, RouteId, PathTemplate, Handler, MetadataResponses, Responses) :-
-		(	inferred_open_api_responses(Method, RouteId, PathTemplate, Handler, SuccessResponses) ->
-			append(SuccessResponses, MetadataResponses, Responses)
-		;	default_open_api_responses(Method, RouteId, SuccessResponses),
-			append(SuccessResponses, MetadataResponses, Responses)
-		).
+	route_open_api_metadata_responses(Use, Method, RouteId, PathTemplate, Handler, MetadataResponses, Responses) :-
+		(	Use == documentation,
+			inferred_open_api_responses(Method, RouteId, PathTemplate, Handler, SuccessResponses) ->
+			true
+		;	default_open_api_responses(Method, RouteId, SuccessResponses)
+		),
+		append(SuccessResponses, MetadataResponses, Responses).
 
 	open_api_responses_include_success([response(Status, _Description, _MediaDescriptors)| _Responses]) :-
 		open_api_success_status(Status),
@@ -532,7 +561,8 @@
 		catch(
 			(	route_open_api_default_probe_media_type(RouteId, ProbeMediaType),
 				route_open_api_probe_request(RouteId, Method, PathTemplate, ProbeMediaType, ProbeBody, Request),
-				once(call_route_handler(Handler, Request, _Response)),
+				once(call_route_handler(Handler, Request, Response)),
+				http_core::close_replaced_response(Response, none),
 				nonvar(ProbeBody),
 				ProbeBody = content(MediaType, Payload),
 				inferred_open_api_payload_schema(Payload, Schema),
@@ -543,26 +573,24 @@
 		).
 
 	inferred_open_api_responses_examples(RouteId, Responses) :-
-		findall(Response, route_open_api_response_example_(RouteId, Response), ExampleResponses),
+		findall(Descriptor, route_open_api_response_example_(RouteId, Descriptor), ExampleResponses),
 		ExampleResponses \== [],
 		response_examples_descriptors(ExampleResponses, [], Responses),
 		Responses \== [].
 
-	route_open_api_response_example_(RouteId, Response) :-
-		::route_open_api_response_example(RouteId, Response0),
-		normalize_open_api_response_example(Response0, Response).
-
-	normalize_open_api_response_example(Response, Response) :-
-		http_core::is_response(Response),
-		!.
-	normalize_open_api_response_example(Response, _NormalizedResponse) :-
-		domain_error(http_router_open_api_response_example, Response).
+	route_open_api_response_example_(RouteId, response(Status, Description, MediaDescriptors)) :-
+		::route_open_api_response_example(RouteId, Response),
+		(	http_core::is_response(Response) ->
+			http_core::close_replaced_response(Response, none),
+			inferred_open_api_response_descriptor(Response, Status, Description),
+			response_open_api_media_descriptors(Response, MediaDescriptors)
+		;	http_core::close_replaced_response(Response, none),
+			domain_error(http_router_open_api_response_example, Response)
+		).
 
 	response_examples_descriptors([], Responses, Responses).
-	response_examples_descriptors([Response| ExampleResponses], Responses0, Responses) :-
-		inferred_open_api_response_descriptor(Response, Status, Description),
-		response_open_api_media_descriptors(Response, MediaDescriptors),
-		merge_open_api_response_descriptor(response(Status, Description, MediaDescriptors), Responses0, Responses1),
+	response_examples_descriptors([Descriptor| ExampleResponses], Responses0, Responses) :-
+		merge_open_api_response_descriptor(Descriptor, Responses0, Responses1),
 		response_examples_descriptors(ExampleResponses, Responses1, Responses).
 
 	inferred_open_api_responses(Method, RouteId, PathTemplate, Handler, [response(Status, Description, MediaDescriptors)]) :-
@@ -602,12 +630,19 @@
 
 	route_open_api_probe_response(RouteId, Method, PathTemplate, Handler, ProbeMediaType, Response) :-
 		route_open_api_probe_request(RouteId, Method, PathTemplate, ProbeMediaType, empty, Request),
-		once(call_route_handler(Handler, Request, Response)),
-		http_core::is_response(Response).
+		call_open_api_response_probe(Handler, Request, Response).
 	route_open_api_probe_response(RouteId, Method, PathTemplate, Handler, ProbeMediaType, Response) :-
 		route_open_api_probe_request(RouteId, Method, PathTemplate, ProbeMediaType, _ProbeBody, Request),
+		call_open_api_response_probe(Handler, Request, Response).
+
+	call_open_api_response_probe(Handler, Request, Response) :-
 		once(call_route_handler(Handler, Request, Response)),
-		http_core::is_response(Response).
+		% Inference uses only metadata and never writes the probe response body.
+		(	http_core::is_response(Response) ->
+			http_core::close_replaced_response(Response, none)
+		;	http_core::close_replaced_response(Response, none),
+			fail
+		).
 
 	route_open_api_probe_path(PathTemplate, Path, PathParams) :-
 		template_path_segments(PathTemplate, TemplateSegments),
@@ -881,7 +916,14 @@
 		http_core::is_response(Response),
 		!.
 	validate_middleware_action(Action) :-
+		close_rejected_action_response(Action),
 		domain_error(http_router_middleware_action, Action).
+
+	close_rejected_action_response(Action) :-
+		(	nonvar(Action), Action = respond(Response) ->
+			http_core::close_replaced_response(Response, none)
+		;	true
+		).
 
 	response_middleware_response(Request, Response0, Response) :-
 		findall(Handler, ::response_middleware(_Id, Handler), Handlers),
@@ -889,23 +931,34 @@
 
 	apply_response_middlewares([], _Request, Response, Response).
 	apply_response_middlewares([Handler| Handlers], Request, Response0, Response) :-
-		call_response_middleware(Handler, Request, Response0, Response1),
-		apply_response_middlewares(Handlers, Request, Response1, Response).
+		(	catch(
+				call_response_middleware(Handler, Request, Response0, Response1),
+				Error,
+				(	close_replaced_response(Response0, none),
+					throw(Error)
+				)
+			) ->
+			close_replaced_response(Response0, Response1),
+			apply_response_middlewares(Handlers, Request, Response1, Response)
+		;	close_replaced_response(Response0, none),
+			fail
+		).
+
+	close_replaced_response(Original, Replacement) :-
+		http_core::close_replaced_response(Original, Replacement).
 
 	call_response_middleware(Handler, Request, Response0, Response) :-
 		atom(Handler),
 		!,
 		Goal =.. [Handler, Request, Response0, Response],
 		once(::Goal),
-		validate_response_middleware_response(Response).
+		(	http_core::is_response(Response) ->
+			true
+		;	http_core::close_replaced_response(Response, Response0),
+			domain_error(http_router_response_middleware_response, Response)
+		).
 	call_response_middleware(Handler, _Request, _Response0, _Response) :-
 		domain_error(http_router_response_middleware, Handler).
-
-	validate_response_middleware_response(Response) :-
-		http_core::is_response(Response),
-		!.
-	validate_response_middleware_response(Response) :-
-		domain_error(http_router_response_middleware_response, Response).
 
 	authorize_routed_request(Request, continue(Request)).
 
@@ -944,6 +997,7 @@
 		http_core::is_response(Response),
 		!.
 	validate_route_authorization_action(Action) :-
+		close_rejected_action_response(Action),
 		domain_error(http_router_route_authorization_action, Action).
 
 	route_response(RouteId, Handler, Request, EffectiveRequest, Response) :-
@@ -1034,8 +1088,7 @@
 		AcceptItemCodes \== [],
 		split_codes(AcceptItemCodes, 0';, [MediaRangeCodes| ParameterCodesList]),
 		accept_media_range(MediaRangeCodes, Type, Subtype, Specificity),
-		accept_quality(ParameterCodesList, Quality),
-		Quality > 0.0.
+		accept_quality(ParameterCodesList, Quality).
 
 	accept_media_range(MediaRangeCodes0, Type, Subtype, Specificity) :-
 		trim_ows_codes(MediaRangeCodes0, MediaRangeCodes),
@@ -1075,7 +1128,8 @@
 
 	best_accept_match(ProducedMediaType, AcceptSpecs, Quality, Specificity) :-
 		media_type_atom_parts(ProducedMediaType, Type, Subtype),
-		best_accept_match(AcceptSpecs, Type, Subtype, none, Quality, Specificity).
+		best_accept_match(AcceptSpecs, Type, Subtype, none, Quality, Specificity),
+		Quality > 0.0.
 
 	best_accept_match([], _Type, _Subtype, choice(_Type, _Subtype, Quality, Specificity), Quality, Specificity).
 	best_accept_match([AcceptSpec| AcceptSpecs], Type, Subtype, BestChoice0, Quality, Specificity) :-
@@ -1102,9 +1156,9 @@
 	better_accept_choice(Choice, none, Choice) :-
 		!.
 	better_accept_choice(choice(Type, Subtype, Quality, Specificity), choice(_BestType, _BestSubtype, BestQuality, BestSpecificity), choice(Type, Subtype, Quality, Specificity)) :-
-		(	Quality > BestQuality
-		;	Quality =:= BestQuality,
-			Specificity > BestSpecificity
+		(	Specificity > BestSpecificity
+		;	Specificity =:= BestSpecificity,
+			Quality > BestQuality
 		),
 		!.
 	better_accept_choice(_Choice, BestChoice, BestChoice).

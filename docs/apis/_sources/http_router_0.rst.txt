@@ -14,8 +14,8 @@ Declarative HTTP router category for objects implementing the http_handler_proto
 |    ``logtalk_load(http_router(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:4:1
-| **Date:** 2026-12-17
+| **Version:** 1:5:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static``
@@ -169,6 +169,25 @@ Derives OpenAPI operation descriptors from ``route/4``, ``route_metadata/2``, an
 
 ------------
 
+.. index:: validation_operations/2
+.. _http_router/0::validation_operations/2:
+
+``validation_operations/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Derives the matching OpenAPI operation descriptors for validation from route metadata, examples, and defaults without calling route handlers. Fails when the importing object supplies its own ``operations/1`` implementation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validation_operations(OperationId,Operations)``
+| **Mode and number of proofs:**
+|    ``validation_operations(+atom,-list(compound))`` - ``zero_or_one``
+
+
+------------
+
 .. index:: schema/2
 .. _http_router/0::schema/2:
 
@@ -244,6 +263,25 @@ Optional hook predicate that enumerates ordered response middleware descriptors.
 |    ``response_middleware(Id,Handler)``
 | **Mode and number of proofs:**
 |    ``response_middleware(?atom,?atom)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: close_replaced_response/2
+.. _http_router/0::close_replaced_response/2:
+
+``close_replaced_response/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Releases a deferred body discarded by a replacement response. Use ``none`` if there is no replacement. Ignores cleanup errors to preserve the replacement or original error.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``close_replaced_response(Original,Replacement)``
+| **Mode and number of proofs:**
+|    ``close_replaced_response(+term,+term)`` - ``one``
 
 
 ------------
@@ -334,7 +372,7 @@ Optional hook predicate that enumerates example request bodies for OpenAPI infer
 ``route_open_api_response_example/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Optional hook predicate that enumerates example normalized HTTP responses for OpenAPI inference. These examples are only consulted when explicit ``responses/1`` route metadata is absent.
+Optional hook predicate that enumerates example normalized HTTP responses for OpenAPI inference. These examples are only consulted when explicit ``responses/1`` route metadata is absent. Deferred bodies supplied as examples are closed when read.
 
 | **Compilation flags:**
 |    ``static``
@@ -457,6 +495,25 @@ Optional hook predicate that declares the response media types produced by a rou
 |    ``route_produces(Id,MediaTypes)``
 | **Mode and number of proofs:**
 |    ``route_produces(?atom,?list(atom))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: negotiated_response_media_type/3
+.. _http_router/0::negotiated_response_media_type/3:
+
+``negotiated_response_media_type/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Selects the best response media type from the given list using the request Accept header. A singleton list tests whether the request accepts that media type.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``negotiated_response_media_type(Request,MediaTypes,MediaType)``
+| **Mode and number of proofs:**
+|    ``negotiated_response_media_type(+compound,+list(atom),-atom)`` - ``zero_or_one``
 
 
 ------------

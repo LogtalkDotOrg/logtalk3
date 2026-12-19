@@ -23,17 +23,26 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:1,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-19,
 		comment is 'Backend-independent unit tests for the "http_sse" library.'
 	]).
 
 	cover(http_sse).
 	cover(http_sse(_)).
 
+	:- uses(lgtunit, [
+		assertion/1
+	]).
+
 	cleanup :-
-		^^clean_file('test_http_sse_wire.tmp').
+		(	stream_property(Input, alias(sse_deferred_source)) ->
+			close(Input)
+		;	true
+		),
+		^^clean_file('test_http_sse_wire.tmp'),
+		^^clean_file('test_http_sse_request.tmp').
 
 	test(http_sse_public_default_options, deterministic(Defaults == [
 		transport(default), max_field_length(none), last_event_id(none), retry(none),
@@ -96,66 +105,124 @@
 	test(http_sse_read_record_7_03, error(domain_error(http_sse_field_length, 4))) :-
 		read_sse_record_atom('data: hello\n\n', none, none, 4, _LastEventId, _Retry, _Event).
 
+	test(http_sse_initial_bom_does_not_count_toward_field_limit, deterministic) :-
+		Bytes = [239,187,191,0'd,0'a,0't,0'a,0':,32,0'x,10,10],
+		http_sse(atom) << read_sse_record(none, 7, read_state(none, none, false, first(bytes(Bytes))), _, Event),
+		assertion(Event == event(message, x, none)).
+
+	test(http_sse_initial_bom_does_not_extend_field_limit, error(domain_error(http_sse_field_length, 7))) :-
+		Bytes = [239,187,191,0'd,0'a,0't,0'a,0':,32,0'x,0'y,10,10],
+		http_sse(atom) << read_sse_record(none, 7, read_state(none, none, false, first(bytes(Bytes))), _, _).
+
+	test(http_sse_non_bom_prefix_replays_all_bytes, deterministic) :-
+		Bytes = [239,187,190,10],
+		http_sse(atom) << read_sse_raw_line(none, 3, false, _, first(bytes(Bytes)), Cursor, Line, End),
+		assertion(Line == [239,187,190]),
+		assertion(Cursor == bytes([])),
+		assertion(End == false).
+
 	test(http_sse_read_record_rejects_malformed_utf8_comment, error(syntax_error(http_sse_utf8)), [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
 		atom_codes(Record, [0':, 32, 0xE9, 0'\n, 0'\n]),
 		read_sse_record_atom(Record, none, none, none, _LastEventId, _Retry, _Event).
 
-	test(http_sse_data_representations, deterministic) :-
+	test(http_sse_data_representations, deterministic, [cleanup(close(sse_wire_input))]) :-
 		DataCodes = [0'A, 0'\n, 0'\n, 0'B, 0'\n],
 		atom_codes(Atom, DataCodes),
 		atom_chars(Atom, DataChars),
 		http_sse(chars) << encode_outbound_event(event(update, DataChars, id42), _, Bytes),
+		atom_codes(Wire, Bytes),
+		write_file_atom(Wire),
 		^^file_path('test_http_sse_wire.tmp', File),
-		setup_call_cleanup(
-			open(File, write, Output, [type(binary)]),
-			write_bytes(Bytes, Output),
-			close(Output)
-		),
-		setup_call_cleanup(
-			open(File, read, Input, [type(binary)]),
-			http_sse(codes) << read_sse_record(Input, none, read_state(none, none, false), read_state(LastEventId, _, _), Event),
-			close(Input)
-		),
+		open(File, read, Input, [type(binary), alias(sse_wire_input)]),
+		http_sse(codes) << read_sse_record(Input, none, read_state(none, none, false, close_delimited), read_state(LastEventId, _, _, close_delimited), Event),
 		Event == event(update, DataCodes, id42),
 		LastEventId == id42.
 
 	test(http_sse_rejects_surrogate_data, error(domain_error(http_sse_event, event(update, [0xD800], id1))), [condition(\+ current_logtalk_flag(unicode, unsupported))]) :-
 		http_sse(codes) << encode_outbound_event(event(update, [0xD800], id1), _, _).
 
-	test(http_sse_read_records_with_mixed_line_endings, deterministic) :-
+	test(http_sse_read_records_with_mixed_line_endings, deterministic, [cleanup(close(sse_wire_input))]) :-
+		write_file_atom('id: id1\rdata: A\rdata: B\r\rdata: C\r\n\r\ndata: D\n\n'),
 		^^file_path('test_http_sse_wire.tmp', File),
-		write_file_atom(File, 'id: id1\rdata: A\rdata: B\r\rdata: C\r\n\r\ndata: D\n\n'),
-		setup_call_cleanup(
-			open(File, read, Input, [type(binary)]),
-			(	http_sse(atom) << read_sse_record(Input, none, read_state(none, none, false), State1, Event1),
-				http_sse(atom) << read_sse_record(Input, none, State1, State2, Event2),
-				http_sse(atom) << read_sse_record(Input, none, State2, _, Event3)
-			),
-			close(Input)
-		),
-		State1 == read_state(id1, none, true),
-		State2 == read_state(id1, none, true),
+		open(File, read, Input, [type(binary), alias(sse_wire_input)]),
+		http_sse(atom) << read_sse_record(Input, none, read_state(none, none, false, close_delimited), State1, Event1),
+		http_sse(atom) << read_sse_record(Input, none, State1, State2, Event2),
+		http_sse(atom) << read_sse_record(Input, none, State2, _, Event3),
+		State1 == read_state(id1, none, true, close_delimited),
+		State2 == read_state(id1, none, true, close_delimited),
 		Event1 == event(message, 'A\nB', id1),
 		Event2 == event(message, 'C', id1),
 		Event3 == event(message, 'D', id1).
+
+	test(http_sse_closes_on_malformed_headers, deterministic, [cleanup(close_test_streams)]) :-
+		Wire = 'HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nbad header\r\n\r\n',
+		test_transport(Wire, Transport),
+		catch(
+			(	http_sse::open('http://localhost/events', _, [transport(Transport)]) -> Outcome = opened ; Outcome = failed ),
+			Error, Outcome = Error
+		),
+		assertion(\+ stream_property(_, alias(sse_test_input))),
+		assertion(\+ stream_property(_, alias(sse_test_output))),
+		assertion(Outcome = error(domain_error(http_response_stream, malformed_headers(_)), _)).
+
+	test(http_sse_closes_on_malformed_trailers, deterministic, [cleanup(close_test_streams)]) :-
+		Wire = 'HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nTransfer-Encoding: chunked\r\n\r\n0\r\nbad trailer\r\n\r\n',
+		test_transport(Wire, Transport),
+		http_sse::open('http://localhost/events', SSE, [transport(Transport)]),
+		catch(
+			(	http_sse::receive(SSE, _) -> Outcome = received ; Outcome = failed ),
+			Error, Outcome = Error
+		),
+		assertion(\+ stream_property(_, alias(sse_test_input))),
+		assertion(\+ stream_property(_, alias(sse_test_output))),
+		assertion(Outcome = error(domain_error(http_response_stream, malformed_headers(_)), _)).
+
+	test(http_sse_deferred_body_closes_latest_state, deterministic) :-
+		write_deferred_response([data(test_record)], Outcome),
+		assertion(Outcome == ok),
+		assertion(\+ stream_property(_, alias(sse_deferred_source))).
+
+	test(http_sse_deferred_body_closes_after_encoding_error, deterministic) :-
+		write_deferred_response([invalid_record], Outcome),
+		assertion(Outcome = error(domain_error(http_sse_event, invalid_record), _)),
+		assertion(\+ stream_property(_, alias(sse_deferred_source))).
+
+	test_transport(Wire, sse_test_transport(ResponseFile, RequestFile)) :-
+		write_file_atom(Wire),
+		^^file_path('test_http_sse_wire.tmp', ResponseFile),
+		^^file_path('test_http_sse_request.tmp', RequestFile).
+
+	close_test_streams :-
+		catch(close(sse_test_input), _, true),
+		catch(close(sse_test_output), _, true).
+
+	write_deferred_response(Records, Outcome) :-
+		^^file_path('tests.lgt', Source),
+		^^file_path('test_http_sse_wire.tmp', File),
+		http_sse::response_body(sse_deferred_test_handler, start(Source, Records), Body),
+		http_core::response(http(1, 1), status(200, 'OK'), [], Body, [transfer_encoding([chunked])], Response),
+		open(File, write, Output, [type(binary)]),
+		catch((http_server_core::write_response(Output, Response), Outcome = ok), Error, Outcome = Error),
+		close(Output).
 
 	write_sse_record_atom(Message, Atom) :-
 		http_sse(atom) << encode_outbound_event(Message, _, Bytes),
 		atom_codes(Atom, Bytes).
 
 	read_sse_record_atom(Atom, LastEventId0, Retry0, MaxFieldLength, LastEventId, Retry, Event) :-
+		write_file_atom(Atom),
 		^^file_path('test_http_sse_wire.tmp', File),
-		write_file_atom(File, Atom),
 		open(File, read, Input, [type(binary)]),
 		catch(
-			http_sse(atom) << read_sse_record(Input, MaxFieldLength, read_state(LastEventId0, Retry0, false), read_state(LastEventId, Retry, _), Event),
+			http_sse(atom) << read_sse_record(Input, MaxFieldLength, read_state(LastEventId0, Retry0, false, close_delimited), read_state(LastEventId, Retry, _, close_delimited), Event),
 			Error,
 			( close(Input), throw(Error) )
 		),
 		close(Input).
 
-	write_file_atom(File, Atom) :-
+	write_file_atom(Atom) :-
 		atom_codes(Atom, Bytes),
+		^^file_path('test_http_sse_wire.tmp', File),
 		open(File, write, Output, [type(binary)]),
 		write_bytes(Bytes, Output),
 		close(Output).
@@ -174,7 +241,7 @@
 	:- info([
 		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-19,
 		comment is 'Unit tests for the "http_sse" library.'
 	]).
 
@@ -190,7 +257,9 @@
 		atomic_list_concat/2, setup_call_cleanup/3
 	]).
 
-	condition((current_object(_HTTPTransport_), current_logtalk_flag(threads, supported))).
+	condition :-
+		current_object(_HTTPTransport_),
+		current_logtalk_flag(threads, supported).
 
 	cover(http_sse).
 

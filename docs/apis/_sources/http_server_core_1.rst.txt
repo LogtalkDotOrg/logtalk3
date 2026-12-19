@@ -17,8 +17,8 @@ Portable stream-based HTTP server orchestration predicates.
 |    ``logtalk_load(http_server_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:2:2
-| **Date:** 2026-12-17
+| **Version:** 1:4:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -72,7 +72,7 @@ Reads exactly one HTTP request from a binary stream and returns it as a normaliz
 ``write_response/2``
 ^^^^^^^^^^^^^^^^^^^^
 
-Writes exactly one normalized HTTP response term to a binary stream.
+Writes exactly one normalized HTTP response term to a binary stream. File-backed responses are copied from disk incrementally. For a deferred body, writes and flushes the headers and each produced chunk before asking for the next chunk. The caller closes the output stream after a close-delimited response.
 
 | **Compilation flags:**
 |    ``static``

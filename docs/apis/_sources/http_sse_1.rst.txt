@@ -17,18 +17,21 @@ High-level Server-Sent Events (SSE) predicates for opening client connections, a
 |    ``logtalk_load(http_sse(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-15
+| **Version:** 1:4:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
+| **Implements:**
+|    ``public`` :ref:`http_response_stream_protocol <http_response_stream_protocol/0>`
 | **Imports:**
 |    ``public`` :ref:`options <options/0>`
 |    ``public`` :ref:`http_text_helpers <http_text_helpers/0>`
 | **Uses:**
 |    :ref:`http_client <http_client/0>`
+|    :ref:`http_client_core(Representation) <http_client_core/1>`
 |    :ref:`json <json/0>`
 |    :ref:`list <list/0>`
 |    :ref:`string(Representation) <string/1>`
@@ -41,7 +44,7 @@ High-level Server-Sent Events (SSE) predicates for opening client connections, a
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`http_response_stream_protocol/0::close_stream/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_response_stream_protocol/0::next_chunk/2`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:
@@ -112,6 +115,82 @@ Opens a client SSE connection to the given URL and returns an opaque handle. The
 |        ``domain_error(option,Option)``
 |    The SSE server response is not a ``200`` ``text/event-stream`` response:
 |        ``domain_error(http_client_sse_response,Response)``
+
+
+------------
+
+.. index:: open/5
+.. _http_sse/1::open/5:
+
+``open/5``
+^^^^^^^^^^
+
+Opens a client SSE connection using the specified HTTP method and request body. Uses the same options as open/3 and also accepts request properties.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``open(Method,URL,Body,SSE,Options)``
+| **Mode and number of proofs:**
+|    ``open(+atom,+atom,+compound,--compound,+list)`` - ``one_or_error``
+
+
+------------
+
+.. index:: parse_event/2
+.. _http_sse/1::parse_event/2:
+
+``parse_event/2``
+^^^^^^^^^^^^^^^^^
+
+Parses one complete SSE event from text in the configured representation. Fails if the text dispatches no event or contains bytes after the event.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_event(Text,Event)``
+| **Mode and number of proofs:**
+|    ``parse_event(+text,--compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: generate_event/2
+.. _http_sse/1::generate_event/2:
+
+``generate_event/2``
+^^^^^^^^^^^^^^^^^^^^
+
+Generates one SSE record as text in the configured representation using the same event forms as send/2.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_event(Event,Text)``
+| **Mode and number of proofs:**
+|    ``generate_event(+compound,--text)`` - ``one_or_error``
+
+
+------------
+
+.. index:: response_body/3
+.. _http_sse/1::response_body/3:
+
+``response_body/3``
+^^^^^^^^^^^^^^^^^^^
+
+Builds a deferred ``text/event-stream`` response body. The given handler is called only while the HTTP server is writing the body. For HTTP/1.1, construct the response with the ``transfer_encoding([chunked])`` property.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``response_body(Handler,InitialState,Body)``
+| **Mode and number of proofs:**
+|    ``response_body(+object_identifier,+term,--compound)`` - ``one_or_error``
 
 
 ------------

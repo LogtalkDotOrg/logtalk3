@@ -303,6 +303,12 @@ emitted inline and are derived from the observed payload terms:
 Explicit ``request_body/1`` or ``responses/1`` metadata always takes
 precedence over inferred descriptors.
 
+For message validation, ``validation_operations/2`` looks up the
+requested operation using metadata, examples, and defaults without
+invoking handlers. Objects with their own ``operations/1`` definition
+can also supply ``validation_operations/2`` to control how validation
+looks up a contract.
+
 The imported category also exposes top-level OpenAPI provider
 predicates. The default ``api_info/1`` descriptor is derived from the
 importing object identifier, ``servers/1`` defaults to ``[]``, and

@@ -17,8 +17,8 @@ Transport-independent normalized HTTP request and response constructors, validat
 |    ``logtalk_load(http_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:1:0
-| **Date:** 2026-12-17
+| **Version:** 2:2:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -30,8 +30,11 @@ Transport-independent normalized HTTP request and response constructors, validat
 | **Uses:**
 |    :ref:`base64 <base64/0>`
 |    :ref:`http_cookies(Representation) <http_cookies/1>`
+|    :ref:`http_octet_stream_body_codec <http_octet_stream_body_codec/0>`
+|    :ref:`http_text_body_codec <http_text_body_codec/0>`
 |    :ref:`json <json/0>`
 |    :ref:`list <list/0>`
+|    :ref:`os <os/0>`
 |    :ref:`reader <reader/0>`
 |    :ref:`string(Representation) <string/1>`
 |    :ref:`url(Representation) <url/1>`
@@ -94,7 +97,7 @@ Constructs a validated normalized ``request/6`` term from the given method, targ
 ``response/6``
 ^^^^^^^^^^^^^^
 
-Constructs a validated normalized ``response/5`` term from the given version, status, headers, body, and properties.
+Constructs a validated normalized ``response/5`` term. A deferred body has the form ``content(MediaType, stream(Producer, InitialState))``. The producer implements ``http_response_stream_protocol``. Use chunked transfer encoding for HTTP/1.1 and close delimiting for HTTP/1.0.
 
 | **Compilation flags:**
 |    ``static``
@@ -115,6 +118,10 @@ Constructs a validated normalized ``response/5`` term from the given version, st
 |        ``domain_error(http_body,Body)``
 |    ``Properties`` is not a valid normalized HTTP property list:
 |        ``domain_error(http_properties,Properties)``
+|    A deferred body producer does not implement the stream protocol:
+|        ``domain_error(http_response_stream_producer,Producer)``
+|    A deferred body uses invalid framing for the given HTTP version:
+|        ``domain_error(http_response_stream_framing,Version)``
 |    The response headers violate normalized HTTP response semantics:
 |        ``domain_error(http_header_semantics,Header)``
 |    The response properties violate normalized HTTP response semantics:
@@ -212,7 +219,7 @@ Parses a complete HTTP request into a normalized ``request/6`` term. Accepts ``b
 ``generate_request/2``
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Generates a complete HTTP request message to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized ``request/6`` term.
+Generates a complete HTTP request message to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized ``request/6`` term. For a stream sink, file-backed bodies and multipart file parts are copied from disk without buffering their contents.
 
 | **Compilation flags:**
 |    ``static``
@@ -237,13 +244,32 @@ Generates a complete HTTP request message to the given sink (``bytes(List)``, ``
 
 ------------
 
+.. index:: decode_path_segment/2
+.. _http_core/1::decode_path_segment/2:
+
+``decode_path_segment/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Decodes a single captured URI path segment. Percent escapes are interpreted as UTF-8 bytes and literal plus signs are preserved. Fails on malformed percent escapes or invalid UTF-8 in an escaped segment.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``decode_path_segment(Encoded,Decoded)``
+| **Mode and number of proofs:**
+|    ``decode_path_segment(+atom,-atom)`` - ``zero_or_one``
+
+
+------------
+
 .. index:: parse_response/2
 .. _http_core/1::parse_response/2:
 
 ``parse_response/2``
 ^^^^^^^^^^^^^^^^^^^^
 
-Parses a complete HTTP response into a normalized ``response/5`` term. Accepts ``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, ``stream(Stream)``, or ``parts(StatusLine, Headers, EntityBytes, Trailers)`` with the parsed head and transfer framing already removed.
+Parses a complete HTTP response into a normalized ``response/5`` term. Accepts ``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, ``stream(Stream)``, or ``parts(StatusLine, Headers, Entity, Trailers)`` with the parsed head and transfer framing already removed. The entity in ``parts/4`` is a byte list or a ``file(Path, Offset, Length)`` range kept on disk.
 
 | **Compilation flags:**
 |    ``static``
@@ -286,7 +312,7 @@ Parses a complete HTTP response into a normalized ``response/5`` term. Accepts `
 ``generate_response/2``
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-Generates a complete HTTP response message to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized ``response/5`` term.
+Generates a complete HTTP response message to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized ``response/5`` term. For a stream sink, file-backed bodies and multipart file parts are copied from disk without buffering their contents. Deferred response bodies are written by ``http_server_core::write_response/2``.
 
 | **Compilation flags:**
 |    ``static``
@@ -303,6 +329,8 @@ Generates a complete HTTP response message to the given sink (``bytes(List)``, `
 |        ``domain_error(http_sink,Sink)``
 |    ``Response`` is not a valid normalized HTTP response term:
 |        ``domain_error(http_response,Response)``
+|    ``Response`` has a deferred body:
+|        ``domain_error(http_buffered_response_body,Body)``
 |    The body declares an unsupported charset:
 |        ``domain_error(option,charset(Charset))``
 |    The message cannot be serialized as wire bytes:
@@ -336,6 +364,44 @@ Generates an HTTP response status line and effective header block, terminated by
 |        ``domain_error(http_response,Response)``
 |    The status line or headers cannot be serialized as wire bytes:
 |        ``representation_error(byte)``
+
+
+------------
+
+.. index:: close_response_stream/2
+.. _http_core/1::close_response_stream/2:
+
+``close_response_stream/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Calls the optional cleanup callback of a deferred response body producer with its current state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``close_response_stream(Producer,State)``
+| **Mode and number of proofs:**
+|    ``close_response_stream(+object_identifier,+term)`` - ``one_or_error``
+
+
+------------
+
+.. index:: close_replaced_response/2
+.. _http_core/1::close_replaced_response/2:
+
+``close_replaced_response/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Releases a deferred body discarded by a replacement response, including when the original response is malformed. Use ``none`` if there is no replacement. Ignores cleanup errors to preserve the replacement or original error.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``close_replaced_response(Original,Replacement)``
+| **Mode and number of proofs:**
+|    ``close_replaced_response(+term,+term)`` - ``one``
 
 
 ------------
@@ -480,6 +546,25 @@ Parses a chunk size line without its closing CRLF, including optional whitespace
 |    ``parse_chunk_size_line(LineCodes,Size)``
 | **Mode and number of proofs:**
 |    ``parse_chunk_size_line(+list(integer),-integer)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: generate_chunk_size_line/2
+.. _http_core/1::generate_chunk_size_line/2:
+
+``generate_chunk_size_line/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Generates the hexadecimal chunk size line, including its closing CRLF.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_chunk_size_line(Size,Bytes)``
+| **Mode and number of proofs:**
+|    ``generate_chunk_size_line(+non_negative_integer,--list(byte))`` - ``one_or_error``
 
 
 ------------

@@ -23,17 +23,58 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-08-09,
+		date is 2026-12-19,
 		comment is 'Unit tests for the "http_router" library.'
 	]).
 
 	:- uses(http_core, [
 		body/2, header/3, property/2, status/2
 	]).
+	:- uses(lgtunit, [
+		assertion/1
+	]).
 
 	cover(http_router).
+
+	test(http_router_open_api_inference_closes_deferred_probe_bodies, deterministic, [cleanup(catch(close(http_router_probe_source), _, true))]) :-
+		^^file_path('tests.lgt', File),
+		deferred_open_api_test_router(File)::operations(Operations),
+		assertion(Operations = [
+			operation(infer_request, post, '/request', _, [], request_body(_, true, [media('application/json', _)]), _, _),
+			operation(infer_response, get, '/response', _, [], none, [response(200, _, [media('text/event-stream', {})])], _)
+		]),
+		assertion(\+ stream_property(_, alias(http_router_probe_source))).
+
+	test(http_router_open_api_validation_closes_deferred_example, deterministic, [cleanup(catch(close(http_router_probe_source), _, true))]) :-
+		^^file_path('tests.lgt', File),
+		Response = response(http(1, 1), status(200, 'OK'), [], content('text/event-stream', text('data: hello\n\n')), []),
+		open_api::validate_response(deferred_response_hook_test_router(File, example), infer_response, Response, Errors),
+		assertion(Errors == []),
+		assertion(\+ stream_property(_, alias(http_router_probe_source))).
+
+	test(http_router_request_middleware_closes_invalid_deferred_response, deterministic, [cleanup(catch(close(http_router_probe_source), _, true))]) :-
+		^^file_path('tests.lgt', File),
+		Request = request(get, origin('/response'), http(1, 1), [], empty, []),
+		catch(
+			(deferred_response_hook_test_router(File, middleware)::handle(Request, _), Outcome = ok),
+			Error,
+			Outcome = Error
+		),
+		assertion(Outcome = error(domain_error(http_router_middleware_action, respond(_)), _)),
+		assertion(\+ stream_property(_, alias(http_router_probe_source))).
+
+	test(http_router_authorizer_closes_invalid_deferred_response, deterministic, [cleanup(catch(close(http_router_probe_source), _, true))]) :-
+		^^file_path('tests.lgt', File),
+		Request = request(get, origin('/response'), http(1, 1), [], empty, []),
+		catch(
+			(deferred_response_hook_test_router(File, authorizer)::handle(Request, _), Outcome = ok),
+			Error,
+			Outcome = Error
+		),
+		assertion(Outcome = error(domain_error(http_router_route_authorization_action, respond(_)), _)),
+		assertion(\+ stream_property(_, alias(http_router_probe_source))).
 
 	test(http_router_handle_2_01, deterministic) :-
 		Request = request(get, origin('/users'), http(1, 1), [], empty, []),
@@ -202,6 +243,26 @@
 		negotiation_http_router::handle(Request, Response),
 		status(Response, status(200, 'OK')),
 		body(Response, content('application/json', json({id-'42', format-json}))).
+
+	test(http_router_accept_wildcard_respects_exclusion, deterministic) :-
+		Request = request(get, origin('/documents/42'), http(1, 1), [accept-'*/*;q=1, application/json;q=0'], empty, []),
+		negotiation_http_router::handle(Request, Response),
+		status(Response, Status),
+		body(Response, Body),
+		assertion(Status == status(200, 'OK')),
+		assertion(Body == content('text/plain', text(document_text))).
+
+	test(http_router_accept_uses_most_specific_quality, deterministic) :-
+		Request = request(get, origin('/documents/42'), http(1, 1), [accept-'*/*;q=0.8, application/json;q=0.1, text/plain;q=0.5'], empty, []),
+		negotiation_http_router::handle(Request, Response),
+		body(Response, Body),
+		assertion(Body == content('text/plain', text(document_text))).
+
+	test(http_router_accept_rejects_all_excluded_types, deterministic) :-
+		Request = request(get, origin('/documents/42'), http(1, 1), [accept-'*/*;q=1, application/json;q=0, text/*;q=0'], empty, []),
+		negotiation_http_router::handle(Request, Response),
+		status(Response, Status),
+		assertion(Status == status(406, 'Not Acceptable')).
 
 	test(http_router_handle_2_19, deterministic) :-
 		Request = request(get, origin('/documents/42'), http(1, 1), [accept-'image/png'], empty, []),

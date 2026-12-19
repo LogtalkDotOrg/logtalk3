@@ -17,8 +17,8 @@ Multipart helper predicates built on top of the normalized body and part terms p
 |    ``logtalk_load(http_multipart(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:0:0
-| **Date:** 2026-12-15
+| **Version:** 2:1:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -30,6 +30,7 @@ Multipart helper predicates built on top of the normalized body and part terms p
 |    :ref:`http_core <http_core/0>`
 |    :ref:`http_core(Representation) <http_core/1>`
 |    :ref:`list <list/0>`
+|    :ref:`os <os/0>`
 |    :ref:`string(Representation) <string/1>`
 |    :ref:`type <type/0>`
 
@@ -465,7 +466,7 @@ Constructs a normalized multipart part for a form-data file using a content-disp
 ``form_data_body/2``
 ^^^^^^^^^^^^^^^^^^^^
 
-Constructs a multipart/form-data body from an ordered list of ``field(Name, Value, Parameters)`` and ``file(Name, Filename, MediaType, Payload, Parameters)`` descriptors.
+Constructs a multipart/form-data body from an ordered list of ``field(Name, Value, Parameters)`` and ``file(Name, Filename, MediaType, Payload, Parameters)`` descriptors. Use ``file(Path)`` as the payload for an entire local file or ``file(Path, Offset, Length)`` for a file range.
 
 | **Compilation flags:**
 |    ``static``

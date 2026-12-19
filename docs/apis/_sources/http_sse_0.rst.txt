@@ -14,8 +14,8 @@ Server-Sent Events API using atoms for event data and outbound comments.
 |    ``logtalk_load(http_sse(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:2:0
-| **Date:** 2026-12-15
+| **Version:** 1:3:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -28,7 +28,7 @@ Server-Sent Events API using atoms for event data and outbound comments.
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`http_sse/1::accept/3`  :ref:`http_sse/1::accept/4`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`http_sse/1::close/1`  :ref:`http_sse/1::close/2`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_sse/1::open/2`  :ref:`http_sse/1::open/3`  :ref:`http_sse/1::open_session/4`  :ref:`http_sse/1::open_session/5`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_sse/1::property/2`  :ref:`http_sse/1::receive/2`  :ref:`http_sse/1::receive/3`  :ref:`http_sse/1::receive_data/2`  :ref:`http_sse/1::receive_json/2`  :ref:`http_sse/1::receive_term/2`  :ref:`http_sse/1::send/2`  :ref:`http_sse/1::send/3`  :ref:`http_sse/1::send_comment/2`  :ref:`http_sse/1::send_data/2`  :ref:`http_sse/1::send_event/3`  :ref:`http_sse/1::send_id_data/3`  :ref:`http_sse/1::send_json/2`  :ref:`http_sse/1::send_retry/2`  :ref:`http_sse/1::send_term/2`  :ref:`http_sse/1::serve_once/5`  :ref:`http_sse/1::serve_once/6`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+|     :ref:`http_sse/1::accept/3`  :ref:`http_sse/1::accept/4`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`http_sse/1::close/1`  :ref:`http_sse/1::close/2`  :ref:`http_response_stream_protocol/0::close_stream/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_sse/1::generate_event/2`  :ref:`http_response_stream_protocol/0::next_chunk/2`  :ref:`http_sse/1::open/2`  :ref:`http_sse/1::open/3`  :ref:`http_sse/1::open/5`  :ref:`http_sse/1::open_session/4`  :ref:`http_sse/1::open_session/5`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_sse/1::parse_event/2`  :ref:`http_sse/1::property/2`  :ref:`http_sse/1::receive/2`  :ref:`http_sse/1::receive/3`  :ref:`http_sse/1::receive_data/2`  :ref:`http_sse/1::receive_json/2`  :ref:`http_sse/1::receive_term/2`  :ref:`http_sse/1::response_body/3`  :ref:`http_sse/1::send/2`  :ref:`http_sse/1::send/3`  :ref:`http_sse/1::send_comment/2`  :ref:`http_sse/1::send_data/2`  :ref:`http_sse/1::send_event/3`  :ref:`http_sse/1::send_id_data/3`  :ref:`http_sse/1::send_json/2`  :ref:`http_sse/1::send_retry/2`  :ref:`http_sse/1::send_term/2`  :ref:`http_sse/1::serve_once/5`  :ref:`http_sse/1::serve_once/6`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:

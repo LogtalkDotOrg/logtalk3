@@ -23,9 +23,9 @@
 	imports((options, http_message_helpers, http_text_helpers, http_origin_site_helpers, http_transport_text))).
 
 	:- info([
-		version is 1:2:1,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-19,
 		comment is 'Request-oriented HTTP client facade built on top of the URL and HTTP transport libraries.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -35,7 +35,7 @@
 	:- public(request/4).
 	:- mode(request(+atom, +atom, --compound, +list), one_or_error).
 	:- info(request/4, [
-		comment is 'Builds a normalized request from the given method, absolute URL, and options, selects a compatible transport, performs a one-shot exchange, and returns the response.',
+		comment is 'Builds a normalized request from the given method, absolute URL, and options, performs a one-shot exchange, and returns the response. The response_file(Path) option streams a successful response body to disk and publishes it at Path after the transfer completes.',
 		argnames is ['Method', 'URL', 'Response', 'Options'],
 		exceptions is [
 			'``URL`` is a variable' - instantiation_error,
@@ -56,7 +56,7 @@
 	:- public(request/5).
 	:- mode(request(+compound, +atom, +atom, --compound, +list), one_or_error).
 	:- info(request/5, [
-		comment is 'Builds a normalized request from the given method, absolute URL, and options, validates it against an open compatible connection or pool handle endpoint, selects a compatible transport, performs one exchange, and returns the response.',
+		comment is 'Builds a normalized request from the given method, absolute URL, and options, validates it against an open compatible connection or pool handle endpoint, performs one exchange, and returns the response. The response_file(Path) option streams a successful response body to disk.',
 		argnames is ['ConnectionOrPool', 'Method', 'URL', 'Response', 'Options'],
 		exceptions is [
 			'``ConnectionOrPool`` is a variable' - instantiation_error,
@@ -322,7 +322,7 @@
 	:- public(open_sse/4).
 	:- mode(open_sse(+atom, --compound, --compound, +list), one_or_error).
 	:- info(open_sse/4, [
-		comment is 'Builds a Server-Sent Events request from the given absolute ``http://`` or ``https://`` URL and options, selects a compatible transport, opens a reusable socket connection, writes the request, reads only the response status line and headers, validates the ``200`` ``text/event-stream`` response, and returns both the connection handle and the response. The response body, if any, is left unread on the connection streams for incremental consumption by the caller.',
+		comment is 'Opens a Server-Sent Events connection to the HTTP or HTTPS URL. On a 200 text/event-stream response, returns the connection and response head for incremental consumption. A rejection with a 4xx or 5xx status includes the HTTP response body in the exception.',
 		argnames is ['URL', 'Connection', 'Response', 'Options'],
 		exceptions is [
 			'``URL`` is a variable' - instantiation_error,
@@ -336,6 +336,13 @@
 			'``Options`` contains reserved SSE headers' - domain_error(http_client_sse_headers, 'Headers'),
 			'The SSE server response is not a ``200`` ``text/event-stream`` response' - domain_error(http_client_sse_response, 'Response')
 		]
+	]).
+
+	:- public(open_sse/6).
+	:- mode(open_sse(+atom, +atom, +compound, --compound, --compound, +list), one_or_error).
+	:- info(open_sse/6, [
+		comment is 'Opens an SSE connection with the specified HTTP method and request body. On success, returns the response head and leaves the body unread. A 4xx or 5xx rejection includes the response body in the exception when the request method permits one.',
+		argnames is ['Method', 'URL', 'Body', 'Connection', 'Response', 'Options']
 	]).
 
 	:- uses(list, [
@@ -432,8 +439,11 @@
 		).
 
 	open_sse(URL, Connection, Response, Options) :-
-		parse_sse_options(Options, Transport0, Headers, QueryPairs, Version, ConnectionOptions0, LastEventId),
-		build_sse_request(URL, Headers, QueryPairs, Version, LastEventId, Scheme, Host, Port, Request),
+		open_sse(get, URL, empty, Connection, Response, Options).
+
+	open_sse(Method, URL, Body, Connection, Response, Options) :-
+		parse_sse_options(Options, Transport0, Headers, QueryPairs, Version, Properties, ConnectionOptions0, LastEventId),
+		build_sse_request(Method, URL, Body, Headers, QueryPairs, Version, Properties, LastEventId, Scheme, Host, Port, Request),
 		resolve_request_transport(Scheme, Transport0, Transport),
 		append_tls_transport(Scheme, ConnectionOptions0, ConnectionOptions),
 		Transport::open_connection(Host, Port, Connection, ConnectionOptions),
@@ -441,7 +451,7 @@
 			(	Transport::connection_streams(Connection, Input, Output),
 				http_client_core(_Representation_)::write_request(Output, Request),
 				read_sse_response_head(Input, Response),
-				validate_sse_response(Response)
+				validate_sse_response(Method, Input, Response)
 			),
 			Error,
 			(	catch(Transport::close_connection(Connection), _, true),
@@ -467,7 +477,11 @@
 		^^option(version(Version), MergedOptions),
 		^^option(properties(Properties0), MergedOptions),
 		^^option(connection_options(ConnectionOptions), MergedOptions),
-		resolve_request_body(Body0, Headers, Properties0, Body, Properties).
+		resolve_request_body(Body0, Headers, Properties0, Body, Properties1),
+		(	^^option(response_file(Path), MergedOptions) ->
+			Properties = [response_file(Path)| Properties1]
+		;	Properties = Properties1
+		).
 
 	parse_websocket_options(Options, Transport, Headers, QueryPairs, Version, Protocols, Key, ConnectionOptions) :-
 		^^check_options(Options),
@@ -483,7 +497,7 @@
 		validate_websocket_headers(Headers),
 		resolve_websocket_key(ExplicitKey, Key).
 
-	parse_sse_options(Options, Transport, Headers, QueryPairs, Version, ConnectionOptions, LastEventId) :-
+	parse_sse_options(Options, Transport, Headers, QueryPairs, Version, Properties, ConnectionOptions, LastEventId) :-
 		^^check_options(Options),
 		check_sse_options(Options),
 		^^merge_options(Options, MergedOptions),
@@ -491,17 +505,19 @@
 		^^option(headers(Headers), MergedOptions),
 		^^option(query(QueryPairs), MergedOptions),
 		^^option(version(Version), MergedOptions),
+		^^option(properties(Properties), MergedOptions),
 		^^option(connection_options(ConnectionOptions), MergedOptions),
 		^^option(last_event_id(LastEventId), MergedOptions),
 		validate_sse_headers(Headers).
 
-	build_sse_request(URL, Headers0, QueryPairs, Version, LastEventId, Scheme, Host, Port, Request) :-
+	build_sse_request(Method, URL, Body0, Headers0, QueryPairs, Version, Properties0, LastEventId, Scheme, Host, Port, Request) :-
 		parse_http_url(URL, Scheme, Host, Port, Path, URLQuery),
 		merge_request_query(URLQuery, QueryPairs, Query),
 		build_origin_target(Path, Query, Target),
 		request_host_property(Scheme, Host, Port, HostProperty),
 		sse_request_headers(Headers0, LastEventId, Headers),
-		http_core::request(get, Target, Version, Headers, empty, [HostProperty], Request).
+		resolve_request_body(Body0, Headers, Properties0, Body, Properties),
+		http_core::request(Method, Target, Version, Headers, Body, [HostProperty| Properties], Request).
 
 	sse_request_headers(Headers0, none, [accept-'text/event-stream'| Headers0]) :-
 		!.
@@ -515,10 +531,16 @@
 		;	true
 		).
 
-	validate_sse_response(Response) :-
-		(	valid_sse_response(Response) ->
+	validate_sse_response(Method, Input, Head) :-
+		(	valid_sse_response(Head) ->
 			true
-		;	domain_error(http_client_sse_response, Response)
+		;	(	Method \== head,
+				http_core::status(Head, status(Code, _)),
+				Code >= 400 ->
+				http_client_core(_Representation_)::read_response_entity(Input, Head, Rejection)
+			;	Rejection = Head
+			),
+			domain_error(http_client_sse_response, Rejection)
 		).
 
 	valid_sse_response(Response) :-
@@ -581,6 +603,8 @@
 		!.
 	check_request_option(connection_options(_)) :-
 		!.
+	check_request_option(response_file(_)) :-
+		!.
 	check_request_option(transport(_)) :-
 		!.
 	check_request_option(Option) :-
@@ -619,6 +643,8 @@
 		!.
 	check_sse_option(version(_)) :-
 		!.
+	check_sse_option(properties(_)) :-
+		!.
 	check_sse_option(connection_options(_)) :-
 		!.
 	check_sse_option(transport(_)) :-
@@ -647,6 +673,9 @@
 		proper_list(Properties).
 	valid_option(connection_options(ConnectionOptions)) :-
 		proper_list(ConnectionOptions).
+	valid_option(response_file(Path)) :-
+		atom(Path),
+		Path \== ''.
 	valid_option(protocols(Protocols)) :-
 		proper_list(Protocols).
 	valid_option(key(_Key)).
@@ -1036,9 +1065,9 @@
 	extends(http_client(atom))).
 
 	:- info([
-		version is 1:2:1,
+		version is 1:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-19,
 		comment is 'HTTP client facade using atoms for decoded body text.'
 	]).
 

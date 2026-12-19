@@ -1,0 +1,93 @@
+.. index:: single: http_response_stream_protocol
+.. _http_response_stream_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``http_response_stream_protocol``
+=================================
+
+Protocol for producing HTTP response body bytes incrementally.
+
+| **Availability:** 
+|    ``logtalk_load(http_core(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-19
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Dependencies:**
+|   (none)
+
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: next_chunk/2
+.. _http_response_stream_protocol/0::next_chunk/2:
+
+``next_chunk/2``
+^^^^^^^^^^^^^^^^
+
+Returns ``chunk(Bytes, NextState)`` or finishes the response with ``end_of_file``. The server writes and flushes nonempty chunks before asking for the next one. An empty chunk updates the state without writing to the connection.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``next_chunk(State,Result)``
+| **Mode and number of proofs:**
+|    ``next_chunk(+term,--term)`` - ``one_or_error``
+
+
+------------
+
+.. index:: close_stream/1
+.. _http_response_stream_protocol/0::close_stream/1:
+
+``close_stream/1``
+^^^^^^^^^^^^^^^^^^
+
+Optional callback that releases producer resources when the response completes, aborts, or is discarded. Receives the latest state successfully returned by the producer, or the initial state if no state was returned.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``close_stream(State)``
+| **Mode and number of proofs:**
+|    ``close_stream(+term)`` - ``one_or_error``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(none)
+
+Private predicates
+------------------
+
+(none)
+
+Operators
+---------
+
+(none)
+

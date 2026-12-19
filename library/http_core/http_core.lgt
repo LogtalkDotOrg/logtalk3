@@ -23,9 +23,9 @@
 	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 2:1:0,
+		version is 2:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-19,
 		comment is 'Transport-independent normalized HTTP request and response constructors, validators, wire parsers and generators, and body codec dispatch.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -55,7 +55,7 @@
 	:- public(response/6).
 	:- mode(response(+compound, +compound, +list(compound), +compound, +list(compound), -compound), one_or_error).
 	:- info(response/6, [
-		comment is 'Constructs a validated normalized ``response/5`` term from the given version, status, headers, body, and properties.',
+		comment is 'Constructs a validated normalized ``response/5`` term. A deferred body has the form ``content(MediaType, stream(Producer, InitialState))``. The producer implements ``http_response_stream_protocol``. Use chunked transfer encoding for HTTP/1.1 and close delimiting for HTTP/1.0.',
 		argnames is ['Version', 'Status', 'Headers', 'Body', 'Properties', 'Response'],
 		exceptions is [
 			'``Version`` is not a valid HTTP version term' - domain_error(http_version, 'Version'),
@@ -63,6 +63,8 @@
 			'``Headers`` is not a valid normalized HTTP header list' - domain_error(http_headers, 'Headers'),
 			'``Body`` is not a valid normalized HTTP body term' - domain_error(http_body, 'Body'),
 			'``Properties`` is not a valid normalized HTTP property list' - domain_error(http_properties, 'Properties'),
+			'A deferred body producer does not implement the stream protocol' - domain_error(http_response_stream_producer, 'Producer'),
+			'A deferred body uses invalid framing for the given HTTP version' - domain_error(http_response_stream_framing, 'Version'),
 			'The response headers violate normalized HTTP response semantics' - domain_error(http_header_semantics, 'Header'),
 			'The response properties violate normalized HTTP response semantics' - domain_error(http_property_semantics, 'Property')
 		]
@@ -106,7 +108,7 @@
 	:- public(generate_request/2).
 	:- mode(generate_request(+compound, ++compound), one_or_error).
 	:- info(generate_request/2, [
-		comment is 'Generates a complete HTTP request message to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized ``request/6`` term.',
+		comment is 'Generates a complete HTTP request message to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized ``request/6`` term. For a stream sink, file-backed bodies and multipart file parts are copied from disk without buffering their contents.',
 		argnames is ['Sink', 'Request'],
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
@@ -117,10 +119,17 @@
 		]
 	]).
 
+	:- public(decode_path_segment/2).
+	:- mode(decode_path_segment(+atom, -atom), zero_or_one).
+	:- info(decode_path_segment/2, [
+		comment is 'Decodes a single captured URI path segment. Percent escapes are interpreted as UTF-8 bytes and literal plus signs are preserved. Fails on malformed percent escapes or invalid UTF-8 in an escaped segment.',
+		argnames is ['Encoded', 'Decoded']
+	]).
+
 	:- public(parse_response/2).
 	:- mode(parse_response(++compound, --compound), one_or_error).
 	:- info(parse_response/2, [
-		comment is 'Parses a complete HTTP response into a normalized ``response/5`` term. Accepts ``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, ``stream(Stream)``, or ``parts(StatusLine, Headers, EntityBytes, Trailers)`` with the parsed head and transfer framing already removed.',
+		comment is 'Parses a complete HTTP response into a normalized ``response/5`` term. Accepts ``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, ``stream(Stream)``, or ``parts(StatusLine, Headers, Entity, Trailers)`` with the parsed head and transfer framing already removed. The entity in ``parts/4`` is a byte list or a ``file(Path, Offset, Length)`` range kept on disk.',
 		argnames is ['Source', 'Response'],
 		exceptions is [
 			'``Source`` is a variable' - instantiation_error,
@@ -140,12 +149,13 @@
 	:- public(generate_response/2).
 	:- mode(generate_response(+compound, ++compound), one_or_error).
 	:- info(generate_response/2, [
-		comment is 'Generates a complete HTTP response message to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized ``response/5`` term.',
+		comment is 'Generates a complete HTTP response message to the given sink (``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, or ``stream(Stream)``) from a normalized ``response/5`` term. For a stream sink, file-backed bodies and multipart file parts are copied from disk without buffering their contents. Deferred response bodies are written by ``http_server_core::write_response/2``.',
 		argnames is ['Sink', 'Response'],
 		exceptions is [
 			'``Sink`` is a variable' - instantiation_error,
 			'``Sink`` is neither a variable nor a valid HTTP sink term' - domain_error(http_sink, 'Sink'),
 			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response'),
+			'``Response`` has a deferred body' - domain_error(http_buffered_response_body, 'Body'),
 			'The body declares an unsupported charset' - domain_error(option, charset('Charset')),
 			'The message cannot be serialized as wire bytes' - representation_error(byte)
 		]
@@ -162,6 +172,20 @@
 			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response'),
 			'The status line or headers cannot be serialized as wire bytes' - representation_error(byte)
 		]
+	]).
+
+	:- public(close_response_stream/2).
+	:- mode(close_response_stream(+object_identifier, +term), one_or_error).
+	:- info(close_response_stream/2, [
+		comment is 'Calls the optional cleanup callback of a deferred response body producer with its current state.',
+		argnames is ['Producer', 'State']
+	]).
+
+	:- public(close_replaced_response/2).
+	:- mode(close_replaced_response(+term, +term), one).
+	:- info(close_replaced_response/2, [
+		comment is 'Releases a deferred body discarded by a replacement response, including when the original response is malformed. Use ``none`` if there is no replacement. Ignores cleanup errors to preserve the replacement or original error.',
+		argnames is ['Original', 'Replacement']
 	]).
 
 	:- public(parse_request_line/2).
@@ -224,6 +248,13 @@
 	:- info(parse_chunk_size_line/2, [
 		comment is 'Parses a chunk size line without its closing CRLF, including optional whitespace and extensions.',
 		argnames is ['LineCodes', 'Size']
+	]).
+
+	:- public(generate_chunk_size_line/2).
+	:- mode(generate_chunk_size_line(+non_negative_integer, --list(byte)), one_or_error).
+	:- info(generate_chunk_size_line/2, [
+		comment is 'Generates the hexadecimal chunk size line, including its closing CRLF.',
+		argnames is ['Size', 'Bytes']
 	]).
 
 	:- public(generate_headers/2).
@@ -414,8 +445,8 @@
 		validate_version(Version),
 		validate_status(Status),
 		validate_headers(Headers),
-		validate_body(Body),
 		validate_properties(Properties),
+		validate_response_body(Version, Headers, Body, Properties),
 		validate_response_semantics(Status, Headers, Body, Properties, strict),
 		Response = response(Version, Status, Headers, Body, Properties).
 
@@ -455,22 +486,30 @@
 	generate_request(Sink, Request) :-
 		validate_request_term(Request),
 		Request = request(Method, Target, Version, Headers0, Body, Properties),
-		request_body_bytes(Headers0, Body, Properties, RawBodyBytes),
 		request_effective_headers(Target, Headers0, Body, Properties, Headers1),
-		message_wire_framing(Headers1, Properties, RawBodyBytes, Headers, BodyBytes),
+		(	nonvar(Sink), Sink = stream(Output), file_backed_body(Body) ->
+			file_body_wire_parts(Headers0, Headers1, Body, Properties, Headers, WireParts),
+			request_prefix_bytes(Method, Target, Version, Headers, Prefix),
+			bytes_to_sink(stream(Output), Prefix),
+			write_wire_parts(WireParts, Output)
+		;	request_body_bytes(Headers0, Body, Properties, RawBodyBytes),
+			message_wire_framing(Headers1, Properties, RawBodyBytes, Headers, BodyBytes),
+			request_prefix_bytes(Method, Target, Version, Headers, Prefix),
+			append(Prefix, BodyBytes, Bytes),
+			bytes_to_sink(Sink, Bytes)
+		).
+
+	request_prefix_bytes(Method, Target, Version, Headers, Prefix) :-
 		request_line_codes(request_line(Method, Target, Version), LineCodes),
 		headers_codes(Headers, HeaderCodes),
-		append(LineCodes, HeaderCodes, Prefix0),
-		append(Prefix0, [0'\r, 0'\n], Prefix1),
-		append(Prefix1, BodyBytes, Bytes),
-		bytes_to_sink(Sink, Bytes).
+		append([LineCodes, HeaderCodes, [0'\r, 0'\n]], Prefix).
 
 	parse_response(Source, Response) :-
 		nonvar(Source),
-		Source = parts(StatusLine, Headers, EntityBytes, Trailers),
+		Source = parts(StatusLine, Headers, Entity, Trailers),
 		!,
 		^^validate_text_representation(_Representation_),
-		normalize_wire_response(StatusLine, Headers, EntityBytes, Trailers, Response).
+		normalize_wire_response(StatusLine, Headers, Entity, Trailers, Response).
 	parse_response(Source, Response) :-
 		^^validate_text_representation(_Representation_),
 		source_to_bytes(Source, Bytes),
@@ -483,15 +522,22 @@
 		),
 		normalize_wire_response(status_line(Version, Status), Headers, EntityBytes, Trailers, Response).
 
-	normalize_wire_response(status_line(Version, Status), Headers, EntityBytes, Trailers, Response) :-
+	normalize_wire_response(status_line(Version, Status), Headers, Entity, Trailers, Response) :-
 		validate_version(Version),
 		validate_status(Status),
 		(	status_without_message_body(Status) ->
-			EntityBytes == [],
+			Entity == [],
 			Trailers == [],
 			Body = empty,
 			ExtraProperties = []
-		;	wire_payload_body(Headers, EntityBytes, Trailers, Body, ExtraProperties)
+		;	nonvar(Entity), Entity = file(_, _, _) ->
+			(	semantic_single_header_value(Headers, content_type, media_type(MediaType, _)) ->
+				true
+			;	MediaType = 'application/octet-stream'
+			),
+			Body = content(MediaType, Entity),
+			wire_trailer_properties(Trailers, ExtraProperties)
+		;	wire_payload_body(Headers, Entity, Trailers, Body, ExtraProperties)
 		),
 		derived_response_properties(Status, Headers, Body, DerivedProperties),
 		merge_property_lists([DerivedProperties, ExtraProperties], Properties),
@@ -505,19 +551,47 @@
 		validate_response_term(Response),
 		Response = response(Version, Status, Headers0, Body, Properties),
 		response_effective_headers(Headers0, Body, Properties, Headers1),
-		(	bodyless_response_headers(Status, Headers1, Headers) ->
-			BodyBytes = []
-		;	response_body_bytes(Headers0, Body, Properties, RawBodyBytes),
-			message_wire_framing(Headers1, Properties, RawBodyBytes, Headers, BodyBytes)
-		),
-		response_prefix_bytes(Version, Status, Headers, HeaderBytes),
-		append(HeaderBytes, BodyBytes, Bytes),
-		bytes_to_sink(Sink, Bytes).
+		(	nonvar(Sink), Sink = stream(Output), file_backed_body(Body) ->
+			file_body_wire_parts(Headers0, Headers1, Body, Properties, Headers, WireParts),
+			response_prefix_bytes(Version, Status, Headers, HeaderBytes),
+			bytes_to_sink(stream(Output), HeaderBytes),
+			write_wire_parts(WireParts, Output)
+		;	(	bodyless_response_headers(Status, Headers1, Headers) ->
+				BodyBytes = []
+			;	response_body_bytes(Headers0, Body, Properties, RawBodyBytes),
+				message_wire_framing(Headers1, Properties, RawBodyBytes, Headers, BodyBytes)
+			),
+			response_prefix_bytes(Version, Status, Headers, HeaderBytes),
+			append(HeaderBytes, BodyBytes, Bytes),
+			bytes_to_sink(Sink, Bytes)
+		).
 
 	generate_response_headers(Sink, Response) :-
 		validate_response_term(Response),
 		response_header_bytes(Response, HeaderBytes),
 		bytes_to_sink(Sink, HeaderBytes).
+
+	close_response_stream(Producer, State) :-
+		(	Producer::predicate_property(close_stream(_), defined_in(_)) ->
+			(	Producer::close_stream(State) ->
+				true
+			;	domain_error(http_response_stream_cleanup, Producer)
+			)
+		;	true
+		).
+
+	close_replaced_response(Original, Replacement) :-
+		(	Original \== Replacement,
+			nonvar(Original),
+			Original = response(_, _, _, Body, _),
+			nonvar(Body),
+			Body = content(_, Payload),
+			nonvar(Payload),
+			Payload = stream(Producer, State),
+			\+ (body(Replacement, content(_, ReplacementPayload)), ReplacementPayload == Payload) ->
+			catch(close_response_stream(Producer, State), _, true)
+		;	true
+		).
 
 	parse_request_line(Source, RequestLine) :-
 		source_to_codes(Source, Codes),
@@ -544,6 +618,13 @@
 	parse_chunk_size_line(Codes, Size) :-
 		phrase(chunk_size_line(Size), Codes),
 		!.
+
+	generate_chunk_size_line(Size, Bytes) :-
+		(	integer(Size), Size >= 0 ->
+			hex_number_codes(Size, Codes),
+			append(Codes, [0'\r, 0'\n], Bytes)
+		;	domain_error(http_chunk_size, Size)
+		).
 
 	generate_headers(Sink, Headers) :-
 		validate_headers(Headers),
@@ -640,9 +721,35 @@
 		validate_version(Version),
 		validate_status(Status),
 		validate_headers(Headers),
-		validate_body(Body),
 		validate_properties(Properties),
+		validate_response_body(Version, Headers, Body, Properties),
 		validate_response_semantics(Status, Headers, Body, Properties, strict).
+
+	validate_response_body(Version, Headers, Body, Properties) :-
+		nonvar(Body),
+		Body = content(MediaType, Payload),
+		nonvar(Payload),
+		Payload = stream(Producer, _State),
+		!,
+		validate_media_type(MediaType),
+		(	ground(Producer), conforms_to_protocol(Producer, http_response_stream_protocol) ->
+			true
+		;	domain_error(http_response_stream_producer, Producer)
+		),
+		(	semantic_single_header_value(Headers, content_length, Length) ->
+			domain_error(http_header_semantics, content_length(Length))
+		;	member(content_length(Length), Properties) ->
+			domain_error(http_property_semantics, content_length(Length))
+		;	Version = http(1, Minor), Minor >= 1,
+			transfer_encoding_tokens(Headers, Properties, [chunked]) ->
+			true
+		;	Version == http(1, 0),
+			\+ transfer_encoding_tokens(Headers, Properties, _) ->
+			true
+		;	domain_error(http_response_stream_framing, Version)
+		).
+	validate_response_body(_Version, _Headers, Body, _Properties) :-
+		validate_body(Body).
 
 	validate_request_semantics(Target, Headers, Body, Properties) :-
 		validate_request_semantics(Target, Headers, Body, Properties, strict).
@@ -999,6 +1106,8 @@
 			true
 		;	transfer_encoding_tokens(Headers1, Properties, [chunked]) ->
 			Headers = Headers1
+		;	Body = content(_, stream(_, _)) ->
+			Headers = Headers1
 		;	serialized_body_length(Headers1, Properties, Body, Length) ->
 			set_content_length(Headers1, Length, Headers)
 		;	Headers = Headers1
@@ -1157,6 +1266,10 @@
 		body_term_to_bytes(Body, Bytes, Options).
 
 	response_body_bytes(Headers, Body, Properties, Bytes) :-
+		(	Body = content(_, stream(_, _)) ->
+			domain_error(http_buffered_response_body, Body)
+		;	true
+		),
 		wire_body_serialization_options(Headers, Properties, Body, Options),
 		body_term_to_bytes(Body, Bytes, Options).
 
@@ -1223,12 +1336,13 @@
 		generate_wire_payload(MediaType, Payload, Bytes, Options).
 
 	wire_payload_body(Headers, BodyBytes, Trailers, Body, Properties) :-
-		(	Trailers == [] ->
-			TransferProperties = []
-		;	TransferProperties = [trailers(Trailers)]
-		),
+		wire_trailer_properties(Trailers, TransferProperties),
 		payload_body_from_headers(Headers, BodyBytes, Body),
 		maybe_add_entity_body_bytes_property(BodyBytes, TransferProperties, Properties).
+
+	wire_trailer_properties([], []) :-
+		!.
+	wire_trailer_properties(Trailers, [trailers(Trailers)]).
 
 	maybe_add_entity_body_bytes_property([], Properties, Properties) :-
 		!.
@@ -1374,12 +1488,13 @@
 		part_effective_headers(Headers0, Body, Properties, Headers),
 		wire_body_serialization_options(Headers, Properties, Body, Options),
 		body_term_to_bytes(Body, BodyBytes, Options),
+		multipart_part_prefix(BoundaryCodes, Headers, Prefix),
+		append([Prefix, BodyBytes, [0'\r, 0'\n]], Bytes).
+
+	multipart_part_prefix(BoundaryCodes, Headers, Prefix) :-
 		multipart_open_marker_codes(BoundaryCodes, BoundaryBytes),
 		headers_codes(Headers, HeaderBytes),
-		append(BoundaryBytes, HeaderBytes, Prefix0),
-		append(Prefix0, [0'\r, 0'\n], Prefix1),
-		append(Prefix1, BodyBytes, Prefix2),
-		append(Prefix2, [0'\r, 0'\n], Bytes).
+		append([BoundaryBytes, HeaderBytes, [0'\r, 0'\n]], Prefix).
 
 	part_effective_headers(Headers0, Body, Properties, Headers) :-
 		maybe_add_content_type_header(Body, Properties, Headers0, Headers).
@@ -1404,7 +1519,8 @@
 		headers_codes(Trailers, TrailerBytes),
 		append([ChunkBytes, [0'0, 0'\r, 0'\n| TrailerBytes], [0'\r, 0'\n]], Bytes).
 
-	chunk_bytes_block([], []).
+	chunk_bytes_block([], []) :-
+		!.
 	chunk_bytes_block(Bytes, ChunkBytes) :-
 		length(Bytes, Length),
 		hex_number_codes(Length, LengthCodes),
@@ -1482,7 +1598,7 @@
 		;	text_media_type(MediaType) ->
 			payload_text_codes(MediaType, Bytes, Codes, Options),
 			string(_Representation_)::string_codes(Payload, Codes)
-		;	octet_stream_media_type(MediaType) ->
+		;	binary_media_type(MediaType) ->
 			Payload = Bytes
 		;	existence_error(http_body_codec, MediaType)
 		).
@@ -1500,7 +1616,10 @@
 		charset_object(Charset, CharsetObject).
 	payload_charset(MediaType, utf_8, Options) :-
 		^^option(wire_bytes(true), Options),
-		json_media_type(MediaType).
+		(	json_media_type(MediaType) ->
+			true
+		;	normalize_media_type_atom(MediaType, 'application/sdp')
+		).
 
 	charset_object(Charset, CharsetObject) :-
 		normalize_atom_text(Charset, NormalizedCharset),
@@ -1542,8 +1661,11 @@
 		;	text_media_type(MediaType) ->
 			text_to_codes(Payload, Codes),
 			payload_codes_to_bytes(MediaType, Codes, Bytes, Options)
-		;	octet_stream_media_type(MediaType) ->
-			( Payload = binary(RawBytes) -> Bytes = RawBytes ; Bytes = Payload )
+		;	binary_media_type(MediaType) ->
+			(	Payload = binary(RawBytes) ->
+				Bytes = RawBytes
+			;	Bytes = Payload
+			)
 		;	existence_error(http_body_codec, MediaType)
 		).
 
@@ -1571,7 +1693,7 @@
 		text_media_type(MediaType),
 		!.
 	body_codec(MediaType, http_octet_stream_body_codec) :-
-		octet_stream_media_type(MediaType).
+		binary_media_type(MediaType).
 
 	json_media_type(MediaType) :-
 		normalize_media_type_atom(MediaType, NormalizedMediaType),
@@ -1586,15 +1708,17 @@
 
 	text_media_type(MediaType) :-
 		normalize_media_type_atom(MediaType, NormalizedMediaType),
-		(	member(NormalizedMediaType, ['application/n-triples', 'application/n-quads', 'application/trig', 'application/rdf+xml']) ->
+		http_text_body_codec::media_types(MediaTypes),
+		(	member(NormalizedMediaType, MediaTypes) ->
 			true
 		;	atom_codes(NormalizedMediaType, Codes),
 			codes_prefix(Codes, [0't, 0'e, 0'x, 0't, 0'/])
 		).
 
-	octet_stream_media_type(MediaType) :-
+	binary_media_type(MediaType) :-
 		normalize_media_type_atom(MediaType, NormalizedMediaType),
-		NormalizedMediaType == 'application/octet-stream'.
+		http_octet_stream_body_codec::media_types(MediaTypes),
+		memberchk(NormalizedMediaType, MediaTypes).
 
 	multipart_media_type(MediaType) :-
 		normalize_media_type_atom(MediaType, NormalizedMediaType),
@@ -2118,10 +2242,25 @@
 		).
 
 	normalize_semantic_header_value(Name, RawValue, Value) :-
-		(	member(Name, [content_length, content_type, accept_query, cookie, set_cookie, host, connection, upgrade, sec_websocket_key, sec_websocket_version, sec_websocket_accept, sec_websocket_protocol, sec_websocket_extensions, transfer_encoding]) ->
+		(	semantic_header(Name) ->
 			normalize_header_semantics(Name, RawValue, Value)
 		;	Value = RawValue
 		).
+
+	semantic_header(content_length).
+	semantic_header(content_type).
+	semantic_header(accept_query).
+	semantic_header(cookie).
+	semantic_header(set_cookie).
+	semantic_header(host).
+	semantic_header(connection).
+	semantic_header(upgrade).
+	semantic_header(sec_websocket_key).
+	semantic_header(sec_websocket_version).
+	semantic_header(sec_websocket_accept).
+	semantic_header(sec_websocket_protocol).
+	semantic_header(sec_websocket_extensions).
+	semantic_header(transfer_encoding).
 
 	normalize_websocket_key(Value, Key) :-
 		normalize_websocket_base64_value(Value, 16, Key).
@@ -2198,6 +2337,15 @@
 		split_codes(0'/, PathCodes, SegmentCodeLists),
 		segment_code_lists_atoms(SegmentCodeLists, Segments).
 
+	decode_path_segment(Encoded, Decoded) :-
+		(	sub_atom(Encoded, _, _, _, '%') ->
+			atom_codes(Encoded, Codes),
+			percent_decode_codes(Codes, strict, Bytes),
+			utf_8::bytes_to_codes(Bytes, DecodedCodes),
+			atom_codes(Decoded, DecodedCodes)
+		;	Decoded = Encoded
+		).
+
 	query_pairs_property(Query, query_pairs(Pairs)) :-
 		text_to_codes(Query, QueryCodes),
 		parse_www_form_codes(atom, utf_8_or_octets, query, QueryCodes, Pairs).
@@ -2207,6 +2355,8 @@
 	body_decoded_state(content(_, binary(_)), false) :-
 		!.
 	body_decoded_state(content(_, file(_, _, _)), false) :-
+		!.
+	body_decoded_state(content(_, stream(_, _)), false) :-
 		!.
 	body_decoded_state(content(_, text(_)), true) :-
 		!.
@@ -2220,6 +2370,9 @@
 		!.
 	body_length_if_known(content(_, file(_, _, Length)), Length) :-
 		!.
+	body_length_if_known(content(_, stream(_, _)), _) :-
+		!,
+		fail.
 	body_length_if_known(Body, Length) :-
 		catch(body_term_to_bytes(Body, Bytes, []), _, fail),
 		length(Bytes, Length).
@@ -2237,6 +2390,17 @@
 	serialized_body_length(_Headers, _Properties, content(_, file(_, _, Length)), Length) :-
 		!.
 	serialized_body_length(Headers, Properties, Body, Length) :-
+		file_backed_body(Body),
+		!,
+		catch(
+			(	wire_body_serialization_options(Headers, Properties, Body, Options),
+				body_wire_parts(Body, Options, Parts, []),
+				wire_parts_length(Parts, Length)
+			),
+			_,
+			fail
+		).
+	serialized_body_length(Headers, Properties, Body, Length) :-
 		catch(
 			(	wire_body_serialization_options(Headers, Properties, Body, Options),
 				body_term_to_bytes(Body, Bytes, Options),
@@ -2244,6 +2408,130 @@
 			),
 			_,
 			fail
+		).
+
+	file_backed_body(content(_, file(_, _, _))) :-
+		!.
+	file_backed_body(content(_, multipart(Parts))) :-
+		file_backed_parts(Parts, []).
+
+	file_backed_parts([part(_, content(_, file(_, _, _)), _)| _], _) :-
+		!.
+	file_backed_parts([part(_, content(_, multipart(Nested)), _)| Parts], Pending) :-
+		!,
+		(	Parts == [] ->
+			Next = Pending
+		;	Next = [Parts| Pending]
+		),
+		file_backed_parts(Nested, Next).
+	file_backed_parts([_| Parts], Pending) :-
+		!,
+		file_backed_parts(Parts, Pending).
+	file_backed_parts([], [Parts| Pending]) :-
+		file_backed_parts(Parts, Pending).
+
+	body_wire_parts(content(_, file(Path, Offset, Length)), _Options, [file(Path, Offset, Length)| Tail], Tail) :-
+		!.
+	body_wire_parts(content(MediaType, multipart(Parts)), Options, WireParts, Tail) :-
+		multipart_media_type(MediaType),
+		!,
+		multipart_boundary_option(Boundary, Options),
+		multipart_boundary_codes(Boundary, BoundaryCodes),
+		multipart_wire_parts(Parts, BoundaryCodes, WireParts, Tail).
+	body_wire_parts(Body, Options, [bytes(Bytes)| Tail], Tail) :-
+		body_term_to_bytes(Body, Bytes, Options).
+
+	multipart_wire_parts([], Boundary, [bytes(Bytes)| Tail], Tail) :-
+		!,
+		multipart_close_marker_codes(Boundary, Bytes).
+	multipart_wire_parts([part(Headers0, Body, Properties)| Parts], Boundary, [bytes(Prefix)| WireParts], Tail) :-
+		part_effective_headers(Headers0, Body, Properties, Headers),
+		multipart_part_prefix(Boundary, Headers, Prefix),
+		wire_body_serialization_options(Headers, Properties, Body, Options),
+		body_wire_parts(Body, Options, WireParts, [bytes([0'\r, 0'\n])| Rest]),
+		multipart_wire_parts(Parts, Boundary, Rest, Tail).
+
+	wire_parts_length(Parts, Length) :-
+		wire_parts_length(Parts, 0, Length).
+
+	wire_parts_length([], Length, Length).
+	wire_parts_length([Part| Parts], Length0, Length) :-
+		(	Part = bytes(Bytes) ->
+			length(Bytes, Size)
+		;	Part = file(_, _, Size)
+		),
+		Length1 is Length0 + Size,
+		wire_parts_length(Parts, Length1, Length).
+
+	check_wire_parts([]).
+	check_wire_parts([bytes(Bytes)| Parts]) :-
+		!,
+		(	valid_byte_list(Bytes) ->
+			true
+		;	representation_error(byte)
+		),
+		check_wire_parts(Parts).
+	check_wire_parts([file(Path, Offset, Length)| Parts]) :-
+		os::file_size(Path, Size),
+		(	Offset + Length =< Size ->
+			check_wire_parts(Parts)
+		;	domain_error(http_body_file_range, file(Path, Offset, Length))
+		).
+
+	file_body_wire_parts(Headers0, Headers1, Body, Properties, Headers, WireParts) :-
+		wire_body_serialization_options(Headers0, Properties, Body, Options),
+		body_wire_parts(Body, Options, Parts, []),
+		wire_parts_length(Parts, Length),
+		check_wire_parts(Parts),
+		file_message_framing(Headers1, Properties, Length, Parts, Headers, WireParts).
+
+	file_message_framing(Headers0, Properties, Length, Parts, Headers, WireParts) :-
+		(	transfer_encoding_tokens(Headers0, Properties, [chunked]) ->
+			Headers = Headers0,
+			trailers_property(Properties, Trailers),
+			generate_chunked_body([], Trailers, End),
+			(	valid_byte_list(End) ->
+				true
+			;	representation_error(byte)
+			),
+			(	Length =:= 0 ->
+				WireParts = [bytes(End)]
+			;	hex_number_codes(Length, LengthCodes),
+				append(LengthCodes, [0'\r, 0'\n], ChunkHeader),
+				append(Parts, [bytes([0'\r, 0'\n]), bytes(End)], ChunkParts),
+				WireParts = [bytes(ChunkHeader)| ChunkParts]
+			)
+		;	set_content_length(Headers0, Length, Headers),
+			WireParts = Parts
+		).
+
+	write_wire_parts([], _).
+	write_wire_parts([bytes(Bytes)| Parts], Output) :-
+		!,
+		write_bytes(Bytes, Output),
+		write_wire_parts(Parts, Output).
+	write_wire_parts([file(Path, Offset, Length)| Parts], Output) :-
+		File = file(Path, Offset, Length),
+		open(Path, read, Input, [type(binary)]),
+		catch(
+			(	skip_stream_bytes(Input, Offset, File),
+				copy_file_bytes(Input, Output, Length, File)
+			),
+			Error,
+			(close(Input), throw(Error))
+		),
+		close(Input),
+		write_wire_parts(Parts, Output).
+
+	copy_file_bytes(_Input, _Output, 0, _File) :-
+		!.
+	copy_file_bytes(Input, Output, Remaining, File) :-
+		get_byte(Input, Byte),
+		(	Byte =:= -1 ->
+			domain_error(http_body_file_range, File)
+		;	put_byte(Output, Byte),
+			Next is Remaining - 1,
+			copy_file_bytes(Input, Output, Next, File)
 		).
 
 	file_body_bytes(Path, Offset, Length, Bytes) :-
@@ -2698,6 +2986,9 @@
 		valid_named_pairs(Pairs).
 	valid_property_by_functor(trailers, trailers(Trailers)) :-
 		catch(validate_headers(Trailers), _, fail).
+	valid_property_by_functor(response_file, response_file(Path)) :-
+		atom(Path),
+		Path \== ''.
 	valid_property_by_functor(scheme, scheme(Scheme)) :-
 		normalize_atom_text(Scheme, NormalizedScheme),
 		memberchk(NormalizedScheme, [http, https]).
@@ -2741,6 +3032,7 @@
 	recognized_property_functor(path_segments).
 	recognized_property_functor(path_params).
 	recognized_property_functor(trailers).
+	recognized_property_functor(response_file).
 	recognized_property_functor(scheme).
 	recognized_property_functor(peer).
 	recognized_property_functor(decoded_body).
@@ -3248,19 +3540,24 @@
 		!,
 		segment_code_lists_atoms(Segments, Atoms).
 	segment_code_lists_atoms([SegmentCodes0| Segments], [Segment| Atoms]) :-
-		percent_decode_codes(SegmentCodes0, DecodedCodes),
+		percent_decode_codes(SegmentCodes0, allow_incomplete, DecodedCodes),
 		atom_codes(Segment, DecodedCodes),
 		segment_code_lists_atoms(Segments, Atoms).
 
-	percent_decode_codes([], []).
-	percent_decode_codes([0'%, High, Low| Codes], [Code| DecodedCodes]) :-
+	percent_decode_codes([], _, []).
+	percent_decode_codes([0'%| Codes], Policy, DecodedCodes) :-
 		!,
-		hex_value(High, HighValue),
-		hex_value(Low, LowValue),
-		Code is HighValue * 16 + LowValue,
-		percent_decode_codes(Codes, DecodedCodes).
-	percent_decode_codes([Code| Codes], [Code| DecodedCodes]) :-
-		percent_decode_codes(Codes, DecodedCodes).
+		(	Codes = [High, Low| Rest] ->
+			hex_value(High, HighValue),
+			hex_value(Low, LowValue),
+			Code is HighValue * 16 + LowValue,
+			DecodedCodes = [Code| DecodedRest],
+			percent_decode_codes(Rest, Policy, DecodedRest)
+		;	Policy == allow_incomplete,
+			DecodedCodes = [0'%| Codes]
+		).
+	percent_decode_codes([Code| Codes], Policy, [Code| DecodedCodes]) :-
+		percent_decode_codes(Codes, Policy, DecodedCodes).
 
 	parse_host_value_codes(Codes0, HostValue) :-
 		strip_userinfo_codes(Codes0, Codes),
@@ -3686,9 +3983,9 @@
 	extends(http_core(atom))).
 
 	:- info([
-		version is 2:1:0,
+		version is 2:2:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-19,
 		comment is 'HTTP message and body predicates using atoms for decoded text.'
 	]).
 

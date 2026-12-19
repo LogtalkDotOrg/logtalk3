@@ -23,17 +23,20 @@
 	implements(http_body_codec_protocol)).
 
 	:- info([
-		version is 2:0:0,
+		version is 2:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
-		comment is 'Concrete HTTP body codec for octet-stream payloads.'
+		date is 2026-12-19,
+		comment is 'Concrete HTTP body codec for binary payloads.'
 	]).
 
 	:- uses(type, [
 		valid/2
 	]).
 
-	media_types(['application/octet-stream']).
+	media_types([
+		'application/octet-stream', 'application/zip',
+		'audio/mpeg', 'audio/aac', 'audio/opus', 'audio/flac', 'audio/pcm', 'audio/wav'
+	]).
 
 	encode_body(MediaType, binary(Bytes), content(MediaType, binary(Bytes)), _Options) :-
 		valid(list(byte), Bytes).

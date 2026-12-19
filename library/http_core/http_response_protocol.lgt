@@ -71,3 +71,29 @@
 	]).
 
 :- end_protocol.
+
+
+:- protocol(http_response_stream_protocol).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-19,
+		comment is 'Protocol for producing HTTP response body bytes incrementally.'
+	]).
+
+	:- public(next_chunk/2).
+	:- mode(next_chunk(+term, --term), one_or_error).
+	:- info(next_chunk/2, [
+		comment is 'Returns ``chunk(Bytes, NextState)`` or finishes the response with ``end_of_file``. The server writes and flushes nonempty chunks before asking for the next one. An empty chunk updates the state without writing to the connection.',
+		argnames is ['State', 'Result']
+	]).
+
+	:- public(close_stream/1).
+	:- mode(close_stream(+term), one_or_error).
+	:- info(close_stream/1, [
+		comment is 'Optional callback that releases producer resources when the response completes, aborts, or is discarded. Receives the latest state successfully returned by the producer, or the initial state if no state was returned.',
+		argnames is ['State']
+	]).
+
+:- end_protocol.

@@ -21,5 +21,6 @@
 
 :- initialization((
 	logtalk_load(http_core(loader)),
+	logtalk_load(uuid(loader)),
 	logtalk_load(http_client_core, [optimize(on)])
 )).

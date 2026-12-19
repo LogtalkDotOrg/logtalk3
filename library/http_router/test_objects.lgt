@@ -752,6 +752,96 @@
 :- end_object.
 
 
+:- object(deferred_open_api_test_router(_Path_),
+	implements([open_api_provider_protocol, http_response_stream_protocol]),
+	imports(http_router)).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'Returns a deferred body when OpenAPI probes an endpoint.',
+		parameters is ['Path' - 'Path to open while building the probe response.']
+	]).
+
+	:- protected(infer_request/2).
+	:- mode(infer_request(+compound, -compound), one).
+	:- info(infer_request/2, [
+		comment is 'Describes the sample request body and returns a deferred response.',
+		argnames is ['Request', 'Response']
+	]).
+
+	:- protected(infer_response/2).
+	:- mode(infer_response(+compound, -compound), one).
+	:- info(infer_response/2, [
+		comment is 'Returns a deferred response with an open source stream.',
+		argnames is ['Request', 'Response']
+	]).
+
+	route(infer_request, post, '/request', infer_request).
+	route(infer_response, get, '/response', infer_response).
+
+	route_metadata(infer_request, [responses([response(200, 'OK', [media('text/event-stream', @true)])])]).
+	route_metadata(infer_response, [request_body(none)]).
+
+	infer_request(Request, Response) :-
+		http_core::body(Request, content('application/json', json({message-sample}))),
+		infer_response(Request, Response).
+
+	infer_response(Request, Response) :-
+		http_core::version(Request, Version),
+		open(_Path_, read, Input, [type(binary), alias(http_router_probe_source)]),
+		Body = content('text/event-stream', stream(deferred_open_api_test_router(_Path_), Input)),
+		http_core::response(Version, status(200, 'OK'), [], Body, [transfer_encoding([chunked])], Response).
+
+	next_chunk(_, _) :-
+		throw(unexpected_probe_body_production).
+
+	close_stream(Input) :-
+		close(Input).
+
+:- end_object.
+
+
+:- object(deferred_response_hook_test_router(_Path_, _Hook_),
+	extends(deferred_open_api_test_router(_Path_))).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'Returns a deferred body from an OpenAPI example or a request hook.',
+		parameters is [
+			'Path' - 'Path to open while building the response.',
+			'Hook' - 'The example, middleware, or authorizer hook under test.'
+		]
+	]).
+
+	:- protected(respond_with_invalid_stream/2).
+	:- mode(respond_with_invalid_stream(+compound, -compound), one).
+	:- info(respond_with_invalid_stream/2, [
+		comment is 'Returns a deferred response with its framing removed.',
+		argnames is ['Request', 'Action']
+	]).
+
+	route_open_api_response_example(infer_response, Response) :-
+		_Hook_ == example,
+		Request = request(get, origin('/response'), http(1, 1), [], empty, []),
+		^^infer_response(Request, Response).
+
+	middleware(reject, respond_with_invalid_stream) :-
+		_Hook_ == middleware.
+
+	authorize_routed_request(Request, Action) :-
+		(	_Hook_ == authorizer ->
+			respond_with_invalid_stream(Request, Action)
+		;	^^authorize_routed_request(Request, Action)
+		).
+
+	respond_with_invalid_stream(Request, respond(response(Version, Status, Headers, Body, []))) :-
+		^^infer_response(Request, response(Version, Status, Headers, Body, _Properties)).
+
+:- end_object.
+
+
 :- object(inferred_open_api_http_router,
 	imports(http_router)).
 

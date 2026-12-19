@@ -35,6 +35,52 @@
 :- end_object.
 
 
+:- object(streaming_http_server_core_handler(_State_),
+	implements([http_handler_protocol, http_response_stream_protocol])).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'Deferred response fixture for HTTP server core tests.',
+		parameters is ['State' - 'Initial body producer state.']
+	]).
+
+	handle(Request, response(Version, status(200, 'OK'), [], Body, [])) :-
+		_State_ = invalid_response(Source),
+		!,
+		http_core::version(Request, Version),
+		open(Source, read, Input, [type(binary), alias(http_server_core_stream_source)]),
+		Body = content('text/plain', stream(streaming_http_server_core_handler(_State_), opened(Input))).
+	handle(Request, Response) :-
+		http_core::version(Request, Version),
+		(	Version == http(1, 0) ->
+			Properties = []
+		;	Properties = [transfer_encoding([chunked]), trailers([etag-test])]
+		),
+		Body = content('text/plain', stream(streaming_http_server_core_handler(_State_), _State_)),
+		http_core::response(Version, status(200, 'OK'), [], Body, Properties, Response).
+
+	next_chunk(messages([Bytes| Rest]), chunk(Bytes, messages(Rest))) :-
+		!.
+	next_chunk(messages([]), end_of_file) :-
+		!.
+	next_chunk(abort, chunk([0'a], failed)) :-
+		!.
+	next_chunk(write_error(Source), chunk([256], opened(Input))) :-
+		!,
+		open(Source, read, Input, [type(binary), alias(http_server_core_stream_source)]).
+	next_chunk(failed, _) :-
+		throw(test_stream_aborted).
+
+	close_stream(State) :-
+		(	State = opened(Input) ->
+			close(Input)
+		;	true
+		).
+
+:- end_object.
+
+
 :- object(websocket_no_protocol_http_server_core_handler,
 	implements(http_handler_protocol)).
 

@@ -520,8 +520,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:2:1</div>
-<div class="line"><strong>Date:</strong> 2026-12-17</div>
+<div class="line"><strong>Version:</strong> 1:3:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-19</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -539,6 +539,8 @@
 <div class="line"><a class="reference internal" href="http_core_0.html#http-core-0"><span class="std std-ref">http_core</span></a></div>
 <div class="line"><a class="reference internal" href="http_core_1.html#http-core-1"><span class="std std-ref">http_core(Representation)</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
+<div class="line"><a class="reference internal" href="os_0.html#os-0"><span class="std std-ref">os</span></a></div>
+<div class="line"><a class="reference internal" href="uuid_1.html#uuid-1"><span class="std std-ref">uuid(Representation)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -564,20 +566,24 @@
 <li><p><a class="reference internal" href="#write-request-2" id="id2"><code class="docutils literal notranslate"><span class="pre">write_request/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#read-response-2" id="id3"><code class="docutils literal notranslate"><span class="pre">read_response/2</span></code></a></p></li>
 <li><p><a class="reference internal" href="#read-response-head-2" id="id4"><code class="docutils literal notranslate"><span class="pre">read_response_head/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#exchange-4" id="id5"><code class="docutils literal notranslate"><span class="pre">exchange/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#exchange-sequence-4" id="id6"><code class="docutils literal notranslate"><span class="pre">exchange_sequence/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#read-response-entity-3" id="id5"><code class="docutils literal notranslate"><span class="pre">read_response_entity/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#response-body-cursor-2" id="id6"><code class="docutils literal notranslate"><span class="pre">response_body_cursor/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#read-body-byte-4" id="id7"><code class="docutils literal notranslate"><span class="pre">read_body_byte/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#read-body-line-6" id="id8"><code class="docutils literal notranslate"><span class="pre">read_body_line/6</span></code></a></p></li>
+<li><p><a class="reference internal" href="#exchange-4" id="id9"><code class="docutils literal notranslate"><span class="pre">exchange/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#exchange-sequence-4" id="id10"><code class="docutils literal notranslate"><span class="pre">exchange_sequence/4</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id7">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id8">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id9">Operators</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id11">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id12">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id13">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="write-request-2">
 <span id="http-client-core-1-write-request-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">write_request/2</span></code></a><a class="headerlink" href="#write-request-2" title="Link to this heading"></a></h3>
-<p>Writes exactly one normalized HTTP request term to a binary stream.</p>
+<p>Writes exactly one normalized HTTP request term to a binary stream, copying file-backed bodies and multipart file parts from disk.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -635,6 +641,10 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line">The response headers or chunk trailers are malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_headers(Bytes))</span></code></div>
+</div>
 <div class="line">The input stream does not contain a valid normalized HTTP response message:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_response(Bytes))</span></code></div>
@@ -645,7 +655,7 @@
 </section>
 <section id="read-response-head-2">
 <span id="http-client-core-1-read-response-head-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">read_response_head/2</span></code></a><a class="headerlink" href="#read-response-head-2" title="Link to this heading"></a></h3>
-<p>Reads exactly one HTTP response status line and header block from a binary stream and returns a normalized response term with an <code class="docutils literal notranslate"><span class="pre">empty</span></code> body, leaving the stream positioned at the first body byte, if any. Intended for streamed or indeterminate-length response bodies (for example, Server-Sent Events) that callers read incrementally themselves instead of through <code class="docutils literal notranslate"><span class="pre">read_response/2</span></code>.</p>
+<p>Reads one HTTP response head, leaving the stream positioned at the first body byte. The returned response has an empty body and records a positive Content-Length as an omitted_body_length/1 property. Use response_body_cursor/2 and read_body_byte/4 to consume the body incrementally.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -673,6 +683,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_status_line(Bytes))</span></code></div>
 </div>
+<div class="line">The response headers are malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_headers(Bytes))</span></code></div>
+</div>
 <div class="line">The input stream contains an invalid response line ending:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,invalid_line_ending(CarriageReturn,LineFeed))</span></code></div>
@@ -685,9 +699,124 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="read-response-entity-3">
+<span id="http-client-core-1-read-response-entity-3"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">read_response_entity/3</span></code></a><a class="headerlink" href="#read-response-entity-3" title="Link to this heading"></a></h3>
+<p>Reads the complete entity from the binary stream after read_response_head/2 and returns the normalized response with its body and framing metadata.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">read_response_entity(Input,Head,Response)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">read_response_entity(+stream,+compound,--compound)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The chunk trailers are malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_headers(Bytes))</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="response-body-cursor-2">
+<span id="http-client-core-1-response-body-cursor-2"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">response_body_cursor/2</span></code></a><a class="headerlink" href="#response-body-cursor-2" title="Link to this heading"></a></h3>
+<p>Determines the initial incremental body reader state from a normalized response head.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">response_body_cursor(Response,Cursor)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">response_body_cursor(+compound,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="read-body-byte-4">
+<span id="http-client-core-1-read-body-byte-4"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">read_body_byte/4</span></code></a><a class="headerlink" href="#read-body-byte-4" title="Link to this heading"></a></h3>
+<p>Reads the next entity byte using the current body framing state and returns the updated state. Returns -1 at the end of the body.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">read_body_byte(Input,Cursor0,Cursor,Byte)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">read_body_byte(+term,+term,-term,-integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The chunk trailers are malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_headers(Bytes))</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="read-body-line-6">
+<span id="http-client-core-1-read-body-line-6"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">read_body_line/6</span></code></a><a class="headerlink" href="#read-body-line-6" title="Link to this heading"></a></h3>
+<p>Reads entity bytes up to the next CR, LF, or end of body. Returns the terminator separately as its byte value or -1. Does not read past the terminator. The limit is <code class="docutils literal notranslate"><span class="pre">none</span></code> or the maximum number of bytes before the terminator. A cursor can be wrapped in <code class="docutils literal notranslate"><span class="pre">prefetched(Bytes,</span> <span class="pre">Cursor)</span></code> to replay previously read bytes. A <code class="docutils literal notranslate"><span class="pre">bytes(Bytes)</span></code> cursor reads from memory.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">read_body_line(Input,Cursor0,Limit,Cursor,Bytes,Terminator)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">read_body_line(+term,+term,+term,-term,-list(byte),-integer)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The chunk trailers are malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_headers(Bytes))</span></code></div>
+</div>
+<div class="line">The line exceeds its byte limit:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_body_line_length,Limit)</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="exchange-4">
-<span id="http-client-core-1-exchange-4"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">exchange/4</span></code></a><a class="headerlink" href="#exchange-4" title="Link to this heading"></a></h3>
-<p>Writes one normalized request to a binary output stream and then reads its final response or protocol switch, skipping interim responses.</p>
+<span id="http-client-core-1-exchange-4"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">exchange/4</span></code></a><a class="headerlink" href="#exchange-4" title="Link to this heading"></a></h3>
+<p>Writes one normalized request to a binary output stream and reads its final response or protocol switch, skipping interim responses. A response_file(Path) request property saves a successful response body to a file and returns a file-backed response.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -727,6 +856,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_status_line(Bytes))</span></code></div>
 </div>
+<div class="line">The response headers or chunk trailers are malformed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,malformed_headers(Bytes))</span></code></div>
+</div>
 <div class="line">The input stream contains an unsupported response transfer encoding:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_response_stream,unsupported_transfer_encoding(Encodings))</span></code></div>
@@ -752,7 +885,7 @@
 <hr class="docutils" />
 </section>
 <section id="exchange-sequence-4">
-<span id="http-client-core-1-exchange-sequence-4"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">exchange_sequence/4</span></code></a><a class="headerlink" href="#exchange-sequence-4" title="Link to this heading"></a></h3>
+<span id="http-client-core-1-exchange-sequence-4"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">exchange_sequence/4</span></code></a><a class="headerlink" href="#exchange-sequence-4" title="Link to this heading"></a></h3>
 <p>Performs a sequence of request-response exchanges on the same binary stream pair. If additional requests remain when HTTP persistence rules require connection closure, an error is thrown.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>

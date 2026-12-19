@@ -37,6 +37,21 @@
 :- end_object.
 
 
+:- object(http_core_test_stream_producer,
+	implements(http_response_stream_protocol)).
+
+	:- info([
+		version is 1:0:0,
+		date is 2026-12-19,
+		comment is 'Deferred response producer that fails if called by HTTP core.'
+	]).
+
+	next_chunk(_, _) :-
+		throw(unexpected_body_production).
+
+:- end_object.
+
+
 :- object(http_origin_site_test_helper,
 	imports(http_origin_site_helpers)).
 

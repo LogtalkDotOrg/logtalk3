@@ -517,8 +517,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:4:1</div>
-<div class="line"><strong>Date:</strong> 2026-12-17</div>
+<div class="line"><strong>Version:</strong> 1:5:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-19</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -564,35 +564,38 @@
 <li><p><a class="reference internal" href="#servers-1" id="id4"><code class="docutils literal notranslate"><span class="pre">servers/1</span></code></a></p></li>
 <li><p><a class="reference internal" href="#security-1" id="id5"><code class="docutils literal notranslate"><span class="pre">security/1</span></code></a></p></li>
 <li><p><a class="reference internal" href="#operations-1" id="id6"><code class="docutils literal notranslate"><span class="pre">operations/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#schema-2" id="id7"><code class="docutils literal notranslate"><span class="pre">schema/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#security-scheme-2" id="id8"><code class="docutils literal notranslate"><span class="pre">security_scheme/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#validation-operations-2" id="id7"><code class="docutils literal notranslate"><span class="pre">validation_operations/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#schema-2" id="id8"><code class="docutils literal notranslate"><span class="pre">schema/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#security-scheme-2" id="id9"><code class="docutils literal notranslate"><span class="pre">security_scheme/2</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id9">Protected predicates</a></p>
+<li><p><a class="reference internal" href="#protected-predicates" id="id10">Protected predicates</a></p>
 <ul>
-<li><p><a class="reference internal" href="#middleware-2" id="id10"><code class="docutils literal notranslate"><span class="pre">middleware/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#response-middleware-2" id="id11"><code class="docutils literal notranslate"><span class="pre">response_middleware/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-4" id="id12"><code class="docutils literal notranslate"><span class="pre">route/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-metadata-2" id="id13"><code class="docutils literal notranslate"><span class="pre">route_metadata/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#authorize-routed-request-2" id="id14"><code class="docutils literal notranslate"><span class="pre">authorize_routed_request/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-open-api-request-body-example-2" id="id15"><code class="docutils literal notranslate"><span class="pre">route_open_api_request_body_example/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-open-api-response-example-2" id="id16"><code class="docutils literal notranslate"><span class="pre">route_open_api_response_example/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-info-1" id="id17"><code class="docutils literal notranslate"><span class="pre">open_api_info/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-servers-1" id="id18"><code class="docutils literal notranslate"><span class="pre">open_api_servers/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-security-1" id="id19"><code class="docutils literal notranslate"><span class="pre">open_api_security/1</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-schema-2" id="id20"><code class="docutils literal notranslate"><span class="pre">open_api_schema/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#open-api-security-scheme-2" id="id21"><code class="docutils literal notranslate"><span class="pre">open_api_security_scheme/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-produces-2" id="id22"><code class="docutils literal notranslate"><span class="pre">route_produces/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#path-template-parameters-2" id="id23"><code class="docutils literal notranslate"><span class="pre">path_template_parameters/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-not-found-response-2" id="id24"><code class="docutils literal notranslate"><span class="pre">route_not_found_response/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-bad-request-response-3" id="id25"><code class="docutils literal notranslate"><span class="pre">route_bad_request_response/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-method-not-allowed-response-3" id="id26"><code class="docutils literal notranslate"><span class="pre">route_method_not_allowed_response/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-automatic-options-response-3" id="id27"><code class="docutils literal notranslate"><span class="pre">route_automatic_options_response/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#route-not-acceptable-response-3" id="id28"><code class="docutils literal notranslate"><span class="pre">route_not_acceptable_response/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#middleware-2" id="id11"><code class="docutils literal notranslate"><span class="pre">middleware/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#response-middleware-2" id="id12"><code class="docutils literal notranslate"><span class="pre">response_middleware/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#close-replaced-response-2" id="id13"><code class="docutils literal notranslate"><span class="pre">close_replaced_response/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-4" id="id14"><code class="docutils literal notranslate"><span class="pre">route/4</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-metadata-2" id="id15"><code class="docutils literal notranslate"><span class="pre">route_metadata/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#authorize-routed-request-2" id="id16"><code class="docutils literal notranslate"><span class="pre">authorize_routed_request/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-open-api-request-body-example-2" id="id17"><code class="docutils literal notranslate"><span class="pre">route_open_api_request_body_example/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-open-api-response-example-2" id="id18"><code class="docutils literal notranslate"><span class="pre">route_open_api_response_example/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-info-1" id="id19"><code class="docutils literal notranslate"><span class="pre">open_api_info/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-servers-1" id="id20"><code class="docutils literal notranslate"><span class="pre">open_api_servers/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-security-1" id="id21"><code class="docutils literal notranslate"><span class="pre">open_api_security/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-schema-2" id="id22"><code class="docutils literal notranslate"><span class="pre">open_api_schema/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#open-api-security-scheme-2" id="id23"><code class="docutils literal notranslate"><span class="pre">open_api_security_scheme/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-produces-2" id="id24"><code class="docutils literal notranslate"><span class="pre">route_produces/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#negotiated-response-media-type-3" id="id25"><code class="docutils literal notranslate"><span class="pre">negotiated_response_media_type/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#path-template-parameters-2" id="id26"><code class="docutils literal notranslate"><span class="pre">path_template_parameters/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-not-found-response-2" id="id27"><code class="docutils literal notranslate"><span class="pre">route_not_found_response/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-bad-request-response-3" id="id28"><code class="docutils literal notranslate"><span class="pre">route_bad_request_response/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-method-not-allowed-response-3" id="id29"><code class="docutils literal notranslate"><span class="pre">route_method_not_allowed_response/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-automatic-options-response-3" id="id30"><code class="docutils literal notranslate"><span class="pre">route_automatic_options_response/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#route-not-acceptable-response-3" id="id31"><code class="docutils literal notranslate"><span class="pre">route_not_acceptable_response/3</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#private-predicates" id="id29">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id30">Operators</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id32">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id33">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -763,8 +766,29 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="validation-operations-2">
+<span id="http-router-0-validation-operations-2"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">validation_operations/2</span></code></a><a class="headerlink" href="#validation-operations-2" title="Link to this heading"></a></h3>
+<p>Derives the matching OpenAPI operation descriptors for validation from route metadata, examples, and defaults without calling route handlers. Fails when the importing object supplies its own <code class="docutils literal notranslate"><span class="pre">operations/1</span></code> implementation.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">validation_operations(OperationId,Operations)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">validation_operations(+atom,-list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="schema-2">
-<span id="http-router-0-schema-2"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">schema/2</span></code></a><a class="headerlink" href="#schema-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-schema-2"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">schema/2</span></code></a><a class="headerlink" href="#schema-2" title="Link to this heading"></a></h3>
 <p>Optional OpenAPI schema hook passthrough used when a router object also implements the <code class="docutils literal notranslate"><span class="pre">open_api_provider_protocol</span></code> protocol. Importing objects can define <code class="docutils literal notranslate"><span class="pre">open_api_schema/2</span></code> to expose reusable schemas referenced by derived route operations.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -785,7 +809,7 @@
 <hr class="docutils" />
 </section>
 <section id="security-scheme-2">
-<span id="http-router-0-security-scheme-2"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">security_scheme/2</span></code></a><a class="headerlink" href="#security-scheme-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-security-scheme-2"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">security_scheme/2</span></code></a><a class="headerlink" href="#security-scheme-2" title="Link to this heading"></a></h3>
 <p>Optional OpenAPI security scheme hook passthrough used when a router object also implements the <code class="docutils literal notranslate"><span class="pre">open_api_provider_protocol</span></code> protocol. Importing objects can define <code class="docutils literal notranslate"><span class="pre">open_api_security_scheme/2</span></code> to expose reusable security schemes referenced by derived route operations.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -809,7 +833,7 @@
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
 <section id="middleware-2">
-<span id="http-router-0-middleware-2"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">middleware/2</span></code></a><a class="headerlink" href="#middleware-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-middleware-2"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">middleware/2</span></code></a><a class="headerlink" href="#middleware-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that enumerates ordered middleware descriptors. <code class="docutils literal notranslate"><span class="pre">Id</span></code> is the middleware identifier and <code class="docutils literal notranslate"><span class="pre">Handler</span></code> is the name of a declared local predicate with arity 2, typically protected, that receives the current request and returns either <code class="docutils literal notranslate"><span class="pre">continue(Request)</span></code> or <code class="docutils literal notranslate"><span class="pre">respond(Response)</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -830,7 +854,7 @@
 <hr class="docutils" />
 </section>
 <section id="response-middleware-2">
-<span id="http-router-0-response-middleware-2"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">response_middleware/2</span></code></a><a class="headerlink" href="#response-middleware-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-response-middleware-2"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">response_middleware/2</span></code></a><a class="headerlink" href="#response-middleware-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that enumerates ordered response middleware descriptors. <code class="docutils literal notranslate"><span class="pre">Id</span></code> is the middleware identifier and <code class="docutils literal notranslate"><span class="pre">Handler</span></code> is the name of a declared local predicate with arity 3, typically protected, that receives the request used to produce the current response and returns the transformed response. Routed requests preserve their route metadata annotations and negotiated media type, when applicable.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -850,8 +874,29 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="close-replaced-response-2">
+<span id="http-router-0-close-replaced-response-2"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">close_replaced_response/2</span></code></a><a class="headerlink" href="#close-replaced-response-2" title="Link to this heading"></a></h3>
+<p>Releases a deferred body discarded by a replacement response. Use <code class="docutils literal notranslate"><span class="pre">none</span></code> if there is no replacement. Ignores cleanup errors to preserve the replacement or original error.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">close_replaced_response(Original,Replacement)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">close_replaced_response(+term,+term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="route-4">
-<span id="http-router-0-route-4"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route/4</span></code></a><a class="headerlink" href="#route-4" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-4"></span><span id="index-12"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route/4</span></code></a><a class="headerlink" href="#route-4" title="Link to this heading"></a></h3>
 <p>Hook predicate that enumerates route descriptors. <code class="docutils literal notranslate"><span class="pre">Id</span></code> is the route identifier, <code class="docutils literal notranslate"><span class="pre">Method</span></code> is a lowercase HTTP method atom, <code class="docutils literal notranslate"><span class="pre">PathTemplate</span></code> is a path-template atom using literal segments, anonymous <code class="docutils literal notranslate"><span class="pre">*</span></code> wildcard segments, and optional plain or typed placeholders such as <code class="docutils literal notranslate"><span class="pre">{id}</span></code>, <code class="docutils literal notranslate"><span class="pre">{id:integer}</span></code>, and <code class="docutils literal notranslate"><span class="pre">{score:number}</span></code>, and <code class="docutils literal notranslate"><span class="pre">Handler</span></code> is the name of a declared local predicate with arity 2, typically protected, that receives the annotated request and returns the response.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -872,7 +917,7 @@
 <hr class="docutils" />
 </section>
 <section id="route-metadata-2">
-<span id="http-router-0-route-metadata-2"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_metadata/2</span></code></a><a class="headerlink" href="#route-metadata-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-metadata-2"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_metadata/2</span></code></a><a class="headerlink" href="#route-metadata-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that declares additional metadata properties for a route. When defined, <code class="docutils literal notranslate"><span class="pre">Metadata</span></code> must be a list of compound terms. The router removes any existing request properties with the same functors, prepends the metadata to the matched request, and then adds the standard <code class="docutils literal notranslate"><span class="pre">route/1</span></code> and <code class="docutils literal notranslate"><span class="pre">path_params/1</span></code> annotations.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -893,7 +938,7 @@
 <hr class="docutils" />
 </section>
 <section id="authorize-routed-request-2">
-<span id="http-router-0-authorize-routed-request-2"></span><span id="index-12"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authorize_routed_request/2</span></code></a><a class="headerlink" href="#authorize-routed-request-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-authorize-routed-request-2"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authorize_routed_request/2</span></code></a><a class="headerlink" href="#authorize-routed-request-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that validates or decorates a routed request after route matching and metadata annotation but before route handler dispatch. It must return either <code class="docutils literal notranslate"><span class="pre">continue(Request)</span></code> or <code class="docutils literal notranslate"><span class="pre">respond(Response)</span></code>. The default implementation continues with the routed request unchanged.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -923,7 +968,7 @@
 <hr class="docutils" />
 </section>
 <section id="route-open-api-request-body-example-2">
-<span id="http-router-0-route-open-api-request-body-example-2"></span><span id="index-13"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_open_api_request_body_example/2</span></code></a><a class="headerlink" href="#route-open-api-request-body-example-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-open-api-request-body-example-2"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_open_api_request_body_example/2</span></code></a><a class="headerlink" href="#route-open-api-request-body-example-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that enumerates example request bodies for OpenAPI inference. Each <code class="docutils literal notranslate"><span class="pre">Body</span></code> must be either <code class="docutils literal notranslate"><span class="pre">empty</span></code> or a normalized <code class="docutils literal notranslate"><span class="pre">content(MediaType,</span> <span class="pre">Payload)</span></code> term. These examples are only consulted when explicit <code class="docutils literal notranslate"><span class="pre">request_body/1</span></code> route metadata is absent.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -944,8 +989,8 @@
 <hr class="docutils" />
 </section>
 <section id="route-open-api-response-example-2">
-<span id="http-router-0-route-open-api-response-example-2"></span><span id="index-14"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_open_api_response_example/2</span></code></a><a class="headerlink" href="#route-open-api-response-example-2" title="Link to this heading"></a></h3>
-<p>Optional hook predicate that enumerates example normalized HTTP responses for OpenAPI inference. These examples are only consulted when explicit <code class="docutils literal notranslate"><span class="pre">responses/1</span></code> route metadata is absent.</p>
+<span id="http-router-0-route-open-api-response-example-2"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_open_api_response_example/2</span></code></a><a class="headerlink" href="#route-open-api-response-example-2" title="Link to this heading"></a></h3>
+<p>Optional hook predicate that enumerates example normalized HTTP responses for OpenAPI inference. These examples are only consulted when explicit <code class="docutils literal notranslate"><span class="pre">responses/1</span></code> route metadata is absent. Deferred bodies supplied as examples are closed when read.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -965,7 +1010,7 @@
 <hr class="docutils" />
 </section>
 <section id="open-api-info-1">
-<span id="http-router-0-open-api-info-1"></span><span id="index-15"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_info/1</span></code></a><a class="headerlink" href="#open-api-info-1" title="Link to this heading"></a></h3>
+<span id="http-router-0-open-api-info-1"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_info/1</span></code></a><a class="headerlink" href="#open-api-info-1" title="Link to this heading"></a></h3>
 <p>Hook predicate that importing router objects can override to customize the default top-level OpenAPI info descriptor.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -986,7 +1031,7 @@
 <hr class="docutils" />
 </section>
 <section id="open-api-servers-1">
-<span id="http-router-0-open-api-servers-1"></span><span id="index-16"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_servers/1</span></code></a><a class="headerlink" href="#open-api-servers-1" title="Link to this heading"></a></h3>
+<span id="http-router-0-open-api-servers-1"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_servers/1</span></code></a><a class="headerlink" href="#open-api-servers-1" title="Link to this heading"></a></h3>
 <p>Hook predicate that importing router objects can override to customize the default OpenAPI server descriptors.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1007,7 +1052,7 @@
 <hr class="docutils" />
 </section>
 <section id="open-api-security-1">
-<span id="http-router-0-open-api-security-1"></span><span id="index-17"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_security/1</span></code></a><a class="headerlink" href="#open-api-security-1" title="Link to this heading"></a></h3>
+<span id="http-router-0-open-api-security-1"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_security/1</span></code></a><a class="headerlink" href="#open-api-security-1" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that importing router objects can define to expose top-level OpenAPI security requirements.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1028,7 +1073,7 @@
 <hr class="docutils" />
 </section>
 <section id="open-api-schema-2">
-<span id="http-router-0-open-api-schema-2"></span><span id="index-18"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_schema/2</span></code></a><a class="headerlink" href="#open-api-schema-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-open-api-schema-2"></span><span id="index-20"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_schema/2</span></code></a><a class="headerlink" href="#open-api-schema-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that importing router objects can define to expose reusable OpenAPI schemas.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1049,7 +1094,7 @@
 <hr class="docutils" />
 </section>
 <section id="open-api-security-scheme-2">
-<span id="http-router-0-open-api-security-scheme-2"></span><span id="index-19"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_security_scheme/2</span></code></a><a class="headerlink" href="#open-api-security-scheme-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-open-api-security-scheme-2"></span><span id="index-21"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">open_api_security_scheme/2</span></code></a><a class="headerlink" href="#open-api-security-scheme-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that importing router objects can define to expose reusable OpenAPI security schemes.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1070,7 +1115,7 @@
 <hr class="docutils" />
 </section>
 <section id="route-produces-2">
-<span id="http-router-0-route-produces-2"></span><span id="index-20"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_produces/2</span></code></a><a class="headerlink" href="#route-produces-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-produces-2"></span><span id="index-22"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_produces/2</span></code></a><a class="headerlink" href="#route-produces-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that declares the response media types produced by a route. When defined, <code class="docutils literal notranslate"><span class="pre">MediaTypes</span></code> must be a non-empty list of media type atoms. The router negotiates the request <code class="docutils literal notranslate"><span class="pre">Accept</span></code> header against this list, annotates successful matches with <code class="docutils literal notranslate"><span class="pre">response_media_type(MediaType)</span></code>, and returns <code class="docutils literal notranslate"><span class="pre">406</span> <span class="pre">Not</span> <span class="pre">Acceptable</span></code> when no produced type matches.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1090,8 +1135,29 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="negotiated-response-media-type-3">
+<span id="http-router-0-negotiated-response-media-type-3"></span><span id="index-23"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">negotiated_response_media_type/3</span></code></a><a class="headerlink" href="#negotiated-response-media-type-3" title="Link to this heading"></a></h3>
+<p>Selects the best response media type from the given list using the request Accept header. A singleton list tests whether the request accepts that media type.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">negotiated_response_media_type(Request,MediaTypes,MediaType)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">negotiated_response_media_type(+compound,+list(atom),-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="path-template-parameters-2">
-<span id="http-router-0-path-template-parameters-2"></span><span id="index-21"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">path_template_parameters/2</span></code></a><a class="headerlink" href="#path-template-parameters-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-path-template-parameters-2"></span><span id="index-24"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">path_template_parameters/2</span></code></a><a class="headerlink" href="#path-template-parameters-2" title="Link to this heading"></a></h3>
 <p>Returns the normalized placeholder descriptors declared in a path template as <code class="docutils literal notranslate"><span class="pre">parameter(Name,</span> <span class="pre">Type)</span></code> terms.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1125,7 +1191,7 @@
 <hr class="docutils" />
 </section>
 <section id="route-not-found-response-2">
-<span id="http-router-0-route-not-found-response-2"></span><span id="index-22"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_not_found_response/2</span></code></a><a class="headerlink" href="#route-not-found-response-2" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-not-found-response-2"></span><span id="index-25"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_not_found_response/2</span></code></a><a class="headerlink" href="#route-not-found-response-2" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes <code class="docutils literal notranslate"><span class="pre">404</span> <span class="pre">Not</span> <span class="pre">Found</span></code> responses. When defined by the importing object, it is called with the unmatched request and must return the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1146,7 +1212,7 @@
 <hr class="docutils" />
 </section>
 <section id="route-bad-request-response-3">
-<span id="http-router-0-route-bad-request-response-3"></span><span id="index-23"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_bad_request_response/3</span></code></a><a class="headerlink" href="#route-bad-request-response-3" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-bad-request-response-3"></span><span id="index-26"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_bad_request_response/3</span></code></a><a class="headerlink" href="#route-bad-request-response-3" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes <code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code> responses generated from dedicated parameter-validation exceptions raised by route handlers. When defined by the importing object, it is called with the routed request, the structured parameter error list, and must return the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1167,7 +1233,7 @@
 <hr class="docutils" />
 </section>
 <section id="route-method-not-allowed-response-3">
-<span id="http-router-0-route-method-not-allowed-response-3"></span><span id="index-24"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_method_not_allowed_response/3</span></code></a><a class="headerlink" href="#route-method-not-allowed-response-3" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-method-not-allowed-response-3"></span><span id="index-27"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_method_not_allowed_response/3</span></code></a><a class="headerlink" href="#route-method-not-allowed-response-3" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes <code class="docutils literal notranslate"><span class="pre">405</span> <span class="pre">Method</span> <span class="pre">Not</span> <span class="pre">Allowed</span></code> responses. When defined by the importing object, it is called with the request, the effective allowed methods list as lowercase atoms, and must return the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1188,7 +1254,7 @@
 <hr class="docutils" />
 </section>
 <section id="route-automatic-options-response-3">
-<span id="http-router-0-route-automatic-options-response-3"></span><span id="index-25"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_automatic_options_response/3</span></code></a><a class="headerlink" href="#route-automatic-options-response-3" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-automatic-options-response-3"></span><span id="index-28"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_automatic_options_response/3</span></code></a><a class="headerlink" href="#route-automatic-options-response-3" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes automatic <code class="docutils literal notranslate"><span class="pre">OPTIONS</span></code> responses when no explicit <code class="docutils literal notranslate"><span class="pre">options</span></code> route matches. When defined by the importing object, it is called with the annotated synthetic request, the effective allowed methods list as lowercase atoms, and must return the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -1209,7 +1275,7 @@
 <hr class="docutils" />
 </section>
 <section id="route-not-acceptable-response-3">
-<span id="http-router-0-route-not-acceptable-response-3"></span><span id="index-26"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_not_acceptable_response/3</span></code></a><a class="headerlink" href="#route-not-acceptable-response-3" title="Link to this heading"></a></h3>
+<span id="http-router-0-route-not-acceptable-response-3"></span><span id="index-29"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">route_not_acceptable_response/3</span></code></a><a class="headerlink" href="#route-not-acceptable-response-3" title="Link to this heading"></a></h3>
 <p>Optional hook predicate that customizes <code class="docutils literal notranslate"><span class="pre">406</span> <span class="pre">Not</span> <span class="pre">Acceptable</span></code> responses. When defined by the importing object, it is called with the request, the normalized produced media types for the matched route, and must return the response to send.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>

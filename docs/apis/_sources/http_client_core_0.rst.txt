@@ -14,8 +14,8 @@ Stream-based HTTP client predicates using atoms for decoded body text.
 |    ``logtalk_load(http_client_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:2:1
-| **Date:** 2026-12-17
+| **Version:** 1:3:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -28,7 +28,7 @@ Stream-based HTTP client predicates using atoms for decoded body text.
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`http_client_core/1::exchange/4`  :ref:`http_client_core/1::exchange_sequence/4`  :ref:`http_client_core/1::read_response/2`  :ref:`http_client_core/1::read_response_head/2`  :ref:`http_client_core/1::write_request/2`  
+|     :ref:`http_client_core/1::exchange/4`  :ref:`http_client_core/1::exchange_sequence/4`  :ref:`http_client_core/1::read_body_byte/4`  :ref:`http_client_core/1::read_body_line/6`  :ref:`http_client_core/1::read_response/2`  :ref:`http_client_core/1::read_response_entity/3`  :ref:`http_client_core/1::read_response_head/2`  :ref:`http_client_core/1::response_body_cursor/2`  :ref:`http_client_core/1::write_request/2`  
 
 .. contents::
    :local:

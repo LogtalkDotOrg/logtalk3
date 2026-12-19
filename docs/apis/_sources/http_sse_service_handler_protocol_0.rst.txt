@@ -14,8 +14,8 @@ Protocol implemented by callback-driven http_sse client and server session handl
 |    ``logtalk_load(http_sse(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-08-08
+| **Version:** 1:1:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static``
@@ -63,7 +63,7 @@ Called by ``open_session/4-5`` for each event dispatched on a client session, in
 ``next/4``
 ^^^^^^^^^^
 
-Called by ``serve_once/5-6`` to obtain the next batch of outbound SSE records to write on a server session. The first call is made with ``State0`` bound to ``[]``. ``Messages`` must be a list of terms valid for ``send/2``. ``Continue`` must be unified with ``continue`` to have ``Messages`` written and ``next/4`` called again with the updated state, or with ``stop`` to have ``Messages`` written and the session and connection closed.
+Returns the next batch of outbound SSE records for ``serve_once/5-6`` or a body built using ``response_body/3``. The initial state is ``[]`` for ``serve_once/5-6``. ``Messages`` must be a list of terms valid for ``send/2``. Set ``Continue`` to ``continue`` to write the records and request another batch with the updated state, or to ``stop`` to write the records and finish the response.
 
 | **Compilation flags:**
 |    ``static``
@@ -72,6 +72,25 @@ Called by ``serve_once/5-6`` to obtain the next batch of outbound SSE records to
 |    ``next(State0,State,Messages,Continue)``
 | **Mode and number of proofs:**
 |    ``next(+term,-term,-list,-atom)`` - ``one``
+
+
+------------
+
+.. index:: close_stream/1
+.. _http_sse_service_handler_protocol/0::close_stream/1:
+
+``close_stream/1``
+^^^^^^^^^^^^^^^^^^
+
+Optional cleanup callback for deferred bodies built using ``response_body/3``. Releases resources held by the latest handler state when the HTTP response finishes, aborts, or is discarded. May receive the initial state, including for HEAD.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``close_stream(State)``
+| **Mode and number of proofs:**
+|    ``close_stream(+term)`` - ``one_or_error``
 
 
 ------------

@@ -103,7 +103,9 @@ Current scope
 - Normalize and generate the core WebSocket opening-handshake headers needed by
   the next client and server transport slices
 - Dispatch to concrete body codecs for `application/octet-stream`,
-  `text/plain`, `application/n-triples`, `application/n-quads`,
+  `application/zip`, `audio/mpeg`, `audio/aac`, `audio/opus`, `audio/flac`,
+  `audio/pcm`, `audio/wav`, `text/*`, `application/sdp` (UTF-8 by default),
+  `application/n-triples`, `application/n-quads`,
   `application/trig`, `application/rdf+xml`, `application/json`, and
   `application/x-www-form-urlencoded`
 - Normalize semantic header values for `Content-Length`, `Content-Type`,

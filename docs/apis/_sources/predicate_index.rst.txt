@@ -4753,6 +4753,40 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``close_replaced_response/2``
+   -----------------------------
+
+   * :ref:`http_core(Representation) <http_core/1::close_replaced_response/2>`
+
+.. only:: latex
+
+   * ``close_replaced_response/2`` - :ref:`http_core(Representation) <http_core/1::close_replaced_response/2>`
+
+.. only:: not latex
+
+   ``close_response_stream/2``
+   ---------------------------
+
+   * :ref:`http_core(Representation) <http_core/1::close_response_stream/2>`
+
+.. only:: latex
+
+   * ``close_response_stream/2`` - :ref:`http_core(Representation) <http_core/1::close_response_stream/2>`
+
+.. only:: not latex
+
+   ``close_stream/1``
+   ------------------
+
+   * :ref:`http_response_stream_protocol <http_response_stream_protocol/0::close_stream/1>`
+   * :ref:`http_sse_service_handler_protocol <http_sse_service_handler_protocol/0::close_stream/1>`
+
+.. only:: latex
+
+   * ``close_stream/1`` - :ref:`http_response_stream_protocol <http_response_stream_protocol/0::close_stream/1>`, :ref:`http_sse_service_handler_protocol <http_sse_service_handler_protocol/0::close_stream/1>`
+
+.. only:: not latex
+
    ``cluster/3``
    -------------
 
@@ -7370,6 +7404,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``decode_packet/2`` - :ref:`mqtt <mqtt/0::decode_packet/2>`
+
+.. only:: not latex
+
+   ``decode_path_segment/2``
+   -------------------------
+
+   * :ref:`http_core(Representation) <http_core/1::decode_path_segment/2>`
+
+.. only:: latex
+
+   * ``decode_path_segment/2`` - :ref:`http_core(Representation) <http_core/1::decode_path_segment/2>`
 
 .. only:: not latex
 
@@ -14157,6 +14202,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``generate_chunk_size_line/2``
+   ------------------------------
+
+   * :ref:`http_core(Representation) <http_core/1::generate_chunk_size_line/2>`
+
+.. only:: latex
+
+   * ``generate_chunk_size_line/2`` - :ref:`http_core(Representation) <http_core/1::generate_chunk_size_line/2>`
+
+.. only:: not latex
+
    ``generate_cookie/2``
    ---------------------
 
@@ -14165,6 +14221,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``generate_cookie/2`` - :ref:`http_cookies(Representation) <http_cookies/1::generate_cookie/2>`
+
+.. only:: not latex
+
+   ``generate_event/2``
+   --------------------
+
+   * :ref:`http_sse(Representation) <http_sse/1::generate_event/2>`
+
+.. only:: latex
+
+   * ``generate_event/2`` - :ref:`http_sse(Representation) <http_sse/1::generate_event/2>`
 
 .. only:: not latex
 
@@ -23365,6 +23432,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``next_chunk/2``
+   ----------------
+
+   * :ref:`http_response_stream_protocol <http_response_stream_protocol/0::next_chunk/2>`
+
+.. only:: latex
+
+   * ``next_chunk/2`` - :ref:`http_response_stream_protocol <http_response_stream_protocol/0::next_chunk/2>`
+
+.. only:: not latex
+
    ``next_combination/3``
    ----------------------
 
@@ -24947,11 +25025,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``open/5``
    ----------
 
+   * :ref:`http_sse(Representation) <http_sse/1::open/5>`
    * :ref:`http_websocket_client_service(HTTPTransport,Representation) <http_websocket_client_service/2::open/5>`
 
 .. only:: latex
 
-   * ``open/5`` - :ref:`http_websocket_client_service(HTTPTransport,Representation) <http_websocket_client_service/2::open/5>`
+   * ``open/5`` - :ref:`http_sse(Representation) <http_sse/1::open/5>`, :ref:`http_websocket_client_service(HTTPTransport,Representation) <http_websocket_client_service/2::open/5>`
 
 .. only:: not latex
 
@@ -25075,6 +25154,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``open_sse/4`` - :ref:`http_client(Representation) <http_client/1::open_sse/4>`
+
+.. only:: not latex
+
+   ``open_sse/6``
+   --------------
+
+   * :ref:`http_client(Representation) <http_client/1::open_sse/6>`
+
+.. only:: latex
+
+   * ``open_sse/6`` - :ref:`http_client(Representation) <http_client/1::open_sse/6>`
 
 .. only:: not latex
 
@@ -26202,6 +26292,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``parse_error/1`` - :ref:`json_rpc <json_rpc/0::parse_error/1>`
+
+.. only:: not latex
+
+   ``parse_event/2``
+   -----------------
+
+   * :ref:`http_sse(Representation) <http_sse/1::parse_event/2>`
+
+.. only:: latex
+
+   * ``parse_event/2`` - :ref:`http_sse(Representation) <http_sse/1::parse_event/2>`
 
 .. only:: not latex
 
@@ -30037,6 +30138,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``read_body_byte/4``
+   --------------------
+
+   * :ref:`http_client_core(Representation) <http_client_core/1::read_body_byte/4>`
+
+.. only:: latex
+
+   * ``read_body_byte/4`` - :ref:`http_client_core(Representation) <http_client_core/1::read_body_byte/4>`
+
+.. only:: not latex
+
+   ``read_body_line/6``
+   --------------------
+
+   * :ref:`http_client_core(Representation) <http_client_core/1::read_body_line/6>`
+
+.. only:: latex
+
+   * ``read_body_line/6`` - :ref:`http_client_core(Representation) <http_client_core/1::read_body_line/6>`
+
+.. only:: not latex
+
    ``read_file/2``
    ---------------
 
@@ -30249,6 +30372,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``read_response/2`` - :ref:`http_client_core(Representation) <http_client_core/1::read_response/2>`
+
+.. only:: not latex
+
+   ``read_response_entity/3``
+   --------------------------
+
+   * :ref:`http_client_core(Representation) <http_client_core/1::read_response_entity/3>`
+
+.. only:: latex
+
+   * ``read_response_entity/3`` - :ref:`http_client_core(Representation) <http_client_core/1::read_response_entity/3>`
 
 .. only:: not latex
 
@@ -32066,6 +32200,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``response_body/3``
+   -------------------
+
+   * :ref:`http_sse(Representation) <http_sse/1::response_body/3>`
+
+.. only:: latex
+
+   * ``response_body/3`` - :ref:`http_sse(Representation) <http_sse/1::response_body/3>`
+
+.. only:: not latex
+
    ``response_body_bytes/4``
    -------------------------
 
@@ -32074,6 +32219,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``response_body_bytes/4`` - :ref:`http_core(Representation) <http_core/1::response_body_bytes/4>`
+
+.. only:: not latex
+
+   ``response_body_cursor/2``
+   --------------------------
+
+   * :ref:`http_client_core(Representation) <http_client_core/1::response_body_cursor/2>`
+
+.. only:: latex
+
+   * ``response_body_cursor/2`` - :ref:`http_client_core(Representation) <http_client_core/1::response_body_cursor/2>`
 
 .. only:: not latex
 
@@ -40445,6 +40601,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``validate_temporal_pairwise_dataset/2`` - :ref:`ranking_dataset_common <ranking_dataset_common/0::validate_temporal_pairwise_dataset/2>`
+
+.. only:: not latex
+
+   ``validation_operations/2``
+   ---------------------------
+
+   * :ref:`http_router <http_router/0::validation_operations/2>`
+
+.. only:: latex
+
+   * ``validation_operations/2`` - :ref:`http_router <http_router/0::validation_operations/2>`
 
 .. only:: not latex
 

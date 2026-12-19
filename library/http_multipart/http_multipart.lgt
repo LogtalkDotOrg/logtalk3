@@ -23,9 +23,9 @@
 	imports(http_text_helpers)).
 
 	:- info([
-		version is 2:0:0,
+		version is 2:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-19,
 		comment is 'Multipart helper predicates built on top of the normalized body and part terms provided by the http library.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -214,7 +214,7 @@
 	:- public(form_data_body/2).
 	:- mode(form_data_body(+list(compound), -compound), one_or_error).
 	:- info(form_data_body/2, [
-		comment is 'Constructs a multipart/form-data body from an ordered list of ``field(Name, Value, Parameters)`` and ``file(Name, Filename, MediaType, Payload, Parameters)`` descriptors.',
+		comment is 'Constructs a multipart/form-data body from an ordered list of ``field(Name, Value, Parameters)`` and ``file(Name, Filename, MediaType, Payload, Parameters)`` descriptors. Use ``file(Path)`` as the payload for an entire local file or ``file(Path, Offset, Length)`` for a file range.',
 		argnames is ['Items', 'Body'],
 		exceptions is [
 			'``Items`` is not a valid list of form-data field or file descriptors' - domain_error(http_multipart_form_data_items, 'Items')
@@ -223,6 +223,10 @@
 
 	:- uses(list, [
 		append/3, member/2, memberchk/2
+	]).
+
+	:- uses(os, [
+		file_size/2
 	]).
 
 	:- uses(type, [
@@ -303,11 +307,17 @@
 		form_data_disposition_header_value(Name, no, NormalizedParameters, HeaderValue),
 		part([content_disposition-HeaderValue], content('text/plain', text(Value)), [], Part).
 
-	file_part(Name, Filename, MediaType, Payload, Parameters, Part) :-
+	file_part(Name, Filename, MediaType, Payload0, Parameters, Part) :-
 		validate_form_data_name(Name),
 		validate_form_data_filename(Filename),
 		validate_form_data_parameters(Parameters, NormalizedParameters),
 		form_data_disposition_header_value(Name, yes(Filename), NormalizedParameters, HeaderValue),
+		(	nonvar(Payload0),
+			Payload0 = file(Path) ->
+			file_size(Path, Length),
+			Payload = file(Path, 0, Length)
+		;	Payload = Payload0
+		),
 		part([content_disposition-HeaderValue], content(MediaType, Payload), [], Part).
 
 	form_data_body(Items, Body) :-
@@ -433,9 +443,9 @@
 
 	file_body_payload(content(MediaType, Payload), _Headers, _Properties, MediaType, Payload).
 	file_body_payload(empty, Headers, Properties, MediaType, binary([])) :-
-		(	memberchk(content_type-Value, Headers) ->
+		(	member(content_type-Value, Headers) ->
 			part_content_type(Value, MediaType)
-		;	memberchk(content_type(DeclaredMediaType, _), Properties) ->
+		;	member(content_type(DeclaredMediaType, _), Properties) ->
 			MediaType = DeclaredMediaType
 		;	MediaType = 'application/octet-stream'
 		).

@@ -23,9 +23,9 @@
 	imports(http_message_helpers)).
 
 	:- info([
-		version is 1:2:2,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-19,
 		comment is 'Portable stream-based HTTP server orchestration predicates.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -42,7 +42,7 @@
 	:- public(write_response/2).
 	:- mode(write_response(+stream, +compound), one_or_error).
 	:- info(write_response/2, [
-		comment is 'Writes exactly one normalized HTTP response term to a binary stream.',
+		comment is 'Writes exactly one normalized HTTP response term to a binary stream. File-backed responses are copied from disk incrementally. For a deferred body, writes and flushes the headers and each produced chunk before asking for the next chunk. The caller closes the output stream after a close-delimited response.',
 		argnames is ['Output', 'Response'],
 		exceptions is [
 			'``Output`` is invalid for the delegated HTTP response generator' - domain_error(http_sink, stream('Output')),
@@ -138,7 +138,7 @@
 	]).
 
 	:- uses(list, [
-		append/2, append/3, member/2, memberchk/2, reverse/2, valid/1 as proper_list/1
+		append/2, append/3, length/2, member/2, memberchk/2, reverse/2, valid/1 as proper_list/1
 	]).
 
 	:- uses(http_websocket_handshake, [
@@ -174,6 +174,15 @@
 		).
 
 	write_response(Output, Response) :-
+		http_core::body(Response, content(_, stream(Producer, State))),
+		!,
+		response_stream_step(write_response_head(Output, Response), Producer, State),
+		(	response_uses_chunked_wire_body(Response) ->
+			Framing = chunked
+		;	Framing = close_delimited
+		),
+		write_response_stream(Output, Response, Framing, Producer, State).
+	write_response(Output, Response) :-
 		file_backed_response(Response, File, Offset, Length),
 		\+ response_uses_chunked_wire_body(Response),
 		!,
@@ -181,17 +190,22 @@
 		write_file_bytes(Output, File, Offset, Length),
 		flush_output(Output).
 	write_response(Output, Response) :-
-		http_core(_Representation_)::generate_response(bytes(Bytes), Response),
-		write_bytes(Bytes, Output),
+		http_core(_Representation_)::generate_response(stream(Output), Response),
 		flush_output(Output).
 
 	dispatch(Handler, Request, Response) :-
 		validate_handler(Handler),
 		http_core::version(Request, Version),
-		(	catch(Handler::handle(Request, Candidate), _, fail),
-			http_core::is_response(Candidate) ->
-			Response = Candidate
+		(	catch(Handler::handle(Request, Candidate), _, fail) ->
+			validate_handler_response(Version, Candidate, Response)
 		;	internal_server_error_response(Version, Response)
+		).
+
+	validate_handler_response(Version, Candidate, Response) :-
+		(	http_core::is_response(Candidate) ->
+			Response = Candidate
+		;	http_core::close_replaced_response(Candidate, none),
+			internal_server_error_response(Version, Response)
 		).
 
 	serve(Input, Output, Handler) :-
@@ -373,10 +387,7 @@
 		http_core::version(Request, Version),
 		catch(
 			(	Handler::handle(Request, Candidate),
-				(	http_core::is_response(Candidate) ->
-					Response = Candidate
-				;	internal_server_error_response(Version, Response)
-				)
+				validate_handler_response(Version, Candidate, Response)
 			),
 			Error,
 			(	websocket_handler_error_response(Error, Request, Response) ->
@@ -466,10 +477,7 @@
 		http_core::version(Request, Version),
 		catch(
 			(	Handler::handle(Request, Candidate),
-				(	http_core::is_response(Candidate) ->
-					Response = Candidate
-				;	internal_server_error_response(Version, Response)
-				)
+				validate_handler_response(Version, Candidate, Response)
 			),
 			Error,
 			(	sse_handler_error_response(Error, Response) ->
@@ -559,17 +567,20 @@
 	write_response_for_request(Output, Request, Response) :-
 		head_request(Request),
 		!,
-		head_response_bytes(Response, Bytes),
-		write_bytes(Bytes, Output),
-		flush_output(Output).
+		(	http_core::body(Response, content(_, stream(Producer, State))) ->
+			response_stream_step(write_response_head(Output, Response), Producer, State),
+			http_core::close_response_stream(Producer, State)
+		;	write_response_head(Output, Response)
+		).
 	write_response_for_request(Output, _Request, Response) :-
 		write_response(Output, Response).
 
 	head_request(Request) :-
 		http_core::method(Request, head).
 
-	head_response_bytes(Response, HeaderBytes) :-
-		http_core::generate_response_headers(bytes(HeaderBytes), Response).
+	write_response_head(Output, Response) :-
+		http_core::generate_response_headers(stream(Output), Response),
+		flush_output(Output).
 
 	try_read_request(Input, Result) :-
 		catch(
@@ -592,6 +603,10 @@
 
 	connection_action(_Request, Response, close) :-
 		^^message_has_connection_token(Response, close),
+		!.
+	connection_action(_Request, Response, close) :-
+		http_core::body(Response, content(_, stream(_, _))),
+		\+ response_uses_chunked_wire_body(Response),
 		!.
 	connection_action(Request, _Response, keep_alive) :-
 		request_keep_alive(Request),
@@ -792,7 +807,64 @@
 		http_core::property(Response, transfer_encoding([chunked])),
 		!.
 	response_uses_chunked_wire_body(Response) :-
-		http_core::header(Response, transfer_encoding, [chunked]).
+		% HTTP validation accepts only chunked coding, in either text or token-list form.
+		http_core::header(Response, transfer_encoding, _).
+
+	write_response_stream(Output, Response, Framing, Producer, State) :-
+		response_stream_step(Producer::next_chunk(State, Result), Producer, State),
+		(	Result == end_of_file ->
+			response_stream_step(finish_response_stream(Output, Response, Framing), Producer, State),
+			http_core::close_response_stream(Producer, State)
+		;	nonvar(Result), Result = chunk(Bytes, NextState) ->
+			response_stream_step(write_response_chunk(Output, Framing, Bytes), Producer, NextState),
+			write_response_stream(Output, Response, Framing, Producer, NextState)
+		;	response_stream_step(domain_error(http_response_stream_chunk, Result), Producer, State)
+		).
+
+	:- meta_predicate(response_stream_step(0, *, *)).
+
+	response_stream_step(Goal, Producer, State) :-
+		catch(
+			(	call(Goal) ->
+				true
+			;	domain_error(http_response_stream_chunk, Producer)
+			),
+			Error,
+			(	catch(http_core::close_response_stream(Producer, State), _, true),
+				throw(Error)
+			)
+		).
+
+	write_response_chunk(_Output, _Framing, Bytes) :-
+		Bytes == [],
+		!.
+	write_response_chunk(Output, Framing, Bytes) :-
+		(	nonvar(Bytes), proper_list(Bytes) ->
+			write_framed_response_chunk(Output, Framing, Bytes),
+			flush_output(Output)
+		;	domain_error(http_response_stream_chunk, Bytes)
+		).
+
+	write_framed_response_chunk(Output, chunked, Bytes) :-
+		!,
+		length(Bytes, Length),
+		http_core::generate_chunk_size_line(Length, Line),
+		write_bytes(Line, Output),
+		write_bytes(Bytes, Output),
+		write_bytes([0'\r, 0'\n], Output).
+	write_framed_response_chunk(Output, close_delimited, Bytes) :-
+		write_bytes(Bytes, Output).
+
+	finish_response_stream(Output, Response, chunked) :-
+		!,
+		(	http_core::property(Response, trailers(Trailers)) ->
+			http_core::generate_headers(codes(TrailerBytes), Trailers)
+		;	TrailerBytes = []
+		),
+		write_bytes([0'0, 0'\r, 0'\n| TrailerBytes], Output),
+		write_bytes([0'\r, 0'\n], Output),
+		flush_output(Output).
+	finish_response_stream(_Output, _Response, close_delimited).
 
 	write_file_bytes(Output, File, Offset, Length) :-
 		open(File, read, Input, [type(binary)]),

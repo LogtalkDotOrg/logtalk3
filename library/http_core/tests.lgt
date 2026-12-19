@@ -23,18 +23,10 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:7:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-19,
 		comment is 'Unit tests for the "http_core" library.'
-	]).
-
-	:- uses(list, [
-		append/3, member/2, memberchk/2
-	]).
-
-	:- uses(user, [
-		atomic_list_concat/2, atomic_list_concat/3
 	]).
 
 	:- uses(http_core, [
@@ -43,6 +35,18 @@
 		generate_request_line/2, parse_status_line/2, generate_status_line/2, parse_headers/2,
 		generate_headers/2, parse_body/4, generate_body/3, encode_body/4, decode_body/4,
 		method/2, target/2, version/2, status/2, headers/2, header/3, body/2, property/2
+	]).
+
+	:- uses(list, [
+		append/3, length/2, member/2, memberchk/2
+	]).
+
+	:- uses(lgtunit, [
+		assertion/1
+	]).
+
+	:- uses(user, [
+		atomic_list_concat/2
 	]).
 
 	cover(http_core).
@@ -55,7 +59,43 @@
 	cover(http_form_body_codec).
 
 	cleanup :-
-		^^clean_file('test_http_response_body.tmp').
+		^^clean_file('test_http_response_body.tmp'),
+		^^clean_file('test_http_streamed_request.tmp').
+
+	test(http_core_zip_response_round_trip, deterministic) :-
+		Body = content('application/zip', binary([80, 75, 0, 255])),
+		response(http(1, 1), status(200, 'OK'), [], Body, [], Response),
+		generate_response(bytes(Wire), Response),
+		parse_response(bytes(Wire), Parsed),
+		body(Parsed, ParsedBody),
+		assertion(ParsedBody == Body).
+
+	test(http_core_sdp_request_round_trip, deterministic) :-
+		Body = content('application/sdp', text('v=0\r\ns=call\r\n')),
+		request(post, origin('/realtime/calls'), http(1, 1), [], Body, [], Request),
+		generate_request(bytes(Wire), Request),
+		parse_request(bytes(Wire), Parsed),
+		body(Parsed, ParsedBody),
+		assertion(ParsedBody == Body).
+
+	test(http_core_deferred_response_headers, deterministic(Wire == 'HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ntransfer-encoding: chunked\r\n\r\n')) :-
+		Body = content('text/plain', stream(http_core_test_stream_producer, start)),
+		response(http(1, 1), status(200, 'OK'), [], Body, [transfer_encoding([chunked])], Response),
+		is_response(Response),
+		generate_response_headers(atom(Wire), Response).
+
+	test(http_core_deferred_response_rejects_buffered_generation, error(domain_error(http_buffered_response_body, content('text/plain', stream(http_core_test_stream_producer, start))))) :-
+		Body = content('text/plain', stream(http_core_test_stream_producer, start)),
+		response(http(1, 1), status(200, 'OK'), [], Body, [transfer_encoding([chunked])], Response),
+		generate_response(bytes(_), Response).
+
+	test(http_core_deferred_response_rejects_content_length, error(domain_error(http_header_semantics, content_length(7)))) :-
+		Body = content('text/plain', stream(http_core_test_stream_producer, start)),
+		response(http(1, 0), status(200, 'OK'), [content_length-7], Body, [], _).
+
+	test(http_core_deferred_response_requires_chunked_http_1_1, error(domain_error(http_response_stream_framing, http(1, 1)))) :-
+		Body = content('text/plain', stream(http_core_test_stream_producer, start)),
+		response(http(1, 1), status(200, 'OK'), [], Body, [], _).
 
 	test(http_docroot_paths_validate_relative_path_1_01, deterministic) :-
 		http_docroot_paths_test_helper::check_relative_path('/assets/app.js').
@@ -848,6 +888,42 @@
 
 	test(http_request_7_10, error(domain_error(http_property, websocket_protocol([chat, chat])))) :-
 		request(get, origin('/socket'), http(1, 1), [], empty, [websocket_protocol([chat, chat])], _).
+
+	test(http_generate_file_backed_multipart_request, deterministic) :-
+		write_file_atom('test_http_response_body.tmp', 'abcde'),
+		^^file_path('test_http_response_body.tmp', Source),
+		^^file_path('test_http_streamed_request.tmp', Destination),
+		Body = content('multipart/form-data', multipart([
+			part([], content('text/plain', text(purpose)), []),
+			part([], content('application/octet-stream', file(Source, 1, 3)), [])
+		])),
+		Properties = [content_type('multipart/form-data', [boundary-test])],
+		generate_body(bytes(Entity), Body, [boundary(test)]),
+		length(Entity, Length),
+		forall(
+			member(Headers, [[content_length-Length], [transfer_encoding-[chunked]]]),
+			(	Request = request(post, origin('/upload'), http(1, 1), Headers, Body, Properties),
+				generate_request(bytes(Expected), Request),
+				open(Destination, write, Output, [type(binary)]),
+				generate_request(stream(Output), Request),
+				close(Output),
+				reader::file_to_bytes(Destination, Actual),
+				assertion(Actual == Expected)
+			)
+		).
+
+	test(http_generate_file_backed_request_checks_range_before_writing, deterministic) :-
+		write_file_atom('test_http_response_body.tmp', 'abcde'),
+		^^file_path('test_http_response_body.tmp', Source),
+		^^file_path('test_http_streamed_request.tmp', Destination),
+		File = file(Source, 1, 5),
+		Request = request(post, origin('/upload'), http(1, 1), [], content('application/octet-stream', File), []),
+		open(Destination, write, Output, [type(binary)]),
+		catch(generate_request(stream(Output), Request), error(domain_error(http_body_file_range, File), _), Rejected = true),
+		close(Output),
+		os::file_size(Destination, Size),
+		assertion(Rejected == true),
+		assertion(Size == 0).
 
 	% auxiliary predicates
 

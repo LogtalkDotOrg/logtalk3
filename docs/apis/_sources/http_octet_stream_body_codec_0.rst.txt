@@ -8,14 +8,14 @@
 ``http_octet_stream_body_codec``
 ================================
 
-Concrete HTTP body codec for octet-stream payloads.
+Concrete HTTP body codec for binary payloads.
 
 | **Availability:** 
 |    ``logtalk_load(http_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:0:0
-| **Date:** 2026-12-15
+| **Version:** 2:1:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``

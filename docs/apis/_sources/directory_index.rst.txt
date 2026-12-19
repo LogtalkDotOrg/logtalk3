@@ -2544,6 +2544,7 @@ To load an entity, always load the library that includes it using the goal ``log
       http_origin_site_helpers <http_origin_site_helpers_0>
       http_request_protocol <http_request_protocol_0>
       http_response_protocol <http_response_protocol_0>
+      http_response_stream_protocol <http_response_stream_protocol_0>
       http_text_body_codec <http_text_body_codec_0>
       http_text_helpers <http_text_helpers_0>
 
@@ -2563,6 +2564,7 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`http_origin_site_helpers <http_origin_site_helpers_0>`
    * :doc:`http_request_protocol <http_request_protocol_0>`
    * :doc:`http_response_protocol <http_response_protocol_0>`
+   * :doc:`http_response_stream_protocol <http_response_stream_protocol_0>`
    * :doc:`http_text_body_codec <http_text_body_codec_0>`
    * :doc:`http_text_helpers <http_text_helpers_0>`
 

@@ -21,6 +21,7 @@
 
 :- initialization((
 	logtalk_load(http_core(loader)),
+	logtalk_load(uuid(loader)),
 	logtalk_load(http_client_core, [debug(on), source_data(on)]),
 	logtalk_load(lgtunit(loader)),
 	logtalk_load(tests, [hook(lgtunit)]),

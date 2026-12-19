@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-19,
 		comment is 'Unit tests for the "http_server_core" library.'
 	]).
 
@@ -35,10 +35,17 @@
 	:- uses(list, [
 		append/3, reverse/2
 	]).
+	:- uses(lgtunit, [
+		assertion/1
+	]).
 
 	cover(http_server_core(_)).
 
 	cleanup :-
+		(	stream_property(Input, alias(http_server_core_stream_source)) ->
+			close(Input)
+		;	true
+		),
 		^^clean_file('test_http_server_core_request.tmp'),
 		^^clean_file('test_http_server_core_chunked.tmp'),
 		^^clean_file('test_http_server_core_chunked_ows.tmp'),
@@ -46,6 +53,8 @@
 		^^clean_file('test_http_server_core_file_body.tmp'),
 		^^clean_file('test_http_server_core_file_response.tmp'),
 		^^clean_file('test_http_server_core_response.tmp'),
+		^^clean_file('test_http_server_core_stream_input.tmp'),
+		^^clean_file('test_http_server_core_stream_output.tmp'),
 		^^clean_file('test_http_server_core_multipart_input.tmp'),
 		^^clean_file('test_http_server_core_multipart_output.tmp'),
 		^^clean_file('test_http_server_core_connection_input.tmp'),
@@ -138,6 +147,65 @@
 		property(Request, transfer_encoding([chunked])),
 		property(Request, trailers([etag-'abc'])).
 
+	test(http_server_core_deferred_response_chunked, deterministic) :-
+		Handler = streaming_http_server_core_handler(messages([[0'a], [0'b, 0'c]])),
+		Wire = 'GET /stream HTTP/1.1\r\nHost: local.example\r\n\r\nGET /stream HTTP/1.1\r\nHost: local.example\r\nConnection: close\r\n\r\n',
+		serve_deferred_response(Wire, Handler, Outcome, Written),
+		First = 'HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ntransfer-encoding: chunked\r\n\r\n1\r\na\r\n2\r\nbc\r\n0\r\netag: test\r\n\r\n',
+		Second = 'HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ntransfer-encoding: chunked\r\nconnection: close\r\n\r\n1\r\na\r\n2\r\nbc\r\n0\r\netag: test\r\n\r\n',
+		atom_concat(First, Second, Expected),
+		assertion(Outcome == ok),
+		assertion(Written == Expected).
+
+	test(http_server_core_deferred_response_chunked_atom, deterministic) :-
+		Body = content('text/plain', stream(streaming_http_server_core_handler(test), messages([[97, 98, 99]]))),
+		check_chunked_response(chunked, Body).
+
+	test(http_server_core_file_response_chunked_mixed_case, deterministic) :-
+		write_file_atom('test_http_server_core_file_body.tmp', abc),
+		^^file_path('test_http_server_core_file_body.tmp', File),
+		check_chunked_response(['Chunked'], content('text/plain', file(File, 0, 3))).
+
+	test(http_server_core_deferred_response_head, deterministic) :-
+		^^file_path('tests.lgt', Source),
+		open(Source, read, Input, [type(binary), alias(http_server_core_stream_source)]),
+		Handler = streaming_http_server_core_handler(opened(Input)),
+		Wire = 'HEAD /stream HTTP/1.1\r\nHost: local.example\r\n\r\n',
+		serve_deferred_response(Wire, Handler, Outcome, Written),
+		assertion(Outcome == ok),
+		assertion(\+ stream_property(_, alias(http_server_core_stream_source))),
+		assertion(Written == 'HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ntransfer-encoding: chunked\r\n\r\n').
+
+	test(http_server_core_deferred_response_http_1_0, deterministic) :-
+		Handler = streaming_http_server_core_handler(messages([[0'a], [0'b, 0'c]])),
+		Wire = 'GET /stream HTTP/1.0\r\nConnection: keep-alive\r\n\r\nGET /stream HTTP/1.0\r\n\r\n',
+		serve_deferred_response(Wire, Handler, Outcome, Written),
+		assertion(Outcome == ok),
+		assertion(Written == 'HTTP/1.0 200 OK\r\ncontent-type: text/plain\r\n\r\nabc').
+
+	test(http_server_core_deferred_response_aborted, deterministic) :-
+		Handler = streaming_http_server_core_handler(abort),
+		Wire = 'GET /stream HTTP/1.1\r\nHost: local.example\r\n\r\n',
+		serve_deferred_response(Wire, Handler, Outcome, Written),
+		assertion(Outcome == test_stream_aborted),
+		assertion(Written == 'HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ntransfer-encoding: chunked\r\n\r\n1\r\na\r\n').
+
+	test(http_server_core_deferred_response_closes_after_write_error, deterministic) :-
+		^^file_path('tests.lgt', Source),
+		Handler = streaming_http_server_core_handler(write_error(Source)),
+		Wire = 'GET /stream HTTP/1.1\r\nHost: local.example\r\n\r\n',
+		serve_deferred_response(Wire, Handler, Outcome, _),
+		assertion(Outcome = error(_, _)),
+		assertion(\+ stream_property(_, alias(http_server_core_stream_source))).
+
+	test(http_server_core_dispatch_closes_invalid_deferred_response, deterministic, [cleanup(catch(close(http_server_core_stream_source), _, true))]) :-
+		^^file_path('tests.lgt', Source),
+		Request = request(get, origin('/stream'), http(1, 1), [], empty, []),
+		http_server_core::dispatch(streaming_http_server_core_handler(invalid_response(Source)), Request, Response),
+		status(Response, Status),
+		assertion(Status == status(500, 'Internal Server Error')),
+		assertion(\+ stream_property(_, alias(http_server_core_stream_source))).
+
 	test(http_server_core_write_response_2_01, deterministic) :-
 		Response = response(http(1, 1), status(200, 'OK'), [content_type-media_type('text/plain', [])], content('text/plain', text('ready')), []),
 		^^file_path('test_http_server_core_response.tmp', File),
@@ -157,6 +225,28 @@
 		http_server_core::write_response(Output, Response),
 		close(Output),
 		read_file_atom('test_http_server_core_file_response.tmp', WrittenAtom).
+
+	test(http_server_core_chunked_file_response_preserves_range_and_trailers, deterministic) :-
+		write_file_atom('test_http_server_core_file_body.tmp', 'abcde'),
+		^^file_path('test_http_server_core_file_body.tmp', BodyFile),
+		^^file_path('test_http_server_core_file_response.tmp', OutputFile),
+		Response = response(http(1, 1), status(206, 'Partial Content'), [], content('application/octet-stream', file(BodyFile, 1, 3)), [transfer_encoding([chunked]), trailers([etag-test])]),
+		open(OutputFile, write, Output, [type(binary)]),
+		http_server_core::write_response(Output, Response),
+		close(Output),
+		read_file_atom('test_http_server_core_file_response.tmp', Written),
+		assertion(Written == 'HTTP/1.1 206 Partial Content\r\ncontent-type: application/octet-stream\r\ntransfer-encoding: chunked\r\n\r\n3\r\nbcd\r\n0\r\netag: test\r\n\r\n').
+
+	test(http_server_core_chunked_empty_file_response_writes_one_terminator, deterministic) :-
+		write_file_atom('test_http_server_core_file_body.tmp', ''),
+		^^file_path('test_http_server_core_file_body.tmp', BodyFile),
+		^^file_path('test_http_server_core_file_response.tmp', OutputFile),
+		Response = response(http(1, 1), status(200, 'OK'), [transfer_encoding-[chunked]], content('application/octet-stream', file(BodyFile, 0, 0)), [trailers([etag-test])]),
+		open(OutputFile, write, Output, [type(binary)]),
+		http_server_core::write_response(Output, Response),
+		close(Output),
+		read_file_atom('test_http_server_core_file_response.tmp', Written),
+		assertion(Written == 'HTTP/1.1 200 OK\r\ncontent-type: application/octet-stream\r\ntransfer-encoding: chunked\r\n\r\n0\r\netag: test\r\n\r\n').
 
 	test(http_server_core_file_response_rejects_non_byte_status_before_writing, deterministic(WrittenAtom == ''), [condition(current_logtalk_flag(unicode, full))]) :-
 		write_file_atom('test_http_server_core_file_body.tmp', 'abcde'),
@@ -689,6 +779,26 @@
 		http_server_core::read_request(Input, _).
 
 	% auxiliary predicates
+
+	check_chunked_response(Encoding, Body) :-
+		http_core::response(http(1, 1), status(200, 'OK'), [transfer_encoding-Encoding], Body, [], Response),
+		^^file_path('test_http_server_core_response.tmp', File),
+		open(File, write, Output, [type(binary)]),
+		catch(http_server_core::write_response(Output, Response), Error, (close(Output), throw(Error))),
+		close(Output),
+		read_file_atom('test_http_server_core_response.tmp', Wire),
+		assertion(Wire == 'HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ntransfer-encoding: chunked\r\n\r\n3\r\nabc\r\n0\r\n\r\n').
+
+	serve_deferred_response(Wire, Handler, Outcome, Written) :-
+		write_file_atom('test_http_server_core_stream_input.tmp', Wire),
+		^^file_path('test_http_server_core_stream_input.tmp', InputFile),
+		^^file_path('test_http_server_core_stream_output.tmp', OutputFile),
+		open(InputFile, read, Input, [type(binary)]),
+		open(OutputFile, write, Output, [type(binary)]),
+		catch((http_server_core::serve_connection(Input, Output, Handler), Outcome = ok), Error, Outcome = Error),
+		close(Input),
+		close(Output),
+		read_file_atom('test_http_server_core_stream_output.tmp', Written).
 
 	serve_websocket_request(Request, InputFile, OutputFile, Handler, Outcome, WireResponse) :-
 		write_file_atom(InputFile, Request),

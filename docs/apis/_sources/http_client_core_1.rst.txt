@@ -17,8 +17,8 @@ Portable stream-based HTTP client core predicates.
 |    ``logtalk_load(http_client_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:2:1
-| **Date:** 2026-12-17
+| **Version:** 1:3:0
+| **Date:** 2026-12-19
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -30,6 +30,8 @@ Portable stream-based HTTP client core predicates.
 |    :ref:`http_core <http_core/0>`
 |    :ref:`http_core(Representation) <http_core/1>`
 |    :ref:`list <list/0>`
+|    :ref:`os <os/0>`
+|    :ref:`uuid(Representation) <uuid/1>`
 
 | **Remarks:**
 
@@ -53,7 +55,7 @@ Public predicates
 ``write_request/2``
 ^^^^^^^^^^^^^^^^^^^
 
-Writes exactly one normalized HTTP request term to a binary stream.
+Writes exactly one normalized HTTP request term to a binary stream, copying file-backed bodies and multipart file parts from disk.
 
 | **Compilation flags:**
 |    ``static``
@@ -91,6 +93,8 @@ Reads exactly one HTTP response from a binary stream and returns it as a normali
 |    ``read_response(+stream,--compound)`` - ``zero_or_one``
 
 | **Exceptions:**
+|    The response headers or chunk trailers are malformed:
+|        ``domain_error(http_response_stream,malformed_headers(Bytes))``
 |    The input stream does not contain a valid normalized HTTP response message:
 |        ``domain_error(http_response_stream,malformed_response(Bytes))``
 
@@ -103,7 +107,7 @@ Reads exactly one HTTP response from a binary stream and returns it as a normali
 ``read_response_head/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Reads exactly one HTTP response status line and header block from a binary stream and returns a normalized response term with an ``empty`` body, leaving the stream positioned at the first body byte, if any. Intended for streamed or indeterminate-length response bodies (for example, Server-Sent Events) that callers read incrementally themselves instead of through ``read_response/2``.
+Reads one HTTP response head, leaving the stream positioned at the first body byte. The returned response has an empty body and records a positive Content-Length as an omitted_body_length/1 property. Use response_body_cursor/2 and read_body_byte/4 to consume the body incrementally.
 
 | **Compilation flags:**
 |    ``static``
@@ -118,10 +122,102 @@ Reads exactly one HTTP response status line and header block from a binary strea
 |        ``domain_error(http_response_stream,unexpected_end_of_file)``
 |    The input stream does not contain a valid normalized HTTP response status line:
 |        ``domain_error(http_response_stream,malformed_status_line(Bytes))``
+|    The response headers are malformed:
+|        ``domain_error(http_response_stream,malformed_headers(Bytes))``
 |    The input stream contains an invalid response line ending:
 |        ``domain_error(http_response_stream,invalid_line_ending(CarriageReturn,LineFeed))``
 |    The input stream contains a bare line feed:
 |        ``domain_error(http_response_stream,bare_line_feed)``
+
+
+------------
+
+.. index:: read_response_entity/3
+.. _http_client_core/1::read_response_entity/3:
+
+``read_response_entity/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Reads the complete entity from the binary stream after read_response_head/2 and returns the normalized response with its body and framing metadata.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_response_entity(Input,Head,Response)``
+| **Mode and number of proofs:**
+|    ``read_response_entity(+stream,+compound,--compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The chunk trailers are malformed:
+|        ``domain_error(http_response_stream,malformed_headers(Bytes))``
+
+
+------------
+
+.. index:: response_body_cursor/2
+.. _http_client_core/1::response_body_cursor/2:
+
+``response_body_cursor/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Determines the initial incremental body reader state from a normalized response head.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``response_body_cursor(Response,Cursor)``
+| **Mode and number of proofs:**
+|    ``response_body_cursor(+compound,-term)`` - ``one_or_error``
+
+
+------------
+
+.. index:: read_body_byte/4
+.. _http_client_core/1::read_body_byte/4:
+
+``read_body_byte/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Reads the next entity byte using the current body framing state and returns the updated state. Returns -1 at the end of the body.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_body_byte(Input,Cursor0,Cursor,Byte)``
+| **Mode and number of proofs:**
+|    ``read_body_byte(+term,+term,-term,-integer)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The chunk trailers are malformed:
+|        ``domain_error(http_response_stream,malformed_headers(Bytes))``
+
+
+------------
+
+.. index:: read_body_line/6
+.. _http_client_core/1::read_body_line/6:
+
+``read_body_line/6``
+^^^^^^^^^^^^^^^^^^^^
+
+Reads entity bytes up to the next CR, LF, or end of body. Returns the terminator separately as its byte value or -1. Does not read past the terminator. The limit is ``none`` or the maximum number of bytes before the terminator. A cursor can be wrapped in ``prefetched(Bytes, Cursor)`` to replay previously read bytes. A ``bytes(Bytes)`` cursor reads from memory.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_body_line(Input,Cursor0,Limit,Cursor,Bytes,Terminator)``
+| **Mode and number of proofs:**
+|    ``read_body_line(+term,+term,+term,-term,-list(byte),-integer)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The chunk trailers are malformed:
+|        ``domain_error(http_response_stream,malformed_headers(Bytes))``
+|    The line exceeds its byte limit:
+|        ``domain_error(http_response_body_line_length,Limit)``
 
 
 ------------
@@ -132,7 +228,7 @@ Reads exactly one HTTP response status line and header block from a binary strea
 ``exchange/4``
 ^^^^^^^^^^^^^^
 
-Writes one normalized request to a binary output stream and then reads its final response or protocol switch, skipping interim responses.
+Writes one normalized request to a binary output stream and reads its final response or protocol switch, skipping interim responses. A response_file(Path) request property saves a successful response body to a file and returns a file-backed response.
 
 | **Compilation flags:**
 |    ``static``
@@ -153,6 +249,8 @@ Writes one normalized request to a binary output stream and then reads its final
 |        ``domain_error(http_response_stream,unexpected_end_of_file)``
 |    The input stream does not contain a valid normalized HTTP response status line:
 |        ``domain_error(http_response_stream,malformed_status_line(Bytes))``
+|    The response headers or chunk trailers are malformed:
+|        ``domain_error(http_response_stream,malformed_headers(Bytes))``
 |    The input stream contains an unsupported response transfer encoding:
 |        ``domain_error(http_response_stream,unsupported_transfer_encoding(Encodings))``
 |    The input stream contains an invalid response line ending:
