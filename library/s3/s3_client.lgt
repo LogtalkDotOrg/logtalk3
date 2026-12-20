@@ -21,18 +21,18 @@
 
 :- object(s3_client(_HTTPTransport_),
 	implements(s3_protocol),
-	imports(options)).
+	imports((options, http_origin_site_helpers))).
 
 	:- info([
-		version is 1:0:1,
+		version is 2:0:1,
 		author is 'Paulo Moura',
-		date is 2026-08-02,
+		date is 2026-12-20,
 		comment is 'Stateless S3-compatible client facade over the normalized HTTP client.',
 		parnames is ['HTTPTransport']
 	]).
 
 	:- uses(http_core, [
-		body/2, generate_body/3, status/2
+		body/2, generate_body/3, generate_headers/2, parse_headers/2, status/2
 	]).
 
 	:- uses(list, [
@@ -55,19 +55,57 @@
 		context(Context),
 		check_object_request(Bucket, Key, Context),
 		check_output_file(File, Context),
-		get_object_body(Bucket, Key, Body, Properties, Options),
-		http_core::generate_body(file(File), Body, []).
+		s3_request(get, get_object, Bucket, Key, [], empty, [], [response_file(File)], Response, Options),
+		response_success(Response),
+		s3_headers::response_properties(Response, Properties),
+		http_core::body(Response, Body),
+		(	Body = content(_, file(File, 0, _)) ->
+			true
+		;	http_core::property(Response, entity_body_bytes(Bytes)) ->
+			http_core::generate_body(file(File), content('application/octet-stream', binary(Bytes)), [])
+		;	http_core::generate_body(file(File), Body, [])
+		).
 
-	list_buckets(Buckets, Options) :-
-		s3_request(get, list_buckets, none, none, [], empty, [], Response, Options),
+	list_buckets(buckets(Buckets), Options) :-
+		^^check_options(Options),
+		(	^^option(max_buckets(MaxBuckets), Options) ->
+			Query = ['max-buckets'-MaxBuckets]
+		;	aws_list_buckets_endpoint(Options) ->
+			MaxBuckets = 1000,
+			Query = ['max-buckets'-MaxBuckets]
+		;	MaxBuckets = 1000,
+			Query = []
+		),
+		list_bucket_pages(Query, MaxBuckets, [], Buckets, Options).
+
+	aws_list_buckets_endpoint(Options) :-
+		(	^^option(endpoint(Endpoint), Options) ->
+			^^absolute_url_context(Endpoint, http_url_context(_, Host, _, _)),
+			(	sub_atom(Host, _, _, 0, '.amazonaws.com') ->
+				true
+			;	sub_atom(Host, _, _, 0, '.amazonaws.com.cn')
+			)
+		;	true
+		).
+
+	list_bucket_pages(Query, MaxBuckets, Seen, Buckets, Options) :-
+		s3_request(get, list_buckets, none, none, Query, empty, [], [], Response, Options),
 		response_success(Response),
 		http_core::body(Response, Body),
-		s3_xml::list_buckets_response(Body, Buckets).
+		s3_xml::list_buckets_response(Body, buckets(Page), Continuation),
+		(	Continuation = [Token] ->
+			(	member(Token, Seen) ->
+				domain_error(s3_continuation_token, Token)
+			;	append(Page, Rest, Buckets),
+				list_bucket_pages(['max-buckets'-MaxBuckets, 'continuation-token'-Token], MaxBuckets, [Token| Seen], Rest, Options)
+			)
+		;	Buckets = Page
+		).
 
 	head_bucket(Bucket, bucket_metadata(Properties), Options) :-
 		context(Context),
 		check_bucket(Bucket, Context),
-		s3_request(head, head_bucket, Bucket, none, [], empty, [], Response, Options),
+		s3_request(head, head_bucket, Bucket, none, [], empty, [], [], Response, Options),
 		response_success(Response),
 		s3_headers::response_properties(Response, Properties).
 
@@ -76,7 +114,7 @@
 		check_bucket(Bucket, Context),
 		normalize_list_objects_request(Request0, RequestOptions, Context),
 		list_objects_query_pairs(RequestOptions, QueryPairs),
-		s3_request(get, list_objects_v2, Bucket, none, QueryPairs, empty, [], Response, Options),
+		s3_request(get, list_objects_v2, Bucket, none, QueryPairs, empty, [], [], Response, Options),
 		response_success(Response),
 		http_core::body(Response, Body),
 		s3_xml::list_objects_v2_response(Body, Listing).
@@ -84,15 +122,9 @@
 	head_object(Bucket, Key, object_metadata(Properties), Options) :-
 		context(Context),
 		check_object_request(Bucket, Key, Context),
-		s3_request(head, head_object, Bucket, Key, [], empty, [], Response, Options),
+		s3_request(head, head_object, Bucket, Key, [], empty, [], [], Response, Options),
 		response_success(Response),
 		s3_headers::response_properties(Response, Properties).
-
-	get_object_body(Bucket, Key, Body, Properties, Options) :-
-		s3_request(get, get_object, Bucket, Key, [], empty, [], Response, Options),
-		response_success(Response),
-		s3_headers::response_properties(Response, Properties),
-		http_core::body(Response, Body).
 
 	presigned_get_object(Bucket, Key, URL, Options) :-
 		context(Context),
@@ -104,20 +136,24 @@
 		check_object_request(Bucket, Key, Context),
 		presigned_url(put, put_object, Bucket, Key, URL, Options).
 
-	presigned_post_object(Bucket, Key, URL, Options) :-
+	presigned_post_object(Bucket, Key, post_form(URL, Fields), Options) :-
 		context(Context),
 		check_object_request(Bucket, Key, Context),
-		presigned_url(post, post_object, Bucket, Key, URL, Options).
+		prepare_presigning(Options, EndpointOptions, SigningOptions, Headers),
+		s3_endpoints::request(head_bucket, Bucket, none, URL, _, EndpointOptions),
+		s3_signing::presigned_post_fields(Bucket, Key, Headers, Fields, SigningOptions),
+		!.
 
 	put_object(Bucket, Key, File, ETag, Properties, Options) :-
 		context(Context),
 		check_object_request(Bucket, Key, Context),
 		check_input_file(File, Context),
-		file_upload_body(File, Body),
+		^^check_options(Options),
+		file_upload_body(File, Options, Body),
 		put_object_body(Bucket, Key, Body, ETag, Properties, Options).
 
 	put_object_body(Bucket, Key, Body, ETag, Properties, Options) :-
-		s3_request(put, put_object, Bucket, Key, [], Body, [], Response, Options),
+		s3_request(put, put_object, Bucket, Key, [], Body, [], [], Response, Options),
 		response_success(Response),
 		s3_headers::response_properties(Response, Properties),
 		etag_from_properties(Properties, ETag).
@@ -125,7 +161,7 @@
 	delete_object(Bucket, Key, delete_result(Properties), Options) :-
 		context(Context),
 		check_object_request(Bucket, Key, Context),
-		s3_request(delete, delete_object, Bucket, Key, [], empty, [], Response, Options),
+		s3_request(delete, delete_object, Bucket, Key, [], empty, [], [], Response, Options),
 		response_success(Response),
 		s3_headers::response_properties(Response, Properties).
 
@@ -134,14 +170,23 @@
 		check_copy_source(Source, Context),
 		check_object_request(Bucket, Key, Context),
 		copy_source_header(Source, Header, QueryPairs),
-		s3_request(put, copy_object, Bucket, Key, QueryPairs, empty, [Header], Response, Options),
+		s3_request(put, copy_object, Bucket, Key, QueryPairs, empty, [Header], [], Response, Options),
 		response_success(Response),
 		(	http_core::body(Response, Body),
 			Body \== empty ->
-			s3_xml::copy_object_response(Body, Result)
+			s3_xml::copy_object_response(Body, CopyResult),
+			(	CopyResult = s3_error(_, _, _) ->
+				http_core::status(Response, status(Code, _)),
+				domain_error(s3_http_status, error(Code, CopyResult))
+			;	Result = CopyResult
+			)
 		;	s3_headers::response_properties(Response, Properties),
 			etag_from_properties(Properties, ETag),
-			Result = copy_result(ETag, Properties)
+			(	ETag == none ->
+				http_core::status(Response, status(Code, _)),
+				domain_error(s3_http_status, error(Code, missing_copy_result))
+			;	Result = copy_result(ETag, Properties)
+			)
 		).
 
 	check_object_request(Bucket, Key, Context) :-
@@ -161,9 +206,11 @@
 	check_key(Key, Context) :-
 		(	var(Key) ->
 			throw(error(instantiation_error, Context))
-		;	atom(Key) ->
-			true
-		;	throw(error(type_error(atom, Key), Context))
+		;	\+ atom(Key) ->
+			throw(error(type_error(atom, Key), Context))
+		;	Key == '' ->
+			throw(error(domain_error(s3_key, Key), Context))
+		;	true
 		).
 
 	check_copy_source(Source, Context) :-
@@ -190,29 +237,53 @@
 		).
 
 	check_input_file(File, Context) :-
-		type::check(file([], [read]), File, Context).
+		type::check(atom, File, Context),
+		(	\+ os::file_exists(File) ->
+			throw(error(existence_error(file, File), Context))
+		;	os::file_permission(File, read) ->
+			true
+		;	throw(error(domain_error(file([], [read]), File), Context))
+		).
 
 	check_output_file(File, Context) :-
 		type::check(atom, File, Context),
-		(	type::valid(file, File) ->
-			type::check(file([], [write]), File, Context)
+		(	os::file_exists(File) ->
+			(	os::file_permission(File, write) ->
+				true
+			;	throw(error(domain_error(file([], [write]), File), Context))
+			)
 		;	os::decompose_file_name(File, Directory, _Name, _Extension),
-			type::check(directory([write]), Directory, Context)
+			(	\+ os::directory_exists(Directory) ->
+				throw(error(existence_error(directory, Directory), Context))
+			;	os::file_permission(Directory, write) ->
+				true
+			;	throw(error(domain_error(directory([write]), Directory), Context))
+			)
 		).
 
-	s3_request(Method, Operation, Bucket, Key, QueryPairs, Body, Headers0, Response, Options) :-
+	s3_request(Method, Operation, Bucket, Key, QueryPairs, Body, Headers0, RequestProperties, Response, Options) :-
 		^^check_options(Options),
 		^^merge_options(Options, MergedOptions),
 		endpoint_request_options(MergedOptions, EndpointOptions),
 		signing_request_options(MergedOptions, SigningOptions),
 		request_headers(MergedOptions, Headers0, RequestHeaders),
+		request_properties(Operation, MergedOptions, RequestProperties, Properties),
 		s3_endpoints::request(Operation, Bucket, Key, BaseURL, endpoint(HostHeader, CanonicalURI), EndpointOptions),
 		s3_signing::sign_request(Method, HostHeader, CanonicalURI, QueryPairs, Body, RequestHeaders, Headers, SigningOptions),
 		append_query(BaseURL, QueryPairs, URL),
-		http_request_options(Headers, Body, MergedOptions, HTTPOptions),
-		http_client::request(Method, URL, Response, [transport(_HTTPTransport_)| HTTPOptions]).
+		http_request_options(URL, Headers, Body, Properties, MergedOptions, HTTPOptions),
+		http_client::request(Method, URL, Response, [transport(_HTTPTransport_)| HTTPOptions]),
+		!.
 
 	presigned_url(Method, Operation, Bucket, Key, URL, Options) :-
+		prepare_presigning(Options, EndpointOptions, SigningOptions, Headers),
+		s3_endpoints::request(Operation, Bucket, Key, BaseURL, endpoint(HostHeader, CanonicalURI), EndpointOptions),
+		s3_signing::presigned_query_pairs(Method, HostHeader, CanonicalURI, [], Headers, QueryPairs, SigningOptions),
+		append_query(BaseURL, QueryPairs, URL),
+		!.
+
+	prepare_presigning(Options, EndpointOptions, SigningOptions, Headers) :-
+		type::check(list, Options),
 		extract_presign_options(Options, RequestOptions, PresignOptions),
 		^^check_options(RequestOptions),
 		check_presign_request_options(PresignOptions),
@@ -221,10 +292,7 @@
 		append(PresignOptions, MergedRequestOptions, MergedOptions),
 		endpoint_request_options(MergedRequestOptions, EndpointOptions),
 		presigning_request_options(MergedOptions, SigningOptions),
-		request_headers(MergedRequestOptions, [], Headers),
-		s3_endpoints::request(Operation, Bucket, Key, BaseURL, endpoint(HostHeader, CanonicalURI), EndpointOptions),
-		s3_signing::presigned_query_pairs(Method, HostHeader, CanonicalURI, [], Headers, QueryPairs, SigningOptions),
-		append_query(BaseURL, QueryPairs, URL).
+		request_headers(MergedRequestOptions, [], Headers).
 
 	endpoint_request_options([], []).
 	endpoint_request_options([Option| Options], [Option| EndpointOptions]) :-
@@ -269,17 +337,51 @@
 
 	request_headers(Options, OperationHeaders, Headers) :-
 		^^option(headers(OptionHeaders), Options),
+		(	OperationHeaders = [x_amz_copy_source-Source],
+			member(Header, OptionHeaders), nonvar(Header), Header = (x_amz_copy_source-_) ->
+			consistency_error(s3_client_options, x_amz_copy_source-Source, Header)
+		;	true
+		),
 		append(OperationHeaders, OptionHeaders, Headers).
+
+	request_properties(Operation, Options, OperationProperties, Properties) :-
+		^^option(properties(OptionProperties), Options),
+		(	OperationProperties = [response_file(Path)],
+			response_file_property(OptionProperties, OtherPath), OtherPath \== Path ->
+			consistency_error(s3_client_options, response_file(Path), response_file(OtherPath))
+		;	(Operation == list_buckets; Operation == list_objects_v2; Operation == copy_object),
+			response_file_property(OptionProperties, Path) ->
+			consistency_error(s3_client_options, Operation, response_file(Path))
+		;	true
+		),
+		append([response_body(raw)| OperationProperties], OptionProperties, Properties).
+
+	response_file_property(Properties, Path) :-
+		member(Property, Properties),
+		nonvar(Property),
+		Property = response_file(Path),
+		atom(Path),
+		Path \== ''.
 
 	presigned_request_defaults(RequestOptions, MergedOptions, MergedOptions) :-
 		member(payload_hash_mode(_), RequestOptions),
 		!.
 	presigned_request_defaults(_RequestOptions, MergedOptions0, [payload_hash_mode(unsigned)| MergedOptions0]).
 
-	http_request_options(Headers, Body, Options, [headers(Headers), body(Body), version(Version), properties(Properties), connection_options(ConnectionOptions)]) :-
+	http_request_options(URL, Headers, Body, Properties, Options, [headers(Headers), body(Body), version(Version), properties(Properties), connection_options(ConnectionOptions)]) :-
 		^^option(version(Version), Options),
-		^^option(properties(Properties), Options),
-		^^option(connection_options(ConnectionOptions), Options).
+		^^option(connection_options(ConnectionOptions0), Options),
+		(	sub_atom(URL, 0, 8, _, 'https://'),
+			process_transport(_HTTPTransport_) ->
+			ConnectionOptions = [connection_transport(tls), verify_peer(true)| ConnectionOptions0]
+		;	ConnectionOptions = ConnectionOptions0
+		).
+
+	process_transport(http_process_transport).
+	process_transport(http_process_transport(_)).
+	process_transport(default).
+	process_transport(s3_session_transport(Transport, _)) :-
+		process_transport(Transport).
 
 	append_query(URL, [], URL) :-
 		!.
@@ -298,18 +400,34 @@
 
 	response_error(Response, Error) :-
 		http_core::body(Response, Body),
-		s3_xml::error_response(Body, Error),
+		Body \== empty,
+		catch(s3_xml::error_response(Body, Error), error(Reason, Context), xml_error_fallback(Reason, Context)),
 		!.
 	response_error(_Response, unknown).
+
+	xml_error_fallback(domain_error(s3_xml_body, _), _) :- !, fail.
+	xml_error_fallback(domain_error(s3_xml_document, _), _) :- !, fail.
+	xml_error_fallback(domain_error(s3_xml_malformed, _), _) :- !, fail.
+	xml_error_fallback(existence_error(s3_xml_element, _), _) :- !, fail.
+	xml_error_fallback(Reason, Context) :-
+		throw(error(Reason, Context)).
 
 	etag_from_properties(Properties, ETag) :-
 		member(header(etag, ETag), Properties),
 		!.
 	etag_from_properties(_Properties, none).
 
-	file_upload_body(File, content(MediaType, file(File, 0, Length))) :-
-		os::file_size(File, Length),
-		file_upload_media_type(File, MediaType).
+	file_upload_body(File, Options, content(MediaType, file(File, 0, Length))) :-
+		file_size(File, Length),
+		(	^^option(headers(Headers), Options),
+			member(content_type-Value, Headers) ->
+			generate_headers(atom(Header), [content_type-Value]),
+			parse_headers(atom(Header), [content_type-media_type(MediaType, _)])
+		;	^^option(properties(Properties), Options),
+			member(content_type(MediaType0, _), Properties) ->
+			MediaType = MediaType0
+		;	file_upload_media_type(File, MediaType)
+		).
 
 	file_upload_media_type(File, MediaType) :-
 		guess_file_type(File, GuessedMediaType, _Encoding),
@@ -409,6 +527,10 @@
 		valid_endpoint(URL).
 	valid_option(addressing_style(AddressingStyle)) :-
 		once((AddressingStyle == virtual_hosted; AddressingStyle == path)).
+	valid_option(max_buckets(MaxBuckets)) :-
+		integer(MaxBuckets),
+		1 =< MaxBuckets,
+		MaxBuckets =< 10000.
 	valid_option(headers(Headers)) :-
 		proper_list(Headers).
 	valid_option(version(http(Major, Minor))) :-
@@ -434,14 +556,13 @@
 	valid_option(amz_date(AmzDate)) :-
 		atom(AmzDate).
 
-	default_option(region('us-east-1')).
-	default_option(addressing_style(virtual_hosted)).
+	default_option(region('eu-west-2')).
+	default_option(utc_offset_seconds(0)).
 	default_option(headers([])).
 	default_option(version(http(1, 1))).
 	default_option(properties([])).
 	default_option(connection_options([])).
 	default_option(payload_hash_mode(signed)).
-	default_option(utc_offset_seconds(0)).
 
 	check_list_objects_request_options([], _).
 	check_list_objects_request_options([Option| Options], Context) :-
@@ -514,9 +635,9 @@
 	extends(s3_client(http_process_transport))).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-20,
 		comment is 'Stateless S3-compatible client facade over the normalized HTTP client using by default the ``http_process_transport`` library.'
 	]).
 

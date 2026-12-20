@@ -5828,6 +5828,7 @@ To load an entity, always load the library that includes it using the goal ``log
       s3_headers <s3_headers_0>
       s3_protocol <s3_protocol_0>
       s3_session(HTTPTransport) <s3_session_1>
+      s3_session_transport(Transport,Session) <s3_session_transport_2>
       s3_signing <s3_signing_0>
       s3_xml <s3_xml_0>
 
@@ -5839,6 +5840,7 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`s3_headers <s3_headers_0>`
    * :doc:`s3_protocol <s3_protocol_0>`
    * :doc:`s3_session(HTTPTransport) <s3_session_1>`
+   * :doc:`s3_session_transport(Transport,Session) <s3_session_transport_2>`
    * :doc:`s3_signing <s3_signing_0>`
    * :doc:`s3_xml <s3_xml_0>`
 

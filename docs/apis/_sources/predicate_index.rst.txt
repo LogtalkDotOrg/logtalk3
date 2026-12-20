@@ -19316,6 +19316,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``list_buckets_response/3``
+   ---------------------------
+
+   * :ref:`s3_xml <s3_xml/0::list_buckets_response/3>`
+
+.. only:: latex
+
+   * ``list_buckets_response/3`` - :ref:`s3_xml <s3_xml/0::list_buckets_response/3>`
+
+.. only:: not latex
+
    ``list_objects_v2/4``
    ---------------------
 
@@ -27428,6 +27439,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``pooled_exchange/7``
+   ---------------------
+
+   * :ref:`s3_session(HTTPTransport) <s3_session/1::pooled_exchange/7>`
+
+.. only:: latex
+
+   * ``pooled_exchange/7`` - :ref:`s3_session(HTTPTransport) <s3_session/1::pooled_exchange/7>`
+
+.. only:: not latex
+
    ``pop_back/3``
    --------------
 
@@ -28029,6 +28051,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``presigned_get_object/5`` - :ref:`s3_session(HTTPTransport) <s3_session/1::presigned_get_object/5>`
+
+.. only:: not latex
+
+   ``presigned_post_fields/5``
+   ---------------------------
+
+   * :ref:`s3_signing <s3_signing/0::presigned_post_fields/5>`
+
+.. only:: latex
+
+   * ``presigned_post_fields/5`` - :ref:`s3_signing <s3_signing/0::presigned_post_fields/5>`
 
 .. only:: not latex
 

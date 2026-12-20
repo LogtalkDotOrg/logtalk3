@@ -33,7 +33,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="s3_xml" href="s3_xml_0.html" />
-    <link rel="prev" title="s3_session(HTTPTransport)" href="s3_session_1.html" />
+    <link rel="prev" title="s3_session_transport(Transport,Session)" href="s3_session_transport_2.html" />
    
 </head>
 
@@ -385,6 +385,7 @@
 <li class="toctree-l3"><a class="reference internal" href="s3_headers_0.html">s3_headers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s3_protocol_0.html">s3_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s3_session_1.html">s3_session(HTTPTransport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="s3_session_transport_2.html">s3_session_transport(Transport,Session)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">s3_signing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s3_xml_0.html">s3_xml</a></li>
 </ul>
@@ -523,8 +524,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-07-09</div>
+<div class="line"><strong>Version:</strong> 2:0:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-20</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -539,14 +540,17 @@
 </div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
+<div class="line"><a class="reference internal" href="base64_0.html#base64-0"><span class="std std-ref">base64</span></a></div>
 <div class="line"><a class="reference internal" href="date_0.html#date-0"><span class="std std-ref">date</span></a></div>
 <div class="line"><a class="reference internal" href="hmac_0.html#hmac-0"><span class="std std-ref">hmac</span></a></div>
 <div class="line"><a class="reference internal" href="http_core_0.html#http-core-0"><span class="std std-ref">http_core</span></a></div>
+<div class="line"><a class="reference internal" href="json_1.html#json-1"><span class="std std-ref">json(StringRepresentation)</span></a></div>
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="os_0.html#os-0"><span class="std std-ref">os</span></a></div>
 <div class="line"><a class="reference internal" href="sha256_0.html#sha256-0"><span class="std std-ref">sha256</span></a></div>
 <div class="line"><a class="reference internal" href="term_io_0.html#term-io-0"><span class="std std-ref">term_io</span></a></div>
 <div class="line"><a class="reference internal" href="user_0.html#user-0"><span class="std std-ref">user</span></a></div>
+<div class="line"><a class="reference internal" href="utf_8_0.html#utf-8-0"><span class="std std-ref">utf_8</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -570,18 +574,19 @@
 <li><p><a class="reference internal" href="#canonical-request-6" id="id4"><code class="docutils literal notranslate"><span class="pre">canonical_request/6</span></code></a></p></li>
 <li><p><a class="reference internal" href="#sign-request-8" id="id5"><code class="docutils literal notranslate"><span class="pre">sign_request/8</span></code></a></p></li>
 <li><p><a class="reference internal" href="#presigned-query-pairs-7" id="id6"><code class="docutils literal notranslate"><span class="pre">presigned_query_pairs/7</span></code></a></p></li>
+<li><p><a class="reference internal" href="#presigned-post-fields-5" id="id7"><code class="docutils literal notranslate"><span class="pre">presigned_post_fields/5</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id7">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id8">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id9">Operators</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id8">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id9">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id10">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="payload-hash-2">
 <span id="s3-signing-0-payload-hash-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">payload_hash/2</span></code></a><a class="headerlink" href="#payload-hash-2" title="Link to this heading"></a></h3>
-<p>Returns the hexadecimal SHA-256 payload hash for a normalized HTTP body term.</p>
+<p>Returns the hexadecimal SHA-256 payload hash for a request body. File payloads are <code class="docutils literal notranslate"><span class="pre">file(Path)</span></code> for a whole file or <code class="docutils literal notranslate"><span class="pre">file(Path,</span> <span class="pre">Offset,</span> <span class="pre">Length)</span></code> for a byte range.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -601,9 +606,13 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a valid normalized HTTP body term:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported request body:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_body,Body)</span></code></div>
+</div>
+<div class="line">The requested file range extends past the end of the file:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_body_file_range,File)</span></code></div>
 </div>
 <div class="line">No registered HTTP body codec exists for the body media type when codec-based encoding is required:</div>
 <div class="line-block">
@@ -679,7 +688,7 @@
 </section>
 <section id="sign-request-8">
 <span id="s3-signing-0-sign-request-8"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">sign_request/8</span></code></a><a class="headerlink" href="#sign-request-8" title="Link to this heading"></a></h3>
-<p>Signs an S3 request and returns the final normalized header list.</p>
+<p>Signs an S3 request and returns the final normalized header list. File payloads are <code class="docutils literal notranslate"><span class="pre">file(Path)</span></code> for a whole file or <code class="docutils literal notranslate"><span class="pre">file(Path,</span> <span class="pre">Offset,</span> <span class="pre">Length)</span></code> for a byte range.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -703,7 +712,7 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a valid normalized HTTP body term:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported request body:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_body,Body)</span></code></div>
 </div>
@@ -715,6 +724,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an unsupported option, such as the presigning-only <code class="docutils literal notranslate"><span class="pre">payload_hash/1</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
 </div>
 </div>
 <div class="line-block">
@@ -724,10 +737,10 @@
 <div><ul class="simple">
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">credentials/1</span></code>: Required access credentials as <code class="docutils literal notranslate"><span class="pre">credentials(access_key_id(AccessKeyId),</span> <span class="pre">secret_access_key(SecretAccessKey))</span></code>.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">session_token/1</span></code>: Optional session token for temporary credentials.</p></li>
-<li><p>Option <code class="docutils literal notranslate"><span class="pre">region/1</span></code>: AWS region for the credential scope. Defaults to <code class="docutils literal notranslate"><span class="pre">us-east-1</span></code>.</p></li>
+<li><p>Option <code class="docutils literal notranslate"><span class="pre">region/1</span></code>: AWS region for the credential scope. Defaults to <code class="docutils literal notranslate"><span class="pre">eu-west-2</span></code>.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">payload_hash_mode/1</span></code>: Payload signing mode, either <code class="docutils literal notranslate"><span class="pre">signed</span></code> or <code class="docutils literal notranslate"><span class="pre">unsigned</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">signed</span></code>.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">request_time/1</span></code>: Optional explicit local request time as <code class="docutils literal notranslate"><span class="pre">date_time(Year,</span> <span class="pre">Month,</span> <span class="pre">Day,</span> <span class="pre">Hours,</span> <span class="pre">Minutes,</span> <span class="pre">Seconds)</span></code>.</p></li>
-<li><p>Option <code class="docutils literal notranslate"><span class="pre">utc_offset_seconds/1</span></code>: UTC offset used to derive the signing time from the local clock. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p>Option <code class="docutils literal notranslate"><span class="pre">utc_offset_seconds/1</span></code>: Offset in seconds east of UTC for a local clock or explicit local request time. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">amz_date/1</span></code>: Optional explicit AWS SigV4 timestamp overriding any derived request time.</p></li>
 </ul>
 </div></blockquote>
@@ -771,9 +784,17 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_presign_expires,Expires)</span></code></div>
 </div>
-<div class="line">The payload hash is missing, invalid, or incompatible with unsigned mode:</div>
+<div class="line">Signed mode requires a payload hash:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_presign_payload_hash,Hash)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_presign_payload_hash,missing)</span></code></div>
+</div>
+<div class="line">The payload hash is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_payload_hash,Hash)</span></code></div>
+</div>
+<div class="line">Unsigned mode was selected with a payload hash:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_presign_options,payload_hash_mode(unsigned),payload_hash(Hash))</span></code></div>
 </div>
 </div>
 </div>
@@ -784,15 +805,36 @@
 <div><ul class="simple">
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">credentials/1</span></code>: Required access credentials as <code class="docutils literal notranslate"><span class="pre">credentials(access_key_id(AccessKeyId),</span> <span class="pre">secret_access_key(SecretAccessKey))</span></code>.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">session_token/1</span></code>: Optional session token for temporary credentials. It is emitted as the <code class="docutils literal notranslate"><span class="pre">X-Amz-Security-Token</span></code> query parameter.</p></li>
-<li><p>Option <code class="docutils literal notranslate"><span class="pre">region/1</span></code>: AWS region for the credential scope. Defaults to <code class="docutils literal notranslate"><span class="pre">us-east-1</span></code>.</p></li>
+<li><p>Option <code class="docutils literal notranslate"><span class="pre">region/1</span></code>: AWS region for the credential scope. Defaults to <code class="docutils literal notranslate"><span class="pre">eu-west-2</span></code>.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">payload_hash_mode/1</span></code>: Presigned URLs default to <code class="docutils literal notranslate"><span class="pre">unsigned</span></code> payload hashing and use <code class="docutils literal notranslate"><span class="pre">UNSIGNED-PAYLOAD</span></code>. Use <code class="docutils literal notranslate"><span class="pre">signed</span></code> together with <code class="docutils literal notranslate"><span class="pre">payload_hash/1</span></code> to sign a precomputed payload hash.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">payload_hash/1</span></code>: Precomputed hexadecimal SHA-256 payload hash required when <code class="docutils literal notranslate"><span class="pre">payload_hash_mode(signed)</span></code> is selected.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">request_time/1</span></code>: Optional explicit local request time as <code class="docutils literal notranslate"><span class="pre">date_time(Year,</span> <span class="pre">Month,</span> <span class="pre">Day,</span> <span class="pre">Hours,</span> <span class="pre">Minutes,</span> <span class="pre">Seconds)</span></code>.</p></li>
-<li><p>Option <code class="docutils literal notranslate"><span class="pre">utc_offset_seconds/1</span></code>: UTC offset used to derive the signing time from the local clock. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p>Option <code class="docutils literal notranslate"><span class="pre">utc_offset_seconds/1</span></code>: Offset in seconds east of UTC for a local clock or explicit local request time. Defaults to <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">amz_date/1</span></code>: Optional explicit AWS SigV4 timestamp overriding any derived request time.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">expires/1</span></code>: Presigned URL lifetime in seconds. Defaults to <code class="docutils literal notranslate"><span class="pre">900</span></code> and must not exceed <code class="docutils literal notranslate"><span class="pre">604800</span></code>.</p></li>
 </ul>
 </div></blockquote>
+<hr class="docutils" />
+</section>
+<section id="presigned-post-fields-5">
+<span id="s3-signing-0-presigned-post-fields-5"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">presigned_post_fields/5</span></code></a><a class="headerlink" href="#presigned-post-fields-5" title="Link to this heading"></a></h3>
+<p>Builds the form fields and signed policy for an authenticated S3 POST upload.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">presigned_post_fields(Bucket,Key,Headers,Fields,Options)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">presigned_post_fields(+atom,+atom,+list(pair),-list(pair),+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
 </section>
 </section>
 <hr class="docutils" />
@@ -814,7 +856,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="s3_session_1.html" class="btn btn-neutral float-left" title="s3_session(HTTPTransport)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="s3_session_transport_2.html" class="btn btn-neutral float-left" title="s3_session_transport(Transport,Session)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="s3_xml_0.html" class="btn btn-neutral float-right" title="s3_xml" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

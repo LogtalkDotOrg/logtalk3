@@ -23,12 +23,15 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:2,
 		author is 'Paulo Moura',
-		date is 2026-07-13,
-		comment is 'Explicit S3 client sessions carrying default request options.',
+		date is 2026-12-20,
+		comment is 'Explicit S3 client sessions carrying default request options and reusable HTTP connection pools.',
 		parameters is [
 			'HTTPTransport' - 'The object implementing ``http_transport_protocol``.'
+		],
+		remarks is [
+			'Connection pool retention' - 'A session keeps up to eight idle pools. When this limit is exceeded, the least recently used idle pool is closed. Later exchanges retry failed closes one at a time.'
 		]
 	]).
 
@@ -38,10 +41,11 @@
 		comment is 'Fetches an object into a local file path using session defaults merged with per-call options and returns its response metadata as a separate argument.',
 		argnames is ['Session', 'Bucket', 'Key', 'File', 'Properties', 'Options'],
 		remarks is [
+			'Download destination' - 'The standard HTTP transports stage and publish the download in the parent directory of ``File``. That directory must exist and be writable, including when overwriting an existing writable file.',
 			'Option precedence' - 'Per-call options are merged before the stored session defaults, so explicit call options take precedence.',
 			'Option ``credentials/1``' - 'Access credentials as ``credentials(access_key_id(AccessKeyId), secret_access_key(SecretAccessKey))``.',
 			'Option ``session_token/1``' - 'Optional session token for temporary credentials.',
-			'Option ``region/1``' - 'AWS region to use when ``endpoint/1`` is absent.',
+			'Option ``region/1``' - 'AWS signing region and region for the default endpoint. It must match an explicit AWS regional endpoint.',
 			'Option ``endpoint/1``' - 'Optional custom S3-compatible endpoint URL.',
 			'Option ``addressing_style/1``' - 'Endpoint addressing style, either ``virtual_hosted`` or ``path``.',
 			'Option ``headers/1``' - 'Optional extra normalized HTTP request headers.',
@@ -65,9 +69,15 @@
 			'``File`` is a variable' - instantiation_error,
 			'``File`` is neither a variable nor an atom' - type_error(atom, 'File'),
 			'``File`` exists but is not a writable file' - domain_error(file([], [write]), 'File'),
-			'The directory ``Directory`` exists but is not writable' - domain_error(directory([write]), 'Directory'),
-			'The directory ``Directory`` does not exist' - existence_error(directory, 'Directory'),
-			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status')
+			'The parent directory ``Directory`` of a new destination exists but is not writable' - domain_error(directory([write]), 'Directory'),
+			'The parent directory ``Directory`` of a new destination does not exist' - existence_error(directory, 'Directory'),
+			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted)),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
+			'The response file differs from the download destination' - consistency_error(s3_client_options, response_file('File'), response_file('Path'))
 		]
 	]).
 
@@ -88,16 +98,17 @@
 			'Option role' - '``Options`` stores default request options reused by later session calls.',
 			'Option ``credentials/1``' - 'Default access credentials as ``credentials(access_key_id(AccessKeyId), secret_access_key(SecretAccessKey))``.',
 			'Option ``session_token/1``' - 'Optional default session token for temporary credentials.',
-			'Option ``region/1``' - 'Default AWS region to use when ``endpoint/1`` is absent.',
+			'Option ``region/1``' - 'AWS signing region and region for the default endpoint. It must match an explicit AWS regional endpoint. Defaults to ``eu-west-2``.',
 			'Option ``endpoint/1``' - 'Optional default custom S3-compatible endpoint URL.',
 			'Option ``addressing_style/1``' - 'Default endpoint addressing style, either ``virtual_hosted`` or ``path``.',
+			'Option ``max_buckets/1``' - 'Default page size for bucket listings.',
 			'Option ``headers/1``' - 'Optional default normalized HTTP request headers.',
 			'Option ``version/1``' - 'Default HTTP protocol version as ``http(Major, Minor)``.',
 			'Option ``properties/1``' - 'Optional default normalized HTTP request properties.',
 			'Option ``connection_options/1``' - 'Optional default transport-specific HTTP client options.',
 			'Option ``payload_hash_mode/1``' - 'Default payload signing mode, either ``signed`` or ``unsigned``.',
 			'Option ``request_time/1``' - 'Optional default local request time as ``date_time(Year, Month, Day, Hours, Minutes, Seconds)``.',
-			'Option ``utc_offset_seconds/1``' - 'Default UTC offset used to derive the signing time from the local clock.',
+			'Option ``utc_offset_seconds/1``' - 'Offset in seconds east of UTC for a local clock or explicit local request time. Defaults to ``0``.',
 			'Option ``amz_date/1``' - 'Optional default AWS SigV4 timestamp overriding any derived request time.'
 		],
 		exceptions is [
@@ -108,12 +119,13 @@
 	:- public(close/1).
 	:- mode(close(+compound), one_or_error).
 	:- info(close/1, [
-		comment is 'Closes a S3 client session.',
+		comment is 'Closes an S3 client session and its HTTP connection pools.',
 		argnames is ['Session'],
 		exceptions is [
 			'``Session`` is a variable' - instantiation_error,
 			'``Session`` is neither a variable nor a valid S3 session handle' - domain_error(s3_session, 'Session'),
-			'``Session`` is a valid S3 session handle but not open' - existence_error(s3_session, 'Session')
+			'``Session`` is a valid S3 session handle but not open' - existence_error(s3_session, 'Session'),
+			'``Session`` has an active HTTP request or an idle pool is being closed' - permission_error(close, s3_session, 'Session')
 		]
 	]).
 
@@ -130,7 +142,11 @@
 			'``Session`` is neither a variable nor a valid S3 session handle' - domain_error(s3_session, 'Session'),
 			'``Session`` is a valid S3 session handle but not open' - existence_error(s3_session, 'Session'),
 			'``Options`` contains an invalid S3 session option' - domain_error(option, 'Option'),
-			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status')
+			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
+			'The listing needs a buffered XML response' - consistency_error(s3_client_options, list_buckets, response_file('Path'))
 		]
 	]).
 
@@ -149,7 +165,12 @@
 			'``Bucket`` is a variable' - instantiation_error,
 			'``Bucket`` is neither a variable nor an atom' - type_error(atom, 'Bucket'),
 			'``Bucket`` is an atom but not a valid S3 bucket' - domain_error(s3_bucket, 'Bucket'),
-			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status')
+			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted)),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -173,7 +194,13 @@
 			'An element ``Option`` of the request option list is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'``Request`` is not a valid ListObjectsV2 request term or option list' - domain_error(s3_list_objects_request, 'Request'),
 			'An element ``Option`` of the request option list is a compound term but not a valid ListObjectsV2 request option' - domain_error(s3_list_objects_request_option, 'Option'),
-			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status')
+			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted)),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
+			'The listing needs a buffered XML response' - consistency_error(s3_client_options, list_objects_v2, response_file('Path'))
 		]
 	]).
 
@@ -194,7 +221,12 @@
 			'``Bucket`` is an atom but not a valid S3 bucket' - domain_error(s3_bucket, 'Bucket'),
 			'``Key`` is a variable' - instantiation_error,
 			'``Key`` is neither a variable nor an atom' - type_error(atom, 'Key'),
-			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status')
+			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted)),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -215,7 +247,11 @@
 			'``Bucket`` is an atom but not a valid S3 bucket' - domain_error(s3_bucket, 'Bucket'),
 			'``Key`` is a variable' - instantiation_error,
 			'``Key`` is neither a variable nor an atom' - type_error(atom, 'Key'),
-			'The delegated S3 client request failed' - domain_error(s3_client_option, 'Option')
+			'The delegated S3 client request failed' - domain_error(s3_client_option, 'Option'),
+			'Unsigned mode was selected with a payload hash' - consistency_error(s3_presign_options, payload_hash_mode(unsigned), payload_hash('Hash')),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted))
 		]
 	]).
 
@@ -236,17 +272,21 @@
 			'``Bucket`` is an atom but not a valid S3 bucket' - domain_error(s3_bucket, 'Bucket'),
 			'``Key`` is a variable' - instantiation_error,
 			'``Key`` is neither a variable nor an atom' - type_error(atom, 'Key'),
-			'The delegated S3 client request failed' - domain_error(s3_client_option, 'Option')
+			'The delegated S3 client request failed' - domain_error(s3_client_option, 'Option'),
+			'Unsigned mode was selected with a payload hash' - consistency_error(s3_presign_options, payload_hash_mode(unsigned), payload_hash('Hash')),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted))
 		]
 	]).
 
 	:- public(presigned_post_object/5).
-	:- mode(presigned_post_object(+compound, +atom, +atom, -atom, +list(compound)), one_or_error).
+	:- mode(presigned_post_object(+compound, +atom, +atom, -compound, +list(compound)), one_or_error).
 	:- info(presigned_post_object/5, [
-		comment is 'Generates a presigned POST URL using session defaults merged with per-call options.',
-		argnames is ['Session', 'Bucket', 'Key', 'URL', 'Options'],
+		comment is 'Generates a presigned ``post_form(URL, Fields)`` using session defaults merged with per-call options.',
+		argnames is ['Session', 'Bucket', 'Key', 'Form', 'Options'],
 		remarks is [
-			'Options' - 'Per-call options accept the same terms as ``open/2`` plus ``expires(Seconds)`` for the URL lifetime and ``payload_hash(Hash)`` when ``payload_hash_mode(signed)`` is selected. Presigned URLs default to ``payload_hash_mode(unsigned)``. Options are merged before the stored session defaults, so explicit call options take precedence.'
+			'Options' - 'Per-call options accept the POST form options supported by ``s3_client::presigned_post_object/4``. Explicit call options take precedence over session defaults.'
 		],
 		exceptions is [
 			'``Session`` is a variable' - instantiation_error,
@@ -257,7 +297,10 @@
 			'``Bucket`` is an atom but not a valid S3 bucket' - domain_error(s3_bucket, 'Bucket'),
 			'``Key`` is a variable' - instantiation_error,
 			'``Key`` is neither a variable nor an atom' - type_error(atom, 'Key'),
-			'The delegated S3 client request failed' - domain_error(s3_client_option, 'Option')
+			'The delegated S3 client request failed' - domain_error(s3_client_option, 'Option'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted))
 		]
 	]).
 
@@ -282,7 +325,12 @@
 			'``File`` is neither a variable nor an atom' - type_error(atom, 'File'),
 			'``File`` exists but is not a readable file' - domain_error(file([], [read]), 'File'),
 			'The file ``File`` does not exist' - existence_error(file, 'File'),
-			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status')
+			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted)),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -303,7 +351,12 @@
 			'``Bucket`` is an atom but not a valid S3 bucket' - domain_error(s3_bucket, 'Bucket'),
 			'``Key`` is a variable' - instantiation_error,
 			'``Key`` is neither a variable nor an atom' - type_error(atom, 'Key'),
-			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status')
+			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted)),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -330,7 +383,14 @@
 			'The version identifier in ``Source`` is an atom but not a valid version identifier' - domain_error(s3_version_id, 'VersionId'),
 			'``Key`` is a variable' - instantiation_error,
 			'``Key`` is neither a variable nor an atom' - type_error(atom, 'Key'),
-			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status')
+			'The delegated S3 client request failed' - domain_error(s3_http_status, 'Status'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted)),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
+			'The request headers supply a header already set by ``Source``' - consistency_error(s3_client_options, x_amz_copy_source-'SourceValue', x_amz_copy_source-'HeaderValue'),
+			'The copy operation needs a buffered XML response' - consistency_error(s3_client_options, copy_object, response_file('Path'))
 		]
 	]).
 
@@ -350,16 +410,28 @@
 		argnames is ['SessionId', 'Options']
 	]).
 
+	:- private(session_pool_/6).
+	:- dynamic(session_pool_/6).
+
+	:- private(session_request_/3).
+	:- dynamic(session_request_/3).
+
+	:- private(retired_session_pool_/4).
+	:- dynamic(retired_session_pool_/4).
+
 	:- if(current_logtalk_flag(threads, supported)).
 		:- synchronized([
 			open_session/2,
-			close_session/1,
-			current_session_options/2
+			close_session/2,
+			current_session_options/2,
+			acquire_session_pool/7,
+			finish_session_request/4,
+			record_pool_eviction/4
 		]).
 	:- endif.
 
 	:- uses(list, [
-		append/3, member/2, valid/1 as is_list/1
+		append/3, length/2, member/2, valid/1 as is_list/1
 	]).
 
 	open(Session) :-
@@ -375,23 +447,23 @@
 
 	list_buckets(Session, Buckets, Options) :-
 		merged_session_options(Session, Options, MergedOptions),
-		s3_client(_HTTPTransport_)::list_buckets(Buckets, MergedOptions).
+		s3_client(s3_session_transport(_HTTPTransport_, Session))::list_buckets(Buckets, MergedOptions).
 
 	head_bucket(Session, Bucket, Metadata, Options) :-
 		merged_session_options(Session, Options, MergedOptions),
-		s3_client(_HTTPTransport_)::head_bucket(Bucket, Metadata, MergedOptions).
+		s3_client(s3_session_transport(_HTTPTransport_, Session))::head_bucket(Bucket, Metadata, MergedOptions).
 
 	list_objects_v2(Session, Bucket, Request, Listing, Options) :-
 		merged_session_options(Session, Options, MergedOptions),
-		s3_client(_HTTPTransport_)::list_objects_v2(Bucket, Request, Listing, MergedOptions).
+		s3_client(s3_session_transport(_HTTPTransport_, Session))::list_objects_v2(Bucket, Request, Listing, MergedOptions).
 
 	head_object(Session, Bucket, Key, Metadata, Options) :-
 		merged_session_options(Session, Options, MergedOptions),
-		s3_client(_HTTPTransport_)::head_object(Bucket, Key, Metadata, MergedOptions).
+		s3_client(s3_session_transport(_HTTPTransport_, Session))::head_object(Bucket, Key, Metadata, MergedOptions).
 
 	get_object(Session, Bucket, Key, File, Properties, Options) :-
 		merged_session_options(Session, Options, MergedOptions),
-		s3_client(_HTTPTransport_)::get_object(Bucket, Key, File, Properties, MergedOptions).
+		s3_client(s3_session_transport(_HTTPTransport_, Session))::get_object(Bucket, Key, File, Properties, MergedOptions).
 
 	presigned_get_object(Session, Bucket, Key, URL, Options) :-
 		context(Context),
@@ -403,22 +475,130 @@
 		merged_presigned_session_options(Session, Options, MergedOptions, Context),
 		s3_client(_HTTPTransport_)::presigned_put_object(Bucket, Key, URL, MergedOptions).
 
-	presigned_post_object(Session, Bucket, Key, URL, Options) :-
+	presigned_post_object(Session, Bucket, Key, Form, Options) :-
 		context(Context),
 		merged_presigned_session_options(Session, Options, MergedOptions, Context),
-		s3_client(_HTTPTransport_)::presigned_post_object(Bucket, Key, URL, MergedOptions).
+		s3_client(_HTTPTransport_)::presigned_post_object(Bucket, Key, Form, MergedOptions).
 
 	put_object(Session, Bucket, Key, File, ETag, Properties, Options) :-
 		merged_session_options(Session, Options, MergedOptions),
-		s3_client(_HTTPTransport_)::put_object(Bucket, Key, File, ETag, Properties, MergedOptions).
+		s3_client(s3_session_transport(_HTTPTransport_, Session))::put_object(Bucket, Key, File, ETag, Properties, MergedOptions).
 
 	delete_object(Session, Bucket, Key, Result, Options) :-
 		merged_session_options(Session, Options, MergedOptions),
-		s3_client(_HTTPTransport_)::delete_object(Bucket, Key, Result, MergedOptions).
+		s3_client(s3_session_transport(_HTTPTransport_, Session))::delete_object(Bucket, Key, Result, MergedOptions).
 
 	copy_object(Session, Source, Bucket, Key, Result, Options) :-
 		merged_session_options(Session, Options, MergedOptions),
-		s3_client(_HTTPTransport_)::copy_object(Source, Bucket, Key, Result, MergedOptions).
+		s3_client(s3_session_transport(_HTTPTransport_, Session))::copy_object(Source, Bucket, Key, Result, MergedOptions).
+
+	:- public(pooled_exchange/7).
+	:- mode(pooled_exchange(+compound, +object_identifier, +atom, +integer, +compound, -compound, +list), one_or_error).
+	:- info(pooled_exchange/7, [
+		comment is 'Performs an HTTP exchange through the session pool for the given endpoint and connection options.',
+		argnames is ['Session', 'Transport', 'Host', 'Port', 'Request', 'Response', 'Options'],
+		exceptions is [
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed pool requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
+		]
+	]).
+
+	pooled_exchange(Session, Transport, Host, Port, Request, Response, Options) :-
+		acquire_session_pool(Session, Transport, Host, Port, Options, SessionId, Pool),
+		(	catch(
+				exchange_with_pool(Transport, Pool, Request, Response),
+				Error,
+				(release_session_pool(SessionId, Transport, Pool), throw(Error))
+			) ->
+			release_session_pool(SessionId, Transport, Pool)
+		;	release_session_pool(SessionId, Transport, Pool),
+			fail
+		).
+
+	exchange_with_pool(Transport, Pool, Request, Response) :-
+		catch(
+			Transport::exchange(Pool, Request, Response),
+			Error,
+			(	http_core::method(Request, Method),
+				( Method == get ; Method == head ),
+				disconnected_pool_exchange(Error) ->
+				Transport::exchange(Pool, Request, Response)
+			;	throw(Error)
+			)
+		).
+
+	disconnected_pool_exchange(error(domain_error(http_response_stream, unexpected_end_of_file), _)).
+	disconnected_pool_exchange(error(io_error(write, _), _)).
+	disconnected_pool_exchange(error(socket_error(epipe, _), _)).
+
+	acquire_session_pool(Session, Transport, Host, Port, Options, SessionId, Pool) :-
+		session_id(Session, SessionId),
+		(	session_state_(SessionId, _) ->
+			true
+		;	existence_error(s3_session, Session)
+		),
+		(	session_pool_(SessionId, Transport, Host, Port, Options, Pool) ->
+			true
+		;	Transport::open_connection_pool(Host, Port, Pool, [connection_options([type(binary)| Options])]),
+			assertz(session_pool_(SessionId, Transport, Host, Port, Options, Pool))
+		),
+		assertz(session_request_(SessionId, Transport, Pool)).
+
+	release_session_pool(SessionId, Transport, Pool) :-
+		finish_session_request(SessionId, Transport, Pool, Evictions),
+		close_evicted_pools(Evictions, SessionId).
+
+	finish_session_request(SessionId, Transport, Pool, Evictions) :-
+		once(retract(session_request_(SessionId, Transport, Pool))),
+		(	session_request_(SessionId, Transport, Pool) ->
+			IdleEvictions = []
+		;	% Store idle pools in order of last use.
+			once(retract(session_pool_(SessionId, Transport, Host, Port, Options, Pool))),
+			assertz(session_pool_(SessionId, Transport, Host, Port, Options, Pool)),
+			reserve_idle_evictions(SessionId, IdleEvictions)
+		),
+		% Reserve only the oldest failed close for this exchange.
+		(	retract(retired_session_pool_(SessionId, RetiredTransport, RetiredPool, failed)) ->
+			assertz(retired_session_pool_(SessionId, RetiredTransport, RetiredPool, closing)),
+			Evictions = [RetiredTransport-RetiredPool| IdleEvictions]
+		;	Evictions = IdleEvictions
+		).
+
+	reserve_idle_evictions(SessionId, Evictions) :-
+		findall(Transport-Pool, (
+			session_pool_(SessionId, Transport, _, _, _, Pool),
+			\+ session_request_(SessionId, Transport, Pool)
+		), IdlePools),
+		length(IdlePools, Count),
+		Excess is Count - 8,
+		reserve_idle_evictions(IdlePools, Excess, SessionId, Evictions).
+
+	reserve_idle_evictions(_, Excess, _, []) :-
+		Excess =< 0,
+		!.
+	reserve_idle_evictions([Transport-Pool| Pools], Excess, SessionId, [Transport-Pool| Evictions]) :-
+		% Remove the pool from the cache before closing it outside the session mutex.
+		retractall(session_pool_(SessionId, Transport, _, _, _, Pool)),
+		assertz(retired_session_pool_(SessionId, Transport, Pool, closing)),
+		Remaining is Excess - 1,
+		reserve_idle_evictions(Pools, Remaining, SessionId, Evictions).
+
+	close_evicted_pools([], _).
+	close_evicted_pools([Transport-Pool| Pools], SessionId) :-
+		(	catch(Transport::close_connection_pool(Pool), _, fail) ->
+			Result = closed
+		;	Result = failed
+		),
+		record_pool_eviction(SessionId, Transport, Pool, Result),
+		close_evicted_pools(Pools, SessionId).
+
+	record_pool_eviction(SessionId, Transport, Pool, Result) :-
+		retractall(retired_session_pool_(SessionId, Transport, Pool, closing)),
+		(	Result == failed ->
+			% Queue failed closes at the end so other retired pools have a turn.
+			assertz(retired_session_pool_(SessionId, Transport, Pool, failed))
+		;	true
+		).
 
 	merged_session_options(Session, Options, MergedOptions) :-
 		^^check_options(Options),
@@ -459,14 +639,31 @@
 
 	open_session(Session, Options) :-
 		generate_session_id(SessionId),
-		assertz(session_state_(SessionId, Options)),
-		Session = s3_session(SessionId).
+		Session = s3_session(SessionId),
+		assertz(session_state_(SessionId, Options)).
 
 	close_session(Session, Context) :-
 		session_id(Session, SessionId),
-		(	session_state_(SessionId, _) ->
+		(	( session_request_(SessionId, _, _)
+			; retired_session_pool_(SessionId, _, _, closing)
+			) ->
+			throw(error(permission_error(close, s3_session, Session), Context))
+		;	session_state_(SessionId, _) ->
+			close_session_pools(SessionId),
 			retractall(session_state_(SessionId, _))
 		;	throw(error(existence_error(s3_session, Session), Context))
+		).
+
+	close_session_pools(SessionId) :-
+		(	session_pool_(SessionId, Transport, _, _, _, Pool) ->
+			Transport::close_connection_pool(Pool),
+			retractall(session_pool_(SessionId, Transport, _, _, _, Pool)),
+			close_session_pools(SessionId)
+		;	retired_session_pool_(SessionId, Transport, Pool, failed) ->
+			Transport::close_connection_pool(Pool),
+			retractall(retired_session_pool_(SessionId, Transport, Pool, failed)),
+			close_session_pools(SessionId)
+		;	true
 		).
 
 	current_session_options(Session, Options) :-
@@ -504,6 +701,10 @@
 		valid_endpoint(URL).
 	valid_option(addressing_style(AddressingStyle)) :-
 		once((AddressingStyle == virtual_hosted; AddressingStyle == path)).
+	valid_option(max_buckets(MaxBuckets)) :-
+		integer(MaxBuckets),
+		1 =< MaxBuckets,
+		MaxBuckets =< 10000.
 	valid_option(headers(Headers)) :-
 		is_list(Headers).
 	valid_option(version(http(Major, Minor))) :-
@@ -529,14 +730,13 @@
 	valid_option(amz_date(AmzDate)) :-
 		atom(AmzDate).
 
-	default_option(region('us-east-1')).
-	default_option(addressing_style(virtual_hosted)).
+	default_option(region('eu-west-2')).
+	default_option(utc_offset_seconds(0)).
 	default_option(headers([])).
 	default_option(version(http(1, 1))).
 	default_option(properties([])).
 	default_option(connection_options([])).
 	default_option(payload_hash_mode(signed)).
-	default_option(utc_offset_seconds(0)).
 
 	valid_endpoint(URL) :-
 		atom(URL),
@@ -547,5 +747,41 @@
 	valid_non_empty_atom(Atom) :-
 		atom(Atom),
 		Atom \== ''.
+
+:- end_object.
+
+
+:- object(s3_session_transport(_Transport_, _Session_),
+	implements(http_transport_protocol)).
+
+	:- info([
+		version is 1:0:0,
+		author is 'Paulo Moura',
+		date is 2026-12-19,
+		comment is 'HTTP request transport backed by the pools of an open S3 session.',
+		parameters is [
+			'Transport' - 'Underlying HTTP transport, or default for scheme-based selection.',
+			'Session' - 'The S3 session owning the pools.'
+		]
+	]).
+
+	supported_request_scheme(Scheme) :-
+		(	_Transport_ == default ->
+			once((Scheme == http; Scheme == https))
+		;	_Transport_::supported_request_scheme(Scheme)
+		).
+
+	exchange(Host, Port, Request, Response, Options) :-
+		(	_Transport_ == default ->
+			(	list::member(connection_transport(tls), Options) ->
+				Transport = http_process_transport
+			;	Transport = http_socket_transport
+			)
+		;	Transport = _Transport_
+		),
+		(	Transport::predicate_property(open_connection_pool(_, _, _, _), defined_in(_)) ->
+			s3_session(_Transport_)::pooled_exchange(_Session_, Transport, Host, Port, Request, Response, Options)
+		;	Transport::exchange(Host, Port, Request, Response, Options)
+		).
 
 :- end_object.

@@ -134,6 +134,57 @@ libraries to also support backends with bounded integers.
 `decode_body/4` now take the options list as their last argument. The same
 order applies to the body codec protocol and to `http_multipart::parse/4`.
 
+* CHANGED: The `s3` library's `presigned_post_object/4-5` predicates now
+return `post_form(URL, Fields)` with a signed policy. Submit the fields in a
+multipart POST to the bucket URL, followed by the file field. Remove
+`payload_hash_mode(signed)` and `payload_hash/1` from the POST options. Either
+option raises `domain_error(s3_post_option, Option)`.
+
+* CHANGED: Generating a presigned S3 GET or PUT URL with `payload_hash/1`
+in unsigned mode now throws a `consistency_error/3`. The
+`s3_signing::sign_request/8` predicate rejects the presigning-only
+`payload_hash/1` option.
+
+* CHANGED: The `s3` library defaults to region `eu-west-2` (Europe, London).
+Supply `region('us-east-1')` to keep targeting the previous default region.
+Signing assumes UTC (`utc_offset_seconds(0)`). The `utc_offset_seconds/1`
+option now also applies to explicit `request_time/1` values.
+
+* FIXED: The `s3` library rejects mismatches between an AWS regional endpoint
+and the signing region, and rejects virtual-hosted addressing for IP endpoints
+or dotted buckets on AWS HTTPS endpoints. Listing and copy operations require
+buffered responses. Downloads reject conflicting destinations, and copies reject
+a caller-supplied `x-amz-copy-source` header.
+
+* IMPROVED: The `s3` library's default HTTPS transport verifies server
+certificates and endpoint identities. When constructing AWS endpoints, the
+client defaults to path-style addressing for dotted bucket names. Bucket
+listings follow continuation tokens, use 1000 buckets per page by default
+on AWS endpoints, and accept `max_buckets/1` to set the page size. The client
+handles UTF-8 keys and query values, decodes URL-encoded object listings, and
+improves S3 XML parsing. It normalizes signed header values and reports HTTP
+status and available S3 error details, including errors embedded in HTTP 200
+copy responses.
+
+* IMPROVED: The `s3` library's `get_object/5` streams object bytes to disk
+with the standard HTTP transports and replaces the destination after the
+transfer succeeds. The destination's parent directory must exist and be
+writable even when replacing an existing writable file. `put_object/6` honors
+an explicit `Content-Type`. S3 signing hashes `file(Path)` and
+`file(Path, Offset, Length)` payloads in bounded chunks.
+See the [S3 limitations](library/s3/NOTES.md#current-limitations) for path
+expansion, destination symlinks, and file permissions.
+
+* IMPROVED: The `s3` library's sessions reuse HTTP connections and keep up
+to eight idle pools available for reuse. They close the least recently
+used idle pool while other sessions continue to run. Each later pooled
+exchange retries at most one failed pool closure. When the transport reports
+a disconnected pooled connection, the session can retry a `GET` or `HEAD`
+exchange once. `s3_session::close/1` throws
+`permission_error(close, s3_session, Session)` while the session has an active
+HTTP exchange or is closing an idle pool. The session remains open, and callers
+can retry once the operation finishes.
+
 * ADDED: The `http_core` library supports deferred response bodies backed
 by chunk producers. The `http_server_core` library writes and flushes each
 chunk as it becomes available, using chunked framing for HTTP/1.1 and close

@@ -22,6 +22,7 @@
 :- if(current_logtalk_flag(sockets, supported)).
 
 	:- initialization((
+		logtalk_load(base64(loader)),
 		logtalk_load(dates(loader)),
 		logtalk_load(hashes(loader)),
 		logtalk_load(hmac(loader)),

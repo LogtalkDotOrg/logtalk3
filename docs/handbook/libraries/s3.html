@@ -370,6 +370,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#current-scope">Current scope</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#basic-usage">Basic usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#migrating-presigned-post-uploads">Migrating presigned POST uploads</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#current-limitations">Current limitations</a></li>
 </ul>
 </li>
@@ -536,20 +537,47 @@ link in a web browser.</p>
 </section>
 <section id="basic-usage">
 <h2>Basic usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h2>
-<p>For typical file transfers, prefer the file-based arities:</p>
+<p>The default AWS region is <code class="docutils literal notranslate"><span class="pre">eu-west-2</span></code> (Europe, London). Supply
+<code class="docutils literal notranslate"><span class="pre">region('us-east-1')</span></code> to keep targeting the previous default region.
+When using an explicit AWS regional endpoint, specify its region if it
+differs from the default.</p>
+<p>The default HTTPS transport validates the server certificate and
+endpoint identity. To trust a custom CA, supply an OpenSSL CA file in
+<code class="docutils literal notranslate"><span class="pre">connection_options([openssl_arguments(['-CAfile',</span> <span class="pre">Path])])</span></code>. When the
+library constructs an AWS endpoint for a bucket with dots in its name,
+it defaults to path-style addressing for certificate compatibility. Use
+<code class="docutils literal notranslate"><span class="pre">addressing_style(path)</span></code> for dotted buckets on AWS HTTPS endpoints and
+for bucket operations on endpoints specified by IP address.</p>
+<p>Bucket listings use pages of 1000 buckets by default on AWS endpoints.
+Supply <code class="docutils literal notranslate"><span class="pre">max_buckets(Count)</span></code> to change the page size or request
+pagination on the first call to another S3-compatible endpoint.</p>
+<p>For typical file transfers, prefer the file-based arities.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">get_object/5</span></code> downloads an object to a local file path and returns
-response metadata separately.</p></li>
+response metadata separately. With the standard HTTP transports, it
+stages the download in the parent directory of <code class="docutils literal notranslate"><span class="pre">File</span></code> and replaces
+the destination after the transfer succeeds. The parent directory must
+exist and be writable even when the destination file already exists
+and is writable.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">put_object/6</span></code> uploads a local file path and returns the object ETag
-and response metadata separately.</p></li>
+and response metadata separately. Keep the source file unchanged until
+the upload finishes.</p></li>
 </ul>
-<p>The <code class="docutils literal notranslate"><span class="pre">presigned_get_object/4</span></code>, <code class="docutils literal notranslate"><span class="pre">presigned_put_object/4</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">presigned_post_object/4</span></code> predicates generate portable SigV4
-query-string URLs for external HTTP clients. They default to
-<code class="docutils literal notranslate"><span class="pre">UNSIGNED-PAYLOAD</span></code>, accept <code class="docutils literal notranslate"><span class="pre">expires(Seconds)</span></code> with a maximum of
-<code class="docutils literal notranslate"><span class="pre">604800</span></code> seconds, support signed payloads using
+<p>Bucket listings and object copies read the XML response in memory. An
+explicit <code class="docutils literal notranslate"><span class="pre">response_file/1</span></code> request property is incompatible with these
+operations. For object copies, the <code class="docutils literal notranslate"><span class="pre">Source</span></code> argument sets
+<code class="docutils literal notranslate"><span class="pre">x-amz-copy-source</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">presigned_get_object/4</span></code> and <code class="docutils literal notranslate"><span class="pre">presigned_put_object/4</span></code> predicates
+generate portable SigV4 query-string URLs for external HTTP clients.
+They default to <code class="docutils literal notranslate"><span class="pre">UNSIGNED-PAYLOAD</span></code>, accept <code class="docutils literal notranslate"><span class="pre">expires(Seconds)</span></code> with a
+maximum of <code class="docutils literal notranslate"><span class="pre">604800</span></code> seconds, support signed payloads using
 <code class="docutils literal notranslate"><span class="pre">payload_hash_mode(signed)</span></code> plus <code class="docutils literal notranslate"><span class="pre">payload_hash(Hash)</span></code>, and sign any
 extra request headers supplied using <code class="docutils literal notranslate"><span class="pre">headers/1</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">presigned_post_object/4</span></code> returns <code class="docutils literal notranslate"><span class="pre">post_form(URL,</span> <span class="pre">Fields)</span></code> with a
+signed policy. Submit each <code class="docutils literal notranslate"><span class="pre">Name-Value</span></code> pair as a field in a
+multipart/form-data POST to the bucket URL, followed by the <code class="docutils literal notranslate"><span class="pre">file</span></code>
+field. The POST policy supports <code class="docutils literal notranslate"><span class="pre">expires/1</span></code> and can bind upload
+metadata supplied in <code class="docutils literal notranslate"><span class="pre">headers/1</span></code>.</p>
 <p>Result terms for the predicates returning a <code class="docutils literal notranslate"><span class="pre">Result</span></code> argument are:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">delete_object/4</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">delete_result(Properties)</span></code></p></li>
@@ -597,7 +625,18 @@ local file:</p>
      ).
 </pre></div>
 </div>
-<p>Use an explicit session handle to carry defaults:</p>
+<p>Use an explicit session handle to carry defaults and reuse connections.
+Sessions keep separate connection pools for each endpoint and set of
+connection options. Each session retains up to eight idle pools, closing
+the least recently used idle pool as needed. Other sessions can continue
+while that pool closes. Later exchanges retry failed closes one at a
+time. Pools with requests in progress remain available until those
+requests finish.</p>
+<p><code class="docutils literal notranslate"><span class="pre">close/1</span></code> throws <code class="docutils literal notranslate"><span class="pre">permission_error(close,</span> <span class="pre">s3_session,</span> <span class="pre">Session)</span></code>
+while the session has an active HTTP exchange or is closing an idle
+pool. The session remains open, and callers can retry once the operation
+finishes.</p>
+<p>Closing a session closes its pools:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> s3_session(http_process_transport)<span class="o">::</span><span class="k">open</span>(
          <span class="nv">Session</span>,
          [
@@ -640,11 +679,11 @@ local file:</p>
      ).
 </pre></div>
 </div>
-<p>Generate a presigned POST URL for the same <code class="docutils literal notranslate"><span class="pre">report.txt</span></code> object:</p>
+<p>Generate a presigned POST form for the same <code class="docutils literal notranslate"><span class="pre">report.txt</span></code> object:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> s3_client<span class="o">::</span>presigned_post_object(
         photos,
         <span class="s">&#39;report.txt&#39;</span>,
-        <span class="nv">URL</span>,
+        post_form(<span class="nv">URL</span>, <span class="nv">Fields</span>),
         [
             endpoint(<span class="s">&#39;http://127.0.0.1:9000&#39;</span>),
             addressing_style(path),
@@ -674,14 +713,47 @@ local file:</p>
 the eventual HTTP client must send the same headers when dereferencing
 the URL.</p>
 </section>
+<section id="migrating-presigned-post-uploads">
+<h2>Migrating presigned POST uploads<a class="headerlink" href="#migrating-presigned-post-uploads" title="Link to this heading"></a></h2>
+<p>Presigned POST uploads now use a signed form policy. Update calls to
+<code class="docutils literal notranslate"><span class="pre">s3_client::presigned_post_object/4</span></code> and
+<code class="docutils literal notranslate"><span class="pre">s3_session::presigned_post_object/5</span></code> as follows.</p>
+<ol class="arabic simple">
+<li><p>Match the return value as <code class="docutils literal notranslate"><span class="pre">post_form(URL,</span> <span class="pre">Fields)</span></code>.</p></li>
+<li><p>Remove <code class="docutils literal notranslate"><span class="pre">payload_hash_mode(signed)</span></code> and <code class="docutils literal notranslate"><span class="pre">payload_hash/1</span></code> from the
+POST options. Either option raises
+<code class="docutils literal notranslate"><span class="pre">domain_error(s3_post_option,</span> <span class="pre">Option)</span></code>. If a shared session
+defaults to <code class="docutils literal notranslate"><span class="pre">payload_hash_mode(signed)</span></code>, pass
+<code class="docutils literal notranslate"><span class="pre">payload_hash_mode(unsigned)</span></code> in the POST call to override that
+default.</p></li>
+<li><p>Send a <code class="docutils literal notranslate"><span class="pre">multipart/form-data</span></code> POST to <code class="docutils literal notranslate"><span class="pre">URL</span></code>. Include each
+<code class="docutils literal notranslate"><span class="pre">Name-Value</span></code> pair from <code class="docutils literal notranslate"><span class="pre">Fields</span></code> as a form field, followed by the
+<code class="docutils literal notranslate"><span class="pre">file</span></code> field.</p></li>
+</ol>
+</section>
 <section id="current-limitations">
 <h2>Current limitations<a class="headerlink" href="#current-limitations" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Time signing defaults derive UTC from the local system clock plus the
-configurable <code class="docutils literal notranslate"><span class="pre">utc_offset_seconds/1</span></code> option. For deterministic use
-and tests, prefer passing <code class="docutils literal notranslate"><span class="pre">amz_date/1</span></code> or <code class="docutils literal notranslate"><span class="pre">request_time/1</span></code>.</p></li>
+<li><p>Signing assumes UTC by default (<code class="docutils literal notranslate"><span class="pre">utc_offset_seconds(0)</span></code>). If the
+system clock or an explicit <code class="docutils literal notranslate"><span class="pre">request_time/1</span></code> uses local time outside
+UTC, you <strong>must</strong> supply the offset in seconds east of UTC with
+<code class="docutils literal notranslate"><span class="pre">utc_offset_seconds/1</span></code>.</p></li>
 <li><p>Multipart uploads are not implemented yet.</p></li>
 <li><p>S3 Express / directory bucket APIs are outside the current scope.</p></li>
+<li><p>On backends without full Unicode support, object keys and listing
+filters are limited to characters the backend can represent. A single
+key with an unrepresentable character can make <code class="docutils literal notranslate"><span class="pre">list_objects_v2/4</span></code>
+fail with <code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code>, even with
+<code class="docutils literal notranslate"><span class="pre">encoding_type(url)</span></code>.</p></li>
+<li><p>The Prolog backend may expand local upload and download paths. Use
+filenames without wildcard patterns or environment-variable references
+for these transfers.</p></li>
+<li><p>Publishing a file-backed download can replace a destination symlink
+with a regular file at the link’s path.</p></li>
+<li><p>The replacement carries the temporary file’s ownership and
+permissions, including any inherited ACL. The process’s umask and the
+destination directory’s ACL can affect access during the transfer and
+after replacement.</p></li>
 </ul>
 </section>
 </section>

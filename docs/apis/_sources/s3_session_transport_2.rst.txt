@@ -1,0 +1,63 @@
+.. index:: single: s3_session_transport(Transport,Session)
+.. _s3_session_transport/2:
+
+.. rst-class:: right
+
+**object**
+
+``s3_session_transport(Transport,Session)``
+===========================================
+
+* ``Transport`` - Underlying HTTP transport, or default for scheme-based selection.
+* ``Session`` - The S3 session owning the pools.
+
+
+HTTP request transport backed by the pools of an open S3 session.
+
+| **Availability:** 
+|    ``logtalk_load(s3(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-19
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Implements:**
+|    ``public`` :ref:`http_transport_protocol <http_transport_protocol/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`s3_session(HTTPTransport) <s3_session/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`http_transport_protocol/0::close_connection/1`  :ref:`http_transport_protocol/0::close_connection_pool/1`  :ref:`http_transport_protocol/0::close_listener/1`  :ref:`http_transport_protocol/0::connection_pool_stats/2`  :ref:`http_transport_protocol/0::connection_streams/3`  :ref:`http_transport_protocol/0::exchange/3`  :ref:`http_transport_protocol/0::exchange/4`  :ref:`http_transport_protocol/0::exchange/5`  :ref:`http_transport_protocol/0::exchange_sequence/3`  :ref:`http_transport_protocol/0::exchange_sequence/4`  :ref:`http_transport_protocol/0::open_connection/4`  :ref:`http_transport_protocol/0::open_connection_pool/4`  :ref:`http_transport_protocol/0::open_listener/4`  :ref:`http_transport_protocol/0::request_listener_shutdown/1`  :ref:`http_transport_protocol/0::request_shutdown/1`  :ref:`http_transport_protocol/0::serve_listener/4`  :ref:`http_transport_protocol/0::serve_listener/5`  :ref:`http_transport_protocol/0::serve_once/3`  :ref:`http_transport_protocol/0::serve_sse_once/5`  :ref:`http_transport_protocol/0::serve_until_shutdown/4`  :ref:`http_transport_protocol/0::serve_until_shutdown/5`  :ref:`http_transport_protocol/0::serve_websocket_once/5`  :ref:`http_transport_protocol/0::supported_request_scheme/1`  :ref:`http_transport_protocol/0::supported_websocket_scheme/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

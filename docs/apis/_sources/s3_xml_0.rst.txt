@@ -14,16 +14,18 @@ Adapter layer mapping S3 XML responses to stable library terms.
 |    ``logtalk_load(s3(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:1
-| **Date:** 2026-08-02
+| **Version:** 1:1:0
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
 | **Uses:**
+|    :ref:`http_core <http_core/0>`
 |    :ref:`list <list/0>`
 |    :ref:`user <user/0>`
+|    :ref:`utf_8 <utf_8/0>`
 |    :ref:`xml <xml/0>`
 
 | **Remarks:**
@@ -38,6 +40,25 @@ Adapter layer mapping S3 XML responses to stable library terms.
 
 Public predicates
 -----------------
+
+.. index:: list_buckets_response/3
+.. _s3_xml/0::list_buckets_response/3:
+
+``list_buckets_response/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Parses a ListBuckets XML response body and returns the continuation token as a singleton list when another page is available.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``list_buckets_response(Body,Buckets,Continuation)``
+| **Mode and number of proofs:**
+|    ``list_buckets_response(+compound,-compound,-list(atom))`` - ``one_or_error``
+
+
+------------
 
 .. index:: list_buckets_response/2
 .. _s3_xml/0::list_buckets_response/2:
@@ -95,7 +116,7 @@ Parses a ListObjectsV2 XML response body.
 ``copy_object_response/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Parses a CopyObject XML response body.
+Parses a CopyObject XML response body into a copy result or an embedded S3 error.
 
 | **Compilation flags:**
 |    ``static``

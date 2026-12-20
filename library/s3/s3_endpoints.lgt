@@ -20,12 +20,12 @@
 
 
 :- object(s3_endpoints,
-	imports(options)).
+	imports((options, http_origin_site_helpers))).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-11-06,
+		date is 2026-12-20,
 		comment is 'Endpoint and canonical-URI helpers for S3-compatible services.'
 	]).
 
@@ -35,7 +35,7 @@
 		comment is 'Builds the request base URL plus signing endpoint context for an S3 operation.',
 		argnames is ['Operation', 'Bucket', 'Key', 'URL', 'Endpoint', 'Options'],
 		remarks is [
-			'Option ``region/1``' - 'AWS region to use when ``endpoint/1`` is absent. Defaults to ``us-east-1``.',
+			'Option ``region/1``' - 'AWS region for the default endpoint. With an explicit AWS regional endpoint, this option must match the endpoint region. Defaults to ``eu-west-2``.',
 			'Option ``endpoint/1``' - 'Optional custom S3-compatible base endpoint URL, which may include a path prefix.',
 			'Option ``addressing_style/1``' - 'Endpoint addressing style, either ``virtual_hosted`` or ``path``. Defaults to ``virtual_hosted``.'
 		],
@@ -45,7 +45,10 @@
 			'``Bucket`` is neither a variable not a valid bucket' - domain_error(s3_request, 'Bucket'),
 			'``Key`` is a variable' - instantiation_error,
 			'``Key`` is neither a variable not a valid key' - domain_error(s3_request, 'Key'),
-			'``Options`` contains an invalid endpoint or addressing style' - domain_error(s3_endpoint, 'Endpoint')
+			'``Options`` contains an invalid endpoint or addressing style' - domain_error(s3_endpoint, 'Endpoint'),
+			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
+			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
+			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted))
 		]
 	]).
 
@@ -94,90 +97,113 @@
 		]
 	]).
 
-	canonical_uri(Operation, endpoint_context(BasePath, AddressingStyle), Bucket, Key, CanonicalURI) :-
+	canonical_uri(Operation, Context, Bucket, Key, CanonicalURI) :-
+		(	nonvar(Context),
+			Context = endpoint_context(BasePath, AddressingStyle),
+			(AddressingStyle == virtual_hosted; AddressingStyle == path) ->
+			true
+		;	domain_error(s3_endpoint, Context)
+		),
+		validate_operation(Operation),
 		operation_bucket_required(Operation, BucketRequired),
 		operation_key_required(Operation, KeyRequired),
-		validate_operation(Operation),
 		validate_bucket_requirement(BucketRequired, Bucket),
 		validate_key_requirement(KeyRequired, Key),
 		normalize_base_path(BasePath, NormalizedBasePath),
-		path_segments(AddressingStyle, Bucket, Key, Segments),
+		(	KeyRequired == true ->
+			atom_codes(Key, Codes),
+			split_codes(Codes, 0'/, KeySegments)
+		;	KeySegments = []
+		),
+		(	AddressingStyle == path, BucketRequired == true ->
+			Segments = [Bucket| KeySegments]
+		;	Segments = KeySegments
+		),
 		encoded_segments(Segments, EncodedSegments),
 		canonical_path(NormalizedBasePath, EncodedSegments, CanonicalURI).
 
 	endpoint_context(Options, Operation, Bucket, Scheme, HostHeader, BasePath, AddressingStyle) :-
-		^^option(addressing_style(AddressingStyle), Options),
+		effective_addressing_style(Options, Bucket, AddressingStyle),
+		^^option(region(Region), Options),
 		(	^^option(endpoint(Endpoint), Options) ->
-			custom_endpoint_context(Endpoint, Operation, Bucket, AddressingStyle, Scheme, HostHeader, BasePath)
-		;	^^option(region(Region), Options),
-			aws_endpoint_context(Region, Operation, Bucket, AddressingStyle, Scheme, HostHeader),
+			custom_endpoint_context(Endpoint, Region, Operation, Bucket, AddressingStyle, Scheme, HostHeader, BasePath)
+		;	aws_endpoint_context(Region, Operation, Bucket, AddressingStyle, Scheme, HostHeader),
 			BasePath = ''
 		).
 
-	custom_endpoint_context(Endpoint, Operation, Bucket, AddressingStyle, Scheme, HostHeader, BasePath) :-
+	effective_addressing_style(Options, Bucket, Style) :-
+		(	^^option(addressing_style(Style), Options) ->
+			true
+		;	\+ ^^option(endpoint(_), Options),
+			atom(Bucket),
+			sub_atom(Bucket, _, _, _, '.') ->
+			Style = path
+		;	Style = virtual_hosted
+		).
+
+	custom_endpoint_context(Endpoint, Region, Operation, Bucket, AddressingStyle, Scheme, HostHeader, BasePath) :-
 		url(atom)::parse(Endpoint, Components),
 		member(scheme(Scheme), Components),
 		(Scheme == http ; Scheme == https),
 		member(authority(Authority), Components),
 		!,
+		check_custom_endpoint_options(Endpoint, Scheme, Authority, Region, Operation, Bucket, AddressingStyle),
 		(	member(path(Path), Components) ->
 			BasePath = Path
 		;	BasePath = ''
 		),
-		resolve_custom_host_header(Operation, AddressingStyle, Bucket, Authority, HostHeader).
-	custom_endpoint_context(Endpoint, _Operation, _Bucket, _AddressingStyle, _Scheme, _HostHeader, _BasePath) :-
+		resolve_host_header(Operation, AddressingStyle, Bucket, Authority, HostHeader).
+	custom_endpoint_context(Endpoint, _Region, _Operation, _Bucket, _AddressingStyle, _Scheme, _HostHeader, _BasePath) :-
 		domain_error(s3_endpoint, Endpoint).
 
-	resolve_custom_host_header(list_buckets, _AddressingStyle, _Bucket, Authority, Authority) :-
-		!.
-	resolve_custom_host_header(_Operation, path, _Bucket, Authority, Authority).
-	resolve_custom_host_header(_Operation, virtual_hosted, Bucket, Authority, HostHeader) :-
-		validate_bucket_requirement(true, Bucket),
-		atomic_list_concat([Bucket, Authority], '.', HostHeader).
+	check_custom_endpoint_options(Endpoint, Scheme, Authority, Region, Operation, Bucket, Style) :-
+		(	^^authority_endpoint(Authority, allow_userinfo, Host, _) ->
+			(	aws_regional_host(Host, EndpointRegion) ->
+				(	EndpointRegion == Region ->
+					true
+				;	consistency_error(s3_endpoint_options, endpoint(Endpoint), region(Region))
+				),
+				check_aws_addressing_style(Scheme, Operation, Bucket, Style)
+			;	Host == 's3.amazonaws.com' ->
+				check_aws_addressing_style(Scheme, Operation, Bucket, Style)
+			;	Style == virtual_hosted, operation_bucket_required(Operation, true), ^^ip_literal_host(Host) ->
+				consistency_error(s3_endpoint_options, endpoint(Endpoint), addressing_style(Style))
+			;	true
+			)
+		;	true
+		).
+
+	aws_regional_host(Host, Region) :-
+		^^host_labels(Host, [s3| Labels]),
+		(	Labels = [dualstack, Region| Domain] ->
+			true
+		;	Labels = [Region| Domain]
+		),
+		aws_domain(Domain).
+
+	aws_domain([amazonaws, com]).
+	aws_domain([amazonaws, com, cn]).
 
 	aws_endpoint_context(Region, Operation, Bucket, AddressingStyle, https, HostHeader) :-
-		aws_base_host(Region, Operation, BaseHost),
-		resolve_aws_host_header(Operation, AddressingStyle, Bucket, BaseHost, HostHeader).
+		check_aws_addressing_style(https, Operation, Bucket, AddressingStyle),
+		atomic_list_concat(['s3', Region, 'amazonaws.com'], '.', BaseHost),
+		resolve_host_header(Operation, AddressingStyle, Bucket, BaseHost, HostHeader).
 
-	aws_base_host(Region, list_buckets, Host) :-
-		!,
-		atomic_list_concat(['s3', Region, 'amazonaws.com'], '.', Host).
-	aws_base_host(Region, _Operation, Host) :-
-		atomic_list_concat(['s3', Region, 'amazonaws.com'], '.', Host).
+	check_aws_addressing_style(Scheme, Operation, Bucket, Style) :-
+		(	Scheme == https, Style == virtual_hosted, operation_bucket_required(Operation, true),
+			atom(Bucket), sub_atom(Bucket, _, _, _, '.') ->
+			consistency_error(s3_endpoint_options, bucket(Bucket), addressing_style(Style))
+		;	true
+		).
 
-	resolve_aws_host_header(list_buckets, _AddressingStyle, _Bucket, BaseHost, BaseHost) :-
+	resolve_host_header(list_buckets, _AddressingStyle, _Bucket, BaseHost, BaseHost) :-
 		!.
-	resolve_aws_host_header(_Operation, path, _Bucket, BaseHost, BaseHost).
-	resolve_aws_host_header(_Operation, virtual_hosted, Bucket, BaseHost, HostHeader) :-
+	resolve_host_header(_Operation, path, _Bucket, BaseHost, BaseHost) :-
+		!.
+	resolve_host_header(_Operation, virtual_hosted, Bucket, BaseHost, HostHeader) :-
 		validate_bucket_requirement(true, Bucket),
 		atomic_list_concat([Bucket, BaseHost], '.', HostHeader).
 
-	path_segments(virtual_hosted, _Bucket, Key, Segments) :-
-		key_segments(Key, Segments).
-	path_segments(path, Bucket, Key, Segments) :-
-		bucket_key_segments(Bucket, Key, Segments).
-
-	key_segments(Key, []) :-
-		(	var(Key) ; Key == none ),
-		!.
-	key_segments(Key, Segments) :-
-		atom(Key),
-		!,
-		atom_codes(Key, Codes),
-		split_codes(Codes, 0'/, Segments).
-	key_segments(Key, _Segments) :-
-		type_error(atom, Key).
-
-	bucket_key_segments(Bucket, Key, Segments) :-
-		(	var(Bucket) ->
-			Segments = []
-		;	Bucket == none ->
-			Segments = []
-		;	Segments = [Bucket| KeySegments],
-			key_segments(Key, KeySegments)
-		).
-
-	split_codes([], _Separator, ['']).
 	split_codes(Codes, Separator, Segments) :-
 		split_codes(Codes, Separator, [], [], ReversedSegments),
 		reverse(ReversedSegments, Segments).
@@ -186,6 +212,7 @@
 		reverse(Current0, CurrentCodes),
 		atom_codes(Segment, CurrentCodes).
 	split_codes([Separator| Codes], Separator, Current0, Segments0, Segments) :-
+		!,
 		reverse(Current0, CurrentCodes),
 		atom_codes(Segment, CurrentCodes),
 		split_codes(Codes, Separator, [], [Segment| Segments0], Segments).
@@ -199,7 +226,8 @@
 
 	encode_segment(Segment, Encoded) :-
 		atom_codes(Segment, Codes),
-		encode_segment_codes(Codes, EncodedCodes),
+		utf_8::codes_to_bytes(Codes, Bytes),
+		encode_segment_codes(Bytes, EncodedCodes),
 		atom_codes(Encoded, EncodedCodes).
 
 	encode_segment_codes([], []).
@@ -211,13 +239,10 @@
 		),
 		encode_segment_codes(Codes, Rest).
 
-	canonical_path('', [], '/').
-	canonical_path('', Segments, Path) :-
-		Segments \== [],
-		!,
-		atomic_list_concat(Segments, '/', Joined),
-		atomic_list_concat(['/', Joined], Path).
-	canonical_path(BasePath, [], BasePath).
+	canonical_path('', [], '/') :-
+		!.
+	canonical_path(BasePath, [], BasePath) :-
+		!.
 	canonical_path(BasePath, Segments, Path) :-
 		atomic_list_concat(Segments, '/', Joined),
 		(	BasePath == ('/') ->
@@ -270,7 +295,8 @@
 	operation_key_required(copy_object, true).
 
 	validate_operation(Operation) :-
-		(	operation_bucket_required(Operation, _),
+		(	nonvar(Operation),
+			operation_bucket_required(Operation, _),
 			operation_key_required(Operation, _) ->
 			true
 		;	domain_error(s3_operation, Operation)
@@ -290,7 +316,7 @@
 	validate_key_requirement(false, _Key) :-
 		!.
 	validate_key_requirement(true, Key) :-
-		(	atom(Key) ->
+		(	atom(Key), Key \== '' ->
 			true
 		;	var(Key) ->
 			instantiation_error
@@ -304,8 +330,7 @@
 	valid_option(addressing_style(AddressingStyle)) :-
 		once((AddressingStyle == virtual_hosted; AddressingStyle == path)).
 
-	default_option(region('us-east-1')).
-	default_option(addressing_style(virtual_hosted)).
+	default_option(region('eu-west-2')).
 
 	valid_endpoint(URL) :-
 		atom(URL),

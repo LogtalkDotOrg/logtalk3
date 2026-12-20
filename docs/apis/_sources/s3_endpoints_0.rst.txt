@@ -14,8 +14,8 @@ Endpoint and canonical-URI helpers for S3-compatible services.
 |    ``logtalk_load(s3(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:1
-| **Date:** 2026-11-06
+| **Version:** 1:1:0
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -23,10 +23,12 @@ Endpoint and canonical-URI helpers for S3-compatible services.
 
 | **Imports:**
 |    ``public`` :ref:`options <options/0>`
+|    ``public`` :ref:`http_origin_site_helpers <http_origin_site_helpers/0>`
 | **Uses:**
 |    :ref:`list <list/0>`
 |    :ref:`url(Representation) <url/1>`
 |    :ref:`user <user/0>`
+|    :ref:`utf_8 <utf_8/0>`
 
 | **Remarks:**
 |    (none)
@@ -70,10 +72,16 @@ Builds the request base URL plus signing endpoint context for an S3 operation.
 |        ``domain_error(s3_request,Key)``
 |    ``Options`` contains an invalid endpoint or addressing style:
 |        ``domain_error(s3_endpoint,Endpoint)``
+|    The region differs from the AWS regional endpoint:
+|        ``consistency_error(s3_endpoint_options,endpoint(Endpoint),region(Region))``
+|    Virtual-hosted addressing requires a DNS name:
+|        ``consistency_error(s3_endpoint_options,endpoint(Endpoint),addressing_style(virtual_hosted))``
+|    An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name:
+|        ``consistency_error(s3_endpoint_options,bucket(Bucket),addressing_style(virtual_hosted))``
 
 | **Remarks:**
 
-    - Option ``region/1``: AWS region to use when ``endpoint/1`` is absent. Defaults to ``us-east-1``.
+    - Option ``region/1``: AWS region for the default endpoint. With an explicit AWS regional endpoint, this option must match the endpoint region. Defaults to ``eu-west-2``.
     - Option ``endpoint/1``: Optional custom S3-compatible base endpoint URL, which may include a path prefix.
     - Option ``addressing_style/1``: Endpoint addressing style, either ``virtual_hosted`` or ``path``. Defaults to ``virtual_hosted``.
 

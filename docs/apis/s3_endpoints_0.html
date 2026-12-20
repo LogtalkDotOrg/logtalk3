@@ -385,6 +385,7 @@
 <li class="toctree-l3"><a class="reference internal" href="s3_headers_0.html">s3_headers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s3_protocol_0.html">s3_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s3_session_1.html">s3_session(HTTPTransport)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="s3_session_transport_2.html">s3_session_transport(Transport,Session)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s3_signing_0.html">s3_signing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="s3_xml_0.html">s3_xml</a></li>
 </ul>
@@ -523,8 +524,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:1</div>
-<div class="line"><strong>Date:</strong> 2026-11-06</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-20</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -536,12 +537,14 @@
 <div class="line"><strong>Imports:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="options_0.html#options-0"><span class="std std-ref">options</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="http_origin_site_helpers_0.html#http-origin-site-helpers-0"><span class="std std-ref">http_origin_site_helpers</span></a></div>
 </div>
 <div class="line"><strong>Uses:</strong></div>
 <div class="line-block">
 <div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
 <div class="line"><a class="reference internal" href="url_1.html#url-1"><span class="std std-ref">url(Representation)</span></a></div>
 <div class="line"><a class="reference internal" href="user_0.html#user-0"><span class="std std-ref">user</span></a></div>
+<div class="line"><a class="reference internal" href="utf_8_0.html#utf-8-0"><span class="std std-ref">utf_8</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -618,6 +621,18 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
+<div class="line">The region differs from the AWS regional endpoint:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_endpoint_options,endpoint(Endpoint),region(Region))</span></code></div>
+</div>
+<div class="line">Virtual-hosted addressing requires a DNS name:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_endpoint_options,endpoint(Endpoint),addressing_style(virtual_hosted))</span></code></div>
+</div>
+<div class="line">An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_endpoint_options,bucket(Bucket),addressing_style(virtual_hosted))</span></code></div>
+</div>
 </div>
 </div>
 <div class="line-block">
@@ -625,7 +640,7 @@
 </div>
 <blockquote>
 <div><ul class="simple">
-<li><p>Option <code class="docutils literal notranslate"><span class="pre">region/1</span></code>: AWS region to use when <code class="docutils literal notranslate"><span class="pre">endpoint/1</span></code> is absent. Defaults to <code class="docutils literal notranslate"><span class="pre">us-east-1</span></code>.</p></li>
+<li><p>Option <code class="docutils literal notranslate"><span class="pre">region/1</span></code>: AWS region for the default endpoint. With an explicit AWS regional endpoint, this option must match the endpoint region. Defaults to <code class="docutils literal notranslate"><span class="pre">eu-west-2</span></code>.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">endpoint/1</span></code>: Optional custom S3-compatible base endpoint URL, which may include a path prefix.</p></li>
 <li><p>Option <code class="docutils literal notranslate"><span class="pre">addressing_style/1</span></code>: Endpoint addressing style, either <code class="docutils literal notranslate"><span class="pre">virtual_hosted</span></code> or <code class="docutils literal notranslate"><span class="pre">path</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">virtual_hosted</span></code>.</p></li>
 </ul>

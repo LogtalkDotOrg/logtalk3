@@ -23,19 +23,20 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 2:0:0,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-20,
 		comment is 'AWS Signature Version 4 helpers specialized for S3.'
 	]).
 
 	:- public(payload_hash/2).
 	:- mode(payload_hash(+compound, -atom), one_or_error).
 	:- info(payload_hash/2, [
-		comment is 'Returns the hexadecimal SHA-256 payload hash for a normalized HTTP body term.',
+		comment is 'Returns the hexadecimal SHA-256 payload hash for a request body. File payloads are ``file(Path)`` for a whole file or ``file(Path, Offset, Length)`` for a byte range.',
 		argnames is ['Body', 'Hash'],
 		exceptions is [
-			'``Body`` is not a valid normalized HTTP body term' - domain_error(http_body, 'Body'),
+			'``Body`` is not a supported request body' - domain_error(http_body, 'Body'),
+			'The requested file range extends past the end of the file' - domain_error(http_body_file_range, 'File'),
 			'No registered HTTP body codec exists for the body media type when codec-based encoding is required' - existence_error(http_body_codec, 'MediaType')
 		]
 	]).
@@ -64,22 +65,26 @@
 	:- public(sign_request/8).
 	:- mode(sign_request(+atom, +atom, +atom, +list(pair), +compound, +list(compound), -list(compound), +list(compound)), one_or_error).
 	:- info(sign_request/8, [
-		comment is 'Signs an S3 request and returns the final normalized header list.',
-		argnames is ['Method', 'HostHeader', 'CanonicalURI', 'QueryPairs', 'Body', 'Headers', 'SignedHeaders', 'Options'],
+		comment is 'Signs an S3 request and returns the final normalized header list. File payloads are ``file(Path)`` for a whole file or ``file(Path, Offset, Length)`` for a byte range.',
+		argnames is [
+			'Method', 'HostHeader', 'CanonicalURI', 'QueryPairs', 'Body', 'Headers', 'SignedHeaders',
+			'Options'
+		],
 		remarks is [
 			'Option ``credentials/1``' - 'Required access credentials as ``credentials(access_key_id(AccessKeyId), secret_access_key(SecretAccessKey))``.',
 			'Option ``session_token/1``' - 'Optional session token for temporary credentials.',
-			'Option ``region/1``' - 'AWS region for the credential scope. Defaults to ``us-east-1``.',
+			'Option ``region/1``' - 'AWS region for the credential scope. Defaults to ``eu-west-2``.',
 			'Option ``payload_hash_mode/1``' - 'Payload signing mode, either ``signed`` or ``unsigned``. Defaults to ``signed``.',
 			'Option ``request_time/1``' - 'Optional explicit local request time as ``date_time(Year, Month, Day, Hours, Minutes, Seconds)``.',
-			'Option ``utc_offset_seconds/1``' - 'UTC offset used to derive the signing time from the local clock. Defaults to ``0``.',
+			'Option ``utc_offset_seconds/1``' - 'Offset in seconds east of UTC for a local clock or explicit local request time. Defaults to ``0``.',
 			'Option ``amz_date/1``' - 'Optional explicit AWS SigV4 timestamp overriding any derived request time.'
 		],
 		exceptions is [
 			'``Options`` is missing valid credentials' - domain_error(s3_credentials, missing),
-			'``Body`` is not a valid normalized HTTP body term' - domain_error(http_body, 'Body'),
+			'``Body`` is not a supported request body' - domain_error(http_body, 'Body'),
 			'``Headers`` contains a managed or invalid signed header' - domain_error(s3_managed_header, 'Header'),
-			'The signing timestamp is invalid' - domain_error(s3_amz_date, 'AmzDate')
+			'The signing timestamp is invalid' - domain_error(s3_amz_date, 'AmzDate'),
+			'``Options`` contains an unsupported option, such as the presigning-only ``payload_hash/1``' - domain_error(option, 'Option')
 		]
 	]).
 
@@ -91,11 +96,11 @@
 		remarks is [
 			'Option ``credentials/1``' - 'Required access credentials as ``credentials(access_key_id(AccessKeyId), secret_access_key(SecretAccessKey))``.',
 			'Option ``session_token/1``' - 'Optional session token for temporary credentials. It is emitted as the ``X-Amz-Security-Token`` query parameter.',
-			'Option ``region/1``' - 'AWS region for the credential scope. Defaults to ``us-east-1``.',
+			'Option ``region/1``' - 'AWS region for the credential scope. Defaults to ``eu-west-2``.',
 			'Option ``payload_hash_mode/1``' - 'Presigned URLs default to ``unsigned`` payload hashing and use ``UNSIGNED-PAYLOAD``. Use ``signed`` together with ``payload_hash/1`` to sign a precomputed payload hash.',
 			'Option ``payload_hash/1``' - 'Precomputed hexadecimal SHA-256 payload hash required when ``payload_hash_mode(signed)`` is selected.',
 			'Option ``request_time/1``' - 'Optional explicit local request time as ``date_time(Year, Month, Day, Hours, Minutes, Seconds)``.',
-			'Option ``utc_offset_seconds/1``' - 'UTC offset used to derive the signing time from the local clock. Defaults to ``0``.',
+			'Option ``utc_offset_seconds/1``' - 'Offset in seconds east of UTC for a local clock or explicit local request time. Defaults to ``0``.',
 			'Option ``amz_date/1``' - 'Optional explicit AWS SigV4 timestamp overriding any derived request time.',
 			'Option ``expires/1``' - 'Presigned URL lifetime in seconds. Defaults to ``900`` and must not exceed ``604800``.'
 		],
@@ -104,12 +109,21 @@
 			'``Headers`` contains a managed or invalid signed header' - domain_error(s3_managed_header, 'Header'),
 			'The signing timestamp is invalid' - domain_error(s3_amz_date, 'AmzDate'),
 			'The expiration is invalid or outside the AWS SigV4 range' - domain_error(s3_presign_expires, 'Expires'),
-			'The payload hash is missing, invalid, or incompatible with unsigned mode' - domain_error(s3_presign_payload_hash, 'Hash')
+			'Signed mode requires a payload hash' - domain_error(s3_presign_payload_hash, missing),
+			'The payload hash is invalid' - domain_error(s3_payload_hash, 'Hash'),
+			'Unsigned mode was selected with a payload hash' - consistency_error(s3_presign_options, payload_hash_mode(unsigned), payload_hash('Hash'))
 		]
 	]).
 
+	:- public(presigned_post_fields/5).
+	:- mode(presigned_post_fields(+atom, +atom, +list(pair), -list(pair), +list(compound)), one_or_error).
+	:- info(presigned_post_fields/5, [
+		comment is 'Builds the form fields and signed policy for an authenticated S3 POST upload.',
+		argnames is ['Bucket', 'Key', 'Headers', 'Fields', 'Options']
+	]).
+
 	:- uses(date, [
-		local_to_utc/3
+		date_time_to_unix/2, format_date_time/4, unix_to_date_time/2, valid_date_time/1
 	]).
 
 	:- uses(hmac, [
@@ -117,7 +131,7 @@
 	]).
 
 	:- uses(http_core, [
-		generate_body/3
+		generate_body/3, header_wire_value/3
 	]).
 
 	:- uses(list, [
@@ -125,7 +139,7 @@
 	]).
 
 	:- uses(os, [
-		date_time/7
+		date_time/7, file_size/2
 	]).
 
 	:- uses(term_io, [
@@ -137,8 +151,87 @@
 	]).
 
 	payload_hash(Body, Hash) :-
+		prepare_signing_body(Body, HTTPBody),
+		http_payload_hash(HTTPBody, Hash).
+
+	prepare_signing_body(Body, HTTPBody) :-
+		(	nonvar(Body),
+			Body = content(MediaType, Payload),
+			nonvar(Payload) ->
+			(	Payload = file(Path) ->
+				http_core::request(put, origin('/'), http(1, 1), [], content(MediaType, file(Path, 0, 0)), [], _),
+				file_size(Path, Length),
+				HTTPBody = content(MediaType, file(Path, 0, Length))
+			;	Payload = file(_, _) ->
+				domain_error(http_body, Body)
+			;	HTTPBody = Body
+			)
+		;	HTTPBody = Body
+		).
+
+	http_payload_hash(Body, Hash) :-
+		nonvar(Body),
+		Body = content(_, File),
+		nonvar(File),
+		File = file(Path, Offset, Length),
+		!,
+		http_core::request(put, origin('/'), http(1, 1), [], Body, [], _),
+		open(Path, read, Stream, [type(binary)]),
+		(	catch(
+				(	skip_file_prefix(Stream, Offset, File),
+					new_payload_hash(State),
+					hash_file_chunks(Stream, Length, File, State, Hash)
+				),
+				Error,
+				(close(Stream), throw(Error))
+			) ->
+			close(Stream)
+		;	close(Stream),
+			fail
+		).
+	http_payload_hash(Body, Hash) :-
 		http_core::generate_body(bytes(Bytes), Body, []),
 		sha256::hash(Bytes, Hash).
+
+	skip_file_prefix(_, 0, _) :-
+		!.
+	skip_file_prefix(Stream, Offset, File) :-
+		ChunkLength is min(Offset, 8192),
+		read_file_chunk(Stream, ChunkLength, File, _),
+		Remaining is Offset - ChunkLength,
+		skip_file_prefix(Stream, Remaining, File).
+
+	hash_file_chunks(_, 0, _, State, Hash) :-
+		!,
+		final_payload_hash(State, Hash).
+	hash_file_chunks(Stream, Length, File, State0, Hash) :-
+		ChunkLength is min(Length, 8192),
+		hash_file_chunk(Stream, ChunkLength, File, State0, State),
+		Remaining is Length - ChunkLength,
+		hash_file_chunks(Stream, Remaining, File, State, Hash).
+
+	hash_file_chunk(Stream, Length, File, State0, State) :-
+		read_file_chunk(Stream, Length, File, Data),
+		update_payload_hash(State0, Data, State).
+
+	read_file_chunk(_, 0, _, []) :-
+		!.
+	read_file_chunk(Stream, Length, File, [Byte| Bytes]) :-
+		get_byte(Stream, Byte),
+		(	Byte =:= -1 ->
+			domain_error(http_body_file_range, File)
+		;	Remaining is Length - 1,
+			read_file_chunk(Stream, Remaining, File, Bytes)
+		).
+
+	new_payload_hash(State) :-
+		sha256::new_hash_state(State).
+
+	update_payload_hash(State0, Bytes, State) :-
+		sha256::update_hash_state(State0, Bytes, State).
+
+	final_payload_hash(State, Hash) :-
+		sha256::final_hash_state(State, Hash).
 
 	canonical_query(Pairs, Query) :-
 		valid_query_pairs(Pairs),
@@ -177,7 +270,8 @@
 		reject_managed_headers(Headers0),
 		credentials(MergedOptions, AccessKeyId, SecretAccessKey),
 		region(MergedOptions, Region),
-		resolve_payload_hash(Body, MergedOptions, PayloadHash),
+		prepare_signing_body(Body, HTTPBody),
+		resolve_payload_hash(HTTPBody, MergedOptions, PayloadHash),
 		resolve_amz_date(MergedOptions, AmzDate, DateStamp),
 		session_token_header(MergedOptions, TokenHeaders),
 		append([
@@ -212,11 +306,82 @@
 		signature(SecretAccessKey, DateStamp, Region, StringToSign, Signature),
 		append(UnsignedQueryPairs, ['X-Amz-Signature'-Signature], QueryPairs).
 
+	presigned_post_fields(Bucket, Key, Headers, Fields, Options) :-
+		check_presign_options(Options),
+		(	^^option(payload_hash_mode(signed), Options) ->
+			domain_error(s3_post_option, payload_hash_mode(signed))
+		;	^^option(payload_hash(Hash), Options) ->
+			domain_error(s3_post_option, payload_hash(Hash))
+		;	true
+		),
+		credentials(Options, AccessKey, SecretKey),
+		region(Options, Region),
+		resolve_amz_date(Options, AmzDate, DateStamp),
+		resolve_presign_expires(Options, Expires),
+		credential_scope(DateStamp, Region, Scope),
+		atom_concat(AccessKey, '/', CredentialPrefix),
+		atom_concat(CredentialPrefix, Scope, Credential),
+		post_form_metadata(Headers, Metadata),
+		(	^^option(session_token(Token), Options) ->
+			TokenFields = ['x-amz-security-token'-Token]
+		;	TokenFields = []
+		),
+		append([
+			[key-Key, 'x-amz-algorithm'-'AWS4-HMAC-SHA256', 'x-amz-credential'-Credential, 'x-amz-date'-AmzDate],
+			TokenFields,
+			Metadata
+		], PolicyFields),
+		post_policy_conditions([bucket-Bucket| PolicyFields], Conditions),
+		amz_date_time(AmzDate, DateTime),
+		date_time_to_unix(DateTime, IssuedAt),
+		ExpirationTime is IssuedAt + Expires,
+		unix_to_date_time(ExpirationTime, ExpirationDate),
+		format_date_time(ExpirationDate, 0, rfc3339, Expiration),
+		json(atom)::generate(codes(PolicyCodes), {expiration-Expiration, conditions-Conditions}),
+		utf_8::codes_to_bytes(PolicyCodes, PolicyBytes),
+		base64::generate(atom(Policy), PolicyBytes),
+		signature(SecretKey, DateStamp, Region, Policy, Signature),
+		append(PolicyFields, [policy-Policy, 'x-amz-signature'-Signature], Fields).
+
+	post_form_metadata([], []).
+	post_form_metadata([Name-Value| Headers], [Field-WireValue| Fields]) :-
+		validate_header_name(Name),
+		post_form_field_name(Name, Field),
+		(	post_metadata_field(Field), header_wire_value(Name, Value, WireValue) ->
+			post_form_metadata(Headers, Fields),
+			(	member(Field-_, Fields) ->
+				domain_error(s3_post_field, Name-Value)
+			;	true
+			)
+		;	domain_error(s3_post_field, Name-Value)
+		).
+
+	post_form_field_name(success_action_redirect, success_action_redirect) :-
+		!.
+	post_form_field_name(success_action_status, success_action_status) :-
+		!.
+	post_form_field_name(Name, Field) :-
+		header_name_atom(Name, Field).
+
+	post_metadata_field(Field) :-
+		(	sub_atom(Field, 0, 11, _, 'x-amz-meta-') ->
+			true
+		;	member(Field, [
+				'acl', 'cache-control', 'content-type', 'content-disposition', 'content-encoding',
+				'expires', 'success_action_redirect', 'success_action_status',
+				'x-amz-storage-class', 'x-amz-website-redirect-location'
+			])
+		).
+
+	post_policy_conditions([], []).
+	post_policy_conditions([Name-Value| Fields], [{Name-Value}| Conditions]) :-
+		post_policy_conditions(Fields, Conditions).
+
 	resolve_payload_hash(_Body, Options, 'UNSIGNED-PAYLOAD') :-
 		^^option(payload_hash_mode(unsigned), Options),
 		!.
 	resolve_payload_hash(Body, _Options, PayloadHash) :-
-		payload_hash(Body, PayloadHash).
+		http_payload_hash(Body, PayloadHash).
 
 	resolve_presigned_payload_hash(Options, PayloadHash) :-
 		^^option(payload_hash_mode(signed), Options),
@@ -230,20 +395,34 @@
 		!.
 	resolve_presigned_payload_hash(Options, _PayloadHash) :-
 		^^option(payload_hash(PayloadHash), Options),
-		domain_error(s3_presign_payload_hash, PayloadHash).
+		consistency_error(s3_presign_options, payload_hash_mode(unsigned), payload_hash(PayloadHash)).
 
 	resolve_amz_date(Options, AmzDate, DateStamp) :-
 		(	^^option(amz_date(AmzDate0), Options) ->
 			validate_amz_date(AmzDate0),
 			AmzDate = AmzDate0
-		;	^^option(request_time(DateTime), Options) ->
-			format_amz_date(DateTime, AmzDate)
-		;	^^option(utc_offset_seconds(OffsetSeconds), Options),
-			os::date_time(Year, Month, Day, Hours, Minutes, Seconds, _Milliseconds),
-			date::local_to_utc(date_time(Year, Month, Day, Hours, Minutes, Seconds), OffsetSeconds, UTCDateTime),
+		;	(	^^option(request_time(DateTime), Options) ->
+				true
+			;	date_time(Year, Month, Day, Hours, Minutes, Seconds, _),
+				DateTime = date_time(Year, Month, Day, Hours, Minutes, Seconds)
+			),
+			local_request_time(DateTime, Options, UTCDateTime),
 			format_amz_date(UTCDateTime, AmzDate)
 		),
 		amz_date_stamp(AmzDate, DateStamp).
+
+	local_request_time(DateTime, Options, UTCDateTime) :-
+		(	^^option(utc_offset_seconds(Offset), Options) ->
+			true
+		;	default_option(utc_offset_seconds(Offset))
+		),
+		(	Offset =:= 0 ->
+			UTCDateTime = DateTime
+		;	date_time_to_unix(DateTime, LocalTime) ->
+			Time is LocalTime - Offset,
+			unix_to_date_time(Time, UTCDateTime)
+		;	domain_error(s3_request_time, DateTime)
+		).
 
 	session_token_header(Options, [x_amz_security_token-Token]) :-
 		^^option(session_token(Token), Options),
@@ -277,12 +456,14 @@
 	canonical_headers(Headers, CanonicalHeaders, SignedHeadersAtom) :-
 		header_name_values(Headers, NameValuePairs),
 		sort_pairs(NameValuePairs, SortedPairs),
-		canonical_header_lines(SortedPairs, CanonicalHeaderLines),
+		merge_header_values(SortedPairs, MergedPairs),
+		canonical_header_lines(MergedPairs, CanonicalHeaderLines),
 		atomic_list_concat(CanonicalHeaderLines, '\n', CanonicalHeaderBlock0),
 		atom_concat(CanonicalHeaderBlock0, '\n', CanonicalHeaders),
-		signed_header_names(SortedPairs, SignedHeadersAtom).
+		signed_header_names(MergedPairs, SignedHeadersAtom).
 
-	canonical_query_string([], '').
+	canonical_query_string([], '') :-
+		!.
 	canonical_query_string([Name-Value| Pairs], Query) :-
 		findall(
 			Pair,
@@ -298,8 +479,48 @@
 	header_name_values([Name-Value| Headers], [NormalizedName-NormalizedValue| Pairs]) :-
 		validate_header_name(Name),
 		header_name_atom(Name, NormalizedName),
-		header_value_atom(Value, NormalizedValue),
+		(	header_wire_value(Name, Value, WireValue) ->
+			true
+		;	header_value_atom(Value, WireValue)
+		),
+		atom_codes(WireValue, Codes),
+		skip_header_spaces(Codes, Trimmed),
+		canonical_header_value(Trimmed, NormalizedCodes),
+		atom_codes(NormalizedValue, NormalizedCodes),
 		header_name_values(Headers, Pairs).
+
+	skip_header_spaces([Code| Codes], Rest) :-
+		header_space(Code),
+		!,
+		skip_header_spaces(Codes, Rest).
+	skip_header_spaces(Codes, Codes).
+
+	canonical_header_value([], []).
+	canonical_header_value([Code| Codes], Normalized) :-
+		(	header_space(Code) ->
+			skip_header_spaces(Codes, Rest),
+			(	Rest == [] ->
+				Normalized = []
+			;	Normalized = [32| Tail],
+				canonical_header_value(Rest, Tail)
+			)
+		;	Normalized = [Code| Tail],
+			canonical_header_value(Codes, Tail)
+		).
+
+	header_space(32).
+	header_space(9).
+
+	merge_header_values([], []).
+	merge_header_values([Name-Value| Pairs], [Name-Joined| Merged]) :-
+		take_header_values(Pairs, Name, Values, Rest),
+		atomic_list_concat([Value| Values], ',', Joined),
+		merge_header_values(Rest, Merged).
+
+	take_header_values([Name-Value| Pairs], Name, [Value| Values], Rest) :-
+		!,
+		take_header_values(Pairs, Name, Values, Rest).
+	take_header_values(Pairs, _, [], Pairs).
 
 	canonical_header_lines([], []).
 	canonical_header_lines([Name-Value| Pairs], [Line| Lines]) :-
@@ -313,7 +534,8 @@
 
 	string_to_sign(AmzDate, Scope, CanonicalRequest, StringToSign) :-
 		atom_codes(CanonicalRequest, CanonicalRequestCodes),
-		sha256::hash(CanonicalRequestCodes, CanonicalRequestHash),
+		utf_8::codes_to_bytes(CanonicalRequestCodes, CanonicalRequestBytes),
+		sha256::hash(CanonicalRequestBytes, CanonicalRequestHash),
 		atomic_list_concat([
 			'AWS4-HMAC-SHA256',
 			AmzDate,
@@ -348,7 +570,9 @@
 	amz_date_stamp(AmzDate, DateStamp) :-
 		sub_atom(AmzDate, 0, 8, _, DateStamp).
 
-	format_amz_date(date_time(Year, Month, Day, Hours, Minutes, Seconds), AmzDate) :-
+	format_amz_date(DateTime, AmzDate) :-
+		DateTime = date_time(Year, Month, Day, Hours, Minutes, Seconds),
+		valid_date_time(DateTime),
 		four_digit_atom(Year, YearAtom),
 		two_digit_atom(Month, MonthAtom),
 		two_digit_atom(Day, DayAtom),
@@ -360,18 +584,37 @@
 			'T',
 			HoursAtom, MinutesAtom, SecondsAtom,
 			'Z'
-		], AmzDate).
+		], AmzDate),
+		!.
 	format_amz_date(DateTime, _AmzDate) :-
 		domain_error(s3_request_time, DateTime).
 
 	validate_amz_date(AmzDate) :-
 		atom(AmzDate),
-		atom_length(AmzDate, 16),
-		sub_atom(AmzDate, 8, 1, _, 'T'),
-		sub_atom(AmzDate, 15, 1, _, 'Z'),
+		amz_date_time(AmzDate, DateTime),
+		valid_date_time(DateTime),
 		!.
 	validate_amz_date(AmzDate) :-
 		domain_error(s3_amz_date, AmzDate).
+
+	amz_date_time(AmzDate, date_time(Year, Month, Day, Hours, Minutes, Seconds)) :-
+		atom_codes(AmzDate, [Y1, Y2, Y3, Y4, M1, M2, D1, D2, 0'T, H1, H2, N1, N2, S1, S2, 0'Z]),
+		decimal_number([Y1, Y2, Y3, Y4], Year),
+		decimal_number([M1, M2], Month),
+		decimal_number([D1, D2], Day),
+		decimal_number([H1, H2], Hours),
+		decimal_number([N1, N2], Minutes),
+		decimal_number([S1, S2], Seconds).
+
+	decimal_number(Codes, Number) :-
+		decimal_codes(Codes),
+		number_codes(Number, Codes).
+
+	decimal_codes([]).
+	decimal_codes([Code| Codes]) :-
+		Code >= 0'0,
+		Code =< 0'9,
+		decimal_codes(Codes).
 
 	validate_presign_expires(Expires) :-
 		integer(Expires),
@@ -390,7 +633,8 @@
 	region(Options, Region) :-
 		^^option(region(Region), Options),
 		!.
-	region(_Options, 'us-east-1').
+	region(_Options, Region) :-
+		default_option(region(Region)).
 
 	check_presign_options([]).
 	check_presign_options([Option| Options]) :-
@@ -418,8 +662,6 @@
 		valid_non_empty_atom(Region).
 	valid_option(payload_hash_mode(PayloadHashMode)) :-
 		once((PayloadHashMode == signed; PayloadHashMode == unsigned)).
-	valid_option(payload_hash(Hash)) :-
-		validate_payload_hash(Hash).
 	valid_option(request_time(date_time(Year, Month, Day, Hours, Minutes, Seconds))) :-
 		integer(Year),
 		integer(Month),
@@ -432,9 +674,9 @@
 	valid_option(amz_date(AmzDate)) :-
 		atom(AmzDate).
 
-	default_option(region('us-east-1')).
-	default_option(payload_hash_mode(signed)).
+	default_option(region('eu-west-2')).
 	default_option(utc_offset_seconds(0)).
+	default_option(payload_hash_mode(signed)).
 
 	valid_non_empty_atom(Atom) :-
 		atom(Atom),
@@ -466,7 +708,8 @@
 		Code >= 0'A,
 		Code =< 0'F.
 
-	valid_query_pairs([]).
+	valid_query_pairs([]) :-
+		!.
 	valid_query_pairs([Name-Value| Pairs]) :-
 		query_component_atom(Name, _),
 		query_component_atom(Value, _),
@@ -494,7 +737,8 @@
 
 	percent_encode_atom(Atom, PreserveSlash, Encoded) :-
 		atom_codes(Atom, Codes),
-		percent_encode_codes(Codes, PreserveSlash, EncodedCodes),
+		utf_8::codes_to_bytes(Codes, Bytes),
+		percent_encode_codes(Bytes, PreserveSlash, EncodedCodes),
 		atom_codes(Encoded, EncodedCodes).
 
 	percent_encode_codes([], _PreserveSlash, []).

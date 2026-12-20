@@ -1122,6 +1122,7 @@ Objects
       s3_endpoints <s3_endpoints_0>
       s3_headers <s3_headers_0>
       s3_session(HTTPTransport) <s3_session_1>
+      s3_session_transport(Transport,Session) <s3_session_transport_2>
       s3_signing <s3_signing_0>
       s3_xml <s3_xml_0>
       sample <sample_0>
@@ -2189,6 +2190,7 @@ Objects
    * :doc:`s3_endpoints <s3_endpoints_0>`
    * :doc:`s3_headers <s3_headers_0>`
    * :doc:`s3_session(HTTPTransport) <s3_session_1>`
+   * :doc:`s3_session_transport(Transport,Session) <s3_session_transport_2>`
    * :doc:`s3_signing <s3_signing_0>`
    * :doc:`s3_xml <s3_xml_0>`
    * :doc:`sample <sample_0>`

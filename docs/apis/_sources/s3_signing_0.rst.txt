@@ -14,8 +14,8 @@ AWS Signature Version 4 helpers specialized for S3.
 |    ``logtalk_load(s3(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-09
+| **Version:** 2:0:0
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -24,14 +24,17 @@ AWS Signature Version 4 helpers specialized for S3.
 | **Imports:**
 |    ``public`` :ref:`options <options/0>`
 | **Uses:**
+|    :ref:`base64 <base64/0>`
 |    :ref:`date <date/0>`
 |    :ref:`hmac <hmac/0>`
 |    :ref:`http_core <http_core/0>`
+|    :ref:`json(StringRepresentation) <json/1>`
 |    :ref:`list <list/0>`
 |    :ref:`os <os/0>`
 |    :ref:`sha256 <sha256/0>`
 |    :ref:`term_io <term_io/0>`
 |    :ref:`user <user/0>`
+|    :ref:`utf_8 <utf_8/0>`
 
 | **Remarks:**
 |    (none)
@@ -52,7 +55,7 @@ Public predicates
 ``payload_hash/2``
 ^^^^^^^^^^^^^^^^^^
 
-Returns the hexadecimal SHA-256 payload hash for a normalized HTTP body term.
+Returns the hexadecimal SHA-256 payload hash for a request body. File payloads are ``file(Path)`` for a whole file or ``file(Path, Offset, Length)`` for a byte range.
 
 | **Compilation flags:**
 |    ``static``
@@ -63,8 +66,10 @@ Returns the hexadecimal SHA-256 payload hash for a normalized HTTP body term.
 |    ``payload_hash(+compound,-atom)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Body`` is not a valid normalized HTTP body term:
+|    ``Body`` is not a supported request body:
 |        ``domain_error(http_body,Body)``
+|    The requested file range extends past the end of the file:
+|        ``domain_error(http_body_file_range,File)``
 |    No registered HTTP body codec exists for the body media type when codec-based encoding is required:
 |        ``existence_error(http_body_codec,MediaType)``
 
@@ -125,7 +130,7 @@ Builds the canonical request string for the given method, URI, query pairs, sign
 ``sign_request/8``
 ^^^^^^^^^^^^^^^^^^
 
-Signs an S3 request and returns the final normalized header list.
+Signs an S3 request and returns the final normalized header list. File payloads are ``file(Path)`` for a whole file or ``file(Path, Offset, Length)`` for a byte range.
 
 | **Compilation flags:**
 |    ``static``
@@ -138,21 +143,23 @@ Signs an S3 request and returns the final normalized header list.
 | **Exceptions:**
 |    ``Options`` is missing valid credentials:
 |        ``domain_error(s3_credentials,missing)``
-|    ``Body`` is not a valid normalized HTTP body term:
+|    ``Body`` is not a supported request body:
 |        ``domain_error(http_body,Body)``
 |    ``Headers`` contains a managed or invalid signed header:
 |        ``domain_error(s3_managed_header,Header)``
 |    The signing timestamp is invalid:
 |        ``domain_error(s3_amz_date,AmzDate)``
+|    ``Options`` contains an unsupported option, such as the presigning-only ``payload_hash/1``:
+|        ``domain_error(option,Option)``
 
 | **Remarks:**
 
     - Option ``credentials/1``: Required access credentials as ``credentials(access_key_id(AccessKeyId), secret_access_key(SecretAccessKey))``.
     - Option ``session_token/1``: Optional session token for temporary credentials.
-    - Option ``region/1``: AWS region for the credential scope. Defaults to ``us-east-1``.
+    - Option ``region/1``: AWS region for the credential scope. Defaults to ``eu-west-2``.
     - Option ``payload_hash_mode/1``: Payload signing mode, either ``signed`` or ``unsigned``. Defaults to ``signed``.
     - Option ``request_time/1``: Optional explicit local request time as ``date_time(Year, Month, Day, Hours, Minutes, Seconds)``.
-    - Option ``utc_offset_seconds/1``: UTC offset used to derive the signing time from the local clock. Defaults to ``0``.
+    - Option ``utc_offset_seconds/1``: Offset in seconds east of UTC for a local clock or explicit local request time. Defaults to ``0``.
     - Option ``amz_date/1``: Optional explicit AWS SigV4 timestamp overriding any derived request time.
 
 
@@ -183,20 +190,43 @@ Signs an S3 request for query-string authentication and returns the final canoni
 |        ``domain_error(s3_amz_date,AmzDate)``
 |    The expiration is invalid or outside the AWS SigV4 range:
 |        ``domain_error(s3_presign_expires,Expires)``
-|    The payload hash is missing, invalid, or incompatible with unsigned mode:
-|        ``domain_error(s3_presign_payload_hash,Hash)``
+|    Signed mode requires a payload hash:
+|        ``domain_error(s3_presign_payload_hash,missing)``
+|    The payload hash is invalid:
+|        ``domain_error(s3_payload_hash,Hash)``
+|    Unsigned mode was selected with a payload hash:
+|        ``consistency_error(s3_presign_options,payload_hash_mode(unsigned),payload_hash(Hash))``
 
 | **Remarks:**
 
     - Option ``credentials/1``: Required access credentials as ``credentials(access_key_id(AccessKeyId), secret_access_key(SecretAccessKey))``.
     - Option ``session_token/1``: Optional session token for temporary credentials. It is emitted as the ``X-Amz-Security-Token`` query parameter.
-    - Option ``region/1``: AWS region for the credential scope. Defaults to ``us-east-1``.
+    - Option ``region/1``: AWS region for the credential scope. Defaults to ``eu-west-2``.
     - Option ``payload_hash_mode/1``: Presigned URLs default to ``unsigned`` payload hashing and use ``UNSIGNED-PAYLOAD``. Use ``signed`` together with ``payload_hash/1`` to sign a precomputed payload hash.
     - Option ``payload_hash/1``: Precomputed hexadecimal SHA-256 payload hash required when ``payload_hash_mode(signed)`` is selected.
     - Option ``request_time/1``: Optional explicit local request time as ``date_time(Year, Month, Day, Hours, Minutes, Seconds)``.
-    - Option ``utc_offset_seconds/1``: UTC offset used to derive the signing time from the local clock. Defaults to ``0``.
+    - Option ``utc_offset_seconds/1``: Offset in seconds east of UTC for a local clock or explicit local request time. Defaults to ``0``.
     - Option ``amz_date/1``: Optional explicit AWS SigV4 timestamp overriding any derived request time.
     - Option ``expires/1``: Presigned URL lifetime in seconds. Defaults to ``900`` and must not exceed ``604800``.
+
+
+------------
+
+.. index:: presigned_post_fields/5
+.. _s3_signing/0::presigned_post_fields/5:
+
+``presigned_post_fields/5``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Builds the form fields and signed policy for an authenticated S3 POST upload.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``presigned_post_fields(Bucket,Key,Headers,Fields,Options)``
+| **Mode and number of proofs:**
+|    ``presigned_post_fields(+atom,+atom,+list(pair),-list(pair),+list(compound))`` - ``one_or_error``
 
 
 ------------

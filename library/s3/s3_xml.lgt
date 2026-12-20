@@ -22,10 +22,17 @@
 :- object(s3_xml).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-08-02,
+		date is 2026-12-20,
 		comment is 'Adapter layer mapping S3 XML responses to stable library terms.'
+	]).
+
+	:- public(list_buckets_response/3).
+	:- mode(list_buckets_response(+compound, -compound, -list(atom)), one_or_error).
+	:- info(list_buckets_response/3, [
+		comment is 'Parses a ListBuckets XML response body and returns the continuation token as a singleton list when another page is available.',
+		argnames is ['Body', 'Buckets', 'Continuation']
 	]).
 
 	:- public(list_buckets_response/2).
@@ -53,7 +60,7 @@
 	:- public(copy_object_response/2).
 	:- mode(copy_object_response(+compound, -compound), one_or_error).
 	:- info(copy_object_response/2, [
-		comment is 'Parses a CopyObject XML response body.',
+		comment is 'Parses a CopyObject XML response body into a copy result or an embedded S3 error.',
 		argnames is ['Body', 'Result'],
 		exceptions is [
 			'``Body`` is not a supported XML response body term' - domain_error(s3_xml_body, 'Body'),
@@ -91,27 +98,42 @@
 		atomic_list_concat/2
 	]).
 
-	list_buckets_response(Body, buckets(Buckets)) :-
+	list_buckets_response(Body, Buckets) :-
+		list_buckets_response(Body, Buckets, _).
+
+	list_buckets_response(Body, buckets(Buckets), Continuation) :-
 		document_content(Body, Content),
 		root_element(Content, 'ListAllMyBucketsResult', RootContent),
 		(	child_element(RootContent, 'Buckets', BucketsContent) ->
 			bucket_entries(BucketsContent, Buckets)
 		;	Buckets = []
+		),
+		(	child_text(RootContent, 'ContinuationToken', Token) ->
+			Continuation = [Token]
+		;	Continuation = []
 		).
 
 	list_objects_v2_response(Body, objects(Properties, Entries, Prefixes)) :-
 		document_content(Body, Content),
 		root_element(Content, 'ListBucketResult', RootContent),
-		list_bucket_properties(RootContent, Properties),
-		object_entries(RootContent, Entries),
-		common_prefixes(RootContent, Prefixes).
+		(	child_text(RootContent, 'EncodingType', Encoding) ->
+			EncodingProperties = [encoding_type(Encoding)]
+		;	Encoding = none,
+			EncodingProperties = []
+		),
+		list_bucket_properties(RootContent, Encoding, EncodingProperties, Properties),
+		object_entries(RootContent, Encoding, Entries),
+		common_prefixes(RootContent, Encoding, Prefixes).
 
-	copy_object_response(Body, copy_result(ETag, Properties)) :-
+	copy_object_response(Body, Result) :-
 		document_content(Body, Content),
-		root_element(Content, 'CopyObjectResult', RootContent),
-		required_child_text(RootContent, 'ETag', ETag),
-		optional_child_property(RootContent, 'LastModified', last_modified, LastModifiedProperties),
-		Properties = LastModifiedProperties.
+		(	child_element(Content, 'Error', ErrorContent) ->
+			error_element(ErrorContent, Result)
+		;	root_element(Content, 'CopyObjectResult', RootContent),
+			required_child_text(RootContent, 'ETag', ETag),
+			optional_child_property(RootContent, 'LastModified', last_modified, Properties),
+			Result = copy_result(ETag, Properties)
+		).
 
 	create_multipart_upload_response(Body, multipart_upload(Bucket, Key, UploadId, [])) :-
 		document_content(Body, Content),
@@ -120,9 +142,12 @@
 		required_child_text(RootContent, 'Key', Key),
 		required_child_text(RootContent, 'UploadId', UploadId).
 
-	error_response(Body, s3_error(Code, Message, Properties)) :-
+	error_response(Body, Error) :-
 		document_content(Body, Content),
-		root_element(Content, 'Error', ErrorContent),
+		once(child_element(Content, 'Error', ErrorContent)),
+		error_element(ErrorContent, Error).
+
+	error_element(ErrorContent, s3_error(Code, Message, Properties)) :-
 		required_child_text(ErrorContent, 'Code', Code),
 		required_child_text(ErrorContent, 'Message', Message),
 		error_properties(ErrorContent, Properties).
@@ -133,18 +158,21 @@
 		parse_document(Codes, Content).
 	document_content(content(_MediaType, binary(Bytes)), Content) :-
 		!,
-		parse_document(Bytes, Content).
+		(	utf_8::bytes_to_codes(Bytes, Codes) ->
+			parse_document(Codes, Content)
+		;	domain_error(s3_xml_document, Bytes)
+		).
 	document_content(Body, _Content) :-
 		domain_error(s3_xml_body, Body).
 
 	parse_document(Codes, Content) :-
-		xml::parse(Codes, xml(_Attributes, Content)),
-		!.
-	parse_document(Codes, _Content) :-
-		xml::parse(Codes, malformed(_Attributes, _Terms)),
-		domain_error(s3_xml_malformed, Codes).
-	parse_document(Codes, _Content) :-
-		domain_error(s3_xml_document, Codes).
+		(	xml::parse([format(false)], Codes, Document) ->
+			(	Document = xml(_, Content) ->
+				true
+			;	domain_error(s3_xml_malformed, Codes)
+			)
+		;	domain_error(s3_xml_document, Codes)
+		).
 
 	root_element(Content, Name, ElementContent) :-
 		content_element(Content, Name, _Attributes, ElementContent),
@@ -165,18 +193,20 @@
 		).
 
 	bucket_properties(Content, Properties) :-
-		optional_child_property(Content, 'Region', region, RegionProperties),
+		(	child_text(Content, 'BucketRegion', Region) ->
+			RegionProperties = [region(Region)]
+		;	optional_child_property(Content, 'Region', region, RegionProperties)
+		),
 		optional_child_property(Content, 'BucketArn', bucket_arn, ARNProperties),
 		append(RegionProperties, ARNProperties, Properties).
 
-	list_bucket_properties(Content, Properties) :-
+	list_bucket_properties(Content, Encoding, EncodingTypeProperties, Properties) :-
 		optional_child_property(Content, 'Name', name, NameProperties),
-		optional_child_property(Content, 'Prefix', prefix, PrefixProperties),
-		optional_child_property(Content, 'Delimiter', delimiter, DelimiterProperties),
-		optional_child_property(Content, 'EncodingType', encoding_type, EncodingTypeProperties),
+		optional_listing_property(Content, 'Prefix', prefix, Encoding, PrefixProperties),
+		optional_listing_property(Content, 'Delimiter', delimiter, Encoding, DelimiterProperties),
 		optional_child_property(Content, 'ContinuationToken', continuation_token, ContinuationTokenProperties),
 		optional_child_property(Content, 'NextContinuationToken', next_continuation_token, NextContinuationTokenProperties),
-		optional_child_property(Content, 'StartAfter', start_after, StartAfterProperties),
+		optional_listing_property(Content, 'StartAfter', start_after, Encoding, StartAfterProperties),
 		optional_child_integer_property(Content, 'KeyCount', key_count, KeyCountProperties),
 		optional_child_integer_property(Content, 'MaxKeys', max_keys, MaxKeysProperties),
 		optional_child_boolean_property(Content, 'IsTruncated', is_truncated, IsTruncatedProperties),
@@ -193,12 +223,29 @@
 			IsTruncatedProperties
 		], Properties).
 
-	object_entries(Content, Entries) :-
+	optional_listing_property(Content, Name, Functor, Encoding, Properties) :-
+		(	child_text(Content, Name, Text) ->
+			decode_listing_text(Encoding, Text, Decoded),
+			Property =.. [Functor, Decoded],
+			Properties = [Property]
+		;	Properties = []
+		).
+
+	decode_listing_text(url, Text, Decoded) :-
+		!,
+		(	http_core::decode_path_segment(Text, Decoded) ->
+			true
+		;	domain_error(s3_xml_url_encoding, Text)
+		).
+	decode_listing_text(_, Text, Text).
+
+	object_entries(Content, Encoding, Entries) :-
 		findall(
 			object(Key, Size, ETag, LastModified, Properties),
 			(
 				content_element(Content, 'Contents', _ObjectAttributes, ObjectContent),
-				required_child_text(ObjectContent, 'Key', Key),
+				required_child_text(ObjectContent, 'Key', EncodedKey),
+				decode_listing_text(Encoding, EncodedKey, Key),
 				required_child_integer(ObjectContent, 'Size', Size),
 				required_child_text(ObjectContent, 'ETag', ETag),
 				required_child_text(ObjectContent, 'LastModified', LastModified),
@@ -220,12 +267,13 @@
 		append(IDProperties, NameProperties, OwnerProperties).
 	optional_owner_property(_Content, []).
 
-	common_prefixes(Content, Prefixes) :-
+	common_prefixes(Content, Encoding, Prefixes) :-
 		findall(
 			prefix(Prefix),
 			(
 				content_element(Content, 'CommonPrefixes', _Attributes, PrefixContent),
-				required_child_text(PrefixContent, 'Prefix', Prefix)
+				required_child_text(PrefixContent, 'Prefix', EncodedPrefix),
+				decode_listing_text(Encoding, EncodedPrefix, Prefix)
 			),
 			Prefixes
 		).
@@ -270,6 +318,8 @@
 
 	text_fragment([pcdata(Codes)| _], Fragment) :-
 		atom_codes(Fragment, Codes).
+	text_fragment([cdata(Codes)| _], Fragment) :-
+		atom_codes(Fragment, Codes).
 	text_fragment([_| Content], Fragment) :-
 		text_fragment(Content, Fragment).
 
@@ -294,8 +344,10 @@
 		Property =.. [Functor, Boolean].
 	optional_child_boolean_property(_Content, _Name, _Functor, []).
 
-	boolean_atom('true', true).
-	boolean_atom('false', false).
+	boolean_atom('true', true) :-
+		!.
+	boolean_atom('false', false) :-
+		!.
 	boolean_atom(Text, _Boolean) :-
 		domain_error(s3_xml_boolean, Text).
 
