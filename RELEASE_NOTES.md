@@ -589,6 +589,9 @@ without requiring the `diagrams.css` file.
 files using PlantUML 1.2026.3 or later. SVG is interactive by default, and the
 `-f` option selects other formats supported by PlantUML.
 
+* FIXED: The `diagrams` tool D2 exporter now quotes empty group labels and
+tooltips so D2 can render diagrams with unnamed groups.
+
 * FIXED: Bug where the `tutor` tool would omit a message and its explanation
 from a log file when the file prefix differed from the console prefix.
 

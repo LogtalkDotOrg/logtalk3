@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:13:0,
+		version is 0:14:0,
 		author is 'Paulo Moura',
-		date is 2026-11-23,
+		date is 2026-12-20,
 		comment is 'Unit tests for the "diagrams" tool.'
 	]).
 
@@ -554,6 +554,11 @@
 		d2_graph_output('Library', [url(''), tooltip('Path')], Output),
 		\+ sub_atom(Output, _, _, _, 'link:'),
 		sub_atom(Output, _, _, _, 'tooltip: Path\n').
+
+	test(d2_graph_unnamed_group, true) :-
+		d2_graph_output('', [], Output),
+		sub_atom(Output, _, _, _, '\nlabel: ""\n'),
+		sub_atom(Output, _, _, _, '\ntooltip: ""\n').
 
 	test(d2_node_comment_tooltip, true) :-
 		d2_node_output(

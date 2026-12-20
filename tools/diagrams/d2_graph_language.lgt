@@ -24,9 +24,9 @@
 	imports((options, svg_hover_support))).
 
 	:- info([
-		version is 1:9:0,
+		version is 1:9:1,
 		author is 'Paulo Moura',
-		date is 2026-12-14,
+		date is 2026-12-20,
 		comment is 'Predicates for generating graph files in the D2 language (version 0.9.0 or later).'
 	]).
 
@@ -370,10 +370,13 @@
 		nl(Stream).
 
 	write_key_value(Stream, Key, Value) :-
-		write(Stream, Key),
-		write(Stream, ': '),
-		write(Stream, Value),
-		nl(Stream).
+		(	Value == '' ->
+			write_key_value_quoted(Stream, Key, Value)
+		;	write(Stream, Key),
+			write(Stream, ': '),
+			write(Stream, Value),
+			nl(Stream)
+		).
 
 	% handle D2 quoted strings
 	write_quoted_chars([], _).
