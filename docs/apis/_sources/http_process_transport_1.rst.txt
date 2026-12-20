@@ -17,8 +17,8 @@ Process-backed HTTP transport predicates using the process library and helper pr
 |    ``logtalk_load(http_process_transport(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:6:1
-| **Date:** 2026-12-17
+| **Version:** 1:7:0
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls, threaded``
@@ -31,6 +31,7 @@ Process-backed HTTP transport predicates using the process library and helper pr
 |    ``public`` :ref:`http_message_helpers <http_message_helpers/0>`
 |    ``public`` :ref:`http_text_helpers <http_text_helpers/0>`
 | **Uses:**
+|    :ref:`atom <atom/0>`
 |    :ref:`http_client_core(Representation) <http_client_core/1>`
 |    :ref:`http_core <http_core/0>`
 |    :ref:`http_server_core(Representation) <http_server_core/1>`

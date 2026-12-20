@@ -608,6 +608,7 @@ provided</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">connection_helper_executable(socat)</span></code> (default on POSIX systems)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">openssl_executable(Executable)</span></code> (default <code class="docutils literal notranslate"><span class="pre">openssl</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">server_name(Name)</span></code> (default <code class="docutils literal notranslate"><span class="pre">default</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verify_peer(Boolean)</span></code> (default <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">openssl_arguments(Arguments)</span></code> (default <code class="docutils literal notranslate"><span class="pre">[]</span></code>)</p></li>
 </ul>
 <p>Notes on those options:</p>
@@ -623,6 +624,8 @@ connection helper process</p></li>
 <li><p>the default <code class="docutils literal notranslate"><span class="pre">server_name(default)</span></code> value maps to the requested host
 except for colon-containing hosts, where the SNI option is omitted by
 default when <code class="docutils literal notranslate"><span class="pre">connection_transport(tls)</span></code> is selected</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">verify_peer(true)</span></code> requires a trusted server certificate chain and
+verifies the endpoint hostname or IP address for TLS connections</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">openssl_arguments/1</span></code> can be used to pass verification, CA, ALPN, or
 client certificate flags directly to <code class="docutils literal notranslate"><span class="pre">openssl</span> <span class="pre">s_client</span></code> when
 <code class="docutils literal notranslate"><span class="pre">connection_transport(tls)</span></code> is selected</p></li>

@@ -148,7 +148,19 @@ file payload and derives the full file range from its size.
 * ADDED: The `http_client` and `http_client_core` libraries support
 file-backed downloads for fixed-length, chunked, and close-delimited
 responses. The destination is replaced after a successful transfer, and
-HTTP error responses retain their decoded bodies.
+buffered error responses use media-type decoding by default.
+
+* ADDED: The `http_client_core` library's `exchange/4` predicate supports
+the `response_body(raw)` request property to keep buffered response payloads
+as bytes.
+
+* ADDED: The `http_core` library's `parse_response/2` predicate accepts
+`raw(Bytes)` in the entity position of `parts/4` input to keep the payload
+as bytes.
+
+* ADDED: The `http_core::header_wire_value/3` predicate returns the
+serialized value of a normalized HTTP header using the HTTP generator's
+formatting rules.
 
 * ADDED: The `http_core` library provides `decode_path_segment/2` for
 decoding UTF-8 percent escapes in individual path segments while preserving
@@ -332,6 +344,9 @@ from backends and sends Server-Sent Events as they are produced.
 * FIXED: The `gravatar` library now hashes the UTF-8 bytes of email addresses,
 producing the correct hashes for addresses with non-ASCII characters. Email
 normalization trims ASCII whitespace and lowercases only ASCII letters.
+
+* FIXED: The `http_core` library emits explicit `binary(Bytes)` body
+payloads byte for byte, regardless of the declared media type.
 
 * FIXED: The `http_core` library to use UTF-8 by default when percent-encoding
 and decoding URL-encoded form fields and when decoding the `query_pairs/1`

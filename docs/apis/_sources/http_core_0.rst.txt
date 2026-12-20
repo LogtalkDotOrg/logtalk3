@@ -14,8 +14,8 @@ HTTP message and body predicates using atoms for decoded text.
 |    ``logtalk_load(http_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:2:0
-| **Date:** 2026-12-19
+| **Version:** 2:3:0
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -28,7 +28,7 @@ HTTP message and body predicates using atoms for decoded text.
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`http_core/1::body/2`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`http_core/1::close_replaced_response/2`  :ref:`http_core/1::close_response_stream/2`  :ref:`http_core/1::decode_body/4`  :ref:`http_core/1::decode_path_segment/2`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_core/1::encode_body/4`  :ref:`http_core/1::generate_body/3`  :ref:`http_core/1::generate_chunk_size_line/2`  :ref:`http_core/1::generate_headers/2`  :ref:`http_core/1::generate_request/2`  :ref:`http_core/1::generate_request_line/2`  :ref:`http_core/1::generate_response/2`  :ref:`http_core/1::generate_response_headers/2`  :ref:`http_core/1::generate_status_line/2`  :ref:`http_core/1::header/3`  :ref:`http_core/1::headers/2`  :ref:`http_core/1::is_request/1`  :ref:`http_core/1::is_response/1`  :ref:`http_core/1::method/2`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_core/1::parse_body/4`  :ref:`http_core/1::parse_chunk_size_line/2`  :ref:`http_core/1::parse_headers/2`  :ref:`http_core/1::parse_request/2`  :ref:`http_core/1::parse_request_line/2`  :ref:`http_core/1::parse_response/2`  :ref:`http_core/1::parse_status_line/2`  :ref:`http_core/1::property/2`  :ref:`http_core/1::request/7`  :ref:`http_core/1::request_body_bytes/4`  :ref:`http_core/1::response/6`  :ref:`http_core/1::response_body_bytes/4`  :ref:`http_core/1::status/2`  :ref:`http_core/1::target/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  :ref:`http_core/1::version/2`  
+|     :ref:`http_core/1::body/2`  :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`http_core/1::close_replaced_response/2`  :ref:`http_core/1::close_response_stream/2`  :ref:`http_core/1::decode_body/4`  :ref:`http_core/1::decode_path_segment/2`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`http_core/1::encode_body/4`  :ref:`http_core/1::generate_body/3`  :ref:`http_core/1::generate_chunk_size_line/2`  :ref:`http_core/1::generate_headers/2`  :ref:`http_core/1::generate_request/2`  :ref:`http_core/1::generate_request_line/2`  :ref:`http_core/1::generate_response/2`  :ref:`http_core/1::generate_response_headers/2`  :ref:`http_core/1::generate_status_line/2`  :ref:`http_core/1::header/3`  :ref:`http_core/1::header_wire_value/3`  :ref:`http_core/1::headers/2`  :ref:`http_core/1::is_request/1`  :ref:`http_core/1::is_response/1`  :ref:`http_core/1::method/2`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`http_core/1::parse_body/4`  :ref:`http_core/1::parse_chunk_size_line/2`  :ref:`http_core/1::parse_headers/2`  :ref:`http_core/1::parse_request/2`  :ref:`http_core/1::parse_request_line/2`  :ref:`http_core/1::parse_response/2`  :ref:`http_core/1::parse_status_line/2`  :ref:`http_core/1::property/2`  :ref:`http_core/1::request/7`  :ref:`http_core/1::request_body_bytes/4`  :ref:`http_core/1::response/6`  :ref:`http_core/1::response_body_bytes/4`  :ref:`http_core/1::status/2`  :ref:`http_core/1::target/2`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  :ref:`http_core/1::version/2`  
 
 .. contents::
    :local:

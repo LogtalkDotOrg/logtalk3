@@ -148,6 +148,7 @@ Connection options accepted by ``open_connection/4``:
 - ``connection_helper_executable(socat)`` (default on POSIX systems)
 - ``openssl_executable(Executable)`` (default ``openssl``)
 - ``server_name(Name)`` (default ``default``)
+- ``verify_peer(Boolean)`` (default ``false``)
 - ``openssl_arguments(Arguments)`` (default ``[]``)
 
 Notes on those options:
@@ -163,6 +164,8 @@ Notes on those options:
 - the default ``server_name(default)`` value maps to the requested host
   except for colon-containing hosts, where the SNI option is omitted by
   default when ``connection_transport(tls)`` is selected
+- ``verify_peer(true)`` requires a trusted server certificate chain and
+  verifies the endpoint hostname or IP address for TLS connections
 - ``openssl_arguments/1`` can be used to pass verification, CA, ALPN, or
   client certificate flags directly to ``openssl s_client`` when
   ``connection_transport(tls)`` is selected

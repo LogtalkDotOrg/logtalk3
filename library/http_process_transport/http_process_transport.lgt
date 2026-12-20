@@ -24,9 +24,9 @@
 	imports([options, http_message_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:6:1,
+		version is 1:7:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-20,
 		comment is 'Process-backed HTTP transport predicates using the process library and helper processes.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -314,9 +314,9 @@
 
 	open_connection(Host, Port, Connection, Options) :-
 		context(Context),
-		parse_connection_options(Options, Type, Transport, Executable, ServerNameOption, OpensslArguments),
+		parse_connection_options(Options, Type, Transport, Executable, ServerNameOption, VerifyPeer, OpensslArguments),
 		normalize_connection_endpoint(Host, Port, NormalizedHost),
-		build_connection_arguments(Transport, Executable, Host, Port, ServerNameOption, OpensslArguments, Arguments),
+		build_connection_arguments(Transport, Executable, Host, Port, ServerNameOption, VerifyPeer, OpensslArguments, Arguments),
 		resolve_command_path(Executable, ExecutablePath),
 		open_process_connection(Transport, Executable, ExecutablePath, Arguments, Type, NormalizedHost, Port, Context, Connection).
 
@@ -1128,7 +1128,7 @@
 			finalize_listener_temporary_tls_credentials(ListenerId)
 		).
 
-	parse_connection_options(Options, Type, Transport, Executable, ServerName, OpensslArguments) :-
+	parse_connection_options(Options, Type, Transport, Executable, ServerName, VerifyPeer, OpensslArguments) :-
 		^^check_options(Options),
 		check_connection_options(Options),
 		^^merge_options(Options, MergedOptions),
@@ -1136,6 +1136,7 @@
 		resolve_connection_transport(Options, Transport),
 		resolve_connection_executable(Transport, Executable, Options, MergedOptions),
 		^^option(server_name(ServerName), MergedOptions),
+		^^option(verify_peer(VerifyPeer), MergedOptions),
 		^^option(openssl_arguments(OpensslArguments), MergedOptions).
 
 	resolve_connection_transport(Options, Transport) :-
@@ -1155,10 +1156,11 @@
 		;	^^option(openssl_executable(Executable), MergedOptions)
 		).
 
-	build_connection_arguments(tcp, Executable, Host, Port, _ServerNameOption, _OpensslArguments, Arguments) :-
+	build_connection_arguments(tcp, Executable, Host, Port, _ServerNameOption, _VerifyPeer, _OpensslArguments, Arguments) :-
 		client_connect_arguments(Executable, Host, Port, Arguments).
-	build_connection_arguments(tls, _Executable, Host, Port, ServerNameOption, OpensslArguments, Arguments) :-
-		build_openssl_arguments(Host, Port, ServerNameOption, OpensslArguments, Arguments).
+	build_connection_arguments(tls, _Executable, Host, Port, ServerNameOption, VerifyPeer, OpensslArguments, Arguments) :-
+		build_openssl_arguments(Host, Port, ServerNameOption, OpensslArguments, BaseArguments),
+		add_peer_verification(VerifyPeer, Host, BaseArguments, Arguments).
 
 	build_openssl_arguments(Host, Port, ServerNameOption, OpensslArguments, Arguments) :-
 		resolve_server_name(ServerNameOption, Host, ServerName),
@@ -1166,6 +1168,38 @@
 		BaseArguments0 = ['s_client', '-quiet', '-no_ign_eof', '-nocommands', '-connect', ConnectArgument],
 		add_server_name_argument(ServerName, BaseArguments0, BaseArguments),
 		append(BaseArguments, OpensslArguments, Arguments).
+
+	add_peer_verification(false, _Host, Arguments, Arguments).
+	add_peer_verification(true, Host, Arguments0, Arguments) :-
+		(	tls_ip_address(Host, Address) ->
+			append(Arguments0, ['-verify_return_error', '-verify_ip', Address], Arguments)
+		;	append(Arguments0, ['-verify_return_error', '-verify_hostname', Host], Arguments)
+		).
+
+	tls_ip_address(Host, Address) :-
+		sub_atom(Host, _, _, _, ':'),
+		!,
+		(	atom_concat('[', BracketedAddress, Host),
+			atom_concat(Address0, ']', BracketedAddress) ->
+			Address = Address0
+		;	Address = Host
+		).
+	tls_ip_address(Host, Host) :-
+		atom::split(Host, '.', [A, B, C, D]),
+		ipv4_octet(A),
+		ipv4_octet(B),
+		ipv4_octet(C),
+		ipv4_octet(D).
+
+	ipv4_octet(Atom) :-
+		atom_codes(Atom, Codes),
+		Codes \== [],
+		length(Codes, Length),
+		Length =< 3,
+		Codes \= [0'0, _| _],
+		forall(member(Code, Codes), decimal_digit_code(Code)),
+		number_codes(Number, Codes),
+		Number =< 255.
 
 	parse_listener_socket_options(Options, Backlog, Transport, ListenerExecutable, TemporaryTLSCredentialsPrefix, CertificateFile, KeyFile) :-
 		^^check_options(Options),
@@ -1321,6 +1355,8 @@
 		atom(Executable).
 	valid_option(server_name(ServerName)) :-
 		atom(ServerName).
+	valid_option(verify_peer(Boolean)) :-
+		once((Boolean == true; Boolean == false)).
 	valid_option(listener_transport(Transport)) :-
 		once((Transport == tcp; Transport == tls)).
 	valid_option(listener_helper_executable(Executable)) :-
@@ -1358,6 +1394,7 @@
 		).
 	default_option(openssl_executable(openssl)).
 	default_option(server_name(default)).
+	default_option(verify_peer(false)).
 	default_option(backlog(5)).
 	default_option(listener_transport(tcp)).
 	default_option(listener_helper_executable(ListenerHelper)) :-
@@ -1394,6 +1431,7 @@
 	connection_compatibility_option(connection_helper_executable(_)).
 	connection_compatibility_option(openssl_executable(_)).
 	connection_compatibility_option(server_name(_)).
+	connection_compatibility_option(verify_peer(_)).
 	connection_compatibility_option(openssl_arguments(_)).
 
 	listener_socket_compatibility_option(backlog(_)).
@@ -1443,6 +1481,8 @@
 		atom(Executable).
 	valid_process_connection_option(server_name(ServerName)) :-
 		atom(ServerName).
+	valid_process_connection_option(verify_peer(Boolean)) :-
+		once((Boolean == true; Boolean == false)).
 	valid_process_connection_option(openssl_arguments(Arguments)) :-
 		proper_list(Arguments),
 		valid_atom_list(Arguments).
@@ -2147,9 +2187,9 @@
 	extends(http_process_transport(atom))).
 
 	:- info([
-		version is 1:6:1,
+		version is 1:7:0,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-20,
 		comment is 'Process-backed HTTP transport using atoms for decoded body text.'
 	]).
 

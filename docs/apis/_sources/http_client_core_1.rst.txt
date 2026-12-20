@@ -17,8 +17,8 @@ Portable stream-based HTTP client core predicates.
 |    ``logtalk_load(http_client_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:3:0
-| **Date:** 2026-12-19
+| **Version:** 1:4:0
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -228,7 +228,7 @@ Reads entity bytes up to the next CR, LF, or end of body. Returns the terminator
 ``exchange/4``
 ^^^^^^^^^^^^^^
 
-Writes one normalized request to a binary output stream and reads its final response or protocol switch, skipping interim responses. A response_file(Path) request property saves a successful response body to a file and returns a file-backed response.
+Writes one normalized request to a binary output stream and reads its final response or protocol switch, skipping interim responses. A response_file(Path) request property saves a successful response body to a file and returns a file-backed response. A response_body(raw) request property keeps buffered response bodies as raw bytes.
 
 | **Compilation flags:**
 |    ``static``

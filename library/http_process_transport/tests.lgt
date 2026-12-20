@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'Unit tests for the "http_process_transport" library.'
 	]).
 
@@ -41,6 +41,16 @@
 
 	test(http_process_transport_open_connection_4_01, deterministic) :-
 		http_process_transport::valid_options([type(text)]).
+
+	test(http_process_transport_verify_peer_ipv4, true(Arguments == ['-verify_return_error', '-verify_ip', '127.0.0.255'])) :-
+		http_process_transport(atom) << add_peer_verification(true, '127.0.0.255', [], Arguments).
+
+	test(http_process_transport_verify_peer_hostname, true(Arguments == ['-verify_return_error', '-verify_hostname', 'api.s3.example.com'])) :-
+		http_process_transport(atom) << add_peer_verification(true, 'api.s3.example.com', [], Arguments).
+
+	test(http_process_transport_verify_peer_noncanonical_ipv4, deterministic) :-
+		http_process_transport(atom) << add_peer_verification(true, '127.0.0.01', [], ['-verify_return_error', '-verify_hostname', '127.0.0.01']),
+		http_process_transport(atom) << add_peer_verification(true, '127.0.0.256', [], ['-verify_return_error', '-verify_hostname', '127.0.0.256']).
 
 	test(http_process_transport_open_connection_pool_4_02, deterministic) :-
 		http_process_transport::open_connection_pool('example.com', 443, Pool, [min_size(0), max_size(2), connection_options([type(text)])]),
@@ -112,7 +122,7 @@
 	test(http_process_transport_open_listener_4_07, deterministic, [
 		condition(tls_listener_available),
 		setup(open_temporary_tls_listener(Port, Listener, CertificateFile, KeyFile)),
-		cleanup((delete_file_if_exists(CertificateFile), delete_file_if_exists(KeyFile)))
+		cleanup((^^clean_file(CertificateFile), ^^clean_file(KeyFile)))
 	]) :-
 		run_test_goal_with_cleanup(
 			(	integer(Port),
@@ -225,7 +235,7 @@
 			Request = request(get, origin('/range'), http(1, 1), [host-host(Host), range-'bytes=0-1'], empty, []),
 			setup_call_cleanup(
 				http_process_transport::open_listener(Host, Port, Listener, [listener_transport(tls), temporary_tls_credentials(Prefix)]),
-				( threaded_once(http_process_transport::exchange(Host, Port, Request, Response, [connection_transport(tls)]), Tag),
+				(	threaded_once(http_process_transport::exchange(Host, Port, Request, Response, [connection_transport(tls)]), Tag),
 					http_process_transport::serve_once(Listener, echo_http_process_transport_handler, ClientInfo),
 					threaded_exit(http_process_transport::exchange(Host, Port, Request, Response, [connection_transport(tls)]), Tag),
 					compound(ClientInfo),
@@ -379,8 +389,8 @@
 	open_temporary_tls_listener(Port, Listener, CertificateFile, KeyFile) :-
 		Prefix = 'logtalk_http_process_transport_test_',
 		http_process_transport::temporary_tls_credentials_files(Prefix, CertificateFile, KeyFile),
-		delete_file_if_exists(CertificateFile),
-		delete_file_if_exists(KeyFile),
+		^^clean_file(CertificateFile),
+		^^clean_file(KeyFile),
 		http_process_transport::open_listener('127.0.0.1', Port, Listener, [listener_transport(tls), temporary_tls_credentials(Prefix)]).
 
 	:- meta_predicate(with_pending_test_request(*, *, *, *, 0)).
@@ -456,9 +466,6 @@
 	tls_listener_available :-
 		executable_available(ncat),
 		executable_available(openssl).
-
-	delete_file_if_exists(File) :-
-		catch(os::delete_file(File), _, true).
 
 	executable_available(Executable) :-
 		os::resolve_command_path(Executable, _).

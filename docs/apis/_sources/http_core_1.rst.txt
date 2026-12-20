@@ -17,8 +17,8 @@ Transport-independent normalized HTTP request and response constructors, validat
 |    ``logtalk_load(http_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:2:0
-| **Date:** 2026-12-19
+| **Version:** 2:3:0
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -269,7 +269,7 @@ Decodes a single captured URI path segment. Percent escapes are interpreted as U
 ``parse_response/2``
 ^^^^^^^^^^^^^^^^^^^^
 
-Parses a complete HTTP response into a normalized ``response/5`` term. Accepts ``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, ``stream(Stream)``, or ``parts(StatusLine, Headers, Entity, Trailers)`` with the parsed head and transfer framing already removed. The entity in ``parts/4`` is a byte list or a ``file(Path, Offset, Length)`` range kept on disk.
+Parses a complete HTTP response into a normalized ``response/5`` term. Accepts ``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, ``stream(Stream)``, or ``parts(StatusLine, Headers, Entity, Trailers)`` with the parsed head and transfer framing already removed. The entity in ``parts/4`` is a byte list, ``raw(Bytes)`` to keep the bytes without decoding, or a ``file(Path, Offset, Length)`` range kept on disk.
 
 | **Compilation flags:**
 |    ``static``
@@ -592,6 +592,25 @@ Generates an HTTP header block to the given sink (``codes(List)``, ``chars(List)
 |        ``domain_error(http_sink,Sink)``
 |    ``Headers`` is not a valid normalized HTTP header list:
 |        ``domain_error(http_headers,Headers)``
+
+
+------------
+
+.. index:: header_wire_value/3
+.. _http_core/1::header_wire_value/3:
+
+``header_wire_value/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the wire value of a normalized HTTP header.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``header_wire_value(Name,Value,WireValue)``
+| **Mode and number of proofs:**
+|    ``header_wire_value(+atom,+term,-atom)`` - ``zero_or_one_or_error``
 
 
 ------------

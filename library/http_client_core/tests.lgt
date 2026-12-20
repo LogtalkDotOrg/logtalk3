@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:3:1,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'Unit tests for the "http_client_core" library.'
 	]).
 
@@ -35,6 +35,10 @@
 
 	:- uses(lgtunit, [
 		assertion/1
+	]).
+
+	:- uses(user, [
+		setup_call_cleanup/3
 	]).
 
 	cover(http_client_core(_)).

@@ -23,9 +23,9 @@
 	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 2:2:0,
+		version is 2:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'Transport-independent normalized HTTP request and response constructors, validators, wire parsers and generators, and body codec dispatch.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -129,7 +129,7 @@
 	:- public(parse_response/2).
 	:- mode(parse_response(++compound, --compound), one_or_error).
 	:- info(parse_response/2, [
-		comment is 'Parses a complete HTTP response into a normalized ``response/5`` term. Accepts ``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, ``stream(Stream)``, or ``parts(StatusLine, Headers, Entity, Trailers)`` with the parsed head and transfer framing already removed. The entity in ``parts/4`` is a byte list or a ``file(Path, Offset, Length)`` range kept on disk.',
+		comment is 'Parses a complete HTTP response into a normalized ``response/5`` term. Accepts ``bytes(List)``, ``codes(List)``, ``chars(List)``, ``atom(Atom)``, ``file(Path)``, ``stream(Stream)``, or ``parts(StatusLine, Headers, Entity, Trailers)`` with the parsed head and transfer framing already removed. The entity in ``parts/4`` is a byte list, ``raw(Bytes)`` to keep the bytes without decoding, or a ``file(Path, Offset, Length)`` range kept on disk.',
 		argnames is ['Source', 'Response'],
 		exceptions is [
 			'``Source`` is a variable' - instantiation_error,
@@ -267,6 +267,13 @@
 			'``Sink`` is neither a variable nor a valid HTTP sink term' - domain_error(http_sink, 'Sink'),
 			'``Headers`` is not a valid normalized HTTP header list' - domain_error(http_headers, 'Headers')
 		]
+	]).
+
+	:- public(header_wire_value/3).
+	:- mode(header_wire_value(+atom, +term, -atom), zero_or_one_or_error).
+	:- info(header_wire_value/3, [
+		comment is 'Returns the wire value of a normalized HTTP header.',
+		argnames is ['Name', 'Value', 'WireValue']
 	]).
 
 	:- public(parse_body/4).
@@ -506,9 +513,10 @@
 
 	parse_response(Source, Response) :-
 		nonvar(Source),
-		Source = parts(StatusLine, Headers, Entity, Trailers),
+		Source = parts(StatusLine, Headers, Entity0, Trailers),
 		!,
 		^^validate_text_representation(_Representation_),
+		(	Entity0 == raw([]) -> Entity = []; Entity = Entity0 ),
 		normalize_wire_response(StatusLine, Headers, Entity, Trailers, Response).
 	parse_response(Source, Response) :-
 		^^validate_text_representation(_Representation_),
@@ -531,12 +539,14 @@
 			Body = empty,
 			ExtraProperties = []
 		;	nonvar(Entity), Entity = file(_, _, _) ->
-			(	semantic_single_header_value(Headers, content_type, media_type(MediaType, _)) ->
-				true
-			;	MediaType = 'application/octet-stream'
-			),
+			entity_media_type(Headers, MediaType),
 			Body = content(MediaType, Entity),
 			wire_trailer_properties(Trailers, ExtraProperties)
+		;	nonvar(Entity), Entity = raw(Bytes) ->
+			entity_media_type(Headers, MediaType),
+			Body = content(MediaType, binary(Bytes)),
+			wire_trailer_properties(Trailers, TransferProperties),
+			maybe_add_entity_body_bytes_property(Bytes, TransferProperties, ExtraProperties)
 		;	wire_payload_body(Headers, Entity, Trailers, Body, ExtraProperties)
 		),
 		derived_response_properties(Status, Headers, Body, DerivedProperties),
@@ -546,6 +556,12 @@
 		validate_properties(Properties),
 		validate_response_semantics(Status, Headers, Body, Properties, parsed),
 		Response = response(Version, Status, Headers, Body, Properties).
+
+	entity_media_type(Headers, MediaType) :-
+		(	semantic_single_header_value(Headers, content_type, media_type(MediaType, _)) ->
+			true
+		;	MediaType = 'application/octet-stream'
+		).
 
 	generate_response(Sink, Response) :-
 		validate_response_term(Response),
@@ -1321,7 +1337,7 @@
 
 	body_term_to_bytes(empty, [], _Options) :-
 		!.
-	body_term_to_bytes(content(_MediaType, binary([])), [], _Options) :-
+	body_term_to_bytes(content(_MediaType, binary(Bytes)), Bytes, _Options) :-
 		!.
 	body_term_to_bytes(content(_MediaType, file(Path, Offset, Length)), Bytes, _Options) :-
 		!,
@@ -1899,6 +1915,10 @@
 		append(NameCodes, [0':, 0' ], Prefix),
 		append(Prefix, ValueCodes, Prefix0),
 		append(Prefix0, [0'\r, 0'\n], Codes).
+
+	header_wire_value(Name, Value, WireValue) :-
+		header_value_codes(Name, Value, Codes),
+		atom_codes(WireValue, Codes).
 
 	request_line_output(request_line(Method, Target, Version)) -->
 		{
@@ -2989,6 +3009,7 @@
 	valid_property_by_functor(response_file, response_file(Path)) :-
 		atom(Path),
 		Path \== ''.
+	valid_property_by_functor(response_body, response_body(raw)).
 	valid_property_by_functor(scheme, scheme(Scheme)) :-
 		normalize_atom_text(Scheme, NormalizedScheme),
 		memberchk(NormalizedScheme, [http, https]).
@@ -3033,6 +3054,7 @@
 	recognized_property_functor(path_params).
 	recognized_property_functor(trailers).
 	recognized_property_functor(response_file).
+	recognized_property_functor(response_body).
 	recognized_property_functor(scheme).
 	recognized_property_functor(peer).
 	recognized_property_functor(decoded_body).
@@ -3983,9 +4005,9 @@
 	extends(http_core(atom))).
 
 	:- info([
-		version is 2:2:0,
+		version is 2:3:0,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'HTTP message and body predicates using atoms for decoded text.'
 	]).
 

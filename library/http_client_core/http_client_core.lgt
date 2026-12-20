@@ -23,9 +23,9 @@
 	imports(http_message_helpers)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'Portable stream-based HTTP client core predicates.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -115,7 +115,7 @@
 	:- public(exchange/4).
 	:- mode(exchange(+stream, +stream, +compound, --compound), one_or_error).
 	:- info(exchange/4, [
-		comment is 'Writes one normalized request to a binary output stream and reads its final response or protocol switch, skipping interim responses. A response_file(Path) request property saves a successful response body to a file and returns a file-backed response.',
+		comment is 'Writes one normalized request to a binary output stream and reads its final response or protocol switch, skipping interim responses. A response_file(Path) request property saves a successful response body to a file and returns a file-backed response. A response_body(raw) request property keeps buffered response bodies as raw bytes.',
 		argnames is ['Input', 'Output', 'Request', 'Response'],
 		exceptions is [
 			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
@@ -153,21 +153,25 @@
 		flush_output(Output).
 
 	read_response(Input, Response) :-
-		read_response(Input, memory, Response).
+		read_response(Input, memory, decoded, Response).
 
-	read_response(Input, Destination, Response) :-
+	read_response(Input, Destination, BodyMode, Response) :-
 		read_status_line(Input, LineBytes, StatusLine),
 		StatusLine = status_line(_, Status),
 		read_header_block(Input, HeaderBytes, Headers),
 		(	Destination = file(Path), downloadable_response(Status) ->
 			save_response(Input, Path, StatusLine, Headers, Response)
-		;	read_buffered_response(Input, StatusLine, LineBytes, Headers, HeaderBytes, Response)
+		;	read_buffered_response(Input, StatusLine, LineBytes, Headers, HeaderBytes, BodyMode, Response)
 		).
 
-	read_buffered_response(Input, StatusLine, LineBytes, Headers, HeaderBytes, Response) :-
+	read_buffered_response(Input, StatusLine, LineBytes, Headers, HeaderBytes, BodyMode, Response) :-
 		StatusLine = status_line(_, Status),
 		read_response_body(Input, Status, Headers, BodyBytes, Trailers, BodyFraming, WireBody),
-		(	http_core(_Representation_)::parse_response(parts(StatusLine, Headers, BodyBytes, Trailers), Response0) ->
+		(	BodyMode == raw ->
+			Entity = raw(BodyBytes)
+		;	Entity = BodyBytes
+		),
+		(	http_core(_Representation_)::parse_response(parts(StatusLine, Headers, Entity, Trailers), Response0) ->
 			attach_body_framing_property(BodyFraming, Response0, Response)
 		;	append([LineBytes, [0'\r,0'\n], HeaderBytes, [0'\r,0'\n]| WireBody], Bytes),
 			domain_error(http_response_stream, malformed_response(Bytes))
@@ -217,15 +221,19 @@
 			Destination = file(Path)
 		;	Destination = memory
 		),
-		read_exchange_response(Input, Method, Destination, Response).
+		(	http_core::property(Request, response_body(raw)) ->
+			BodyMode = raw
+		;	BodyMode = decoded
+		),
+		read_exchange_response(Input, Method, Destination, BodyMode, Response).
 
-	read_exchange_response(Input, Method, Destination, Response) :-
+	read_exchange_response(Input, Method, Destination, BodyMode, Response) :-
 		(	Method == head ->
 			read_head_response(Input, Candidate)
-		;	read_response(Input, Destination, Candidate)
+		;	read_response(Input, Destination, BodyMode, Candidate)
 		),
 		(	^^interim_response(Candidate) ->
-			read_exchange_response(Input, Method, Destination, Response)
+			read_exchange_response(Input, Method, Destination, BodyMode, Response)
 		;	Response = Candidate
 		).
 
@@ -602,9 +610,9 @@
 	extends(http_client_core(atom))).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'Stream-based HTTP client predicates using atoms for decoded body text.'
 	]).
 
