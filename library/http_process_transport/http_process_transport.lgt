@@ -24,12 +24,15 @@
 	imports([options, http_message_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:7:0,
+		version is 1:7:1,
 		author is 'Paulo Moura',
 		date is 2026-12-20,
 		comment is 'Process-backed HTTP transport predicates using the process library and helper processes.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
+		],
+		remarks is [
+			'Peer verification' - 'Client connections and connection pools reject ``verify_peer(true)`` with TCP transport using a consistency error. Select TLS to verify the peer.'
 		]
 	]).
 
@@ -1137,7 +1140,15 @@
 		resolve_connection_executable(Transport, Executable, Options, MergedOptions),
 		^^option(server_name(ServerName), MergedOptions),
 		^^option(verify_peer(VerifyPeer), MergedOptions),
+		check_peer_verification_option(Transport, VerifyPeer),
 		^^option(openssl_arguments(OpensslArguments), MergedOptions).
+
+	check_peer_verification_option(Transport, VerifyPeer) :-
+		(	Transport == tcp,
+			VerifyPeer == true ->
+			consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
+		;	true
+		).
 
 	resolve_connection_transport(Options, Transport) :-
 		(	member(connection_transport(Transport0), Options) ->
@@ -1281,7 +1292,10 @@
 		(	MinSize =< MaxSize ->
 			true
 		;	domain_error(http_process_transport_connection_pool_options, [min_size(MinSize), max_size(MaxSize)])
-		).
+		),
+		resolve_connection_transport(ConnectionOptions, Transport),
+		^^option(verify_peer(VerifyPeer), ConnectionOptions, verify_peer(false)),
+		check_peer_verification_option(Transport, VerifyPeer).
 
 	check_connection_options([]).
 	check_connection_options([Option| Options]) :-
@@ -2187,7 +2201,7 @@
 	extends(http_process_transport(atom))).
 
 	:- info([
-		version is 1:7:0,
+		version is 1:7:1,
 		author is 'Paulo Moura',
 		date is 2026-12-20,
 		comment is 'Process-backed HTTP transport using atoms for decoded body text.'

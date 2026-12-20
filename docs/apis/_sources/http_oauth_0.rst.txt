@@ -14,8 +14,8 @@ OAuth Bearer parsing, challenge, authentication, authorization, and response hel
 |    ``logtalk_load(http_oauth(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-09-01
+| **Version:** 1:0:1
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -264,6 +264,10 @@ Authenticates a normalized request, returning continue(AnnotatedRequest) or resp
 |        ``domain_error(http_oauth_protection_options,Options)``
 |    ``Verifier`` returns malformed normalized token information ``TokenInfo``:
 |        ``domain_error(http_oauth_token_info,TokenInfo)``
+|    The verifier uses chunked transfer encoding with HTTP/1.0 for OAuth token introspection:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The verifier requests ``verify_peer(true)`` on a process-backed TCP connection for OAuth token introspection:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 |    The generated response properties ``Properties`` are invalid:
 |        ``domain_error(http_properties,Properties)``
 |    The generated response header ``Header`` violates normalized HTTP response semantics:
@@ -362,6 +366,10 @@ Authenticates and authorizes a normalized request.
 |        ``domain_error(http_oauth_protection_options,Options)``
 |    ``Verifier`` returns malformed normalized token information ``TokenInfo``:
 |        ``domain_error(http_oauth_token_info,TokenInfo)``
+|    The verifier uses chunked transfer encoding with HTTP/1.0 for OAuth token introspection:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The verifier requests ``verify_peer(true)`` on a process-backed TCP connection for OAuth token introspection:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 |    The generated response properties ``Properties`` are invalid:
 |        ``domain_error(http_properties,Properties)``
 |    The generated response header ``Header`` violates normalized HTTP response semantics:

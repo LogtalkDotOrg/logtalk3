@@ -527,8 +527,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-09-01</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-20</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -662,6 +662,14 @@
 <div class="line">An option passed using <code class="docutils literal notranslate"><span class="pre">http_options/1</span></code> is not a valid HTTP client request option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_client_request_option,Option)</span></code></div>
+</div>
+<div class="line">The introspection request uses chunked transfer encoding with HTTP/1.0:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))</span></code></div>
+</div>
+<div class="line">The process-backed introspection connection requests <code class="docutils literal notranslate"><span class="pre">verify_peer(true)</span></code> with explicit or default TCP transport:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))</span></code></div>
 </div>
 <div class="line">The delegated HTTP client rejects the response stream:</div>
 <div class="line-block">

@@ -23,9 +23,9 @@
 	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:0:3,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
+		date is 2026-12-20,
 		comment is 'Stateful HTTP Digest client sessions that add cookie persistence and one-round-trip Digest challenge retry on top of the normalized HTTP client and socket libraries.',
 		parnames is ['HTTPTransport'],
 		remarks is [
@@ -101,7 +101,9 @@
 			'``Options`` contains invalid form-data headers' - domain_error(http_client_form_data_headers, 'Headers'),
 			'``Options`` contains invalid form-data properties' - domain_error(http_client_form_data_properties, 'Properties'),
 			'The Digest challenge contains an unsupported algorithm' - domain_error(http_digest_algorithm, 'Algorithm'),
-			'The Digest challenge contains an unsupported qop value' - domain_error(http_digest_qop, 'Qop')
+			'The Digest challenge contains an unsupported qop value' - domain_error(http_digest_qop, 'Qop'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -113,7 +115,9 @@
 		exceptions is [
 			'``Session`` is not an open Digest client session handle' - domain_error(http_client_digest_session, 'Session'),
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
-			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options')
+			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -125,7 +129,9 @@
 		exceptions is [
 			'``Session`` is not an open Digest client session handle' - domain_error(http_client_digest_session, 'Session'),
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
-			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options')
+			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -137,7 +143,9 @@
 		exceptions is [
 			'``Session`` is not an open Digest client session handle' - domain_error(http_client_digest_session, 'Session'),
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
-			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options')
+			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -150,7 +158,9 @@
 			'``Session`` is not an open Digest client session handle' - domain_error(http_client_digest_session, 'Session'),
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options')
+			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -163,7 +173,9 @@
 			'``Session`` is not an open Digest client session handle' - domain_error(http_client_digest_session, 'Session'),
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options')
+			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -176,7 +188,9 @@
 			'``Session`` is not an open Digest client session handle' - domain_error(http_client_digest_session, 'Session'),
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options')
+			'``Options`` contains invalid Digest client session request options' - domain_error(http_client_digest_session_request_options, 'Options'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 

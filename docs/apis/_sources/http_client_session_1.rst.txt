@@ -17,8 +17,8 @@ Stateful HTTP client sessions that add cookie persistence on top of the stateles
 |    ``logtalk_load(http_session(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:1
-| **Date:** 2026-08-12
+| **Version:** 1:0:2
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -196,6 +196,10 @@ Performs one HTTP request using session defaults and automatic cookie replay/sto
 |        ``domain_error(http_cookie_jar_request_context,RequestContext)``
 |    The stateless HTTP client rejects the request option:
 |        ``domain_error(http_client_request_option,Option)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -223,6 +227,10 @@ Convenience wrapper over request/5 using the ``get`` method.
 |        ``domain_error(http_client_url,URL)``
 |    ``Options`` contains invalid HTTP client session request options:
 |        ``domain_error(http_client_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -250,6 +258,10 @@ Convenience wrapper over request/5 using the ``head`` method.
 |        ``domain_error(http_client_url,URL)``
 |    ``Options`` contains invalid HTTP client session request options:
 |        ``domain_error(http_client_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -277,6 +289,10 @@ Convenience wrapper over request/5 using the ``delete`` method.
 |        ``domain_error(http_client_url,URL)``
 |    ``Options`` contains invalid HTTP client session request options:
 |        ``domain_error(http_client_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -306,6 +322,10 @@ Convenience wrapper over request/5 using the ``post`` method and the given body.
 |        ``domain_error(http_body,Body)``
 |    ``Options`` contains invalid HTTP client session request options:
 |        ``domain_error(http_client_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -335,6 +355,10 @@ Convenience wrapper over request/5 using the ``put`` method and the given body.
 |        ``domain_error(http_body,Body)``
 |    ``Options`` contains invalid HTTP client session request options:
 |        ``domain_error(http_client_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -364,6 +388,10 @@ Convenience wrapper over request/5 using the ``patch`` method and the given body
 |        ``domain_error(http_body,Body)``
 |    ``Options`` contains invalid HTTP client session request options:
 |        ``domain_error(http_client_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------

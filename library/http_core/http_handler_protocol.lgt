@@ -22,9 +22,9 @@
 :- protocol(http_handler_protocol).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-06-26,
+		date is 2026-12-20,
 		comment is 'Protocol for portable HTTP request handlers.'
 	]).
 
@@ -35,7 +35,9 @@
 		argnames is ['Request', 'Response'],
 		exceptions is [
 			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
-			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response')
+			'``Response`` is not a valid normalized HTTP response term' - domain_error(http_response, 'Response'),
+			'The handler rebuilds or sends an HTTP/1.0 request with chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The handler requests ``verify_peer(true)`` on a process-backed TCP connection, for example during OAuth token introspection' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 

@@ -57,9 +57,9 @@
 	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 1:4:0,
+		version is 1:4:1,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'High-level Server-Sent Events (SSE) predicates for opening client connections, accepting server connections, exchanging events, and running common client and server session loops.',
 		parameters is [
 			'Representation' - 'Representation of event data and outbound comments. Valid values are atom, chars, and codes.'
@@ -95,7 +95,9 @@
 			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
 			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'``Option`` is not valid for this operation' - domain_error(option, 'Option'),
-			'The SSE server response is not a ``200`` ``text/event-stream`` response' - domain_error(http_client_sse_response, 'Response')
+			'The SSE server response is not a ``200`` ``text/event-stream`` response' - domain_error(http_client_sse_response, 'Response'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -103,7 +105,11 @@
 	:- mode(open(+atom, +atom, +compound, --compound, +list), one_or_error).
 	:- info(open/5, [
 		comment is 'Opens a client SSE connection using the specified HTTP method and request body. Uses the same options as open/3 and also accepts request properties.',
-		argnames is ['Method', 'URL', 'Body', 'SSE', 'Options']
+		argnames is ['Method', 'URL', 'Body', 'SSE', 'Options'],
+		exceptions is [
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
+		]
 	]).
 
 	:- public(parse_event/2).
@@ -407,7 +413,9 @@
 			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
 			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
-			'``Option`` is not valid for this operation' - domain_error(option, 'Option')
+			'``Option`` is not valid for this operation' - domain_error(option, 'Option'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 

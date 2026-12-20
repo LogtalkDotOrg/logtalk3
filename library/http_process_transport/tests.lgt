@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:6:0,
+		version is 1:6:1,
 		author is 'Paulo Moura',
 		date is 2026-12-20,
 		comment is 'Unit tests for the "http_process_transport" library.'
@@ -41,6 +41,14 @@
 
 	test(http_process_transport_open_connection_4_01, deterministic) :-
 		http_process_transport::valid_options([type(text)]).
+
+	test(http_process_transport_verify_peer_tcp, error(consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)))) :-
+		http_process_transport(atom) << parse_connection_options([connection_transport(tcp), verify_peer(true)], _, _, _, _, _, _).
+
+	test(http_process_transport_verify_peer_default_tcp_pool, error(consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))), [
+		cleanup((ground(Pool) -> http_process_transport::close_connection_pool(Pool); true))
+	]) :-
+		http_process_transport::open_connection_pool('example.test', 443, Pool, [connection_options([verify_peer(true)])]).
 
 	test(http_process_transport_verify_peer_ipv4, true(Arguments == ['-verify_return_error', '-verify_ip', '127.0.0.255'])) :-
 		http_process_transport(atom) << add_peer_verification(true, '127.0.0.255', [], Arguments).

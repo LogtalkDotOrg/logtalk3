@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:7:0,
+		version is 1:7:1,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'Unit tests for the "http_core" library.'
 	]).
 
@@ -77,6 +77,13 @@
 		parse_request(bytes(Wire), Parsed),
 		body(Parsed, ParsedBody),
 		assertion(ParsedBody == Body).
+
+	test(http_core_http_1_0_request_transfer_encoding_header, error(consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])))) :-
+		request(put, origin('/'), http(1, 0), [transfer_encoding-[chunked]], empty, [], _).
+
+	test(http_core_http_1_0_request_transfer_encoding_property, error(consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])))) :-
+		Request = request(put, origin('/'), http(1, 0), [], empty, [transfer_encoding([chunked])]),
+		generate_request(bytes(_), Request).
 
 	test(http_core_deferred_response_headers, deterministic(Wire == 'HTTP/1.1 200 OK\r\ncontent-type: text/plain\r\ntransfer-encoding: chunked\r\n\r\n')) :-
 		Body = content('text/plain', stream(http_core_test_stream_producer, start)),

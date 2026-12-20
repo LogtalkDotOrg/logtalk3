@@ -23,7 +23,7 @@
 	imports(http_message_helpers)).
 
 	:- info([
-		version is 1:4:0,
+		version is 1:4:1,
 		author is 'Paulo Moura',
 		date is 2026-12-20,
 		comment is 'Portable stream-based HTTP client core predicates.',
@@ -45,7 +45,8 @@
 		exceptions is [
 			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
 			'The generated request violates normalized HTTP request semantics' - domain_error(http_header_semantics, 'Header'),
-			'The generated request properties violate normalized HTTP request semantics' - domain_error(http_property_semantics, 'Property')
+			'The generated request properties violate normalized HTTP request semantics' - domain_error(http_property_semantics, 'Property'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -128,7 +129,8 @@
 			'The input stream contains an invalid response line ending' - domain_error(http_response_stream, invalid_line_ending('CarriageReturn', 'LineFeed')),
 			'The input stream contains a bare line feed' - domain_error(http_response_stream, bare_line_feed),
 			'The input stream does not contain a valid normalized HTTP response message' - domain_error(http_response_stream, malformed_response('Bytes')),
-			'The response declares an invalid content length' - domain_error(non_negative_integer, 'Length')
+			'The response declares an invalid content length' - domain_error(non_negative_integer, 'Length'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 

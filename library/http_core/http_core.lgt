@@ -23,7 +23,7 @@
 	imports((options, http_text_helpers))).
 
 	:- info([
-		version is 2:3:0,
+		version is 2:3:1,
 		author is 'Paulo Moura',
 		date is 2026-12-20,
 		comment is 'Transport-independent normalized HTTP request and response constructors, validators, wire parsers and generators, and body codec dispatch.',
@@ -48,7 +48,8 @@
 			'``Body`` is not a valid normalized HTTP body term' - domain_error(http_body, 'Body'),
 			'``Properties`` is not a valid normalized HTTP property list' - domain_error(http_properties, 'Properties'),
 			'The request headers violate normalized HTTP request semantics' - domain_error(http_header_semantics, 'Header'),
-			'The request properties violate normalized HTTP request semantics' - domain_error(http_property_semantics, 'Property')
+			'The request properties violate normalized HTTP request semantics' - domain_error(http_property_semantics, 'Property'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -114,6 +115,7 @@
 			'``Sink`` is a variable' - instantiation_error,
 			'``Sink`` is neither a variable nor a valid HTTP sink term' - domain_error(http_sink, 'Sink'),
 			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
 			'The body declares an unsupported charset' - domain_error(option, charset('Charset')),
 			'The message cannot be serialized as wire bytes' - representation_error(byte)
 		]
@@ -445,7 +447,7 @@
 		validate_headers(Headers),
 		validate_body(Body),
 		validate_properties(Properties),
-		validate_request_semantics(Target, Headers, Body, Properties),
+		validate_outgoing_request_semantics(Version, Target, Headers, Body, Properties),
 		Request = request(Method, Target, Version, Headers, Body, Properties).
 
 	response(Version, Status, Headers, Body, Properties, Response) :-
@@ -731,7 +733,7 @@
 		validate_headers(Headers),
 		validate_body(Body),
 		validate_properties(Properties),
-		validate_request_semantics(Target, Headers, Body, Properties).
+		validate_outgoing_request_semantics(Version, Target, Headers, Body, Properties).
 
 	validate_response_term(response(Version, Status, Headers, Body, Properties)) :-
 		validate_version(Version),
@@ -767,8 +769,13 @@
 	validate_response_body(_Version, _Headers, Body, _Properties) :-
 		validate_body(Body).
 
-	validate_request_semantics(Target, Headers, Body, Properties) :-
-		validate_request_semantics(Target, Headers, Body, Properties, strict).
+	validate_outgoing_request_semantics(Version, Target, Headers, Body, Properties) :-
+		validate_request_semantics(Target, Headers, Body, Properties, strict),
+		(	Version == http(1, 0),
+			transfer_encoding_tokens(Headers, Properties, [chunked]) ->
+			consistency_error(http_request_framing, version(Version), transfer_encoding([chunked]))
+		;	true
+		).
 
 	validate_request_semantics(Target, Headers, Body, Properties, Mode) :-
 		validate_transfer_encoding_semantics(Headers, Properties),
@@ -779,7 +786,10 @@
 
 	validate_response_semantics(Status, Headers, Body, Properties, Mode) :-
 		validate_transfer_encoding_semantics(Headers, Properties),
-		(	Body \== empty, (Status = status(205, _); status_without_message_body(Status)) ->
+		(	Body \== empty,
+			(	Status = status(205, _)
+			;	status_without_message_body(Status)
+			) ->
 			domain_error(http_body, Body)
 		;	Status = status(304, _) ->
 			% Content-Length describes the selected representation for a 304.
@@ -4005,7 +4015,7 @@
 	extends(http_core(atom))).
 
 	:- info([
-		version is 2:3:0,
+		version is 2:3:1,
 		author is 'Paulo Moura',
 		date is 2026-12-20,
 		comment is 'HTTP message and body predicates using atoms for decoded text.'

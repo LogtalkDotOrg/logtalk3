@@ -23,9 +23,9 @@
 	imports([options, http_oauth_helpers])).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-09-01,
+		date is 2026-12-20,
 		comment is 'OAuth token introspection HTTP client following RFC 7662.'
 	]).
 
@@ -51,6 +51,8 @@
 			'The introspection response has duplicate values ``Values`` for optional member ``Name``' - domain_error(http_oauth_introspection_member('Name'), 'Values'),
 			'The introspection response has invalid ``scope`` member value ``Value``' - domain_error(http_oauth_scope, 'Value'),
 			'An option passed using ``http_options/1`` is not a valid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
+			'The introspection request uses chunked transfer encoding with HTTP/1.0' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed introspection connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
 			'The delegated HTTP client rejects the response stream' - domain_error(http_response_stream, 'Error')
 		]
 	]).

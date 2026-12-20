@@ -14,8 +14,8 @@ Protocol for OAuth access-token verifier objects.
 |    ``logtalk_load(http_oauth(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-09-01
+| **Version:** 1:0:1
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static``
@@ -52,7 +52,13 @@ Verifies an access token for the expected protected-resource identifier and retu
 | **Template:**
 |    ``verify(Token,ProtectedResource,TokenInfo)``
 | **Mode and number of proofs:**
-|    ``verify(++atom,++atom,-compound)`` - ``zero_or_one``
+|    ``verify(++atom,++atom,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The verifier uses chunked transfer encoding with HTTP/1.0 for OAuth token introspection:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The verifier requests ``verify_peer(true)`` on a process-backed TCP connection for OAuth token introspection:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------

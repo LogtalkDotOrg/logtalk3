@@ -24,9 +24,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-16,
+		date is 2026-12-20,
 		comment is 'High-level WebSocket predicates for opening and closing connections, exchanging messages, and running common client and server session loops.',
 		parameters is [
 			'Representation' - 'Selects atoms (``atom``), lists of characters (``chars``), or lists of character codes (``codes``) for text payloads and close reasons.'
@@ -58,7 +58,8 @@
 			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
 			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'``Option`` is not valid for this operation' - domain_error(option, 'Option'),
-			'The WebSocket server response is not a valid opening handshake response' - domain_error(http_client_websocket_response, 'Response')
+			'The WebSocket server response is not a valid opening handshake response' - domain_error(http_client_websocket_response, 'Response'),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -290,7 +291,8 @@
 			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
 			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
 			'``Option`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
-			'``Option`` is not valid for this operation' - domain_error(option, 'Option')
+			'``Option`` is not valid for this operation' - domain_error(option, 'Option'),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 

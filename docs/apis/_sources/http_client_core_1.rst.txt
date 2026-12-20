@@ -17,7 +17,7 @@ Portable stream-based HTTP client core predicates.
 |    ``logtalk_load(http_client_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:4:0
+| **Version:** 1:4:1
 | **Date:** 2026-12-20
 
 | **Compilation flags:**
@@ -72,6 +72,8 @@ Writes exactly one normalized HTTP request term to a binary stream, copying file
 |        ``domain_error(http_header_semantics,Header)``
 |    The generated request properties violate normalized HTTP request semantics:
 |        ``domain_error(http_property_semantics,Property)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
 
 
 ------------
@@ -261,6 +263,8 @@ Writes one normalized request to a binary output stream and reads its final resp
 |        ``domain_error(http_response_stream,malformed_response(Bytes))``
 |    The response declares an invalid content length:
 |        ``domain_error(non_negative_integer,Length)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
 
 
 ------------

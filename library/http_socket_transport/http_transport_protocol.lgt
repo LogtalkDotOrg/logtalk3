@@ -22,9 +22,9 @@
 :- protocol(http_transport_protocol).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:2,
 		author is 'Paulo Moura',
-		date is 2026-07-28,
+		date is 2026-12-20,
 		comment is 'HTTP transport predicates for client connections and server listeners.'
 	]).
 
@@ -85,6 +85,7 @@
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'``Options`` contains an invalid connection option' - domain_error(http_process_transport_connection_option, 'Option'),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
 			'The process-backed client helper cannot be started' - resource_error(http_process_transport_connection)
 		]
 	]).
@@ -126,6 +127,7 @@
 			'``Options`` contains an invalid process-backed connection-pool option' - domain_error(http_process_transport_connection_pool_option, 'Option'),
 			'``Options`` contains incompatible connection-pool bounds' - domain_error(http_socket_transport_connection_pool_options, [min_size('MinSize'), max_size('MaxSize')]),
 			'``Options`` contains incompatible process-backed connection-pool bounds' - domain_error(http_process_transport_connection_pool_options, [min_size('MinSize'), max_size('MaxSize')]),
+			'The process-backed pool requests ``verify_peer(true)`` in ``connection_options/1`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
 			'No managed connection is available in the connection pool' - resource_error(http_socket_transport_connection_pool),
 			'The process-backed client helper cannot be started' - resource_error(http_process_transport_connection)
 		],
@@ -173,7 +175,8 @@
 			'``ConnectionOrPool`` no longer exists as a managed connection pool' - existence_error(http_socket_transport_connection_pool, 'ConnectionOrPool'),
 			'No managed connection is available in the connection pool' - resource_error(http_socket_transport_connection_pool),
 			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
-			'The response stream cannot be parsed as a normalized HTTP response' - domain_error(http_response_stream, 'Error')
+			'The response stream cannot be parsed as a normalized HTTP response' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -202,7 +205,8 @@
 			'``Host`` and ``Port`` are not a valid HTTP authority target' - domain_error(http_target, authority('Host', 'Port')),
 			'The process-backed client helper cannot be started' - resource_error(http_process_transport_connection),
 			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
-			'The response stream cannot be parsed as a normalized HTTP response' - domain_error(http_response_stream, 'Error')
+			'The response stream cannot be parsed as a normalized HTTP response' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -220,7 +224,9 @@
 			'``Options`` contains an invalid connection option' - domain_error(http_process_transport_connection_option, 'Option'),
 			'The process-backed client helper cannot be started' - resource_error(http_process_transport_connection),
 			'``Request`` is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
-			'The response stream cannot be parsed as a normalized HTTP response' - domain_error(http_response_stream, 'Error')
+			'The response stream cannot be parsed as a normalized HTTP response' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 

@@ -23,9 +23,9 @@
 	imports((options, http_message_helpers, http_text_helpers, http_origin_site_helpers, http_transport_text))).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:3:1,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'Request-oriented HTTP client facade built on top of the URL and HTTP transport libraries.',
 		parameters is [
 			'Representation' - 'Decoded HTTP body text representation. Valid values are atom, chars, and codes.'
@@ -49,7 +49,9 @@
 			'``Options`` contains invalid form-data headers' - domain_error(http_client_form_data_headers, 'Headers'),
 			'``Options`` contains invalid form-data properties' - domain_error(http_client_form_data_properties, 'Properties'),
 			'The generated request is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -73,7 +75,8 @@
 			'``Options`` contains invalid form-data headers' - domain_error(http_client_form_data_headers, 'Headers'),
 			'``Options`` contains invalid form-data properties' - domain_error(http_client_form_data_properties, 'Properties'),
 			'The generated request is not a valid normalized HTTP request term' - domain_error(http_request, 'Request'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -87,7 +90,9 @@
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -103,7 +108,8 @@
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -117,7 +123,9 @@
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -133,7 +141,8 @@
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -147,7 +156,9 @@
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -163,7 +174,8 @@
 			'``URL`` is not a supported absolute HTTP URL' - domain_error(http_client_url, 'URL'),
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -178,7 +190,9 @@
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -195,7 +209,8 @@
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -210,7 +225,9 @@
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -227,7 +244,8 @@
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -242,7 +260,9 @@
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -259,7 +279,8 @@
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -274,7 +295,9 @@
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -291,7 +314,8 @@
 			'``URL`` uses an unsupported HTTP scheme' - domain_error(http_client_scheme, 'Scheme'),
 			'``Options`` contains an invalid HTTP client request option' - domain_error(http_client_request_option, 'Option'),
 			'``Body`` is invalid for the generated normalized HTTP request' - domain_error(http_body, 'Body'),
-			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error')
+			'The delegated socket exchange rejects the response stream' - domain_error(http_response_stream, 'Error'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked]))
 		]
 	]).
 
@@ -315,7 +339,8 @@
 			'The WebSocket server rejects authentication' - domain_error(http_client_websocket_authentication_rejection, 'Response'),
 			'The WebSocket server redirects the opening handshake' - domain_error(http_client_websocket_redirection_rejection, 'Response'),
 			'The WebSocket server rejects the opening handshake' - domain_error(http_client_websocket_rejection, 'Response'),
-			'The WebSocket server response is not a valid opening handshake response' - domain_error(http_client_websocket_response, 'Response')
+			'The WebSocket server response is not a valid opening handshake response' - domain_error(http_client_websocket_response, 'Response'),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -334,7 +359,9 @@
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'``Options`` contains an invalid SSE client option' - domain_error(http_client_sse_option, 'Option'),
 			'``Options`` contains reserved SSE headers' - domain_error(http_client_sse_headers, 'Headers'),
-			'The SSE server response is not a ``200`` ``text/event-stream`` response' - domain_error(http_client_sse_response, 'Response')
+			'The SSE server response is not a ``200`` ``text/event-stream`` response' - domain_error(http_client_sse_response, 'Response'),
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 
@@ -342,7 +369,11 @@
 	:- mode(open_sse(+atom, +atom, +compound, --compound, --compound, +list), one_or_error).
 	:- info(open_sse/6, [
 		comment is 'Opens an SSE connection with the specified HTTP method and request body. On success, returns the response head and leaves the body unread. A 4xx or 5xx rejection includes the response body in the exception when the request method permits one.',
-		argnames is ['Method', 'URL', 'Body', 'Connection', 'Response', 'Options']
+		argnames is ['Method', 'URL', 'Body', 'Connection', 'Response', 'Options'],
+		exceptions is [
+			'HTTP/1.0 requests cannot use chunked transfer encoding' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
+		]
 	]).
 
 	:- uses(list, [

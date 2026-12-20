@@ -14,8 +14,8 @@ OAuth token introspection HTTP client following RFC 7662.
 |    ``logtalk_load(http_oauth(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-09-01
+| **Version:** 1:0:1
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -93,6 +93,10 @@ Introspects an access token using an authenticated form POST and returns normali
 |        ``domain_error(http_oauth_scope,Value)``
 |    An option passed using ``http_options/1`` is not a valid HTTP client request option:
 |        ``domain_error(http_client_request_option,Option)``
+|    The introspection request uses chunked transfer encoding with HTTP/1.0:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed introspection connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 |    The delegated HTTP client rejects the response stream:
 |        ``domain_error(http_response_stream,Error)``
 

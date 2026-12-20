@@ -14,8 +14,8 @@ Stateful HTTP Digest client sessions that add cookie persistence and one-round-t
 |    ``logtalk_load(http_digest(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:2
-| **Date:** 2026-12-15
+| **Version:** 1:0:3
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -205,6 +205,10 @@ Performs one HTTP request using session defaults, cookie replay/storage, and aut
 |        ``domain_error(http_digest_algorithm,Algorithm)``
 |    The Digest challenge contains an unsupported qop value:
 |        ``domain_error(http_digest_qop,Qop)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -232,6 +236,10 @@ Convenience wrapper over ``request/5`` using the ``get`` method.
 |        ``domain_error(http_client_url,URL)``
 |    ``Options`` contains invalid Digest client session request options:
 |        ``domain_error(http_client_digest_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -259,6 +267,10 @@ Convenience wrapper over ``request/5`` using the ``head`` method.
 |        ``domain_error(http_client_url,URL)``
 |    ``Options`` contains invalid Digest client session request options:
 |        ``domain_error(http_client_digest_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -286,6 +298,10 @@ Convenience wrapper over ``request/5`` using the ``delete`` method.
 |        ``domain_error(http_client_url,URL)``
 |    ``Options`` contains invalid Digest client session request options:
 |        ``domain_error(http_client_digest_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -315,6 +331,10 @@ Convenience wrapper over ``request/5`` using the ``post`` method and the given b
 |        ``domain_error(http_body,Body)``
 |    ``Options`` contains invalid Digest client session request options:
 |        ``domain_error(http_client_digest_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -344,6 +364,10 @@ Convenience wrapper over ``request/5`` using the ``put`` method and the given bo
 |        ``domain_error(http_body,Body)``
 |    ``Options`` contains invalid Digest client session request options:
 |        ``domain_error(http_client_digest_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -373,6 +397,10 @@ Convenience wrapper over ``request/5`` using the ``patch`` method and the given 
 |        ``domain_error(http_body,Body)``
 |    ``Options`` contains invalid Digest client session request options:
 |        ``domain_error(http_client_digest_session_request_options,Options)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------

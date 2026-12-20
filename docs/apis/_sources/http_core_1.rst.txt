@@ -17,7 +17,7 @@ Transport-independent normalized HTTP request and response constructors, validat
 |    ``logtalk_load(http_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 2:3:0
+| **Version:** 2:3:1
 | **Date:** 2026-12-20
 
 | **Compilation flags:**
@@ -87,6 +87,8 @@ Constructs a validated normalized ``request/6`` term from the given method, targ
 |        ``domain_error(http_header_semantics,Header)``
 |    The request properties violate normalized HTTP request semantics:
 |        ``domain_error(http_property_semantics,Property)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
 
 
 ------------
@@ -236,6 +238,8 @@ Generates a complete HTTP request message to the given sink (``bytes(List)``, ``
 |        ``domain_error(http_sink,Sink)``
 |    ``Request`` is not a valid normalized HTTP request term:
 |        ``domain_error(http_request,Request)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
 |    The body declares an unsupported charset:
 |        ``domain_error(option,charset(Charset))``
 |    The message cannot be serialized as wire bytes:

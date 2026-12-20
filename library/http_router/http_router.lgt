@@ -71,9 +71,9 @@
 	extends([http_json_term_helpers, http_text_helpers])).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:5:1,
 		author is 'Paulo Moura',
-		date is 2026-12-19,
+		date is 2026-12-20,
 		comment is 'Declarative HTTP router category for objects implementing the http_handler_protocol protocol.'
 	]).
 
@@ -96,7 +96,9 @@
 			'A route path template is invalid' - domain_error(http_router_path_template, 'Template'),
 			'A route path template segment is invalid' - domain_error(http_router_path_template_segment, 'Segment'),
 			'A request path is invalid' - domain_error(http_router_path, 'Path'),
-			'The route handler reports parameter validation errors' - domain_error(http_parameter_validation, 'Errors')
+			'The route handler reports parameter validation errors' - domain_error(http_parameter_validation, 'Errors'),
+			'The routed request is rebuilt or a delegated request is sent using chunked transfer encoding with HTTP/1.0' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'A delegated request uses ``verify_peer(true)`` on a process-backed TCP connection, for example during OAuth token introspection' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 

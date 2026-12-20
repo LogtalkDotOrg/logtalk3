@@ -23,9 +23,9 @@
 	extends(http_websocket_service(_HTTPTransport_, client, _Representation_))).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:3:1,
 		author is 'Paulo Moura',
-		date is 2026-12-16,
+		date is 2026-12-20,
 		comment is 'Client-side convenience for callback-driven WebSocket sessions, combining the opening handshake, optional initial outbound messages, and the higher-level session loop.',
 		parnames is ['HTTPTransport', 'Representation']
 	]).
@@ -81,7 +81,8 @@
 			'``Handler`` is not a valid WebSocket service handler' - domain_error(http_websocket_service_handler, 'Handler'),
 			'The upgraded connection handle is invalid' - domain_error(http_socket_transport_connection, 'Connection'),
 			'The delegated session loop raises a WebSocket session error' - domain_error(http_websocket_session_sequence, 'Frame'),
-			'``Handler`` returns an invalid reply' - domain_error(http_websocket_service_handler_reply, 'Reply')
+			'``Handler`` returns an invalid reply' - domain_error(http_websocket_service_handler_reply, 'Reply'),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		],
 		remarks is [
 			'Repeated options' - 'When the same handshake or session option is given multiple times, the first occurrence is used.',
@@ -108,7 +109,8 @@
 			'A client session option is invalid' - domain_error(http_websocket_client_service_option, 'Option'),
 			'A WebSocket handshake option is invalid' - domain_error(http_client_websocket_option, 'Option'),
 			'``Handler`` is neither a variable nor an object identifier' - type_error(object_identifier, 'Handler'),
-			'``Handler`` does not conform to the WebSocket service handler protocol' - domain_error(http_websocket_service_handler, 'Handler')
+			'``Handler`` does not conform to the WebSocket service handler protocol' - domain_error(http_websocket_service_handler, 'Handler'),
+			'The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		],
 		remarks is [
 			'Propagated exceptions' - 'Exceptions from the opening handshake, writing the initial messages, and the session loop are propagated to the caller.'

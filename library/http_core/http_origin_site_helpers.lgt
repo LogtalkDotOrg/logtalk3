@@ -23,9 +23,9 @@
 	extends(http_text_helpers)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-09-24,
+		date is 2026-12-20,
 		comment is 'Internal shared helpers for parsing HTTP origins and absolute URLs, deriving request endpoints, and comparing endpoints for schemeful same-site semantics.'
 	]).
 
@@ -34,6 +34,13 @@
 	:- info(absolute_url_context/2, [
 		comment is 'Parses an absolute HTTP or HTTPS URL atom into a normalized endpoint and request path context.',
 		argnames is ['URL', 'Context']
+	]).
+
+	:- protected(authority_endpoint/4).
+	:- mode(authority_endpoint(+atom, +atom, -atom, -nonvar), zero_or_one).
+	:- info(authority_endpoint/4, [
+		comment is 'Extracts the normalized host and optional port from a parsed URL authority, allowing or rejecting user information according to the given mode.',
+		argnames is ['Authority', 'UserinfoMode', 'Host', 'Port']
 	]).
 
 	:- protected(origin_endpoint/2).
@@ -62,6 +69,13 @@
 	:- info(host_labels/2, [
 		comment is 'Splits a normalized host atom into non-empty dot-separated labels.',
 		argnames is ['Host', 'Labels']
+	]).
+
+	:- protected(ip_literal_host/1).
+	:- mode(ip_literal_host(+atom), zero_or_one).
+	:- info(ip_literal_host/1, [
+		comment is 'Succeeds when a normalized HTTP host is an IP literal.',
+		argnames is ['Host']
 	]).
 
 	:- uses(list, [
@@ -416,13 +430,16 @@
 	public_suffix_exception_reversed_([jp, kitakyushu, city]).
 
 	literal_or_single_label_host(Host) :-
-		ipv6_host(Host),
-		!.
-	literal_or_single_label_host(Host) :-
-		ipv4_host(Host),
+		ip_literal_host(Host),
 		!.
 	literal_or_single_label_host(Host) :-
 		host_labels(Host, [_Label]).
+
+	ip_literal_host(Host) :-
+		ipv6_host(Host),
+		!.
+	ip_literal_host(Host) :-
+		ipv4_host(Host).
 
 	ipv6_host(Host) :-
 		atom_codes(Host, Codes),

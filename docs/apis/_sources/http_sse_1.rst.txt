@@ -17,8 +17,8 @@ High-level Server-Sent Events (SSE) predicates for opening client connections, a
 |    ``logtalk_load(http_sse(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:4:0
-| **Date:** 2026-12-19
+| **Version:** 1:4:1
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -115,6 +115,10 @@ Opens a client SSE connection to the given URL and returns an opaque handle. The
 |        ``domain_error(option,Option)``
 |    The SSE server response is not a ``200`` ``text/event-stream`` response:
 |        ``domain_error(http_client_sse_response,Response)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -134,6 +138,12 @@ Opens a client SSE connection using the specified HTTP method and request body. 
 |    ``open(Method,URL,Body,SSE,Options)``
 | **Mode and number of proofs:**
 |    ``open(+atom,+atom,+compound,--compound,+list)`` - ``one_or_error``
+
+| **Exceptions:**
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------
@@ -815,6 +825,10 @@ Convenience wrapper over ``open_session/4`` that also accepts ``reconnect(on|off
 |        ``type_error(compound,Option)``
 |    ``Option`` is not valid for this operation:
 |        ``domain_error(option,Option)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------

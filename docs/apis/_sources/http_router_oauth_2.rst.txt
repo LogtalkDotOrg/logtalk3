@@ -18,8 +18,8 @@ Optional OAuth router helpers for objects importing the ``http_router`` category
 |    ``logtalk_load(http_oauth(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-09-01
+| **Version:** 1:0:1
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static``
@@ -91,6 +91,10 @@ Applies OAuth route metadata to a routed request and returns ``continue(Request)
 |        ``domain_error(http_oauth_scope_checker,ScopeChecker)``
 |    The OAuth verifier returns malformed normalized token information ``TokenInfo``:
 |        ``domain_error(http_oauth_token_info,TokenInfo)``
+|    The verifier uses chunked transfer encoding with HTTP/1.0 for OAuth token introspection:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The verifier requests ``verify_peer(true)`` on a process-backed TCP connection for OAuth token introspection:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------

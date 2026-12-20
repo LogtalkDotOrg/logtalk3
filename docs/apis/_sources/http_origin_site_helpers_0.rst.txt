@@ -14,8 +14,8 @@ Internal shared helpers for parsing HTTP origins and absolute URLs, deriving req
 |    ``logtalk_load(http_core(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-09-24
+| **Version:** 1:2:0
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static``
@@ -63,6 +63,25 @@ Parses an absolute HTTP or HTTPS URL atom into a normalized endpoint and request
 |    ``absolute_url_context(URL,Context)``
 | **Mode and number of proofs:**
 |    ``absolute_url_context(+atom,-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: authority_endpoint/4
+.. _http_origin_site_helpers/0::authority_endpoint/4:
+
+``authority_endpoint/4``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Extracts the normalized host and optional port from a parsed URL authority, allowing or rejecting user information according to the given mode.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authority_endpoint(Authority,UserinfoMode,Host,Port)``
+| **Mode and number of proofs:**
+|    ``authority_endpoint(+atom,+atom,-atom,-nonvar)`` - ``zero_or_one``
 
 
 ------------
@@ -139,6 +158,25 @@ Splits a normalized host atom into non-empty dot-separated labels.
 |    ``host_labels(Host,Labels)``
 | **Mode and number of proofs:**
 |    ``host_labels(+atom,-list(atom))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: ip_literal_host/1
+.. _http_origin_site_helpers/0::ip_literal_host/1:
+
+``ip_literal_host/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+Succeeds when a normalized HTTP host is an IP literal.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``ip_literal_host(Host)``
+| **Mode and number of proofs:**
+|    ``ip_literal_host(+atom)`` - ``zero_or_one``
 
 
 ------------

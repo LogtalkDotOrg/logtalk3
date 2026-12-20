@@ -14,8 +14,8 @@ HTTP transport predicates for client connections and server listeners.
 |    ``logtalk_load(http_socket_transport(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-07-28
+| **Version:** 1:1:2
+| **Date:** 2026-12-20
 
 | **Compilation flags:**
 |    ``static``
@@ -166,6 +166,8 @@ Opens a reusable client connection to the given host and port using the given so
 |        ``domain_error(option,Option)``
 |    ``Options`` contains an invalid connection option:
 |        ``domain_error(http_process_transport_connection_option,Option)``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 |    The process-backed client helper cannot be started:
 |        ``resource_error(http_process_transport_connection)``
 
@@ -257,6 +259,8 @@ Opens a managed reusable connection pool for the given host and port.
 |        ``domain_error(http_socket_transport_connection_pool_options,[min_size(MinSize),max_size(MaxSize)])``
 |    ``Options`` contains incompatible process-backed connection-pool bounds:
 |        ``domain_error(http_process_transport_connection_pool_options,[min_size(MinSize),max_size(MaxSize)])``
+|    The process-backed pool requests ``verify_peer(true)`` in ``connection_options/1`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 |    No managed connection is available in the connection pool:
 |        ``resource_error(http_socket_transport_connection_pool)``
 |    The process-backed client helper cannot be started:
@@ -358,6 +362,8 @@ Performs a single HTTP exchange on an open reusable client connection or by temp
 |        ``domain_error(http_request,Request)``
 |    The response stream cannot be parsed as a normalized HTTP response:
 |        ``domain_error(http_response_stream,Error)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
 
 
 ------------
@@ -422,6 +428,8 @@ Opens a client socket connection to the given host and port, performs a single H
 |        ``domain_error(http_request,Request)``
 |    The response stream cannot be parsed as a normalized HTTP response:
 |        ``domain_error(http_response_stream,Error)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
 
 
 ------------
@@ -461,6 +469,10 @@ Opens a client socket connection to the given host and port using the given conn
 |        ``domain_error(http_request,Request)``
 |    The response stream cannot be parsed as a normalized HTTP response:
 |        ``domain_error(http_response_stream,Error)``
+|    HTTP/1.0 requests cannot use chunked transfer encoding:
+|        ``consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))``
+|    The process-backed connection requests ``verify_peer(true)`` with explicit or default TCP transport:
+|        ``consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))``
 
 
 ------------

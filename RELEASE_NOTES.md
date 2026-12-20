@@ -147,8 +147,10 @@ file payload and derives the full file range from its size.
 
 * ADDED: The `http_client` and `http_client_core` libraries support
 file-backed downloads for fixed-length, chunked, and close-delimited
-responses. The destination is replaced after a successful transfer, and
-buffered error responses use media-type decoding by default.
+responses. The transport stages the download in the destination's parent
+directory and replaces the destination after a successful transfer. The parent
+directory must exist and be writable even when replacing a writable file.
+Buffered error responses use media-type decoding by default.
 
 * ADDED: The `http_client_core` library's `exchange/4` predicate supports
 the `response_body(raw)` request property to keep buffered response payloads
@@ -165,6 +167,11 @@ formatting rules.
 * ADDED: The `http_core` library provides `decode_path_segment/2` for
 decoding UTF-8 percent escapes in individual path segments while preserving
 literal plus signs.
+
+* ADDED: The `http_core` library's `http_origin_site_helpers` category now
+provides `authority_endpoint/4` and `ip_literal_host/1` protected predicates
+for extracting a host and optional port from a URL authority and detecting
+IP-literal hosts.
 
 * ADDED: The `http_client_core` predicates `response_body_cursor/2` and
 `read_body_byte/4` consume fixed-length, chunked, and close-delimited
@@ -347,6 +354,20 @@ normalization trims ASCII whitespace and lowercases only ASCII letters.
 
 * FIXED: The `http_core` library emits explicit `binary(Bytes)` body
 payloads byte for byte, regardless of the declared media type.
+
+* FIXED: The `http_core` library now raises a consistency error when chunked
+transfer encoding is specified for an outgoing HTTP/1.0 request.
+
+* FIXED: The `http_process_transport` library now raises a consistency error
+when a connection or pool requests `verify_peer(true)` with explicit or default
+TCP transport.
+
+* UPDATED: The `http_socket_transport` library's `http_transport_protocol`
+and the `http_client`, `http_client_core`, `http_session`, `http_digest`,
+`http_router`, `http_oauth`, `http_sse`, `http_websocket`, and
+`http_websocket_service` libraries document the `consistency_error/3`
+exceptions they propagate from `http_core` request validation and from
+`http_process_transport` connection and pool setup.
 
 * FIXED: The `http_core` library to use UTF-8 by default when percent-encoding
 and decoding URL-encoded form fields and when decoding the `query_pairs/1`

@@ -522,8 +522,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:4:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-19</div>
+<div class="line"><strong>Version:</strong> 1:4:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-20</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -709,6 +709,14 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_client_sse_response,Response)</span></code></div>
 </div>
+<div class="line">HTTP/1.0 requests cannot use chunked transfer encoding:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))</span></code></div>
+</div>
+<div class="line">The process-backed connection requests <code class="docutils literal notranslate"><span class="pre">verify_peer(true)</span></code> with explicit or default TCP transport:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -730,6 +738,19 @@
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">open(+atom,+atom,+compound,--compound,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">HTTP/1.0 requests cannot use chunked transfer encoding:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))</span></code></div>
+</div>
+<div class="line">The process-backed connection requests <code class="docutils literal notranslate"><span class="pre">verify_peer(true)</span></code> with explicit or default TCP transport:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
@@ -1702,6 +1723,14 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Option</span></code> is not valid for this operation:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+<div class="line">HTTP/1.0 requests cannot use chunked transfer encoding:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))</span></code></div>
+</div>
+<div class="line">The process-backed connection requests <code class="docutils literal notranslate"><span class="pre">verify_peer(true)</span></code> with explicit or default TCP transport:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))</span></code></div>
 </div>
 </div>
 </div>

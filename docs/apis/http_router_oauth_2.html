@@ -531,8 +531,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-09-01</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-20</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -651,6 +651,14 @@
 <div class="line">The OAuth verifier returns malformed normalized token information <code class="docutils literal notranslate"><span class="pre">TokenInfo</span></code>:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_oauth_token_info,TokenInfo)</span></code></div>
+</div>
+<div class="line">The verifier uses chunked transfer encoding with HTTP/1.0 for OAuth token introspection:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_request_framing,version(http(1,0)),transfer_encoding([chunked]))</span></code></div>
+</div>
+<div class="line">The verifier requests <code class="docutils literal notranslate"><span class="pre">verify_peer(true)</span></code> on a process-backed TCP connection for OAuth token introspection:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(http_process_transport_connection_options,connection_transport(tcp),verify_peer(true))</span></code></div>
 </div>
 </div>
 </div>

@@ -22,9 +22,9 @@
 :- category(http_router_oauth(_Verifier_, _BaseOptions_)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-09-01,
+		date is 2026-12-20,
 		comment is 'Optional OAuth router helpers for objects importing the ``http_router`` category.',
 		parameters is [
 			'Verifier' - 'Verifier object passed to ``http_oauth::protect_request/4`` for routes declaring OAuth metadata.',
@@ -50,7 +50,9 @@
 			'The effective OAuth scope checker is a variable' - instantiation_error,
 			'The effective OAuth scope checker ``ScopeChecker`` does not name an existing object' - existence_error(http_oauth_scope_checker, 'ScopeChecker'),
 			'The effective OAuth scope checker ``ScopeChecker`` does not implement ``http_oauth_scope_checker_protocol``' - domain_error(http_oauth_scope_checker, 'ScopeChecker'),
-			'The OAuth verifier returns malformed normalized token information ``TokenInfo``' - domain_error(http_oauth_token_info, 'TokenInfo')
+			'The OAuth verifier returns malformed normalized token information ``TokenInfo``' - domain_error(http_oauth_token_info, 'TokenInfo'),
+			'The verifier uses chunked transfer encoding with HTTP/1.0 for OAuth token introspection' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The verifier requests ``verify_peer(true)`` on a process-backed TCP connection for OAuth token introspection' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true))
 		]
 	]).
 

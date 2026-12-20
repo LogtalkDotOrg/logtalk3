@@ -23,9 +23,9 @@
 	imports([options, http_oauth_helpers])).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-09-01,
+		date is 2026-12-20,
 		comment is 'OAuth Bearer parsing, challenge, authentication, authorization, and response helpers.'
 	]).
 
@@ -128,6 +128,8 @@
 			'The scope checker ``ScopeChecker`` selected by ``Options`` does not implement ``http_oauth_scope_checker_protocol``' - domain_error(http_oauth_scope_checker, 'ScopeChecker'),
 			'``Options`` omits a protected-resource identifier' - domain_error(http_oauth_protection_options, 'Options'),
 			'``Verifier`` returns malformed normalized token information ``TokenInfo``' - domain_error(http_oauth_token_info, 'TokenInfo'),
+			'The verifier uses chunked transfer encoding with HTTP/1.0 for OAuth token introspection' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The verifier requests ``verify_peer(true)`` on a process-backed TCP connection for OAuth token introspection' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
 			'The generated response properties ``Properties`` are invalid' - domain_error(http_properties, 'Properties'),
 			'The generated response header ``Header`` violates normalized HTTP response semantics' - domain_error(http_header_semantics, 'Header'),
 			'The generated response property ``Property`` violates normalized HTTP response semantics' - domain_error(http_property_semantics, 'Property')
@@ -174,6 +176,8 @@
 			'The scope checker ``ScopeChecker`` selected by ``Options`` does not implement ``http_oauth_scope_checker_protocol``' - domain_error(http_oauth_scope_checker, 'ScopeChecker'),
 			'``Options`` omits a protected-resource identifier' - domain_error(http_oauth_protection_options, 'Options'),
 			'``Verifier`` returns malformed normalized token information ``TokenInfo``' - domain_error(http_oauth_token_info, 'TokenInfo'),
+			'The verifier uses chunked transfer encoding with HTTP/1.0 for OAuth token introspection' - consistency_error(http_request_framing, version(http(1,0)), transfer_encoding([chunked])),
+			'The verifier requests ``verify_peer(true)`` on a process-backed TCP connection for OAuth token introspection' - consistency_error(http_process_transport_connection_options, connection_transport(tcp), verify_peer(true)),
 			'The generated response properties ``Properties`` are invalid' - domain_error(http_properties, 'Properties'),
 			'The generated response header ``Header`` violates normalized HTTP response semantics' - domain_error(http_header_semantics, 'Header'),
 			'The generated response property ``Property`` violates normalized HTTP response semantics' - domain_error(http_property_semantics, 'Property')
