@@ -17,12 +17,12 @@ svg:has(.logtalk-svg-node-_91__47__40_close_95_stream_44_1_41__93_:hover) .logta
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 428.07,-140 428.07,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol http_response_stream_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;21, 01:19</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;21, 19:00</text>
 <g id="clust1" class="cluster">
 <title>cluster_http_response_stream_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="http_response_stream_protocol">
 <path fill="snow" stroke="dimgray" d="M92.03,-46C92.03,-46 332.03,-46 332.03,-46 338.03,-46 344.03,-52 344.03,-58 344.03,-58 344.03,-116 344.03,-116 344.03,-122 338.03,-128 332.03,-128 332.03,-128 92.03,-128 92.03,-128 86.03,-128 80.03,-122 80.03,-116 80.03,-116 80.03,-58 80.03,-58 80.03,-52 86.03,-46 92.03,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/8723b5dacab533992f7e2f7f413666fa109f8014/library/http_core/http_response_protocol.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/8723b5dacab533992f7e2f7f413666fa109f8014/library/http_core/http_response_protocol.lgt#L76">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3828327d0f13caeda41bbdb565728eb152784df7/library/http_core/http_response_protocol.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3828327d0f13caeda41bbdb565728eb152784df7/library/http_core/http_response_protocol.lgt#L76">
 <text xml:space="preserve" text-anchor="start" x="92.03" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">http_response_stream_protocol</text>
 </a>
 </g>
@@ -35,7 +35,7 @@ svg:has(.logtalk-svg-node-_91__47__40_close_95_stream_44_1_41__93_:hover) .logta
 <g id="a_node1"><a xlink:title="Returns ``chunk(Bytes, NextState)`` or finishes the response with ``end_of_file``. The server writes and flushes nonempty chunks before asking for the next one. An empty chunk updates the state without writing to the connection.">
 <polygon fill="springgreen" stroke="black" points="196.04,-92 90.03,-92 90.03,-56 196.04,-56 196.04,-92"/>
 <text xml:space="preserve" text-anchor="start" x="98.03" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/8723b5dacab533992f7e2f7f413666fa109f8014/library/http_core/http_response_protocol.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/8723b5dacab533992f7e2f7f413666fa109f8014/library/http_core/http_response_protocol.lgt#L85">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3828327d0f13caeda41bbdb565728eb152784df7/library/http_core/http_response_protocol.lgt#L85" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3828327d0f13caeda41bbdb565728eb152784df7/library/http_core/http_response_protocol.lgt#L85">
 <text xml:space="preserve" text-anchor="start" x="103.43" y="-75.71" font-family="monospace" font-size="11.00">next_chunk/2</text>
 </a>
 </g>
@@ -52,7 +52,7 @@ svg:has(.logtalk-svg-node-_91__47__40_close_95_stream_44_1_41__93_:hover) .logta
 <g id="a_node2"><a xlink:title="Optional callback that releases producer resources when the response completes, aborts, or is discarded. Receives the latest state successfully returned by the producer, or the initial state if no state was returned.">
 <polygon fill="springgreen" stroke="black" points="333.64,-92 214.42,-92 214.42,-56 333.64,-56 333.64,-92"/>
 <text xml:space="preserve" text-anchor="start" x="222.42" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/8723b5dacab533992f7e2f7f413666fa109f8014/library/http_core/http_response_protocol.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/8723b5dacab533992f7e2f7f413666fa109f8014/library/http_core/http_response_protocol.lgt#L92">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/3828327d0f13caeda41bbdb565728eb152784df7/library/http_core/http_response_protocol.lgt#L92" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/3828327d0f13caeda41bbdb565728eb152784df7/library/http_core/http_response_protocol.lgt#L92">
 <text xml:space="preserve" text-anchor="start" x="227.83" y="-75.71" font-family="monospace" font-size="11.00">close_stream/1</text>
 </a>
 </g>
