@@ -1,0 +1,108 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix ut: <http://www.w3.org/2009/sparql/tests/test-update#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix : <http://example.org/conformance#> .
+
+<> a mf:Manifest ;
+    mf:include (<included.ttl>) ;
+    mf:entries (:positive :negative :duplicates :blank_nodes :json :null_json :null_raw :null_csv :wrong_json :numeric_lexical :numeric_value :numeric_type :tsv :csv :wrong_csv :directional_json :directional_xml :triple_json :triple_xml :wrong_cardinality :wrong_variables :ordered :ordered_rdf_xml :wrong_order :update) .
+
+:positive a mf:PositiveSyntaxTest11 ;
+    mf:action <duplicates.rq> .
+
+:negative a mf:NegativeSyntaxTest11 ;
+    mf:action <negative.rq> .
+
+:duplicates a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <duplicates.rq> ] ;
+    mf:result <duplicates.srx> .
+
+:blank_nodes a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <blank_nodes.rq> ; qt:data <blank_nodes.ttl> ] ;
+    mf:result <blank_nodes.srx> .
+
+:json a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <duplicates.rq> ] ;
+    mf:result <duplicates.srj> .
+
+:null_json a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <null.rq> ] ;
+    mf:result <null.srj> .
+
+:null_raw a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <null-raw.rq> ] ;
+    mf:result <null.srj> .
+
+:null_csv a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <null.rq> ] ;
+    mf:result <null.csv> .
+
+:wrong_json a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <directional.rq> ] ;
+    mf:result <duplicates.srj> .
+
+:numeric_lexical a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <numeric_lexical.rq> ] ;
+    mf:result <numeric_lexical.srj> .
+
+:numeric_value a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <numeric_lexical.rq> ] ;
+    mf:result <numeric_value.srj> .
+
+:numeric_type a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <numeric_lexical.rq> ] ;
+    mf:result <numeric_type.srj> .
+
+:tsv a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <duplicates.rq> ] ;
+    mf:result <duplicates.tsv> .
+
+:csv a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <duplicates.rq> ] ;
+    mf:result <duplicates.csv> .
+
+:wrong_csv a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <duplicates.rq> ] ;
+    mf:result <single.csv> .
+
+:directional_json a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <directional.rq> ] ;
+    mf:result <directional.srj> .
+
+:directional_xml a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <directional.rq> ] ;
+    mf:result <directional.srx> .
+
+:triple_json a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <triple.rq> ; qt:data <triple.ttl> ] ;
+    mf:result <triple.srj> .
+
+:triple_xml a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <triple.rq> ; qt:data <triple.ttl> ] ;
+    mf:result <triple.srx> .
+
+:wrong_cardinality a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <duplicates.rq> ] ;
+    mf:result <single.srx> .
+
+:wrong_variables a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <duplicates.rq> ] ;
+    mf:result <wrong_variables.srx> .
+
+:ordered a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <ordered.rq> ] ;
+    mf:result <ordered.ttl> .
+
+:ordered_rdf_xml a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <ordered.rq> ] ;
+    mf:result <ordered.rdf> .
+
+:wrong_order a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <wrong_order.rq> ] ;
+    mf:result <ordered.ttl> .
+
+:update a mf:UpdateEvaluationTest ;
+    mf:action [ ut:request <update.ru> ; ut:data <blank_nodes.ttl> ] ;
+    mf:result [ ut:data <blank_nodes.ttl> ;
+        ut:graphData [ ut:graph <named.ttl> ; rdfs:label "http://example.org/graph" ] ] .

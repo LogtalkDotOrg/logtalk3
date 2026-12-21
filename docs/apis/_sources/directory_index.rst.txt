@@ -6156,6 +6156,64 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`spade_pattern_miner <spade_pattern_miner_0>`
 
+``library/sparql_client/``
+--------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      sparql_client <sparql_client_0>
+      sparql_client(Representation) <sparql_client_1>
+
+.. only:: latex
+
+   * :doc:`sparql_client <sparql_client_0>`
+   * :doc:`sparql_client(Representation) <sparql_client_1>`
+
+``library/sparql_engine/``
+--------------------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      sparql <sparql_0>
+      sparql(Representation) <sparql_1>
+      sparql_algebra <sparql_algebra_0>
+      sparql_algebra(Representation) <sparql_algebra_1>
+      sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset_4>
+      sparql_datasets <sparql_datasets_0>
+      sparql_expressions <sparql_expressions_0>
+      sparql_expressions(Representation) <sparql_expressions_1>
+      sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset_3>
+      sparql_parser(Representation) <sparql_parser_1>
+      sparql_results <sparql_results_0>
+      sparql_results(Representation) <sparql_results_1>
+      sparql_template_common <sparql_template_common_0>
+      sparql_update <sparql_update_0>
+      sparql_update(Representation) <sparql_update_1>
+
+.. only:: latex
+
+   * :doc:`sparql <sparql_0>`
+   * :doc:`sparql(Representation) <sparql_1>`
+   * :doc:`sparql_algebra <sparql_algebra_0>`
+   * :doc:`sparql_algebra(Representation) <sparql_algebra_1>`
+   * :doc:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset_4>`
+   * :doc:`sparql_datasets <sparql_datasets_0>`
+   * :doc:`sparql_expressions <sparql_expressions_0>`
+   * :doc:`sparql_expressions(Representation) <sparql_expressions_1>`
+   * :doc:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset_3>`
+   * :doc:`sparql_parser(Representation) <sparql_parser_1>`
+   * :doc:`sparql_results <sparql_results_0>`
+   * :doc:`sparql_results(Representation) <sparql_results_1>`
+   * :doc:`sparql_template_common <sparql_template_common_0>`
+   * :doc:`sparql_update <sparql_update_0>`
+   * :doc:`sparql_update(Representation) <sparql_update_1>`
+
 ``library/spectral_clusterer/``
 -------------------------------
 

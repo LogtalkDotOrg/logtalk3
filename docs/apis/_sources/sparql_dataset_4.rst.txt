@@ -1,0 +1,136 @@
+.. index:: single: sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes)
+.. _sparql_dataset/4:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes)``
+===============================================================
+
+* ``Store`` - Underlying RDF store.
+* ``DefaultTriples`` - Triples in the merged default graph.
+* ``NamedGraphs`` - Selected named graph IRIs.
+* ``BlankNodes`` - Blank nodes reserved by the dataset.
+
+
+Read-only dataset view for SPARQL dataset clauses.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-14
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: match/1
+.. _sparql_dataset/4::match/1:
+
+``match/1``
+^^^^^^^^^^^
+
+Matches a triple in the merged default graph or a quad in a selected named graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``match(Statement)``
+| **Mode and number of proofs:**
+|    ``match(?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: graph_names/1
+.. _sparql_dataset/4::graph_names/1:
+
+``graph_names/1``
+^^^^^^^^^^^^^^^^^
+
+Returns the selected named graph names.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``graph_names(Graphs)``
+| **Mode and number of proofs:**
+|    ``graph_names(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: has_graph/1
+.. _sparql_dataset/4::has_graph/1:
+
+``has_graph/1``
+^^^^^^^^^^^^^^^
+
+True when the selected named graph exists.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``has_graph(Graph)``
+| **Mode and number of proofs:**
+|    ``has_graph(+compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: bnodes/1
+.. _sparql_dataset/4::bnodes/1:
+
+``bnodes/1``
+^^^^^^^^^^^^
+
+Returns the blank nodes reserved by the dataset view.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bnodes(BlankNodes)``
+| **Mode and number of proofs:**
+|    ``bnodes(-list(compound))`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

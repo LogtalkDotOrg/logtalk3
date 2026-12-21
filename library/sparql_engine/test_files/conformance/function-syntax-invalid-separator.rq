@@ -1,0 +1,2 @@
+SELECT (GROUP_CONCAT(?value; SEPARATOR="x"^^<http://www.w3.org/2001/XMLSchema#string>) AS ?result)
+WHERE { VALUES ?value { "a" } }

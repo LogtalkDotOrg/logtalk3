@@ -1,0 +1,17 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix : <http://example.org/function-syntax#> .
+
+<> a mf:Manifest ;
+    mf:entries (:valid :invalid-arity :invalid-separator :invalid-triple) .
+
+:valid a mf:PositiveSyntaxTest11 ;
+    mf:action <function-syntax-valid.rq> .
+
+:invalid-arity a mf:NegativeSyntaxTest11 ;
+    mf:action <function-syntax-invalid-arity.rq> .
+
+:invalid-separator a mf:NegativeSyntaxTest11 ;
+    mf:action <function-syntax-invalid-separator.rq> .
+
+:invalid-triple a mf:NegativeSyntaxTest ;
+    mf:action <function-syntax-invalid-triple.rq> .

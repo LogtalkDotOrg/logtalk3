@@ -1,0 +1,267 @@
+.. index:: single: sparql(Representation)
+.. _sparql/1:
+
+.. rst-class:: right
+
+**object**
+
+``sparql(Representation)``
+==========================
+
+* ``Representation`` - Representation of query and update text, individual lines, and RDF literal lexical forms: ``atom``, ``chars``, or ``codes``.
+
+
+SPARQL query and update interface. The ``Text`` argument accepts a single text or a list of lines joined with newlines.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`sparql_template_common <sparql_template_common/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`rdf(Representation) <rdf/1>`
+|    :ref:`sparql_algebra(Representation) <sparql_algebra/1>`
+|    :ref:`sparql_datasets <sparql_datasets/0>`
+|    :ref:`sparql_parser(Representation) <sparql_parser/1>`
+|    :ref:`sparql_update(Representation) <sparql_update/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: query/3
+.. _sparql/1::query/3:
+
+``query/3``
+^^^^^^^^^^^
+
+Parses and evaluates a query given as text or a list of lines against an RDF store. Results are select(Solutions), ask(Boolean), construct(Triples), or describe(Triples).
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``query(Store,Text,Result)``
+| **Mode and number of proofs:**
+|    ``query(+object_identifier,+nonvar,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+.. index:: query/4
+.. _sparql/1::query/4:
+
+``query/4``
+^^^^^^^^^^^
+
+Parses and evaluates a supported query using the given absolute base IRI.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``query(Store,Text,Base,Result)``
+| **Mode and number of proofs:**
+|    ``query(+object_identifier,+nonvar,+atom,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+.. index:: query_at/4
+.. _sparql/1::query_at/4:
+
+``query_at/4``
+^^^^^^^^^^^^^^
+
+Parses and evaluates a query using the supplied current dateTime for every NOW() call. The dateTime must include a timezone offset in minutes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``query_at(Store,Text,DateTime,Result)``
+| **Mode and number of proofs:**
+|    ``query_at(+object_identifier,+nonvar,+compound,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+.. index:: query_at/5
+.. _sparql/1::query_at/5:
+
+``query_at/5``
+^^^^^^^^^^^^^^
+
+Parses and evaluates a query using an absolute base IRI and the supplied current dateTime for every NOW() call.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``query_at(Store,Text,Base,DateTime,Result)``
+| **Mode and number of proofs:**
+|    ``query_at(+object_identifier,+nonvar,+atom,+compound,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+.. index:: update/2
+.. _sparql/1::update/2:
+
+``update/2``
+^^^^^^^^^^^^
+
+Parses and executes a SPARQL update request given as text or a list of lines against an RDF store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``update(Store,Text)``
+| **Mode and number of proofs:**
+|    ``update(+object_identifier,+nonvar)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A non-silent CREATE targets an existing graph:
+|        ``permission_error(create,rdf_graph,Graph)``
+|    A non-silent operation requires a graph that does not exist:
+|        ``existence_error(rdf_graph,Graph)``
+|    A non-silent LOAD has no transport for the source:
+|        ``existence_error(sparql_load_transport,Source)``
+|    A non-silent LOAD fails to retrieve the source:
+|        ``domain_error(sparql_load_source,Source)``
+|    The transaction commit and restoration both fail:
+|        ``rdf_store_rollback_error(CommitError,RollbackError)``
+
+
+------------
+
+.. index:: update_at/3
+.. _sparql/1::update_at/3:
+
+``update_at/3``
+^^^^^^^^^^^^^^^
+
+Parses and executes an update request using the supplied current dateTime for every NOW() call.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``update_at(Store,Text,DateTime)``
+| **Mode and number of proofs:**
+|    ``update_at(+object_identifier,+nonvar,+compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A non-silent CREATE targets an existing graph:
+|        ``permission_error(create,rdf_graph,Graph)``
+|    A non-silent operation requires a graph that does not exist:
+|        ``existence_error(rdf_graph,Graph)``
+|    A non-silent LOAD has no transport for the source:
+|        ``existence_error(sparql_load_transport,Source)``
+|    A non-silent LOAD fails to retrieve the source:
+|        ``domain_error(sparql_load_source,Source)``
+|    The transaction commit and restoration both fail:
+|        ``rdf_store_rollback_error(CommitError,RollbackError)``
+
+
+------------
+
+.. index:: evaluate/3
+.. _sparql/1::evaluate/3:
+
+``evaluate/3``
+^^^^^^^^^^^^^^
+
+Evaluates a query form and algebra term against an RDF store.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``evaluate(Store,Query,Result)``
+| **Mode and number of proofs:**
+|    ``evaluate(+object_identifier,+compound,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

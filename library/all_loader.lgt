@@ -316,6 +316,8 @@
 		rdf_json_ld(loader),
 		rdf_tests(loader),
 		xpath(loader),
+		sparql_client(loader),
+		sparql_engine(loader),
 		uri_template(loader),
 		url(loader),
 		sqids(loader),

@@ -710,6 +710,9 @@ Follows a short description of each included example (in alphabetical order):
 	example of how to implement property sharing and value sharing
 	with prototypes
 
+- `wikidata_sparql`  
+	example of querying Wikidata using the `sparql_client` library
+
 - `wrappers`  
 	example of using the `begin_of_file` term generated when compiling
 	a source file to define object wrappers for plain Prolog code

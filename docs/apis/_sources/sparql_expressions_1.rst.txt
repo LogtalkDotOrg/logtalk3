@@ -1,0 +1,124 @@
+.. index:: single: sparql_expressions(Representation)
+.. _sparql_expressions/1:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_expressions(Representation)``
+======================================
+
+* ``Representation`` - Representation of RDF literal lexical forms.
+
+
+SPARQL expression evaluation.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-14
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`text_case_folding <text_case_folding/0>`
+| **Uses:**
+|    :ref:`crypto <crypto/0>`
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf(Representation) <rdf/1>`
+|    :ref:`rdf_text(Representation) <rdf_text/1>`
+|    :ref:`utf_8_character_set <utf_8_character_set/0>`
+|    :ref:`uuid <uuid/0>`
+|    :ref:`xpath(Representation) <xpath/1>`
+|    :ref:`xsd_datatypes(Representation) <xsd_datatypes/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: test/3
+.. _sparql_expressions/1::test/3:
+
+``test/3``
+^^^^^^^^^^
+
+Evaluates a supported filter expression as true, false, or error.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``test(Expression,Solution,Truth)``
+| **Mode and number of proofs:**
+|    ``test(+compound,+list(compound),-atom)`` - ``one``
+
+
+------------
+
+.. index:: value/3
+.. _sparql_expressions/1::value/3:
+
+``value/3``
+^^^^^^^^^^^
+
+Evaluates a supported term expression against a solution mapping. Fails when a variable is unbound.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``value(Expression,Solution,Value)``
+| **Mode and number of proofs:**
+|    ``value(+compound,+list(compound),-compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: compare_terms/3
+.. _sparql_expressions/1::compare_terms/3:
+
+``compare_terms/3``
+^^^^^^^^^^^^^^^^^^^
+
+Compares RDF terms for solution ordering, using value ordering when available and an implementation-defined order for incomparable literal types.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``compare_terms(Order,Left,Right)``
+| **Mode and number of proofs:**
+|    ``compare_terms(-atom,+compound,+compound)`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

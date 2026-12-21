@@ -1,0 +1,113 @@
+.. index:: single: sparql_datasets
+.. _sparql_datasets/0:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_datasets``
+===================
+
+Construction of store-backed SPARQL dataset views.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-12
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`sparql_template_common <sparql_template_common/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: view/4
+.. _sparql_datasets/0::view/4:
+
+``view/4``
+^^^^^^^^^^
+
+Constructs a read-only view over the named source graphs, merging default graphs with distinct blank nodes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``view(Store,DefaultGraphs,NamedGraphs,View)``
+| **Mode and number of proofs:**
+|    ``view(+object_identifier,+list(compound),+list(compound),-object_identifier)`` - ``one``
+
+
+------------
+
+.. index:: document_view/4
+.. _sparql_datasets/0::document_view/4:
+
+``document_view/4``
+^^^^^^^^^^^^^^^^^^^
+
+Constructs a dataset from graph-name and document-triples pairs, standardizing blank nodes apart.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``document_view(Documents,DefaultGraphs,NamedGraphs,View)``
+| **Mode and number of proofs:**
+|    ``document_view(+list(compound),+list(compound),+list(compound),-object_identifier)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: document_view/5
+.. _sparql_datasets/0::document_view/5:
+
+``document_view/5``
+^^^^^^^^^^^^^^^^^^^
+
+Constructs a document dataset while also reserving the given blank nodes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``document_view(Documents,DefaultGraphs,NamedGraphs,Reserved,View)``
+| **Mode and number of proofs:**
+|    ``document_view(+list(compound),+list(compound),+list(compound),+list(compound),-object_identifier)`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

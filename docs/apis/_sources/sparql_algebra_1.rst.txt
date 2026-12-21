@@ -1,0 +1,138 @@
+.. index:: single: sparql_algebra(Representation)
+.. _sparql_algebra/1:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_algebra(Representation)``
+==================================
+
+* ``Representation`` - Representation of RDF literal lexical forms.
+
+
+SPARQL algebra evaluation over an RDF store.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`os <os/0>`
+|    :ref:`pairs <pairs/0>`
+|    :ref:`rdf_text(Representation) <rdf_text/1>`
+|    :ref:`sparql_expressions(Representation) <sparql_expressions/1>`
+|    :ref:`uuid <uuid/0>`
+|    :ref:`xsd_datatypes(Representation) <xsd_datatypes/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: evaluate/3
+.. _sparql_algebra/1::evaluate/3:
+
+``evaluate/3``
+^^^^^^^^^^^^^^
+
+Evaluates an algebra term against an RDF store, returning a bag of solution mappings represented by lists of Name-Value pairs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``evaluate(Store,Algebra,Solutions)``
+| **Mode and number of proofs:**
+|    ``evaluate(+object_identifier,+compound,-list(list(compound)))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+
+
+------------
+
+.. index:: evaluate/4
+.. _sparql_algebra/1::evaluate/4:
+
+``evaluate/4``
+^^^^^^^^^^^^^^
+
+Evaluates an algebra term using the specified active graph, either ``default`` or a named graph.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``evaluate(Store,Graph,Algebra,Solutions)``
+| **Mode and number of proofs:**
+|    ``evaluate(+object_identifier,+nonvar,+compound,-list(list(compound)))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+
+
+------------
+
+.. index:: with_current_datetime/3
+.. _sparql_algebra/1::with_current_datetime/3:
+
+``with_current_datetime/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Replaces NOW() calls in an algebra term or query form with the given dateTime value, which must include a timezone offset in minutes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``with_current_datetime(Term,DateTime,Prepared)``
+| **Mode and number of proofs:**
+|    ``with_current_datetime(+compound,+compound,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

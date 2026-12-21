@@ -1,0 +1,13 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix : <http://example.org/conformance#> .
+
+<> a mf:Manifest ; mf:entries (:unicode_iri_xml :unicode_iri_json) .
+
+:unicode_iri_xml a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <unicode-iri.rq> ] ;
+    mf:result <unicode-iri.srx> .
+
+:unicode_iri_json a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <unicode-iri.rq> ] ;
+    mf:result <unicode-iri.srj> .

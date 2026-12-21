@@ -3607,6 +3607,37 @@ To load any library (including developer tools, ports, and contributions), use t
 
    spade_pattern_miner <spade_pattern_miner_0>
 
+:ref:`sparql_client <library_sparql_client>`
+--------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   sparql_client <sparql_client_0>
+   sparql_client(Representation) <sparql_client_1>
+
+:ref:`sparql_engine <library_sparql_engine>`
+--------------------------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   sparql <sparql_0>
+   sparql(Representation) <sparql_1>
+   sparql_algebra <sparql_algebra_0>
+   sparql_algebra(Representation) <sparql_algebra_1>
+   sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset_4>
+   sparql_datasets <sparql_datasets_0>
+   sparql_expressions <sparql_expressions_0>
+   sparql_expressions(Representation) <sparql_expressions_1>
+   sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset_3>
+   sparql_parser(Representation) <sparql_parser_1>
+   sparql_results <sparql_results_0>
+   sparql_results(Representation) <sparql_results_1>
+   sparql_template_common <sparql_template_common_0>
+   sparql_update <sparql_update_0>
+   sparql_update(Representation) <sparql_update_1>
+
 :ref:`spectral_clusterer <library_spectral_clusterer>`
 ------------------------------------------------------
 

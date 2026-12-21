@@ -1,0 +1,11 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix : <http://example.org/projection-scope#> .
+
+<> a mf:Manifest ;
+    mf:entries (:variable-before-alias :alias-before-variable) .
+
+:variable-before-alias a mf:NegativeSyntaxTest11 ;
+    mf:action <projection-scope-negative.rq> .
+
+:alias-before-variable a mf:PositiveSyntaxTest11 ;
+    mf:action <projection-scope-positive.rq> .

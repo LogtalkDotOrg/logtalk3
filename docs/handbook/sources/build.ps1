@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 16, 2026
+##   Last updated on December 20, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -389,6 +389,8 @@ Foreach-Object {
 (Get-Content ../../../library/sockets/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sockets.rst
 (Get-Content ../../../library/souffle/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/souffle.rst
 (Get-Content ../../../library/spade_pattern_miner/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/spade_pattern_miner.rst
+(Get-Content ../../../library/sparql_client/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sparql_client.rst
+(Get-Content ../../../library/sparql_engine/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sparql_engine.rst
 (Get-Content ../../../library/spectral_clusterer/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/spectral_clusterer.rst
 (Get-Content ../../../library/sqids/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/sqids.rst
 (Get-Content ../../../library/statistics/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/statistics.rst

@@ -1,0 +1,196 @@
+.. index:: single: sparql_update(Representation)
+.. _sparql_update/1:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_update(Representation)``
+=================================
+
+* ``Representation`` - Representation of update text and RDF literal lexical forms.
+
+
+SPARQL update operations over an RDF store.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`sparql_template_common <sparql_template_common/0>`
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`rdf(Representation) <rdf/1>`
+|    :ref:`sparql_algebra(Representation) <sparql_algebra/1>`
+|    :ref:`sparql_datasets <sparql_datasets/0>`
+|    :ref:`sparql_parser(Representation) <sparql_parser/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: execute/2
+.. _sparql_update/1::execute/2:
+
+``execute/2``
+^^^^^^^^^^^^^
+
+Parses an update request given as text or a list of lines and executes its operations in order. Unsupported syntax fails before any operation is executed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``execute(Store,Text)``
+| **Mode and number of proofs:**
+|    ``execute(+object_identifier,+nonvar)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A non-silent CREATE targets an existing graph:
+|        ``permission_error(create,rdf_graph,Graph)``
+|    A non-silent operation requires a graph that does not exist:
+|        ``existence_error(rdf_graph,Graph)``
+|    A non-silent LOAD has no transport for the source:
+|        ``existence_error(sparql_load_transport,Source)``
+|    A non-silent LOAD fails to retrieve the source:
+|        ``domain_error(sparql_load_source,Source)``
+|    The transaction commit and restoration both fail:
+|        ``rdf_store_rollback_error(CommitError,RollbackError)``
+
+
+------------
+
+.. index:: execute_at/3
+.. _sparql_update/1::execute_at/3:
+
+``execute_at/3``
+^^^^^^^^^^^^^^^^
+
+Executes an update request given as text or a list of lines using the supplied current dateTime for every NOW() call.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``execute_at(Store,Text,DateTime)``
+| **Mode and number of proofs:**
+|    ``execute_at(+object_identifier,+nonvar,+compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A non-silent CREATE targets an existing graph:
+|        ``permission_error(create,rdf_graph,Graph)``
+|    A non-silent operation requires a graph that does not exist:
+|        ``existence_error(rdf_graph,Graph)``
+|    A non-silent LOAD has no transport for the source:
+|        ``existence_error(sparql_load_transport,Source)``
+|    A non-silent LOAD fails to retrieve the source:
+|        ``domain_error(sparql_load_source,Source)``
+|    The transaction commit and restoration both fail:
+|        ``rdf_store_rollback_error(CommitError,RollbackError)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+.. index:: load_source/2
+.. _sparql_update/1::load_source/2:
+
+``load_source/2``
+^^^^^^^^^^^^^^^^^
+
+Retrieves an RDF graph for a LOAD operation. The default implementation reports that no transport is available.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``load_source(Source,Triples)``
+| **Mode and number of proofs:**
+|    ``load_source(+atom,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    No transport is available for the source:
+|        ``existence_error(sparql_load_transport,Source)``
+
+
+------------
+
+.. index:: load_dataset_source/3
+.. _sparql_update/1::load_dataset_source/3:
+
+``load_dataset_source/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Retrieves an RDF dataset for a SPARQL 1.2 LOAD operation, returning statements and named graph identifiers.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``load_dataset_source(Source,Statements,Graphs)``
+| **Mode and number of proofs:**
+|    ``load_dataset_source(+atom,-list(compound),-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    No transport is available for the source:
+|        ``existence_error(sparql_load_transport,Source)``
+
+
+------------
+
+.. index:: update_dataset/4
+.. _sparql_update/1::update_dataset/4:
+
+``update_dataset/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Constructs the dataset selected by USING clauses.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``update_dataset(Store,DefaultGraphs,NamedGraphs,View)``
+| **Mode and number of proofs:**
+|    ``update_dataset(+object_identifier,+list(compound),+list(compound),-object_identifier)`` - ``zero_or_one_or_error``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

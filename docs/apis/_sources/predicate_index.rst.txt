@@ -2679,10 +2679,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ------------
 
    * :ref:`rdf_store_protocol <rdf_store_protocol/0::bnodes/1>`
+   * :ref:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset/4::bnodes/1>`
+   * :ref:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset/3::bnodes/1>`
 
 .. only:: latex
 
-   * ``bnodes/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::bnodes/1>`
+   * ``bnodes/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::bnodes/1>`, :ref:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset/4::bnodes/1>`, :ref:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset/3::bnodes/1>`
 
 .. only:: not latex
 
@@ -5289,10 +5291,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------------
 
    * :ref:`rdf_term_protocol <rdf_term_protocol/0::compare_terms/3>`
+   * :ref:`sparql_expressions(Representation) <sparql_expressions/1::compare_terms/3>`
 
 .. only:: latex
 
-   * ``compare_terms/3`` - :ref:`rdf_term_protocol <rdf_term_protocol/0::compare_terms/3>`
+   * ``compare_terms/3`` - :ref:`rdf_term_protocol <rdf_term_protocol/0::compare_terms/3>`, :ref:`sparql_expressions(Representation) <sparql_expressions/1::compare_terms/3>`
 
 .. only:: not latex
 
@@ -9885,6 +9888,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``document_view/4``
+   -------------------
+
+   * :ref:`sparql_datasets <sparql_datasets/0::document_view/4>`
+
+.. only:: latex
+
+   * ``document_view/4`` - :ref:`sparql_datasets <sparql_datasets/0::document_view/4>`
+
+.. only:: not latex
+
+   ``document_view/5``
+   -------------------
+
+   * :ref:`sparql_datasets <sparql_datasets/0::document_view/5>`
+
+.. only:: latex
+
+   * ``document_view/5`` - :ref:`sparql_datasets <sparql_datasets/0::document_view/5>`
+
+.. only:: not latex
+
    ``domains/2``
    -------------
 
@@ -11161,10 +11186,23 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`interpolator_protocol <interpolator_protocol/0::evaluate/3>`
    * :ref:`json_path_protocol <json_path_protocol/0::evaluate/3>`
    * :ref:`json_pointer_protocol <json_pointer_protocol/0::evaluate/3>`
+   * :ref:`sparql(Representation) <sparql/1::evaluate/3>`
+   * :ref:`sparql_algebra(Representation) <sparql_algebra/1::evaluate/3>`
 
 .. only:: latex
 
-   * ``evaluate/3`` - :ref:`interpolator_protocol <interpolator_protocol/0::evaluate/3>`, :ref:`json_path_protocol <json_path_protocol/0::evaluate/3>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::evaluate/3>`
+   * ``evaluate/3`` - :ref:`interpolator_protocol <interpolator_protocol/0::evaluate/3>`, :ref:`json_path_protocol <json_path_protocol/0::evaluate/3>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::evaluate/3>`, :ref:`sparql(Representation) <sparql/1::evaluate/3>`, :ref:`sparql_algebra(Representation) <sparql_algebra/1::evaluate/3>`
+
+.. only:: not latex
+
+   ``evaluate/4``
+   --------------
+
+   * :ref:`sparql_algebra(Representation) <sparql_algebra/1::evaluate/4>`
+
+.. only:: latex
+
+   * ``evaluate/4`` - :ref:`sparql_algebra(Representation) <sparql_algebra/1::evaluate/4>`
 
 .. only:: not latex
 
@@ -11438,6 +11476,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``excluded/4`` - :ref:`interval_constraint_network_protocol <interval_constraint_network_protocol/0::excluded/4>`
+
+.. only:: not latex
+
+   ``execute/2``
+   -------------
+
+   * :ref:`sparql_update(Representation) <sparql_update/1::execute/2>`
+
+.. only:: latex
+
+   * ``execute/2`` - :ref:`sparql_update(Representation) <sparql_update/1::execute/2>`
+
+.. only:: not latex
+
+   ``execute_at/3``
+   ----------------
+
+   * :ref:`sparql_update(Representation) <sparql_update/1::execute_at/3>`
+
+.. only:: latex
+
+   * ``execute_at/3`` - :ref:`sparql_update(Representation) <sparql_update/1::execute_at/3>`
 
 .. only:: not latex
 
@@ -14711,10 +14771,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------------
 
    * :ref:`rdf_store_protocol <rdf_store_protocol/0::graph_names/1>`
+   * :ref:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset/4::graph_names/1>`
+   * :ref:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset/3::graph_names/1>`
 
 .. only:: latex
 
-   * ``graph_names/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::graph_names/1>`
+   * ``graph_names/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::graph_names/1>`, :ref:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset/4::graph_names/1>`, :ref:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset/3::graph_names/1>`
 
 .. only:: not latex
 
@@ -15134,10 +15196,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ---------------
 
    * :ref:`rdf_store_protocol <rdf_store_protocol/0::has_graph/1>`
+   * :ref:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset/4::has_graph/1>`
+   * :ref:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset/3::has_graph/1>`
 
 .. only:: latex
 
-   * ``has_graph/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::has_graph/1>`
+   * ``has_graph/1`` - :ref:`rdf_store_protocol <rdf_store_protocol/0::has_graph/1>`, :ref:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset/4::has_graph/1>`, :ref:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset/3::has_graph/1>`
 
 .. only:: not latex
 
@@ -21133,10 +21197,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`multiplayer_ranking_dataset_protocol <multiplayer_ranking_dataset_protocol/0::match/1>`
    * :ref:`rdf_store_protocol <rdf_store_protocol/0::match/1>`
+   * :ref:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset/4::match/1>`
+   * :ref:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset/3::match/1>`
 
 .. only:: latex
 
-   * ``match/1`` - :ref:`multiplayer_ranking_dataset_protocol <multiplayer_ranking_dataset_protocol/0::match/1>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::match/1>`
+   * ``match/1`` - :ref:`multiplayer_ranking_dataset_protocol <multiplayer_ranking_dataset_protocol/0::match/1>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::match/1>`, :ref:`sparql_dataset(Store,DefaultTriples,NamedGraphs,BlankNodes) <sparql_dataset/4::match/1>`, :ref:`sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes) <sparql_memory_dataset/3::match/1>`
 
 .. only:: not latex
 
@@ -26155,6 +26221,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`open_api <open_api/0::parse/2>`
    * :ref:`protobuf <protobuf/0::parse/2>`
    * :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/2>`
+   * :ref:`sparql_parser(Representation) <sparql_parser/1::parse/2>`
    * :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`
    * :ref:`toml_protocol <toml_protocol/0::parse/2>`
    * :ref:`toon_protocol <toon_protocol/0::parse/2>`
@@ -26166,7 +26233,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``parse/2`` - :ref:`asp_symbols <asp_symbols/0::parse/2>`, :ref:`avro <avro/0::parse/2>`, :ref:`base32 <base32/0::parse/2>`, :ref:`base58 <base58/0::parse/2>`, :ref:`base64 <base64/0::parse/2>`, :ref:`base64url <base64url/0::parse/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::parse/2>`, :ref:`base85 <base85/0::parse/2>`, :ref:`bson(StringRepresentation) <bson/1::parse/2>`, :ref:`cbor(StringRepresentation) <cbor/1::parse/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::parse/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::parse/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::parse/2>`, :ref:`crontab(Representation) <crontab/1::parse/2>`, :ref:`geojson_protocol <geojson_protocol/0::parse/2>`, :ref:`gpx_protocol <gpx_protocol/0::parse/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`, :ref:`iri(Representation) <iri/1::parse/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`, :ref:`json_path_protocol <json_path_protocol/0::parse/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::parse/2>`, :ref:`json_protocol <json_protocol/0::parse/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::parse/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::parse/2>`, :ref:`nmea_protocol <nmea_protocol/0::parse/2>`, :ref:`open_api <open_api/0::parse/2>`, :ref:`protobuf <protobuf/0::parse/2>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/2>`, :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`, :ref:`toml_protocol <toml_protocol/0::parse/2>`, :ref:`toon_protocol <toon_protocol/0::parse/2>`, :ref:`tptp_protocol <tptp_protocol/0::parse/2>`, :ref:`url(Representation) <url/1::parse/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`, :ref:`xml <xml/0::parse/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
+   * ``parse/2`` - :ref:`asp_symbols <asp_symbols/0::parse/2>`, :ref:`avro <avro/0::parse/2>`, :ref:`base32 <base32/0::parse/2>`, :ref:`base58 <base58/0::parse/2>`, :ref:`base64 <base64/0::parse/2>`, :ref:`base64url <base64url/0::parse/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::parse/2>`, :ref:`base85 <base85/0::parse/2>`, :ref:`bson(StringRepresentation) <bson/1::parse/2>`, :ref:`cbor(StringRepresentation) <cbor/1::parse/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::parse/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::parse/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::parse/2>`, :ref:`crontab(Representation) <crontab/1::parse/2>`, :ref:`geojson_protocol <geojson_protocol/0::parse/2>`, :ref:`gpx_protocol <gpx_protocol/0::parse/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`, :ref:`iri(Representation) <iri/1::parse/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`, :ref:`json_path_protocol <json_path_protocol/0::parse/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::parse/2>`, :ref:`json_protocol <json_protocol/0::parse/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::parse/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::parse/2>`, :ref:`nmea_protocol <nmea_protocol/0::parse/2>`, :ref:`open_api <open_api/0::parse/2>`, :ref:`protobuf <protobuf/0::parse/2>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/2>`, :ref:`sparql_parser(Representation) <sparql_parser/1::parse/2>`, :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`, :ref:`toml_protocol <toml_protocol/0::parse/2>`, :ref:`toon_protocol <toon_protocol/0::parse/2>`, :ref:`tptp_protocol <tptp_protocol/0::parse/2>`, :ref:`url(Representation) <url/1::parse/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`, :ref:`xml <xml/0::parse/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
 
 .. only:: not latex
 
@@ -26180,6 +26247,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`nmea_protocol <nmea_protocol/0::parse/3>`
    * :ref:`protobuf <protobuf/0::parse/3>`
    * :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/3>`
+   * :ref:`sparql_parser(Representation) <sparql_parser/1::parse/3>`
    * :ref:`tptp_parser <tptp_parser/0::parse/3>`
    * :ref:`tptp_protocol <tptp_protocol/0::parse/3>`
    * :ref:`url(Representation) <url/1::parse/3>`
@@ -26187,7 +26255,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``parse/3`` - :ref:`avro <avro/0::parse/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`, :ref:`crontab(Representation) <crontab/1::parse/3>`, :ref:`iri(Representation) <iri/1::parse/3>`, :ref:`nmea_protocol <nmea_protocol/0::parse/3>`, :ref:`protobuf <protobuf/0::parse/3>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/3>`, :ref:`tptp_parser <tptp_parser/0::parse/3>`, :ref:`tptp_protocol <tptp_protocol/0::parse/3>`, :ref:`url(Representation) <url/1::parse/3>`, :ref:`xml <xml/0::parse/3>`
+   * ``parse/3`` - :ref:`avro <avro/0::parse/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`, :ref:`crontab(Representation) <crontab/1::parse/3>`, :ref:`iri(Representation) <iri/1::parse/3>`, :ref:`nmea_protocol <nmea_protocol/0::parse/3>`, :ref:`protobuf <protobuf/0::parse/3>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/3>`, :ref:`sparql_parser(Representation) <sparql_parser/1::parse/3>`, :ref:`tptp_parser <tptp_parser/0::parse/3>`, :ref:`tptp_protocol <tptp_protocol/0::parse/3>`, :ref:`url(Representation) <url/1::parse/3>`, :ref:`xml <xml/0::parse/3>`
 
 .. only:: not latex
 
@@ -26494,6 +26562,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``parse_result_term/2``
+   -----------------------
+
+   * :ref:`sparql_parser(Representation) <sparql_parser/1::parse_result_term/2>`
+
+.. only:: latex
+
+   * ``parse_result_term/2`` - :ref:`sparql_parser(Representation) <sparql_parser/1::parse_result_term/2>`
+
+.. only:: not latex
+
    ``parse_set_cookie/4``
    ----------------------
 
@@ -26524,6 +26603,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``parse_to/3`` - :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse_to/3>`
+
+.. only:: not latex
+
+   ``parse_update/2``
+   ------------------
+
+   * :ref:`sparql_parser(Representation) <sparql_parser/1::parse_update/2>`
+
+.. only:: latex
+
+   * ``parse_update/2`` - :ref:`sparql_parser(Representation) <sparql_parser/1::parse_update/2>`
 
 .. only:: not latex
 
@@ -29407,10 +29497,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`join_tree_protocol <join_tree_protocol/0::query/3>`
    * :ref:`json_path_protocol <json_path_protocol/0::query/3>`
+   * :ref:`sparql(Representation) <sparql/1::query/3>`
+   * :ref:`sparql_client(Representation) <sparql_client/1::query/3>`
 
 .. only:: latex
 
-   * ``query/3`` - :ref:`join_tree_protocol <join_tree_protocol/0::query/3>`, :ref:`json_path_protocol <json_path_protocol/0::query/3>`
+   * ``query/3`` - :ref:`join_tree_protocol <join_tree_protocol/0::query/3>`, :ref:`json_path_protocol <json_path_protocol/0::query/3>`, :ref:`sparql(Representation) <sparql/1::query/3>`, :ref:`sparql_client(Representation) <sparql_client/1::query/3>`
 
 .. only:: not latex
 
@@ -29419,10 +29511,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`http_client(Representation) <http_client/1::query/4>`
    * :ref:`join_tree_protocol <join_tree_protocol/0::query/4>`
+   * :ref:`sparql(Representation) <sparql/1::query/4>`
 
 .. only:: latex
 
-   * ``query/4`` - :ref:`http_client(Representation) <http_client/1::query/4>`, :ref:`join_tree_protocol <join_tree_protocol/0::query/4>`
+   * ``query/4`` - :ref:`http_client(Representation) <http_client/1::query/4>`, :ref:`join_tree_protocol <join_tree_protocol/0::query/4>`, :ref:`sparql(Representation) <sparql/1::query/4>`
 
 .. only:: not latex
 
@@ -29434,6 +29527,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``query/5`` - :ref:`http_client(Representation) <http_client/1::query/5>`
+
+.. only:: not latex
+
+   ``query_at/4``
+   --------------
+
+   * :ref:`sparql(Representation) <sparql/1::query_at/4>`
+
+.. only:: latex
+
+   * ``query_at/4`` - :ref:`sparql(Representation) <sparql/1::query_at/4>`
+
+.. only:: not latex
+
+   ``query_at/5``
+   --------------
+
+   * :ref:`sparql(Representation) <sparql/1::query_at/5>`
+
+.. only:: latex
+
+   * ``query_at/5`` - :ref:`sparql(Representation) <sparql/1::query_at/5>`
 
 .. only:: not latex
 
@@ -33931,6 +34046,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``select_variables/2``
+   ----------------------
+
+   * :ref:`sparql_parser(Representation) <sparql_parser/1::select_variables/2>`
+
+.. only:: latex
+
+   * ``select_variables/2`` - :ref:`sparql_parser(Representation) <sparql_parser/1::select_variables/2>`
+
+.. only:: not latex
+
    ``selectchk/3``
    ---------------
 
@@ -34300,10 +34426,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`max_sat_program <max_sat_program/0::serialize/3>`
    * :ref:`rdf_serializer_protocol <rdf_serializer_protocol/0::serialize/3>`
+   * :ref:`sparql_results(Representation) <sparql_results/1::serialize/3>`
 
 .. only:: latex
 
-   * ``serialize/3`` - :ref:`max_sat_program <max_sat_program/0::serialize/3>`, :ref:`rdf_serializer_protocol <rdf_serializer_protocol/0::serialize/3>`
+   * ``serialize/3`` - :ref:`max_sat_program <max_sat_program/0::serialize/3>`, :ref:`rdf_serializer_protocol <rdf_serializer_protocol/0::serialize/3>`, :ref:`sparql_results(Representation) <sparql_results/1::serialize/3>`
 
 .. only:: not latex
 
@@ -37970,6 +38097,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``test/3``
+   ----------
+
+   * :ref:`sparql_expressions(Representation) <sparql_expressions/1::test/3>`
+
+.. only:: latex
+
+   * ``test/3`` - :ref:`sparql_expressions(Representation) <sparql_expressions/1::test/3>`
+
+.. only:: not latex
+
    ``tests/2``
    -----------
 
@@ -39289,10 +39427,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`packs <packs/0::update/2>`
    * :ref:`registries <registries/0::update/2>`
+   * :ref:`sparql(Representation) <sparql/1::update/2>`
 
 .. only:: latex
 
-   * ``update/2`` - :ref:`packs <packs/0::update/2>`, :ref:`registries <registries/0::update/2>`
+   * ``update/2`` - :ref:`packs <packs/0::update/2>`, :ref:`registries <registries/0::update/2>`, :ref:`sparql(Representation) <sparql/1::update/2>`
 
 .. only:: not latex
 
@@ -39336,6 +39475,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``update/5`` - :ref:`dictionaryp <dictionaryp/0::update/5>`, :ref:`lru_cache_protocol <lru_cache_protocol/0::update/5>`, :ref:`trie(Representation) <trie/1::update/5>`
+
+.. only:: not latex
+
+   ``update_at/3``
+   ---------------
+
+   * :ref:`sparql(Representation) <sparql/1::update_at/3>`
+
+.. only:: latex
+
+   * ``update_at/3`` - :ref:`sparql(Representation) <sparql/1::update_at/3>`
 
 .. only:: not latex
 
@@ -40764,11 +40914,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------
 
    * :ref:`pairs <pairs/0::value/3>`
+   * :ref:`sparql_expressions(Representation) <sparql_expressions/1::value/3>`
    * :ref:`xsd_datatypes(Representation) <xsd_datatypes/1::value/3>`
 
 .. only:: latex
 
-   * ``value/3`` - :ref:`pairs <pairs/0::value/3>`, :ref:`xsd_datatypes(Representation) <xsd_datatypes/1::value/3>`
+   * ``value/3`` - :ref:`pairs <pairs/0::value/3>`, :ref:`sparql_expressions(Representation) <sparql_expressions/1::value/3>`, :ref:`xsd_datatypes(Representation) <xsd_datatypes/1::value/3>`
 
 .. only:: not latex
 
@@ -41126,6 +41277,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``vertices/2`` - :ref:`flow_network_protocol <flow_network_protocol/0::vertices/2>`, :ref:`graph_protocol <graph_protocol/0::vertices/2>`
+
+.. only:: not latex
+
+   ``view/4``
+   ----------
+
+   * :ref:`sparql_datasets <sparql_datasets/0::view/4>`
+
+.. only:: latex
+
+   * ``view/4`` - :ref:`sparql_datasets <sparql_datasets/0::view/4>`
 
 .. only:: not latex
 
@@ -41525,6 +41687,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``with_connection/1`` - :ref:`amqp_pool <amqp_pool/0::with_connection/1>`
+
+.. only:: not latex
+
+   ``with_current_datetime/3``
+   ---------------------------
+
+   * :ref:`sparql_algebra(Representation) <sparql_algebra/1::with_current_datetime/3>`
+
+.. only:: latex
+
+   * ``with_current_datetime/3`` - :ref:`sparql_algebra(Representation) <sparql_algebra/1::with_current_datetime/3>`
 
 .. only:: not latex
 

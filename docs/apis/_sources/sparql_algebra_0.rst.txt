@@ -1,0 +1,56 @@
+.. index:: single: sparql_algebra
+.. _sparql_algebra/0:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_algebra``
+==================
+
+SPARQL algebra evaluation using atom literal lexical forms.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Extends:**
+|    ``public`` :ref:`sparql_algebra(atom) <sparql_algebra/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`sparql_algebra/1::evaluate/3`  :ref:`sparql_algebra/1::evaluate/4`  :ref:`sparql_algebra/1::with_current_datetime/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

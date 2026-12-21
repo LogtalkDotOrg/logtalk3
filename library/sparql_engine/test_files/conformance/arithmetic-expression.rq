@@ -1,0 +1,4 @@
+SELECT (COALESCE((1 = 1) + 2, 42) AS ?left)
+       (COALESCE(2 * (1 = 1), 42) AS ?right)
+       (COALESCE(-(1 = 1), 42) AS ?unary)
+WHERE {}

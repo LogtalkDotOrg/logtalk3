@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:rs="http://www.w3.org/2001/sw/DataAccess/tests/result-set#">
+  <rs:ResultSet>
+    <rs:resultVariable>value</rs:resultVariable>
+    <rs:solution>
+      <rdf:Description>
+        <rs:index rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</rs:index>
+        <rs:binding>
+          <rdf:Description>
+            <rs:variable>value</rs:variable>
+            <rs:value rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</rs:value>
+          </rdf:Description>
+        </rs:binding>
+      </rdf:Description>
+    </rs:solution>
+    <rs:solution>
+      <rdf:Description>
+        <rs:index rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rs:index>
+        <rs:binding>
+          <rdf:Description>
+            <rs:variable>value</rs:variable>
+            <rs:value rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</rs:value>
+          </rdf:Description>
+        </rs:binding>
+      </rdf:Description>
+    </rs:solution>
+  </rs:ResultSet>
+</rdf:RDF>

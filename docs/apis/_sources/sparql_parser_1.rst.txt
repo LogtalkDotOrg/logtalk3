@@ -1,0 +1,225 @@
+.. index:: single: sparql_parser(Representation)
+.. _sparql_parser/1:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_parser(Representation)``
+=================================
+
+* ``Representation`` - Representation of query and update text and RDF literal lexical forms: ``atom``, ``chars``, or ``codes``.
+
+
+Parser for SPARQL query forms and update requests.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`iri(Representation) <iri/1>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf(Representation) <rdf/1>`
+|    :ref:`rdf_lexical <rdf_lexical/0>`
+|    :ref:`rdf_text(Representation) <rdf_text/1>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: parse/2
+.. _sparql_parser/1::parse/2:
+
+``parse/2``
+^^^^^^^^^^^
+
+Parses a query given as text or a list of lines into a query form and algebra term. Fails when the query is outside the currently supported grammar.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Text,Query)``
+| **Mode and number of proofs:**
+|    ``parse(+nonvar,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+.. index:: parse/3
+.. _sparql_parser/1::parse/3:
+
+``parse/3``
+^^^^^^^^^^^
+
+Parses a query given as text or a list of lines using the given absolute base IRI for resolving relative references.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Text,Base,Query)``
+| **Mode and number of proofs:**
+|    ``parse(+nonvar,+atom,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+.. index:: parse_update/2
+.. _sparql_parser/1::parse_update/2:
+
+``parse_update/2``
+^^^^^^^^^^^^^^^^^^
+
+Parses an update request given as text or a list of lines into a list of operations.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_update(Text,Operations)``
+| **Mode and number of proofs:**
+|    ``parse_update(+nonvar,-list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+.. index:: parse_result_term/2
+.. _sparql_parser/1::parse_result_term/2:
+
+``parse_result_term/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Parses an RDF term in SPARQL Results TSV syntax.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_result_term(Text,Term)``
+| **Mode and number of proofs:**
+|    ``parse_result_term(+nonvar,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+.. index:: select_variables/2
+.. _sparql_parser/1::select_variables/2:
+
+``select_variables/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the variables in a parsed SELECT result, preserving the projection order for an explicit variable list.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``select_variables(Query,Variables)``
+| **Mode and number of proofs:**
+|    ``select_variables(+compound,-list(atom))`` - ``zero_or_one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: remaining_length//1
+.. _sparql_parser/1::remaining_length//1:
+
+``remaining_length//1``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the length of the remaining input without consuming it.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``remaining_length(Length)``
+| **Mode and number of proofs:**
+|    ``remaining_length(-integer)`` - ``one``
+
+
+------------
+
+.. index:: not_iriref//1
+.. _sparql_parser/1::not_iriref//1:
+
+``not_iriref//1``
+^^^^^^^^^^^^^^^^^
+
+Checks that the input does not start with an IRI reference token under the selected syntax.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``not_iriref(Prefixes)``
+| **Mode and number of proofs:**
+|    ``not_iriref(+list(compound))`` - ``zero_or_one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+

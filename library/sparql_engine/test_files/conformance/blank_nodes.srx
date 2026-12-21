@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<sparql xmlns="http://www.w3.org/2005/sparql-results#">
+  <head><variable name="subject"/><variable name="object"/></head>
+  <results>
+    <result><binding name="subject"><bnode>right</bnode></binding><binding name="object"><bnode>left</bnode></binding></result>
+    <result><binding name="subject"><bnode>left</bnode></binding><binding name="object"><bnode>right</bnode></binding></result>
+  </results>
+</sparql>

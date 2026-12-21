@@ -1,0 +1,2 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?value WHERE { VALUES ?value { "1.0E6"^^xsd:double } }

@@ -1,0 +1,135 @@
+.. index:: single: sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes)
+.. _sparql_memory_dataset/3:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_memory_dataset(DefaultTriples,NamedGraphs,BlankNodes)``
+================================================================
+
+* ``DefaultTriples`` - Triples in the merged default graph.
+* ``NamedGraphs`` - Pairs of graph names and their triples.
+* ``BlankNodes`` - Blank nodes reserved by the dataset.
+
+
+Read-only in-memory dataset view for retrieved graph documents.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-14
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: match/1
+.. _sparql_memory_dataset/3::match/1:
+
+``match/1``
+^^^^^^^^^^^
+
+Enumerates matching triples or named-graph quads.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``match(Pattern)``
+| **Mode and number of proofs:**
+|    ``match(?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: graph_names/1
+.. _sparql_memory_dataset/3::graph_names/1:
+
+``graph_names/1``
+^^^^^^^^^^^^^^^^^
+
+Returns the named graph IRIs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``graph_names(Graphs)``
+| **Mode and number of proofs:**
+|    ``graph_names(-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: has_graph/1
+.. _sparql_memory_dataset/3::has_graph/1:
+
+``has_graph/1``
+^^^^^^^^^^^^^^^
+
+True when the named graph is present.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``has_graph(Graph)``
+| **Mode and number of proofs:**
+|    ``has_graph(+compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: bnodes/1
+.. _sparql_memory_dataset/3::bnodes/1:
+
+``bnodes/1``
+^^^^^^^^^^^^
+
+Returns the blank nodes reserved by the dataset.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bnodes(BlankNodes)``
+| **Mode and number of proofs:**
+|    ``bnodes(-list(compound))`` - ``one``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -1,0 +1,10 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix : <http://example.org/unicode-variable#> .
+
+<> a mf:Manifest ;
+    mf:entries (:result) .
+
+:result a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <unicode-variable.rq> ; qt:data <query12-blank-graph.trig> ] ;
+    mf:result <unicode-variable-result.ttl> .

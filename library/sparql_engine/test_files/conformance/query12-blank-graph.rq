@@ -1,0 +1,1 @@
+SELECT * WHERE { GRAPH ?graph { <http://example.org/s> <http://example.org/p> ?object } }

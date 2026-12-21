@@ -1,0 +1,56 @@
+.. index:: single: sparql_expressions
+.. _sparql_expressions/0:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_expressions``
+======================
+
+SPARQL expression evaluation using atom literal lexical forms.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-14
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Extends:**
+|    ``public`` :ref:`sparql_expressions(atom) <sparql_expressions/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`sparql_expressions/1::compare_terms/3`  :ref:`sparql_expressions/1::test/3`  :ref:`sparql_expressions/1::value/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

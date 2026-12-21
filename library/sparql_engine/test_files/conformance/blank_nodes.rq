@@ -1,0 +1,1 @@
+SELECT ?subject ?object WHERE { ?subject <http://example.org/p> ?object }

@@ -339,6 +339,8 @@ directory in the ``NOTES.md`` file.
    sockets
    souffle
    spade_pattern_miner
+   sparql_client
+   sparql_engine
    spectral_clusterer
    sqids
    statistics

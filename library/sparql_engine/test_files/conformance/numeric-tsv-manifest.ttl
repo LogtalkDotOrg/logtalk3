@@ -1,0 +1,9 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix : <http://example.org/conformance#> .
+
+<> a mf:Manifest ; mf:entries (:numeric_tsv) .
+
+:numeric_tsv a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <numeric-tsv.rq> ] ;
+    mf:result <numeric-tsv.tsv> .

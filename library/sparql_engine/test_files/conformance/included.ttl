@@ -1,0 +1,8 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix : <http://example.org/conformance#> .
+
+<> a mf:Manifest ;
+    mf:entries (:included) .
+
+:included a mf:PositiveSyntaxTest11 ;
+    mf:action <duplicates.rq> .

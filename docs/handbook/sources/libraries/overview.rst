@@ -60,7 +60,8 @@ Library groups
   ``rdf_protocols``, ``rdf_syntax``, ``rdf_graph``, ``rdf_dataset``,
   ``rdf_store``, ``rdf_isomorphism``, ``rdf_canonicalization``,
   ``n_triples``, ``n_quads``, ``turtle``, ``trig``, ``rdf_xml``,
-  ``rdf_json_ld``, ``rdf_tests``, and ``xpath``.
+  ``rdf_json_ld``, ``rdf_tests``, ``sparql_client``, ``sparql_engine``,
+  and ``xpath``.
 - Identifiers: ``cuid2``, ``genint``, ``gensym``, ``ids``, ``ksuid``,
   ``nanoid``, ``snowflakeid``, ``sqids``, ``typeid``, ``ulid``, and
   ``uuid``.

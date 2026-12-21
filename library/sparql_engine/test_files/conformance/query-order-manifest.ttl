@@ -1,0 +1,14 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix : <http://example.org/order#> .
+
+<> a mf:Manifest ;
+    mf:entries (:multiple-conditions :bnode-scope) .
+
+:multiple-conditions a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <query-order-multiple.rq> ; qt:data <query12-blank-graph.trig> ] ;
+    mf:result <query-order-multiple.ttl> .
+
+:bnode-scope a mf:QueryEvaluationTest ;
+    mf:action [ qt:query <query-order-bnode.rq> ; qt:data <query12-blank-graph.trig> ] ;
+    mf:result <query-order-bnode.ttl> .

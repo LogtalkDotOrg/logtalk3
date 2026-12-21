@@ -1,0 +1,2 @@
+SELECT ?rank WHERE { VALUES ?rank { 1 2 } }
+ORDER BY (IF(?rank = 1, BNODE("key"), ?missing))

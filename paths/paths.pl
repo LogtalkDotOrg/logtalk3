@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default library paths
-%  Last updated on December 16, 2026
+%  Last updated on December 20, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -418,6 +418,8 @@ logtalk_library_path(snowflakeid, library('snowflakeid/')).
 logtalk_library_path(sockets, library('sockets/')).
 logtalk_library_path(souffle, library('souffle/')).
 logtalk_library_path(spade_pattern_miner, library('spade_pattern_miner/')).
+logtalk_library_path(sparql_client, library('sparql_client/')).
+logtalk_library_path(sparql_engine, library('sparql_engine/')).
 logtalk_library_path(spectral_clusterer, library('spectral_clusterer/')).
 logtalk_library_path(sqids, library('sqids/')).
 logtalk_library_path(statistics, library('statistics/')).
@@ -669,6 +671,7 @@ logtalk_library_path(trebuchet, examples('trebuchet/')).
 logtalk_library_path(units, examples('units/')).
 logtalk_library_path(viewpoints, examples('viewpoints/')).
 logtalk_library_path(whisper, engines('whisper/')).
+logtalk_library_path(wikidata_sparql, examples('wikidata_sparql/')).
 logtalk_library_path(wrappers, examples('wrappers/')).
 logtalk_library_path(xpce, examples('xpce/')).
 logtalk_library_path(yield, engines('yield/')).

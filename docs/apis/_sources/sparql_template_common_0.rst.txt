@@ -1,0 +1,92 @@
+.. index:: single: sparql_template_common
+.. _sparql_template_common/0:
+
+.. rst-class:: right
+
+**category**
+
+``sparql_template_common``
+==========================
+
+Blank node allocation for SPARQL templates.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-12
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: template_blank_labels/2
+.. _sparql_template_common/0::template_blank_labels/2:
+
+``template_blank_labels/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the distinct blank node labels in triple or quad templates.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``template_blank_labels(Templates,Labels)``
+| **Mode and number of proofs:**
+|    ``template_blank_labels(+list(compound),-list(term))`` - ``one``
+
+
+------------
+
+.. index:: fresh_blank_bindings/6
+.. _sparql_template_common/0::fresh_blank_bindings/6:
+
+``fresh_blank_bindings/6``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Allocates a fresh blank node for each template label, avoiding the given used nodes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``fresh_blank_bindings(Labels,Used0,Used,Index0,Index,Bindings)``
+| **Mode and number of proofs:**
+|    ``fresh_blank_bindings(+list(term),+list(compound),-list(compound),+integer,-integer,-list(compound))`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

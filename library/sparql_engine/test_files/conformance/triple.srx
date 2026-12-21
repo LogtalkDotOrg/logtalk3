@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<sparql xmlns="http://www.w3.org/2005/sparql-results#" xmlns:its="http://www.w3.org/2005/11/its" its:version="2.0">
+  <head><variable name="value"/></head>
+  <results><result><binding name="value"><triple>
+    <subject><bnode>different</bnode></subject>
+    <predicate><uri>http://e/q</uri></predicate>
+    <object><literal xml:lang="en" its:dir="ltr">abc</literal></object>
+  </triple></binding></result></results>
+</sparql>

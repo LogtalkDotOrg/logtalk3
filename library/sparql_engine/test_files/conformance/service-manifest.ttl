@@ -1,0 +1,12 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix sd: <http://www.w3.org/ns/sparql-service-description#> .
+@prefix : <http://example.org/conformance#> .
+
+<> a mf:Manifest ;
+    mf:entries (:service) .
+
+:service a mf:QueryEvaluationTest ;
+    mf:feature sd:BasicFederatedQuery ;
+    mf:action [ qt:query <service.rq> ] ;
+    mf:result <service.srx> .

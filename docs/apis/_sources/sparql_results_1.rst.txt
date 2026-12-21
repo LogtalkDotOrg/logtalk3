@@ -1,0 +1,86 @@
+.. index:: single: sparql_results(Representation)
+.. _sparql_results/1:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_results(Representation)``
+==================================
+
+* ``Representation`` - Representation of literal lexical forms and serialized text: atom, chars, or codes.
+
+
+SPARQL query result serialization.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_engine(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`json(ObjectRepresentation,PairRepresentation,StringRepresentation) <json/3>`
+|    :ref:`list <list/0>`
+|    :ref:`rdf_text(Representation) <rdf_text/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: serialize/3
+.. _sparql_results/1::serialize/3:
+
+``serialize/3``
+^^^^^^^^^^^^^^^
+
+Serializes SELECT or ASK results as JSON or XML, or SELECT results as CSV or TSV. SELECT results are supplied as select(Variables, Solutions), with each solution a list of Name-Value pairs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``serialize(Format,Result,Text)``
+| **Mode and number of proofs:**
+|    ``serialize(+atom,+compound,-nonvar)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    The ``Representation`` parameter is a variable:
+|        ``instantiation_error``
+|    The ``Representation`` parameter is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(text_representation,Representation)``
+|    A code cannot be represented as an atom or character by the backend:
+|        ``representation_error(character_code)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

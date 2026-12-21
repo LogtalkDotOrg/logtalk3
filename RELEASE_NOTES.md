@@ -150,40 +150,34 @@ Supply `region('us-east-1')` to keep targeting the previous default region.
 Signing assumes UTC (`utc_offset_seconds(0)`). The `utc_offset_seconds/1`
 option now also applies to explicit `request_time/1` values.
 
-* FIXED: The `s3` library rejects mismatches between an AWS regional endpoint
-and the signing region, and rejects virtual-hosted addressing for IP endpoints
-or dotted buckets on AWS HTTPS endpoints. Listing and copy operations require
-buffered responses. Downloads reject conflicting destinations, and copies reject
-a caller-supplied `x-amz-copy-source` header.
+* ADDED: New `multioptions` library for handling multiple named sets of
+options for object predicates.
 
-* IMPROVED: The `s3` library's default HTTPS transport verifies server
-certificates and endpoint identities. When constructing AWS endpoints, the
-client defaults to path-style addressing for dotted bucket names. Bucket
-listings follow continuation tokens, use 1000 buckets per page by default
-on AWS endpoints, and accept `max_buckets/1` to set the page size. The client
-handles UTF-8 keys and query values, decodes URL-encoded object listings, and
-improves S3 XML parsing. It normalizes signed header values and reports HTTP
-status and available S3 error details, including errors embedded in HTTP 200
-copy responses.
+* ADDED: New `xpath` library implementing the XPath 2.0 regular expression
+functions `matches`, `replace`, and `tokenize`, with selectable text
+representations and tests adapted from the W3C QT3 test suite.
 
-* IMPROVED: The `s3` library's `get_object/5` streams object bytes to disk
-with the standard HTTP transports and replaces the destination after the
-transfer succeeds. The destination's parent directory must exist and be
-writable even when replacing an existing writable file. `put_object/6` honors
-an explicit `Content-Type`. S3 signing hashes `file(Path)` and
-`file(Path, Offset, Length)` payloads in bounded chunks.
-See the [S3 limitations](library/s3/NOTES.md#current-limitations) for path
-expansion, destination symlinks, and file permissions.
+* ADDED: New `regular_expressions` library providing a portable implementation
+of regular expressions based on PCRE features and semantics.
 
-* IMPROVED: The `s3` library's sessions reuse HTTP connections and keep up
-to eight idle pools available for reuse. They close the least recently
-used idle pool while other sessions continue to run. Each later pooled
-exchange retries at most one failed pool closure. When the transport reports
-a disconnected pooled connection, the session can retry a `GET` or `HEAD`
-exchange once. `s3_session::close/1` throws
-`permission_error(close, s3_session, Session)` while the session has an active
-HTTP exchange or is closing an idle pool. The session remains open, and callers
-can retry once the operation finishes.
+* ADDED: New `sparql_client` library providing an HTTP client for submitting
+SPARQL queries to remote endpoints and returning decoded SPARQL Results JSON.
+
+* ADDED: New `sparql_engine` library providing a parser and algebra evaluator
+over `rdf_store` objects for local queries and updates.
+
+* ADDED: New `rdf_store_estimate_protocol` optional protocol to the
+`rdf_protocols` library for estimating triple and quad pattern cardinalities.
+Also updated the `rdf_term_protocol` protocol to document and accept using the
+selected atom, character-list, or code-list representation for literal lexical
+forms.
+
+* ADDED: New `rdf_store_atomic_protocol` protocol to the `rdf_protocols`
+library and its implementation in the `rdf_store` library, providing
+consistent snapshots, grouped changes, and transactions with rollback and
+isolation from concurrent store protocol reads and updates.
+
+* ADDED: Support for running W3C tests to the `rdf_json_ld` library.
 
 * ADDED: The `http_core` library supports deferred response bodies backed
 by chunk producers. The `http_server_core` library writes and flushes each
@@ -233,29 +227,6 @@ reads a complete response body after its headers.
 open an SSE stream with an explicit HTTP method and request body. The
 `http_sse` library also provides `parse_event/2` and `generate_event/2`
 for individual SSE records.
-
-* ADDED: New `multioptions` library for handling multiple named sets of
-options for object predicates.
-
-* ADDED: New `xpath` library implementing the XPath 2.0 regular expression
-functions `matches`, `replace`, and `tokenize`, with selectable text
-representations and tests adapted from the W3C QT3 test suite.
-
-* ADDED: New `regular_expressions` library providing a portable implementation
-of regular expressions based on PCRE features and semantics.
-
-* ADDED: New `rdf_store_estimate_protocol` optional protocol to the
-`rdf_protocols` library for estimating triple and quad pattern cardinalities.
-Also updated the `rdf_term_protocol` protocol to document and accept using the
-selected atom, character-list, or code-list representation for literal lexical
-forms.
-
-* ADDED: New `rdf_store_atomic_protocol` protocol to the `rdf_protocols`
-library and its implementation in the `rdf_store` library, providing
-consistent snapshots, grouped changes, and transactions with rollback and
-isolation from concurrent store protocol reads and updates.
-
-* ADDED: Support for running W3C tests to the `rdf_json_ld` library.
 
 * IMPROVED: The RDF libraries with representation-parametric term, graph,
 dataset, store, syntax, isomorphism, and canonicalization implementations.
@@ -399,6 +370,42 @@ handle chunked, fixed-length, and close-delimited response bodies.
 * IMPROVED: The `open_ai` server accepts `event_stream(Handler, InitialState)`
 from backends and sends Server-Sent Events as they are produced.
 
+* IMPROVED: The `s3` library's default HTTPS transport verifies server
+certificates and endpoint identities. When constructing AWS endpoints, the
+client defaults to path-style addressing for dotted bucket names. Bucket
+listings follow continuation tokens, use 1000 buckets per page by default
+on AWS endpoints, and accept `max_buckets/1` to set the page size. The client
+handles UTF-8 keys and query values, decodes URL-encoded object listings, and
+improves S3 XML parsing. It normalizes signed header values and reports HTTP
+status and available S3 error details, including errors embedded in HTTP 200
+copy responses.
+
+* IMPROVED: The `s3` library's `get_object/5` streams object bytes to disk
+with the standard HTTP transports and replaces the destination after the
+transfer succeeds. The destination's parent directory must exist and be
+writable even when replacing an existing writable file. `put_object/6` honors
+an explicit `Content-Type`. S3 signing hashes `file(Path)` and
+`file(Path, Offset, Length)` payloads in bounded chunks.
+See the [S3 limitations](library/s3/NOTES.md#current-limitations) for path
+expansion, destination symlinks, and file permissions.
+
+* IMPROVED: The `s3` library's sessions reuse HTTP connections and keep up
+to eight idle pools available for reuse. They close the least recently
+used idle pool while other sessions continue to run. Each later pooled
+exchange retries at most one failed pool closure. When the transport reports
+a disconnected pooled connection, the session can retry a `GET` or `HEAD`
+exchange once. `s3_session::close/1` throws
+`permission_error(close, s3_session, Session)` while the session has an active
+HTTP exchange or is closing an idle pool. The session remains open, and callers
+can retry once the operation finishes.
+
+* UPDATED: The `http_socket_transport` library's `http_transport_protocol`
+and the `http_client`, `http_client_core`, `http_session`, `http_digest`,
+`http_router`, `http_oauth`, `http_sse`, `http_websocket`, and
+`http_websocket_service` libraries document the `consistency_error/3`
+exceptions they propagate from `http_core` request validation and from
+`http_process_transport` connection and pool setup.
+
 * FIXED: The `gravatar` library now hashes the UTF-8 bytes of email addresses,
 producing the correct hashes for addresses with non-ASCII characters. Email
 normalization trims ASCII whitespace and lowercases only ASCII letters.
@@ -412,13 +419,6 @@ transfer encoding is specified for an outgoing HTTP/1.0 request.
 * FIXED: The `http_process_transport` library now raises a consistency error
 when a connection or pool requests `verify_peer(true)` with explicit or default
 TCP transport.
-
-* UPDATED: The `http_socket_transport` library's `http_transport_protocol`
-and the `http_client`, `http_client_core`, `http_session`, `http_digest`,
-`http_router`, `http_oauth`, `http_sse`, `http_websocket`, and
-`http_websocket_service` libraries document the `consistency_error/3`
-exceptions they propagate from `http_core` request validation and from
-`http_process_transport` connection and pool setup.
 
 * FIXED: The `http_core` library to use UTF-8 by default when percent-encoding
 and decoding URL-encoded form fields and when decoding the `query_pairs/1`
@@ -572,6 +572,12 @@ construction or media negotiation fails.
 IRIs, datatype IRIs, and blank-node labels on backends without Unicode
 support. 
 
+* FIXED: The `s3` library rejects mismatches between an AWS regional endpoint
+and the signing region, and rejects virtual-hosted addressing for IP endpoints
+or dotted buckets on AWS HTTPS endpoints. Listing and copy operations require
+buffered responses. Downloads reject conflicting destinations, and copies reject
+a caller-supplied `x-amz-copy-source` header.
+
 Tools
 -----
 
@@ -597,6 +603,9 @@ from a log file when the file prefix differed from the console prefix.
 
 Examples
 --------
+
+* ADDED: New `wikidata_sparql` example illustrating using the `sparql_client`
+library to query Wikidata.
 
 * FIXED: The `http_rest_open_meteo` example test compares coordinates
 numerically so it accepts equivalent decimal spellings on XVM and other

@@ -1,0 +1,14 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix : <http://example.org/update-scope#> .
+
+<> a mf:Manifest ;
+    mf:entries (:reused-where :distinct-where :separate-uses) .
+
+:reused-where a mf:NegativeUpdateSyntaxTest11 ;
+    mf:action <update-blank-scope-negative.ru> .
+
+:distinct-where a mf:PositiveUpdateSyntaxTest11 ;
+    mf:action <update-blank-scope-positive.ru> .
+
+:separate-uses a mf:PositiveUpdateSyntaxTest11 ;
+    mf:action <update-blank-scope-separate.ru> .

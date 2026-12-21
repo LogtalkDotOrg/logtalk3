@@ -1,0 +1,4 @@
+SELECT ?node ?value WHERE {
+  BIND(BNODE() AS ?node)
+  BIND(TRIPLE(?node, <http://example.org/p>, "text") AS ?value)
+}

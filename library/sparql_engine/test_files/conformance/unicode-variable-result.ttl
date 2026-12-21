@@ -1,0 +1,5 @@
+@prefix rs: <http://www.w3.org/2001/sw/DataAccess/tests/result-set#> .
+
+[] a rs:ResultSet ;
+   rs:resultVariable "猫" ;
+   rs:solution [ rs:binding [ rs:variable "猫" ; rs:value "yes" ] ] .

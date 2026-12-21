@@ -1,0 +1,4 @@
+SELECT ?label WHERE {
+  VALUES (?label ?rank) { ("b" UNDEF) ("c" 1) ("a" 1) ("d" UNDEF) }
+}
+ORDER BY DESC(?rank) ASC(?label)

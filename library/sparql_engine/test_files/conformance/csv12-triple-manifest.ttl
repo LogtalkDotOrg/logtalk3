@@ -1,0 +1,36 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#> .
+@prefix sparql: <http://www.w3.org/ns/sparql#> .
+@prefix : <http://example.org/csv12#> .
+
+<> a mf:Manifest ;
+    mf:specVersion sparql:version-1.2 ;
+    mf:entries (:triple-term :wrong-triple :blank-nodes :wrong-identity :nested-blank :quoted-iri :wrong-literal) .
+
+:triple-term a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <csv12-triple.rq> ] ;
+    mf:result <csv12-triple.csv> .
+
+:wrong-triple a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <csv12-triple.rq> ] ;
+    mf:result <csv12-wrong-triple.csv> .
+
+:blank-nodes a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <csv12-blank-triple.rq> ] ;
+    mf:result <csv12-blank-triple.csv> .
+
+:wrong-identity a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <csv12-blank-triple.rq> ] ;
+    mf:result <csv12-wrong-identity.csv> .
+
+:nested-blank a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <csv12-nested-triple.rq> ] ;
+    mf:result <csv12-nested-triple.csv> .
+
+:quoted-iri a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <csv12-quoted-iri.rq> ] ;
+    mf:result <csv12-quoted-iri.csv> .
+
+:wrong-literal a mf:CSVResultFormatTest ;
+    mf:action [ qt:query <csv12-literal-triple.rq> ] ;
+    mf:result <csv12-wrong-literal.csv> .

@@ -1,0 +1,13 @@
+@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#> .
+@prefix sparql: <http://www.w3.org/ns/sparql#> .
+@prefix : <http://example.org/version-syntax#> .
+
+<> a mf:Manifest ;
+    mf:specVersion sparql:version-1.2-basic ;
+    mf:entries (:implicit-basic :explicit-12) .
+
+:implicit-basic a mf:NegativeSyntaxTest ;
+    mf:action <version-syntax-triple.rq> .
+
+:explicit-12 a mf:PositiveSyntaxTest ;
+    mf:action <version-syntax-explicit-12.rq> .

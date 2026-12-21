@@ -1,0 +1,7 @@
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT (true = "true" AS ?disjoint)
+       (true != "true" AS ?different)
+       ("invalid"^^xsd:boolean = "hello"@en AS ?error)
+       (TRIPLE(<http://example.org/first>, <http://example.org/p>, "a"^^<http://example.org/unknown>) =
+        TRIPLE(<http://example.org/second>, <http://example.org/p>, "b"^^<http://example.org/unknown>) AS ?triple)
+WHERE {}

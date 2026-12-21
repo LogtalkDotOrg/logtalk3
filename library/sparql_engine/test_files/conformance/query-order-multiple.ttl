@@ -1,0 +1,8 @@
+@prefix rs: <http://www.w3.org/2001/sw/DataAccess/tests/result-set#> .
+
+[] a rs:ResultSet ;
+   rs:resultVariable "label" ;
+   rs:solution [ rs:index 1 ; rs:binding [ rs:variable "label" ; rs:value "a" ] ],
+               [ rs:index 2 ; rs:binding [ rs:variable "label" ; rs:value "c" ] ],
+               [ rs:index 3 ; rs:binding [ rs:variable "label" ; rs:value "b" ] ],
+               [ rs:index 4 ; rs:binding [ rs:variable "label" ; rs:value "d" ] ] .

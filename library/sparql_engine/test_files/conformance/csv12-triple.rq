@@ -1,0 +1,3 @@
+SELECT ?value WHERE {
+  BIND(TRIPLE(<http://example.org/s>, <http://example.org/p>, "a\"b"@en) AS ?value)
+}

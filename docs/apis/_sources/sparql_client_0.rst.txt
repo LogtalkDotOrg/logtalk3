@@ -1,0 +1,56 @@
+.. index:: single: sparql_client
+.. _sparql_client/0:
+
+.. rst-class:: right
+
+**object**
+
+``sparql_client``
+=================
+
+HTTP client for SPARQL endpoints using atom query text.
+
+| **Availability:** 
+|    ``logtalk_load(sparql_client(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Extends:**
+|    ``public`` :ref:`sparql_client(atom) <sparql_client/1>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`sparql_client/1::query/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
