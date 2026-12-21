@@ -4,6 +4,18 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
@@ -11,9 +23,9 @@
 	imports(open_id_helpers)).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-10-07,
+		date is 2026-12-21,
 		comment is 'PKCE and authorization-request helpers for OpenID Connect clients.'
 	]).
 
@@ -98,6 +110,7 @@
 		code_verifier(Verifier, MergedOptions),
 		code_challenge(Verifier, Challenge),
 		^^provider_property(Provider, authorization_endpoint, Endpoint),
+		^^ensure_provider_endpoint(Endpoint, MergedOptions),
 		(	^^option(extra(Extra0), Request) ->
 			Extra = Extra0
 		;	Extra = []
@@ -114,13 +127,21 @@
 		| Extra],
 		^^query_atom(Parameters, Query),
 		^^append_query(Endpoint, Query, URL),
+		session_issuer_properties(Provider, IssuerProperties),
 		Session = session([
 			state(State),
 			nonce(Nonce),
 			code_verifier(Verifier),
 			redirect_uri(RedirectURI),
 			client_id(ClientId)
+		| IssuerProperties
 		]).
+
+	session_issuer_properties(Provider, [issuer(Issuer), authorization_response_iss_parameter_supported(Supported)]) :-
+		^^provider_property(Provider, issuer, Issuer),
+		!,
+		^^provider_property_default(Provider, authorization_response_iss_parameter_supported, false, Supported).
+	session_issuer_properties(_Provider, []).
 
 	required_request_option(Name, Options, Value) :-
 		(	option_term(Name, Value, Option),
@@ -153,9 +174,24 @@
 		;	atom(Verifier),
 			atom_length(Verifier, Length),
 			Length >= 43,
-			Length =< 128 ->
+			Length =< 128,
+			atom_codes(Verifier, Codes),
+			valid_verifier_codes(Codes) ->
 			true
 		;	domain_error(open_id_code_verifier, Verifier)
 		).
+
+	valid_verifier_codes([]).
+	valid_verifier_codes([Code| Codes]) :-
+		once((
+			Code >= 0'A, Code =< 0'Z;
+			Code >= 0'a, Code =< 0'z;
+			Code >= 0'0, Code =< 0'9;
+			Code == 0'-;
+			Code == 0'.;
+			Code == 0'_;
+			Code == 0'~
+		)),
+		valid_verifier_codes(Codes).
 
 :- end_object.

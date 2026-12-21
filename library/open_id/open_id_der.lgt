@@ -4,17 +4,32 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(open_id_der,
-	imports(open_id_helpers)).
+:- object(open_id_der(_Representation_),
+	imports(open_id_helpers(_Representation_))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-08,
-		comment is 'DER and PEM helpers for OpenID Connect JWT signature verification.'
+		date is 2026-12-21,
+		comment is 'DER and PEM helpers for OpenID Connect JWT signature verification.',
+		parameters is [
+			'Representation' - 'JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.'
+		]
 	]).
 
 	:- public(public_key_pem/2).
@@ -47,10 +62,10 @@
 	]).
 
 	public_key_pem(Key, PEM) :-
-		^^json_member(kty, Key, 'RSA'),
+		^^json_atom_member(kty, Key, 'RSA'),
 		!,
-		^^json_member(n, Key, NAtom),
-		^^json_member(e, Key, EAtom),
+		^^json_atom_member(n, Key, NAtom),
+		^^json_atom_member(e, Key, EAtom),
 		^^base64url_atom_bytes(NAtom, NBytes),
 		^^base64url_atom_bytes(EAtom, EBytes),
 		asn1_integer(NBytes, NInteger),
@@ -63,11 +78,11 @@
 		asn1_sequence([Algorithm, BitString], SPKI),
 		pem('PUBLIC KEY', SPKI, PEM).
 	public_key_pem(Key, PEM) :-
-		^^json_member(kty, Key, 'EC'),
-		^^json_member(crv, Key, 'P-256'),
+		^^json_atom_member(kty, Key, 'EC'),
+		^^json_atom_member(crv, Key, 'P-256'),
 		!,
-		^^json_member(x, Key, XAtom),
-		^^json_member(y, Key, YAtom),
+		^^json_atom_member(x, Key, XAtom),
+		^^json_atom_member(y, Key, YAtom),
 		^^base64url_atom_bytes(XAtom, XBytes),
 		^^base64url_atom_bytes(YAtom, YBytes),
 		append([0x04| XBytes], YBytes, Point),
@@ -149,5 +164,18 @@
 	pem(Label, DER, PEM) :-
 		base64::generate(atom(Base64), DER),
 		atomic_list_concat(['-----BEGIN ', Label, '-----\n', Base64, '\n-----END ', Label, '-----\n'], PEM).
+
+:- end_object.
+
+
+:- object(open_id_der,
+	extends(open_id_der(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default open_id_der object using atoms for JSON text.'
+	]).
 
 :- end_object.

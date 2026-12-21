@@ -4,16 +4,31 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(open_id).
+:- object(open_id(_Representation_)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-12,
-		comment is 'Facade predicates for a portable OpenID Connect Authorization Code + PKCE client.'
+		date is 2026-12-21,
+		comment is 'Facade predicates for a portable OpenID Connect Authorization Code + PKCE client.',
+		parameters is [
+			'Representation' - 'JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.'
+		]
 	]).
 
 	:- public(discover/3).
@@ -31,6 +46,9 @@
 			'The discovery endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
 			'The discovery endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
 			'The discovered issuer does not match ``Issuer``' - domain_error(open_id_issuer, 'DiscoveredIssuer'),
+			'A provider metadata member is repeated' - domain_error(open_id_provider, duplicate('Name')),
+			'A required provider metadata member is missing' - domain_error(open_id_provider, missing('Name')),
+			'A provider metadata member has an invalid value' - domain_error(open_id_provider, invalid('Name')),
 			'A provider metadata URL is not secure' - domain_error(open_id_provider_metadata_url, 'URL')
 		]
 	]).
@@ -71,7 +89,7 @@
 	:- public(authorization_code/4).
 	:- mode(authorization_code(+atom, +compound, -atom, +list(compound)), one_or_error).
 	:- info(authorization_code/4, [
-		comment is 'Parses an authorization callback URL, validates the session state, and returns the authorization code.',
+		comment is 'Parses an authorization callback URL, validates the state and issuer against the session, and returns the authorization code.',
 		argnames is ['CallbackURL', 'Session', 'Code', 'Options'],
 		exceptions is [
 			'``Options`` is a variable or a partial list' - instantiation_error,
@@ -80,7 +98,9 @@
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'``Session`` is missing required state data' - domain_error(open_id_session, missing('Session', state)),
 			'The callback response is an authorization error' - domain_error(open_id_authorization_response, authorization_error('Response')),
-			'The callback response state does not match the session state' - domain_error(open_id_authorization_response, state_mismatch('Expected', 'Actual'))
+			'The callback response state does not match the session state' - domain_error(open_id_authorization_response, state_mismatch('Expected', 'Actual')),
+			'The callback issuer does not match the session issuer' - domain_error(open_id_authorization_response, issuer_mismatch('Expected', 'Actual')),
+			'The callback response is missing a required issuer' - domain_error(open_id_authorization_response, missing(iss))
 		]
 	]).
 
@@ -95,9 +115,12 @@
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'``Session`` is missing required authorization-code exchange data' - domain_error(open_id_session, missing('Session', 'Name')),
+			'The token endpoint provider does not match the session issuer' - domain_error(open_id_session, issuer_mismatch('Expected', 'Actual')),
 			'The token endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
 			'The token endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
-			'The token endpoint JSON response is missing a required member' - domain_error(open_id_token_response, missing('Name'))
+			'The token endpoint JSON response is missing a required member' - domain_error(open_id_token_response, missing('Name')),
+			'The token endpoint JSON response repeats a member name' - domain_error(open_id_token_response, duplicate('Name')),
+			'A token or token type is not a non-empty string' - domain_error(open_id_token_response, invalid('Name'))
 		]
 	]).
 
@@ -114,14 +137,16 @@
 			'The ``client_id`` option is missing' - domain_error(open_id_refresh_token, missing(client_id)),
 			'The token endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
 			'The token endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
-			'The token endpoint JSON response is missing a required member' - domain_error(open_id_token_response, missing('Name'))
+			'The token endpoint JSON response is missing a required member' - domain_error(open_id_token_response, missing('Name')),
+			'The token endpoint JSON response repeats a member name' - domain_error(open_id_token_response, duplicate('Name')),
+			'A token or token type is not a non-empty string' - domain_error(open_id_token_response, invalid('Name'))
 		]
 	]).
 
 	:- public(userinfo/4).
 	:- mode(userinfo(+compound, +atom, -term, +list(compound)), one_or_error).
 	:- info(userinfo/4, [
-		comment is 'Fetches UserInfo claims using the given access token.',
+		comment is 'Fetches UserInfo claims using the given access token and checks the subject against ``expected_subject/1`` when supplied.',
 		argnames is ['Provider', 'AccessToken', 'Claims', 'Options'],
 		exceptions is [
 			'``Options`` is a variable or a partial list' - instantiation_error,
@@ -130,7 +155,10 @@
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'The provider metadata is missing a UserInfo endpoint' - domain_error(open_id_provider, missing(userinfo_endpoint)),
 			'The UserInfo endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
-			'The UserInfo endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body')
+			'The UserInfo endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
+			'The UserInfo response is missing its subject' - domain_error(open_id_userinfo, missing(sub)),
+			'The UserInfo response repeats a claim name' - domain_error(open_id_userinfo, duplicate('Name')),
+			'The UserInfo response subject is invalid or does not match the expected value' - domain_error(open_id_claim(sub), 'Value')
 		]
 	]).
 
@@ -155,7 +183,7 @@
 	:- public(jwks/3).
 	:- mode(jwks(+compound, -term, +list(compound)), one_or_error).
 	:- info(jwks/3, [
-		comment is 'Fetches the JSON Web Key Set for the provider.',
+		comment is 'Fetches the provider JSON Web Key Set and removes unusable keys before returning it.',
 		argnames is ['Provider', 'JWKSet', 'Options'],
 		exceptions is [
 			'``Options`` is a variable or a partial list' - instantiation_error,
@@ -163,7 +191,10 @@
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'The JWKS endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
-			'The JWKS endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body')
+			'The JWKS endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
+			'The JWKS includes private or symmetric key material' - domain_error(open_id_jwks, non_public_key),
+			'The JWK Set or one of its keys contains invalid or duplicate member names' - domain_error(jwt_json_object, 'Object'),
+			'The JWKS endpoint did not return a valid JWK Set' - domain_error(jwt_jwks, 'JWKSet')
 		]
 	]).
 
@@ -179,7 +210,10 @@
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'The provider metadata is missing a JWKS endpoint' - domain_error(open_id_provider, missing(jwks_uri)),
 			'The JWKS endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
-			'The JWKS endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body')
+			'The JWKS endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
+			'The JWKS includes private or symmetric key material' - domain_error(open_id_jwks, non_public_key),
+			'The JWK Set or one of its keys contains invalid or duplicate member names' - domain_error(jwt_json_object, 'Object'),
+			'The JWKS endpoint did not return a valid JWK Set' - domain_error(jwt_jwks, 'JWKSet')
 		]
 	]).
 
@@ -200,11 +234,13 @@
 			'``Token`` is neither a variable nor an atom' - type_error(atom, 'Token'),
 			'``Token`` is an atom but not a valid compact JWT' - domain_error(jwt_compact_serialization, 'Token'),
 			'``Token`` contains Base64URL data with characters outside the Base64URL alphabet' - representation_error(base64),
-			'The JWT header does not contain a valid ``alg`` member' - domain_error(jwt_header, 'Header'),
+			'The JWT header lacks a valid ``alg`` or contains a non-string ``kid``' - domain_error(jwt_header, 'Header'),
 			'The JWT algorithm is unsupported or disallowed' - domain_error(open_id_jwt_algorithm, 'Algorithm'),
+			'The JWK Set or one of its keys contains invalid or duplicate member names' - domain_error(jwt_json_object, 'Object'),
 			'``JWKSet`` is not a JSON Web Key Set with a ``keys`` list' - domain_error(jwt_jwks, 'JWKSet'),
 			'No compatible key exists for the JWT header' - existence_error(jwt_jwk, 'Header'),
 			'The selected JWK is not a supported public key' - domain_error(jwt_jwk_public_key, 'Key'),
+			'The RS256 signature is shorter than the minimum supported key size' - domain_error(open_id_id_token_signature, invalid_length('Length')),
 			'The ES256 signature is not 64 bytes long' - domain_error(jwt_es256_signature, 'Signature'),
 			'The OpenSSL executable does not exist' - existence_error(os_command, 'Executable'),
 			'The ``iss`` claim does not match the provider issuer' - domain_error(open_id_claim(iss), 'Value'),
@@ -229,8 +265,9 @@
 			'``Token`` is neither a variable nor an atom' - type_error(atom, 'Token'),
 			'``Token`` is an atom but not a valid compact JWT' - domain_error(jwt_compact_serialization, 'Token'),
 			'``Token`` contains Base64URL data with characters outside the Base64URL alphabet' - representation_error(base64),
-			'The JWT header does not contain a valid ``alg`` member' - domain_error(jwt_header, 'Header'),
+			'The JWT header lacks a valid ``alg`` or contains a non-string ``kid``' - domain_error(jwt_header, 'Header'),
 			'The JWT algorithm is unsupported or disallowed' - domain_error(open_id_jwt_algorithm, 'Algorithm'),
+			'The JWK Set or one of its keys contains invalid or duplicate member names' - domain_error(jwt_json_object, 'Object'),
 			'``JWKSet`` is not a JSON Web Key Set with a ``keys`` list' - domain_error(jwt_jwks, 'JWKSet'),
 			'No compatible key exists for the JWT header' - existence_error(jwt_jwk, 'Header'),
 			'The selected JWK is not a supported public key' - domain_error(jwt_jwk_public_key, 'Key'),
@@ -245,7 +282,7 @@
 	]).
 
 	discover(Issuer, Provider, Options) :-
-		open_id_client::discover(Issuer, Provider, Options).
+		open_id_client(_Representation_)::discover(Issuer, Provider, Options).
 
 	authorization_url(Provider, Request, URL, Session, Options) :-
 		open_id_pkce::authorization_url(Provider, Request, URL, Session, Options).
@@ -257,27 +294,40 @@
 		open_id_response::authorization_code(CallbackURL, Session, Code, Options).
 
 	exchange_code(Provider, Code, Session, Tokens, Options) :-
-		open_id_client::exchange_code(Provider, Code, Session, Tokens, Options).
+		open_id_client(_Representation_)::exchange_code(Provider, Code, Session, Tokens, Options).
 
 	refresh_token(Provider, RefreshToken, Tokens, Options) :-
-		open_id_client::refresh_token(Provider, RefreshToken, Tokens, Options).
+		open_id_client(_Representation_)::refresh_token(Provider, RefreshToken, Tokens, Options).
 
 	userinfo(Provider, AccessToken, Claims, Options) :-
-		open_id_client::userinfo(Provider, AccessToken, Claims, Options).
+		open_id_client(_Representation_)::userinfo(Provider, AccessToken, Claims, Options).
 
 	logout_url(Provider, Request, URL, Options) :-
 		open_id_logout::logout_url(Provider, Request, URL, Options).
 
 	jwks(Provider, JWKSet, Options) :-
-		open_id_client::jwks(Provider, JWKSet, Options).
+		open_id_client(_Representation_)::jwks(Provider, JWKSet, Options).
 
 	cached_jwks(Provider, JWKSet, Options) :-
-		open_id_jwks_cache::cached_jwks(Provider, JWKSet, Options).
+		open_id_jwks_cache(_Representation_)::cached_jwks(Provider, JWKSet, Options).
 
 	verify_id_token(Token, Provider, Claims, Options) :-
-		open_id_jwks_cache::verify_id_token(Token, Provider, Claims, Options).
+		open_id_jwks_cache(_Representation_)::verify_id_token(Token, Provider, Claims, Options).
 
 	verify_id_token(Token, Provider, JWKSet, Claims, Options) :-
-		open_id_jwt::verify_id_token(Token, Provider, JWKSet, Claims, Options).
+		open_id_jwt(_Representation_)::verify_id_token(Token, Provider, JWKSet, Claims, Options).
+
+:- end_object.
+
+
+:- object(open_id,
+	extends(open_id(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default open_id object using atoms for JSON text.'
+	]).
 
 :- end_object.

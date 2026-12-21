@@ -1822,36 +1822,36 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``authorization_code/4``
    ------------------------
 
-   * :ref:`open_id <open_id/0::authorization_code/4>`
+   * :ref:`open_id(Representation) <open_id/1::authorization_code/4>`
    * :ref:`open_id_response <open_id_response/0::authorization_code/4>`
 
 .. only:: latex
 
-   * ``authorization_code/4`` - :ref:`open_id <open_id/0::authorization_code/4>`, :ref:`open_id_response <open_id_response/0::authorization_code/4>`
+   * ``authorization_code/4`` - :ref:`open_id(Representation) <open_id/1::authorization_code/4>`, :ref:`open_id_response <open_id_response/0::authorization_code/4>`
 
 .. only:: not latex
 
    ``authorization_response/3``
    ----------------------------
 
-   * :ref:`open_id <open_id/0::authorization_response/3>`
+   * :ref:`open_id(Representation) <open_id/1::authorization_response/3>`
    * :ref:`open_id_response <open_id_response/0::authorization_response/3>`
 
 .. only:: latex
 
-   * ``authorization_response/3`` - :ref:`open_id <open_id/0::authorization_response/3>`, :ref:`open_id_response <open_id_response/0::authorization_response/3>`
+   * ``authorization_response/3`` - :ref:`open_id(Representation) <open_id/1::authorization_response/3>`, :ref:`open_id_response <open_id_response/0::authorization_response/3>`
 
 .. only:: not latex
 
    ``authorization_url/5``
    -----------------------
 
-   * :ref:`open_id <open_id/0::authorization_url/5>`
+   * :ref:`open_id(Representation) <open_id/1::authorization_url/5>`
    * :ref:`open_id_pkce <open_id_pkce/0::authorization_url/5>`
 
 .. only:: latex
 
-   * ``authorization_url/5`` - :ref:`open_id <open_id/0::authorization_url/5>`, :ref:`open_id_pkce <open_id_pkce/0::authorization_url/5>`
+   * ``authorization_url/5`` - :ref:`open_id(Representation) <open_id/1::authorization_url/5>`, :ref:`open_id_pkce <open_id_pkce/0::authorization_url/5>`
 
 .. only:: not latex
 
@@ -3067,12 +3067,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``cached_jwks/3``
    -----------------
 
-   * :ref:`open_id <open_id/0::cached_jwks/3>`
-   * :ref:`open_id_jwks_cache <open_id_jwks_cache/0::cached_jwks/3>`
+   * :ref:`open_id(Representation) <open_id/1::cached_jwks/3>`
+   * :ref:`open_id_jwks_cache(Representation) <open_id_jwks_cache/1::cached_jwks/3>`
+   * :ref:`open_id_jwks_store <open_id_jwks_store/0::cached_jwks/3>`
 
 .. only:: latex
 
-   * ``cached_jwks/3`` - :ref:`open_id <open_id/0::cached_jwks/3>`, :ref:`open_id_jwks_cache <open_id_jwks_cache/0::cached_jwks/3>`
+   * ``cached_jwks/3`` - :ref:`open_id(Representation) <open_id/1::cached_jwks/3>`, :ref:`open_id_jwks_cache(Representation) <open_id_jwks_cache/1::cached_jwks/3>`, :ref:`open_id_jwks_store <open_id_jwks_store/0::cached_jwks/3>`
 
 .. only:: not latex
 
@@ -3895,6 +3896,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``check_id_token_signature/2``
+   ------------------------------
+
+   * :ref:`open_id_jwt(Representation) <open_id_jwt/1::check_id_token_signature/2>`
+
+.. only:: latex
+
+   * ``check_id_token_signature/2`` - :ref:`open_id_jwt(Representation) <open_id_jwt/1::check_id_token_signature/2>`
+
+.. only:: not latex
+
    ``check_instant/1``
    -------------------
 
@@ -4530,12 +4542,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------
 
    * :ref:`datalog_protocol <datalog_protocol/0::clear/0>`
-   * :ref:`open_id_jwks_cache <open_id_jwks_cache/0::clear/0>`
+   * :ref:`open_id_jwks_cache(Representation) <open_id_jwks_cache/1::clear/0>`
+   * :ref:`open_id_jwks_store <open_id_jwks_store/0::clear/0>`
    * :ref:`rdf_store_protocol <rdf_store_protocol/0::clear/0>`
 
 .. only:: latex
 
-   * ``clear/0`` - :ref:`datalog_protocol <datalog_protocol/0::clear/0>`, :ref:`open_id_jwks_cache <open_id_jwks_cache/0::clear/0>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::clear/0>`
+   * ``clear/0`` - :ref:`datalog_protocol <datalog_protocol/0::clear/0>`, :ref:`open_id_jwks_cache(Representation) <open_id_jwks_cache/1::clear/0>`, :ref:`open_id_jwks_store <open_id_jwks_store/0::clear/0>`, :ref:`rdf_store_protocol <rdf_store_protocol/0::clear/0>`
 
 .. only:: not latex
 
@@ -4543,11 +4556,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -----------
 
    * :ref:`http_cookie_jar <http_cookie_jar/0::clear/1>`
-   * :ref:`open_id_jwks_cache <open_id_jwks_cache/0::clear/1>`
+   * :ref:`open_id_jwks_cache(Representation) <open_id_jwks_cache/1::clear/1>`
+   * :ref:`open_id_jwks_store <open_id_jwks_store/0::clear/1>`
 
 .. only:: latex
 
-   * ``clear/1`` - :ref:`http_cookie_jar <http_cookie_jar/0::clear/1>`, :ref:`open_id_jwks_cache <open_id_jwks_cache/0::clear/1>`
+   * ``clear/1`` - :ref:`http_cookie_jar <http_cookie_jar/0::clear/1>`, :ref:`open_id_jwks_cache(Representation) <open_id_jwks_cache/1::clear/1>`, :ref:`open_id_jwks_store <open_id_jwks_store/0::clear/1>`
 
 .. only:: not latex
 
@@ -7262,12 +7276,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`jwt(Representation) <jwt/1::decode/3>`
    * :ref:`jwt_compact(Representation) <jwt_compact/1::decode/3>`
-   * :ref:`open_id_jwt <open_id_jwt/0::decode/3>`
+   * :ref:`open_id_jwt(Representation) <open_id_jwt/1::decode/3>`
    * :ref:`sqids(Representation) <sqids/1::decode/3>`
 
 .. only:: latex
 
-   * ``decode/3`` - :ref:`jwt(Representation) <jwt/1::decode/3>`, :ref:`jwt_compact(Representation) <jwt_compact/1::decode/3>`, :ref:`open_id_jwt <open_id_jwt/0::decode/3>`, :ref:`sqids(Representation) <sqids/1::decode/3>`
+   * ``decode/3`` - :ref:`jwt(Representation) <jwt/1::decode/3>`, :ref:`jwt_compact(Representation) <jwt_compact/1::decode/3>`, :ref:`open_id_jwt(Representation) <open_id_jwt/1::decode/3>`, :ref:`sqids(Representation) <sqids/1::decode/3>`
 
 .. only:: not latex
 
@@ -9249,23 +9263,23 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``discover/3``
    --------------
 
-   * :ref:`open_id <open_id/0::discover/3>`
-   * :ref:`open_id_client <open_id_client/0::discover/3>`
+   * :ref:`open_id(Representation) <open_id/1::discover/3>`
+   * :ref:`open_id_client(Representation) <open_id_client/1::discover/3>`
 
 .. only:: latex
 
-   * ``discover/3`` - :ref:`open_id <open_id/0::discover/3>`, :ref:`open_id_client <open_id_client/0::discover/3>`
+   * ``discover/3`` - :ref:`open_id(Representation) <open_id/1::discover/3>`, :ref:`open_id_client(Representation) <open_id_client/1::discover/3>`
 
 .. only:: not latex
 
    ``discovery_url/2``
    -------------------
 
-   * :ref:`open_id_discovery <open_id_discovery/0::discovery_url/2>`
+   * :ref:`open_id_discovery(Representation) <open_id_discovery/1::discovery_url/2>`
 
 .. only:: latex
 
-   * ``discovery_url/2`` - :ref:`open_id_discovery <open_id_discovery/0::discovery_url/2>`
+   * ``discovery_url/2`` - :ref:`open_id_discovery(Representation) <open_id_discovery/1::discovery_url/2>`
 
 .. only:: not latex
 
@@ -11104,11 +11118,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------------------
 
    * :ref:`jwt_der(Representation) <jwt_der/1::es256_signature_der/2>`
-   * :ref:`open_id_der <open_id_der/0::es256_signature_der/2>`
+   * :ref:`open_id_der(Representation) <open_id_der/1::es256_signature_der/2>`
 
 .. only:: latex
 
-   * ``es256_signature_der/2`` - :ref:`jwt_der(Representation) <jwt_der/1::es256_signature_der/2>`, :ref:`open_id_der <open_id_der/0::es256_signature_der/2>`
+   * ``es256_signature_der/2`` - :ref:`jwt_der(Representation) <jwt_der/1::es256_signature_der/2>`, :ref:`open_id_der(Representation) <open_id_der/1::es256_signature_der/2>`
 
 .. only:: not latex
 
@@ -11403,12 +11417,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``exchange_code/5``
    -------------------
 
-   * :ref:`open_id <open_id/0::exchange_code/5>`
-   * :ref:`open_id_client <open_id_client/0::exchange_code/5>`
+   * :ref:`open_id(Representation) <open_id/1::exchange_code/5>`
+   * :ref:`open_id_client(Representation) <open_id_client/1::exchange_code/5>`
 
 .. only:: latex
 
-   * ``exchange_code/5`` - :ref:`open_id <open_id/0::exchange_code/5>`, :ref:`open_id_client <open_id_client/0::exchange_code/5>`
+   * ``exchange_code/5`` - :ref:`open_id(Representation) <open_id/1::exchange_code/5>`, :ref:`open_id_client(Representation) <open_id_client/1::exchange_code/5>`
 
 .. only:: not latex
 
@@ -15424,11 +15438,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------------------
 
    * :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_algorithm/2>`
-   * :ref:`open_id_jwks <open_id_jwks/0::header_algorithm/2>`
+   * :ref:`open_id_jwks(Representation) <open_id_jwks/1::header_algorithm/2>`
 
 .. only:: latex
 
-   * ``header_algorithm/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_algorithm/2>`, :ref:`open_id_jwks <open_id_jwks/0::header_algorithm/2>`
+   * ``header_algorithm/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_algorithm/2>`, :ref:`open_id_jwks(Representation) <open_id_jwks/1::header_algorithm/2>`
 
 .. only:: not latex
 
@@ -15436,11 +15450,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------------
 
    * :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_key_id/2>`
-   * :ref:`open_id_jwks <open_id_jwks/0::header_key_id/2>`
+   * :ref:`open_id_jwks(Representation) <open_id_jwks/1::header_key_id/2>`
 
 .. only:: latex
 
-   * ``header_key_id/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_key_id/2>`, :ref:`open_id_jwks <open_id_jwks/0::header_key_id/2>`
+   * ``header_key_id/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_key_id/2>`, :ref:`open_id_jwks(Representation) <open_id_jwks/1::header_key_id/2>`
 
 .. only:: not latex
 
@@ -18316,12 +18330,23 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``jwks/3``
    ----------
 
-   * :ref:`open_id <open_id/0::jwks/3>`
-   * :ref:`open_id_client <open_id_client/0::jwks/3>`
+   * :ref:`open_id(Representation) <open_id/1::jwks/3>`
+   * :ref:`open_id_client(Representation) <open_id_client/1::jwks/3>`
 
 .. only:: latex
 
-   * ``jwks/3`` - :ref:`open_id <open_id/0::jwks/3>`, :ref:`open_id_client <open_id_client/0::jwks/3>`
+   * ``jwks/3`` - :ref:`open_id(Representation) <open_id/1::jwks/3>`, :ref:`open_id_client(Representation) <open_id_client/1::jwks/3>`
+
+.. only:: not latex
+
+   ``jwks_request/3``
+   ------------------
+
+   * :ref:`open_id_client(Representation) <open_id_client/1::jwks_request/3>`
+
+.. only:: latex
+
+   * ``jwks_request/3`` - :ref:`open_id_client(Representation) <open_id_client/1::jwks_request/3>`
 
 .. only:: not latex
 
@@ -20402,12 +20427,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``logout_url/4``
    ----------------
 
-   * :ref:`open_id <open_id/0::logout_url/4>`
+   * :ref:`open_id(Representation) <open_id/1::logout_url/4>`
    * :ref:`open_id_logout <open_id_logout/0::logout_url/4>`
 
 .. only:: latex
 
-   * ``logout_url/4`` - :ref:`open_id <open_id/0::logout_url/4>`, :ref:`open_id_logout <open_id_logout/0::logout_url/4>`
+   * ``logout_url/4`` - :ref:`open_id(Representation) <open_id/1::logout_url/4>`, :ref:`open_id_logout <open_id_logout/0::logout_url/4>`
 
 .. only:: not latex
 
@@ -29157,11 +29182,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``property/3``
    --------------
 
-   * :ref:`open_id_discovery <open_id_discovery/0::property/3>`
+   * :ref:`open_id_discovery(Representation) <open_id_discovery/1::property/3>`
 
 .. only:: latex
 
-   * ``property/3`` - :ref:`open_id_discovery <open_id_discovery/0::property/3>`
+   * ``property/3`` - :ref:`open_id_discovery(Representation) <open_id_discovery/1::property/3>`
 
 .. only:: not latex
 
@@ -29214,22 +29239,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``provider/3``
    --------------
 
-   * :ref:`open_id_discovery <open_id_discovery/0::provider/3>`
+   * :ref:`open_id_discovery(Representation) <open_id_discovery/1::provider/3>`
 
 .. only:: latex
 
-   * ``provider/3`` - :ref:`open_id_discovery <open_id_discovery/0::provider/3>`
+   * ``provider/3`` - :ref:`open_id_discovery(Representation) <open_id_discovery/1::provider/3>`
 
 .. only:: not latex
 
    ``provider/4``
    --------------
 
-   * :ref:`open_id_discovery <open_id_discovery/0::provider/4>`
+   * :ref:`open_id_discovery(Representation) <open_id_discovery/1::provider/4>`
 
 .. only:: latex
 
-   * ``provider/4`` - :ref:`open_id_discovery <open_id_discovery/0::provider/4>`
+   * ``provider/4`` - :ref:`open_id_discovery(Representation) <open_id_discovery/1::provider/4>`
 
 .. only:: not latex
 
@@ -29293,11 +29318,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`jwt_der(Representation) <jwt_der/1::public_key_pem/2>`
    * :ref:`jwt_jwk(Representation) <jwt_jwk/1::public_key_pem/2>`
-   * :ref:`open_id_der <open_id_der/0::public_key_pem/2>`
+   * :ref:`open_id_der(Representation) <open_id_der/1::public_key_pem/2>`
 
 .. only:: latex
 
-   * ``public_key_pem/2`` - :ref:`jwt_der(Representation) <jwt_der/1::public_key_pem/2>`, :ref:`jwt_jwk(Representation) <jwt_jwk/1::public_key_pem/2>`, :ref:`open_id_der <open_id_der/0::public_key_pem/2>`
+   * ``public_key_pem/2`` - :ref:`jwt_der(Representation) <jwt_der/1::public_key_pem/2>`, :ref:`jwt_jwk(Representation) <jwt_jwk/1::public_key_pem/2>`, :ref:`open_id_der(Representation) <open_id_der/1::public_key_pem/2>`
 
 .. only:: not latex
 
@@ -31286,12 +31311,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``refresh_token/4``
    -------------------
 
-   * :ref:`open_id <open_id/0::refresh_token/4>`
-   * :ref:`open_id_client <open_id_client/0::refresh_token/4>`
+   * :ref:`open_id(Representation) <open_id/1::refresh_token/4>`
+   * :ref:`open_id_client(Representation) <open_id_client/1::refresh_token/4>`
 
 .. only:: latex
 
-   * ``refresh_token/4`` - :ref:`open_id <open_id/0::refresh_token/4>`, :ref:`open_id_client <open_id_client/0::refresh_token/4>`
+   * ``refresh_token/4`` - :ref:`open_id(Representation) <open_id/1::refresh_token/4>`, :ref:`open_id_client(Representation) <open_id_client/1::refresh_token/4>`
 
 .. only:: not latex
 
@@ -34037,11 +34062,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------------
 
    * :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_key/3>`
-   * :ref:`open_id_jwks <open_id_jwks/0::select_key/3>`
+   * :ref:`open_id_jwks(Representation) <open_id_jwks/1::select_key/3>`
 
 .. only:: latex
 
-   * ``select_key/3`` - :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_key/3>`, :ref:`open_id_jwks <open_id_jwks/0::select_key/3>`
+   * ``select_key/3`` - :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_key/3>`, :ref:`open_id_jwks(Representation) <open_id_jwks/1::select_key/3>`
 
 .. only:: not latex
 
@@ -34065,6 +34090,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``select_keys/4`` - :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_keys/4>`, :ref:`paseto_keys <paseto_keys/0::select_keys/4>`
+
+.. only:: not latex
+
+   ``select_keys/5``
+   -----------------
+
+   * :ref:`open_id_jwks_store <open_id_jwks_store/0::select_keys/5>`
+
+.. only:: latex
+
+   * ``select_keys/5`` - :ref:`open_id_jwks_store <open_id_jwks_store/0::select_keys/5>`
 
 .. only:: not latex
 
@@ -39619,12 +39655,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``userinfo/4``
    --------------
 
-   * :ref:`open_id <open_id/0::userinfo/4>`
-   * :ref:`open_id_client <open_id_client/0::userinfo/4>`
+   * :ref:`open_id(Representation) <open_id/1::userinfo/4>`
+   * :ref:`open_id_client(Representation) <open_id_client/1::userinfo/4>`
 
 .. only:: latex
 
-   * ``userinfo/4`` - :ref:`open_id <open_id/0::userinfo/4>`, :ref:`open_id_client <open_id_client/0::userinfo/4>`
+   * ``userinfo/4`` - :ref:`open_id(Representation) <open_id/1::userinfo/4>`, :ref:`open_id_client(Representation) <open_id_client/1::userinfo/4>`
 
 .. only:: not latex
 
@@ -41231,24 +41267,35 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``verify_id_token/4``
    ---------------------
 
-   * :ref:`open_id <open_id/0::verify_id_token/4>`
-   * :ref:`open_id_jwks_cache <open_id_jwks_cache/0::verify_id_token/4>`
+   * :ref:`open_id(Representation) <open_id/1::verify_id_token/4>`
+   * :ref:`open_id_jwks_cache(Representation) <open_id_jwks_cache/1::verify_id_token/4>`
 
 .. only:: latex
 
-   * ``verify_id_token/4`` - :ref:`open_id <open_id/0::verify_id_token/4>`, :ref:`open_id_jwks_cache <open_id_jwks_cache/0::verify_id_token/4>`
+   * ``verify_id_token/4`` - :ref:`open_id(Representation) <open_id/1::verify_id_token/4>`, :ref:`open_id_jwks_cache(Representation) <open_id_jwks_cache/1::verify_id_token/4>`
 
 .. only:: not latex
 
    ``verify_id_token/5``
    ---------------------
 
-   * :ref:`open_id <open_id/0::verify_id_token/5>`
-   * :ref:`open_id_jwt <open_id_jwt/0::verify_id_token/5>`
+   * :ref:`open_id(Representation) <open_id/1::verify_id_token/5>`
+   * :ref:`open_id_jwt(Representation) <open_id_jwt/1::verify_id_token/5>`
 
 .. only:: latex
 
-   * ``verify_id_token/5`` - :ref:`open_id <open_id/0::verify_id_token/5>`, :ref:`open_id_jwt <open_id_jwt/0::verify_id_token/5>`
+   * ``verify_id_token/5`` - :ref:`open_id(Representation) <open_id/1::verify_id_token/5>`, :ref:`open_id_jwt(Representation) <open_id_jwt/1::verify_id_token/5>`
+
+.. only:: not latex
+
+   ``verify_id_token_with_key_source/5``
+   -------------------------------------
+
+   * :ref:`open_id_jwt(Representation) <open_id_jwt/1::verify_id_token_with_key_source/5>`
+
+.. only:: latex
+
+   * ``verify_id_token_with_key_source/5`` - :ref:`open_id_jwt(Representation) <open_id_jwt/1::verify_id_token_with_key_source/5>`
 
 .. only:: not latex
 

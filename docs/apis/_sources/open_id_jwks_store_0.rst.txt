@@ -1,0 +1,279 @@
+.. index:: single: open_id_jwks_store
+.. _open_id_jwks_store/0:
+
+.. rst-class:: right
+
+**object**
+
+``open_id_jwks_store``
+======================
+
+Shared JWKS entries with prepared public keys, refresh coordination, and key selection using json(list, dash, codes).
+
+| **Availability:** 
+|    ``logtalk_load(open_id(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Extends:**
+|    ``protected`` :ref:`open_id_client(codes) <open_id_client/1>`
+| **Uses:**
+|    :ref:`jwt_jwa(Representation) <jwt_jwa/1>`
+|    :ref:`list <list/0>`
+|    :ref:`os <os/0>`
+|    :ref:`user <user/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: cached_jwks/3
+.. _open_id_jwks_store/0::cached_jwks/3:
+
+``cached_jwks/3``
+^^^^^^^^^^^^^^^^^
+
+Returns the validated JWK Set for a prepared request. Reuses a live entry younger than ``TTL`` seconds when the request allows caching.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``cached_jwks(Request,TTL,JWKSet)``
+| **Mode and number of proofs:**
+|    ``cached_jwks(+compound,+number,-term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The JWKS endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The JWKS endpoint response body is not valid JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The JWK Set includes private or symmetric key material:
+|        ``domain_error(open_id_jwks,non_public_key)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    The JWKS endpoint did not return a valid JWK Set:
+|        ``domain_error(jwt_jwks,JWKSet)``
+
+
+------------
+
+.. index:: select_keys/5
+.. _open_id_jwks_store/0::select_keys/5:
+
+``select_keys/5``
+^^^^^^^^^^^^^^^^^
+
+Selects prepared public keys by algorithm and optional key identifier in JWK Set order. The ``policy(TTL, Refresh)`` argument controls cache freshness and whether a key miss can trigger a refresh. Returns ``public_keys(Algorithm, PEMs)``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``select_keys(Request,Policy,Header,JWTOptions,Keys)``
+| **Mode and number of proofs:**
+|    ``select_keys(+compound,+compound,+term,+list(compound),-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The JWT header lacks a valid ``alg`` member:
+|        ``domain_error(jwt_header,Header)``
+|    The JWT algorithm is unsupported or disallowed:
+|        ``domain_error(jwt_algorithm,Algorithm)``
+|    The JWKS endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The JWKS endpoint response body is not valid JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The JWK Set includes private or symmetric key material:
+|        ``domain_error(open_id_jwks,non_public_key)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    The JWKS endpoint did not return a valid JWK Set:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    No compatible key exists for the JWT header:
+|        ``existence_error(jwt_jwk,Header)``
+
+
+------------
+
+.. index:: clear/0
+.. _open_id_jwks_store/0::clear/0:
+
+``clear/0``
+^^^^^^^^^^^
+
+Clears all cached JWK Sets, invalidates pending refreshes, and resets key miss cooldowns.
+
+| **Compilation flags:**
+|    ``static, synchronized``
+
+| **Mode and number of proofs:**
+|    ``clear`` - ``one``
+
+
+------------
+
+.. index:: clear/1
+.. _open_id_jwks_store/0::clear/1:
+
+``clear/1``
+^^^^^^^^^^^
+
+Clears cached JWK Sets, pending refresh registrations, and key miss cooldowns for all requests using the provider JWKS URI.
+
+| **Compilation flags:**
+|    ``static, synchronized``
+
+| **Template:**
+|    ``clear(Provider)``
+| **Mode and number of proofs:**
+|    ``clear(+compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The provider metadata is missing the JWKS endpoint:
+|        ``domain_error(open_id_provider,missing(jwks_uri))``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: cached_jwks_/4
+.. _open_id_jwks_store/0::cached_jwks_/4:
+
+``cached_jwks_/4``
+^^^^^^^^^^^^^^^^^^
+
+Stores the refresh generation, ``lifetime(FetchedAt, ExpiresAt)``, and ``entry(JWKSet, PreparedKeys)`` for a cached request.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``cached_jwks_(Request,Generation,Lifetime,Entry)``
+| **Mode and number of proofs:**
+|    ``cached_jwks_(?compound,?integer,?compound,?compound)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: active_refresh_/2
+.. _open_id_jwks_store/0::active_refresh_/2:
+
+``active_refresh_/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Associates a request with the generation of its refresh in progress.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``active_refresh_(Request,Generation)``
+| **Mode and number of proofs:**
+|    ``active_refresh_(?compound,?integer)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: waiting_/2
+.. _open_id_jwks_store/0::waiting_/2:
+
+``waiting_/2``
+^^^^^^^^^^^^^^
+
+Records a message queue waiting for the outcome of a refresh generation.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``waiting_(Generation,Queue)``
+| **Mode and number of proofs:**
+|    ``waiting_(?integer,?term)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: generation_/1
+.. _open_id_jwks_store/0::generation_/1:
+
+``generation_/1``
+^^^^^^^^^^^^^^^^^
+
+Stores the last generation number allocated to a refresh.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``generation_(Generation)``
+| **Mode and number of proofs:**
+|    ``generation_(-integer)`` - ``one``
+
+
+------------
+
+.. index:: last_key_miss_refresh_/2
+.. _open_id_jwks_store/0::last_key_miss_refresh_/2:
+
+``last_key_miss_refresh_/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Records when a key miss last triggered a refresh for a request.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``last_key_miss_refresh_(Request,TimeStamp)``
+| **Mode and number of proofs:**
+|    ``last_key_miss_refresh_(?compound,?number)`` - ``zero_or_more``
+
+
+------------
+
+.. index:: next_sweep_/1
+.. _open_id_jwks_store/0::next_sweep_/1:
+
+``next_sweep_/1``
+^^^^^^^^^^^^^^^^^
+
+Stores the next scheduled time to remove expired cache entries and key miss cooldowns.
+
+| **Compilation flags:**
+|    ``dynamic``
+
+| **Template:**
+|    ``next_sweep_(TimeStamp)``
+| **Mode and number of proofs:**
+|    ``next_sweep_(-number)`` - ``one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+

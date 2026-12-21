@@ -4,17 +4,32 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(open_id_jwks,
-	imports(open_id_helpers)).
+:- object(open_id_jwks(_Representation_),
+	imports(open_id_helpers(_Representation_))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-08,
-		comment is 'JSON Web Key Set parsing and key selection helpers.'
+		date is 2026-12-21,
+		comment is 'JSON Web Key Set parsing and key selection helpers.',
+		parameters is [
+			'Representation' - 'JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.'
+		]
 	]).
 
 	:- public(select_key/3).
@@ -23,8 +38,9 @@
 		comment is 'Selects a matching verification key from a JWK Set for a JWT header.',
 		argnames is ['JWKSet', 'Header', 'Key'],
 		exceptions is [
+			'The JWK Set or one of its keys contains invalid or duplicate member names' - domain_error(jwt_json_object, 'Object'),
 			'``JWKSet`` is not a JSON Web Key Set with a ``keys`` list' - domain_error(open_id_jwks, 'JWKSet'),
-			'``Header`` does not contain a valid ``alg`` member' - domain_error(open_id_jwt_header, 'Header'),
+			'``Header`` lacks a valid ``alg`` or contains a non-string ``kid``' - domain_error(open_id_jwt_header, 'Header'),
 			'No compatible key exists for ``Header``' - existence_error(open_id_jwk, 'Header')
 		]
 	]).
@@ -40,81 +56,52 @@
 	]).
 
 	:- public(header_key_id/2).
-	:- mode(header_key_id(+term, -atom), zero_or_one).
+	:- mode(header_key_id(+term, -term), zero_or_one).
 	:- info(header_key_id/2, [
 		comment is 'Extracts the optional key identifier from a JWT header.',
 		argnames is ['Header', 'KeyId']
 	]).
 
-	:- uses(list, [
-		member/2
-	]).
-
 	select_key(JWKSet, Header, Key) :-
-		(	^^json_member(keys, JWKSet, Keys),
-			list::valid(Keys) ->
-			true
-		;	domain_error(open_id_jwks, JWKSet)
-		),
-		header_algorithm(Header, Algorithm),
-		(	header_key_id(Header, KeyId) ->
-			true
-		;	KeyId = none
-		),
-		select_matching_key(Keys, Algorithm, KeyId, Key),
-		!.
-	select_key(_JWKSet, Header, _Key) :-
+		catch(
+			jwt_jwks(_Representation_)::select_key(JWKSet, Header, Key, [allow_algorithms(['RS256', 'ES256'])]),
+			Error,
+			key_selection_error(Error, Header)
+		).
+
+	key_selection_error(error(domain_error(jwt_jwks, Culprit), _), _) :-
+		domain_error(open_id_jwks, Culprit).
+	key_selection_error(error(domain_error(jwt_header, Header), _), Header) :-
+		domain_error(open_id_jwt_header, Header).
+	key_selection_error(error(domain_error(jwt_json_object, Header), _), Header) :-
+		domain_error(open_id_jwt_header, Header).
+	key_selection_error(error(domain_error(jwt_algorithm, _), _), Header) :-
 		existence_error(open_id_jwk, Header).
+	key_selection_error(error(existence_error(jwt_jwk, Header), _), Header) :-
+		existence_error(open_id_jwk, Header).
+	key_selection_error(Error, _) :-
+		throw(Error).
 
 	header_algorithm(Header, Algorithm) :-
-		(	^^json_member(alg, Header, Algorithm),
-			atom(Algorithm) ->
+		(	^^json_atom_member(alg, Header, Algorithm) ->
 			true
 		;	domain_error(open_id_jwt_header, Header)
 		).
 
 	header_key_id(Header, KeyId) :-
-		^^json_member(kid, Header, KeyId),
-		atom(KeyId).
+		jwt_jwa(_Representation_)::header_key_id(Header, KeyId).
 
-	select_matching_key([Key| _], Algorithm, KeyId, Key) :-
-		matching_key(Key, Algorithm, KeyId),
-		!.
-	select_matching_key([_| Keys], Algorithm, KeyId, Key) :-
-		select_matching_key(Keys, Algorithm, KeyId, Key).
+:- end_object.
 
-	matching_key(Key, 'RS256', KeyId) :-
-		required_key_member(kty, Key, 'RSA'),
-		matching_key_id(Key, KeyId),
-		matching_key_algorithm(Key, 'RS256'),
-		matching_key_use(Key).
-	matching_key(Key, 'ES256', KeyId) :-
-		required_key_member(kty, Key, 'EC'),
-		required_key_member(crv, Key, 'P-256'),
-		matching_key_id(Key, KeyId),
-		matching_key_algorithm(Key, 'ES256'),
-		matching_key_use(Key).
 
-	required_key_member(Name, Key, Value) :-
-		^^json_member(Name, Key, Value).
+:- object(open_id_jwks,
+	extends(open_id_jwks(atom))).
 
-	matching_key_id(_Key, none) :-
-		!.
-	matching_key_id(Key, KeyId) :-
-		^^json_member(kid, Key, KeyId).
-
-	matching_key_algorithm(Key, Algorithm) :-
-		(	^^json_member(alg, Key, KeyAlgorithm) ->
-			KeyAlgorithm == Algorithm
-		;	true
-		).
-
-	matching_key_use(Key) :-
-		(	^^json_member(use, Key, Use) ->
-			Use == sig
-		;	^^json_member(key_ops, Key, KeyOps) ->
-			member(verify, KeyOps)
-		;	true
-		).
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default open_id_jwks object using atoms for JSON text.'
+	]).
 
 :- end_object.

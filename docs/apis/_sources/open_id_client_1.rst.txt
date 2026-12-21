@@ -1,0 +1,368 @@
+.. index:: single: open_id_client(Representation)
+.. _open_id_client/1:
+
+.. rst-class:: right
+
+**object**
+
+``open_id_client(Representation)``
+==================================
+
+* ``Representation`` - JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.
+
+
+HTTP-facing OpenID Connect client predicates.
+
+| **Availability:** 
+|    ``logtalk_load(open_id(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`open_id_helpers(Representation) <open_id_helpers/1>`
+| **Uses:**
+|    :ref:`base64 <base64/0>`
+|    :ref:`http_client <http_client/0>`
+|    :ref:`http_core <http_core/0>`
+|    :ref:`http_core(Representation) <http_core/1>`
+|    :ref:`json(ObjectRepresentation,PairRepresentation,StringRepresentation) <json/3>`
+|    :ref:`jwt_jwks(Representation) <jwt_jwks/1>`
+|    :ref:`list <list/0>`
+|    :ref:`open_id_discovery(Representation) <open_id_discovery/1>`
+|    :ref:`user <user/0>`
+|    :ref:`utf_8 <utf_8/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: discover/3
+.. _open_id_client/1::discover/3:
+
+``discover/3``
+^^^^^^^^^^^^^^
+
+Discovers and validates OpenID Provider metadata for the given issuer.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``discover(Issuer,Provider,Options)``
+| **Mode and number of proofs:**
+|    ``discover(+atom,-compound,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable or a partial list:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    ``Issuer`` is a variable:
+|        ``instantiation_error``
+|    ``Issuer`` is not an absolute or allowed issuer URL:
+|        ``domain_error(open_id_issuer,Issuer)``
+|    The discovery endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The discovery endpoint response body is not JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The discovered issuer does not match ``Issuer``:
+|        ``domain_error(open_id_issuer,DiscoveredIssuer)``
+|    A provider metadata member is repeated:
+|        ``domain_error(open_id_provider,duplicate(Name))``
+|    A required provider metadata member is missing:
+|        ``domain_error(open_id_provider,missing(Name))``
+|    A provider metadata member has an invalid value:
+|        ``domain_error(open_id_provider,invalid(Name))``
+|    A provider metadata URL is not secure:
+|        ``domain_error(open_id_provider_metadata_url,URL)``
+
+
+------------
+
+.. index:: jwks/3
+.. _open_id_client/1::jwks/3:
+
+``jwks/3``
+^^^^^^^^^^
+
+Fetches the provider JSON Web Key Set and removes unusable keys before returning it.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``jwks(Provider,JWKSet,Options)``
+| **Mode and number of proofs:**
+|    ``jwks(+compound,-term,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable or a partial list:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The JWKS endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The JWKS endpoint response body is not JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The JWKS includes private or symmetric key material:
+|        ``domain_error(open_id_jwks,non_public_key)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    The JWKS endpoint did not return a valid JWK Set:
+|        ``domain_error(jwt_jwks,JWKSet)``
+
+
+------------
+
+.. index:: jwks_request/3
+.. _open_id_client/1::jwks_request/3:
+
+``jwks_request/3``
+^^^^^^^^^^^^^^^^^^
+
+Resolves the JWKS endpoint and HTTP options used by a JWKS request.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``jwks_request(Provider,Request,Options)``
+| **Mode and number of proofs:**
+|    ``jwks_request(+compound,-compound,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The provider metadata is missing the JWKS endpoint:
+|        ``domain_error(open_id_provider,missing(jwks_uri))``
+|    The JWKS endpoint URL is a variable:
+|        ``instantiation_error``
+|    The JWKS endpoint URL is invalid, disallowed, or contains a fragment:
+|        ``domain_error(open_id_provider_metadata_url,URL)``
+|    ``Options`` contains an unrecognized client option:
+|        ``domain_error(open_id_client_option,Option)``
+
+
+------------
+
+.. index:: exchange_code/5
+.. _open_id_client/1::exchange_code/5:
+
+``exchange_code/5``
+^^^^^^^^^^^^^^^^^^^
+
+Exchanges an authorization code for token response data.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``exchange_code(Provider,Code,Session,Tokens,Options)``
+| **Mode and number of proofs:**
+|    ``exchange_code(+compound,+atom,+compound,-compound,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable or a partial list:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    ``Session`` is missing required authorization-code exchange data:
+|        ``domain_error(open_id_session,missing(Session,Name))``
+|    The token endpoint provider does not match the session issuer:
+|        ``domain_error(open_id_session,issuer_mismatch(Expected,Actual))``
+|    The token endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The token endpoint response body is not JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The token endpoint JSON response is missing a required member:
+|        ``domain_error(open_id_token_response,missing(Name))``
+|    The token endpoint JSON response repeats a member name:
+|        ``domain_error(open_id_token_response,duplicate(Name))``
+|    A token or token type is not a non-empty string:
+|        ``domain_error(open_id_token_response,invalid(Name))``
+
+
+------------
+
+.. index:: refresh_token/4
+.. _open_id_client/1::refresh_token/4:
+
+``refresh_token/4``
+^^^^^^^^^^^^^^^^^^^
+
+Exchanges a refresh token for token response data.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``refresh_token(Provider,RefreshToken,Tokens,Options)``
+| **Mode and number of proofs:**
+|    ``refresh_token(+compound,+atom,-compound,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable or a partial list:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The ``client_id`` option is missing:
+|        ``domain_error(open_id_refresh_token,missing(client_id))``
+|    The token endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The token endpoint response body is not JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The token endpoint JSON response is missing a required member:
+|        ``domain_error(open_id_token_response,missing(Name))``
+|    The token endpoint JSON response repeats a member name:
+|        ``domain_error(open_id_token_response,duplicate(Name))``
+|    A token or token type is not a non-empty string:
+|        ``domain_error(open_id_token_response,invalid(Name))``
+
+
+------------
+
+.. index:: userinfo/4
+.. _open_id_client/1::userinfo/4:
+
+``userinfo/4``
+^^^^^^^^^^^^^^
+
+Fetches UserInfo claims using the given access token and checks the subject against ``expected_subject/1`` when supplied.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``userinfo(Provider,AccessToken,Claims,Options)``
+| **Mode and number of proofs:**
+|    ``userinfo(+compound,+atom,-term,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a variable or a partial list:
+|        ``instantiation_error``
+|    ``Options`` is neither a variable nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The provider metadata is missing a UserInfo endpoint:
+|        ``domain_error(open_id_provider,missing(userinfo_endpoint))``
+|    The UserInfo endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The UserInfo endpoint response body is not JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The UserInfo response is missing its subject:
+|        ``domain_error(open_id_userinfo,missing(sub))``
+|    The UserInfo response repeats a claim name:
+|        ``domain_error(open_id_userinfo,duplicate(Name))``
+|    The UserInfo response subject is invalid or does not match the expected value:
+|        ``domain_error(open_id_claim(sub),Value)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+.. index:: fetch_jwks/2
+.. _open_id_client/1::fetch_jwks/2:
+
+``fetch_jwks/2``
+^^^^^^^^^^^^^^^^
+
+Fetches and validates the key set for a prepared JWKS request.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``fetch_jwks(Request,JWKSet)``
+| **Mode and number of proofs:**
+|    ``fetch_jwks(+compound,-term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The JWKS endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The JWKS endpoint response body is not valid JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The JWK Set includes private or symmetric key material:
+|        ``domain_error(open_id_jwks,non_public_key)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    The JWKS endpoint did not return a valid JWK Set:
+|        ``domain_error(jwt_jwks,JWKSet)``
+
+
+------------
+
+.. index:: fetch_jwks/3
+.. _open_id_client/1::fetch_jwks/3:
+
+``fetch_jwks/3``
+^^^^^^^^^^^^^^^^
+
+Fetches and validates a JWK Set. Use ``check`` to filter the set or ``prepare(PublicKeys)`` to also prepare its public verification keys for caching.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``fetch_jwks(Request,JWKSet,Mode)``
+| **Mode and number of proofs:**
+|    ``fetch_jwks(+compound,-term,+nonvar)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The JWKS endpoint returned a non-success status:
+|        ``domain_error(open_id_http_status,Code)``
+|    The JWKS endpoint response body is not valid JSON:
+|        ``domain_error(open_id_json_response,Body)``
+|    The JWK Set includes private or symmetric key material:
+|        ``domain_error(open_id_jwks,non_public_key)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    The JWKS endpoint did not return a valid JWK Set:
+|        ``domain_error(jwt_jwks,JWKSet)``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

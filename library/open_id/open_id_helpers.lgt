@@ -19,28 +19,78 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- category(open_id_helpers,
-	extends(options)).
+:- category(open_id_helpers(_Representation_),
+	extends([options, http_origin_site_helpers, jwt_json(_Representation_)])).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
-		comment is 'Internal shared helpers for the open_id library.'
+		date is 2026-12-21,
+		comment is 'Internal shared helpers for the open_id library.',
+		parameters is [
+			'Representation' - 'JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.'
+		]
 	]).
 
-	:- protected(json_member/3).
-	:- mode(json_member(+atom, +term, -term), zero_or_more).
-	:- info(json_member/3, [
-		comment is 'Enumerates JSON object member values for a given key.',
-		argnames is ['Key', 'Object', 'Value']
+	:- protected(public_json/2).
+	:- mode(public_json(+term, -term), one).
+	:- info(public_json/2, [
+		comment is 'Converts a parsed response to the caller JSON representation.',
+		argnames is ['Parsed', 'JSON']
 	]).
 
-	:- protected(json_member_default/4).
-	:- mode(json_member_default(+atom, +term, +term, -term), one).
-	:- info(json_member_default/4, [
-		comment is 'Returns a JSON object member value or a default when the key is absent.',
-		argnames is ['Key', 'Object', 'Default', 'Value']
+	:- protected(json_error/1).
+	:- mode(json_error(+term), error).
+	:- info(json_error/1, [
+		comment is 'Rethrows errors after converting JSON culprits to the caller representation. Other errors are rethrown unchanged.',
+		argnames is ['Error'],
+		exceptions is [
+			'A JWT header, JWK Set, key, JSON object, or claim has an invalid value' - domain_error('Domain', 'Value'),
+			'No compatible key exists for the JWT header' - existence_error(jwt_jwk, 'Header'),
+			'A time claim value is not a number' - type_error(time_number, 'Name'-'Time')
+		]
+	]).
+
+	:- protected(check_representation/0).
+	:- mode(check_representation, one_or_error).
+	:- info(check_representation/0, [
+		comment is 'Checks the JSON text representation parameter.',
+		exceptions is [
+			'``Representation`` is a variable' - instantiation_error,
+			'``Representation`` is neither a variable nor ``atom``, ``chars``, or ``codes``' - domain_error(open_id_text_representation, 'Representation')
+		]
+	]).
+
+	:- protected(check_unique_members/3).
+	:- mode(check_unique_members(+atom, +term, +atom), one_or_error).
+	:- info(check_unique_members/3, [
+		comment is 'Rejects repeated top-level names in a JSON object.',
+		argnames is ['Representation', 'Object', 'Domain'],
+		exceptions is [
+			'A member name occurs more than once' - domain_error('Domain', duplicate('Name'))
+		]
+	]).
+
+	:- protected(nonempty_string/1).
+	:- mode(nonempty_string(+term), zero_or_one).
+	:- info(nonempty_string/1, [
+		comment is 'Checks that a parsed JSON value is a non-empty string.',
+		argnames is ['Value']
+	]).
+
+	:- protected(parsed_text/2).
+	:- mode(parsed_text(+atom, -term), one).
+	:- mode(parsed_text(-atom, +term), zero_or_one).
+	:- info(parsed_text/2, [
+		comment is 'Converts between a protocol atom and a JSON string during validation.',
+		argnames is ['Atom', 'Text']
+	]).
+
+	:- protected(parsed_member/3).
+	:- mode(parsed_member(+atom, +term, -term), zero_or_one).
+	:- info(parsed_member/3, [
+		comment is 'Looks up an atom name in a JSON object during validation.',
+		argnames is ['Name', 'Object', 'Value']
 	]).
 
 	:- protected(provider_property/3).
@@ -130,6 +180,17 @@
 		]
 	]).
 
+	:- protected(ensure_provider_endpoint/2).
+	:- mode(ensure_provider_endpoint(+atom, +list(compound)), one_or_error).
+	:- info(ensure_provider_endpoint/2, [
+		comment is 'Checks that a provider endpoint URL has no fragment and uses HTTPS or explicitly allowed loopback HTTP.',
+		argnames is ['URL', 'Options'],
+		exceptions is [
+			'``URL`` is a variable' - instantiation_error,
+			'``URL`` is invalid, uses a disallowed scheme or host, or contains a fragment' - domain_error(open_id_provider_metadata_url, 'URL')
+		]
+	]).
+
 	:- protected(atom_bytes/2).
 	:- mode(atom_bytes(+atom, -list(byte)), one).
 	:- mode(atom_bytes(-atom, +list(byte)), one).
@@ -159,20 +220,6 @@
 		]
 	]).
 
-	:- protected(json_object_pairs/2).
-	:- mode(json_object_pairs(+term, -list(compound)), zero_or_one).
-	:- info(json_object_pairs/2, [
-		comment is 'Extracts the key-value pairs from a JSON object term.',
-		argnames is ['Object', 'Pairs']
-	]).
-
-	:- protected(pair_key_value/3).
-	:- mode(pair_key_value(+compound, -term, -term), one).
-	:- info(pair_key_value/3, [
-		comment is 'Extracts the key and value from a JSON pair compound term.',
-		argnames is ['Pair', 'Key', 'Value']
-	]).
-
 	:- protected(append_query/3).
 	:- mode(append_query(+atom, +atom, -atom), one).
 	:- info(append_query/3, [
@@ -181,12 +228,77 @@
 	]).
 
 	:- uses(list, [
-		member/2, memberchk/2
+		member/2, memberchk/2, occurrences/2, valid/1
 	]).
 
 	:- uses(user, [
 		atomic_list_concat/3
 	]).
+
+	:- uses(type, [
+		valid/2
+	]).
+
+	public_json(Parsed, JSON) :-
+		(	Parsed == json([]) ->
+			JSON = {}
+		;	Parsed = json(Pairs) ->
+			public_members(Pairs, Members),
+			JSON = {Members}
+		;	Parsed = [Head| Tail] ->
+			public_json(Head, Value),
+			public_json(Tail, Values),
+			JSON = [Value| Values]
+		;	^^convert_json(codes, _Representation_, Parsed, JSON)
+		).
+
+	public_members([Key-Value| Pairs], Members) :-
+		^^convert_json(codes, _Representation_, Key, Name),
+		public_json(Value, Converted),
+		(	Pairs == [] ->
+			Members = Name-Converted
+		;	Members = (Name-Converted, Rest),
+			public_members(Pairs, Rest)
+		).
+
+	json_error(error(domain_error(Domain, Parsed), Context)) :-
+		(	Domain == jwt_header; Domain == jwt_json_object; Domain == jwt_jwk_public_key;
+			Domain == jwt_jwks;
+			Domain = open_id_claim(_); Domain = jwt_claim(_)
+		),
+		^^convert_json(codes, _Representation_, Parsed, Value),
+		throw(error(domain_error(Domain, Value), Context)).
+	json_error(error(existence_error(jwt_jwk, Parsed), Context)) :-
+		^^convert_json(codes, _Representation_, Parsed, Value),
+		throw(error(existence_error(jwt_jwk, Value), Context)).
+	json_error(error(type_error(time_number, Name-Parsed), Context)) :-
+		^^convert_json(codes, _Representation_, Parsed, Value),
+		throw(error(type_error(time_number, Name-Value), Context)).
+	json_error(Error) :-
+		throw(Error).
+
+	check_unique_members(Representation, Object, Domain) :-
+		(	^^json_object_pairs(Object, Pairs),
+			valid(Pairs),
+			findall(Name, (member(Pair, Pairs), ^^pair_key_value(Pair, Name, _)), Names),
+			occurrences(Names, Counts),
+			member(Key-Count, Counts), Count > 1 ->
+			^^convert_json(Representation, atom, Key, Duplicate),
+			domain_error(Domain, duplicate(Duplicate))
+		;	true
+		).
+
+	check_representation :-
+		(	var(_Representation_) ->
+			instantiation_error
+		;	_Representation_ == atom ->
+			true
+		;	_Representation_ == codes ->
+			true
+		;	_Representation_ == chars ->
+			true
+		;	domain_error(open_id_text_representation, _Representation_)
+		).
 
 	valid_option(allow_insecure_http(Boolean)) :-
 		once((Boolean == true; Boolean == false)).
@@ -202,12 +314,18 @@
 		atom(Audience).
 	valid_option(expected_nonce(Nonce)) :-
 		atom(Nonce).
+	valid_option(expected_subject(Subject)) :-
+		^^json_string(Subject),
+		\+ ^^json_text('', Subject).
+	valid_option(trusted_audiences(Audiences)) :-
+		valid(list(atom), Audiences).
 	valid_option(client_id(ClientId)) :-
 		atom(ClientId).
 	valid_option(required_claims(RequiredClaims)) :-
-		atom_list(RequiredClaims).
+		valid(list(atom), RequiredClaims).
 	valid_option(allow_algorithms(Algorithms)) :-
-		atom_list(Algorithms).
+		valid(Algorithms),
+		valid_id_token_algorithms(Algorithms).
 	valid_option(code_verifier(Verifier)) :-
 		atom(Verifier).
 	valid_option(jwks_cache_ttl(TTL)) :-
@@ -216,21 +334,21 @@
 	valid_option(openssl_executable(Executable)) :-
 		atom(Executable).
 	valid_option(openssl_arguments(Arguments)) :-
-		list::valid(Arguments).
+		valid(Arguments).
 	valid_option(refresh_on_unknown_kid(Boolean)) :-
 		once((Boolean == true; Boolean == false)).
 	valid_option(server_name(ServerName)) :-
 		atom(ServerName).
 	valid_option(connection_options(ConnectionOptions)) :-
-		list::valid(ConnectionOptions).
+		valid(ConnectionOptions).
 	valid_option(headers(Headers)) :-
-		list::valid(Headers).
+		valid(Headers).
 	valid_option(query(Query)) :-
-		list::valid(Query).
+		valid(Query).
 	valid_option(scope(Scope)) :-
 		(	atom(Scope) ->
 			true
-		;	atom_list(Scope)
+		;	valid(list(atom), Scope)
 		).
 	valid_option(version(http(Major, Minor))) :-
 		integer(Major),
@@ -238,15 +356,15 @@
 		integer(Minor),
 		Minor >= 0.
 	valid_option(properties(Properties)) :-
-		list::valid(Properties).
+		valid(Properties).
 	valid_option(state(State)) :-
 		atom(State).
 	valid_option(nonce(Nonce)) :-
 		atom(Nonce).
 	valid_option(provider(Properties)) :-
-		list::valid(Properties).
+		valid(Properties).
 	valid_option(session(Properties)) :-
-		list::valid(Properties).
+		valid(Properties).
 	valid_option(allow_fragment_response(Boolean)) :-
 		once((Boolean == true; Boolean == false)).
 
@@ -256,23 +374,33 @@
 	default_option(jwks_cache_ttl(3600)).
 	default_option(refresh_on_unknown_kid(true)).
 	default_option(required_claims([])).
+	default_option(trusted_audiences([])).
 	default_option(allow_algorithms(['RS256', 'ES256'])).
 
-	json_member(Key, Object, Value) :-
-		json_object_pairs(Object, Pairs),
-		json_pair_member(Pairs, Key, Value).
+	:- protected(id_token_algorithm/1).
+	:- mode(id_token_algorithm(+atom), zero_or_one).
+	:- info(id_token_algorithm/1, [
+		comment is 'Checks whether an algorithm is supported for OpenID ID-token verification.',
+		argnames is ['Algorithm']
+	]).
 
-	json_member_default(Key, Object, Default, Value) :-
-		(	json_member(Key, Object, Value0) ->
-			Value = Value0
-		;	Value = Default
-		).
+	id_token_algorithm('RS256').
+	id_token_algorithm('ES256').
 
-	json_pair_member([Pair| _], Key, Value) :-
-		pair_key_value(Pair, Key, Value),
-		!.
-	json_pair_member([_| Pairs], Key, Value) :-
-		json_pair_member(Pairs, Key, Value).
+	valid_id_token_algorithms([]).
+	valid_id_token_algorithms([Algorithm| Algorithms]) :-
+		atom(Algorithm),
+		id_token_algorithm(Algorithm),
+		valid_id_token_algorithms(Algorithms).
+
+	nonempty_string(codes([_| _])).
+
+	parsed_text(Atom, codes(Codes)) :-
+		atom_codes(Atom, Codes).
+
+	parsed_member(Name, json(Pairs), Value) :-
+		atom_codes(Name, Codes),
+		memberchk(codes(Codes)-Value, Pairs).
 
 	provider_property(provider(Properties), Name, Value) :-
 		Term =.. [Name, Value],
@@ -288,12 +416,12 @@
 		nonvar(NameOptions),
 		NameOptions =.. [_Name, Options],
 		!,
-		(	list::valid(Options) ->
+		(	valid(Options) ->
 			true
 		;	domain_error(open_id_options, Options)
 		).
 	normalize_options_term(Options, Options) :-
-		list::valid(Options),
+		valid(Options),
 		!.
 	normalize_options_term(Options, _) :-
 		(	var(Options) ->
@@ -309,7 +437,7 @@
 		atom(Atom),
 		!.
 	space_atom(List, Atom) :-
-		list::valid(List),
+		valid(List),
 		!,
 		atomic_list_concat(List, ' ', Atom).
 	space_atom(Term, _) :-
@@ -323,16 +451,17 @@
 		url_scheme(URL, https).
 
 	localhost_http_url(URL) :-
-		url(atom)::parse(URL, Components),
-		member(scheme(http), Components),
-		member(authority(Authority), Components),
-		(	Authority == 'localhost'
-		;	sub_atom(Authority, 0, _, _, 'localhost:')
-		;	Authority == '127.0.0.1'
-		;	sub_atom(Authority, 0, _, _, '127.0.0.1:')
-		;	Authority == '[::1]'
-		;	sub_atom(Authority, 0, _, _, '[::1]:')
-		).
+		url_endpoint(URL, http, Host),
+		loopback_host(Host).
+
+	url_endpoint(URL, Scheme, Host) :-
+		url(atom)::parse(URL, [scheme(Scheme), authority(Authority)| _]),
+		atomic_list_concat([Scheme, Authority], '://', Origin),
+		^^origin_endpoint(Origin, http_endpoint(Scheme, Host, _)).
+
+	loopback_host(localhost).
+	loopback_host('127.0.0.1').
+	loopback_host('::1').
 
 	ensure_absolute_url(Domain, URL) :-
 		(	var(URL) ->
@@ -344,13 +473,24 @@
 		).
 
 	ensure_secure_url(Domain, URL, Options) :-
-		ensure_absolute_url(Domain, URL),
-		(	https_url(URL) ->
-			true
-		;	^^option(allow_insecure_http(true), Options),
-			localhost_http_url(URL) ->
+		(	var(URL) ->
+			instantiation_error
+		;	atom(URL),
+			url_endpoint(URL, Scheme, Host),
+			(	Scheme == https
+			;	Scheme == http,
+				loopback_host(Host),
+				^^option(allow_insecure_http(true), Options)
+			) ->
 			true
 		;	domain_error(Domain, URL)
+		).
+
+	ensure_provider_endpoint(URL, Options) :-
+		ensure_secure_url(open_id_provider_metadata_url, URL, Options),
+		(	\+ sub_atom(URL, _, _, _, '#') ->
+			true
+		;	domain_error(open_id_provider_metadata_url, URL)
 		).
 
 	atom_bytes(Atom, Bytes) :-
@@ -368,25 +508,6 @@
 		base64url_no_padding::generate(codes(Codes), Bytes),
 		atom_codes(Atom, Codes).
 
-	json_object_pairs({}, []) :-
-		!.
-	json_object_pairs({Pairs}, PairsList) :-
-		!,
-		curly_pairs_to_list(Pairs, PairsList).
-	json_object_pairs(json(Pairs), Pairs) :-
-		!.
-
-	curly_pairs_to_list((Pair, Rest), [Pair| Pairs]) :-
-		!,
-		curly_pairs_to_list(Rest, Pairs).
-	curly_pairs_to_list(Pair, [Pair]).
-
-	pair_key_value(Key-Value, Key, Value) :-
-		!.
-	pair_key_value(Key=Value, Key, Value) :-
-		!.
-	pair_key_value(':'(Key, Value), Key, Value).
-
 	append_query(Endpoint, Query, URL) :-
 		(	sub_atom(Endpoint, _, _, _, '?') ->
 			atom_concat(Endpoint, '&', Prefix)
@@ -394,15 +515,23 @@
 		),
 		atom_concat(Prefix, Query, URL).
 
-	atom_list([]).
-	atom_list([Atom| Atoms]) :-
-		atom(Atom),
-		atom_list(Atoms).
-
 	valid_client_authentication(none).
 	valid_client_authentication(client_secret_basic(Secret)) :-
 		atom(Secret).
 	valid_client_authentication(client_secret_post(Secret)) :-
 		atom(Secret).
+
+:- end_category.
+
+
+:- category(open_id_helpers,
+	extends(open_id_helpers(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default open_id_helpers category using atoms for JSON text.'
+	]).
 
 :- end_category.

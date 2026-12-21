@@ -1,0 +1,564 @@
+.. index:: single: open_id_helpers(Representation)
+.. _open_id_helpers/1:
+
+.. rst-class:: right
+
+**category**
+
+``open_id_helpers(Representation)``
+===================================
+
+* ``Representation`` - JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.
+
+
+Internal shared helpers for the open_id library.
+
+| **Availability:** 
+|    ``logtalk_load(open_id(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Extends:**
+|    ``public`` :ref:`options <options/0>`
+|    ``public`` :ref:`http_origin_site_helpers <http_origin_site_helpers/0>`
+|    ``public`` :ref:`jwt_json(Representation) <jwt_json/1>`
+| **Uses:**
+|    :ref:`base64url_no_padding <base64url_no_padding/0>`
+|    :ref:`http_core <http_core/0>`
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+|    :ref:`url(Representation) <url/1>`
+|    :ref:`user <user/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: public_json/2
+.. _open_id_helpers/1::public_json/2:
+
+``public_json/2``
+^^^^^^^^^^^^^^^^^
+
+Converts a parsed response to the caller JSON representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``public_json(Parsed,JSON)``
+| **Mode and number of proofs:**
+|    ``public_json(+term,-term)`` - ``one``
+
+
+------------
+
+.. index:: json_error/1
+.. _open_id_helpers/1::json_error/1:
+
+``json_error/1``
+^^^^^^^^^^^^^^^^
+
+Rethrows errors after converting JSON culprits to the caller representation. Other errors are rethrown unchanged.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_error(Error)``
+| **Mode and number of proofs:**
+|    ``json_error(+term)`` - ``error``
+
+| **Exceptions:**
+|    A JWT header, JWK Set, key, JSON object, or claim has an invalid value:
+|        ``domain_error(Domain,Value)``
+|    No compatible key exists for the JWT header:
+|        ``existence_error(jwt_jwk,Header)``
+|    A time claim value is not a number:
+|        ``type_error(time_number,Name-Time)``
+
+
+------------
+
+.. index:: check_representation/0
+.. _open_id_helpers/1::check_representation/0:
+
+``check_representation/0``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks the JSON text representation parameter.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Mode and number of proofs:**
+|    ``check_representation`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Representation`` is a variable:
+|        ``instantiation_error``
+|    ``Representation`` is neither a variable nor ``atom``, ``chars``, or ``codes``:
+|        ``domain_error(open_id_text_representation,Representation)``
+
+
+------------
+
+.. index:: check_unique_members/3
+.. _open_id_helpers/1::check_unique_members/3:
+
+``check_unique_members/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Rejects repeated top-level names in a JSON object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``check_unique_members(Representation,Object,Domain)``
+| **Mode and number of proofs:**
+|    ``check_unique_members(+atom,+term,+atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    A member name occurs more than once:
+|        ``domain_error(Domain,duplicate(Name))``
+
+
+------------
+
+.. index:: nonempty_string/1
+.. _open_id_helpers/1::nonempty_string/1:
+
+``nonempty_string/1``
+^^^^^^^^^^^^^^^^^^^^^
+
+Checks that a parsed JSON value is a non-empty string.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``nonempty_string(Value)``
+| **Mode and number of proofs:**
+|    ``nonempty_string(+term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: parsed_text/2
+.. _open_id_helpers/1::parsed_text/2:
+
+``parsed_text/2``
+^^^^^^^^^^^^^^^^^
+
+Converts between a protocol atom and a JSON string during validation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parsed_text(Atom,Text)``
+| **Mode and number of proofs:**
+|    ``parsed_text(+atom,-term)`` - ``one``
+|    ``parsed_text(-atom,+term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: parsed_member/3
+.. _open_id_helpers/1::parsed_member/3:
+
+``parsed_member/3``
+^^^^^^^^^^^^^^^^^^^
+
+Looks up an atom name in a JSON object during validation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parsed_member(Name,Object,Value)``
+| **Mode and number of proofs:**
+|    ``parsed_member(+atom,+term,-term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: provider_property/3
+.. _open_id_helpers/1::provider_property/3:
+
+``provider_property/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Looks up a property in a provider metadata compound term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``provider_property(Provider,Name,Value)``
+| **Mode and number of proofs:**
+|    ``provider_property(+compound,+atom,-term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: provider_property_default/4
+.. _open_id_helpers/1::provider_property_default/4:
+
+``provider_property_default/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns a provider metadata property or a default when the property is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``provider_property_default(Provider,Name,Default,Value)``
+| **Mode and number of proofs:**
+|    ``provider_property_default(+compound,+atom,+term,-term)`` - ``one``
+
+
+------------
+
+.. index:: normalize_options_term/2
+.. _open_id_helpers/1::normalize_options_term/2:
+
+``normalize_options_term/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Normalizes either a direct options list or a named options wrapper term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``normalize_options_term(NameOptions,Options)``
+| **Mode and number of proofs:**
+|    ``normalize_options_term(+term,-list(compound))`` - ``one``
+
+
+------------
+
+.. index:: query_atom/2
+.. _open_id_helpers/1::query_atom/2:
+
+``query_atom/2``
+^^^^^^^^^^^^^^^^
+
+Encodes query parameters as a URL query atom.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``query_atom(Pairs,Query)``
+| **Mode and number of proofs:**
+|    ``query_atom(+list(pair),-atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The HTTP body sink is a variable:
+|        ``instantiation_error``
+|    The HTTP body sink is not a valid sink term:
+|        ``domain_error(http_sink,Sink)``
+|    ``Pairs`` cannot be represented as an HTTP form body:
+|        ``domain_error(http_body,Body)``
+
+
+------------
+
+.. index:: space_atom/2
+.. _open_id_helpers/1::space_atom/2:
+
+``space_atom/2``
+^^^^^^^^^^^^^^^^
+
+Converts an atom or list of atoms into a space-separated atom.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``space_atom(Value,Atom)``
+| **Mode and number of proofs:**
+|    ``space_atom(+term,-atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Value`` is neither an atom nor a list of atoms:
+|        ``domain_error(open_id_space_separated_atom,Value)``
+
+
+------------
+
+.. index:: url_scheme/2
+.. _open_id_helpers/1::url_scheme/2:
+
+``url_scheme/2``
+^^^^^^^^^^^^^^^^
+
+Extracts the scheme from an absolute URL atom.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``url_scheme(URL,Scheme)``
+| **Mode and number of proofs:**
+|    ``url_scheme(+atom,-atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: https_url/1
+.. _open_id_helpers/1::https_url/1:
+
+``https_url/1``
+^^^^^^^^^^^^^^^
+
+Succeeds when the URL uses the https scheme.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``https_url(URL)``
+| **Mode and number of proofs:**
+|    ``https_url(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: localhost_http_url/1
+.. _open_id_helpers/1::localhost_http_url/1:
+
+``localhost_http_url/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Succeeds when the URL uses http for a localhost or loopback host.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``localhost_http_url(URL)``
+| **Mode and number of proofs:**
+|    ``localhost_http_url(+atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: ensure_absolute_url/2
+.. _open_id_helpers/1::ensure_absolute_url/2:
+
+``ensure_absolute_url/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Validates that a value is an absolute URL for the given domain label.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``ensure_absolute_url(Domain,URL)``
+| **Mode and number of proofs:**
+|    ``ensure_absolute_url(+atom,+atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``URL`` is a variable:
+|        ``instantiation_error``
+|    ``URL`` is not an absolute URL atom:
+|        ``domain_error(Domain,URL)``
+
+
+------------
+
+.. index:: ensure_secure_url/3
+.. _open_id_helpers/1::ensure_secure_url/3:
+
+``ensure_secure_url/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Validates that a URL uses https or an allowed localhost exception.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``ensure_secure_url(Domain,URL,Options)``
+| **Mode and number of proofs:**
+|    ``ensure_secure_url(+atom,+atom,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``URL`` is a variable:
+|        ``instantiation_error``
+|    ``URL`` is not an absolute URL atom:
+|        ``domain_error(Domain,URL)``
+|    ``URL`` is not secure and is not an allowed localhost HTTP URL:
+|        ``domain_error(Domain,URL)``
+
+
+------------
+
+.. index:: ensure_provider_endpoint/2
+.. _open_id_helpers/1::ensure_provider_endpoint/2:
+
+``ensure_provider_endpoint/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks that a provider endpoint URL has no fragment and uses HTTPS or explicitly allowed loopback HTTP.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``ensure_provider_endpoint(URL,Options)``
+| **Mode and number of proofs:**
+|    ``ensure_provider_endpoint(+atom,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``URL`` is a variable:
+|        ``instantiation_error``
+|    ``URL`` is invalid, uses a disallowed scheme or host, or contains a fragment:
+|        ``domain_error(open_id_provider_metadata_url,URL)``
+
+
+------------
+
+.. index:: atom_bytes/2
+.. _open_id_helpers/1::atom_bytes/2:
+
+``atom_bytes/2``
+^^^^^^^^^^^^^^^^
+
+Converts between an atom and its byte list representation.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``atom_bytes(Atom,Bytes)``
+| **Mode and number of proofs:**
+|    ``atom_bytes(+atom,-list(byte))`` - ``one``
+|    ``atom_bytes(-atom,+list(byte))`` - ``one``
+
+
+------------
+
+.. index:: bytes_atom/2
+.. _open_id_helpers/1::bytes_atom/2:
+
+``bytes_atom/2``
+^^^^^^^^^^^^^^^^
+
+Converts a byte list into an atom.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``bytes_atom(Bytes,Atom)``
+| **Mode and number of proofs:**
+|    ``bytes_atom(+list(byte),-atom)`` - ``one``
+
+
+------------
+
+.. index:: base64url_atom_bytes/2
+.. _open_id_helpers/1::base64url_atom_bytes/2:
+
+``base64url_atom_bytes/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Converts between unpadded Base64URL atoms and byte lists.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``base64url_atom_bytes(Atom,Bytes)``
+| **Mode and number of proofs:**
+|    ``base64url_atom_bytes(+atom,-list(byte))`` - ``one_or_error``
+|    ``base64url_atom_bytes(-atom,+list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Atom`` is a variable or the sink is a variable:
+|        ``instantiation_error``
+|    ``Atom`` is neither a variable nor a valid Base64URL source term:
+|        ``domain_error(base64url_source,codes(Codes))``
+|    ``Bytes`` cannot be encoded in the requested Base64URL sink representation:
+|        ``domain_error(base64url_sink,codes(Codes))``
+|    ``Atom`` contains Base64URL data with characters outside the Base64URL alphabet:
+|        ``representation_error(base64)``
+
+
+------------
+
+.. index:: append_query/3
+.. _open_id_helpers/1::append_query/3:
+
+``append_query/3``
+^^^^^^^^^^^^^^^^^^
+
+Appends a query atom to an endpoint URL, preserving any existing query.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``append_query(Endpoint,Query,URL)``
+| **Mode and number of proofs:**
+|    ``append_query(+atom,+atom,-atom)`` - ``one``
+
+
+------------
+
+.. index:: id_token_algorithm/1
+.. _open_id_helpers/1::id_token_algorithm/1:
+
+``id_token_algorithm/1``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks whether an algorithm is supported for OpenID ID-token verification.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``id_token_algorithm(Algorithm)``
+| **Mode and number of proofs:**
+|    ``id_token_algorithm(+atom)`` - ``zero_or_one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

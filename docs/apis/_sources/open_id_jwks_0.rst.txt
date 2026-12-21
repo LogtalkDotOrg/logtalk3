@@ -8,29 +8,27 @@
 ``open_id_jwks``
 ================
 
-JSON Web Key Set parsing and key selection helpers.
+Default open_id_jwks object using atoms for JSON text.
 
 | **Availability:** 
 |    ``logtalk_load(open_id(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-08
+| **Version:** 1:1:0
+| **Date:** 2026-12-21
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
-| **Imports:**
-|    ``public`` :ref:`open_id_helpers <open_id_helpers/0>`
-| **Uses:**
-|    :ref:`list <list/0>`
+| **Extends:**
+|    ``public`` :ref:`open_id_jwks(atom) <open_id_jwks/1>`
 
 | **Remarks:**
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`open_id_jwks/1::header_algorithm/2`  :ref:`open_id_jwks/1::header_key_id/2`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`open_id_jwks/1::select_key/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
 
 .. contents::
    :local:
@@ -39,74 +37,7 @@ JSON Web Key Set parsing and key selection helpers.
 Public predicates
 -----------------
 
-.. index:: select_key/3
-.. _open_id_jwks/0::select_key/3:
-
-``select_key/3``
-^^^^^^^^^^^^^^^^
-
-Selects a matching verification key from a JWK Set for a JWT header.
-
-| **Compilation flags:**
-|    ``static``
-
-| **Template:**
-|    ``select_key(JWKSet,Header,Key)``
-| **Mode and number of proofs:**
-|    ``select_key(+term,+term,-term)`` - ``one_or_error``
-
-| **Exceptions:**
-|    ``JWKSet`` is not a JSON Web Key Set with a ``keys`` list:
-|        ``domain_error(open_id_jwks,JWKSet)``
-|    ``Header`` does not contain a valid ``alg`` member:
-|        ``domain_error(open_id_jwt_header,Header)``
-|    No compatible key exists for ``Header``:
-|        ``existence_error(open_id_jwk,Header)``
-
-
-------------
-
-.. index:: header_algorithm/2
-.. _open_id_jwks/0::header_algorithm/2:
-
-``header_algorithm/2``
-^^^^^^^^^^^^^^^^^^^^^^
-
-Extracts and validates the JWT header algorithm.
-
-| **Compilation flags:**
-|    ``static``
-
-| **Template:**
-|    ``header_algorithm(Header,Algorithm)``
-| **Mode and number of proofs:**
-|    ``header_algorithm(+term,-atom)`` - ``one_or_error``
-
-| **Exceptions:**
-|    ``Header`` does not contain a valid ``alg`` member:
-|        ``domain_error(open_id_jwt_header,Header)``
-
-
-------------
-
-.. index:: header_key_id/2
-.. _open_id_jwks/0::header_key_id/2:
-
-``header_key_id/2``
-^^^^^^^^^^^^^^^^^^^
-
-Extracts the optional key identifier from a JWT header.
-
-| **Compilation flags:**
-|    ``static``
-
-| **Template:**
-|    ``header_key_id(Header,KeyId)``
-| **Mode and number of proofs:**
-|    ``header_key_id(+term,-atom)`` - ``zero_or_one``
-
-
-------------
+(no local declarations; see entity ancestors if any)
 
 Protected predicates
 --------------------

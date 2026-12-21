@@ -416,6 +416,14 @@ metadata, and validate key material as they try each candidate.
 sorting the names. It rejects unsupported `crit` headers without looking
 up each listed extension. Both changes avoid quadratic scans.
 
+* IMPROVED: The `open_id` library decodes each ID token once, including
+during key rotation. Its bounded JWKS cache shares concurrent fetches for
+matching requests and limits refreshes triggered by unknown keys.
+
+* IMPROVED: The `open_id` library prepares public keys once per JWKS cache
+entry and verifies tokens against caller-supplied key sets in their original
+text representation. Uncached JWKS retrieval skips PEM generation.
+
 * UPDATED: The `http_socket_transport` library's `http_transport_protocol`
 and the `http_client`, `http_client_core`, `http_session`, `http_digest`,
 `http_router`, `http_oauth`, `http_sse`, `http_websocket`, and
@@ -465,6 +473,22 @@ matches IDs exactly and honors `use` and `key_ops`.
 * FIXED: The `jwt` library rejects unbound or incorrectly represented member
 names in supplied headers and JWK Sets. Member lookup no longer binds
 variables in member names.
+
+* FIXED: The `open_id` library verifies HTTPS peers by default and tightens
+discovery, authorization callback, PKCE, and token validation. It accepts
+only `RS256` and `ES256` ID tokens, requires explicit trust for additional
+audiences, and rejects duplicate members in discovery metadata, token
+responses, and UserInfo responses.
+It checks that subjects and tokens, including optional ID and refresh
+tokens, are nonempty strings. It can match the UserInfo subject against
+the verified ID token.
+
+* FIXED: The `open_id` library reports malformed JSON and invalid UTF-8
+in successful HTTP responses as `domain_error(open_id_json_response, Body)`,
+preserving the original response body.
+
+* FIXED: OpenID verification preserves the key representation and prepared
+PEM keys returned by trusted callbacks using `jwks/2` or `public_keys/2`.
 
 * FIXED: The `http_core` library emits explicit `binary(Bytes)` body
 payloads byte for byte, regardless of the declared media type.

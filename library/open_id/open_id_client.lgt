@@ -4,17 +4,32 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(open_id_client,
-	imports(open_id_helpers)).
+:- object(open_id_client(_Representation_),
+	imports(open_id_helpers(_Representation_))).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-15,
-		comment is 'HTTP-facing OpenID Connect client predicates.'
+		date is 2026-12-21,
+		comment is 'HTTP-facing OpenID Connect client predicates.',
+		parameters is [
+			'Representation' - 'JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.'
+		]
 	]).
 
 	:- public(discover/3).
@@ -32,6 +47,9 @@
 			'The discovery endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
 			'The discovery endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
 			'The discovered issuer does not match ``Issuer``' - domain_error(open_id_issuer, 'DiscoveredIssuer'),
+			'A provider metadata member is repeated' - domain_error(open_id_provider, duplicate('Name')),
+			'A required provider metadata member is missing' - domain_error(open_id_provider, missing('Name')),
+			'A provider metadata member has an invalid value' - domain_error(open_id_provider, invalid('Name')),
 			'A provider metadata URL is not secure' - domain_error(open_id_provider_metadata_url, 'URL')
 		]
 	]).
@@ -39,7 +57,7 @@
 	:- public(jwks/3).
 	:- mode(jwks(+compound, -term, +list(compound)), one_or_error).
 	:- info(jwks/3, [
-		comment is 'Fetches the JSON Web Key Set for the given provider metadata.',
+		comment is 'Fetches the provider JSON Web Key Set and removes unusable keys before returning it.',
 		argnames is ['Provider', 'JWKSet', 'Options'],
 		exceptions is [
 			'``Options`` is a variable or a partial list' - instantiation_error,
@@ -47,7 +65,51 @@
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'The JWKS endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
-			'The JWKS endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body')
+			'The JWKS endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
+			'The JWKS includes private or symmetric key material' - domain_error(open_id_jwks, non_public_key),
+			'The JWK Set or one of its keys contains invalid or duplicate member names' - domain_error(jwt_json_object, 'Object'),
+			'The JWKS endpoint did not return a valid JWK Set' - domain_error(jwt_jwks, 'JWKSet')
+		]
+	]).
+
+	:- public(jwks_request/3).
+	:- mode(jwks_request(+compound, -compound, +list(compound)), one_or_error).
+	:- info(jwks_request/3, [
+		comment is 'Resolves the JWKS endpoint and HTTP options used by a JWKS request.',
+		argnames is ['Provider', 'Request', 'Options'],
+		exceptions is [
+			'The provider metadata is missing the JWKS endpoint' - domain_error(open_id_provider, missing(jwks_uri)),
+			'The JWKS endpoint URL is a variable' - instantiation_error,
+			'The JWKS endpoint URL is invalid, disallowed, or contains a fragment' - domain_error(open_id_provider_metadata_url, 'URL'),
+			'``Options`` contains an unrecognized client option' - domain_error(open_id_client_option, 'Option')
+		]
+	]).
+
+	:- protected(fetch_jwks/2).
+	:- mode(fetch_jwks(+compound, -term), one_or_error).
+	:- info(fetch_jwks/2, [
+		comment is 'Fetches and validates the key set for a prepared JWKS request.',
+		argnames is ['Request', 'JWKSet'],
+		exceptions is [
+			'The JWKS endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
+			'The JWKS endpoint response body is not valid JSON' - domain_error(open_id_json_response, 'Body'),
+			'The JWK Set includes private or symmetric key material' - domain_error(open_id_jwks, non_public_key),
+			'The JWK Set or one of its keys contains invalid or duplicate member names' - domain_error(jwt_json_object, 'Object'),
+			'The JWKS endpoint did not return a valid JWK Set' - domain_error(jwt_jwks, 'JWKSet')
+		]
+	]).
+
+	:- protected(fetch_jwks/3).
+	:- mode(fetch_jwks(+compound, -term, +nonvar), one_or_error).
+	:- info(fetch_jwks/3, [
+		comment is 'Fetches and validates a JWK Set. Use ``check`` to filter the set or ``prepare(PublicKeys)`` to also prepare its public verification keys for caching.',
+		argnames is ['Request', 'JWKSet', 'Mode'],
+		exceptions is [
+			'The JWKS endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
+			'The JWKS endpoint response body is not valid JSON' - domain_error(open_id_json_response, 'Body'),
+			'The JWK Set includes private or symmetric key material' - domain_error(open_id_jwks, non_public_key),
+			'The JWK Set or one of its keys contains invalid or duplicate member names' - domain_error(jwt_json_object, 'Object'),
+			'The JWKS endpoint did not return a valid JWK Set' - domain_error(jwt_jwks, 'JWKSet')
 		]
 	]).
 
@@ -62,9 +124,12 @@
 			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'``Session`` is missing required authorization-code exchange data' - domain_error(open_id_session, missing('Session', 'Name')),
+			'The token endpoint provider does not match the session issuer' - domain_error(open_id_session, issuer_mismatch('Expected', 'Actual')),
 			'The token endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
 			'The token endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
-			'The token endpoint JSON response is missing a required member' - domain_error(open_id_token_response, missing('Name'))
+			'The token endpoint JSON response is missing a required member' - domain_error(open_id_token_response, missing('Name')),
+			'The token endpoint JSON response repeats a member name' - domain_error(open_id_token_response, duplicate('Name')),
+			'A token or token type is not a non-empty string' - domain_error(open_id_token_response, invalid('Name'))
 		]
 	]).
 
@@ -81,14 +146,16 @@
 			'The ``client_id`` option is missing' - domain_error(open_id_refresh_token, missing(client_id)),
 			'The token endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
 			'The token endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
-			'The token endpoint JSON response is missing a required member' - domain_error(open_id_token_response, missing('Name'))
+			'The token endpoint JSON response is missing a required member' - domain_error(open_id_token_response, missing('Name')),
+			'The token endpoint JSON response repeats a member name' - domain_error(open_id_token_response, duplicate('Name')),
+			'A token or token type is not a non-empty string' - domain_error(open_id_token_response, invalid('Name'))
 		]
 	]).
 
 	:- public(userinfo/4).
 	:- mode(userinfo(+compound, +atom, -term, +list(compound)), one_or_error).
 	:- info(userinfo/4, [
-		comment is 'Fetches UserInfo claims using the given access token.',
+		comment is 'Fetches UserInfo claims using the given access token and checks the subject against ``expected_subject/1`` when supplied.',
 		argnames is ['Provider', 'AccessToken', 'Claims', 'Options'],
 		exceptions is [
 			'``Options`` is a variable or a partial list' - instantiation_error,
@@ -97,7 +164,10 @@
 			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'The provider metadata is missing a UserInfo endpoint' - domain_error(open_id_provider, missing(userinfo_endpoint)),
 			'The UserInfo endpoint returned a non-success status' - domain_error(open_id_http_status, 'Code'),
-			'The UserInfo endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body')
+			'The UserInfo endpoint response body is not JSON' - domain_error(open_id_json_response, 'Body'),
+			'The UserInfo response is missing its subject' - domain_error(open_id_userinfo, missing(sub)),
+			'The UserInfo response repeats a claim name' - domain_error(open_id_userinfo, duplicate('Name')),
+			'The UserInfo response subject is invalid or does not match the expected value' - domain_error(open_id_claim(sub), 'Value')
 		]
 	]).
 
@@ -110,7 +180,7 @@
 	]).
 
 	:- uses(list, [
-		append/2, append/3, member/2
+		append/2, append/3, member/2, valid/1
 	]).
 
 	:- uses(user, [
@@ -118,57 +188,155 @@
 	]).
 
 	discover(Issuer, Provider, Options) :-
+		^^check_representation,
 		^^check_options(Options),
 		^^merge_options(Options, MergedOptions),
 		^^ensure_secure_url(open_id_issuer, Issuer, MergedOptions),
-		open_id_discovery::discovery_url(Issuer, URL),
-		get_json(URL, JSON, MergedOptions),
-		open_id_discovery::provider(Issuer, JSON, Provider, MergedOptions).
+		open_id_discovery(_Representation_)::discovery_url(Issuer, URL),
+		http_options(URL, MergedOptions, HTTPOptions),
+		get_json(URL, Parsed, HTTPOptions),
+		^^option(allow_insecure_http(AllowHTTP), MergedOptions),
+		open_id_discovery(codes)::provider(Issuer, Parsed, provider(Properties), [allow_insecure_http(AllowHTTP)]),
+		% Only raw/1 contains JSON. Endpoint URLs and algorithms are protocol atoms.
+		^^public_json(Parsed, JSON),
+		once(list::select(raw(Parsed), Properties, raw(JSON), Converted)),
+		Provider = provider(Converted).
 
 	jwks(Provider, JWKSet, Options) :-
+		^^check_representation,
 		^^check_options(Options),
 		^^merge_options(Options, MergedOptions),
-		^^provider_property(Provider, jwks_uri, URL),
-		get_json(URL, JWKSet, MergedOptions).
+		jwks_request(Provider, Request, MergedOptions),
+		fetch_jwks(Request, Parsed),
+		^^public_json(Parsed, JWKSet).
+
+	fetch_jwks(Request, JWKSet) :-
+		fetch_jwks(Request, JWKSet, check).
+
+	fetch_jwks(jwks_request(URL, HTTPOptions), JWKSet, Mode) :-
+		get_json(URL, Parsed, HTTPOptions),
+		catch(
+			(	ensure_public_jwks(Parsed),
+				(	Mode = prepare(PublicKeys) ->
+					jwt_jwks(codes)::validate(Parsed, JWKSet, PublicKeys)
+				;	jwt_jwks(codes)::validate(Parsed, JWKSet)
+				)
+			),
+			Error,
+			jwks_error(Error)
+		).
+
+	jwks_error(error(domain_error(Domain, Parsed), Context)) :-
+		(	Domain == jwt_jwks; Domain == jwt_json_object),
+		^^public_json(Parsed, JSON),
+		throw(error(domain_error(Domain, JSON), Context)).
+	jwks_error(Error) :-
+		throw(Error).
+
+	ensure_public_jwks(Parsed) :-
+		% Check the wire types before key selection compares atom identifiers.
+		(	^^parsed_member(keys, Parsed, Keys),
+			valid(Keys) ->
+			true
+		;	domain_error(jwt_jwks, Parsed)
+		),
+		(	member(Key, Keys), non_public_jwk(Key) ->
+			domain_error(open_id_jwks, non_public_key)
+		;	member(Key, Keys), ^^parsed_member(kid, Key, Id), Id \= codes(_) ->
+			domain_error(jwt_jwks, Parsed)
+		;	true
+		).
+
+	non_public_jwk(Key) :-
+		^^parsed_text(oct, Type),
+		^^parsed_member(kty, Key, Type).
+	non_public_jwk(Key) :-
+		member(Name, [k, d, p, q, dp, dq, qi, oth]),
+		^^parsed_member(Name, Key, _).
+
+	jwks_request(Provider, jwks_request(URL, HTTPOptions), Options) :-
+		provider_required_property(Provider, jwks_uri, URL),
+		http_options(URL, Options, HTTPOptions).
 
 	exchange_code(Provider, Code, Session, Tokens, Options) :-
+		^^check_representation,
 		^^check_options(Options),
 		^^merge_options(Options, MergedOptions),
+		validate_session_issuer(Session, Provider),
 		^^provider_property(Provider, token_endpoint, URL),
 		session_property(Session, client_id, ClientId),
 		session_property(Session, redirect_uri, RedirectURI),
 		session_property(Session, code_verifier, Verifier),
 		authorization_code_parameters(Code, RedirectURI, Verifier, ClientId, MergedOptions, Parameters),
 		post_form_json(URL, Parameters, ClientId, JSON, MergedOptions),
-		tokens(JSON, Tokens).
+		tokens(authorization_code, JSON, Tokens).
+
+	validate_session_issuer(Session, Provider) :-
+		(	nonvar(Session),
+			Session = session(Properties),
+			nonvar(Properties),
+			^^option(issuer(Expected), Properties) ->
+			provider_required_property(Provider, issuer, Issuer),
+			(	Issuer == Expected ->
+				true
+			;	domain_error(open_id_session, issuer_mismatch(Expected, Issuer))
+			)
+		;	true
+		).
 
 	refresh_token(Provider, RefreshToken, Tokens, Options) :-
+		^^check_representation,
 		^^check_options(Options),
 		^^merge_options(Options, MergedOptions),
 		^^provider_property(Provider, token_endpoint, URL),
 		required_option(client_id, MergedOptions, ClientId, open_id_refresh_token),
 		refresh_token_parameters(RefreshToken, ClientId, MergedOptions, Parameters),
 		post_form_json(URL, Parameters, ClientId, JSON, MergedOptions),
-		tokens(JSON, Tokens).
+		tokens(refresh_token, JSON, Tokens).
 
 	userinfo(Provider, AccessToken, Claims, Options) :-
+		^^check_representation,
 		^^check_options(Options),
 		^^merge_options(Options, MergedOptions),
 		provider_required_property(Provider, userinfo_endpoint, URL),
 		userinfo_http_options(URL, AccessToken, MergedOptions, HTTPOptions),
-		http_client::get(URL, Response, HTTPOptions),
-		response_json(Response, Claims).
+		get_json(URL, Parsed, HTTPOptions),
+		validate_userinfo(Parsed, MergedOptions),
+		^^public_json(Parsed, Claims).
+
+	validate_userinfo(Parsed, Options) :-
+		(	^^parsed_member(sub, Parsed, Text) ->
+			true
+		;	domain_error(open_id_userinfo, missing(sub))
+		),
+		^^check_unique_members(codes, Parsed, open_id_userinfo),
+		^^public_json(Text, Subject),
+		(	^^nonempty_string(Text),
+			^^option(expected_subject(Expected), Options, expected_subject(Subject)),
+			Subject == Expected ->
+			true
+		;	domain_error(open_id_claim(sub), Subject)
+		).
 
 	get_json(URL, JSON, Options) :-
-		http_options(URL, Options, HTTPOptions),
+		raw_response_options(Options, HTTPOptions),
 		http_client::get(URL, Response, HTTPOptions),
 		response_json(Response, JSON).
 
 	post_form_json(URL, Parameters, ClientId, JSON, Options) :-
-		token_http_options(URL, ClientId, Options, HTTPOptions),
+		token_http_options(URL, ClientId, Options, HTTPOptions0),
+		raw_response_options(HTTPOptions0, HTTPOptions),
 		Body = content('application/x-www-form-urlencoded', form(Parameters)),
 		http_client::post(URL, Body, Response, HTTPOptions),
 		response_json(Response, JSON).
+
+	% Request the original bytes only at dispatch, keeping caller properties
+	% and the JWKS cache key independent of the internal JSON representation.
+	raw_response_options([], [properties([response_body(raw)])]).
+	raw_response_options([properties(Properties)| Options], [properties([response_body(raw)| Properties])| Options]) :-
+		!.
+	raw_response_options([Option| Options], [Option| Rest]) :-
+		raw_response_options(Options, Rest).
 
 	response_json(Response, JSON) :-
 		status(Response, status(Code, _)),
@@ -178,10 +346,28 @@
 		;	domain_error(open_id_http_status, Code)
 		),
 		body(Response, Body),
-		(	Body = content(_, json(JSON)) ->
-			true
+		(	Body = content(MediaType, binary(Bytes)),
+			json_media_type(MediaType),
+			response_codes(Response, MediaType, Bytes, Codes) ->
+			catch(
+				json(list, dash, codes)::parse(codes(Codes), JSON),
+				error(domain_error(json, codes(_)), _),
+				domain_error(open_id_json_response, Body)
+			)
 		;	domain_error(open_id_json_response, Body)
 		).
+
+	response_codes(Response, MediaType, Bytes, Codes) :-
+		(	http_core::property(Response, content_type(MediaType, Parameters)),
+			member(charset-Charset, Parameters) ->
+			http_core(codes)::parse_body(bytes(Bytes), 'text/plain', content(_, text(Codes)), [charset(Charset)])
+		;	utf_8::bytes_to_codes(Bytes, Codes)
+		).
+
+	json_media_type('application/json').
+	json_media_type('text/json').
+	json_media_type(MediaType) :-
+		sub_atom(MediaType, _, _, 0, '+json').
 
 	authorization_code_parameters(Code, RedirectURI, Verifier, ClientId, Options, Parameters) :-
 		Base = [
@@ -202,28 +388,52 @@
 		optional_scope_parameter(Options, ScopeParameters),
 		append([Base, AuthenticationParameters, ScopeParameters], Parameters).
 
-	tokens(JSON, tokens(Properties)) :-
-		required_json_member(access_token, JSON, AccessToken),
-		required_json_member(token_type, JSON, TokenType),
-		optional_json_property(id_token, JSON, IdTokenPairs),
-		optional_json_property(expires_in, JSON, ExpiresInPairs),
-		optional_json_property(refresh_token, JSON, RefreshTokenPairs),
-		optional_json_property(scope, JSON, ScopePairs),
+	tokens(Grant, Parsed, tokens(Properties)) :-
+		^^check_unique_members(codes, Parsed, open_id_token_response),
+		required_token_atom(access_token, Parsed, AccessToken),
+		required_token_atom(token_type, Parsed, TokenType),
+		(	Grant == authorization_code ->
+			required_token_atom(id_token, Parsed, IDToken),
+			IdTokenPairs = [id_token(IDToken)]
+		;	optional_token_atom(id_token, Parsed, IdTokenPairs)
+		),
+		optional_token_atom(refresh_token, Parsed, RefreshTokenPairs),
+		^^public_json(Parsed, JSON),
+		optional_json_property(expires_in, Parsed, ExpiresInPairs),
+		optional_json_property(scope, Parsed, ScopePairs),
 		append([
 			[access_token(AccessToken), token_type(TokenType)],
 			IdTokenPairs, ExpiresInPairs, RefreshTokenPairs, ScopePairs,
 			[raw(JSON)]
 		], Properties).
 
-	required_json_member(Name, JSON, Value) :-
-		(	^^json_member(Name, JSON, Value) ->
-			true
+	required_token_atom(Name, Parsed, Value) :-
+		(	^^parsed_member(Name, Parsed, Field) ->
+			token_atom(Name, Field, Value)
 		;	domain_error(open_id_token_response, missing(Name))
 		).
 
+	optional_token_atom(Name, Parsed, Properties) :-
+		(	^^parsed_member(Name, Parsed, Field) ->
+			token_atom(Name, Field, Value),
+			Term =.. [Name, Value],
+			Properties = [Term]
+		;	Properties = []
+		).
+
+	token_atom(Name, Field, Value) :-
+		(	^^nonempty_string(Field) ->
+			^^parsed_text(Value, Field)
+		;	domain_error(open_id_token_response, invalid(Name))
+		).
+
 	optional_json_property(Name, JSON, [Term]) :-
-		^^json_member(Name, JSON, Value),
+		^^parsed_member(Name, JSON, Field),
 		!,
+		(	^^parsed_text(Atom, Field) ->
+			Value = Atom
+		;	^^public_json(Field, Value)
+		),
 		Term =.. [Name, Value].
 	optional_json_property(_, _, []).
 
@@ -307,17 +517,18 @@
 	merge_header_lists([], ExistingHeaders, ExistingHeaders).
 	merge_header_lists([Header| Headers], ExistingHeaders0, [Header| ExistingHeaders]) :-
 		Header = Name-_,
-		remove_header(Name, ExistingHeaders0, ExistingHeaders1),
+		remove_header(ExistingHeaders0, Name, ExistingHeaders1),
 		merge_header_lists(Headers, ExistingHeaders1, ExistingHeaders).
 
-	remove_header(_Name, [], []).
-	remove_header(Name, [Name-_| Headers], RemainingHeaders) :-
+	remove_header([], _Name, []).
+	remove_header([Name-_| Headers], Name, RemainingHeaders) :-
 		!,
-		remove_header(Name, Headers, RemainingHeaders).
-	remove_header(Name, [Header| Headers], [Header| RemainingHeaders]) :-
-		remove_header(Name, Headers, RemainingHeaders).
+		remove_header(Headers, Name, RemainingHeaders).
+	remove_header([Header| Headers], Name, [Header| RemainingHeaders]) :-
+		remove_header(Headers, Name, RemainingHeaders).
 
 	http_options(URL, Options, HTTPOptions) :-
+		^^ensure_provider_endpoint(URL, Options),
 		http_options_list(Options, HTTPOptions0),
 		tls_connection_options(URL, Options, ConnectionOptions),
 		(	ConnectionOptions == none ->
@@ -346,6 +557,8 @@
 	open_id_option(now(_)).
 	open_id_option(expected_audience(_)).
 	open_id_option(expected_nonce(_)).
+	open_id_option(expected_subject(_)).
+	open_id_option(trusted_audiences(_)).
 	open_id_option(client_id(_)).
 	open_id_option(required_claims(_)).
 	open_id_option(allow_algorithms(_)).
@@ -362,17 +575,12 @@
 		(	^^https_url(URL) ->
 			^^option(connection_options(Existing), Options, connection_options([])),
 			tls_options(Options, TLSOptions),
-			append_tls_transport(Existing, ExistingTLS),
-			append(ExistingTLS, TLSOptions, ConnectionOptions)
+			append(Existing, TLSOptions, ExtraOptions),
+			ConnectionOptions = [connection_transport(tls), verify_peer(true)| ExtraOptions]
 		;	^^option(connection_options(ConnectionOptions), Options) ->
 			true
 		;	ConnectionOptions = none
 		).
-
-	append_tls_transport(Options, Options) :-
-		member(connection_transport(_), Options),
-		!.
-	append_tls_transport(Options, [connection_transport(tls)| Options]).
 
 	tls_options([], []).
 	tls_options([Option| Options], TLSOptions) :-
@@ -393,5 +601,18 @@
 		member(ConnectionOption, ConnectionOptions),
 		functor(ConnectionOption, Name, _),
 		!.
+
+:- end_object.
+
+
+:- object(open_id_client,
+	extends(open_id_client(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default open_id_client object using atoms for JSON text.'
+	]).
 
 :- end_object.

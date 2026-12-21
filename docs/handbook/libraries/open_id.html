@@ -313,6 +313,7 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">open_id</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#json-text-representation">JSON text representation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#basic-usage">Basic usage</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#current-scope">Current scope</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#current-limitations">Current limitations</a></li>
@@ -491,11 +492,11 @@ authorization URL construction, authorization response parsing and state
 validation, authorization-code and refresh-token exchanges, UserInfo
 requests, RP-initiated logout URL construction, JWKS retrieval and
 caching, and ID-token verification for <code class="docutils literal notranslate"><span class="pre">RS256</span></code> and <code class="docutils literal notranslate"><span class="pre">ES256</span></code>.</p>
-<p>The library uses <code class="docutils literal notranslate"><span class="pre">http_client</span></code> with
-<code class="docutils literal notranslate"><span class="pre">transport(http_process_transport)</span></code> for HTTP requests. HTTPS requests
-are made using <code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code> TLS connections, which require
-the <code class="docutils literal notranslate"><span class="pre">openssl</span></code> command to be available unless overridden with the
-<code class="docutils literal notranslate"><span class="pre">openssl_executable/1</span></code> option.</p>
+<p>The library uses <code class="docutils literal notranslate"><span class="pre">http_client</span></code> for HTTP requests. HTTPS requests use
+<code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code> and verify the certificate chain and the
+endpoint hostname or IP address. This requires the <code class="docutils literal notranslate"><span class="pre">openssl</span></code> command
+unless overridden with <code class="docutils literal notranslate"><span class="pre">openssl_executable/1</span></code>. To trust a private CA,
+pass <code class="docutils literal notranslate"><span class="pre">openssl_arguments(['-CAfile',</span> <span class="pre">CertificateFile])</span></code>.</p>
 <p>This library can be used with backend Prolog systems that support
 unbound integer arithmetic and the <code class="docutils literal notranslate"><span class="pre">sockets</span></code> library: ECLiPSe, SICStus
 Prolog, Shumway Prolog, SWI-Prolog, Trealla Prolog, and XVM.</p>
@@ -532,6 +533,44 @@ Connect test provider, using its documented test account
 <code class="docutils literal notranslate"><span class="pre">dwho</span></code>/<code class="docutils literal notranslate"><span class="pre">dwho</span></code> and pre-registered client <code class="docutils literal notranslate"><span class="pre">private</span></code>/<code class="docutils literal notranslate"><span class="pre">tardis</span></code>. This
 provider has no availability guarantees.</p>
 </section>
+<section id="json-text-representation">
+<h2>JSON text representation<a class="headerlink" href="#json-text-representation" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">open_id(Representation)</span></code> object accepts <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">codes</span></code>. The default object <code class="docutils literal notranslate"><span class="pre">open_id</span></code> extends <code class="docutils literal notranslate"><span class="pre">open_id(atom)</span></code>. The
+parameter selects the <code class="docutils literal notranslate"><span class="pre">json(Representation)</span></code> format for member names
+and string values in verified claims, UserInfo responses, JWK Sets, and
+the <code class="docutils literal notranslate"><span class="pre">raw/1</span></code> JSON documents in provider metadata and token responses.</p>
+<p>OpenID parses HTTP responses with <code class="docutils literal notranslate"><span class="pre">json(list,</span> <span class="pre">dash,</span> <span class="pre">codes)</span></code> and stores
+the resulting <code class="docutils literal notranslate"><span class="pre">json(Pairs)</span></code> objects in the shared JWKS cache. It also
+checks ID-token claims as a list of members after <code class="docutils literal notranslate"><span class="pre">jwt(codes)</span></code>
+verifies the token. Public results and headers passed to key sources
+retain the curly-brace objects used by <code class="docutils literal notranslate"><span class="pre">json(Representation)</span></code>.</p>
+<p>URLs, authorization codes, tokens, nonces, and algorithm identifiers
+remain atoms. When supplying a JWK Set to <code class="docutils literal notranslate"><span class="pre">verify_id_token/5</span></code>, use the
+same representation as the receiving object. Selection and verification
+use the supplied keys directly in that representation. All three
+representations share one JWKS cache and coordinate key rotation for the
+same request. Options such as <code class="docutils literal notranslate"><span class="pre">expected_subject/1</span></code> use the caller’s
+representation on both cache hits and misses.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">open_id_jwt(Representation)::verify_id_token_with_key_source/5</span></code>,
+a trusted callback can return a list of keys in the caller’s
+representation. The tagged results <code class="docutils literal notranslate"><span class="pre">jwks(Representation,</span> <span class="pre">Keys)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">public_keys(Algorithm,</span> <span class="pre">PEMs)</span></code> pass unchanged to the JWT verifier.</p>
+<p>Use the matching <code class="docutils literal notranslate"><span class="pre">jwt(Representation)</span></code> object to read a subject and
+pass it unchanged to <code class="docutils literal notranslate"><span class="pre">expected_subject/1</span></code>.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> open_id(codes)<span class="o">::</span>verify_id_token(<span class="nv">IDToken</span>, <span class="nv">Provider</span>, <span class="nv">Claims</span>, <span class="nv">Options</span>),
+     jwt(codes)<span class="o">::</span>claim(<span class="nv">Claims</span>, sub, <span class="nv">Subject</span>),
+     open_id(codes)<span class="o">::</span>userinfo(<span class="nv">Provider</span>, <span class="nv">AccessToken</span>, <span class="nv">UserInfo</span>,
+         [expected_subject(<span class="nv">Subject</span>)]).
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">chars</span></code> and <code class="docutils literal notranslate"><span class="pre">codes</span></code> representations preserve the distinction
+between the strings <code class="docutils literal notranslate"><span class="pre">&quot;{}&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;[]&quot;</span></code> and the corresponding empty
+containers in returned JSON terms. All representations check the
+original JSON types when validating subjects and token fields. An
+optional <code class="docutils literal notranslate"><span class="pre">id_token</span></code> or <code class="docutils literal notranslate"><span class="pre">refresh_token</span></code> must be a nonempty string
+when present.</p>
+</section>
 <section id="basic-usage">
 <h2>Basic usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h2>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> open_id<span class="o">::</span>discover(<span class="s">&#39;https://issuer.example&#39;</span>, <span class="nv">Provider</span>, []),
@@ -559,16 +598,31 @@ provider has no availability guarantees.</p>
      ),
      <span class="nv">Tokens</span> <span class="o">=</span> tokens(<span class="nv">Properties</span>),
      member(id_token(<span class="nv">IDToken</span>), <span class="nv">Properties</span>),
+     <span class="nv">Session</span> <span class="o">=</span> session(<span class="nv">SessionProperties</span>),
+     member(nonce(<span class="nv">Nonce</span>), <span class="nv">SessionProperties</span>),
      open_id<span class="o">::</span>verify_id_token(<span class="nv">IDToken</span>, <span class="nv">Provider</span>, <span class="nv">Claims</span>,
-         [expected_audience(<span class="s">&#39;client-id&#39;</span>)]).
+         [expected_audience(<span class="s">&#39;client-id&#39;</span>), expected_nonce(<span class="nv">Nonce</span>)]).
 </pre></div>
 </div>
-<p>To call the UserInfo endpoint with the resulting access token:</p>
+<p>The session records the provider issuer. The callback’s <code class="docutils literal notranslate"><span class="pre">iss</span></code> must
+match that issuer when supplied, and is required when the provider
+advertises support for the issuer parameter. Code exchange also checks
+that the provider matches the session issuer.</p>
+<p>To call the UserInfo endpoint, use the access token and the subject from
+the verified ID token:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="nv">Tokens</span> <span class="o">=</span> tokens(<span class="nv">Properties</span>),
      member(access_token(<span class="nv">AccessToken</span>), <span class="nv">Properties</span>),
-     open_id<span class="o">::</span>userinfo(<span class="nv">Provider</span>, <span class="nv">AccessToken</span>, <span class="nv">UserInfo</span>, []).
+     jwt<span class="o">::</span>claim(<span class="nv">Claims</span>, sub, <span class="nv">Subject</span>),
+     open_id<span class="o">::</span>userinfo(<span class="nv">Provider</span>, <span class="nv">AccessToken</span>, <span class="nv">UserInfo</span>,
+         [expected_subject(<span class="nv">Subject</span>)]).
 </pre></div>
 </div>
+<p>ID tokens and UserInfo responses must contain a nonempty string <code class="docutils literal notranslate"><span class="pre">sub</span></code>.
+Token endpoint and UserInfo responses must have unique top-level member
+names.</p>
+<p>If the provider issues ID tokens with additional trusted audiences, pass
+their identifiers in <code class="docutils literal notranslate"><span class="pre">trusted_audiences/1</span></code> when verifying the ID
+token.</p>
 <p>To use a refresh token:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> open_id<span class="o">::</span>refresh_token(
          <span class="nv">Provider</span>,
@@ -598,15 +652,33 @@ provider has no availability guarantees.</p>
 <section id="current-scope">
 <h2>Current scope<a class="headerlink" href="#current-scope" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>OpenID Provider discovery.</p></li>
+<li><p>OpenID Provider discovery rejects duplicate top-level metadata names,
+including repeated <code class="docutils literal notranslate"><span class="pre">issuer</span></code> and <code class="docutils literal notranslate"><span class="pre">jwks_uri</span></code> members.</p></li>
 <li><p>Authorization Code + PKCE (<code class="docutils literal notranslate"><span class="pre">S256</span></code>) URL construction.</p></li>
 <li><p>Authorization response parsing and state validation.</p></li>
 <li><p>Authorization-code token exchange for public clients,
 <code class="docutils literal notranslate"><span class="pre">client_secret_post/1</span></code>, and <code class="docutils literal notranslate"><span class="pre">client_secret_basic/1</span></code>.</p></li>
 <li><p>Refresh-token exchange and UserInfo retrieval.</p></li>
 <li><p>RP-initiated logout URL construction.</p></li>
-<li><p>JWKS retrieval, caching, and refresh-on-unknown-<code class="docutils literal notranslate"><span class="pre">kid</span></code> key rotation.</p></li>
-<li><p>ID-token JWT verification for <code class="docutils literal notranslate"><span class="pre">RS256</span></code> and <code class="docutils literal notranslate"><span class="pre">ES256</span></code> using OpenSSL.</p></li>
+<li><p>JWKS retrieval, caching, and refresh-on-unknown-<code class="docutils literal notranslate"><span class="pre">kid</span></code> key rotation.
+Concurrent refreshes share a fetch when the URL and HTTP options
+match. The cache keeps up to 128 key sets and removes expired entries
+on cache access. Requests with caller-supplied headers or properties
+bypass the cache. For these requests, <code class="docutils literal notranslate"><span class="pre">cached_jwks/3</span></code> validates the
+set without preparing PEM keys. Key misses can trigger at most one
+refresh per cached request context every 30 seconds. Regular TTL-based
+refreshes are independent. <code class="docutils literal notranslate"><span class="pre">now/1</span></code> sets the ID-token validation
+time.</p></li>
+<li><p>Retrieved key sets reject duplicate members and private or symmetric
+key material. Verification skips unusable entries in both retrieved
+and caller-supplied sets. The cache prepares eligible public keys in
+PEM format during validation. Each cache hit selects from these keys
+by algorithm and optional <code class="docutils literal notranslate"><span class="pre">kid</span></code>. Replacing, clearing, or expiring a
+set also discards its prepared keys.</p></li>
+<li><p>ID-token JWT verification for <code class="docutils literal notranslate"><span class="pre">RS256</span></code> and <code class="docutils literal notranslate"><span class="pre">ES256</span></code> using OpenSSL.
+<code class="docutils literal notranslate"><span class="pre">allow_algorithms/1</span></code> can restrict verification to a subset of those
+algorithms. Verification decodes the token once and reuses it during a
+key-rotation retry.</p></li>
 <li><p>Claim validation for issuer, subject, audience, authorized party,
 nonce, expiration, not-before, and issued-at tolerance.</p></li>
 </ul>

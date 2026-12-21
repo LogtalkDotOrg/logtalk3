@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="open_id_logout" href="open_id_logout_0.html" />
-    <link rel="prev" title="open_id_jwks_cache" href="open_id_jwks_cache_0.html" />
+    <link rel="next" title="open_id_jwt(Representation)" href="open_id_jwt_1.html" />
+    <link rel="prev" title="open_id_jwks_store" href="open_id_jwks_store_0.html" />
    
 </head>
 
@@ -323,13 +323,22 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#open-api"><span class="xref std std-ref">open_api</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#open-id"><span class="xref std std-ref">open_id</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="open_id_0.html">open_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_1.html">open_id(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_client_0.html">open_id_client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_client_1.html">open_id_client(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_der_0.html">open_id_der</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_der_1.html">open_id_der(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_discovery_0.html">open_id_discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_discovery_1.html">open_id_discovery(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_helpers_0.html">open_id_helpers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_helpers_1.html">open_id_helpers(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_jwks_0.html">open_id_jwks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_jwks_1.html">open_id_jwks(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_jwks_cache_0.html">open_id_jwks_cache</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_jwks_cache_1.html">open_id_jwks_cache(Representation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_jwks_store_0.html">open_id_jwks_store</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">open_id_jwt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_jwt_1.html">open_id_jwt(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_logout_0.html">open_id_logout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_openssl_0.html">open_id_openssl</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_pkce_0.html">open_id_pkce</a></li>
@@ -520,7 +529,7 @@
   <p class="right" id="open-id-jwt-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="open-id-jwt">
 <h1><code class="docutils literal notranslate"><span class="pre">open_id_jwt</span></code><a class="headerlink" href="#open-id-jwt" title="Link to this heading"></a></h1>
-<p>JWT parsing and ID-token verification helpers.</p>
+<p>Default open_id_jwt object using atoms for JSON text.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -529,8 +538,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-07-08</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-21</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -539,16 +548,9 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Imports:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="open_id_helpers_0.html#open-id-helpers-0"><span class="std std-ref">open_id_helpers</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="jwt_0.html#jwt-0"><span class="std std-ref">jwt</span></a></div>
-<div class="line"><a class="reference internal" href="jwt_jwa_0.html#jwt-jwa-0"><span class="std std-ref">jwt_jwa</span></a></div>
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
-<div class="line"><a class="reference internal" href="os_0.html#os-0"><span class="std std-ref">os</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="open_id_jwt_1.html#open-id-jwt-1"><span class="std std-ref">open_id_jwt(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -560,173 +562,21 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a></div>
+<div class="line"> <a class="reference internal" href="open_id_jwt_1.html#open-id-jwt-1-check-id-token-signature-2"><span class="std std-ref">check_id_token_signature/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="open_id_jwt_1.html#open-id-jwt-1-decode-3"><span class="std std-ref">decode/3</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a>  <a class="reference internal" href="open_id_jwt_1.html#open-id-jwt-1-verify-id-token-5"><span class="std std-ref">verify_id_token/5</span></a>  <a class="reference internal" href="open_id_jwt_1.html#open-id-jwt-1-verify-id-token-with-key-source-5"><span class="std std-ref">verify_id_token_with_key_source/5</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
 <ul class="simple">
-<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p>
-<ul>
-<li><p><a class="reference internal" href="#decode-3" id="id2"><code class="docutils literal notranslate"><span class="pre">decode/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#verify-id-token-5" id="id3"><code class="docutils literal notranslate"><span class="pre">verify_id_token/5</span></code></a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id4">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id5">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id6">Operators</a></p></li>
+<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id4">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
-<section id="decode-3">
-<span id="open-id-jwt-0-decode-3"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">decode/3</span></code></a><a class="headerlink" href="#decode-3" title="Link to this heading"></a></h3>
-<p>Decodes a JWT into its header and claims JSON terms without verifying the signature.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">decode(Token,Header,Claims)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">decode(+atom,-term,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is neither a variable nor an atom:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is an atom but not a valid compact JWT:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_compact_serialization,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> contains Base64URL data with characters outside the Base64URL alphabet:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
-<section id="verify-id-token-5">
-<span id="open-id-jwt-0-verify-id-token-5"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">verify_id_token/5</span></code></a><a class="headerlink" href="#verify-id-token-5" title="Link to this heading"></a></h3>
-<p>Verifies an ID-token signature and claims using the given provider metadata and JWKS.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">verify_id_token(Token,Provider,JWKSet,Claims,Options)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">verify_id_token(+atom,+compound,+term,-term,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable or a partial list:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is neither a variable nor an atom:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is an atom but not a valid compact JWT:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_compact_serialization,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> contains Base64URL data with characters outside the Base64URL alphabet:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code></div>
-</div>
-<div class="line">The JWT header does not contain a valid <code class="docutils literal notranslate"><span class="pre">alg</span></code> member:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_header,Header)</span></code></div>
-</div>
-<div class="line">The JWT algorithm is unsupported or disallowed:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_jwt_algorithm,Algorithm)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">JWKSet</span></code> is not a JSON Web Key Set with a <code class="docutils literal notranslate"><span class="pre">keys</span></code> list:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_jwks,JWKSet)</span></code></div>
-</div>
-<div class="line">No compatible key exists for the JWT header:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(jwt_jwk,Header)</span></code></div>
-</div>
-<div class="line">The selected JWK is not a supported public key:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_jwk_public_key,Key)</span></code></div>
-</div>
-<div class="line">The ES256 signature is not 64 bytes long:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_es256_signature,Signature)</span></code></div>
-</div>
-<div class="line">The OpenSSL executable does not exist:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(os_command,Executable)</span></code></div>
-</div>
-<div class="line">The <code class="docutils literal notranslate"><span class="pre">iss</span></code> claim does not match the provider issuer:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_claim(iss),Value)</span></code></div>
-</div>
-<div class="line">A required OpenID ID-token claim is missing:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_claims,missing(Name))</span></code></div>
-</div>
-<div class="line">The expected audience option is missing:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_claims,missing(expected_audience))</span></code></div>
-</div>
-<div class="line">An OpenID ID-token claim has an invalid value:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_claim(Name),Value)</span></code></div>
-</div>
-<div class="line">An OpenID ID-token time claim value is not a number:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(time_number,Name-Time)</span></code></div>
-</div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
 <p>(no local declarations; see entity ancestors if any)</p>
@@ -745,8 +595,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="open_id_jwks_cache_0.html" class="btn btn-neutral float-left" title="open_id_jwks_cache" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="open_id_logout_0.html" class="btn btn-neutral float-right" title="open_id_logout" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="open_id_jwks_store_0.html" class="btn btn-neutral float-left" title="open_id_jwks_store" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="open_id_jwt_1.html" class="btn btn-neutral float-right" title="open_id_jwt(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

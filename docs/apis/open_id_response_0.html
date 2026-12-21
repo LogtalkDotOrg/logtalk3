@@ -323,13 +323,22 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#open-api"><span class="xref std std-ref">open_api</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#open-id"><span class="xref std std-ref">open_id</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="open_id_0.html">open_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_1.html">open_id(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_client_0.html">open_id_client</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_client_1.html">open_id_client(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_der_0.html">open_id_der</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_der_1.html">open_id_der(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_discovery_0.html">open_id_discovery</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_discovery_1.html">open_id_discovery(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_helpers_0.html">open_id_helpers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_helpers_1.html">open_id_helpers(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_jwks_0.html">open_id_jwks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_jwks_1.html">open_id_jwks(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_jwks_cache_0.html">open_id_jwks_cache</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_jwks_cache_1.html">open_id_jwks_cache(Representation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_jwks_store_0.html">open_id_jwks_store</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_jwt_0.html">open_id_jwt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="open_id_jwt_1.html">open_id_jwt(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_logout_0.html">open_id_logout</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_openssl_0.html">open_id_openssl</a></li>
 <li class="toctree-l3"><a class="reference internal" href="open_id_pkce_0.html">open_id_pkce</a></li>
@@ -529,8 +538,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-07-08</div>
+<div class="line"><strong>Version:</strong> 1:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-21</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -632,6 +641,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_authorization_response,missing(Name))</span></code></div>
 </div>
+<div class="line">The callback response repeats a parameter:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_authorization_response,duplicate(Name))</span></code></div>
+</div>
 <div class="line">The callback issuer does not match the provider issuer:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_authorization_response,issuer_mismatch(Expected,Actual))</span></code></div>
@@ -642,7 +655,7 @@
 </section>
 <section id="authorization-code-4">
 <span id="open-id-response-0-authorization-code-4"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">authorization_code/4</span></code></a><a class="headerlink" href="#authorization-code-4" title="Link to this heading"></a></h3>
-<p>Parses an authorization callback URL, validates the returned state against the session, and returns the authorization code.</p>
+<p>Parses an authorization callback URL, validates the state and issuer against the session, and returns the authorization code.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -693,6 +706,14 @@
 <div class="line">The callback response is missing a required member:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_authorization_response,missing(Name))</span></code></div>
+</div>
+<div class="line">The callback response repeats a parameter:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_authorization_response,duplicate(Name))</span></code></div>
+</div>
+<div class="line">The callback issuer does not match the session issuer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(open_id_authorization_response,issuer_mismatch(Expected,Actual))</span></code></div>
 </div>
 </div>
 </div>

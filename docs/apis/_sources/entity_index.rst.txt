@@ -119,6 +119,7 @@ Categories
       observer <observer_0>
       ode_solver(System) <ode_solver_1>
       open_id_helpers <open_id_helpers_0>
+      open_id_helpers(Representation) <open_id_helpers_1>
       options <options_0>
       os_types <os_types_0>
       packs_common <packs_common_0>
@@ -288,6 +289,7 @@ Categories
    * :doc:`observer <observer_0>`
    * :doc:`ode_solver(System) <ode_solver_1>`
    * :doc:`open_id_helpers <open_id_helpers_0>`
+   * :doc:`open_id_helpers(Representation) <open_id_helpers_1>`
    * :doc:`options <options_0>`
    * :doc:`os_types <os_types_0>`
    * :doc:`packs_common <packs_common_0>`
@@ -1008,12 +1010,20 @@ Objects
       open_ai_server(Backend,Authentication) <open_ai_server_2>
       open_api <open_api_0>
       open_id <open_id_0>
+      open_id(Representation) <open_id_1>
       open_id_client <open_id_client_0>
+      open_id_client(Representation) <open_id_client_1>
       open_id_der <open_id_der_0>
+      open_id_der(Representation) <open_id_der_1>
       open_id_discovery <open_id_discovery_0>
+      open_id_discovery(Representation) <open_id_discovery_1>
       open_id_jwks <open_id_jwks_0>
+      open_id_jwks(Representation) <open_id_jwks_1>
       open_id_jwks_cache <open_id_jwks_cache_0>
+      open_id_jwks_cache(Representation) <open_id_jwks_cache_1>
+      open_id_jwks_store <open_id_jwks_store_0>
       open_id_jwt <open_id_jwt_0>
+      open_id_jwt(Representation) <open_id_jwt_1>
       open_id_logout <open_id_logout_0>
       open_id_openssl <open_id_openssl_0>
       open_id_pkce <open_id_pkce_0>
@@ -2100,12 +2110,20 @@ Objects
    * :doc:`open_ai_server(Backend,Authentication) <open_ai_server_2>`
    * :doc:`open_api <open_api_0>`
    * :doc:`open_id <open_id_0>`
+   * :doc:`open_id(Representation) <open_id_1>`
    * :doc:`open_id_client <open_id_client_0>`
+   * :doc:`open_id_client(Representation) <open_id_client_1>`
    * :doc:`open_id_der <open_id_der_0>`
+   * :doc:`open_id_der(Representation) <open_id_der_1>`
    * :doc:`open_id_discovery <open_id_discovery_0>`
+   * :doc:`open_id_discovery(Representation) <open_id_discovery_1>`
    * :doc:`open_id_jwks <open_id_jwks_0>`
+   * :doc:`open_id_jwks(Representation) <open_id_jwks_1>`
    * :doc:`open_id_jwks_cache <open_id_jwks_cache_0>`
+   * :doc:`open_id_jwks_cache(Representation) <open_id_jwks_cache_1>`
+   * :doc:`open_id_jwks_store <open_id_jwks_store_0>`
    * :doc:`open_id_jwt <open_id_jwt_0>`
+   * :doc:`open_id_jwt(Representation) <open_id_jwt_1>`
    * :doc:`open_id_logout <open_id_logout_0>`
    * :doc:`open_id_openssl <open_id_openssl_0>`
    * :doc:`open_id_pkce <open_id_pkce_0>`

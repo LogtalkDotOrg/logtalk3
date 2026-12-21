@@ -14,8 +14,8 @@ Authorization callback parsing and state validation helpers.
 |    ``logtalk_load(open_id(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-08
+| **Version:** 1:0:1
+| **Date:** 2026-12-21
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -75,6 +75,8 @@ Parses an authorization callback URL into either an authorization response or an
 |        ``domain_error(open_id_authorization_response,missing(parameters))``
 |    The callback response is missing a required member:
 |        ``domain_error(open_id_authorization_response,missing(Name))``
+|    The callback response repeats a parameter:
+|        ``domain_error(open_id_authorization_response,duplicate(Name))``
 |    The callback issuer does not match the provider issuer:
 |        ``domain_error(open_id_authorization_response,issuer_mismatch(Expected,Actual))``
 
@@ -87,7 +89,7 @@ Parses an authorization callback URL into either an authorization response or an
 ``authorization_code/4``
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-Parses an authorization callback URL, validates the returned state against the session, and returns the authorization code.
+Parses an authorization callback URL, validates the state and issuer against the session, and returns the authorization code.
 
 | **Compilation flags:**
 |    ``static``
@@ -114,6 +116,10 @@ Parses an authorization callback URL, validates the returned state against the s
 |        ``domain_error(open_id_authorization_response,state_mismatch(Expected,Actual))``
 |    The callback response is missing a required member:
 |        ``domain_error(open_id_authorization_response,missing(Name))``
+|    The callback response repeats a parameter:
+|        ``domain_error(open_id_authorization_response,duplicate(Name))``
+|    The callback issuer does not match the session issuer:
+|        ``domain_error(open_id_authorization_response,issuer_mismatch(Expected,Actual))``
 
 
 ------------

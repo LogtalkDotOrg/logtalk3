@@ -4,6 +4,18 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
@@ -11,9 +23,9 @@
 	imports(open_id_helpers)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-08,
+		date is 2026-12-21,
 		comment is 'Authorization callback parsing and state validation helpers.'
 	]).
 
@@ -31,6 +43,7 @@
 			'``CallbackURL`` is not a valid URL or relative reference' - domain_error(open_id_authorization_response, 'CallbackURL'),
 			'The callback URL does not contain a query component and fragment parsing is not allowed' - domain_error(open_id_authorization_response, missing(parameters)),
 			'The callback response is missing a required member' - domain_error(open_id_authorization_response, missing('Name')),
+			'The callback response repeats a parameter' - domain_error(open_id_authorization_response, duplicate('Name')),
 			'The callback issuer does not match the provider issuer' - domain_error(open_id_authorization_response, issuer_mismatch('Expected', 'Actual'))
 		]
 	]).
@@ -38,7 +51,7 @@
 	:- public(authorization_code/4).
 	:- mode(authorization_code(+atom, +compound, -atom, +list(compound)), one_or_error).
 	:- info(authorization_code/4, [
-		comment is 'Parses an authorization callback URL, validates the returned state against the session, and returns the authorization code.',
+		comment is 'Parses an authorization callback URL, validates the state and issuer against the session, and returns the authorization code.',
 		argnames is ['CallbackURL', 'Session', 'Code', 'Options'],
 		exceptions is [
 			'``Options`` is a variable or a partial list' - instantiation_error,
@@ -48,7 +61,9 @@
 			'``Session`` is missing required state data' - domain_error(open_id_session, missing('Session', state)),
 			'The callback response is an authorization error' - domain_error(open_id_authorization_response, authorization_error('Response')),
 			'The callback response state does not match the session state' - domain_error(open_id_authorization_response, state_mismatch('Expected', 'Actual')),
-			'The callback response is missing a required member' - domain_error(open_id_authorization_response, missing('Name'))
+			'The callback response is missing a required member' - domain_error(open_id_authorization_response, missing('Name')),
+			'The callback response repeats a parameter' - domain_error(open_id_authorization_response, duplicate('Name')),
+			'The callback issuer does not match the session issuer' - domain_error(open_id_authorization_response, issuer_mismatch('Expected', 'Actual'))
 		]
 	]).
 
@@ -67,15 +82,30 @@
 	authorization_response(CallbackURL, Response, Options) :-
 		^^check_options(Options),
 		^^merge_options(Options, MergedOptions),
-		callback_pairs(CallbackURL, MergedOptions, Pairs),
+		^^option(provider(Provider), MergedOptions, provider([])),
+		parse_response(CallbackURL, Response, Provider, MergedOptions).
+
+	parse_response(CallbackURL, Response, Provider, Options) :-
+		callback_pairs(CallbackURL, Options, Pairs),
+		list::keysort(Pairs, SortedPairs),
+		unique_response_names(SortedPairs),
 		(	response_pair(Pairs, error, Error) ->
 			error_response(Pairs, Error, Response)
 		;	success_response(Pairs, Response)
 		),
-		validate_issuer(Response, MergedOptions).
+		validate_issuer(Response, Provider).
+
+	unique_response_names([Name-_, Name-_| _]) :-
+		domain_error(open_id_authorization_response, duplicate(Name)).
+	unique_response_names([_| Pairs]) :-
+		unique_response_names(Pairs).
+	unique_response_names([]).
 
 	authorization_code(CallbackURL, Session, Code, Options) :-
-		authorization_response(CallbackURL, Response, Options),
+		^^check_options(Options),
+		^^merge_options(Options, MergedOptions),
+		expected_provider(Session, MergedOptions, Provider),
+		parse_response(CallbackURL, Response, Provider, MergedOptions),
 		(	Response = authorization_error(_) ->
 			domain_error(open_id_authorization_response, authorization_error(Response))
 		;	Response = authorization_response(Properties),
@@ -87,6 +117,12 @@
 			;	domain_error(open_id_authorization_response, state_mismatch(ExpectedState, ActualState))
 			)
 		).
+
+	expected_provider(session(Properties), _Options, Properties) :-
+		^^option(issuer(_), Properties),
+		!.
+	expected_provider(_Session, Options, Properties) :-
+		^^option(provider(Properties), Options, provider([])).
 
 	callback_pairs(CallbackURL, Options, Pairs) :-
 		parse_callback_components(CallbackURL, Components),
@@ -151,24 +187,31 @@
 			Properties
 		).
 
-	validate_issuer(Response, Options) :-
-		(	^^option(provider(ProviderProperties), Options),
-			response_issuer(Response, Issuer) ->
-			^^provider_property(provider(ProviderProperties), issuer, ExpectedIssuer),
+	validate_issuer(Response, Provider) :-
+		(	^^option(issuer(ExpectedIssuer), Provider) ->
+			validate_response_issuer(Response, Provider, ExpectedIssuer)
+		;	true
+		).
+
+	validate_response_issuer(Response, Provider, ExpectedIssuer) :-
+		(	response_issuer(Response, Issuer) ->
 			(	Issuer == ExpectedIssuer ->
 				true
 			;	domain_error(open_id_authorization_response, issuer_mismatch(ExpectedIssuer, Issuer))
 			)
+		;	^^option(authorization_response_iss_parameter_supported(true), Provider) ->
+			domain_error(open_id_authorization_response, missing(iss))
 		;	true
 		).
 
 	response_issuer(authorization_response(Properties), Issuer) :-
-		response_property(Properties, iss, Issuer).
+		^^option(iss(Issuer), Properties).
 	response_issuer(authorization_error(Properties), Issuer) :-
-		response_property(Properties, iss, Issuer).
+		^^option(iss(Issuer), Properties).
 
 	required_response_pair(Pairs, Name, Value) :-
-		(	response_pair(Pairs, Name, Value) ->
+		(	response_pair(Pairs, Name, Value),
+			Value \== '' ->
 			true
 		;	domain_error(open_id_authorization_response, missing(Name))
 		).
