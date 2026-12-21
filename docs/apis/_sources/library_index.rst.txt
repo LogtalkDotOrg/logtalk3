@@ -1997,14 +1997,24 @@ To load any library (including developer tools, ports, and contributions), use t
    :maxdepth: 1
 
    jwt <jwt_0>
+   jwt(Representation) <jwt_1>
    jwt_claims <jwt_claims_0>
+   jwt_claims(Representation) <jwt_claims_1>
    jwt_compact <jwt_compact_0>
+   jwt_compact(Representation) <jwt_compact_1>
    jwt_der <jwt_der_0>
+   jwt_der(Representation) <jwt_der_1>
    jwt_helpers <jwt_helpers_0>
+   jwt_helpers(Representation) <jwt_helpers_1>
+   jwt_json(Representation) <jwt_json_1>
    jwt_jwa <jwt_jwa_0>
+   jwt_jwa(Representation) <jwt_jwa_1>
    jwt_jwk <jwt_jwk_0>
+   jwt_jwk(Representation) <jwt_jwk_1>
    jwt_jwks <jwt_jwks_0>
+   jwt_jwks(Representation) <jwt_jwks_1>
    jwt_jws <jwt_jws_0>
+   jwt_jws(Representation) <jwt_jws_1>
    jwt_openssl <jwt_openssl_0>
 
 :ref:`kcenters_clusterer <library_kcenters_clusterer>`

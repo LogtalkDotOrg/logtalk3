@@ -223,10 +223,15 @@ IP-literal hosts.
 response bodies incrementally. The `read_response_entity/3` predicate
 reads a complete response body after its headers.
 
-* ADDED: The `http_client::open_sse/6` and `http_sse::open/5` predicates
+* ADDED: The `http_client` library predicates `open_sse/6` and `open/5`
 open an SSE stream with an explicit HTTP method and request body. The
 `http_sse` library also provides `parse_event/2` and `generate_event/2`
 for individual SSE records.
+
+* ADDED: The `jwt(Representation)` and `open_id(Representation)` objects
+support `atom`, `chars`, and `codes` for JSON text. The existing objects
+default to atoms. All three OpenID representations share the JWKS cache
+and validate options in the caller's representation.
 
 * IMPROVED: The RDF libraries with representation-parametric term, graph,
 dataset, store, syntax, isomorphism, and canonicalization implementations.
@@ -399,6 +404,18 @@ exchange once. `s3_session::close/1` throws
 HTTP exchange or is closing an idle pool. The session remains open, and callers
 can retry once the operation finishes.
 
+* IMPROVED: Compact JWT parsing stops at the third separator in malformed
+tokens. Header and claims lookups extract only the requested segment, and
+`decode/3` skips constructing the signing input.
+
+* IMPROVED: When verifying a token against a supplied JWK Set, `jwt` and
+`open_id` check the header and algorithm policy once, filter keys by their
+metadata, and validate key material as they try each candidate.
+
+* IMPROVED: The `jwt` library checks for duplicate JSON member names by
+sorting the names. It rejects unsupported `crit` headers without looking
+up each listed extension. Both changes avoid quadratic scans.
+
 * UPDATED: The `http_socket_transport` library's `http_transport_protocol`
 and the `http_client`, `http_client_core`, `http_session`, `http_digest`,
 `http_router`, `http_oauth`, `http_sse`, `http_websocket`, and
@@ -409,6 +426,45 @@ exceptions they propagate from `http_core` request validation and from
 * FIXED: The `gravatar` library now hashes the UTF-8 bytes of email addresses,
 producing the correct hashes for addresses with non-ASCII characters. Email
 normalization trims ASCII whitespace and lowercases only ASCII letters.
+
+* FIXED: Compact JWT decoding raises `domain_error(jwt_compact_serialization, Token)`
+for invalid Base64URL segment lengths or invalid UTF-8 in the header or claims.
+Both `decode/3` and `decode/5` reject padding and invalid Base64URL characters
+in the signature segment.
+
+* FIXED: The `jwt` library rejects failed signature checks, malformed key IDs,
+and public keys of the wrong type for the signature algorithm. Tokens expire
+at the exact expiration boundary, including clock skew.
+
+* FIXED: The `jwt` library checks each `claim_policy/1` rule before decoding
+the token and requires every `openssl_arguments/1` element to be an atom.
+
+* FIXED: When signing or verifying a token, `jwt` requires strings for
+`iss`, `sub`, and `jti` when present. The `aud` claim accepts a string or
+a nonempty array of strings. Verification checks every audience before
+applying claim policies.
+
+* FIXED: Standalone `jwt::validate_claims/3` and `jwt::validate_claim/3`
+check registered string and audience types before applying policies.
+`validate_claim/3` also validates options and applies the default clock skew.
+
+* FIXED: The `jwt` and `open_id` libraries distinguish the JSON strings
+`"{}"` and `"[]"` from empty objects and arrays when validating key IDs,
+key types, discovery metadata, OpenID claims, and token responses.
+Existing predicates still return strings as atoms.
+
+* FIXED: When signing with atoms, `jwt` encodes `kid`, `iss`, `sub`, and
+`jti` as strings even for `'{}'` and `'[]'`. Signing rejects mixed text
+representations for header and claim names to prevent duplicate JSON names.
+
+* FIXED: The `jwt` library rejects duplicate JWK Set members and filters
+out undersized `HS256` keys, keys with non-string `kid`, `alg`, or `use`
+members, and keys with invalid or repeated `key_ops` values. Key selection
+matches IDs exactly and honors `use` and `key_ops`.
+
+* FIXED: The `jwt` library rejects unbound or incorrectly represented member
+names in supplied headers and JWK Sets. Member lookup no longer binds
+variables in member names.
 
 * FIXED: The `http_core` library emits explicit `binary(Bytes)` body
 payloads byte for byte, regardless of the declared media type.

@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="jwt_jwks" href="jwt_jwks_0.html" />
-    <link rel="prev" title="jwt_jwa" href="jwt_jwa_0.html" />
+    <link rel="next" title="jwt_jwk(Representation)" href="jwt_jwk_1.html" />
+    <link rel="prev" title="jwt_jwa(Representation)" href="jwt_jwa_1.html" />
    
 </head>
 
@@ -249,14 +249,24 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#jtms"><span class="xref std std-ref">jtms</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#jwt"><span class="xref std std-ref">jwt</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="jwt_0.html">jwt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_1.html">jwt(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_claims_0.html">jwt_claims</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_claims_1.html">jwt_claims(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_compact_0.html">jwt_compact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_compact_1.html">jwt_compact(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_der_0.html">jwt_der</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_der_1.html">jwt_der(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_helpers_0.html">jwt_helpers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_helpers_1.html">jwt_helpers(Representation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_json_1.html">jwt_json(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_jwa_0.html">jwt_jwa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_jwa_1.html">jwt_jwa(Representation)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">jwt_jwk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_jwk_1.html">jwt_jwk(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_jwks_0.html">jwt_jwks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_jwks_1.html">jwt_jwks(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_jws_0.html">jwt_jws</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_jws_1.html">jwt_jws(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_openssl_0.html">jwt_openssl</a></li>
 </ul>
 </li>
@@ -518,7 +528,7 @@
   <p class="right" id="jwt-jwk-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="jwt-jwk">
 <h1><code class="docutils literal notranslate"><span class="pre">jwt_jwk</span></code><a class="headerlink" href="#jwt-jwk" title="Link to this heading"></a></h1>
-<p>JSON Web Key normalization and key material helpers.</p>
+<p>Default jwt_jwk object using atoms for JSON text.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -527,8 +537,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:2</div>
-<div class="line"><strong>Date:</strong> 2026-12-02</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-21</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -537,14 +547,9 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Imports:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="jwt_helpers_0.html#jwt-helpers-0"><span class="std std-ref">jwt_helpers</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="jwt_der_0.html#jwt-der-0"><span class="std std-ref">jwt_der</span></a></div>
-<div class="line"><a class="reference internal" href="list_0.html#list-0"><span class="std std-ref">list</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="jwt_jwk_1.html#jwt-jwk-1"><span class="std std-ref">jwt_jwk(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -556,115 +561,21 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a></div>
+<div class="line"> <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="jwt_jwk_1.html#jwt-jwk-1-compatible-key-2"><span class="std std-ref">compatible_key/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="jwt_jwk_1.html#jwt-jwk-1-public-key-pem-2"><span class="std std-ref">public_key_pem/2</span></a>  <a class="reference internal" href="jwt_jwk_1.html#jwt-jwk-1-symmetric-key-bytes-2"><span class="std std-ref">symmetric_key_bytes/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
 <ul class="simple">
-<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p>
-<ul>
-<li><p><a class="reference internal" href="#public-key-pem-2" id="id2"><code class="docutils literal notranslate"><span class="pre">public_key_pem/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#symmetric-key-bytes-2" id="id3"><code class="docutils literal notranslate"><span class="pre">symmetric_key_bytes/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#compatible-key-2" id="id4"><code class="docutils literal notranslate"><span class="pre">compatible_key/2</span></code></a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id5">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id6">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id7">Operators</a></p></li>
+<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id4">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
-<section id="public-key-pem-2">
-<span id="jwt-jwk-0-public-key-pem-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">public_key_pem/2</span></code></a><a class="headerlink" href="#public-key-pem-2" title="Link to this heading"></a></h3>
-<p>Converts a supported JWK public key into PEM SubjectPublicKeyInfo text.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public_key_pem(Key,PEM)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public_key_pem(+term,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is not a supported RSA or P-256 EC public JWK:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_jwk_public_key,Key)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> contains Base64URL data with characters outside the Base64URL alphabet:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
-<section id="symmetric-key-bytes-2">
-<span id="jwt-jwk-0-symmetric-key-bytes-2"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">symmetric_key_bytes/2</span></code></a><a class="headerlink" href="#symmetric-key-bytes-2" title="Link to this heading"></a></h3>
-<p>Extracts symmetric key bytes from an atom, byte wrapper, or octet JWK.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">symmetric_key_bytes(Key,Bytes)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">symmetric_key_bytes(+term,-list(byte))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is not an atom, byte wrapper, or octet JWK with Base64URL key material:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_symmetric_key,Key)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> contains Base64URL data with characters outside the Base64URL alphabet:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="compatible-key-2">
-<span id="jwt-jwk-0-compatible-key-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compatible_key/2</span></code></a><a class="headerlink" href="#compatible-key-2" title="Link to this heading"></a></h3>
-<p>Succeeds when a key is compatible with the requested JWT algorithm.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">compatible_key(Key,Algorithm)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">compatible_key(+term,+atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one</span></code></div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
 <p>(no local declarations; see entity ancestors if any)</p>
@@ -683,8 +594,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="jwt_jwa_0.html" class="btn btn-neutral float-left" title="jwt_jwa" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="jwt_jwks_0.html" class="btn btn-neutral float-right" title="jwt_jwks" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="jwt_jwa_1.html" class="btn btn-neutral float-left" title="jwt_jwa(Representation)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="jwt_jwk_1.html" class="btn btn-neutral float-right" title="jwt_jwk(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -3451,27 +3451,47 @@ To load an entity, always load the library that includes it using the goal ``log
       :maxdepth: 1
 
       jwt <jwt_0>
+      jwt(Representation) <jwt_1>
       jwt_claims <jwt_claims_0>
+      jwt_claims(Representation) <jwt_claims_1>
       jwt_compact <jwt_compact_0>
+      jwt_compact(Representation) <jwt_compact_1>
       jwt_der <jwt_der_0>
+      jwt_der(Representation) <jwt_der_1>
       jwt_helpers <jwt_helpers_0>
+      jwt_helpers(Representation) <jwt_helpers_1>
+      jwt_json(Representation) <jwt_json_1>
       jwt_jwa <jwt_jwa_0>
+      jwt_jwa(Representation) <jwt_jwa_1>
       jwt_jwk <jwt_jwk_0>
+      jwt_jwk(Representation) <jwt_jwk_1>
       jwt_jwks <jwt_jwks_0>
+      jwt_jwks(Representation) <jwt_jwks_1>
       jwt_jws <jwt_jws_0>
+      jwt_jws(Representation) <jwt_jws_1>
       jwt_openssl <jwt_openssl_0>
 
 .. only:: latex
 
    * :doc:`jwt <jwt_0>`
+   * :doc:`jwt(Representation) <jwt_1>`
    * :doc:`jwt_claims <jwt_claims_0>`
+   * :doc:`jwt_claims(Representation) <jwt_claims_1>`
    * :doc:`jwt_compact <jwt_compact_0>`
+   * :doc:`jwt_compact(Representation) <jwt_compact_1>`
    * :doc:`jwt_der <jwt_der_0>`
+   * :doc:`jwt_der(Representation) <jwt_der_1>`
    * :doc:`jwt_helpers <jwt_helpers_0>`
+   * :doc:`jwt_helpers(Representation) <jwt_helpers_1>`
+   * :doc:`jwt_json(Representation) <jwt_json_1>`
    * :doc:`jwt_jwa <jwt_jwa_0>`
+   * :doc:`jwt_jwa(Representation) <jwt_jwa_1>`
    * :doc:`jwt_jwk <jwt_jwk_0>`
+   * :doc:`jwt_jwk(Representation) <jwt_jwk_1>`
    * :doc:`jwt_jwks <jwt_jwks_0>`
+   * :doc:`jwt_jwks(Representation) <jwt_jwks_1>`
    * :doc:`jwt_jws <jwt_jws_0>`
+   * :doc:`jwt_jws(Representation) <jwt_jws_1>`
    * :doc:`jwt_openssl <jwt_openssl_0>`
 
 ``library/kcenters_clusterer/``

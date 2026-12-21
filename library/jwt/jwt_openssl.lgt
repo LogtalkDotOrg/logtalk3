@@ -4,15 +4,27 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 :- object(jwt_openssl).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-06-26,
+		date is 2026-12-21,
 		comment is 'OpenSSL-backed JWS signature verification helpers.'
 	]).
 
@@ -37,25 +49,23 @@
 
 	:- uses(os, [
 		delete_file/1, operating_system_type/1, path_concat/3, resolve_command_path/2,
-		temporary_directory/1
+		shell/2, temporary_directory/1
 	]).
 
 	:- uses(user, [
-		atomic_list_concat/2
+		atomic_list_concat/2, setup_call_cleanup/3
 	]).
 
 	verify(Algorithm, PEM, SigningInput, Signature0, Options) :-
 		openssl_executable(Options, OpenSSL),
 		signature_bytes(Algorithm, Signature0, Signature),
 		temporary_files(PublicKeyFile, DataFile, SignatureFile),
-		write_verification_files(PublicKeyFile, PEM, DataFile, SigningInput, SignatureFile, Signature),
-		(	catch(
-				run_openssl_verify(OpenSSL, Algorithm, PublicKeyFile, DataFile, SignatureFile),
-				Error,
-				(cleanup_temporary_files([PublicKeyFile, DataFile, SignatureFile]), throw(Error))
-			) ->
+		setup_call_cleanup(
+			true,
+			(	write_verification_files(PublicKeyFile, PEM, DataFile, SigningInput, SignatureFile, Signature),
+				run_openssl_verify(OpenSSL, Algorithm, PublicKeyFile, DataFile, SignatureFile)
+			),
 			cleanup_temporary_files([PublicKeyFile, DataFile, SignatureFile])
-		;	cleanup_temporary_files([PublicKeyFile, DataFile, SignatureFile])
 		).
 
 	openssl_executable(Options, Path) :-
@@ -93,15 +103,16 @@
 			'"', OpenSSL, '" dgst ', DigestArgument, ' -verify "', PublicKeyFile,
 			'" -signature "', SignatureFile, '" "', DataFile, '"', Redirection
 		], Command),
-		os::shell(Command).
-
-	openssl_digest_argument('RS256', '-sha256').
-	openssl_digest_argument('ES256', '-sha256').
+		shell(Command, Status),
+		Status == 0.
 
 	output_redirection(' > nul 2>&1') :-
 		operating_system_type(windows),
 		!.
 	output_redirection(' > /dev/null 2>&1').
+
+	openssl_digest_argument('RS256', '-sha256').
+	openssl_digest_argument('ES256', '-sha256').
 
 	cleanup_temporary_files([]).
 	cleanup_temporary_files([File| Files]) :-
@@ -110,19 +121,14 @@
 
 	write_atom_file(File, Atom) :-
 		atom_codes(Atom, Codes),
-		open(File, write, Stream, [type(binary)]),
-		write_codes(Codes, Stream),
-		close(Stream).
+		write_bytes_file(File, Codes).
 
 	write_bytes_file(File, Bytes) :-
-		open(File, write, Stream, [type(binary)]),
-		write_bytes(Bytes, Stream),
-		close(Stream).
-
-	write_codes([], _Stream).
-	write_codes([Code| Codes], Stream) :-
-		put_byte(Stream, Code),
-		write_codes(Codes, Stream).
+		setup_call_cleanup(
+			open(File, write, Stream, [type(binary)]),
+			write_bytes(Bytes, Stream),
+			close(Stream)
+		).
 
 	write_bytes([], _Stream).
 	write_bytes([Byte| Bytes], Stream) :-

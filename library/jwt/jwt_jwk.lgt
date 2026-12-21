@@ -4,17 +4,32 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(jwt_jwk,
-	imports(jwt_helpers)).
+:- object(jwt_jwk(_Representation_),
+	imports(jwt_helpers(_Representation_))).
 
 	:- info([
-		version is 1:0:2,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
-		comment is 'JSON Web Key normalization and key material helpers.'
+		date is 2026-12-21,
+		comment is 'JSON Web Key normalization and key material helpers.',
+		parameters is [
+			'Representation' - 'JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.'
+		]
 	]).
 
 	:- public(public_key_pem/2).
@@ -51,7 +66,7 @@
 	]).
 
 	public_key_pem(Key, PEM) :-
-		jwt_der::public_key_pem(Key, PEM).
+		jwt_der(_Representation_)::public_key_pem(Key, PEM).
 
 	symmetric_key_bytes(Key, Bytes) :-
 		atom(Key),
@@ -63,11 +78,10 @@
 		valid_symmetric_key_bytes(bytes(Bytes), Bytes),
 		!.
 	symmetric_key_bytes(Key, Bytes) :-
-		^^json_member(kty, Key, 'oct'),
-		^^json_member(k, Key, Encoded),
-		atom(Encoded),
-		!,
+		^^json_atom_member(kty, Key, 'oct'),
+		^^json_atom_member(k, Key, Encoded),
 		^^base64url_atom_bytes(Encoded, Bytes),
+		!,
 		valid_symmetric_key_bytes(Key, Bytes).
 	symmetric_key_bytes(Key, _) :-
 		domain_error(jwt_symmetric_key, Key).
@@ -79,27 +93,13 @@
 		; 	Key = bytes(Bytes),
 			byte_list(Bytes),
 			symmetric_key_bytes_length(Bytes)
-		; 	^^json_member(kty, Key, 'oct'),
-			^^json_member(k, Key, Encoded),
-			atom(Encoded),
+		; 	^^json_atom_member(kty, Key, 'oct'),
+			^^json_atom_member(k, Key, Encoded),
 			catch((^^base64url_atom_bytes(Encoded, Bytes), symmetric_key_bytes_length(Bytes)), _, fail)
 		),
 		!.
-	compatible_key(Key, 'RS256') :-
-		^^json_member(kty, Key, 'RSA'),
-		^^json_member(n, Key, N),
-		atom(N),
-		^^json_member(e, Key, E),
-		atom(E),
-		!.
-	compatible_key(Key, 'ES256') :-
-		^^json_member(kty, Key, 'EC'),
-		^^json_member(crv, Key, 'P-256'),
-		^^json_member(x, Key, X),
-		atom(X),
-		^^json_member(y, Key, Y),
-		atom(Y),
-		!.
+	compatible_key(Key, Algorithm) :-
+		jwt_der(_Representation_)::valid_public_key(Key, Algorithm).
 
 	byte_list([]).
 	byte_list([Byte| Bytes]) :-
@@ -117,5 +117,18 @@
 	symmetric_key_bytes_length(Bytes) :-
 		length(Bytes, Length),
 		Length >= 32.
+
+:- end_object.
+
+
+:- object(jwt_jwk,
+	extends(jwt_jwk(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default jwt_jwk object using atoms for JSON text.'
+	]).
 
 :- end_object.

@@ -4,17 +4,32 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(jwt_jwa,
-	imports(jwt_helpers)).
+:- object(jwt_jwa(_Representation_),
+	imports(jwt_helpers(_Representation_))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-06,
-		comment is 'JSON Web Algorithm metadata and header helpers.'
+		date is 2026-12-21,
+		comment is 'JSON Web Algorithm metadata and header helpers.',
+		parameters is [
+			'Representation' - 'JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.'
+		]
 	]).
 
 	:- public(header_algorithm/2).
@@ -28,7 +43,7 @@
 	]).
 
 	:- public(header_key_id/2).
-	:- mode(header_key_id(+term, -atom), zero_or_one).
+	:- mode(header_key_id(+term, -term), zero_or_one).
 	:- info(header_key_id/2, [
 		comment is 'Extracts the optional key identifier from a JWT header.',
 		argnames is ['Header', 'KeyId']
@@ -40,7 +55,18 @@
 		comment is 'Validates a JWT header object and rejects unsupported critical header parameters.',
 		argnames is ['Header'],
 		exceptions is [
-			'``Header`` is not a JSON object, contains duplicate member names, or contains unsupported critical header parameters' - domain_error(jwt_header, 'Header')
+			'``Header`` contains a non-string ``kid`` or unsupported critical header parameters' - domain_error(jwt_header, 'Header'),
+			'``Header`` is not a JSON object or contains duplicate member names' - domain_error(jwt_json_object, 'Header')
+		]
+	]).
+
+	:- public(validate_header_fields/1).
+	:- mode(validate_header_fields(+term), one_or_error).
+	:- info(validate_header_fields/1, [
+		comment is 'Checks the optional key identifier and critical parameters after compact decoding has checked the object and its member names.',
+		argnames is ['Header'],
+		exceptions is [
+			'``Header`` contains a non-string ``kid`` or unsupported critical header parameters' - domain_error(jwt_header, 'Header')
 		]
 	]).
 
@@ -80,22 +106,39 @@
 	]).
 
 	validate_header(Header) :-
-		( 	^^json_object(Header),
-			validate_critical_headers(Header) ->
+		^^json_object(Header),
+		validate_header_fields(Header).
+
+	validate_header_fields(Header) :-
+		% No critical extensions are supported, so the presence of crit suffices.
+		(	\+ ^^json_member(crit, Header, _),
+			(	^^json_member(kid, Header, Value) ->
+				key_id(Value, _)
+			;	true
+			) ->
 			true
 		; 	domain_error(jwt_header, Header)
 		).
 
 	header_algorithm(Header, Algorithm) :-
-		(	^^json_member(alg, Header, Algorithm),
-			atom(Algorithm) ->
+		(	^^json_atom_member(alg, Header, Algorithm) ->
 			true
 		;	domain_error(jwt_header, Header)
 		).
 
 	header_key_id(Header, KeyId) :-
-		^^json_member(kid, Header, KeyId),
-		atom(KeyId).
+		^^json_member(kid, Header, Value),
+		key_id(Value, KeyId).
+
+	key_id(Value, KeyId) :-
+		^^json_string(Value),
+		!,
+		KeyId = Value.
+	% Callers using atoms can supply an explicit string for a literal "{}" or "[]".
+	key_id(codes(Codes), KeyId) :-
+		_Representation_ == atom,
+		type::valid(codes, Codes),
+		atom_codes(KeyId, Codes).
 
 	allowed_algorithm(Algorithm, Options) :-
 		( 	Algorithm == none ->
@@ -130,21 +173,17 @@
 		; 	true
 		).
 
-	validate_critical_headers(Header) :-
-		( 	^^json_member(crit, Header, CriticalHeaders) ->
-			list::valid(CriticalHeaders),
-			CriticalHeaders \== [],
-			^^atom_list(CriticalHeaders),
-			critical_headers_present(CriticalHeaders, Header),
-			understood_critical_headers(CriticalHeaders)
-		; 	true
-		).
+:- end_object.
 
-	critical_headers_present([], _Header).
-	critical_headers_present([Name| Names], Header) :-
-		^^json_member(Name, Header, _),
-		critical_headers_present(Names, Header).
 
-	understood_critical_headers([]).
+:- object(jwt_jwa,
+	extends(jwt_jwa(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default jwt_jwa object using atoms for JSON text.'
+	]).
 
 :- end_object.

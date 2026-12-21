@@ -1,0 +1,254 @@
+.. index:: single: jwt_json(Representation)
+.. _jwt_json/1:
+
+.. rst-class:: right
+
+**category**
+
+``jwt_json(Representation)``
+============================
+
+* ``Representation`` - JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.
+
+
+JSON text conversions shared by JWT and OpenID.
+
+| **Availability:** 
+|    ``logtalk_load(jwt(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`string(Representation) <string/1>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: json_text/2
+.. _jwt_json/1::json_text/2:
+
+``json_text/2``
+^^^^^^^^^^^^^^^
+
+Converts between a protocol atom and a JSON string or member name.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_text(Atom,Text)``
+| **Mode and number of proofs:**
+|    ``json_text(+atom,-term)`` - ``one``
+|    ``json_text(-atom,+term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: json_string/1
+.. _jwt_json/1::json_string/1:
+
+``json_string/1``
+^^^^^^^^^^^^^^^^^
+
+Checks the representation of a JSON string without converting it to an atom.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_string(Text)``
+| **Mode and number of proofs:**
+|    ``json_string(+term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: json_atom_member/3
+.. _jwt_json/1::json_atom_member/3:
+
+``json_atom_member/3``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Reads a JSON string member as a protocol atom.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_atom_member(Name,Object,Atom)``
+| **Mode and number of proofs:**
+|    ``json_atom_member(+atom,+term,?atom)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: json_member/3
+.. _jwt_json/1::json_member/3:
+
+``json_member/3``
+^^^^^^^^^^^^^^^^^
+
+Looks up a JSON object member by name.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_member(Key,Object,Value)``
+| **Mode and number of proofs:**
+|    ``json_member(+atom,+term,-term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: is_jwk_set/1
+.. _jwt_json/1::is_jwk_set/1:
+
+``is_jwk_set/1``
+^^^^^^^^^^^^^^^^
+
+Distinguishes a supplied JWK Set from a single key without instantiating member names.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``is_jwk_set(KeyOrJWKSet)``
+| **Mode and number of proofs:**
+|    ``is_jwk_set(+term)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    A member examined while looking for ``keys`` is malformed or has an invalid name:
+|        ``domain_error(jwt_json_object,KeyOrJWKSet)``
+
+
+------------
+
+.. index:: object_member/3
+.. _jwt_json/1::object_member/3:
+
+``object_member/3``
+^^^^^^^^^^^^^^^^^^^
+
+Looks up an already represented member name without building a list of pairs.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``object_member(Object,Key,Value)``
+| **Mode and number of proofs:**
+|    ``object_member(+term,+term,-term)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: json_member_default/4
+.. _jwt_json/1::json_member_default/4:
+
+``json_member_default/4``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns a JSON object member value or a default when the key is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_member_default(Key,Object,Default,Value)``
+| **Mode and number of proofs:**
+|    ``json_member_default(+atom,+term,+term,-term)`` - ``one``
+
+
+------------
+
+.. index:: json_object_pairs/2
+.. _jwt_json/1::json_object_pairs/2:
+
+``json_object_pairs/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Extracts the key-value pairs from a JSON object term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``json_object_pairs(Object,Pairs)``
+| **Mode and number of proofs:**
+|    ``json_object_pairs(+term,-list(compound))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: pair_key_value/3
+.. _jwt_json/1::pair_key_value/3:
+
+``pair_key_value/3``
+^^^^^^^^^^^^^^^^^^^^
+
+Extracts the key and value from a JSON pair compound term.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``pair_key_value(Pair,Key,Value)``
+| **Mode and number of proofs:**
+|    ``pair_key_value(+compound,-term,-term)`` - ``one``
+
+
+------------
+
+.. index:: convert_json/4
+.. _jwt_json/1::convert_json/4:
+
+``convert_json/4``
+^^^^^^^^^^^^^^^^^^
+
+Converts JSON terms when crossing a validation or cache boundary.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``convert_json(From,To,JSON,Converted)``
+| **Mode and number of proofs:**
+|    ``convert_json(+atom,+atom,+term,-term)`` - ``one``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

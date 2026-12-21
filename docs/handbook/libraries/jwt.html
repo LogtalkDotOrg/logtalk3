@@ -249,6 +249,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#options">Options</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#validation-policy">Validation policy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#json-text-representation">JSON text representation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#basic-usage">Basic usage</a></li>
 </ul>
 </li>
@@ -498,7 +499,8 @@ verification. <code class="docutils literal notranslate"><span class="pre">ES256
 arithmetic.</p>
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">openssl</span></code> command must be available on the current <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
+<p>The command-line verifier uses <code class="docutils literal notranslate"><span class="pre">openssl</span></code> from the current <code class="docutils literal notranslate"><span class="pre">PATH</span></code> by
+default.</p>
 <p>On macOS, it can be installed using e.g. Homebrew:</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span><span class="err">$</span> brew install openssl
 </pre></div>
@@ -564,25 +566,38 @@ algorithm. The default is <code class="docutils literal notranslate"><span class
 <li><p><code class="docutils literal notranslate"><span class="pre">allow_missing_exp(Boolean)</span></code> - Allows tokens without an <code class="docutils literal notranslate"><span class="pre">exp</span></code>
 claim when set to <code class="docutils literal notranslate"><span class="pre">true</span></code>. The default is <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">clock_skew(Seconds)</span></code> - Non-negative numeric leeway, in seconds, for
-time claim validation. The default is <code class="docutils literal notranslate"><span class="pre">60</span></code>.</p></li>
+time claim validation. The default is <code class="docutils literal notranslate"><span class="pre">60</span></code>, including for standalone
+calls to <code class="docutils literal notranslate"><span class="pre">validate_claim/3</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">now(Timestamp)</span></code> - Numeric timestamp to use instead of the current
 operating system time when validating time claims.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">max_age(Seconds)</span></code> - Non-negative maximum age, in seconds, for
 policies that validate an <code class="docutils literal notranslate"><span class="pre">iat</span></code> claim as <code class="docutils literal notranslate"><span class="pre">time(issued_at)</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">required_claims(Names)</span></code> - List of claim-name atoms that must be
 present when validating claims. The default is <code class="docutils literal notranslate"><span class="pre">[]</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">claim_policy(Policy)</span></code> - Claim policy list applied by <code class="docutils literal notranslate"><span class="pre">verify/4</span></code>
-and <code class="docutils literal notranslate"><span class="pre">verify/5</span></code> after signature verification. When calling
-<code class="docutils literal notranslate"><span class="pre">validate_claims/3</span></code> directly, pass the policy as the second argument
-instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">claim_policy(Policy)</span></code> - List of <code class="docutils literal notranslate"><span class="pre">claim(Name,</span> <span class="pre">Rule)</span></code> terms. Each
+name is an atom. Verification checks the policy before decoding the
+token and applies it after signature verification. When calling
+<code class="docutils literal notranslate"><span class="pre">validate_claims/3</span></code> directly, pass the policy as the second
+argument.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">required</span></code> checks that the claim is present.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">expected(Value)</span></code> and <code class="docutils literal notranslate"><span class="pre">contains(Value)</span></code> require a fully
+instantiated value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">one_of(Values)</span></code> requires a list of fully instantiated values.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">time(Kind)</span></code> accepts <code class="docutils literal notranslate"><span class="pre">expiration</span></code>, <code class="docutils literal notranslate"><span class="pre">not_before</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">issued_at</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">custom(Verifier)</span></code> requires a callable closure. Verification calls
+it with the claims, claim name, claim value, and merged options.</p></li>
+</ul>
+</li>
 </ul>
 <p>OpenSSL options:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">openssl_executable(Executable)</span></code> - Atom naming the OpenSSL
 executable or its path. The default command name is <code class="docutils literal notranslate"><span class="pre">openssl</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">openssl_arguments(Arguments)</span></code> - List accepted by the option checker
-for OpenSSL command customization. The current facade implementation
-does not add these arguments to the generated OpenSSL command.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">openssl_arguments(Arguments)</span></code> - List of atoms. The option checker
+validates the arguments, but the JWT verifier currently omits them
+from the OpenSSL command.</p></li>
 </ul>
 </section>
 <section id="validation-policy">
@@ -590,12 +605,18 @@ does not add these arguments to the generated OpenSSL command.</p></li>
 <p>The verification predicates apply a conservative JWT validation policy
 in addition to signature verification:</p>
 <ul class="simple">
+<li><p>Compact token parsing checks the Base64URL length of all three
+segments. An impossible segment length or invalid UTF-8 in a decoded
+header or claims segment raises
+<code class="docutils literal notranslate"><span class="pre">domain_error(jwt_compact_serialization,</span> <span class="pre">Token)</span></code>. Both <code class="docutils literal notranslate"><span class="pre">decode/3</span></code>
+and <code class="docutils literal notranslate"><span class="pre">decode/5</span></code> check the signature encoding without verifying the
+signature. Padding and characters outside the Base64URL alphabet raise
+<code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code> for segments of valid length.</p></li>
 <li><p>JWT headers and claims must decode to JSON objects. Objects with
 duplicate member names are rejected instead of using first-wins or
 last-wins semantics.</p></li>
-<li><p>JWS <code class="docutils literal notranslate"><span class="pre">crit</span></code> header parameters are rejected unless explicitly
-supported by the library. The current implementation does not support
-extension header parameters that can be marked critical.</p></li>
+<li><p>The library supports no critical JWS extensions. It rejects any header
+containing <code class="docutils literal notranslate"><span class="pre">crit</span></code> without inspecting the listed extension names.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">exp</span></code> claim is required by default. This is stricter than the
 base JWT specification, where registered claims are optional. Use the
 option <code class="docutils literal notranslate"><span class="pre">allow_missing_exp(true)</span></code> when verifying tokens whose issuer
@@ -603,24 +624,128 @@ legitimately omits this claim.</p></li>
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">allow_algorithms/1</span></code> to configure the allowed algorithm set. Use
 <code class="docutils literal notranslate"><span class="pre">algorithm/1</span></code> when the caller expects one exact JOSE <code class="docutils literal notranslate"><span class="pre">alg</span></code> value.
 When both options are present, both constraints must be satisfied.</p></li>
-<li><p>When verifying with a JWK Set, all keys matching the token header
-<code class="docutils literal notranslate"><span class="pre">alg</span></code> and optional <code class="docutils literal notranslate"><span class="pre">kid</span></code> are tried in set order until a signature
-verifies. Verification fails only after all matching candidate keys
-fail.</p></li>
+<li><p>A JWT header’s optional <code class="docutils literal notranslate"><span class="pre">kid</span></code> must be a string. Verification checks
+the JSON type before matching the identifier, including the literal
+strings <code class="docutils literal notranslate"><span class="pre">&quot;none&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;{}&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;[]&quot;</span></code>.</p></li>
+<li><p>Signing and verification require JSON strings for <code class="docutils literal notranslate"><span class="pre">iss</span></code>, <code class="docutils literal notranslate"><span class="pre">sub</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">jti</span></code> when present. The optional <code class="docutils literal notranslate"><span class="pre">aud</span></code> claim can be a string
+or a nonempty array of strings. An empty array identifies no
+recipient. Verification checks every audience after verifying the
+signature and before converting claims to the caller’s representation
+or applying claim policies.</p></li>
+<li><p>Standalone <code class="docutils literal notranslate"><span class="pre">validate_claims/3</span></code> checks the same four claim types even
+when the policy list is empty. <code class="docutils literal notranslate"><span class="pre">validate_claim/3</span></code> checks only the
+named claim. Both check every element of an audience array before
+testing membership.</p></li>
+<li><p>JWK Sets and their key objects must have unique member names in the
+selected text representation. Unbound names are invalid. The optional
+JWK members <code class="docutils literal notranslate"><span class="pre">kid</span></code>, <code class="docutils literal notranslate"><span class="pre">alg</span></code>, and <code class="docutils literal notranslate"><span class="pre">use</span></code> must be strings. Key
+selection checks the header <code class="docutils literal notranslate"><span class="pre">alg</span></code>, respects both <code class="docutils literal notranslate"><span class="pre">use</span></code> and
+<code class="docutils literal notranslate"><span class="pre">key_ops</span></code>, and skips unusable entries even when the header omits
+<code class="docutils literal notranslate"><span class="pre">kid</span></code>. When present, <code class="docutils literal notranslate"><span class="pre">key_ops</span></code> must be an array of distinct
+strings and include <code class="docutils literal notranslate"><span class="pre">&quot;verify&quot;</span></code> for a verification key. Matching keys
+are tried in set order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">jwt_jwks::select_keys/4</span></code> validates key material before returning
+keys. <code class="docutils literal notranslate"><span class="pre">jwt_jwks::candidate_keys/4</span></code> filters by header and key
+metadata only. Both check the supplied header and options. During
+verification, the key source uses
+<code class="docutils literal notranslate"><span class="pre">candidates_for_validated_header/3</span></code> after the verifier has checked
+the header and algorithm policy. The verifier validates key material
+as it tries each candidate. Invalid or duplicate member names raise
+<code class="docutils literal notranslate"><span class="pre">domain_error(jwt_json_object,</span> <span class="pre">Object)</span></code> with the offending set or
+key.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">jwt_jwks::validate/3</span></code> returns the filtered set and prepares
+eligible public keys as <code class="docutils literal notranslate"><span class="pre">key(Algorithm,</span> <span class="pre">Identifier,</span> <span class="pre">PEM)</span></code> in set
+order. The identifier is <code class="docutils literal notranslate"><span class="pre">kid(Text)</span></code> when present and <code class="docutils literal notranslate"><span class="pre">none</span></code>
+otherwise.</p></li>
+<li><p>A trusted <code class="docutils literal notranslate"><span class="pre">verify_with_key_source/5</span></code> callback can return a list of
+keys. Verification tries compatible keys in order. A single
+incompatible key still raises a key error. For candidates selected by
+<code class="docutils literal notranslate"><span class="pre">candidate_keys/4</span></code>, <code class="docutils literal notranslate"><span class="pre">jwks(Representation,</span> <span class="pre">Keys)</span></code> preserves their
+text representation and skips malformed candidates. A trusted cache
+can instead return <code class="docutils literal notranslate"><span class="pre">public_keys(Algorithm,</span> <span class="pre">PEMs)</span></code> after matching the
+algorithm and optional <code class="docutils literal notranslate"><span class="pre">kid</span></code> against the keys prepared by
+<code class="docutils literal notranslate"><span class="pre">validate/3</span></code>. Only use this form with previously validated keys from
+a trusted source.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">HS256</span></code> symmetric keys must contain at least 32 bytes of key
-material, matching the algorithm’s 256-bit security requirement.</p></li>
+material. JWK Set validation and key selection both enforce this
+minimum for <code class="docutils literal notranslate"><span class="pre">HS256</span></code> verification keys.</p></li>
 <li><p>RSA JWK <code class="docutils literal notranslate"><span class="pre">n</span></code> and <code class="docutils literal notranslate"><span class="pre">e</span></code> members must be minimally encoded positive
 Base64urlUInt values. <code class="docutils literal notranslate"><span class="pre">RS256</span></code> public moduli must be odd and at least
 2048 bits, and public exponents must be odd integers greater than one
 and smaller than the modulus.</p></li>
 <li><p>P-256 EC JWK coordinates must be 32-byte unsigned values in range and
 the point <code class="docutils literal notranslate"><span class="pre">(x,y)</span></code> must lie on the P-256 curve.</p></li>
+<li><p>Verification requires an RSA key for <code class="docutils literal notranslate"><span class="pre">RS256</span></code> and a P-256 EC key for
+<code class="docutils literal notranslate"><span class="pre">ES256</span></code>, including keys supplied directly or by a verification
+callback.</p></li>
 <li><p>Octet, RSA, and P-256 EC JWKs are validated before key material is
-used. Malformed key objects raise JWT key-domain errors.</p></li>
+used. A malformed key supplied individually raises a JWT key-domain
+error.</p></li>
 </ul>
-<p>OpenSSL-backed <code class="docutils literal notranslate"><span class="pre">RS256</span></code> and <code class="docutils literal notranslate"><span class="pre">ES256</span></code> verification requires an
-<code class="docutils literal notranslate"><span class="pre">openssl</span></code> command in the current command search path, unless
-overridden using <code class="docutils literal notranslate"><span class="pre">openssl_executable/1</span></code>.</p>
+</section>
+<section id="json-text-representation">
+<h2>JSON text representation<a class="headerlink" href="#json-text-representation" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">jwt(Representation)</span></code> to select the representation of JSON member
+names and string values in headers, claims, JWKs, and JWK Sets. The
+parameter must be bound to <code class="docutils literal notranslate"><span class="pre">atom</span></code>, <code class="docutils literal notranslate"><span class="pre">chars</span></code>, or <code class="docutils literal notranslate"><span class="pre">codes</span></code>. The
+default object <code class="docutils literal notranslate"><span class="pre">jwt</span></code> extends <code class="docutils literal notranslate"><span class="pre">jwt(atom)</span></code>. The other JSON-aware
+objects, including <code class="docutils literal notranslate"><span class="pre">jwt_jwks</span></code> and <code class="docutils literal notranslate"><span class="pre">jwt_claims</span></code>, follow the same
+convention.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Object</p></th>
+<th class="head"><p>JSON string <code class="docutils literal notranslate"><span class="pre">&quot;ab&quot;</span></code></p></th>
+<th class="head"><p>JSON string <code class="docutils literal notranslate"><span class="pre">&quot;[]&quot;</span></code></p></th>
+<th class="head"><p>Empty array</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jwt(atom)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ab</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'[]'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jwt(chars)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chars([a,b])</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chars(['[',']'])</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">jwt(codes)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">codes([97,98])</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">codes([91,93])</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Use the same representation for input JSON terms, claim policy values,
+and the headers and keys passed through verification callbacks. Compact
+tokens, signing inputs, algorithm identifiers, and the names passed to
+<code class="docutils literal notranslate"><span class="pre">claim/3</span></code> and claim policies remain atoms. <code class="docutils literal notranslate"><span class="pre">peek_key_id/2</span></code> returns
+the JSON string in the selected representation.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> json(codes)<span class="o">::</span>parse(<span class="k">atom</span>(<span class="nv">JWKSetText</span>), <span class="nv">JWKSet</span>),
+     jwt(codes)<span class="o">::</span>verify(<span class="nv">Token</span>, <span class="nv">JWKSet</span>, <span class="nv">Claims</span>, <span class="nv">Options</span>),
+     jwt(codes)<span class="o">::</span>claim(<span class="nv">Claims</span>, sub, <span class="nv">Subject</span>).
+</pre></div>
+</div>
+<p>Verification checks the JSON types in the token before returning headers
+and claims in the selected representation. Standalone validation only
+has the supplied terms. When decoding and validating separately, use
+<code class="docutils literal notranslate"><span class="pre">jwt(chars)</span></code> or <code class="docutils literal notranslate"><span class="pre">jwt(codes)</span></code> to distinguish the strings <code class="docutils literal notranslate"><span class="pre">&quot;{}&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;[]&quot;</span></code> from empty objects and arrays on all backends.</p>
+<p>When signing, use the selected representation for all header and
+top-level claim names. This prevents distinct terms such as <code class="docutils literal notranslate"><span class="pre">sub</span></code> and
+<code class="docutils literal notranslate"><span class="pre">chars([s,u,b])</span></code> from producing duplicate JSON names.</p>
+<p>When signing with atoms, <code class="docutils literal notranslate"><span class="pre">kid</span></code>, <code class="docutils literal notranslate"><span class="pre">iss</span></code>, <code class="docutils literal notranslate"><span class="pre">sub</span></code>, <code class="docutils literal notranslate"><span class="pre">jti</span></code>, and
+individual audiences are strings. For example, <code class="docutils literal notranslate"><span class="pre">{aud-[client,</span> <span class="pre">'{}']}</span></code>
+encodes the audience as <code class="docutils literal notranslate"><span class="pre">[&quot;client&quot;,&quot;{}&quot;]</span></code>. This also works for
+<code class="docutils literal notranslate"><span class="pre">json(Pairs)</span></code> objects. Where <code class="docutils literal notranslate"><span class="pre">'[]'</span></code> and <code class="docutils literal notranslate"><span class="pre">[]</span></code> are the same atom,
+either denotes the string <code class="docutils literal notranslate"><span class="pre">&quot;[]&quot;</span></code> in these fields, including a single
+audience.</p>
+<p>Custom claims, nested values, and the payload of <code class="docutils literal notranslate"><span class="pre">sign_payload/5</span></code>
+follow the usual JSON conventions. Use <code class="docutils literal notranslate"><span class="pre">chars</span></code> or <code class="docutils literal notranslate"><span class="pre">codes</span></code> to
+distinguish all strings from empty objects and arrays in application
+data.</p>
 </section>
 <section id="basic-usage">
 <h2>Basic usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h2>

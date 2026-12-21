@@ -347,6 +347,8 @@
 <li><a class="reference internal" href="#call-with-timeout-3"><code class="docutils literal notranslate"><span class="pre">call_with_timeout/3</span></code></a></li>
 <li><a class="reference internal" href="#can-precede-3"><code class="docutils literal notranslate"><span class="pre">can_precede/3</span></code></a></li>
 <li><a class="reference internal" href="#can-precede-or-equal-3"><code class="docutils literal notranslate"><span class="pre">can_precede_or_equal/3</span></code></a></li>
+<li><a class="reference internal" href="#candidate-keys-4"><code class="docutils literal notranslate"><span class="pre">candidate_keys/4</span></code></a></li>
+<li><a class="reference internal" href="#candidates-for-validated-header-3"><code class="docutils literal notranslate"><span class="pre">candidates_for_validated_header/3</span></code></a></li>
 <li><a class="reference internal" href="#canonical-2"><code class="docutils literal notranslate"><span class="pre">canonical/2</span></code></a></li>
 <li><a class="reference internal" href="#canonical-3"><code class="docutils literal notranslate"><span class="pre">canonical/3</span></code></a></li>
 <li><a class="reference internal" href="#canonical-bic-2"><code class="docutils literal notranslate"><span class="pre">canonical_bic/2</span></code></a></li>
@@ -3617,6 +3619,7 @@
 <li><a class="reference internal" href="#valid-pattern-miner-1"><code class="docutils literal notranslate"><span class="pre">valid_pattern_miner/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-prefix-1"><code class="docutils literal notranslate"><span class="pre">valid_prefix/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-profile-1"><code class="docutils literal notranslate"><span class="pre">valid_profile/1</span></code></a></li>
+<li><a class="reference internal" href="#valid-public-key-2"><code class="docutils literal notranslate"><span class="pre">valid_public_key/2</span></code></a></li>
 <li><a class="reference internal" href="#valid-quad-1"><code class="docutils literal notranslate"><span class="pre">valid_quad/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-ranker-1"><code class="docutils literal notranslate"><span class="pre">valid_ranker/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-reassembled-segment-1"><code class="docutils literal notranslate"><span class="pre">valid_reassembled_segment/1</span></code></a></li>
@@ -3647,6 +3650,7 @@
 <li><a class="reference internal" href="#validate-grouped-dataset-1"><code class="docutils literal notranslate"><span class="pre">validate_grouped_dataset/1</span></code></a></li>
 <li><a class="reference internal" href="#validate-grouped-dataset-2"><code class="docutils literal notranslate"><span class="pre">validate_grouped_dataset/2</span></code></a></li>
 <li><a class="reference internal" href="#validate-header-1"><code class="docutils literal notranslate"><span class="pre">validate_header/1</span></code></a></li>
+<li><a class="reference internal" href="#validate-header-fields-1"><code class="docutils literal notranslate"><span class="pre">validate_header_fields/1</span></code></a></li>
 <li><a class="reference internal" href="#validate-http-request-3"><code class="docutils literal notranslate"><span class="pre">validate_http_request/3</span></code></a></li>
 <li><a class="reference internal" href="#validate-http-request-4"><code class="docutils literal notranslate"><span class="pre">validate_http_request/4</span></code></a></li>
 <li><a class="reference internal" href="#validate-http-response-3"><code class="docutils literal notranslate"><span class="pre">validate_http_response/3</span></code></a></li>
@@ -3664,6 +3668,7 @@
 <li><a class="reference internal" href="#validate-response-4"><code class="docutils literal notranslate"><span class="pre">validate_response/4</span></code></a></li>
 <li><a class="reference internal" href="#validate-temporal-pairwise-dataset-1"><code class="docutils literal notranslate"><span class="pre">validate_temporal_pairwise_dataset/1</span></code></a></li>
 <li><a class="reference internal" href="#validate-temporal-pairwise-dataset-2"><code class="docutils literal notranslate"><span class="pre">validate_temporal_pairwise_dataset/2</span></code></a></li>
+<li><a class="reference internal" href="#validate-verified-claims-3"><code class="docutils literal notranslate"><span class="pre">validate_verified_claims/3</span></code></a></li>
 <li><a class="reference internal" href="#validation-descriptors-2"><code class="docutils literal notranslate"><span class="pre">validation_descriptors/2</span></code></a></li>
 <li><a class="reference internal" href="#validation-operations-2"><code class="docutils literal notranslate"><span class="pre">validation_operations/2</span></code></a></li>
 <li><a class="reference internal" href="#valids-2"><code class="docutils literal notranslate"><span class="pre">valids/2</span></code></a></li>
@@ -3699,6 +3704,7 @@
 <li><a class="reference internal" href="#verify-id-token-5"><code class="docutils literal notranslate"><span class="pre">verify_id_token/5</span></code></a></li>
 <li><a class="reference internal" href="#verify-password-hash-2"><code class="docutils literal notranslate"><span class="pre">verify_password_hash/2</span></code></a></li>
 <li><a class="reference internal" href="#verify-signature-5"><code class="docutils literal notranslate"><span class="pre">verify_signature/5</span></code></a></li>
+<li><a class="reference internal" href="#verify-with-key-source-5"><code class="docutils literal notranslate"><span class="pre">verify_with_key_source/5</span></code></a></li>
 <li><a class="reference internal" href="#version-1"><code class="docutils literal notranslate"><span class="pre">version/1</span></code></a></li>
 <li><a class="reference internal" href="#version-2"><code class="docutils literal notranslate"><span class="pre">version/2</span></code></a></li>
 <li><a class="reference internal" href="#version-6"><code class="docutils literal notranslate"><span class="pre">version/6</span></code></a></li>
@@ -4338,7 +4344,7 @@
 <section id="allowed-algorithm-2">
 <h2><code class="docutils literal notranslate"><span class="pre">allowed_algorithm/2</span></code><a class="headerlink" href="#allowed-algorithm-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwa_0.html#jwt-jwa-0-allowed-algorithm-2"><span class="std std-ref">jwt_jwa</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-allowed-algorithm-2"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="along-track-distance-4">
@@ -5596,6 +5602,18 @@
 <li><p><a class="reference internal" href="stn_protocol_0.html#stn-protocol-0-can-precede-or-equal-3"><span class="std std-ref">stn_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="candidate-keys-4">
+<h2><code class="docutils literal notranslate"><span class="pre">candidate_keys/4</span></code><a class="headerlink" href="#candidate-keys-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jwt_jwks_1.html#jwt-jwks-1-candidate-keys-4"><span class="std std-ref">jwt_jwks(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="candidates-for-validated-header-3">
+<h2><code class="docutils literal notranslate"><span class="pre">candidates_for_validated_header/3</span></code><a class="headerlink" href="#candidates-for-validated-header-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jwt_jwks_1.html#jwt-jwks-1-candidates-for-validated-header-3"><span class="std std-ref">jwt_jwks(Representation)</span></a></p></li>
+</ul>
+</section>
 <section id="canonical-2">
 <h2><code class="docutils literal notranslate"><span class="pre">canonical/2</span></code><a class="headerlink" href="#canonical-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -6223,8 +6241,8 @@
 <section id="claim-3">
 <h2><code class="docutils literal notranslate"><span class="pre">claim/3</span></code><a class="headerlink" href="#claim-3" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-claim-3"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_claims_0.html#jwt-claims-0-claim-3"><span class="std std-ref">jwt_claims</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-claim-3"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_claims_1.html#jwt-claims-1-claim-3"><span class="std std-ref">jwt_claims(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_0.html#paseto-0-claim-3"><span class="std std-ref">paseto</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_claims_0.html#paseto-claims-0-claim-3"><span class="std std-ref">paseto_claims</span></a></p></li>
 </ul>
@@ -6232,8 +6250,8 @@
 <section id="claims-2">
 <h2><code class="docutils literal notranslate"><span class="pre">claims/2</span></code><a class="headerlink" href="#claims-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-claims-2"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_compact_0.html#jwt-compact-0-claims-2"><span class="std std-ref">jwt_compact</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-claims-2"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-claims-2"><span class="std std-ref">jwt_compact(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_0.html#paseto-0-claims-2"><span class="std std-ref">paseto</span></a></p></li>
 </ul>
 </section>
@@ -6723,7 +6741,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">compact/4</span></code><a class="headerlink" href="#compact-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="json_ld_protocol_0.html#json-ld-protocol-0-compact-4"><span class="std std-ref">json_ld_protocol</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_compact_0.html#jwt-compact-0-compact-4"><span class="std std-ref">jwt_compact</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-compact-4"><span class="std std-ref">jwt_compact(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="compact-document-5">
@@ -6784,7 +6802,7 @@
 <section id="compatible-key-2">
 <h2><code class="docutils literal notranslate"><span class="pre">compatible_key/2</span></code><a class="headerlink" href="#compatible-key-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwk_0.html#jwt-jwk-0-compatible-key-2"><span class="std std-ref">jwt_jwk</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwk_1.html#jwt-jwk-1-compatible-key-2"><span class="std std-ref">jwt_jwk(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="compile-aux-clauses-1">
@@ -7860,8 +7878,8 @@
 <section id="decode-3">
 <h2><code class="docutils literal notranslate"><span class="pre">decode/3</span></code><a class="headerlink" href="#decode-3" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-decode-3"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_compact_0.html#jwt-compact-0-decode-3"><span class="std std-ref">jwt_compact</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-decode-3"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-decode-3"><span class="std std-ref">jwt_compact(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="open_id_jwt_0.html#open-id-jwt-0-decode-3"><span class="std std-ref">open_id_jwt</span></a></p></li>
 <li><p><a class="reference internal" href="sqids_1.html#sqids-1-decode-3"><span class="std std-ref">sqids(Representation)</span></a></p></li>
 </ul>
@@ -7869,8 +7887,8 @@
 <section id="decode-5">
 <h2><code class="docutils literal notranslate"><span class="pre">decode/5</span></code><a class="headerlink" href="#decode-5" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-decode-5"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_compact_0.html#jwt-compact-0-decode-5"><span class="std std-ref">jwt_compact</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-decode-5"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-decode-5"><span class="std std-ref">jwt_compact(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="minizinc_output_0.html#minizinc-output-0-decode-5"><span class="std std-ref">minizinc_output</span></a></p></li>
 </ul>
 </section>
@@ -10018,7 +10036,7 @@
 <section id="es256-signature-der-2">
 <h2><code class="docutils literal notranslate"><span class="pre">es256_signature_der/2</span></code><a class="headerlink" href="#es256-signature-der-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_der_0.html#jwt-der-0-es256-signature-der-2"><span class="std std-ref">jwt_der</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_der_1.html#jwt-der-1-es256-signature-der-2"><span class="std std-ref">jwt_der(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="open_id_der_0.html#open-id-der-0-es256-signature-der-2"><span class="std std-ref">open_id_der</span></a></p></li>
 </ul>
 </section>
@@ -12440,8 +12458,8 @@
 <ul class="simple">
 <li><p><a class="reference internal" href="http_request_protocol_0.html#http-request-protocol-0-header-2"><span class="std std-ref">http_request_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="http_response_protocol_0.html#http-response-protocol-0-header-2"><span class="std std-ref">http_response_protocol</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-header-2"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_compact_0.html#jwt-compact-0-header-2"><span class="std std-ref">jwt_compact</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-header-2"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-header-2"><span class="std std-ref">jwt_compact(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="header-3">
@@ -12453,14 +12471,14 @@
 <section id="header-algorithm-2">
 <h2><code class="docutils literal notranslate"><span class="pre">header_algorithm/2</span></code><a class="headerlink" href="#header-algorithm-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwa_0.html#jwt-jwa-0-header-algorithm-2"><span class="std std-ref">jwt_jwa</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-header-algorithm-2"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="open_id_jwks_0.html#open-id-jwks-0-header-algorithm-2"><span class="std std-ref">open_id_jwks</span></a></p></li>
 </ul>
 </section>
 <section id="header-key-id-2">
 <h2><code class="docutils literal notranslate"><span class="pre">header_key_id/2</span></code><a class="headerlink" href="#header-key-id-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwa_0.html#jwt-jwa-0-header-key-id-2"><span class="std std-ref">jwt_jwa</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-header-key-id-2"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="open_id_jwks_0.html#open-id-jwks-0-header-key-id-2"><span class="std std-ref">open_id_jwks</span></a></p></li>
 </ul>
 </section>
@@ -12603,7 +12621,7 @@
 <section id="hmac-hash-2">
 <h2><code class="docutils literal notranslate"><span class="pre">hmac_hash/2</span></code><a class="headerlink" href="#hmac-hash-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwa_0.html#jwt-jwa-0-hmac-hash-2"><span class="std std-ref">jwt_jwa</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-hmac-hash-2"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="home-1">
@@ -14101,7 +14119,7 @@
 <section id="key-type-2">
 <h2><code class="docutils literal notranslate"><span class="pre">key_type/2</span></code><a class="headerlink" href="#key-type-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwa_0.html#jwt-jwa-0-key-type-2"><span class="std std-ref">jwt_jwa</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-key-type-2"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="keys-2">
@@ -18920,7 +18938,7 @@
 <section id="peek-algorithm-2">
 <h2><code class="docutils literal notranslate"><span class="pre">peek_algorithm/2</span></code><a class="headerlink" href="#peek-algorithm-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-peek-algorithm-2"><span class="std std-ref">jwt</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-peek-algorithm-2"><span class="std std-ref">jwt(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="peek-back-2">
@@ -18938,7 +18956,7 @@
 <section id="peek-key-id-2">
 <h2><code class="docutils literal notranslate"><span class="pre">peek_key_id/2</span></code><a class="headerlink" href="#peek-key-id-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-peek-key-id-2"><span class="std std-ref">jwt</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-peek-key-id-2"><span class="std std-ref">jwt(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_0.html#paseto-0-peek-key-id-2"><span class="std std-ref">paseto</span></a></p></li>
 </ul>
 </section>
@@ -20196,8 +20214,8 @@
 <section id="public-key-pem-2">
 <h2><code class="docutils literal notranslate"><span class="pre">public_key_pem/2</span></code><a class="headerlink" href="#public-key-pem-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_der_0.html#jwt-der-0-public-key-pem-2"><span class="std std-ref">jwt_der</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_jwk_0.html#jwt-jwk-0-public-key-pem-2"><span class="std std-ref">jwt_jwk</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_der_1.html#jwt-der-1-public-key-pem-2"><span class="std std-ref">jwt_der(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwk_1.html#jwt-jwk-1-public-key-pem-2"><span class="std std-ref">jwt_jwk(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="open_id_der_0.html#open-id-der-0-public-key-pem-2"><span class="std std-ref">open_id_der</span></a></p></li>
 </ul>
 </section>
@@ -22828,7 +22846,7 @@
 <section id="segments-5">
 <h2><code class="docutils literal notranslate"><span class="pre">segments/5</span></code><a class="headerlink" href="#segments-5" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_compact_0.html#jwt-compact-0-segments-5"><span class="std std-ref">jwt_compact</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-segments-5"><span class="std std-ref">jwt_compact(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="select-3">
@@ -22856,20 +22874,20 @@
 <section id="select-key-3">
 <h2><code class="docutils literal notranslate"><span class="pre">select_key/3</span></code><a class="headerlink" href="#select-key-3" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwks_0.html#jwt-jwks-0-select-key-3"><span class="std std-ref">jwt_jwks</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwks_1.html#jwt-jwks-1-select-key-3"><span class="std std-ref">jwt_jwks(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="open_id_jwks_0.html#open-id-jwks-0-select-key-3"><span class="std std-ref">open_id_jwks</span></a></p></li>
 </ul>
 </section>
 <section id="select-key-4">
 <h2><code class="docutils literal notranslate"><span class="pre">select_key/4</span></code><a class="headerlink" href="#select-key-4" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwks_0.html#jwt-jwks-0-select-key-4"><span class="std std-ref">jwt_jwks</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwks_1.html#jwt-jwks-1-select-key-4"><span class="std std-ref">jwt_jwks(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="select-keys-4">
 <h2><code class="docutils literal notranslate"><span class="pre">select_keys/4</span></code><a class="headerlink" href="#select-keys-4" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwks_0.html#jwt-jwks-0-select-keys-4"><span class="std std-ref">jwt_jwks</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwks_1.html#jwt-jwks-1-select-keys-4"><span class="std std-ref">jwt_jwks(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_keys_0.html#paseto-keys-0-select-keys-4"><span class="std std-ref">paseto_keys</span></a></p></li>
 </ul>
 </section>
@@ -23494,8 +23512,8 @@
 <section id="sign-5">
 <h2><code class="docutils literal notranslate"><span class="pre">sign/5</span></code><a class="headerlink" href="#sign-5" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-sign-5"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_jws_0.html#jwt-jws-0-sign-5"><span class="std std-ref">jwt_jws</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-sign-5"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jws_1.html#jwt-jws-1-sign-5"><span class="std std-ref">jwt_jws(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="sign-1">
@@ -23507,8 +23525,8 @@
 <section id="sign-payload-5">
 <h2><code class="docutils literal notranslate"><span class="pre">sign_payload/5</span></code><a class="headerlink" href="#sign-payload-5" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-sign-payload-5"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_jws_0.html#jwt-jws-0-sign-payload-5"><span class="std std-ref">jwt_jws</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-sign-payload-5"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jws_1.html#jwt-jws-1-sign-payload-5"><span class="std std-ref">jwt_jws(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="sign-request-8">
@@ -23538,7 +23556,7 @@
 <section id="signing-input-4">
 <h2><code class="docutils literal notranslate"><span class="pre">signing_input/4</span></code><a class="headerlink" href="#signing-input-4" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_compact_0.html#jwt-compact-0-signing-input-4"><span class="std std-ref">jwt_compact</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-signing-input-4"><span class="std std-ref">jwt_compact(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="similarity-3">
@@ -24740,7 +24758,7 @@
 <section id="supported-algorithm-1">
 <h2><code class="docutils literal notranslate"><span class="pre">supported_algorithm/1</span></code><a class="headerlink" href="#supported-algorithm-1" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwa_0.html#jwt-jwa-0-supported-algorithm-1"><span class="std std-ref">jwt_jwa</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-supported-algorithm-1"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="supported-range-2">
@@ -24837,7 +24855,7 @@
 <section id="symmetric-key-bytes-2">
 <h2><code class="docutils literal notranslate"><span class="pre">symmetric_key_bytes/2</span></code><a class="headerlink" href="#symmetric-key-bytes-2" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwk_0.html#jwt-jwk-0-symmetric-key-bytes-2"><span class="std std-ref">jwt_jwk</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwk_1.html#jwt-jwk-1-symmetric-key-bytes-2"><span class="std std-ref">jwt_jwk(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="synchronization-flag-2">
@@ -26359,6 +26377,12 @@
 <li><p><a class="reference internal" href="ccsds_link_profiles_0.html#ccsds-link-profiles-0-valid-profile-1"><span class="std std-ref">ccsds_link_profiles</span></a></p></li>
 </ul>
 </section>
+<section id="valid-public-key-2">
+<h2><code class="docutils literal notranslate"><span class="pre">valid_public_key/2</span></code><a class="headerlink" href="#valid-public-key-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jwt_der_1.html#jwt-der-1-valid-public-key-2"><span class="std std-ref">jwt_der(Representation)</span></a></p></li>
+</ul>
+</section>
 <section id="valid-quad-1">
 <h2><code class="docutils literal notranslate"><span class="pre">valid_quad/1</span></code><a class="headerlink" href="#valid-quad-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -26487,7 +26511,7 @@
 <li><p><a class="reference internal" href="flags_validator_0.html#flags-validator-0-validate-1"><span class="std std-ref">flags_validator</span></a></p></li>
 <li><p><a class="reference internal" href="geojson_protocol_0.html#geojson-protocol-0-validate-1"><span class="std std-ref">geojson_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="gpx_protocol_0.html#gpx-protocol-0-validate-1"><span class="std std-ref">gpx_protocol</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_jwks_0.html#jwt-jwks-0-validate-1"><span class="std std-ref">jwt_jwks</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwks_1.html#jwt-jwks-1-validate-1"><span class="std std-ref">jwt_jwks(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_keys_0.html#paseto-keys-0-validate-1"><span class="std std-ref">paseto_keys</span></a></p></li>
 <li><p><a class="reference internal" href="wkt_wkb_protocol_0.html#wkt-wkb-protocol-0-validate-1"><span class="std std-ref">wkt_wkb_protocol</span></a></p></li>
 </ul>
@@ -26498,6 +26522,7 @@
 <li><p><a class="reference internal" href="geojson_protocol_0.html#geojson-protocol-0-validate-2"><span class="std std-ref">geojson_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="gpx_protocol_0.html#gpx-protocol-0-validate-2"><span class="std std-ref">gpx_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="json_schema_protocol_0.html#json-schema-protocol-0-validate-2"><span class="std std-ref">json_schema_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwks_1.html#jwt-jwks-1-validate-2"><span class="std std-ref">jwt_jwks(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="wkt_wkb_protocol_0.html#wkt-wkb-protocol-0-validate-2"><span class="std std-ref">wkt_wkb_protocol</span></a></p></li>
 </ul>
 </section>
@@ -26505,13 +26530,14 @@
 <h2><code class="docutils literal notranslate"><span class="pre">validate/3</span></code><a class="headerlink" href="#validate-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="json_schema_protocol_0.html#json-schema-protocol-0-validate-3"><span class="std std-ref">json_schema_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwks_1.html#jwt-jwks-1-validate-3"><span class="std std-ref">jwt_jwks(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="validate-claim-3">
 <h2><code class="docutils literal notranslate"><span class="pre">validate_claim/3</span></code><a class="headerlink" href="#validate-claim-3" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-validate-claim-3"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_claims_0.html#jwt-claims-0-validate-claim-3"><span class="std std-ref">jwt_claims</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-validate-claim-3"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_claims_1.html#jwt-claims-1-validate-claim-3"><span class="std std-ref">jwt_claims(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_0.html#paseto-0-validate-claim-3"><span class="std std-ref">paseto</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_claims_0.html#paseto-claims-0-validate-claim-3"><span class="std std-ref">paseto_claims</span></a></p></li>
 </ul>
@@ -26519,8 +26545,8 @@
 <section id="validate-claims-3">
 <h2><code class="docutils literal notranslate"><span class="pre">validate_claims/3</span></code><a class="headerlink" href="#validate-claims-3" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-validate-claims-3"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_claims_0.html#jwt-claims-0-validate-claims-3"><span class="std std-ref">jwt_claims</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-validate-claims-3"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_claims_1.html#jwt-claims-1-validate-claims-3"><span class="std std-ref">jwt_claims(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_0.html#paseto-0-validate-claims-3"><span class="std std-ref">paseto</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_claims_0.html#paseto-claims-0-validate-claims-3"><span class="std std-ref">paseto_claims</span></a></p></li>
 </ul>
@@ -26552,7 +26578,13 @@
 <section id="validate-header-1">
 <h2><code class="docutils literal notranslate"><span class="pre">validate_header/1</span></code><a class="headerlink" href="#validate-header-1" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_jwa_0.html#jwt-jwa-0-validate-header-1"><span class="std std-ref">jwt_jwa</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-validate-header-1"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="validate-header-fields-1">
+<h2><code class="docutils literal notranslate"><span class="pre">validate_header_fields/1</span></code><a class="headerlink" href="#validate-header-fields-1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-validate-header-fields-1"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="validate-http-request-3">
@@ -26655,6 +26687,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">validate_temporal_pairwise_dataset/2</span></code><a class="headerlink" href="#validate-temporal-pairwise-dataset-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="ranking_dataset_common_0.html#ranking-dataset-common-0-validate-temporal-pairwise-dataset-2"><span class="std std-ref">ranking_dataset_common</span></a></p></li>
+</ul>
+</section>
+<section id="validate-verified-claims-3">
+<h2><code class="docutils literal notranslate"><span class="pre">validate_verified_claims/3</span></code><a class="headerlink" href="#validate-verified-claims-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jwt_claims_1.html#jwt-claims-1-validate-verified-claims-3"><span class="std std-ref">jwt_claims(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="validation-descriptors-2">
@@ -26833,15 +26871,15 @@
 <section id="verify-4">
 <h2><code class="docutils literal notranslate"><span class="pre">verify/4</span></code><a class="headerlink" href="#verify-4" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-verify-4"><span class="std std-ref">jwt</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-verify-4"><span class="std std-ref">jwt(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_0.html#paseto-0-verify-4"><span class="std std-ref">paseto</span></a></p></li>
 </ul>
 </section>
 <section id="verify-5">
 <h2><code class="docutils literal notranslate"><span class="pre">verify/5</span></code><a class="headerlink" href="#verify-5" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-verify-5"><span class="std std-ref">jwt</span></a></p></li>
-<li><p><a class="reference internal" href="jwt_jws_0.html#jwt-jws-0-verify-5"><span class="std std-ref">jwt_jws</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-verify-5"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_jws_1.html#jwt-jws-1-verify-5"><span class="std std-ref">jwt_jws(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="jwt_openssl_0.html#jwt-openssl-0-verify-5"><span class="std std-ref">jwt_openssl</span></a></p></li>
 <li><p><a class="reference internal" href="open_id_openssl_0.html#open-id-openssl-0-verify-5"><span class="std std-ref">open_id_openssl</span></a></p></li>
 <li><p><a class="reference internal" href="paseto_0.html#paseto-0-verify-5"><span class="std std-ref">paseto</span></a></p></li>
@@ -26886,7 +26924,13 @@
 <section id="verify-signature-5">
 <h2><code class="docutils literal notranslate"><span class="pre">verify_signature/5</span></code><a class="headerlink" href="#verify-signature-5" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="jwt_0.html#jwt-0-verify-signature-5"><span class="std std-ref">jwt</span></a></p></li>
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-verify-signature-5"><span class="std std-ref">jwt(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="verify-with-key-source-5">
+<h2><code class="docutils literal notranslate"><span class="pre">verify_with_key_source/5</span></code><a class="headerlink" href="#verify-with-key-source-5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="jwt_1.html#jwt-1-verify-with-key-source-5"><span class="std std-ref">jwt(Representation)</span></a></p></li>
 </ul>
 </section>
 <section id="version-1">

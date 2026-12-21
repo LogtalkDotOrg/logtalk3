@@ -91,6 +91,8 @@ Categories
       interpolator <interpolator_0>
       item_content_dataset_validation <item_content_dataset_validation_0>
       jwt_helpers <jwt_helpers_0>
+      jwt_helpers(Representation) <jwt_helpers_1>
+      jwt_json(Representation) <jwt_json_1>
       language_detection_scoring <language_detection_scoring_0>
       language_profile_common <language_profile_common_0>
       lgtdoc_messages <lgtdoc_messages_0>
@@ -258,6 +260,8 @@ Categories
    * :doc:`interpolator <interpolator_0>`
    * :doc:`item_content_dataset_validation <item_content_dataset_validation_0>`
    * :doc:`jwt_helpers <jwt_helpers_0>`
+   * :doc:`jwt_helpers(Representation) <jwt_helpers_1>`
+   * :doc:`jwt_json(Representation) <jwt_json_1>`
    * :doc:`language_detection_scoring <language_detection_scoring_0>`
    * :doc:`language_profile_common <language_profile_common_0>`
    * :doc:`lgtdoc_messages <lgtdoc_messages_0>`
@@ -831,13 +835,21 @@ Objects
       json_schema(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_schema_3>
       jtms <jtms_0>
       jwt <jwt_0>
+      jwt(Representation) <jwt_1>
       jwt_claims <jwt_claims_0>
+      jwt_claims(Representation) <jwt_claims_1>
       jwt_compact <jwt_compact_0>
+      jwt_compact(Representation) <jwt_compact_1>
       jwt_der <jwt_der_0>
+      jwt_der(Representation) <jwt_der_1>
       jwt_jwa <jwt_jwa_0>
+      jwt_jwa(Representation) <jwt_jwa_1>
       jwt_jwk <jwt_jwk_0>
+      jwt_jwk(Representation) <jwt_jwk_1>
       jwt_jwks <jwt_jwks_0>
+      jwt_jwks(Representation) <jwt_jwks_1>
       jwt_jws <jwt_jws_0>
+      jwt_jws(Representation) <jwt_jws_1>
       jwt_openssl <jwt_openssl_0>
       kcenters_clusterer <kcenters_clusterer_0>
       kemeny_young_ranker <kemeny_young_ranker_0>
@@ -1915,13 +1927,21 @@ Objects
    * :doc:`json_schema(ObjectRepresentation,PairRepresentation,StringRepresentation) <json_schema_3>`
    * :doc:`jtms <jtms_0>`
    * :doc:`jwt <jwt_0>`
+   * :doc:`jwt(Representation) <jwt_1>`
    * :doc:`jwt_claims <jwt_claims_0>`
+   * :doc:`jwt_claims(Representation) <jwt_claims_1>`
    * :doc:`jwt_compact <jwt_compact_0>`
+   * :doc:`jwt_compact(Representation) <jwt_compact_1>`
    * :doc:`jwt_der <jwt_der_0>`
+   * :doc:`jwt_der(Representation) <jwt_der_1>`
    * :doc:`jwt_jwa <jwt_jwa_0>`
+   * :doc:`jwt_jwa(Representation) <jwt_jwa_1>`
    * :doc:`jwt_jwk <jwt_jwk_0>`
+   * :doc:`jwt_jwk(Representation) <jwt_jwk_1>`
    * :doc:`jwt_jwks <jwt_jwks_0>`
+   * :doc:`jwt_jwks(Representation) <jwt_jwks_1>`
    * :doc:`jwt_jws <jwt_jws_0>`
+   * :doc:`jwt_jws(Representation) <jwt_jws_1>`
    * :doc:`jwt_openssl <jwt_openssl_0>`
    * :doc:`kcenters_clusterer <kcenters_clusterer_0>`
    * :doc:`kemeny_young_ranker <kemeny_young_ranker_0>`

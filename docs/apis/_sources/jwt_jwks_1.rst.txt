@@ -1,0 +1,311 @@
+.. index:: single: jwt_jwks(Representation)
+.. _jwt_jwks/1:
+
+.. rst-class:: right
+
+**object**
+
+``jwt_jwks(Representation)``
+============================
+
+* ``Representation`` - JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.
+
+
+JSON Web Key Set validation and key selection helpers.
+
+| **Availability:** 
+|    ``logtalk_load(jwt(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:1:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`jwt_helpers(Representation) <jwt_helpers/1>`
+| **Uses:**
+|    :ref:`jwt_jwa(Representation) <jwt_jwa/1>`
+|    :ref:`jwt_jwk(Representation) <jwt_jwk/1>`
+|    :ref:`list <list/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`options_protocol/0::check_option/1`  :ref:`options_protocol/0::check_options/1`  :ref:`options_protocol/0::default_option/1`  :ref:`options_protocol/0::default_options/1`  :ref:`options_protocol/0::option/2`  :ref:`options_protocol/0::option/3`  :ref:`options_protocol/0::valid_option/1`  :ref:`options_protocol/0::valid_options/1`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: validate/1
+.. _jwt_jwks/1::validate/1:
+
+``validate/1``
+^^^^^^^^^^^^^^
+
+Validates the structure of a JSON Web Key Set and checks that a nonempty set has at least one well-formed key.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validate(JWKSet)``
+| **Mode and number of proofs:**
+|    ``validate(+term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``JWKSet`` has an invalid structure or contains no well-formed keys:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+
+
+------------
+
+.. index:: validate/2
+.. _jwt_jwks/1::validate/2:
+
+``validate/2``
+^^^^^^^^^^^^^^
+
+Validates a JSON Web Key Set and returns the set with unusable keys removed.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validate(JWKSet,ValidatedJWKSet)``
+| **Mode and number of proofs:**
+|    ``validate(+term,-term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``JWKSet`` has an invalid structure or contains no well-formed keys:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+
+
+------------
+
+.. index:: validate/3
+.. _jwt_jwks/1::validate/3:
+
+``validate/3``
+^^^^^^^^^^^^^^
+
+Validates and filters a JWK Set as in ``validate/2``, also preparing its eligible RS256 and ES256 verification keys in set order as ``key(Algorithm, Identifier, PEM)``. The identifier is ``kid(Text)`` or ``none``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validate(JWKSet,ValidatedJWKSet,PublicKeys)``
+| **Mode and number of proofs:**
+|    ``validate(+term,-term,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``JWKSet`` has an invalid structure or contains no well-formed keys:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+
+
+------------
+
+.. index:: select_key/3
+.. _jwt_jwks/1::select_key/3:
+
+``select_key/3``
+^^^^^^^^^^^^^^^^
+
+Selects a matching verification key from a JWK Set for a JWT header.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``select_key(JWKSet,Header,Key)``
+| **Mode and number of proofs:**
+|    ``select_key(+term,+term,-term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    ``JWKSet`` is not a JSON Web Key Set with a ``keys`` list:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    ``Header`` lacks a valid ``alg`` or contains a non-string ``kid``:
+|        ``domain_error(jwt_header,Header)``
+|    The JWT algorithm is unsupported or disallowed:
+|        ``domain_error(jwt_algorithm,Algorithm)``
+|    No compatible key exists for ``Header``:
+|        ``existence_error(jwt_jwk,Header)``
+
+
+------------
+
+.. index:: select_key/4
+.. _jwt_jwks/1::select_key/4:
+
+``select_key/4``
+^^^^^^^^^^^^^^^^
+
+Selects a matching verification key from a JWK Set for a JWT header and options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``select_key(JWKSet,Header,Key,Options)``
+| **Mode and number of proofs:**
+|    ``select_key(+term,+term,-term,+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    ``JWKSet`` is not a JSON Web Key Set with a ``keys`` list:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    ``Header`` lacks a valid ``alg`` or contains a non-string ``kid``:
+|        ``domain_error(jwt_header,Header)``
+|    The JWT algorithm is unsupported or disallowed:
+|        ``domain_error(jwt_algorithm,Algorithm)``
+|    No compatible key exists for ``Header``:
+|        ``existence_error(jwt_jwk,Header)``
+
+
+------------
+
+.. index:: select_keys/4
+.. _jwt_jwks/1::select_keys/4:
+
+``select_keys/4``
+^^^^^^^^^^^^^^^^^
+
+Selects all matching verification keys from a JWK Set for a JWT header and options.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``select_keys(JWKSet,Header,Keys,Options)``
+| **Mode and number of proofs:**
+|    ``select_keys(+term,+term,-list(term),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    ``JWKSet`` is not a JSON Web Key Set with a ``keys`` list:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    ``Header`` lacks a valid ``alg`` or contains a non-string ``kid``:
+|        ``domain_error(jwt_header,Header)``
+|    The JWT algorithm is unsupported or disallowed:
+|        ``domain_error(jwt_algorithm,Algorithm)``
+|    No compatible key exists for ``Header``:
+|        ``existence_error(jwt_jwk,Header)``
+
+
+------------
+
+.. index:: candidate_keys/4
+.. _jwt_jwks/1::candidate_keys/4:
+
+``candidate_keys/4``
+^^^^^^^^^^^^^^^^^^^^
+
+Selects JWKs by header, key type, curve, and usage in set order. The signature verifier must validate the key material before use. For fully validated keys use ``select_keys/4``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``candidate_keys(JWKSet,Header,Keys,Options)``
+| **Mode and number of proofs:**
+|    ``candidate_keys(+term,+term,-list(term),+list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    ``JWKSet`` is not a JSON Web Key Set with a ``keys`` list:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    ``Header`` lacks a valid ``alg`` or contains a non-string ``kid``:
+|        ``domain_error(jwt_header,Header)``
+|    The JWT algorithm is unsupported or disallowed:
+|        ``domain_error(jwt_algorithm,Algorithm)``
+|    No candidate key exists for ``Header``:
+|        ``existence_error(jwt_jwk,Header)``
+
+
+------------
+
+.. index:: candidates_for_validated_header/3
+.. _jwt_jwks/1::candidates_for_validated_header/3:
+
+``candidates_for_validated_header/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Filters JWK Set candidates for a key source after JWT verification has checked the header and algorithm policy. Use ``candidate_keys/4`` for a caller-supplied header.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``candidates_for_validated_header(JWKSet,Header,Keys)``
+| **Mode and number of proofs:**
+|    ``candidates_for_validated_header(+term,+term,-list(term))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The JWK Set or one of its keys contains invalid or duplicate member names:
+|        ``domain_error(jwt_json_object,Object)``
+|    ``JWKSet`` is not a JSON Web Key Set with a ``keys`` list:
+|        ``domain_error(jwt_jwks,JWKSet)``
+|    No candidate key exists for ``Header``:
+|        ``existence_error(jwt_jwk,Header)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

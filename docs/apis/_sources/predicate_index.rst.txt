@@ -891,11 +891,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``allowed_algorithm/2``
    -----------------------
 
-   * :ref:`jwt_jwa <jwt_jwa/0::allowed_algorithm/2>`
+   * :ref:`jwt_jwa(Representation) <jwt_jwa/1::allowed_algorithm/2>`
 
 .. only:: latex
 
-   * ``allowed_algorithm/2`` - :ref:`jwt_jwa <jwt_jwa/0::allowed_algorithm/2>`
+   * ``allowed_algorithm/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::allowed_algorithm/2>`
 
 .. only:: not latex
 
@@ -3164,6 +3164,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``candidate_keys/4``
+   --------------------
+
+   * :ref:`jwt_jwks(Representation) <jwt_jwks/1::candidate_keys/4>`
+
+.. only:: latex
+
+   * ``candidate_keys/4`` - :ref:`jwt_jwks(Representation) <jwt_jwks/1::candidate_keys/4>`
+
+.. only:: not latex
+
+   ``candidates_for_validated_header/3``
+   -------------------------------------
+
+   * :ref:`jwt_jwks(Representation) <jwt_jwks/1::candidates_for_validated_header/3>`
+
+.. only:: latex
+
+   * ``candidates_for_validated_header/3`` - :ref:`jwt_jwks(Representation) <jwt_jwks/1::candidates_for_validated_header/3>`
+
+.. only:: not latex
+
    ``canonical/2``
    ---------------
 
@@ -4306,27 +4328,27 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``claim/3``
    -----------
 
-   * :ref:`jwt <jwt/0::claim/3>`
-   * :ref:`jwt_claims <jwt_claims/0::claim/3>`
+   * :ref:`jwt(Representation) <jwt/1::claim/3>`
+   * :ref:`jwt_claims(Representation) <jwt_claims/1::claim/3>`
    * :ref:`paseto <paseto/0::claim/3>`
    * :ref:`paseto_claims <paseto_claims/0::claim/3>`
 
 .. only:: latex
 
-   * ``claim/3`` - :ref:`jwt <jwt/0::claim/3>`, :ref:`jwt_claims <jwt_claims/0::claim/3>`, :ref:`paseto <paseto/0::claim/3>`, :ref:`paseto_claims <paseto_claims/0::claim/3>`
+   * ``claim/3`` - :ref:`jwt(Representation) <jwt/1::claim/3>`, :ref:`jwt_claims(Representation) <jwt_claims/1::claim/3>`, :ref:`paseto <paseto/0::claim/3>`, :ref:`paseto_claims <paseto_claims/0::claim/3>`
 
 .. only:: not latex
 
    ``claims/2``
    ------------
 
-   * :ref:`jwt <jwt/0::claims/2>`
-   * :ref:`jwt_compact <jwt_compact/0::claims/2>`
+   * :ref:`jwt(Representation) <jwt/1::claims/2>`
+   * :ref:`jwt_compact(Representation) <jwt_compact/1::claims/2>`
    * :ref:`paseto <paseto/0::claims/2>`
 
 .. only:: latex
 
-   * ``claims/2`` - :ref:`jwt <jwt/0::claims/2>`, :ref:`jwt_compact <jwt_compact/0::claims/2>`, :ref:`paseto <paseto/0::claims/2>`
+   * ``claims/2`` - :ref:`jwt(Representation) <jwt/1::claims/2>`, :ref:`jwt_compact(Representation) <jwt_compact/1::claims/2>`, :ref:`paseto <paseto/0::claims/2>`
 
 .. only:: not latex
 
@@ -5191,11 +5213,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------
 
    * :ref:`json_ld_protocol <json_ld_protocol/0::compact/4>`
-   * :ref:`jwt_compact <jwt_compact/0::compact/4>`
+   * :ref:`jwt_compact(Representation) <jwt_compact/1::compact/4>`
 
 .. only:: latex
 
-   * ``compact/4`` - :ref:`json_ld_protocol <json_ld_protocol/0::compact/4>`, :ref:`jwt_compact <jwt_compact/0::compact/4>`
+   * ``compact/4`` - :ref:`json_ld_protocol <json_ld_protocol/0::compact/4>`, :ref:`jwt_compact(Representation) <jwt_compact/1::compact/4>`
 
 .. only:: not latex
 
@@ -5302,11 +5324,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``compatible_key/2``
    --------------------
 
-   * :ref:`jwt_jwk <jwt_jwk/0::compatible_key/2>`
+   * :ref:`jwt_jwk(Representation) <jwt_jwk/1::compatible_key/2>`
 
 .. only:: latex
 
-   * ``compatible_key/2`` - :ref:`jwt_jwk <jwt_jwk/0::compatible_key/2>`
+   * ``compatible_key/2`` - :ref:`jwt_jwk(Representation) <jwt_jwk/1::compatible_key/2>`
 
 .. only:: not latex
 
@@ -7238,27 +7260,27 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``decode/3``
    ------------
 
-   * :ref:`jwt <jwt/0::decode/3>`
-   * :ref:`jwt_compact <jwt_compact/0::decode/3>`
+   * :ref:`jwt(Representation) <jwt/1::decode/3>`
+   * :ref:`jwt_compact(Representation) <jwt_compact/1::decode/3>`
    * :ref:`open_id_jwt <open_id_jwt/0::decode/3>`
    * :ref:`sqids(Representation) <sqids/1::decode/3>`
 
 .. only:: latex
 
-   * ``decode/3`` - :ref:`jwt <jwt/0::decode/3>`, :ref:`jwt_compact <jwt_compact/0::decode/3>`, :ref:`open_id_jwt <open_id_jwt/0::decode/3>`, :ref:`sqids(Representation) <sqids/1::decode/3>`
+   * ``decode/3`` - :ref:`jwt(Representation) <jwt/1::decode/3>`, :ref:`jwt_compact(Representation) <jwt_compact/1::decode/3>`, :ref:`open_id_jwt <open_id_jwt/0::decode/3>`, :ref:`sqids(Representation) <sqids/1::decode/3>`
 
 .. only:: not latex
 
    ``decode/5``
    ------------
 
-   * :ref:`jwt <jwt/0::decode/5>`
-   * :ref:`jwt_compact <jwt_compact/0::decode/5>`
+   * :ref:`jwt(Representation) <jwt/1::decode/5>`
+   * :ref:`jwt_compact(Representation) <jwt_compact/1::decode/5>`
    * :ref:`minizinc_output <minizinc_output/0::decode/5>`
 
 .. only:: latex
 
-   * ``decode/5`` - :ref:`jwt <jwt/0::decode/5>`, :ref:`jwt_compact <jwt_compact/0::decode/5>`, :ref:`minizinc_output <minizinc_output/0::decode/5>`
+   * ``decode/5`` - :ref:`jwt(Representation) <jwt/1::decode/5>`, :ref:`jwt_compact(Representation) <jwt_compact/1::decode/5>`, :ref:`minizinc_output <minizinc_output/0::decode/5>`
 
 .. only:: not latex
 
@@ -11081,12 +11103,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``es256_signature_der/2``
    -------------------------
 
-   * :ref:`jwt_der <jwt_der/0::es256_signature_der/2>`
+   * :ref:`jwt_der(Representation) <jwt_der/1::es256_signature_der/2>`
    * :ref:`open_id_der <open_id_der/0::es256_signature_der/2>`
 
 .. only:: latex
 
-   * ``es256_signature_der/2`` - :ref:`jwt_der <jwt_der/0::es256_signature_der/2>`, :ref:`open_id_der <open_id_der/0::es256_signature_der/2>`
+   * ``es256_signature_der/2`` - :ref:`jwt_der(Representation) <jwt_der/1::es256_signature_der/2>`, :ref:`open_id_der <open_id_der/0::es256_signature_der/2>`
 
 .. only:: not latex
 
@@ -15378,12 +15400,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
    * :ref:`http_request_protocol <http_request_protocol/0::header/2>`
    * :ref:`http_response_protocol <http_response_protocol/0::header/2>`
-   * :ref:`jwt <jwt/0::header/2>`
-   * :ref:`jwt_compact <jwt_compact/0::header/2>`
+   * :ref:`jwt(Representation) <jwt/1::header/2>`
+   * :ref:`jwt_compact(Representation) <jwt_compact/1::header/2>`
 
 .. only:: latex
 
-   * ``header/2`` - :ref:`http_request_protocol <http_request_protocol/0::header/2>`, :ref:`http_response_protocol <http_response_protocol/0::header/2>`, :ref:`jwt <jwt/0::header/2>`, :ref:`jwt_compact <jwt_compact/0::header/2>`
+   * ``header/2`` - :ref:`http_request_protocol <http_request_protocol/0::header/2>`, :ref:`http_response_protocol <http_response_protocol/0::header/2>`, :ref:`jwt(Representation) <jwt/1::header/2>`, :ref:`jwt_compact(Representation) <jwt_compact/1::header/2>`
 
 .. only:: not latex
 
@@ -15401,24 +15423,24 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``header_algorithm/2``
    ----------------------
 
-   * :ref:`jwt_jwa <jwt_jwa/0::header_algorithm/2>`
+   * :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_algorithm/2>`
    * :ref:`open_id_jwks <open_id_jwks/0::header_algorithm/2>`
 
 .. only:: latex
 
-   * ``header_algorithm/2`` - :ref:`jwt_jwa <jwt_jwa/0::header_algorithm/2>`, :ref:`open_id_jwks <open_id_jwks/0::header_algorithm/2>`
+   * ``header_algorithm/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_algorithm/2>`, :ref:`open_id_jwks <open_id_jwks/0::header_algorithm/2>`
 
 .. only:: not latex
 
    ``header_key_id/2``
    -------------------
 
-   * :ref:`jwt_jwa <jwt_jwa/0::header_key_id/2>`
+   * :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_key_id/2>`
    * :ref:`open_id_jwks <open_id_jwks/0::header_key_id/2>`
 
 .. only:: latex
 
-   * ``header_key_id/2`` - :ref:`jwt_jwa <jwt_jwa/0::header_key_id/2>`, :ref:`open_id_jwks <open_id_jwks/0::header_key_id/2>`
+   * ``header_key_id/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::header_key_id/2>`, :ref:`open_id_jwks <open_id_jwks/0::header_key_id/2>`
 
 .. only:: not latex
 
@@ -15671,11 +15693,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``hmac_hash/2``
    ---------------
 
-   * :ref:`jwt_jwa <jwt_jwa/0::hmac_hash/2>`
+   * :ref:`jwt_jwa(Representation) <jwt_jwa/1::hmac_hash/2>`
 
 .. only:: latex
 
-   * ``hmac_hash/2`` - :ref:`jwt_jwa <jwt_jwa/0::hmac_hash/2>`
+   * ``hmac_hash/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::hmac_hash/2>`
 
 .. only:: not latex
 
@@ -18394,11 +18416,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``key_type/2``
    --------------
 
-   * :ref:`jwt_jwa <jwt_jwa/0::key_type/2>`
+   * :ref:`jwt_jwa(Representation) <jwt_jwa/1::key_type/2>`
 
 .. only:: latex
 
-   * ``key_type/2`` - :ref:`jwt_jwa <jwt_jwa/0::key_type/2>`
+   * ``key_type/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::key_type/2>`
 
 .. only:: not latex
 
@@ -26998,11 +27020,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``peek_algorithm/2``
    --------------------
 
-   * :ref:`jwt <jwt/0::peek_algorithm/2>`
+   * :ref:`jwt(Representation) <jwt/1::peek_algorithm/2>`
 
 .. only:: latex
 
-   * ``peek_algorithm/2`` - :ref:`jwt <jwt/0::peek_algorithm/2>`
+   * ``peek_algorithm/2`` - :ref:`jwt(Representation) <jwt/1::peek_algorithm/2>`
 
 .. only:: not latex
 
@@ -27031,12 +27053,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``peek_key_id/2``
    -----------------
 
-   * :ref:`jwt <jwt/0::peek_key_id/2>`
+   * :ref:`jwt(Representation) <jwt/1::peek_key_id/2>`
    * :ref:`paseto <paseto/0::peek_key_id/2>`
 
 .. only:: latex
 
-   * ``peek_key_id/2`` - :ref:`jwt <jwt/0::peek_key_id/2>`, :ref:`paseto <paseto/0::peek_key_id/2>`
+   * ``peek_key_id/2`` - :ref:`jwt(Representation) <jwt/1::peek_key_id/2>`, :ref:`paseto <paseto/0::peek_key_id/2>`
 
 .. only:: not latex
 
@@ -29269,13 +29291,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``public_key_pem/2``
    --------------------
 
-   * :ref:`jwt_der <jwt_der/0::public_key_pem/2>`
-   * :ref:`jwt_jwk <jwt_jwk/0::public_key_pem/2>`
+   * :ref:`jwt_der(Representation) <jwt_der/1::public_key_pem/2>`
+   * :ref:`jwt_jwk(Representation) <jwt_jwk/1::public_key_pem/2>`
    * :ref:`open_id_der <open_id_der/0::public_key_pem/2>`
 
 .. only:: latex
 
-   * ``public_key_pem/2`` - :ref:`jwt_der <jwt_der/0::public_key_pem/2>`, :ref:`jwt_jwk <jwt_jwk/0::public_key_pem/2>`, :ref:`open_id_der <open_id_der/0::public_key_pem/2>`
+   * ``public_key_pem/2`` - :ref:`jwt_der(Representation) <jwt_der/1::public_key_pem/2>`, :ref:`jwt_jwk(Representation) <jwt_jwk/1::public_key_pem/2>`, :ref:`open_id_der <open_id_der/0::public_key_pem/2>`
 
 .. only:: not latex
 
@@ -33966,11 +33988,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``segments/5``
    --------------
 
-   * :ref:`jwt_compact <jwt_compact/0::segments/5>`
+   * :ref:`jwt_compact(Representation) <jwt_compact/1::segments/5>`
 
 .. only:: latex
 
-   * ``segments/5`` - :ref:`jwt_compact <jwt_compact/0::segments/5>`
+   * ``segments/5`` - :ref:`jwt_compact(Representation) <jwt_compact/1::segments/5>`
 
 .. only:: not latex
 
@@ -34014,35 +34036,35 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``select_key/3``
    ----------------
 
-   * :ref:`jwt_jwks <jwt_jwks/0::select_key/3>`
+   * :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_key/3>`
    * :ref:`open_id_jwks <open_id_jwks/0::select_key/3>`
 
 .. only:: latex
 
-   * ``select_key/3`` - :ref:`jwt_jwks <jwt_jwks/0::select_key/3>`, :ref:`open_id_jwks <open_id_jwks/0::select_key/3>`
+   * ``select_key/3`` - :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_key/3>`, :ref:`open_id_jwks <open_id_jwks/0::select_key/3>`
 
 .. only:: not latex
 
    ``select_key/4``
    ----------------
 
-   * :ref:`jwt_jwks <jwt_jwks/0::select_key/4>`
+   * :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_key/4>`
 
 .. only:: latex
 
-   * ``select_key/4`` - :ref:`jwt_jwks <jwt_jwks/0::select_key/4>`
+   * ``select_key/4`` - :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_key/4>`
 
 .. only:: not latex
 
    ``select_keys/4``
    -----------------
 
-   * :ref:`jwt_jwks <jwt_jwks/0::select_keys/4>`
+   * :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_keys/4>`
    * :ref:`paseto_keys <paseto_keys/0::select_keys/4>`
 
 .. only:: latex
 
-   * ``select_keys/4`` - :ref:`jwt_jwks <jwt_jwks/0::select_keys/4>`, :ref:`paseto_keys <paseto_keys/0::select_keys/4>`
+   * ``select_keys/4`` - :ref:`jwt_jwks(Representation) <jwt_jwks/1::select_keys/4>`, :ref:`paseto_keys <paseto_keys/0::select_keys/4>`
 
 .. only:: not latex
 
@@ -35142,12 +35164,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``sign/5``
    ----------
 
-   * :ref:`jwt <jwt/0::sign/5>`
-   * :ref:`jwt_jws <jwt_jws/0::sign/5>`
+   * :ref:`jwt(Representation) <jwt/1::sign/5>`
+   * :ref:`jwt_jws(Representation) <jwt_jws/1::sign/5>`
 
 .. only:: latex
 
-   * ``sign/5`` - :ref:`jwt <jwt/0::sign/5>`, :ref:`jwt_jws <jwt_jws/0::sign/5>`
+   * ``sign/5`` - :ref:`jwt(Representation) <jwt/1::sign/5>`, :ref:`jwt_jws(Representation) <jwt_jws/1::sign/5>`
 
 .. only:: not latex
 
@@ -35165,12 +35187,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``sign_payload/5``
    ------------------
 
-   * :ref:`jwt <jwt/0::sign_payload/5>`
-   * :ref:`jwt_jws <jwt_jws/0::sign_payload/5>`
+   * :ref:`jwt(Representation) <jwt/1::sign_payload/5>`
+   * :ref:`jwt_jws(Representation) <jwt_jws/1::sign_payload/5>`
 
 .. only:: latex
 
-   * ``sign_payload/5`` - :ref:`jwt <jwt/0::sign_payload/5>`, :ref:`jwt_jws <jwt_jws/0::sign_payload/5>`
+   * ``sign_payload/5`` - :ref:`jwt(Representation) <jwt/1::sign_payload/5>`, :ref:`jwt_jws(Representation) <jwt_jws/1::sign_payload/5>`
 
 .. only:: not latex
 
@@ -35221,11 +35243,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``signing_input/4``
    -------------------
 
-   * :ref:`jwt_compact <jwt_compact/0::signing_input/4>`
+   * :ref:`jwt_compact(Representation) <jwt_compact/1::signing_input/4>`
 
 .. only:: latex
 
-   * ``signing_input/4`` - :ref:`jwt_compact <jwt_compact/0::signing_input/4>`
+   * ``signing_input/4`` - :ref:`jwt_compact(Representation) <jwt_compact/1::signing_input/4>`
 
 .. only:: not latex
 
@@ -37368,11 +37390,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``supported_algorithm/1``
    -------------------------
 
-   * :ref:`jwt_jwa <jwt_jwa/0::supported_algorithm/1>`
+   * :ref:`jwt_jwa(Representation) <jwt_jwa/1::supported_algorithm/1>`
 
 .. only:: latex
 
-   * ``supported_algorithm/1`` - :ref:`jwt_jwa <jwt_jwa/0::supported_algorithm/1>`
+   * ``supported_algorithm/1`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::supported_algorithm/1>`
 
 .. only:: not latex
 
@@ -37545,11 +37567,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``symmetric_key_bytes/2``
    -------------------------
 
-   * :ref:`jwt_jwk <jwt_jwk/0::symmetric_key_bytes/2>`
+   * :ref:`jwt_jwk(Representation) <jwt_jwk/1::symmetric_key_bytes/2>`
 
 .. only:: latex
 
-   * ``symmetric_key_bytes/2`` - :ref:`jwt_jwk <jwt_jwk/0::symmetric_key_bytes/2>`
+   * ``symmetric_key_bytes/2`` - :ref:`jwt_jwk(Representation) <jwt_jwk/1::symmetric_key_bytes/2>`
 
 .. only:: not latex
 
@@ -40277,6 +40299,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``valid_public_key/2``
+   ----------------------
+
+   * :ref:`jwt_der(Representation) <jwt_der/1::valid_public_key/2>`
+
+.. only:: latex
+
+   * ``valid_public_key/2`` - :ref:`jwt_der(Representation) <jwt_der/1::valid_public_key/2>`
+
+.. only:: not latex
+
    ``valid_quad/1``
    ----------------
 
@@ -40505,13 +40538,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`flags_validator <flags_validator/0::validate/1>`
    * :ref:`geojson_protocol <geojson_protocol/0::validate/1>`
    * :ref:`gpx_protocol <gpx_protocol/0::validate/1>`
-   * :ref:`jwt_jwks <jwt_jwks/0::validate/1>`
+   * :ref:`jwt_jwks(Representation) <jwt_jwks/1::validate/1>`
    * :ref:`paseto_keys <paseto_keys/0::validate/1>`
    * :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::validate/1>`
 
 .. only:: latex
 
-   * ``validate/1`` - :ref:`flags_validator <flags_validator/0::validate/1>`, :ref:`geojson_protocol <geojson_protocol/0::validate/1>`, :ref:`gpx_protocol <gpx_protocol/0::validate/1>`, :ref:`jwt_jwks <jwt_jwks/0::validate/1>`, :ref:`paseto_keys <paseto_keys/0::validate/1>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::validate/1>`
+   * ``validate/1`` - :ref:`flags_validator <flags_validator/0::validate/1>`, :ref:`geojson_protocol <geojson_protocol/0::validate/1>`, :ref:`gpx_protocol <gpx_protocol/0::validate/1>`, :ref:`jwt_jwks(Representation) <jwt_jwks/1::validate/1>`, :ref:`paseto_keys <paseto_keys/0::validate/1>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::validate/1>`
 
 .. only:: not latex
 
@@ -40521,11 +40554,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`geojson_protocol <geojson_protocol/0::validate/2>`
    * :ref:`gpx_protocol <gpx_protocol/0::validate/2>`
    * :ref:`json_schema_protocol <json_schema_protocol/0::validate/2>`
+   * :ref:`jwt_jwks(Representation) <jwt_jwks/1::validate/2>`
    * :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::validate/2>`
 
 .. only:: latex
 
-   * ``validate/2`` - :ref:`geojson_protocol <geojson_protocol/0::validate/2>`, :ref:`gpx_protocol <gpx_protocol/0::validate/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::validate/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::validate/2>`
+   * ``validate/2`` - :ref:`geojson_protocol <geojson_protocol/0::validate/2>`, :ref:`gpx_protocol <gpx_protocol/0::validate/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::validate/2>`, :ref:`jwt_jwks(Representation) <jwt_jwks/1::validate/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::validate/2>`
 
 .. only:: not latex
 
@@ -40533,38 +40567,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    --------------
 
    * :ref:`json_schema_protocol <json_schema_protocol/0::validate/3>`
+   * :ref:`jwt_jwks(Representation) <jwt_jwks/1::validate/3>`
 
 .. only:: latex
 
-   * ``validate/3`` - :ref:`json_schema_protocol <json_schema_protocol/0::validate/3>`
+   * ``validate/3`` - :ref:`json_schema_protocol <json_schema_protocol/0::validate/3>`, :ref:`jwt_jwks(Representation) <jwt_jwks/1::validate/3>`
 
 .. only:: not latex
 
    ``validate_claim/3``
    --------------------
 
-   * :ref:`jwt <jwt/0::validate_claim/3>`
-   * :ref:`jwt_claims <jwt_claims/0::validate_claim/3>`
+   * :ref:`jwt(Representation) <jwt/1::validate_claim/3>`
+   * :ref:`jwt_claims(Representation) <jwt_claims/1::validate_claim/3>`
    * :ref:`paseto <paseto/0::validate_claim/3>`
    * :ref:`paseto_claims <paseto_claims/0::validate_claim/3>`
 
 .. only:: latex
 
-   * ``validate_claim/3`` - :ref:`jwt <jwt/0::validate_claim/3>`, :ref:`jwt_claims <jwt_claims/0::validate_claim/3>`, :ref:`paseto <paseto/0::validate_claim/3>`, :ref:`paseto_claims <paseto_claims/0::validate_claim/3>`
+   * ``validate_claim/3`` - :ref:`jwt(Representation) <jwt/1::validate_claim/3>`, :ref:`jwt_claims(Representation) <jwt_claims/1::validate_claim/3>`, :ref:`paseto <paseto/0::validate_claim/3>`, :ref:`paseto_claims <paseto_claims/0::validate_claim/3>`
 
 .. only:: not latex
 
    ``validate_claims/3``
    ---------------------
 
-   * :ref:`jwt <jwt/0::validate_claims/3>`
-   * :ref:`jwt_claims <jwt_claims/0::validate_claims/3>`
+   * :ref:`jwt(Representation) <jwt/1::validate_claims/3>`
+   * :ref:`jwt_claims(Representation) <jwt_claims/1::validate_claims/3>`
    * :ref:`paseto <paseto/0::validate_claims/3>`
    * :ref:`paseto_claims <paseto_claims/0::validate_claims/3>`
 
 .. only:: latex
 
-   * ``validate_claims/3`` - :ref:`jwt <jwt/0::validate_claims/3>`, :ref:`jwt_claims <jwt_claims/0::validate_claims/3>`, :ref:`paseto <paseto/0::validate_claims/3>`, :ref:`paseto_claims <paseto_claims/0::validate_claims/3>`
+   * ``validate_claims/3`` - :ref:`jwt(Representation) <jwt/1::validate_claims/3>`, :ref:`jwt_claims(Representation) <jwt_claims/1::validate_claims/3>`, :ref:`paseto <paseto/0::validate_claims/3>`, :ref:`paseto_claims <paseto_claims/0::validate_claims/3>`
 
 .. only:: not latex
 
@@ -40615,11 +40650,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``validate_header/1``
    ---------------------
 
-   * :ref:`jwt_jwa <jwt_jwa/0::validate_header/1>`
+   * :ref:`jwt_jwa(Representation) <jwt_jwa/1::validate_header/1>`
 
 .. only:: latex
 
-   * ``validate_header/1`` - :ref:`jwt_jwa <jwt_jwa/0::validate_header/1>`
+   * ``validate_header/1`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::validate_header/1>`
+
+.. only:: not latex
+
+   ``validate_header_fields/1``
+   ----------------------------
+
+   * :ref:`jwt_jwa(Representation) <jwt_jwa/1::validate_header_fields/1>`
+
+.. only:: latex
+
+   * ``validate_header_fields/1`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::validate_header_fields/1>`
 
 .. only:: not latex
 
@@ -40807,6 +40853,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``validate_temporal_pairwise_dataset/2`` - :ref:`ranking_dataset_common <ranking_dataset_common/0::validate_temporal_pairwise_dataset/2>`
+
+.. only:: not latex
+
+   ``validate_verified_claims/3``
+   ------------------------------
+
+   * :ref:`jwt_claims(Representation) <jwt_claims/1::validate_verified_claims/3>`
+
+.. only:: latex
+
+   * ``validate_verified_claims/3`` - :ref:`jwt_claims(Representation) <jwt_claims/1::validate_verified_claims/3>`
 
 .. only:: not latex
 
@@ -41121,27 +41178,27 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``verify/4``
    ------------
 
-   * :ref:`jwt <jwt/0::verify/4>`
+   * :ref:`jwt(Representation) <jwt/1::verify/4>`
    * :ref:`paseto <paseto/0::verify/4>`
 
 .. only:: latex
 
-   * ``verify/4`` - :ref:`jwt <jwt/0::verify/4>`, :ref:`paseto <paseto/0::verify/4>`
+   * ``verify/4`` - :ref:`jwt(Representation) <jwt/1::verify/4>`, :ref:`paseto <paseto/0::verify/4>`
 
 .. only:: not latex
 
    ``verify/5``
    ------------
 
-   * :ref:`jwt <jwt/0::verify/5>`
-   * :ref:`jwt_jws <jwt_jws/0::verify/5>`
+   * :ref:`jwt(Representation) <jwt/1::verify/5>`
+   * :ref:`jwt_jws(Representation) <jwt_jws/1::verify/5>`
    * :ref:`jwt_openssl <jwt_openssl/0::verify/5>`
    * :ref:`open_id_openssl <open_id_openssl/0::verify/5>`
    * :ref:`paseto <paseto/0::verify/5>`
 
 .. only:: latex
 
-   * ``verify/5`` - :ref:`jwt <jwt/0::verify/5>`, :ref:`jwt_jws <jwt_jws/0::verify/5>`, :ref:`jwt_openssl <jwt_openssl/0::verify/5>`, :ref:`open_id_openssl <open_id_openssl/0::verify/5>`, :ref:`paseto <paseto/0::verify/5>`
+   * ``verify/5`` - :ref:`jwt(Representation) <jwt/1::verify/5>`, :ref:`jwt_jws(Representation) <jwt_jws/1::verify/5>`, :ref:`jwt_openssl <jwt_openssl/0::verify/5>`, :ref:`open_id_openssl <open_id_openssl/0::verify/5>`, :ref:`paseto <paseto/0::verify/5>`
 
 .. only:: not latex
 
@@ -41209,11 +41266,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``verify_signature/5``
    ----------------------
 
-   * :ref:`jwt <jwt/0::verify_signature/5>`
+   * :ref:`jwt(Representation) <jwt/1::verify_signature/5>`
 
 .. only:: latex
 
-   * ``verify_signature/5`` - :ref:`jwt <jwt/0::verify_signature/5>`
+   * ``verify_signature/5`` - :ref:`jwt(Representation) <jwt/1::verify_signature/5>`
+
+.. only:: not latex
+
+   ``verify_with_key_source/5``
+   ----------------------------
+
+   * :ref:`jwt(Representation) <jwt/1::verify_with_key_source/5>`
+
+.. only:: latex
+
+   * ``verify_with_key_source/5`` - :ref:`jwt(Representation) <jwt/1::verify_with_key_source/5>`
 
 .. only:: not latex
 

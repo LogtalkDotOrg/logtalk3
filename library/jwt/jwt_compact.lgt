@@ -4,17 +4,32 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(jwt_compact,
-	imports(jwt_helpers)).
+:- object(jwt_compact(_Representation_),
+	imports(jwt_helpers(_Representation_))).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-12-02,
-		comment is 'JWT compact serialization parsing and generation helpers.'
+		date is 2026-12-21,
+		comment is 'JWT compact serialization parsing and generation helpers.',
+		parameters is [
+			'Representation' - 'JSON text representation (``atom``, ``chars``, or ``codes``).'
+		]
 	]).
 
 	:- public(decode/3).
@@ -87,6 +102,7 @@
 		comment is 'Encodes header and payload JSON terms and returns the compact signing input.',
 		argnames is ['Header', 'Payload', 'HeaderSegment', 'SigningInput'],
 		exceptions is [
+			'``Header`` is not an object or has duplicate or incorrectly represented member names' - domain_error(jwt_json_object, 'Header'),
 			'``Header`` or ``Payload`` cannot be encoded as JSON' - domain_error(json_sink, 'HeaderOrPayload'),
 			'``Header`` or ``Payload`` cannot be encoded as Base64URL bytes' - domain_error(base64url_sink, codes('Codes'))
 		]
@@ -102,48 +118,73 @@
 		]
 	]).
 
-	:- uses(atom, [
-		split/3
-	]).
-
 	:- uses(user, [
 		atomic_list_concat/3
 	]).
 
 	decode(Token, Header, Claims) :-
-		segments(Token, HeaderSegment, PayloadSegment, _SignatureSegment, _SigningInput),
-		json_object_segment(HeaderSegment, Header),
-		json_object_segment(PayloadSegment, Claims).
+		decode_token(Token, Header, Claims, _Signature, _SigningLength).
 
 	decode(Token, Header, Claims, Signature, SigningInput) :-
-		segments(Token, HeaderSegment, PayloadSegment, SignatureSegment, SigningInput),
-		json_object_segment(HeaderSegment, Header),
-		json_object_segment(PayloadSegment, Claims),
+		decode_token(Token, Header, Claims, Signature, SigningLength),
+		sub_atom(Token, 0, SigningLength, _, SigningInput).
+
+	decode_token(Token, Header, Claims, Signature, SigningLength) :-
+		segment_atoms(Token, HeaderSegment, PayloadSegment, SignatureSegment, SigningLength),
+		object_segment(Token, HeaderSegment, Header),
+		object_segment(Token, PayloadSegment, Claims),
 		^^base64url_atom_bytes(SignatureSegment, Signature).
 
 	header(Token, Header) :-
-		segments(Token, HeaderSegment, _PayloadSegment, _SignatureSegment, _SigningInput),
-		json_object_segment(HeaderSegment, Header).
+		segment_bounds(Token, HeaderLength, _, _, _),
+		sub_atom(Token, 0, HeaderLength, _, HeaderSegment),
+		object_segment(Token, HeaderSegment, Header).
 
 	claims(Token, Claims) :-
-		segments(Token, _HeaderSegment, PayloadSegment, _SignatureSegment, _SigningInput),
-		json_object_segment(PayloadSegment, Claims).
+		segment_bounds(Token, _, PayloadStart, PayloadLength, _),
+		sub_atom(Token, PayloadStart, PayloadLength, _, PayloadSegment),
+		object_segment(Token, PayloadSegment, Claims).
 
 	segments(Token, HeaderSegment, PayloadSegment, SignatureSegment, SigningInput) :-
+		segment_atoms(Token, HeaderSegment, PayloadSegment, SignatureSegment, SigningLength),
+		sub_atom(Token, 0, SigningLength, _, SigningInput).
+
+	segment_atoms(Token, HeaderSegment, PayloadSegment, SignatureSegment, SigningLength) :-
+		segment_bounds(Token, HeaderLength, PayloadStart, PayloadLength, SigningLength),
+		sub_atom(Token, 0, HeaderLength, _, HeaderSegment),
+		sub_atom(Token, PayloadStart, PayloadLength, _, PayloadSegment),
+		SignatureStart is SigningLength + 1,
+		sub_atom(Token, SignatureStart, _, 0, SignatureSegment).
+
+	segment_bounds(Token, HeaderLength, PayloadStart, PayloadLength, SigningLength) :-
+		^^check_representation,
 		(	var(Token) ->
 			instantiation_error
 		;	atom(Token) ->
 			true
 		;	type_error(atom, Token)
 		),
-		split(Token, '.', Parts),
-		(	Parts = [HeaderSegment, PayloadSegment, SignatureSegment] ->
-			atomic_list_concat([HeaderSegment, PayloadSegment], '.', SigningInput)
+		% Commit to the first two separators and reject a third before slicing the token.
+		(	once(sub_atom(Token, HeaderLength, 1, _, '.')),
+			once((sub_atom(Token, SigningLength, 1, SignatureLength, '.'), SigningLength > HeaderLength)),
+			\+ (sub_atom(Token, Extra, 1, _, '.'), Extra > SigningLength),
+			PayloadStart is HeaderLength + 1,
+			PayloadLength is SigningLength - PayloadStart,
+			valid_segment_length(HeaderLength),
+			valid_segment_length(PayloadLength),
+			valid_segment_length(SignatureLength) ->
+			true
 		;	domain_error(jwt_compact_serialization, Token)
 		).
 
+	% Unpadded Base64URL cannot end with a group of just one character.
+	valid_segment_length(Length) :-
+		Length mod 4 =\= 1.
+
 	signing_input(Header, Payload, HeaderSegment, SigningInput) :-
-		json_object_segment(HeaderSegment, Header),
+		^^check_representation,
+		^^signing_object([kid], Header, SigningHeader),
+		json_segment(HeaderSegment, SigningHeader),
 		json_segment(PayloadSegment, Payload),
 		atomic_list_concat([HeaderSegment, PayloadSegment], '.', SigningInput).
 
@@ -151,19 +192,44 @@
 		^^base64url_atom_bytes(SignatureSegment, Signature),
 		atomic_list_concat([SigningInput, SignatureSegment], '.', Token).
 
-	json_segment(Segment, JSON) :-
-		atom(Segment),
-		!,
+	object_segment(Token, Segment, JSON) :-
 		^^base64url_atom_bytes(Segment, Bytes),
-		^^bytes_atom(Bytes, Atom),
-		json::parse(atom(Atom), JSON).
+		(	utf_8::bytes_to_codes(Bytes, Codes) ->
+			true
+		;	domain_error(jwt_compact_serialization, Token)
+		),
+		% Check the object type before an atom can obscure a top-level string.
+		(	_Representation_ == atom ->
+			json(codes)::parse(codes(Codes), Parsed),
+			^^convert_json(codes, atom, Parsed, Object)
+		;	json(_Representation_)::parse(codes(Codes), Parsed),
+			Object = Parsed
+		),
+		(	^^valid_json_object(Parsed) ->
+			JSON = Object
+		;	domain_error(jwt_json_object, Object)
+		).
+
 	json_segment(Segment, JSON) :-
-		json::generate(atom(Atom), JSON),
-		^^atom_bytes(Atom, Bytes),
+		(	nonvar(JSON),
+			JSON = json(_) ->
+			json(list, dash, _Representation_)::generate(codes(Codes), JSON)
+		;	json(_Representation_)::generate(codes(Codes), JSON)
+		),
+		utf_8::codes_to_bytes(Codes, Bytes),
 		^^base64url_atom_bytes(Segment, Bytes).
 
-	json_object_segment(Segment, JSON) :-
-		json_segment(Segment, JSON),
-		^^json_object(JSON).
+:- end_object.
+
+
+:- object(jwt_compact,
+	extends(jwt_compact(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default jwt_compact object using atoms for JSON text.'
+	]).
 
 :- end_object.

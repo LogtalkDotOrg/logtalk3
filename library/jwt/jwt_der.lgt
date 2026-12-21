@@ -4,17 +4,39 @@
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
 %  SPDX-License-Identifier: Apache-2.0
 %
+%  Licensed under the Apache License, Version 2.0 (the "License");
+%  you may not use this file except in compliance with the License.
+%  You may obtain a copy of the License at
+%
+%      http://www.apache.org/licenses/LICENSE-2.0
+%
+%  Unless required by applicable law or agreed to in writing, software
+%  distributed under the License is distributed on an "AS IS" BASIS,
+%  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+%  See the License for the specific language governing permissions and
+%  limitations under the License.
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
-:- object(jwt_der,
-	imports(jwt_helpers)).
+:- object(jwt_der(_Representation_),
+	imports(jwt_helpers(_Representation_))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-07-06,
-		comment is 'DER and PEM helpers for JWK public keys and JOSE signatures.'
+		date is 2026-12-21,
+		comment is 'DER and PEM helpers for JWK public keys and JOSE signatures.',
+		parameters is [
+			'Representation' - 'JSON text representation. Valid values are ``atom``, ``chars``, and ``codes``.'
+		]
+	]).
+
+	:- public(valid_public_key/2).
+	:- mode(valid_public_key(+term, +atom), zero_or_one).
+	:- info(valid_public_key/2, [
+		comment is 'Checks the public key material for the given signature algorithm without encoding a PEM file.',
+		argnames is ['Key', 'Algorithm']
 	]).
 
 	:- public(public_key_pem/2).
@@ -46,8 +68,16 @@
 		atomic_list_concat/2
 	]).
 
+	valid_public_key(Key, 'RS256') :-
+		^^json_atom_member(kty, Key, 'RSA'),
+		catch(rsa_public_key_bytes(Key, _, _), error(representation_error(base64), _), fail).
+	valid_public_key(Key, 'ES256') :-
+		^^json_atom_member(kty, Key, 'EC'),
+		^^json_atom_member(crv, Key, 'P-256'),
+		catch(ec_public_key_bytes(Key, _, _), error(representation_error(base64), _), fail).
+
 	public_key_pem(Key, PEM) :-
-		^^json_member(kty, Key, 'RSA'),
+		^^json_atom_member(kty, Key, 'RSA'),
 		!,
 		( 	rsa_public_key_bytes(Key, NBytes, EBytes) ->
 			true
@@ -63,8 +93,8 @@
 		asn1_sequence([Algorithm, BitString], SPKI),
 		pem('PUBLIC KEY', SPKI, PEM).
 	public_key_pem(Key, PEM) :-
-		^^json_member(kty, Key, 'EC'),
-		^^json_member(crv, Key, 'P-256'),
+		^^json_atom_member(kty, Key, 'EC'),
+		^^json_atom_member(crv, Key, 'P-256'),
 		!,
 		( 	ec_public_key_bytes(Key, XBytes, YBytes) ->
 			true
@@ -91,10 +121,8 @@
 		domain_error(jwt_es256_signature, Signature).
 
 	rsa_public_key_bytes(Key, NBytes, EBytes) :-
-		^^json_member(n, Key, NAtom),
-		atom(NAtom),
-		^^json_member(e, Key, EAtom),
-		atom(EAtom),
+		^^json_atom_member(n, Key, NAtom),
+		^^json_atom_member(e, Key, EAtom),
 		^^base64url_atom_bytes(NAtom, NBytes),
 		^^base64url_atom_bytes(EAtom, EBytes),
 		base64url_uint(NBytes, N),
@@ -102,10 +130,8 @@
 		valid_rsa_public_key(NBytes, N, EBytes, E).
 
 	ec_public_key_bytes(Key, XBytes, YBytes) :-
-		^^json_member(x, Key, XAtom),
-		atom(XAtom),
-		^^json_member(y, Key, YAtom),
-		atom(YAtom),
+		^^json_atom_member(x, Key, XAtom),
+		^^json_atom_member(y, Key, YAtom),
 		^^base64url_atom_bytes(XAtom, XBytes),
 		^^base64url_atom_bytes(YAtom, YBytes),
 		length(XBytes, 32),
@@ -230,5 +256,18 @@
 	pem(Label, DER, PEM) :-
 		base64::generate(atom(Base64), DER),
 		atomic_list_concat(['-----BEGIN ', Label, '-----\n', Base64, '\n-----END ', Label, '-----\n'], PEM).
+
+:- end_object.
+
+
+:- object(jwt_der,
+	extends(jwt_der(atom))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
+		comment is 'Default jwt_der object using atoms for JSON text.'
+	]).
 
 :- end_object.

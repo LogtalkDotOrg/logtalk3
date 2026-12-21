@@ -32,8 +32,8 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="jwt_der" href="jwt_der_0.html" />
-    <link rel="prev" title="jwt_claims" href="jwt_claims_0.html" />
+    <link rel="next" title="jwt_compact(Representation)" href="jwt_compact_1.html" />
+    <link rel="prev" title="jwt_claims(Representation)" href="jwt_claims_1.html" />
    
 </head>
 
@@ -249,14 +249,24 @@
 <li class="toctree-l2"><a class="reference internal" href="library_index.html#jtms"><span class="xref std std-ref">jtms</span></a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="library_index.html#jwt"><span class="xref std std-ref">jwt</span></a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="jwt_0.html">jwt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_1.html">jwt(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_claims_0.html">jwt_claims</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_claims_1.html">jwt_claims(Representation)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">jwt_compact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_compact_1.html">jwt_compact(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_der_0.html">jwt_der</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_der_1.html">jwt_der(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_helpers_0.html">jwt_helpers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_helpers_1.html">jwt_helpers(Representation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_json_1.html">jwt_json(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_jwa_0.html">jwt_jwa</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_jwa_1.html">jwt_jwa(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_jwk_0.html">jwt_jwk</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_jwk_1.html">jwt_jwk(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_jwks_0.html">jwt_jwks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_jwks_1.html">jwt_jwks(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_jws_0.html">jwt_jws</a></li>
+<li class="toctree-l3"><a class="reference internal" href="jwt_jws_1.html">jwt_jws(Representation)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="jwt_openssl_0.html">jwt_openssl</a></li>
 </ul>
 </li>
@@ -518,7 +528,7 @@
   <p class="right" id="jwt-compact-0"><span id="index-0"></span><strong>object</strong></p>
 <section id="jwt-compact">
 <h1><code class="docutils literal notranslate"><span class="pre">jwt_compact</span></code><a class="headerlink" href="#jwt-compact" title="Link to this heading"></a></h1>
-<p>JWT compact serialization parsing and generation helpers.</p>
+<p>Default jwt_compact object using atoms for JSON text.</p>
 <div class="line-block">
 <div class="line"><strong>Availability:</strong></div>
 <div class="line-block">
@@ -527,8 +537,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:1</div>
-<div class="line"><strong>Date:</strong> 2026-12-02</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-21</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -537,15 +547,9 @@
 </div>
 </div>
 <div class="line-block">
-<div class="line"><strong>Imports:</strong></div>
+<div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="jwt_helpers_0.html#jwt-helpers-0"><span class="std std-ref">jwt_helpers</span></a></div>
-</div>
-<div class="line"><strong>Uses:</strong></div>
-<div class="line-block">
-<div class="line"><a class="reference internal" href="atom_0.html#atom-0"><span class="std std-ref">atom</span></a></div>
-<div class="line"><a class="reference internal" href="json_0.html#json-0"><span class="std std-ref">json</span></a></div>
-<div class="line"><a class="reference internal" href="user_0.html#user-0"><span class="std std-ref">user</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="jwt_compact_1.html#jwt-compact-1"><span class="std std-ref">jwt_compact(atom)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -557,300 +561,21 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a></div>
+<div class="line"> <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-option-1"><span class="std std-ref">check_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-check-options-1"><span class="std std-ref">check_options/1</span></a>  <a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-claims-2"><span class="std std-ref">claims/2</span></a>  <a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-compact-4"><span class="std std-ref">compact/4</span></a>  <a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-decode-3"><span class="std std-ref">decode/3</span></a>  <a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-decode-5"><span class="std std-ref">decode/5</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-option-1"><span class="std std-ref">default_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-default-options-1"><span class="std std-ref">default_options/1</span></a>  <a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-header-2"><span class="std std-ref">header/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-2"><span class="std std-ref">option/2</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-option-3"><span class="std std-ref">option/3</span></a>  <a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-segments-5"><span class="std std-ref">segments/5</span></a>  <a class="reference internal" href="jwt_compact_1.html#jwt-compact-1-signing-input-4"><span class="std std-ref">signing_input/4</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-option-1"><span class="std std-ref">valid_option/1</span></a>  <a class="reference internal" href="options_protocol_0.html#options-protocol-0-valid-options-1"><span class="std std-ref">valid_options/1</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">
 <ul class="simple">
-<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p>
-<ul>
-<li><p><a class="reference internal" href="#decode-3" id="id2"><code class="docutils literal notranslate"><span class="pre">decode/3</span></code></a></p></li>
-<li><p><a class="reference internal" href="#decode-5" id="id3"><code class="docutils literal notranslate"><span class="pre">decode/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#header-2" id="id4"><code class="docutils literal notranslate"><span class="pre">header/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#claims-2" id="id5"><code class="docutils literal notranslate"><span class="pre">claims/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#segments-5" id="id6"><code class="docutils literal notranslate"><span class="pre">segments/5</span></code></a></p></li>
-<li><p><a class="reference internal" href="#signing-input-4" id="id7"><code class="docutils literal notranslate"><span class="pre">signing_input/4</span></code></a></p></li>
-<li><p><a class="reference internal" href="#compact-4" id="id8"><code class="docutils literal notranslate"><span class="pre">compact/4</span></code></a></p></li>
-</ul>
-</li>
-<li><p><a class="reference internal" href="#protected-predicates" id="id9">Protected predicates</a></p></li>
-<li><p><a class="reference internal" href="#private-predicates" id="id10">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id11">Operators</a></p></li>
+<li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p></li>
+<li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id3">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id4">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
-<section id="decode-3">
-<span id="jwt-compact-0-decode-3"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">decode/3</span></code></a><a class="headerlink" href="#decode-3" title="Link to this heading"></a></h3>
-<p>Decodes a compact JWT into header and claims JSON terms without verifying the signature.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">decode(Token,Header,Claims)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">decode(+atom,-term,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is neither a variable nor an atom:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is an atom but not a valid compact JWT:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_compact_serialization,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> contains Base64URL data with characters outside the Base64URL alphabet:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
+<p>(no local declarations; see entity ancestors if any)</p>
 </section>
-<section id="decode-5">
-<span id="jwt-compact-0-decode-5"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">decode/5</span></code></a><a class="headerlink" href="#decode-5" title="Link to this heading"></a></h3>
-<p>Decodes a compact JWT into header, claims, signature bytes, and signing input.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">decode(Token,Header,Claims,Signature,SigningInput)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">decode(+atom,-term,-term,-list(byte),-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is neither a variable nor an atom:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is an atom but not a valid compact JWT:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_compact_serialization,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> contains Base64URL data with characters outside the Base64URL alphabet:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="header-2">
-<span id="jwt-compact-0-header-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">header/2</span></code></a><a class="headerlink" href="#header-2" title="Link to this heading"></a></h3>
-<p>Decodes only the JWT header JSON term.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">header(Token,Header)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">header(+atom,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is neither a variable nor an atom:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is an atom but not a valid compact JWT:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_compact_serialization,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> contains Base64URL data with characters outside the Base64URL alphabet:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="claims-2">
-<span id="jwt-compact-0-claims-2"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">claims/2</span></code></a><a class="headerlink" href="#claims-2" title="Link to this heading"></a></h3>
-<p>Decodes only the JWT claims JSON term.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">claims(Token,Claims)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">claims(+atom,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is neither a variable nor an atom:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is an atom but not a valid compact JWT:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_compact_serialization,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> contains Base64URL data with characters outside the Base64URL alphabet:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(base64)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="segments-5">
-<span id="jwt-compact-0-segments-5"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">segments/5</span></code></a><a class="headerlink" href="#segments-5" title="Link to this heading"></a></h3>
-<p>Splits a compact JWT into Base64URL segments and signing input.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">segments(Token,HeaderSegment,PayloadSegment,SignatureSegment,SigningInput)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">segments(+atom,-atom,-atom,-atom,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is neither a variable nor an atom:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Token)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Token</span></code> is an atom but not a valid compact JWT:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(jwt_compact_serialization,Token)</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="signing-input-4">
-<span id="jwt-compact-0-signing-input-4"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">signing_input/4</span></code></a><a class="headerlink" href="#signing-input-4" title="Link to this heading"></a></h3>
-<p>Encodes header and payload JSON terms and returns the compact signing input.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">signing_input(Header,Payload,HeaderSegment,SigningInput)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">signing_input(+term,+term,-atom,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Header</span></code> or <code class="docutils literal notranslate"><span class="pre">Payload</span></code> cannot be encoded as JSON:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_sink,HeaderOrPayload)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Header</span></code> or <code class="docutils literal notranslate"><span class="pre">Payload</span></code> cannot be encoded as Base64URL bytes:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(base64url_sink,codes(Codes))</span></code></div>
-</div>
-</div>
-</div>
-<hr class="docutils" />
-</section>
-<section id="compact-4">
-<span id="jwt-compact-0-compact-4"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compact/4</span></code></a><a class="headerlink" href="#compact-4" title="Link to this heading"></a></h3>
-<p>Builds a compact JWT from a signing input and signature bytes.</p>
-<div class="line-block">
-<div class="line"><strong>Compilation flags:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Template:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">compact(HeaderSegment,SigningInput,Signature,Token)</span></code></div>
-</div>
-<div class="line"><strong>Mode and number of proofs:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">compact(+atom,+atom,+list(byte),-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
-</div>
-</div>
-<div class="line-block">
-<div class="line"><strong>Exceptions:</strong></div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Signature</span></code> cannot be encoded as Base64URL bytes:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(base64url_sink,codes(Codes))</span></code></div>
-</div>
-</div>
-</div>
-</section>
-</section>
-<hr class="docutils" />
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
 <p>(no local declarations; see entity ancestors if any)</p>
@@ -869,8 +594,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="jwt_claims_0.html" class="btn btn-neutral float-left" title="jwt_claims" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="jwt_der_0.html" class="btn btn-neutral float-right" title="jwt_der" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="jwt_claims_1.html" class="btn btn-neutral float-left" title="jwt_claims(Representation)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="jwt_compact_1.html" class="btn btn-neutral float-right" title="jwt_compact(Representation)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
