@@ -29,6 +29,7 @@
 			hash_protocol,
 			hash_digest_protocol,
 			hash_state_protocol,
+			hash_xof_protocol,
 			hash_common_32,
 			hash_common_64,
 			hash_32,
@@ -56,6 +57,7 @@
 			hash_protocol,
 			hash_digest_protocol,
 			hash_state_protocol,
+			hash_xof_protocol,
 			hash_common_32,
 			hash_32
 		], [

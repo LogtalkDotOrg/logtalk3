@@ -189,6 +189,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#supported-hash-algorithms">Supported hash algorithms</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#hmac-compatibility">HMAC compatibility</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#segmented-hashing">Segmented hashing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#raw-and-incremental-shake-output">Raw and incremental SHAKE output</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#examples">Examples</a></li>
 </ul>
 </li>
@@ -613,11 +614,11 @@ of 32-bit words.</p>
 <p>SHA-224 and SHA-384 are based on the same block processing as SHA-256
 and SHA-512, respectively, differing only in their initial hash values
 and in truncating the output to 224 or 384 bits.</p>
-<p>The SHAKE objects are parametric extensible-output functions. Pass the
-number of output bytes to generate when constructing the object. The
-output length must be a nonnegative integer; zero produces an empty
-hash. Input validation occurs when hashing, creating a state, and
-finalizing a state.</p>
+<p>The SHAKE objects are parametric extensible-output functions (XOFs). The
+object parameter sets the output length in bytes for <code class="docutils literal notranslate"><span class="pre">hash/2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">digest/2</span></code>, and <code class="docutils literal notranslate"><span class="pre">final_hash_state/2</span></code>. Zero produces an empty result.
+Incremental output lets callers choose the length of each read
+separately.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">blake2s</span></code> and <code class="docutils literal notranslate"><span class="pre">blake2b</span></code> objects are unkeyed default instances of
 the parametric <code class="docutils literal notranslate"><span class="pre">blake2s(Key,DigestSize)</span></code> and
 <code class="docutils literal notranslate"><span class="pre">blake2b(Key,DigestSize)</span></code> objects, respectively. For
@@ -723,6 +724,50 @@ or states that the caller still references.</p>
 yes
 </pre></div>
 </div>
+</section>
+<section id="raw-and-incremental-shake-output">
+<h2>Raw and incremental SHAKE output<a class="headerlink" href="#raw-and-incremental-shake-output" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">shake128(OutputBytes)</span></code> and <code class="docutils literal notranslate"><span class="pre">shake256(OutputBytes)</span></code> objects
+implement <code class="docutils literal notranslate"><span class="pre">hash_xof_protocol</span></code>, which extends <code class="docutils literal notranslate"><span class="pre">hash_state_protocol</span></code>.
+Use <code class="docutils literal notranslate"><span class="pre">digest/2</span></code> to obtain a list of bytes directly, without converting
+a hexadecimal atom. For example, the first eight bytes of SHAKE128 for
+the empty message are</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> shake128(<span class="m">8</span>)<span class="o">::</span>digest([], <span class="nv">Bytes</span>).
+<span class="nv">Bytes</span> <span class="o">=</span> [<span class="m">127</span>,<span class="m">156</span>,<span class="m">43</span>,<span class="m">164</span>,<span class="m">232</span>,<span class="m">143</span>,<span class="m">130</span>,<span class="m">125</span>]
+yes
+</pre></div>
+</div>
+<p>When the required output length is unknown in advance, feed the input
+using <code class="docutils literal notranslate"><span class="pre">new_hash_state/1</span></code> and <code class="docutils literal notranslate"><span class="pre">update_hash_state/3</span></code>. Call
+<code class="docutils literal notranslate"><span class="pre">final_xof_state(HashState,</span> <span class="pre">OutputState)</span></code> once to finish the input.
+Each call to <code class="docutils literal notranslate"><span class="pre">squeeze(OutputState,</span> <span class="pre">Count,</span> <span class="pre">Bytes,</span> <span class="pre">NewOutputState)</span></code>
+reads the next <code class="docutils literal notranslate"><span class="pre">Count</span></code> bytes. Pass the returned state to the next call
+on the same object. Reusing an earlier state repeats output from that
+position.</p>
+<p>For example, read the first eight bytes of SHAKE256 for <code class="docutils literal notranslate"><span class="pre">abc</span></code> in two
+chunks. The object parameter can be zero because it does not limit the
+number of bytes read by <code class="docutils literal notranslate"><span class="pre">squeeze/4</span></code>.</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="nv">XOF</span> <span class="o">=</span> shake256(<span class="m">0</span>),
+     <span class="nv">XOF</span><span class="o">::</span>new_hash_state(<span class="nv">S0</span>),
+     <span class="nv">XOF</span><span class="o">::</span>update_hash_state(<span class="nv">S0</span>, [<span class="m">97</span>], <span class="nv">S1</span>),
+     <span class="nv">XOF</span><span class="o">::</span>update_hash_state(<span class="nv">S1</span>, [<span class="m">98</span>,<span class="m">99</span>], <span class="nv">S2</span>),
+     <span class="nv">XOF</span><span class="o">::</span>final_xof_state(<span class="nv">S2</span>, <span class="nv">O0</span>),
+     <span class="nv">XOF</span><span class="o">::</span>squeeze(<span class="nv">O0</span>, <span class="m">3</span>, <span class="nv">First</span>, <span class="nv">O1</span>),
+     <span class="nv">XOF</span><span class="o">::</span>squeeze(<span class="nv">O1</span>, <span class="m">5</span>, <span class="nv">Second</span>, <span class="nv">_</span>).
+<span class="nv">First</span> <span class="o">=</span> [<span class="m">72</span>,<span class="m">51</span>,<span class="m">102</span>]
+<span class="nv">Second</span> <span class="o">=</span> [<span class="m">96</span>,<span class="m">19</span>,<span class="m">96</span>,<span class="m">168</span>,<span class="m">119</span>]
+...
+</pre></div>
+</div>
+<p>Both <code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> and <code class="docutils literal notranslate"><span class="pre">Count</span></code> must be nonnegative integers. A
+zero-byte read returns <code class="docutils literal notranslate"><span class="pre">[]</span></code> and leaves the output state unchanged.</p>
+<p>The output state retains the Keccak state and at most one block of
+unread bytes (168 for SHAKE128 or 136 for SHAKE256). When a request
+reads one complete, aligned block, <code class="docutils literal notranslate"><span class="pre">squeeze/4</span></code> returns the buffered
+list directly. Reads can also start or end partway through a block.
+Discard earlier states and processed chunks to keep memory use bounded.
+SHAKE implements <code class="docutils literal notranslate"><span class="pre">digest/2</span></code> through the XOF protocol and remains
+outside the fixed-size <code class="docutils literal notranslate"><span class="pre">hash_digest_protocol</span></code> used by HMAC.</p>
 </section>
 <section id="examples">
 <h2>Examples<a class="headerlink" href="#examples" title="Link to this heading"></a></h2>

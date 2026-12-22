@@ -1,0 +1,129 @@
+.. index:: single: hash_xof_protocol
+.. _hash_xof_protocol/0:
+
+.. rst-class:: right
+
+**protocol**
+
+``hash_xof_protocol``
+=====================
+
+Extensible-output functions (XOFs) with raw byte digests and incremental output. Use new_hash_state/1 and update_hash_state/3 for input, final_xof_state/2 to finish input, and squeeze/4 to read successive chunks.
+
+| **Availability:** 
+|    ``logtalk_load(hashes(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-22
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Extends:**
+|    ``public`` :ref:`hash_state_protocol <hash_state_protocol/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`hash_state_protocol/0::final_hash_state/2`  :ref:`hash_protocol/0::hash/2`  :ref:`hash_state_protocol/0::new_hash_state/1`  :ref:`hash_state_protocol/0::update_hash_state/3`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: digest/2
+.. _hash_xof_protocol/0::digest/2:
+
+``digest/2``
+^^^^^^^^^^^^
+
+Returns the same output as hash/2 as a list of bytes, using the output length of this instance.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``digest(Bytes,Digest)``
+| **Mode and number of proofs:**
+|    ``digest(+list(byte),--list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    The SHAKE parameter ``OutputBytes`` is not ground:
+|        ``instantiation_error``
+|    The SHAKE parameter ``OutputBytes`` is ground but not a nonnegative integer:
+|        ``domain_error(shake_output_size,OutputBytes)``
+
+
+------------
+
+.. index:: final_xof_state/2
+.. _hash_xof_protocol/0::final_xof_state/2:
+
+``final_xof_state/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Finishes absorbing input and returns an opaque output state positioned at the first byte. Pass this state only to squeeze/4 on the same object.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``final_xof_state(HashState,OutputState)``
+| **Mode and number of proofs:**
+|    ``final_xof_state(+nonvar,--nonvar)`` - ``one_or_error``
+
+| **Exceptions:**
+|    The SHAKE parameter ``OutputBytes`` is not ground:
+|        ``instantiation_error``
+|    The SHAKE parameter ``OutputBytes`` is ground but not a nonnegative integer:
+|        ``domain_error(shake_output_size,OutputBytes)``
+
+
+------------
+
+.. index:: squeeze/4
+.. _hash_xof_protocol/0::squeeze/4:
+
+``squeeze/4``
+^^^^^^^^^^^^^
+
+Reads the next Count bytes and returns the advanced output state. A zero count returns an empty list and leaves the state unchanged. The output length of the instance does not limit cumulative output.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``squeeze(OutputState,Count,Bytes,NewOutputState)``
+| **Mode and number of proofs:**
+|    ``squeeze(+nonvar,+non_negative_integer,--list(byte),--nonvar)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Count`` is not ground:
+|        ``instantiation_error``
+|    ``Count`` is ground but not a nonnegative integer:
+|        ``domain_error(shake_output_size,Count)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -627,11 +627,22 @@
 	implements(hash_state_protocol)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
-		date is 2026-10-12,
+		date is 2026-12-22,
 		comment is 'Common implementation of the standardized FIPS 202 SHA-3 and SHAKE variants using the Keccak-f[1600] permutation.',
 		parnames is ['RateBytes', 'Suffix', 'OutputBytes']
+	]).
+
+	:- protected(valid_output_size/1).
+	:- mode(valid_output_size(@term), one_or_error).
+	:- info(valid_output_size/1, [
+		comment is 'Checks that the requested output length is a nonnegative integer.',
+		argnames is ['OutputBytes'],
+		exceptions is [
+			'``OutputBytes`` is not ground' - instantiation_error,
+			'``OutputBytes`` is ground but is not a nonnegative integer' - domain_error(shake_output_size, 'OutputBytes')
+		]
 	]).
 
 	:- protected(absorb/2).
@@ -640,6 +651,21 @@
 		comment is 'Absorbs the input bytes into the Keccak state and returns the resulting state after the final padded block permutation.',
 		argnames is ['Bytes', 'State']
 	]).
+
+	:- protected(final_absorb/2).
+	:- mode(final_absorb(+nonvar, --list(integer)), one).
+	:- info(final_absorb/2, [
+		comment is 'Pads and absorbs the buffered input to produce the first output block.',
+		argnames is ['HashState', 'State']
+	]).
+
+	:- protected(keccak_f1600/2).
+	:- mode(keccak_f1600(+list(integer), --list(integer)), one).
+	:- info(keccak_f1600/2, [
+		comment is 'Applies the Keccak-f[1600] permutation to the current state.',
+		argnames is ['State', 'NewState']
+	]).
+
 	:- protected(squeeze/3).
 	:- mode(squeeze(+list(integer), +integer, --list(byte)), one).
 	:- info(squeeze/3, [
@@ -660,7 +686,7 @@
 	]).
 
 	hash(Bytes, Hash) :-
-		valid_output_size,
+		valid_output_size(_OutputBytes_),
 		absorb(Bytes, State),
 		squeeze(State, _OutputBytes_, DigestBytes),
 		bytes_hex(DigestBytes, Hash).
@@ -670,34 +696,35 @@
 	% many bytes are in that final tail (not on the total message length),
 	% so no running length needs to be tracked, unlike the MD-style hashes
 	new_hash_state(state([], State0)) :-
-		valid_output_size,
+		valid_output_size(_OutputBytes_),
 		initial_state(State0).
 
 	update_hash_state(state(Buffer0, State0), Bytes, state(Buffer1, State1)) :-
 		append(Buffer0, Bytes, Combined),
 		absorb_full_blocks(Combined, State0, State1, Buffer1).
 
-	final_hash_state(state(Buffer, State0), Hash) :-
-		valid_output_size,
-		padding_block(Buffer, Block),
-		xor_block(Block, State0, State1),
-		keccak_f1600(State1, State),
+	final_hash_state(HashState, Hash) :-
+		valid_output_size(_OutputBytes_),
+		final_absorb(HashState, State),
 		squeeze(State, _OutputBytes_, DigestBytes),
 		bytes_hex(DigestBytes, Hash).
 
-	valid_output_size :-
-		\+ ground(_OutputBytes_),
+	valid_output_size(Size) :-
+		\+ ground(Size),
 		instantiation_error.
-	valid_output_size :-
-		integer(_OutputBytes_),
-		_OutputBytes_ >= 0,
+	valid_output_size(Size) :-
+		integer(Size),
+		Size >= 0,
 		!.
-	valid_output_size :-
-		domain_error(shake_output_size, _OutputBytes_).
+	valid_output_size(Size) :-
+		domain_error(shake_output_size, Size).
 
 	absorb(Bytes, State) :-
 		initial_state(State0),
 		absorb_full_blocks(Bytes, State0, State1, Tail),
+		final_absorb(state(Tail, State1), State).
+
+	final_absorb(state(Tail, State1), State) :-
 		padding_block(Tail, Block),
 		xor_block(Block, State1, State2),
 		keccak_f1600(State2, State).
@@ -1005,16 +1032,63 @@
 :- end_object.
 
 
-:- object(shake128(_OutputBytes_),
-	extends(fips202_hash(168, 0x1F, _OutputBytes_))).
+:- object(fips202_xof(_RateBytes_, _OutputBytes_),
+	implements(hash_xof_protocol),
+	extends(fips202_hash(_RateBytes_, 0x1F, _OutputBytes_))).
 
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-04-04,
+		date is 2026-12-22,
+		comment is 'Common implementation of raw and incremental output for the FIPS 202 SHAKE variants.',
+		parnames is ['RateBytes', 'OutputBytes']
+	]).
+
+	digest(Bytes, DigestBytes) :-
+		^^valid_output_size(_OutputBytes_),
+		^^absorb(Bytes, State),
+		^^squeeze(State, _OutputBytes_, DigestBytes).
+
+	final_xof_state(HashState, xof(_RateBytes_, State, Buffer)) :-
+		^^valid_output_size(_OutputBytes_),
+		^^final_absorb(HashState, State),
+		^^squeeze(State, _RateBytes_, Buffer).
+
+	squeeze(xof(_RateBytes_, State, Buffer), Count, Bytes, NewState) :-
+		^^valid_output_size(Count),
+		read_bytes(Count, Buffer, State, Bytes, NewState).
+
+	% Keep only the unread suffix of the current rate block. At an exact
+	% boundary, defer the next permutation until another byte is requested.
+	read_bytes(0, Buffer, State, [], xof(_RateBytes_, State, Buffer)) :-
+		!.
+	read_bytes(Count, [], State, Bytes, NewState) :-
+		!,
+		^^keccak_f1600(State, NextState),
+		^^squeeze(NextState, _RateBytes_, Buffer),
+		read_bytes(Count, Buffer, NextState, Bytes, NewState).
+	% ML-KEM and ML-DSA request aligned rate blocks repeatedly.
+	% Return a complete unread block directly without copying its bytes.
+	read_bytes(_RateBytes_, Buffer, State, Buffer, xof(_RateBytes_, State, [])) :-
+		list::length(Buffer, _RateBytes_),
+		!.
+	read_bytes(Count, [Byte| Buffer], State, [Byte| Bytes], NewState) :-
+		Remaining is Count - 1,
+		read_bytes(Remaining, Buffer, State, Bytes, NewState).
+
+:- end_object.
+
+
+:- object(shake128(_OutputBytes_),
+	extends(fips202_xof(168, _OutputBytes_))).
+
+	:- info([
+		version is 1:1:0,
+		author is 'Paulo Moura',
+		date is 2026-12-21,
 		comment is 'FIPS 202 SHAKE128 extensible-output function.',
 		parameters is [
-			'OutputBytes' - 'Number of output bytes to generate.'
+			'OutputBytes' - 'Number of bytes returned by digest/2 or encoded by hash/2 and final_hash_state/2.'
 		],
 		see_also is [shake256(_), sha3_224, sha3_256, sha3_384, sha3_512]
 	]).
@@ -1023,15 +1097,15 @@
 
 
 :- object(shake256(_OutputBytes_),
-	extends(fips202_hash(136, 0x1F, _OutputBytes_))).
+	extends(fips202_xof(136, _OutputBytes_))).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:1:0,
 		author is 'Paulo Moura',
-		date is 2026-04-04,
+		date is 2026-12-22,
 		comment is 'FIPS 202 SHAKE256 extensible-output function.',
 		parameters is [
-			'OutputBytes' - 'Number of output bytes to generate.'
+			'OutputBytes' - 'Number of bytes returned by digest/2 or encoded by hash/2 and final_hash_state/2.'
 		],
 		see_also is [shake128(_), sha3_224, sha3_256, sha3_384, sha3_512]
 	]).
@@ -1168,8 +1242,7 @@
 	]).
 
 	:- uses(hash_common_64, [
-		add64/3, and64/3, not64/2, or64/3,
-		pad_md_tail/3, rol64/3, shr64/3, xor64/3
+		add64/3, and64/3, not64/2, or64/3, pad_md_tail/3, rol64/3, shr64/3, xor64/3
 	]).
 
 	:- uses(list, [
@@ -1423,8 +1496,7 @@
 	]).
 
 	:- uses(hash_common_64, [
-		add64/3, and64/3, not64/2, or64/3,
-		pad_md_tail/3, rol64/3, shr64/3, xor64/3
+		add64/3, and64/3, not64/2, or64/3, pad_md_tail/3, rol64/3, shr64/3, xor64/3
 	]).
 
 	:- uses(list, [
@@ -1674,8 +1746,7 @@
 	]).
 
 	:- uses(hash_common_64, [
-		add64/3, and64/3, not64/2, or64/3,
-		pad_md_tail/3, rol64/3, shr64/3, xor64/3
+		add64/3, and64/3, not64/2, or64/3, pad_md_tail/3, rol64/3, shr64/3, xor64/3
 	]).
 
 	:- uses(list, [

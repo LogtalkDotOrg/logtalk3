@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="fnv1a_32" href="fnv1a_32_0.html" />
+    <link rel="next" title="fips202_xof(RateBytes,OutputBytes)" href="fips202_xof_2.html" />
     <link rel="prev" title="fips202_fixed_hash(RateBytes,Suffix,OutputBytes)" href="fips202_fixed_hash_3.html" />
    
 </head>
@@ -201,6 +201,7 @@
 <li class="toctree-l3"><a class="reference internal" href="djb2_64_0.html">djb2_64</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fips202_fixed_hash_3.html">fips202_fixed_hash(RateBytes,Suffix,OutputBytes)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">fips202_hash(RateBytes,Suffix,OutputBytes)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fips202_xof_2.html">fips202_xof(RateBytes,OutputBytes)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fnv1a_32_0.html">fnv1a_32</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fnv1a_64_0.html">fnv1a_64</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hash_common_32_0.html">hash_common_32</a></li>
@@ -208,6 +209,7 @@
 <li class="toctree-l3"><a class="reference internal" href="hash_digest_protocol_0.html">hash_digest_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hash_protocol_0.html">hash_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hash_state_protocol_0.html">hash_state_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hash_xof_protocol_0.html">hash_xof_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="md5_0.html">md5</a></li>
 <li class="toctree-l3"><a class="reference internal" href="murmurhash3_x64_128_0.html">murmurhash3_x64_128</a></li>
 <li class="toctree-l3"><a class="reference internal" href="murmurhash3_x86_128_0.html">murmurhash3_x86_128</a></li>
@@ -563,8 +565,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:3:0</div>
-<div class="line"><strong>Date:</strong> 2026-10-12</div>
+<div class="line"><strong>Version:</strong> 1:4:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-22</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -602,12 +604,15 @@
 <li><p><a class="reference internal" href="#public-predicates" id="id1">Public predicates</a></p></li>
 <li><p><a class="reference internal" href="#protected-predicates" id="id2">Protected predicates</a></p>
 <ul>
-<li><p><a class="reference internal" href="#absorb-2" id="id3"><code class="docutils literal notranslate"><span class="pre">absorb/2</span></code></a></p></li>
-<li><p><a class="reference internal" href="#squeeze-3" id="id4"><code class="docutils literal notranslate"><span class="pre">squeeze/3</span></code></a></p></li>
+<li><p><a class="reference internal" href="#valid-output-size-1" id="id3"><code class="docutils literal notranslate"><span class="pre">valid_output_size/1</span></code></a></p></li>
+<li><p><a class="reference internal" href="#absorb-2" id="id4"><code class="docutils literal notranslate"><span class="pre">absorb/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#final-absorb-2" id="id5"><code class="docutils literal notranslate"><span class="pre">final_absorb/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#keccak-f1600-2" id="id6"><code class="docutils literal notranslate"><span class="pre">keccak_f1600/2</span></code></a></p></li>
+<li><p><a class="reference internal" href="#squeeze-3" id="id7"><code class="docutils literal notranslate"><span class="pre">squeeze/3</span></code></a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#private-predicates" id="id5">Private predicates</a></p></li>
-<li><p><a class="reference internal" href="#operators" id="id6">Operators</a></p></li>
+<li><p><a class="reference internal" href="#private-predicates" id="id8">Private predicates</a></p></li>
+<li><p><a class="reference internal" href="#operators" id="id9">Operators</a></p></li>
 </ul>
 </nav>
 <section id="public-predicates">
@@ -616,8 +621,42 @@
 </section>
 <section id="protected-predicates">
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Protected predicates</a><a class="headerlink" href="#protected-predicates" title="Link to this heading"></a></h2>
+<section id="valid-output-size-1">
+<span id="fips202-hash-3-valid-output-size-1"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">valid_output_size/1</span></code></a><a class="headerlink" href="#valid-output-size-1" title="Link to this heading"></a></h3>
+<p>Checks that the requested output length is a nonnegative integer.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">valid_output_size(OutputBytes)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">valid_output_size(&#64;term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> is ground but is not a nonnegative integer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(shake_output_size,OutputBytes)</span></code></div>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="absorb-2">
-<span id="fips202-hash-3-absorb-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">absorb/2</span></code></a><a class="headerlink" href="#absorb-2" title="Link to this heading"></a></h3>
+<span id="fips202-hash-3-absorb-2"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">absorb/2</span></code></a><a class="headerlink" href="#absorb-2" title="Link to this heading"></a></h3>
 <p>Absorbs the input bytes into the Keccak state and returns the resulting state after the final padded block permutation.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -637,8 +676,50 @@
 </div>
 <hr class="docutils" />
 </section>
+<section id="final-absorb-2">
+<span id="fips202-hash-3-final-absorb-2"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">final_absorb/2</span></code></a><a class="headerlink" href="#final-absorb-2" title="Link to this heading"></a></h3>
+<p>Pads and absorbs the buffered input to produce the first output block.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">final_absorb(HashState,State)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">final_absorb(+nonvar,--list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="keccak-f1600-2">
+<span id="fips202-hash-3-keccak-f1600-2"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">keccak_f1600/2</span></code></a><a class="headerlink" href="#keccak-f1600-2" title="Link to this heading"></a></h3>
+<p>Applies the Keccak-f[1600] permutation to the current state.</p>
+<div class="line-block">
+<div class="line"><strong>Compilation flags:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">static</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Template:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">keccak_f1600(State,NewState)</span></code></div>
+</div>
+<div class="line"><strong>Mode and number of proofs:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">keccak_f1600(+list(integer),--list(integer))</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+</div>
+</div>
+<hr class="docutils" />
+</section>
 <section id="squeeze-3">
-<span id="fips202-hash-3-squeeze-3"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">squeeze/3</span></code></a><a class="headerlink" href="#squeeze-3" title="Link to this heading"></a></h3>
+<span id="fips202-hash-3-squeeze-3"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">squeeze/3</span></code></a><a class="headerlink" href="#squeeze-3" title="Link to this heading"></a></h3>
 <p>Squeezes the requested number of output bytes from a Keccak state.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -674,7 +755,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="fips202_fixed_hash_3.html" class="btn btn-neutral float-left" title="fips202_fixed_hash(RateBytes,Suffix,OutputBytes)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="fnv1a_32_0.html" class="btn btn-neutral float-right" title="fnv1a_32" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="fips202_xof_2.html" class="btn btn-neutral float-right" title="fips202_xof(RateBytes,OutputBytes)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

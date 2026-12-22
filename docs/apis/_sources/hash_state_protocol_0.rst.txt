@@ -14,8 +14,8 @@ Protocol for genuine incremental hashing via an opaque caller-driven state. Reta
 |    ``logtalk_load(hashes(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-10-12
+| **Version:** 1:2:0
+| **Date:** 2026-12-22
 
 | **Compilation flags:**
 |    ``static``
@@ -43,7 +43,7 @@ Public predicates
 ``new_hash_state/1``
 ^^^^^^^^^^^^^^^^^^^^
 
-Creates a fresh hashing state, equivalent to having hashed the empty message so far. The state is an opaque, algorithm-specific term; callers should only pass it to update_hash_state/3 and final_hash_state/2, never inspect or construct it directly.
+Creates a fresh hashing state, equivalent to having hashed the empty message so far. The state is an opaque, algorithm-specific term; pass it to update_hash_state/3, final_hash_state/2, or, for extensible-output functions, final_xof_state/2.
 
 | **Compilation flags:**
 |    ``static``
@@ -54,15 +54,21 @@ Creates a fresh hashing state, equivalent to having hashed the empty message so 
 |    ``new_hash_state(--nonvar)`` - ``one_or_error``
 
 | **Exceptions:**
-|    The key, digest size, or output length is not sufficiently instantiated::
+|    The BLAKE2 parameter ``DigestSize`` is a variable:
 |        ``instantiation_error``
-|    The digest size is invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is not ground:
+|        ``instantiation_error``
+|    The SipHash parameter ``Key`` is not ground:
+|        ``instantiation_error``
+|    The SHAKE parameter ``OutputBytes`` is not ground:
+|        ``instantiation_error``
+|    The BLAKE2 parameter ``DigestSize`` is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b):
 |        ``domain_error(blake2_digest_size,DigestSize)``
-|    The key is ground but invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b:
 |        ``domain_error(blake2_key,Key)``
-|    The key is ground but not a list of 16 bytes for SipHash::
+|    The SipHash parameter ``Key`` is ground but not a list of 16 bytes:
 |        ``domain_error(siphash_key,Key)``
-|    The output length is ground but not a nonnegative integer for SHAKE::
+|    The SHAKE parameter ``OutputBytes`` is ground but not a nonnegative integer:
 |        ``domain_error(shake_output_size,OutputBytes)``
 
 
@@ -104,15 +110,21 @@ Finalizes a hashing state and returns the resulting hash, in the same representa
 |    ``final_hash_state(+nonvar,--atom)`` - ``one_or_error``
 
 | **Exceptions:**
-|    The key, digest size, or output length is not sufficiently instantiated::
+|    The BLAKE2 parameter ``DigestSize`` is a variable:
 |        ``instantiation_error``
-|    The digest size is invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is not ground:
+|        ``instantiation_error``
+|    The SipHash parameter ``Key`` is not ground:
+|        ``instantiation_error``
+|    The SHAKE parameter ``OutputBytes`` is not ground:
+|        ``instantiation_error``
+|    The BLAKE2 parameter ``DigestSize`` is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b):
 |        ``domain_error(blake2_digest_size,DigestSize)``
-|    The key is ground but invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b:
 |        ``domain_error(blake2_key,Key)``
-|    The key is ground but not a list of 16 bytes for SipHash::
+|    The SipHash parameter ``Key`` is ground but not a list of 16 bytes:
 |        ``domain_error(siphash_key,Key)``
-|    The output length is ground but not a nonnegative integer for SHAKE::
+|    The SHAKE parameter ``OutputBytes`` is ground but not a nonnegative integer:
 |        ``domain_error(shake_output_size,OutputBytes)``
 
 

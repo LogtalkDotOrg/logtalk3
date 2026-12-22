@@ -8842,10 +8842,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ------------
 
    * :ref:`hash_digest_protocol <hash_digest_protocol/0::digest/2>`
+   * :ref:`hash_xof_protocol <hash_xof_protocol/0::digest/2>`
 
 .. only:: latex
 
-   * ``digest/2`` - :ref:`hash_digest_protocol <hash_digest_protocol/0::digest/2>`
+   * ``digest/2`` - :ref:`hash_digest_protocol <hash_digest_protocol/0::digest/2>`, :ref:`hash_xof_protocol <hash_xof_protocol/0::digest/2>`
 
 .. only:: not latex
 
@@ -12536,6 +12537,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``final_hash_state/2`` - :ref:`hash_state_protocol <hash_state_protocol/0::final_hash_state/2>`
+
+.. only:: not latex
+
+   ``final_xof_state/2``
+   ---------------------
+
+   * :ref:`hash_xof_protocol <hash_xof_protocol/0::final_xof_state/2>`
+
+.. only:: latex
+
+   * ``final_xof_state/2`` - :ref:`hash_xof_protocol <hash_xof_protocol/0::final_xof_state/2>`
 
 .. only:: not latex
 
@@ -36095,6 +36107,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``squared_mahalanobis_distance/5`` - :ref:`multivariate_distributions_protocol <multivariate_distributions_protocol/0::squared_mahalanobis_distance/5>`
+
+.. only:: not latex
+
+   ``squeeze/4``
+   -------------
+
+   * :ref:`hash_xof_protocol <hash_xof_protocol/0::squeeze/4>`
+
+.. only:: latex
+
+   * ``squeeze/4`` - :ref:`hash_xof_protocol <hash_xof_protocol/0::squeeze/4>`
 
 .. only:: not latex
 

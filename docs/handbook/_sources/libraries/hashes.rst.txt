@@ -144,11 +144,11 @@ SHA-224 and SHA-384 are based on the same block processing as SHA-256
 and SHA-512, respectively, differing only in their initial hash values
 and in truncating the output to 224 or 384 bits.
 
-The SHAKE objects are parametric extensible-output functions. Pass the
-number of output bytes to generate when constructing the object. The
-output length must be a nonnegative integer; zero produces an empty
-hash. Input validation occurs when hashing, creating a state, and
-finalizing a state.
+The SHAKE objects are parametric extensible-output functions (XOFs). The
+object parameter sets the output length in bytes for ``hash/2``,
+``digest/2``, and ``final_hash_state/2``. Zero produces an empty result.
+Incremental output lets callers choose the length of each read
+separately.
 
 The ``blake2s`` and ``blake2b`` objects are unkeyed default instances of
 the parametric ``blake2s(Key,DigestSize)`` and
@@ -272,6 +272,57 @@ Example, hashing a message fed in three chunks:
         md5::final_hash_state(S3, Hash).
    Hash = '5aa207e85988921b8733912c4f526c80'
    yes
+
+Raw and incremental SHAKE output
+--------------------------------
+
+The ``shake128(OutputBytes)`` and ``shake256(OutputBytes)`` objects
+implement ``hash_xof_protocol``, which extends ``hash_state_protocol``.
+Use ``digest/2`` to obtain a list of bytes directly, without converting
+a hexadecimal atom. For example, the first eight bytes of SHAKE128 for
+the empty message are
+
+::
+
+   | ?- shake128(8)::digest([], Bytes).
+   Bytes = [127,156,43,164,232,143,130,125]
+   yes
+
+When the required output length is unknown in advance, feed the input
+using ``new_hash_state/1`` and ``update_hash_state/3``. Call
+``final_xof_state(HashState, OutputState)`` once to finish the input.
+Each call to ``squeeze(OutputState, Count, Bytes, NewOutputState)``
+reads the next ``Count`` bytes. Pass the returned state to the next call
+on the same object. Reusing an earlier state repeats output from that
+position.
+
+For example, read the first eight bytes of SHAKE256 for ``abc`` in two
+chunks. The object parameter can be zero because it does not limit the
+number of bytes read by ``squeeze/4``.
+
+::
+
+   | ?- XOF = shake256(0),
+        XOF::new_hash_state(S0),
+        XOF::update_hash_state(S0, [97], S1),
+        XOF::update_hash_state(S1, [98,99], S2),
+        XOF::final_xof_state(S2, O0),
+        XOF::squeeze(O0, 3, First, O1),
+        XOF::squeeze(O1, 5, Second, _).
+   First = [72,51,102]
+   Second = [96,19,96,168,119]
+   ...
+
+Both ``OutputBytes`` and ``Count`` must be nonnegative integers. A
+zero-byte read returns ``[]`` and leaves the output state unchanged.
+
+The output state retains the Keccak state and at most one block of
+unread bytes (168 for SHAKE128 or 136 for SHAKE256). When a request
+reads one complete, aligned block, ``squeeze/4`` returns the buffered
+list directly. Reads can also start or end partway through a block.
+Discard earlier states and processed chunks to keep memory use bounded.
+SHAKE implements ``digest/2`` through the XOF protocol and remains
+outside the fixed-size ``hash_digest_protocol`` used by HMAC.
 
 Examples
 --------

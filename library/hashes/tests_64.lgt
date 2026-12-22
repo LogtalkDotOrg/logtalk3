@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:6:0,
 		author is 'Paulo Moura',
-		date is 2026-10-16,
+		date is 2026-12-22,
 		comment is 'Unit tests for the "hashes" library 64-bit algorithms.'
 	]).
 
@@ -73,6 +73,7 @@
 	cover(hash_common_64).
 	cover(fips202_hash(_, _, _)).
 	cover(fips202_fixed_hash(_, _, _)).
+	cover(fips202_xof(_, _)).
 
 	test(hashes_byte_sequence_wraparound, deterministic(Bytes == Expected)) :-
 		sequence(0, 255, Prefix),
@@ -707,6 +708,31 @@
 		length(Cases, 2),
 		member(Variant-Rate-Expected-Extra, Cases).
 
+	test(hashes_xof_protocol, deterministic) :-
+		conforms_to_protocol(shake128(32), hash_xof_protocol),
+		conforms_to_protocol(shake256(64), hash_xof_protocol),
+		\+ conforms_to_protocol(shake128(32), hash_digest_protocol),
+		\+ conforms_to_protocol(shake256(64), hash_digest_protocol),
+		\+ conforms_to_protocol(sha3_256, hash_xof_protocol).
+
+	test(shake128_raw_and_incremental_output, deterministic) :-
+		check_xof_output(shake128(337), 168).
+
+	test(shake256_raw_and_incremental_output, deterministic) :-
+		check_xof_output(shake256(273), 136).
+
+	test(shake128_chunked_input_and_output, deterministic) :-
+		check_xof_chunks(shake128(0), 168, 'c306d65b0fc15d9217e9c66583c100f4').
+
+	test(shake256_chunked_input_and_output, deterministic) :-
+		check_xof_chunks(shake256(0), 136, '6c268c4e576086d9460e7218ab73eb6f').
+
+	test(shake128_rate_reads, deterministic) :-
+		check_rate_reads(shake128(0), 168, '99de950d068db0d188b4a141ee7bf9ce').
+
+	test(shake256_rate_reads, deterministic) :-
+		check_rate_reads(shake256(0), 136, 'aa95eb700ce10e88cfa3b7911a24d648').
+
 	test(hashes_sha256_large_update, deterministic(Hash == 'a1f259d4365ed4320c377ce26f5c8c56dcdc9a89e7b641bfd8eabfbbeac86654')) :-
 		byte_sequence(16384, Bytes),
 		run_incremental(sha256, [[], Bytes, []], Hash).
@@ -764,20 +790,95 @@
 		Valid =.. [Variant, 0],
 		Valid::hash([], EmptyHash),
 		assertion(EmptyHash == ''),
+		Valid::digest([], EmptyDigest),
+		assertion(EmptyDigest == []),
+		Valid::new_hash_state(State),
+		Valid::final_xof_state(State, Output),
 		run_incremental(Valid, [[0], []], EmptyIncrementalHash),
 		assertion(EmptyIncrementalHash == ''),
 		Unbound =.. [Variant, Size],
-		check_hash_input_error(Unbound, Valid, instantiation_error),
+		check_xof_error(Unbound, Valid, State, Output, Size, instantiation_error),
 		assertion(var(Size)),
 		Partial =.. [Variant, size(Part)],
-		check_hash_input_error(Partial, Valid, instantiation_error),
+		check_xof_error(Partial, Valid, State, Output, size(Part), instantiation_error),
 		assertion(var(Part)),
 		forall(
 			member(BadSize, [-1, 1.5, invalid, [], size(1)]),
 			(	Invalid =.. [Variant, BadSize],
-				check_hash_input_error(Invalid, Valid, domain_error(shake_output_size, BadSize))
+				check_xof_error(Invalid, Valid, State, Output, BadSize, domain_error(shake_output_size, BadSize))
 			)
 		).
+
+	check_xof_error(Invalid, Valid, State, Output, Size, Expected) :-
+		check_hash_input_error(Invalid, Valid, Expected),
+		tests_32<<check_error(Invalid, digest([], _), Expected),
+		tests_32<<check_error(Invalid, final_xof_state(State, _), Expected),
+		tests_32<<check_error(Valid, squeeze(Output, Size, _, _), Expected).
+
+	check_xof_output(Object, Rate) :-
+		once(boundary_vector(Object, 0, Expected)),
+		Object::digest([], Digest),
+		bytes_hex(Digest, Hex),
+		assertion(Hex == Expected),
+		Object::new_hash_state(State),
+		Object::final_xof_state(State, Output0),
+		Object::squeeze(Output0, Rate, First, Output1),
+		Object::squeeze(Output1, 0, Empty, Output2),
+		assertion(Empty == []),
+		assertion(Output1 == Output2),
+		More is Rate + 1,
+		Object::squeeze(Output2, More, Rest, _),
+		append(First, Rest, All),
+		assertion(All == Digest),
+		% Reading from an earlier state must reproduce the same bytes.
+		Object::squeeze(Output0, 1, Single, _),
+		First = [ExpectedByte| _],
+		assertion(Single == [ExpectedByte]).
+
+	% Python hashlib fixtures for 16 bytes after two full output blocks.
+	check_rate_reads(Object, Rate, Expected) :-
+		byte_sequence(Rate, Input),
+		Object::new_hash_state(State0),
+		Object::update_hash_state(State0, Input, State),
+		Object::final_xof_state(State, Output),
+		Object::squeeze(Output, Rate, Block1, Next),
+		Object::squeeze(Next, Rate, Block2, End),
+		Block1 = [First| Rest],
+		Block2 = [Second| _],
+		Object::squeeze(End, 16, Tail, _),
+		bytes_hex(Tail, Hex),
+		assertion(Hex == Expected),
+		% A rate-sized request after one byte straddles the boundary.
+		Object::squeeze(Output, 1, Single, Offset),
+		assertion(Single == [First]),
+		Object::squeeze(Offset, Rate, Unaligned, _),
+		append(Rest, [Second], ExpectedBytes),
+		assertion(Unaligned == ExpectedBytes).
+
+	% Python hashlib fixtures for 16 bytes at offset 3 * Rate + 5.
+	check_xof_chunks(Object, Rate, Expected) :-
+		InputSize is 2 * Rate + 1,
+		byte_sequence(InputSize, Bytes),
+		Short is Rate - 1,
+		take(Short, Bytes, First, Rest),
+		Object::new_hash_state(State0),
+		fold_update([First, [], Rest], Object, State0, State),
+		Object::final_xof_state(State, Output0),
+		Object::squeeze(Output0, Short, Prefix, Output1),
+		length(Prefix, Short),
+		Count is 2 * Rate + 6,
+		Object::squeeze(Output1, Count, Middle, Output2),
+		length(Middle, Count),
+		Object::squeeze(Output2, 16, Tail, _),
+		bytes_hex(Tail, Hex),
+		assertion(Hex == Expected),
+		Total is Short + Count + 16,
+		functor(Object, Variant, 1),
+		Full =.. [Variant, Total],
+		Full::digest(Bytes, Digest),
+		append(Middle, Tail, Suffix),
+		append(Prefix, Suffix, All),
+		assertion(All == Digest).
 
 	check_shake_output(Variant, Rate, Expected, Extra) :-
 		Object =.. [Variant, Rate],

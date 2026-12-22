@@ -32,7 +32,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="md5" href="md5_0.html" />
+    <link rel="next" title="hash_xof_protocol" href="hash_xof_protocol_0.html" />
     <link rel="prev" title="hash_protocol" href="hash_protocol_0.html" />
    
 </head>
@@ -201,6 +201,7 @@
 <li class="toctree-l3"><a class="reference internal" href="djb2_64_0.html">djb2_64</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fips202_fixed_hash_3.html">fips202_fixed_hash(RateBytes,Suffix,OutputBytes)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fips202_hash_3.html">fips202_hash(RateBytes,Suffix,OutputBytes)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fips202_xof_2.html">fips202_xof(RateBytes,OutputBytes)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fnv1a_32_0.html">fnv1a_32</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fnv1a_64_0.html">fnv1a_64</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hash_common_32_0.html">hash_common_32</a></li>
@@ -208,6 +209,7 @@
 <li class="toctree-l3"><a class="reference internal" href="hash_digest_protocol_0.html">hash_digest_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hash_protocol_0.html">hash_protocol</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">hash_state_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hash_xof_protocol_0.html">hash_xof_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="md5_0.html">md5</a></li>
 <li class="toctree-l3"><a class="reference internal" href="murmurhash3_x64_128_0.html">murmurhash3_x64_128</a></li>
 <li class="toctree-l3"><a class="reference internal" href="murmurhash3_x86_128_0.html">murmurhash3_x86_128</a></li>
@@ -563,8 +565,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-10-12</div>
+<div class="line"><strong>Version:</strong> 1:2:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-22</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -608,7 +610,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="new-hash-state-1">
 <span id="hash-state-protocol-0-new-hash-state-1"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">new_hash_state/1</span></code></a><a class="headerlink" href="#new-hash-state-1" title="Link to this heading"></a></h3>
-<p>Creates a fresh hashing state, equivalent to having hashed the empty message so far. The state is an opaque, algorithm-specific term; callers should only pass it to update_hash_state/3 and final_hash_state/2, never inspect or construct it directly.</p>
+<p>Creates a fresh hashing state, equivalent to having hashed the empty message so far. The state is an opaque, algorithm-specific term; pass it to update_hash_state/3, final_hash_state/2, or, for extensible-output functions, final_xof_state/2.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -628,23 +630,35 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line">The key, digest size, or output length is not sufficiently instantiated::</div>
+<div class="line">The BLAKE2 parameter <code class="docutils literal notranslate"><span class="pre">DigestSize</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line">The digest size is invalid for BLAKE2::</div>
+<div class="line">The BLAKE2 parameter <code class="docutils literal notranslate"><span class="pre">Key</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The SipHash parameter <code class="docutils literal notranslate"><span class="pre">Key</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The SHAKE parameter <code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The BLAKE2 parameter <code class="docutils literal notranslate"><span class="pre">DigestSize</span></code> is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b):</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(blake2_digest_size,DigestSize)</span></code></div>
 </div>
-<div class="line">The key is ground but invalid for BLAKE2::</div>
+<div class="line">The BLAKE2 parameter <code class="docutils literal notranslate"><span class="pre">Key</span></code> is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(blake2_key,Key)</span></code></div>
 </div>
-<div class="line">The key is ground but not a list of 16 bytes for SipHash::</div>
+<div class="line">The SipHash parameter <code class="docutils literal notranslate"><span class="pre">Key</span></code> is ground but not a list of 16 bytes:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(siphash_key,Key)</span></code></div>
 </div>
-<div class="line">The output length is ground but not a nonnegative integer for SHAKE::</div>
+<div class="line">The SHAKE parameter <code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> is ground but not a nonnegative integer:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(shake_output_size,OutputBytes)</span></code></div>
 </div>
@@ -695,23 +709,35 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line">The key, digest size, or output length is not sufficiently instantiated::</div>
+<div class="line">The BLAKE2 parameter <code class="docutils literal notranslate"><span class="pre">DigestSize</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line">The digest size is invalid for BLAKE2::</div>
+<div class="line">The BLAKE2 parameter <code class="docutils literal notranslate"><span class="pre">Key</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The SipHash parameter <code class="docutils literal notranslate"><span class="pre">Key</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The SHAKE parameter <code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> is not ground:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The BLAKE2 parameter <code class="docutils literal notranslate"><span class="pre">DigestSize</span></code> is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b):</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(blake2_digest_size,DigestSize)</span></code></div>
 </div>
-<div class="line">The key is ground but invalid for BLAKE2::</div>
+<div class="line">The BLAKE2 parameter <code class="docutils literal notranslate"><span class="pre">Key</span></code> is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(blake2_key,Key)</span></code></div>
 </div>
-<div class="line">The key is ground but not a list of 16 bytes for SipHash::</div>
+<div class="line">The SipHash parameter <code class="docutils literal notranslate"><span class="pre">Key</span></code> is ground but not a list of 16 bytes:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(siphash_key,Key)</span></code></div>
 </div>
-<div class="line">The output length is ground but not a nonnegative integer for SHAKE::</div>
+<div class="line">The SHAKE parameter <code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> is ground but not a nonnegative integer:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(shake_output_size,OutputBytes)</span></code></div>
 </div>
@@ -739,7 +765,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="hash_protocol_0.html" class="btn btn-neutral float-left" title="hash_protocol" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="md5_0.html" class="btn btn-neutral float-right" title="md5" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="hash_xof_protocol_0.html" class="btn btn-neutral float-right" title="hash_xof_protocol" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

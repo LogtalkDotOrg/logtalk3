@@ -8,7 +8,7 @@
 ``shake256(OutputBytes)``
 =========================
 
-* ``OutputBytes`` - Number of output bytes to generate.
+* ``OutputBytes`` - Number of bytes returned by digest/2 or encoded by hash/2 and final_hash_state/2.
 
 
 FIPS 202 SHAKE256 extensible-output function.
@@ -17,21 +17,21 @@ FIPS 202 SHAKE256 extensible-output function.
 |    ``logtalk_load(hashes(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-04-04
+| **Version:** 1:1:0
+| **Date:** 2026-12-22
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
 
 
 | **Extends:**
-|    ``public`` :ref:`fips202_hash(136,31,OutputBytes) <fips202_hash/3>`
+|    ``public`` :ref:`fips202_xof(136,OutputBytes) <fips202_xof/2>`
 
 | **Remarks:**
 |    (none)
 
 | **Inherited public predicates:**
-|     :ref:`hash_state_protocol/0::final_hash_state/2`  :ref:`hash_protocol/0::hash/2`  :ref:`hash_state_protocol/0::new_hash_state/1`  :ref:`hash_state_protocol/0::update_hash_state/3`  
+|     :ref:`hash_xof_protocol/0::digest/2`  :ref:`hash_state_protocol/0::final_hash_state/2`  :ref:`hash_xof_protocol/0::final_xof_state/2`  :ref:`hash_protocol/0::hash/2`  :ref:`hash_state_protocol/0::new_hash_state/1`  :ref:`hash_xof_protocol/0::squeeze/4`  :ref:`hash_state_protocol/0::update_hash_state/3`  
 
 .. contents::
    :local:

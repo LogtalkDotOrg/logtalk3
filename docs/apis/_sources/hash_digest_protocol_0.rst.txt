@@ -14,8 +14,8 @@ Protocol for fixed-size cryptographic hash functions exposing raw digests and di
 |    ``logtalk_load(hashes(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-10-12
+| **Version:** 1:2:0
+| **Date:** 2026-12-22
 
 | **Compilation flags:**
 |    ``static``
@@ -54,11 +54,13 @@ Computes the digest for a list of bytes and returns it as a list of bytes.
 |    ``digest(+list(byte),--list(byte))`` - ``one_or_error``
 
 | **Exceptions:**
-|    The key or digest size is not sufficiently instantiated::
+|    The BLAKE2 parameter ``DigestSize`` is a variable:
 |        ``instantiation_error``
-|    The digest size is invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is not ground:
+|        ``instantiation_error``
+|    The BLAKE2 parameter ``DigestSize`` is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b):
 |        ``domain_error(blake2_digest_size,DigestSize)``
-|    The key is ground but invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b:
 |        ``domain_error(blake2_key,Key)``
 
 
@@ -81,11 +83,13 @@ Returns the digest size in bytes.
 |    ``digest_size(--integer)`` - ``one_or_error``
 
 | **Exceptions:**
-|    The key or digest size is not sufficiently instantiated::
+|    The BLAKE2 parameter ``DigestSize`` is a variable:
 |        ``instantiation_error``
-|    The digest size is invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is not ground:
+|        ``instantiation_error``
+|    The BLAKE2 parameter ``DigestSize`` is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b):
 |        ``domain_error(blake2_digest_size,DigestSize)``
-|    The key is ground but invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b:
 |        ``domain_error(blake2_key,Key)``
 
 
@@ -108,11 +112,13 @@ Returns the hash block size in bytes.
 |    ``block_size(--integer)`` - ``one_or_error``
 
 | **Exceptions:**
-|    The key or digest size is not sufficiently instantiated::
+|    The BLAKE2 parameter ``DigestSize`` is a variable:
 |        ``instantiation_error``
-|    The digest size is invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is not ground:
+|        ``instantiation_error``
+|    The BLAKE2 parameter ``DigestSize`` is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b):
 |        ``domain_error(blake2_digest_size,DigestSize)``
-|    The key is ground but invalid for BLAKE2::
+|    The BLAKE2 parameter ``Key`` is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b:
 |        ``domain_error(blake2_key,Key)``
 
 

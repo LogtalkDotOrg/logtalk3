@@ -14,8 +14,8 @@ Common implementation of the standardized FIPS 202 SHA-3 and SHAKE variants usin
 |    ``logtalk_load(hashes(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:3:0
-| **Date:** 2026-10-12
+| **Version:** 1:4:0
+| **Date:** 2026-12-22
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -47,6 +47,31 @@ Public predicates
 Protected predicates
 --------------------
 
+.. index:: valid_output_size/1
+.. _fips202_hash/3::valid_output_size/1:
+
+``valid_output_size/1``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Checks that the requested output length is a nonnegative integer.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_output_size(OutputBytes)``
+| **Mode and number of proofs:**
+|    ``valid_output_size(@term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``OutputBytes`` is not ground:
+|        ``instantiation_error``
+|    ``OutputBytes`` is ground but is not a nonnegative integer:
+|        ``domain_error(shake_output_size,OutputBytes)``
+
+
+------------
+
 .. index:: absorb/2
 .. _fips202_hash/3::absorb/2:
 
@@ -62,6 +87,44 @@ Absorbs the input bytes into the Keccak state and returns the resulting state af
 |    ``absorb(Bytes,State)``
 | **Mode and number of proofs:**
 |    ``absorb(+list(byte),--list(integer))`` - ``one``
+
+
+------------
+
+.. index:: final_absorb/2
+.. _fips202_hash/3::final_absorb/2:
+
+``final_absorb/2``
+^^^^^^^^^^^^^^^^^^
+
+Pads and absorbs the buffered input to produce the first output block.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``final_absorb(HashState,State)``
+| **Mode and number of proofs:**
+|    ``final_absorb(+nonvar,--list(integer))`` - ``one``
+
+
+------------
+
+.. index:: keccak_f1600/2
+.. _fips202_hash/3::keccak_f1600/2:
+
+``keccak_f1600/2``
+^^^^^^^^^^^^^^^^^^
+
+Applies the Keccak-f[1600] permutation to the current state.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``keccak_f1600(State,NewState)``
+| **Mode and number of proofs:**
+|    ``keccak_f1600(+list(integer),--list(integer))`` - ``one``
 
 
 ------------

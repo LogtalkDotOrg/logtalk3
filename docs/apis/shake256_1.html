@@ -201,6 +201,7 @@
 <li class="toctree-l3"><a class="reference internal" href="djb2_64_0.html">djb2_64</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fips202_fixed_hash_3.html">fips202_fixed_hash(RateBytes,Suffix,OutputBytes)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fips202_hash_3.html">fips202_hash(RateBytes,Suffix,OutputBytes)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fips202_xof_2.html">fips202_xof(RateBytes,OutputBytes)</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fnv1a_32_0.html">fnv1a_32</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fnv1a_64_0.html">fnv1a_64</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hash_common_32_0.html">hash_common_32</a></li>
@@ -208,6 +209,7 @@
 <li class="toctree-l3"><a class="reference internal" href="hash_digest_protocol_0.html">hash_digest_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hash_protocol_0.html">hash_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hash_state_protocol_0.html">hash_state_protocol</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hash_xof_protocol_0.html">hash_xof_protocol</a></li>
 <li class="toctree-l3"><a class="reference internal" href="md5_0.html">md5</a></li>
 <li class="toctree-l3"><a class="reference internal" href="murmurhash3_x64_128_0.html">murmurhash3_x64_128</a></li>
 <li class="toctree-l3"><a class="reference internal" href="murmurhash3_x86_128_0.html">murmurhash3_x86_128</a></li>
@@ -555,7 +557,7 @@
 <section id="shake256-outputbytes">
 <h1><code class="docutils literal notranslate"><span class="pre">shake256(OutputBytes)</span></code><a class="headerlink" href="#shake256-outputbytes" title="Link to this heading"></a></h1>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> - Number of output bytes to generate.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">OutputBytes</span></code> - Number of bytes returned by digest/2 or encoded by hash/2 and final_hash_state/2.</p></li>
 </ul>
 <p>FIPS 202 SHAKE256 extensible-output function.</p>
 <div class="line-block">
@@ -566,8 +568,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-04-04</div>
+<div class="line"><strong>Version:</strong> 1:1:0</div>
+<div class="line"><strong>Date:</strong> 2026-12-22</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -578,7 +580,7 @@
 <div class="line-block">
 <div class="line"><strong>Extends:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="fips202_hash_3.html#fips202-hash-3"><span class="std std-ref">fips202_hash(136,31,OutputBytes)</span></a></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">public</span></code> <a class="reference internal" href="fips202_xof_2.html#fips202-xof-2"><span class="std std-ref">fips202_xof(136,OutputBytes)</span></a></div>
 </div>
 </div>
 <div class="line-block">
@@ -590,7 +592,7 @@
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
-<div class="line"> <a class="reference internal" href="hash_state_protocol_0.html#hash-state-protocol-0-final-hash-state-2"><span class="std std-ref">final_hash_state/2</span></a>  <a class="reference internal" href="hash_protocol_0.html#hash-protocol-0-hash-2"><span class="std std-ref">hash/2</span></a>  <a class="reference internal" href="hash_state_protocol_0.html#hash-state-protocol-0-new-hash-state-1"><span class="std std-ref">new_hash_state/1</span></a>  <a class="reference internal" href="hash_state_protocol_0.html#hash-state-protocol-0-update-hash-state-3"><span class="std std-ref">update_hash_state/3</span></a></div>
+<div class="line"> <a class="reference internal" href="hash_xof_protocol_0.html#hash-xof-protocol-0-digest-2"><span class="std std-ref">digest/2</span></a>  <a class="reference internal" href="hash_state_protocol_0.html#hash-state-protocol-0-final-hash-state-2"><span class="std std-ref">final_hash_state/2</span></a>  <a class="reference internal" href="hash_xof_protocol_0.html#hash-xof-protocol-0-final-xof-state-2"><span class="std std-ref">final_xof_state/2</span></a>  <a class="reference internal" href="hash_protocol_0.html#hash-protocol-0-hash-2"><span class="std std-ref">hash/2</span></a>  <a class="reference internal" href="hash_state_protocol_0.html#hash-state-protocol-0-new-hash-state-1"><span class="std std-ref">new_hash_state/1</span></a>  <a class="reference internal" href="hash_xof_protocol_0.html#hash-xof-protocol-0-squeeze-4"><span class="std std-ref">squeeze/4</span></a>  <a class="reference internal" href="hash_state_protocol_0.html#hash-state-protocol-0-update-hash-state-3"><span class="std std-ref">update_hash_state/3</span></a></div>
 </div>
 </div>
 <nav class="contents local" id="contents">

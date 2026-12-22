@@ -618,6 +618,7 @@ Objects
       file_load_diagram(Format) <file_load_diagram_1>
       fips202_fixed_hash(RateBytes,Suffix,OutputBytes) <fips202_fixed_hash_3>
       fips202_hash(RateBytes,Suffix,OutputBytes) <fips202_hash_3>
+      fips202_xof(RateBytes,OutputBytes) <fips202_xof_2>
       fisher_score <fisher_score_0>
       fisher_score_feature_selector <fisher_score_feature_selector_0>
       float <float_0>
@@ -1720,6 +1721,7 @@ Objects
    * :doc:`file_load_diagram(Format) <file_load_diagram_1>`
    * :doc:`fips202_fixed_hash(RateBytes,Suffix,OutputBytes) <fips202_fixed_hash_3>`
    * :doc:`fips202_hash(RateBytes,Suffix,OutputBytes) <fips202_hash_3>`
+   * :doc:`fips202_xof(RateBytes,OutputBytes) <fips202_xof_2>`
    * :doc:`fisher_score <fisher_score_0>`
    * :doc:`fisher_score_feature_selector <fisher_score_feature_selector_0>`
    * :doc:`float <float_0>`
@@ -2646,6 +2648,7 @@ Protocols
       hash_digest_protocol <hash_digest_protocol_0>
       hash_protocol <hash_protocol_0>
       hash_state_protocol <hash_state_protocol_0>
+      hash_xof_protocol <hash_xof_protocol_0>
       heap_protocol <heap_protocol_0>
       heapp <heapp_0>
       hierarchyp <hierarchyp_0>
@@ -2927,6 +2930,7 @@ Protocols
    * :doc:`hash_digest_protocol <hash_digest_protocol_0>`
    * :doc:`hash_protocol <hash_protocol_0>`
    * :doc:`hash_state_protocol <hash_state_protocol_0>`
+   * :doc:`hash_xof_protocol <hash_xof_protocol_0>`
    * :doc:`heap_protocol <heap_protocol_0>`
    * :doc:`heapp <heapp_0>`
    * :doc:`hierarchyp <hierarchyp_0>`

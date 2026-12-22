@@ -23,23 +23,26 @@
 	extends(hash_protocol)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
-		date is 2026-10-12,
+		date is 2026-12-22,
 		comment is 'Protocol for genuine incremental hashing via an opaque caller-driven state. Retained state is bounded independently of total message length. Leftover buffers are smaller than one block or rate, except BLAKE2 may retain one full final block. Processing may allocate temporary lists proportional to the current chunk. Callers must release processed chunks and old states to obtain bounded retained memory.'
 	]).
 
 	:- public(new_hash_state/1).
 	:- mode(new_hash_state(--nonvar), one_or_error).
 	:- info(new_hash_state/1, [
-		comment is 'Creates a fresh hashing state, equivalent to having hashed the empty message so far. The state is an opaque, algorithm-specific term; callers should only pass it to update_hash_state/3 and final_hash_state/2, never inspect or construct it directly.',
+		comment is 'Creates a fresh hashing state, equivalent to having hashed the empty message so far. The state is an opaque, algorithm-specific term; pass it to update_hash_state/3, final_hash_state/2, or, for extensible-output functions, final_xof_state/2.',
 		argnames is ['State'],
 		exceptions is [
-			'The key, digest size, or output length is not sufficiently instantiated:' - instantiation_error,
-			'The digest size is invalid for BLAKE2:' - domain_error(blake2_digest_size, 'DigestSize'),
-			'The key is ground but invalid for BLAKE2:' - domain_error(blake2_key, 'Key'),
-			'The key is ground but not a list of 16 bytes for SipHash:' - domain_error(siphash_key, 'Key'),
-			'The output length is ground but not a nonnegative integer for SHAKE:' - domain_error(shake_output_size, 'OutputBytes')
+			'The BLAKE2 parameter ``DigestSize`` is a variable' - instantiation_error,
+			'The BLAKE2 parameter ``Key`` is not ground' - instantiation_error,
+			'The SipHash parameter ``Key`` is not ground' - instantiation_error,
+			'The SHAKE parameter ``OutputBytes`` is not ground' - instantiation_error,
+			'The BLAKE2 parameter ``DigestSize`` is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b)' - domain_error(blake2_digest_size, 'DigestSize'),
+			'The BLAKE2 parameter ``Key`` is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b' - domain_error(blake2_key, 'Key'),
+			'The SipHash parameter ``Key`` is ground but not a list of 16 bytes' - domain_error(siphash_key, 'Key'),
+			'The SHAKE parameter ``OutputBytes`` is ground but not a nonnegative integer' - domain_error(shake_output_size, 'OutputBytes')
 		]
 	]).
 
@@ -56,11 +59,14 @@
 		comment is 'Finalizes a hashing state and returns the resulting hash, in the same representation as hash/2. The state must not be reused after finalization.',
 		argnames is ['State', 'Hash'],
 		exceptions is [
-			'The key, digest size, or output length is not sufficiently instantiated:' - instantiation_error,
-			'The digest size is invalid for BLAKE2:' - domain_error(blake2_digest_size, 'DigestSize'),
-			'The key is ground but invalid for BLAKE2:' - domain_error(blake2_key, 'Key'),
-			'The key is ground but not a list of 16 bytes for SipHash:' - domain_error(siphash_key, 'Key'),
-			'The output length is ground but not a nonnegative integer for SHAKE:' - domain_error(shake_output_size, 'OutputBytes')
+			'The BLAKE2 parameter ``DigestSize`` is a variable' - instantiation_error,
+			'The BLAKE2 parameter ``Key`` is not ground' - instantiation_error,
+			'The SipHash parameter ``Key`` is not ground' - instantiation_error,
+			'The SHAKE parameter ``OutputBytes`` is not ground' - instantiation_error,
+			'The BLAKE2 parameter ``DigestSize`` is a non-variable term outside the range of valid digest sizes (integers from 1 to 32 for BLAKE2s or 1 to 64 for BLAKE2b)' - domain_error(blake2_digest_size, 'DigestSize'),
+			'The BLAKE2 parameter ``Key`` is ground but not a list of at most 32 bytes for BLAKE2s or 64 bytes for BLAKE2b' - domain_error(blake2_key, 'Key'),
+			'The SipHash parameter ``Key`` is ground but not a list of 16 bytes' - domain_error(siphash_key, 'Key'),
+			'The SHAKE parameter ``OutputBytes`` is ground but not a nonnegative integer' - domain_error(shake_output_size, 'OutputBytes')
 		]
 	]).
 

@@ -159,6 +159,10 @@ the ASN.1 Distinguished Encoding Rules (DER). The `parse/2`, `parse/3`,
 and `generate/2` predicates support common types used in keys, signatures,
 and certificates, including large integers on bounded backends.
 
+* ADDED: The `hashes` library's SHAKE128 and SHAKE256 objects implement the
+new `hash_xof_protocol`. Use `digest/2` for raw bytes or `final_xof_state/2`
+and `squeeze/4` to read successive chunks of output.
+
 * ADDED: New `multioptions` library for handling multiple named sets of
 options for object predicates.
 
