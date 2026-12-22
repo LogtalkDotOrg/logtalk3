@@ -18,12 +18,12 @@ svg:has(.logtalk-svg-node-_91__47__40_close_95_stream_44_1_41__93_:hover) .logta
 <polygon fill="white" stroke="none" points="-4,4 -4,-140 452.07,-140 452.07,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for protocol http_sse_service_handler_protocol</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;22, 01:15</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;22, 14:48</text>
 <g id="clust1" class="cluster">
 <title>cluster_http_sse_service_handler_protocol_protocol</title>
 <g id="a_clust1"><a xlink:title="http_sse_service_handler_protocol">
 <path fill="snow" stroke="dimgray" d="M75.04,-46C75.04,-46 373.04,-46 373.04,-46 379.04,-46 385.04,-52 385.04,-58 385.04,-58 385.04,-116 385.04,-116 385.04,-122 379.04,-128 373.04,-128 373.04,-128 75.04,-128 75.04,-128 69.04,-128 63.04,-122 63.04,-116 63.04,-116 63.04,-58 63.04,-58 63.04,-52 69.04,-46 75.04,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/d8f4a5c02880dbbef75d7d11d9af38f4245de0c9/library/http_sse/http_sse.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/d8f4a5c02880dbbef75d7d11d9af38f4245de0c9/library/http_sse/http_sse.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/34e7077d817b03ccb9c32dd85721fa8313ce63eb/library/http_sse/http_sse.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/34e7077d817b03ccb9c32dd85721fa8313ce63eb/library/http_sse/http_sse.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="75.04" y="-112.46" font-family="monospace" font-size="10.00" fill="dimgray">http_sse_service_handler_protocol</text>
 </a>
 </g>
@@ -36,7 +36,7 @@ svg:has(.logtalk-svg-node-_91__47__40_close_95_stream_44_1_41__93_:hover) .logta
 <g id="a_node1"><a xlink:title="Called by ``open_session/4&#45;5`` for each event dispatched on a client session, in arrival order. ``Continue`` must be unified with ``continue`` to keep listening for further events (reconnecting with the last received event id if the connection drops) or with ``stop`` to end the session.">
 <polygon fill="springgreen" stroke="black" points="152.84,-92 73.23,-92 73.23,-56 152.84,-56 152.84,-92"/>
 <text xml:space="preserve" text-anchor="start" x="81.23" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/d8f4a5c02880dbbef75d7d11d9af38f4245de0c9/library/http_sse/http_sse.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/d8f4a5c02880dbbef75d7d11d9af38f4245de0c9/library/http_sse/http_sse.lgt#L31">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/34e7077d817b03ccb9c32dd85721fa8313ce63eb/library/http_sse/http_sse.lgt#L31" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/34e7077d817b03ccb9c32dd85721fa8313ce63eb/library/http_sse/http_sse.lgt#L31">
 <text xml:space="preserve" text-anchor="start" x="86.63" y="-75.71" font-family="monospace" font-size="11.00">handle/2</text>
 </a>
 </g>
@@ -53,7 +53,7 @@ svg:has(.logtalk-svg-node-_91__47__40_close_95_stream_44_1_41__93_:hover) .logta
 <g id="a_node2"><a xlink:title="Returns the next batch of outbound SSE records for ``serve_once/5&#45;6`` or a body built using ``response_body/3``. The initial state is ``[]`` for ``serve_once/5&#45;6``. ``Messages`` must be a list of terms valid for ``send/2``. Set ``Continue`` to ``continue`` to write the records and request another batch with the updated state, or to ``stop`` to write the records and finish the response.">
 <polygon fill="springgreen" stroke="black" points="237.24,-92 170.83,-92 170.83,-56 237.24,-56 237.24,-92"/>
 <text xml:space="preserve" text-anchor="start" x="178.83" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/d8f4a5c02880dbbef75d7d11d9af38f4245de0c9/library/http_sse/http_sse.lgt#L38" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/d8f4a5c02880dbbef75d7d11d9af38f4245de0c9/library/http_sse/http_sse.lgt#L38">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/34e7077d817b03ccb9c32dd85721fa8313ce63eb/library/http_sse/http_sse.lgt#L38" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/34e7077d817b03ccb9c32dd85721fa8313ce63eb/library/http_sse/http_sse.lgt#L38">
 <text xml:space="preserve" text-anchor="start" x="184.23" y="-75.71" font-family="monospace" font-size="11.00">next/4</text>
 </a>
 </g>
@@ -70,7 +70,7 @@ svg:has(.logtalk-svg-node-_91__47__40_close_95_stream_44_1_41__93_:hover) .logta
 <g id="a_node3"><a xlink:title="Optional cleanup callback for deferred bodies built using ``response_body/3``. Releases resources held by the latest handler state when the HTTP response finishes, aborts, or is discarded. May receive the initial state, including for HEAD.">
 <polygon fill="springgreen" stroke="black" points="374.64,-92 255.43,-92 255.43,-56 374.64,-56 374.64,-92"/>
 <text xml:space="preserve" text-anchor="start" x="263.43" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/d8f4a5c02880dbbef75d7d11d9af38f4245de0c9/library/http_sse/http_sse.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/d8f4a5c02880dbbef75d7d11d9af38f4245de0c9/library/http_sse/http_sse.lgt#L45">
+<g id="a_node3_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/34e7077d817b03ccb9c32dd85721fa8313ce63eb/library/http_sse/http_sse.lgt#L45" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/34e7077d817b03ccb9c32dd85721fa8313ce63eb/library/http_sse/http_sse.lgt#L45">
 <text xml:space="preserve" text-anchor="start" x="268.83" y="-75.71" font-family="monospace" font-size="11.00">close_stream/1</text>
 </a>
 </g>
