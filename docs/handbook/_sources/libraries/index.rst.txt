@@ -280,6 +280,7 @@ directory in the ``NOTES.md`` file.
    paseto
    pattern_mining_protocols
    pca_projection
+   pem
    permutations
    plackett_luce_last_ranker
    plackett_luce_ranker

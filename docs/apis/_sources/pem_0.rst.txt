@@ -1,0 +1,365 @@
+.. index:: single: pem
+.. _pem/0:
+
+.. rst-class:: right
+
+**object**
+
+``pem``
+=======
+
+Parser and generator for PEM textual encodings (RFC 7468). Labels are atoms and payloads are opaque byte lists.
+
+| **Availability:** 
+|    ``logtalk_load(pem(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-22
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`base64 <base64/0>`
+|    :ref:`list <list/0>`
+|    :ref:`reader <reader/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: parse/3
+.. _pem/0::parse/3:
+
+``parse/3``
+^^^^^^^^^^^
+
+Parses exactly one PEM block from an ``atom(Atom)``, ``chars(Chars)``, ``codes(Codes)``, ``file(Path)``, or ``stream(Stream)`` source.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Source,Label,Bytes)``
+| **Mode and number of proofs:**
+|    ``parse(@compound,-atom,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``chars(Chars)`` and ``Chars`` is a partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``codes(Codes)`` and ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is neither a variable nor a compound term:
+|        ``type_error(compound,Source)``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Source`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support input:
+|        ``type_error(stream_or_alias(input),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Source`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_source,Source)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    The file ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    The text does not contain exactly one well-formed PEM block:
+|        ``representation_error(pem)``
+|    The payload is not canonical Base64 after whitespace removal:
+|        ``representation_error(base64)``
+
+
+------------
+
+.. index:: parse_all/2
+.. _pem/0::parse_all/2:
+
+``parse_all/2``
+^^^^^^^^^^^^^^^
+
+Reads one or more PEM blocks from the same sources as ``parse/3``, returning a list of ``pem(Label, Bytes)`` terms in input order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_all(Source,Blocks)``
+| **Mode and number of proofs:**
+|    ``parse_all(@compound,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``chars(Chars)`` and ``Chars`` is a partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``codes(Codes)`` and ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is neither a variable nor a compound term:
+|        ``type_error(compound,Source)``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Source`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support input:
+|        ``type_error(stream_or_alias(input),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Source`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_source,Source)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    The file ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    The text is empty or contains malformed PEM blocks:
+|        ``representation_error(pem)``
+|    A payload is not canonical Base64 after whitespace removal:
+|        ``representation_error(base64)``
+
+
+------------
+
+.. index:: generate/3
+.. _pem/0::generate/3:
+
+``generate/3``
+^^^^^^^^^^^^^^
+
+Encodes one PEM block with 64-character Base64 lines and a final newline to an ``atom(Atom)``, ``chars(Chars)``, ``codes(Codes)``, ``file(Path)``, or ``stream(Stream)`` sink.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate(Sink,Label,Bytes)``
+| **Mode and number of proofs:**
+|    ``generate(+compound,@atom,@list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``chars(Chars)`` and ``Chars`` is a non-variable partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``codes(Codes)`` and ``Codes`` is a non-variable partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Label`` is a variable:
+|        ``instantiation_error``
+|    ``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is neither a variable nor a compound term:
+|        ``type_error(compound,Sink)``
+|    ``Sink`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support output:
+|        ``type_error(stream_or_alias(output),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Label`` is neither a variable nor an atom:
+|        ``type_error(atom,Label)``
+|    ``Bytes`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Sink`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_sink,Sink)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    ``Label`` is an atom but not a valid PEM label:
+|        ``domain_error(pem_label,Label)``
+|    An integer ``Byte`` in ``Bytes`` is outside the byte range:
+|        ``domain_error(byte,Byte)``
+|    ``Bytes`` is empty:
+|        ``domain_error(pem_payload,[])``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    A directory in ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+
+
+------------
+
+.. index:: generate_all/2
+.. _pem/0::generate_all/2:
+
+``generate_all/2``
+^^^^^^^^^^^^^^^^^^
+
+Writes a non-empty list of ``pem(Label, Bytes)`` terms in order to any sink supported by ``generate/3``. Validates all blocks before writing.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_all(Sink,Blocks)``
+| **Mode and number of proofs:**
+|    ``generate_all(+compound,@list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``chars(Chars)`` and ``Chars`` is a non-variable partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``codes(Codes)`` and ``Codes`` is a non-variable partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Blocks`` is a partial list or a list with an element ``Block`` which is a variable:
+|        ``instantiation_error``
+|    In a ``pem(Label, Bytes)`` element of ``Blocks``, ``Label`` is a variable:
+|        ``instantiation_error``
+|    In a ``pem(Label, Bytes)`` element of ``Blocks``, ``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is neither a variable nor a compound term:
+|        ``type_error(compound,Sink)``
+|    ``Sink`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support output:
+|        ``type_error(stream_or_alias(output),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Blocks`` is neither a partial list nor a list:
+|        ``type_error(list(compound),Blocks)``
+|    An element ``Block`` of the ``Blocks`` list is neither a variable nor a compound term:
+|        ``type_error(compound,Block)``
+|    ``Label`` is neither a variable nor an atom:
+|        ``type_error(atom,Label)``
+|    ``Bytes`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    ``Sink`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_sink,Sink)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    ``Blocks`` is empty or contains a compound term other than ``pem(Label, Bytes)``:
+|        ``domain_error(pem_blocks,Blocks)``
+|    ``Label`` is an atom but not a valid PEM label:
+|        ``domain_error(pem_label,Label)``
+|    An integer ``Byte`` in ``Bytes`` is outside the byte range:
+|        ``domain_error(byte,Byte)``
+|    ``Bytes`` is empty:
+|        ``domain_error(pem_payload,[])``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    A directory in ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`base64 <base64/0>`
+

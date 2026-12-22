@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default library paths
-%  Last updated on December 21, 2026
+%  Last updated on December 22, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -360,6 +360,7 @@ logtalk_library_path(paseto, library('paseto/')).
 logtalk_library_path(pattern_mining_protocols, library('pattern_mining_protocols/')).
 logtalk_library_path(pca_projection, library('pca_projection/')).
 logtalk_library_path(pls_projection, library('pls_projection/')).
+logtalk_library_path(pem, library('pem/')).
 logtalk_library_path(permutations, library('permutations/')).
 logtalk_library_path(plackett_luce_ranker, library('plackett_luce_ranker/')).
 logtalk_library_path(plackett_luce_last_ranker, library('plackett_luce_last_ranker/')).

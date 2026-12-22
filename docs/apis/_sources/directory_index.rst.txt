@@ -5086,6 +5086,20 @@ To load an entity, always load the library that includes it using the goal ``log
 
    * :doc:`pca_projection <pca_projection_0>`
 
+``library/pem/``
+----------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      pem <pem_0>
+
+.. only:: latex
+
+   * :doc:`pem <pem_0>`
+
 ``library/permutations/``
 -------------------------
 

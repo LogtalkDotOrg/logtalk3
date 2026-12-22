@@ -69,11 +69,11 @@ Library groups
   ``iso_3166``, ``iso_4217``, ``iso_639``, and ``iso_9362``.
 - Interchange formats and wire protocols: ``amqp``, ``avro``,
   ``base32``, ``base58``, ``base64``, ``base85``, ``bson``, ``cbor``,
-  ``csv``, ``json``, ``json_graph``, ``json_ld``, ``json_lines``,
-  ``json_patch``, ``json_path``, ``json_pointer``, ``json_rpc``,
-  ``json_schema``, ``message_pack``, ``mcp_server``, ``mqtt``,
-  ``protobuf``, ``smtp``, ``stomp``, ``toml``, ``toon``, ``tsv``, and
-  ``yaml``.
+  ``csv``, ``der``, ``json``, ``json_graph``, ``json_ld``,
+  ``json_lines``, ``json_patch``, ``json_path``, ``json_pointer``,
+  ``json_rpc``, ``json_schema``, ``message_pack``, ``mcp_server``,
+  ``mqtt``, ``pem``, ``protobuf``, ``smtp``, ``stomp``, ``toml``,
+  ``toon``, ``tsv``, and ``yaml``.
 - Coordination and data stores: ``linda``, ``memcached``, and ``redis``.
 - System and external integration: ``crontab``, ``git``, ``java``,
   ``os``, and ``sockets``.
@@ -84,7 +84,7 @@ Library groups
   ``minizinc``, ``omt``, ``problog``, ``sat``, ``smt``, ``souffle``,
   ``tptp``, and ``wmc``.
 - Security and integrity: ``block_ciphers``, ``cmac``, ``crypto``,
-  ``hashes``, ``hmac``, ``jwt``, ``otp``, and ``paseto``.
+  ``hashes``, ``hmac``, ``jwt``, ``otp``, ``paseto``, and ``x509``.
 - Randomness: ``arbitrary``, ``mutations``, and ``random``.
 - Mathematics and statistics: ``byte_order``, ``ieee_754``,
   ``linear_algebra``, ``linear_programming``, ``numerical_analysis``,

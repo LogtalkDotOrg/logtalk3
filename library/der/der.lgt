@@ -34,8 +34,8 @@
 		comment is 'Decodes exactly one DER value. Rejects trailing bytes.',
 		argnames is ['Bytes', 'Term'],
 		exceptions is [
-			'``Bytes`` is a partial list or a list s a partial list or a list with an element which is a variable' - instantiation_error,
-			'``Bytes`` is s neither a partial list nor a list' - type_error(list(bytes), 'Bytes'),
+			'``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable' - instantiation_error,
+			'``Bytes`` is neither a partial list nor a list' - type_error(list(byte), 'Bytes'),
 			'An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer' - type_error(integer, 'Byte'),
 			'An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte' - domain_error(byte, 'Byte'),
 			'``Bytes`` is a list of bytes but not a single supported DER encoding' - domain_error(der_byte_sequence, 'Bytes')
@@ -48,11 +48,11 @@
 		comment is 'Decodes one DER value from the start of Bytes and returns the unconsumed byte list.',
 		argnames is ['Bytes', 'Term', 'Rest'],
 		exceptions is [
-			'``Bytes`` is a partial list or a list s a partial list or a list with an element which is a variable' - instantiation_error,
-			'``Bytes`` is s neither a partial list nor a list' - type_error(list(bytes), 'Bytes'),
+			'``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable' - instantiation_error,
+			'``Bytes`` is neither a partial list nor a list' - type_error(list(byte), 'Bytes'),
 			'An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer' - type_error(integer, 'Byte'),
 			'An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte' - domain_error(byte, 'Byte'),
-			'``Bytes`` is a list of bytes but not a single supported DER encoding' - domain_error(der_byte_sequence, 'Bytes')
+			'``Bytes`` is a list of bytes that does not start with a supported DER encoding' - domain_error(der_byte_sequence, 'Bytes')
 		]
 	]).
 
@@ -62,8 +62,8 @@
 		comment is 'Encodes one ground ASN.1 value as a DER byte list. SET OF elements are sorted by their complete encodings.',
 		argnames is ['Term', 'Bytes'],
 		exceptions is [
-			'Term is not ground' - instantiation_error,
-			'Term is ground but not a supported DER representation' - domain_error(der_term, 'Term')
+			'``Term`` is not ground' - instantiation_error,
+			'``Term`` is ground but not a supported DER representation' - domain_error(der_term, 'Term')
 		]
 	]).
 

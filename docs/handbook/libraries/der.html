@@ -146,7 +146,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#parsing-and-generating">Parsing and generating</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#value-representation">Value representation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#large-integers">Large integers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#validation-and-errors">Validation and errors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#validation">Validation</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="derangements.html"><code class="docutils literal notranslate"><span class="pre">derangements</span></code></a></li>
@@ -331,6 +331,7 @@
 <li class="toctree-l2"><a class="reference internal" href="paseto.html"><code class="docutils literal notranslate"><span class="pre">paseto</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="pattern_mining_protocols.html"><code class="docutils literal notranslate"><span class="pre">pattern_mining_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="pca_projection.html"><code class="docutils literal notranslate"><span class="pre">pca_projection</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="pem.html"><code class="docutils literal notranslate"><span class="pre">pem</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="permutations.html"><code class="docutils literal notranslate"><span class="pre">permutations</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="plackett_luce_last_ranker.html"><code class="docutils literal notranslate"><span class="pre">plackett_luce_last_ranker</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="plackett_luce_ranker.html"><code class="docutils literal notranslate"><span class="pre">plackett_luce_ranker</span></code></a></li>
@@ -608,17 +609,13 @@ The generator accepts this form on all backends. Tag numbers, ENUMERATED
 values, OID arcs, and the combined first two OID arcs must fit in a
 backend integer.</p>
 </section>
-<section id="validation-and-errors">
-<h2>Validation and errors<a class="headerlink" href="#validation-and-errors" title="Link to this heading"></a></h2>
+<section id="validation">
+<h2>Validation<a class="headerlink" href="#validation" title="Link to this heading"></a></h2>
 <p>The parser rejects indefinite lengths, non-minimal lengths, tags,
 integer encodings and OID components, invalid string encodings, nonzero
 padding bits, and unsorted SET OF values. It checks each child against
 its enclosing length. The <code class="docutils literal notranslate"><span class="pre">parse/2</span></code> predicate also rejects trailing
 bytes.</p>
-<p>An insufficiently instantiated input raises <code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code>.
-Malformed or unsupported encodings raise
-<code class="docutils literal notranslate"><span class="pre">domain_error(der_byte_sequence,</span> <span class="pre">Bytes)</span></code>. Invalid terms raise
-<code class="docutils literal notranslate"><span class="pre">domain_error(der_term,</span> <span class="pre">Term)</span></code>.</p>
 <p>The library supports the types listed above. It interprets universal tag
 17 as SET OF. A schema is needed to distinguish SET from SET OF,
 interpret implicit tags, enforce field types and defaults, and validate

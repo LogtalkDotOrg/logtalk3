@@ -56,10 +56,10 @@ Decodes exactly one DER value. Rejects trailing bytes.
 |    ``parse(@list(byte),-ground)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Bytes`` is a partial list or a list s a partial list or a list with an element which is a variable:
+|    ``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable:
 |        ``instantiation_error``
-|    ``Bytes`` is s neither a partial list nor a list:
-|        ``type_error(list(bytes),Bytes)``
+|    ``Bytes`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Bytes)``
 |    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
 |        ``type_error(integer,Byte)``
 |    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
@@ -87,15 +87,15 @@ Decodes one DER value from the start of Bytes and returns the unconsumed byte li
 |    ``parse(@list(byte),-ground,-list(byte))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Bytes`` is a partial list or a list s a partial list or a list with an element which is a variable:
+|    ``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable:
 |        ``instantiation_error``
-|    ``Bytes`` is s neither a partial list nor a list:
-|        ``type_error(list(bytes),Bytes)``
+|    ``Bytes`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Bytes)``
 |    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
 |        ``type_error(integer,Byte)``
 |    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
 |        ``domain_error(byte,Byte)``
-|    ``Bytes`` is a list of bytes but not a single supported DER encoding:
+|    ``Bytes`` is a list of bytes that does not start with a supported DER encoding:
 |        ``domain_error(der_byte_sequence,Bytes)``
 
 
@@ -118,9 +118,9 @@ Encodes one ground ASN.1 value as a DER byte list. SET OF elements are sorted by
 |    ``generate(@ground,-list(byte))`` - ``one_or_error``
 
 | **Exceptions:**
-|    Term is not ground:
+|    ``Term`` is not ground:
 |        ``instantiation_error``
-|    Term is ground but not a supported DER representation:
+|    ``Term`` is ground but not a supported DER representation:
 |        ``domain_error(der_term,Term)``
 
 

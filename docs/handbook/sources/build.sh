@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 21, 2026
+##   Last updated on December 22, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -330,6 +330,7 @@ sed '1,19d' ../../../library/partitions/NOTES.md | pandoc -f gfm -t rst -o libra
 sed '1,19d' ../../../library/paseto/NOTES.md | pandoc -f gfm -t rst -o libraries/paseto.rst
 sed '1,19d' ../../../library/pattern_mining_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/pattern_mining_protocols.rst
 sed '1,19d' ../../../library/pca_projection/NOTES.md | pandoc -f gfm -t rst -o libraries/pca_projection.rst
+sed '1,19d' ../../../library/pem/NOTES.md | pandoc -f gfm -t rst -o libraries/pem.rst
 sed '1,19d' ../../../library/permutations/NOTES.md | pandoc -f gfm -t rst -o libraries/permutations.rst
 sed '1,19d' ../../../library/plackett_luce_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/plackett_luce_ranker.rst
 sed '1,19d' ../../../library/plackett_luce_last_ranker/NOTES.md | pandoc -f gfm -t rst -o libraries/plackett_luce_last_ranker.rst

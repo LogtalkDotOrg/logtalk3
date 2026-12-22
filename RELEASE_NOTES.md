@@ -150,6 +150,10 @@ Supply `region('us-east-1')` to keep targeting the previous default region.
 Signing assumes UTC (`utc_offset_seconds(0)`). The `utc_offset_seconds/1`
 option now also applies to explicit `request_time/1` values.
 
+* ADDED: New `pem` library for parsing and generating individual PEM
+blocks and ordered bundles using atoms, character lists, code lists,
+text streams, or files.
+
 * ADDED: New `der` library for parsing and generating byte lists using
 the ASN.1 Distinguished Encoding Rules (DER). The `parse/2`, `parse/3`,
 and `generate/2` predicates support common types used in keys, signatures,

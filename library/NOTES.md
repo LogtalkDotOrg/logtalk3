@@ -33,10 +33,11 @@ Library groups
 	`application`, `expand_library_alias_paths`, `command_line_options`,
     `logging`, `multioptions`, and `options`.
 - Types, collections and generic data processing:
-	`basic_types`, `types`, `assignvars`, `deques`,
-	`dictionaries`, `nested_dictionaries`, `flow_networks`, `graphs`, `heaps`, `hierarchies`,
+	`basic_types`, `types`, `assignvars`, `deques`, `dictionaries`,
+    `nested_dictionaries`, `flow_networks`, `graphs`, `heaps`, `hierarchies`,
 	`intervals`, `lru_caches`, `queues`, `regular_expressions`, `ripple_down_rules`,
-    `sets`, `simple_temporal_networks`, `subsequences`, `tries`, `union_find`, and `zippers`.
+    `sets`, `simple_temporal_networks`, `subsequences`, `tries`, `union_find`, and
+    `zippers`.
 - Combinatorics:
 	`arrangements`, `cartesian_products`, `combinations`, `derangements`,
 	`integer_partitions`, `multisets`, `partitions`, and `permutations`.
@@ -53,13 +54,15 @@ Library groups
 - Dates and time:
 	`dates`, `dates_tz`, `time_scales`, and `tzif`.
 - Geospatial data:
-	`crs_projections`, `geojson`, `geohash`, `geospatial`, `gpx`, `nmea`, `tle_orbits`, and `wkt_wkb`
+	`crs_projections`, `geojson`, `geohash`, `geospatial`, `gpx`, `nmea`,
+    `tle_orbits`, and `wkt_wkb`
 - Space communications and telemetry:
 	`ccsds_frames`, `ccsds_link_profiles`, `ccsds_packet_services`, `ccsds_packetization`,
 	`ccsds_packets`, `ccsds_tc_services`, `ccsds_time_codes`, `ccsds_time_fields`.
 - Text and NLP:
 	`character_sets`, `grammars`, `string_distance`, and `strings`, `language_detection`,
-	`lemmatization`, `n_grams`, `stemming`, `stop_words`, `text_normalization`, `text_vectorization`, and `tokenization`.
+	`lemmatization`, `n_grams`, `stemming`, `stop_words`, `text_normalization`,
+    `text_vectorization`, and `tokenization`.
 - Web and HTTP APIs:
 	- High-level libraries:
 		`html`, `iri`, `mime_types`, `uri_template`, `url`,
@@ -83,9 +86,10 @@ Library groups
 - International standards and reference data:
 	`iso_13616`, `iso_3166`, `iso_4217`, `iso_639`, and `iso_9362`.
 - Interchange formats and wire protocols:
-	`amqp`, `avro`, `base32`, `base58`, `base64`, `base85`, `bson`, `cbor`,	`csv`,
-	`json`, `json_graph`, `json_ld`, `json_lines`, `json_patch`, `json_path`, `json_pointer`, `json_rpc`, `json_schema`,
-	`message_pack`, `mcp_server`, `mqtt`, `protobuf`, `smtp`, `stomp`, `toml`, `toon`,
+	`amqp`, `avro`, `base32`, `base58`, `base64`, `base85`, `bson`, `cbor`,
+    `csv`, `der`, `json`, `json_graph`, `json_ld`, `json_lines`, `json_patch`,
+    `json_path`, `json_pointer`, `json_rpc`, `json_schema`, `message_pack`,
+    `mcp_server`, `mqtt`, `pem`, `protobuf`, `smtp`, `stomp`, `toml`, `toon`,
 	`tsv`, and `yaml`.
 - Coordination and data stores:
 	`linda`, `memcached`, and `redis`.
@@ -93,10 +97,12 @@ Library groups
 	`crontab`, `git`, `java`, `os`, and `sockets`.
 - Logic and symbolic computing:
 	`asp`, `atms`, `datalog`, `dempster_shafer_protocols`, `dempster_shafer`,
-	`dempster_shafer_symbolic_adapters`, `dempster_shafer_valuation_networks`, `jtms`, `max_sat`, `minizinc`,
-	`omt`, `problog`, `sat`, `smt`, `souffle`, `tptp`, and `wmc`.
+	`dempster_shafer_symbolic_adapters`, `dempster_shafer_valuation_networks`,
+    `jtms`, `max_sat`, `minizinc`, `omt`, `problog`, `sat`, `smt`, `souffle`,
+    `tptp`, and `wmc`.
 - Security and integrity:
-	`block_ciphers`, `cmac`, `crypto`, `hashes`, `hmac`, `jwt`, `otp`, and `paseto`.
+	`block_ciphers`, `cmac`, `crypto`, `hashes`, `hmac`, `jwt`, `otp`, `paseto`,
+    and `x509`.
 - Randomness:
 	`arbitrary`, `mutations`, and `random`.
 - Mathematics and statistics:

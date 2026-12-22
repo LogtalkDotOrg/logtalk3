@@ -14196,12 +14196,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`crontab(Representation) <crontab/1::generate/3>`
    * :ref:`http_multipart(Representation) <http_multipart/1::generate/3>`
    * :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/3>`
+   * :ref:`pem <pem/0::generate/3>`
    * :ref:`protobuf <protobuf/0::generate/3>`
    * :ref:`typeid_protocol <typeid_protocol/0::generate/3>`
 
 .. only:: latex
 
-   * ``generate/3`` - :ref:`avro <avro/0::generate/3>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::generate/3>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::generate/3>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::generate/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::generate/3>`, :ref:`crontab(Representation) <crontab/1::generate/3>`, :ref:`http_multipart(Representation) <http_multipart/1::generate/3>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/3>`, :ref:`protobuf <protobuf/0::generate/3>`, :ref:`typeid_protocol <typeid_protocol/0::generate/3>`
+   * ``generate/3`` - :ref:`avro <avro/0::generate/3>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::generate/3>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::generate/3>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::generate/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::generate/3>`, :ref:`crontab(Representation) <crontab/1::generate/3>`, :ref:`http_multipart(Representation) <http_multipart/1::generate/3>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/3>`, :ref:`pem <pem/0::generate/3>`, :ref:`protobuf <protobuf/0::generate/3>`, :ref:`typeid_protocol <typeid_protocol/0::generate/3>`
 
 .. only:: not latex
 
@@ -14232,11 +14233,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``generate_all/2``
    ------------------
 
+   * :ref:`pem <pem/0::generate_all/2>`
    * :ref:`yaml_protocol <yaml_protocol/0::generate_all/2>`
 
 .. only:: latex
 
-   * ``generate_all/2`` - :ref:`yaml_protocol <yaml_protocol/0::generate_all/2>`
+   * ``generate_all/2`` - :ref:`pem <pem/0::generate_all/2>`, :ref:`yaml_protocol <yaml_protocol/0::generate_all/2>`
 
 .. only:: not latex
 
@@ -26295,6 +26297,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`der <der/0::parse/3>`
    * :ref:`iri(Representation) <iri/1::parse/3>`
    * :ref:`nmea_protocol <nmea_protocol/0::parse/3>`
+   * :ref:`pem <pem/0::parse/3>`
    * :ref:`protobuf <protobuf/0::parse/3>`
    * :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/3>`
    * :ref:`sparql_parser(Representation) <sparql_parser/1::parse/3>`
@@ -26305,7 +26308,7 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: latex
 
-   * ``parse/3`` - :ref:`avro <avro/0::parse/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`, :ref:`crontab(Representation) <crontab/1::parse/3>`, :ref:`der <der/0::parse/3>`, :ref:`iri(Representation) <iri/1::parse/3>`, :ref:`nmea_protocol <nmea_protocol/0::parse/3>`, :ref:`protobuf <protobuf/0::parse/3>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/3>`, :ref:`sparql_parser(Representation) <sparql_parser/1::parse/3>`, :ref:`tptp_parser <tptp_parser/0::parse/3>`, :ref:`tptp_protocol <tptp_protocol/0::parse/3>`, :ref:`url(Representation) <url/1::parse/3>`, :ref:`xml <xml/0::parse/3>`
+   * ``parse/3`` - :ref:`avro <avro/0::parse/3>`, :ref:`ccsds_time_fields <ccsds_time_fields/0::parse/3>`, :ref:`crontab(Representation) <crontab/1::parse/3>`, :ref:`der <der/0::parse/3>`, :ref:`iri(Representation) <iri/1::parse/3>`, :ref:`nmea_protocol <nmea_protocol/0::parse/3>`, :ref:`pem <pem/0::parse/3>`, :ref:`protobuf <protobuf/0::parse/3>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/3>`, :ref:`sparql_parser(Representation) <sparql_parser/1::parse/3>`, :ref:`tptp_parser <tptp_parser/0::parse/3>`, :ref:`tptp_protocol <tptp_protocol/0::parse/3>`, :ref:`url(Representation) <url/1::parse/3>`, :ref:`xml <xml/0::parse/3>`
 
 .. only:: not latex
 
@@ -26335,11 +26338,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ``parse_all/2``
    ---------------
 
+   * :ref:`pem <pem/0::parse_all/2>`
    * :ref:`yaml_protocol <yaml_protocol/0::parse_all/2>`
 
 .. only:: latex
 
-   * ``parse_all/2`` - :ref:`yaml_protocol <yaml_protocol/0::parse_all/2>`
+   * ``parse_all/2`` - :ref:`pem <pem/0::parse_all/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse_all/2>`
 
 .. only:: not latex
 

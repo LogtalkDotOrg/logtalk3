@@ -146,18 +146,13 @@ values, OID arcs, and the combined first two OID arcs must fit in a
 backend integer.
 
 
-Validation and errors
----------------------
+Validation
+----------
 
 The parser rejects indefinite lengths, non-minimal lengths, tags,
 integer encodings and OID components, invalid string encodings, nonzero
 padding bits, and unsorted SET OF values. It checks each child against
 its enclosing length. The `parse/2` predicate also rejects trailing bytes.
-
-An insufficiently instantiated input raises `instantiation_error`.
-Malformed or unsupported encodings raise
-`domain_error(der_byte_sequence, Bytes)`. Invalid terms raise
-`domain_error(der_term, Term)`.
 
 The library supports the types listed above. It interprets universal tag
 17 as SET OF. A schema is needed to distinguish SET from SET OF, interpret
