@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:5:0,
+		version is 1:5:1,
 		author is 'Paulo Moura',
-		date is 2026-11-18,
+		date is 2026-12-22,
 		comment is 'Unit tests for the "mutation_testing" tool.'
 	]).
 
@@ -165,7 +165,7 @@
 		assertion(Killed == 2),
 		Accounted is Killed + Survived + Untested + Timeout + NoCoverage + Errors,
 		assertion(Accounted == Total),
-		assertion(Threshold == 0.0),
+		assertion(Threshold =:= 0),
 		assertion(Passed == true),
 		assertion(Results = [mutant_result(1, _, _)| _]).
 
