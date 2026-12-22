@@ -24,7 +24,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:2:0,
 		author is 'Paulo Moura',
 		date is 2026-12-21,
 		comment is 'Unit tests for the "open_id" library.'
@@ -273,25 +273,37 @@
 	test(open_id_der_01, deterministic) :-
 		rsa_public_jwk(Key),
 		open_id_der::public_key_pem(Key, PEM),
-		atom_concat('-----BEGIN PUBLIC KEY-----\n', BodyAndFooter, PEM),
+		rsa_public_pem(Expected),
+		atom_concat('-----BEGIN PUBLIC KEY-----\n', BodyAndFooter, Expected),
 		atom_concat(Body, '-----END PUBLIC KEY-----\n', BodyAndFooter),
-		atom_concat('MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzuxofQx+whGosAeo0SD9', _, Body).
+		atom::split(Body, '\n', Lines),
+		atomic_list_concat(Lines, Base64),
+		^^assertion(atom::split(PEM, '\n', ['-----BEGIN PUBLIC KEY-----', Base64, '-----END PUBLIC KEY-----', ''])).
 
 	test(open_id_der_02, deterministic) :-
 		ECKey = {kty-'EC', crv-'P-256', x-'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA', y-'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'},
 		open_id_der::public_key_pem(ECKey, PEM),
-		sub_atom(PEM, 0, _, _, '-----BEGIN PUBLIC KEY-----'),
-		sub_atom(PEM, _, _, 0, '-----END PUBLIC KEY-----\n').
+		^^assertion(PEM == '-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==\n-----END PUBLIC KEY-----\n').
 
-	test(open_id_der_03, subsumes([0x30| _], DER)) :-
+	test(open_id_der_03, deterministic(DER == Expected)) :-
 		es256_signature_fixture(Signature),
-		open_id_der::es256_signature_der(Signature, DER).
+		open_id_der::es256_signature_der(Signature, DER),
+		list::take(32, Signature, R, [0| S]),
+		list::append([[48,67,2,32], R, [2,31], S], Expected).
 
 	test(open_id_der_04, error(domain_error(open_id_jwk_public_key, {kty-'oct'}))) :-
 		open_id_der::public_key_pem({kty-'oct'}, _).
 
 	test(open_id_der_05, error(domain_error(open_id_es256_signature, [1, 2, 3]))) :-
 		open_id_der::es256_signature_der([1, 2, 3], _).
+
+	test(open_id_der_06, deterministic) :-
+		open_id_der::public_key_pem({kty-'RSA', n-'', e-''}, PEM),
+		^^assertion(PEM == '-----BEGIN PUBLIC KEY-----\nMBowDQYJKoZIhvcNAQEBBQADCQAwBgIBAAIBAA==\n-----END PUBLIC KEY-----\n').
+
+	test(open_id_der_07, error(domain_error(open_id_es256_signature, _))) :-
+		es256_signature_fixture([_| Tail]),
+		open_id_der::es256_signature_der([256| Tail], _).
 
 	test(open_id_jwt_decode_01, deterministic) :-
 		rs256_token(Token),

@@ -23,7 +23,7 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:3:0,
+		version is 1:4:0,
 		author is 'Paulo Moura',
 		date is 2026-12-21,
 		comment is 'Unit tests for the "jwt" library.'
@@ -37,6 +37,7 @@
 	cover(jwt_claims(_)).
 	cover(jwt_compact(_)).
 	cover(jwt_der(_)).
+	cover(jwt_der_encoder).
 	cover(jwt_jwa(_)).
 	cover(jwt_jwk(_)).
 	cover(jwt_jwks(_)).
@@ -226,14 +227,31 @@
 	test(jwt_jwk_ec_05, deterministic) :-
 		p256_generator_jwk(Key),
 		jwt_jwk::public_key_pem(Key, PEM),
-		atom_concat('-----BEGIN PUBLIC KEY-----\n', _, PEM).
+		^^assertion(PEM == '-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEaxfR8uEsQkf4vOblY6RA8ncDfYEt6zOg9KE5RdiYwpZP40Li/hp/m47n60p8D54WK84zV2sxXs7LtkBoN79R9Q==\n-----END PUBLIC KEY-----\n').
 
 	test(jwt_der_01, deterministic) :-
 		rsa_public_jwk(Key),
 		jwt_jwk::public_key_pem(Key, PEM),
-		atom_concat('-----BEGIN PUBLIC KEY-----\n', BodyAndFooter, PEM),
+		rsa_public_pem(Expected),
+		atom_concat('-----BEGIN PUBLIC KEY-----\n', BodyAndFooter, Expected),
 		atom_concat(Body, '-----END PUBLIC KEY-----\n', BodyAndFooter),
-		atom_concat('MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzuxofQx+whGosAeo0SD9', _, Body).
+		atom::split(Body, '\n', Lines),
+		atomic_list_concat(Lines, Base64),
+		^^assertion(atom::split(PEM, '\n', ['-----BEGIN PUBLIC KEY-----', Base64, '-----END PUBLIC KEY-----', ''])).
+
+	test(jwt_der_02, deterministic(DER == Expected)) :-
+		repeated_byte(31, 0, Zeros),
+		one_32_bytes(S),
+		list::append([128| Zeros], S, Signature),
+		jwt_der::es256_signature_der(Signature, DER),
+		list::append([48,38,2,33,0,128| Zeros], [2,1,1], Expected).
+
+	test(jwt_der_03, error(domain_error(jwt_es256_signature, [1,2,3]))) :-
+		jwt_der::es256_signature_der([1,2,3], _).
+
+	test(jwt_der_04, error(domain_error(jwt_es256_signature, _))) :-
+		repeated_byte(63, 0, Tail),
+		jwt_der::es256_signature_der([256| Tail], _).
 
 	test(jwt_verify_rs256_01, deterministic) :-
 		rsa_jwk_set(JWKSet),

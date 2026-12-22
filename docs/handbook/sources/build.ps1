@@ -1,7 +1,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 20, 2026
+##   Last updated on December 21, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -147,6 +147,7 @@ Foreach-Object {
 (Get-Content ../../../library/dempster_shafer_protocols/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dempster_shafer_protocols.rst
 (Get-Content ../../../library/dependents/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dependents.rst
 (Get-Content ../../../library/deques/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/deques.rst
+(Get-Content ../../../library/der/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/der.rst
 (Get-Content ../../../library/derangements/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/derangements.rst
 (Get-Content ../../../library/dictionaries/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dictionaries.rst
 (Get-Content ../../../library/dif/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/dif.rst

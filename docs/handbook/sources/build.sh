@@ -3,7 +3,7 @@
 #############################################################################
 ##
 ##   Documentation build script
-##   Last updated on December 20, 2026
+##   Last updated on December 21, 2026
 ##
 ##   This file is part of Logtalk <https://logtalk.org/>
 ##   SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -147,6 +147,7 @@ sed '1,19d' ../../../library/dempster_shafer_valuation_networks/NOTES.md | pando
 sed '1,19d' ../../../library/dempster_shafer_protocols/NOTES.md | pandoc -f gfm -t rst -o libraries/dempster_shafer_protocols.rst
 sed '1,19d' ../../../library/dependents/NOTES.md | pandoc -f gfm -t rst -o libraries/dependents.rst
 sed '1,19d' ../../../library/deques/NOTES.md | pandoc -f gfm -t rst -o libraries/deques.rst
+sed '1,19d' ../../../library/der/NOTES.md | pandoc -f gfm -t rst -o libraries/der.rst
 sed '1,19d' ../../../library/derangements/NOTES.md | pandoc -f gfm -t rst -o libraries/derangements.rst
 sed '1,19d' ../../../library/dictionaries/NOTES.md | pandoc -f gfm -t rst -o libraries/dictionaries.rst
 sed '1,19d' ../../../library/dif/NOTES.md | pandoc -f gfm -t rst -o libraries/dif.rst

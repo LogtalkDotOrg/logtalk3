@@ -150,6 +150,11 @@ Supply `region('us-east-1')` to keep targeting the previous default region.
 Signing assumes UTC (`utc_offset_seconds(0)`). The `utc_offset_seconds/1`
 option now also applies to explicit `request_time/1` values.
 
+* ADDED: New `der` library for parsing and generating byte lists using
+the ASN.1 Distinguished Encoding Rules (DER). The `parse/2`, `parse/3`,
+and `generate/2` predicates support common types used in keys, signatures,
+and certificates, including large integers on bounded backends.
+
 * ADDED: New `multioptions` library for handling multiple named sets of
 options for object predicates.
 
@@ -423,6 +428,14 @@ matching requests and limits refreshes triggered by unknown keys.
 * IMPROVED: The `open_id` library prepares public keys once per JWKS cache
 entry and verifies tokens against caller-supplied key sets in their original
 text representation. Uncached JWKS retrieval skips PEM generation.
+
+* UPDATED: Refactored the `jwt` library to use the new `der` library to
+encode RSA and P-256 public keys and convert raw ES256 signatures for
+OpenSSL.
+
+* UPDATED: Refactored the `open_id` library to use the new `der` library
+through the `jwt_der_encoder` category shared with `jwt`, removing its
+duplicate encoder for public keys and ES256 signatures.
 
 * UPDATED: The `http_socket_transport` library's `http_transport_protocol`
 and the `http_client`, `http_client_core`, `http_session`, `http_digest`,

@@ -25,8 +25,11 @@ The `jwt` library provides compact JWT parsing, JWS signing and verification,
 JWK/JWKS key selection, and reusable registered-claim validation predicates.
 
 The current implementation supports native `HS256` signing/verification and
-OpenSSL-backed `RS256`/`ES256` verification. `ES256` signatures are converted
-from JOSE raw `R || S` encoding to DER before calling OpenSSL.
+OpenSSL-backed `RS256`/`ES256` verification. After validating the JWK key
+material, `jwt_der` uses the `der` library to encode RSA and P-256 public
+keys as SubjectPublicKeyInfo before wrapping them in PEM. It also converts
+each 64-byte JOSE `ES256` signature from raw `R || S` form to a DER sequence
+of two integers for OpenSSL.
 
 This library requires a Prolog backend supporting unbound integer arithmetic.
 

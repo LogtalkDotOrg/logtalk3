@@ -139,6 +139,7 @@
 <li class="toctree-l2"><a class="reference internal" href="dempster_shafer_protocols.html"><code class="docutils literal notranslate"><span class="pre">dempster_shafer_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="dependents.html"><code class="docutils literal notranslate"><span class="pre">dependents</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="deques.html"><code class="docutils literal notranslate"><span class="pre">deques</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="der.html"><code class="docutils literal notranslate"><span class="pre">der</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="derangements.html"><code class="docutils literal notranslate"><span class="pre">derangements</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="dictionaries.html"><code class="docutils literal notranslate"><span class="pre">dictionaries</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="dif.html"><code class="docutils literal notranslate"><span class="pre">dif</span></code></a></li>
@@ -492,6 +493,12 @@ authorization URL construction, authorization response parsing and state
 validation, authorization-code and refresh-token exchanges, UserInfo
 requests, RP-initiated logout URL construction, JWKS retrieval and
 caching, and ID-token verification for <code class="docutils literal notranslate"><span class="pre">RS256</span></code> and <code class="docutils literal notranslate"><span class="pre">ES256</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">open_id_der</span></code> and <code class="docutils literal notranslate"><span class="pre">jwt_der</span></code> helpers share the
+<code class="docutils literal notranslate"><span class="pre">jwt_der_encoder</span></code> category. It uses the <code class="docutils literal notranslate"><span class="pre">der</span></code> library to encode RSA
+and P-256 public keys and convert raw <code class="docutils literal notranslate"><span class="pre">ES256</span></code> signatures for OpenSSL.
+The <code class="docutils literal notranslate"><span class="pre">open_id_der::public_key_pem/2</span></code> predicate converts key material to
+PEM. Use the JWT verification predicates to validate keys and verify
+signatures.</p>
 <p>The library uses <code class="docutils literal notranslate"><span class="pre">http_client</span></code> for HTTP requests. HTTPS requests use
 <code class="docutils literal notranslate"><span class="pre">http_process_transport</span></code> and verify the certificate chain and the
 endpoint hostname or IP address. This requires the <code class="docutils literal notranslate"><span class="pre">openssl</span></code> command

@@ -212,6 +212,7 @@
 		avro(loader),
 		protobuf(loader),
 		character_sets(loader),
+		der(loader),
 		base32(loader),
 		base58(loader),
 		base64(loader),

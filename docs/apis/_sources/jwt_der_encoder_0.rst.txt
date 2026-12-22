@@ -1,0 +1,121 @@
+.. index:: single: jwt_der_encoder
+.. _jwt_der_encoder/0:
+
+.. rst-class:: right
+
+**category**
+
+``jwt_der_encoder``
+===================
+
+Shared DER encoding of JWK public key material and raw JOSE signatures.
+
+| **Availability:** 
+|    ``logtalk_load(jwt(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`base64 <base64/0>`
+|    :ref:`der <der/0>`
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+|    :ref:`user <user/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+(no local declarations; see entity ancestors if any)
+
+Protected predicates
+--------------------
+
+.. index:: rsa_public_key_pem/3
+.. _jwt_der_encoder/0::rsa_public_key_pem/3:
+
+``rsa_public_key_pem/3``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Encodes the RSA modulus and exponent as a PEM SubjectPublicKeyInfo.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``rsa_public_key_pem(Modulus,Exponent,PEM)``
+| **Mode and number of proofs:**
+|    ``rsa_public_key_pem(+list(byte),+list(byte),-atom)`` - ``one``
+
+
+------------
+
+.. index:: p256_public_key_pem/3
+.. _jwt_der_encoder/0::p256_public_key_pem/3:
+
+``p256_public_key_pem/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Encodes uncompressed P-256 point coordinates as a PEM SubjectPublicKeyInfo.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``p256_public_key_pem(X,Y,PEM)``
+| **Mode and number of proofs:**
+|    ``p256_public_key_pem(+list(byte),+list(byte),-atom)`` - ``one``
+
+
+------------
+
+.. index:: encode_es256_signature/3
+.. _jwt_der_encoder/0::encode_es256_signature/3:
+
+``encode_es256_signature/3``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Encodes the two unsigned components of a raw ES256 signature using the specified error domain.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``encode_es256_signature(Signature,Domain,DER)``
+| **Mode and number of proofs:**
+|    ``encode_es256_signature(+list(byte),+atom,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Domain`` is ``jwt_es256_signature`` and ``Signature`` is not a list of exactly 64 bytes:
+|        ``domain_error(jwt_es256_signature,Signature)``
+|    ``Domain`` is ``open_id_es256_signature`` and ``Signature`` is not a list of exactly 64 bytes:
+|        ``domain_error(open_id_es256_signature,Signature)``
+
+
+------------
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

@@ -17,7 +17,7 @@ DER and PEM helpers for OpenID Connect JWT signature verification.
 |    ``logtalk_load(open_id(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
+| **Version:** 1:2:0
 | **Date:** 2026-12-21
 
 | **Compilation flags:**
@@ -26,10 +26,7 @@ DER and PEM helpers for OpenID Connect JWT signature verification.
 
 | **Imports:**
 |    ``public`` :ref:`open_id_helpers(Representation) <open_id_helpers/1>`
-| **Uses:**
-|    :ref:`base64 <base64/0>`
-|    :ref:`list <list/0>`
-|    :ref:`user <user/0>`
+|    ``public`` :ref:`jwt_der_encoder <jwt_der_encoder/0>`
 
 | **Remarks:**
 |    (none)

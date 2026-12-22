@@ -97,6 +97,7 @@ directory in the ``NOTES.md`` file.
    dempster_shafer_protocols
    dependents
    deques
+   der
    derangements
    dictionaries
    dif

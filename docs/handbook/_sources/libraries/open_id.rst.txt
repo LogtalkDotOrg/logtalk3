@@ -10,6 +10,13 @@ validation, authorization-code and refresh-token exchanges, UserInfo
 requests, RP-initiated logout URL construction, JWKS retrieval and
 caching, and ID-token verification for ``RS256`` and ``ES256``.
 
+The ``open_id_der`` and ``jwt_der`` helpers share the
+``jwt_der_encoder`` category. It uses the ``der`` library to encode RSA
+and P-256 public keys and convert raw ``ES256`` signatures for OpenSSL.
+The ``open_id_der::public_key_pem/2`` predicate converts key material to
+PEM. Use the JWT verification predicates to validate keys and verify
+signatures.
+
 The library uses ``http_client`` for HTTP requests. HTTPS requests use
 ``http_process_transport`` and verify the certificate chain and the
 endpoint hostname or IP address. This requires the ``openssl`` command

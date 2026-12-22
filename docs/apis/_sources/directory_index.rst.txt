@@ -1392,6 +1392,20 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`deque <deque_0>`
    * :doc:`deque_protocol <deque_protocol_0>`
 
+``library/der/``
+----------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      der <der_0>
+
+.. only:: latex
+
+   * :doc:`der <der_0>`
+
 ``library/derangements/``
 -------------------------
 
@@ -3458,6 +3472,7 @@ To load an entity, always load the library that includes it using the goal ``log
       jwt_compact(Representation) <jwt_compact_1>
       jwt_der <jwt_der_0>
       jwt_der(Representation) <jwt_der_1>
+      jwt_der_encoder <jwt_der_encoder_0>
       jwt_helpers <jwt_helpers_0>
       jwt_helpers(Representation) <jwt_helpers_1>
       jwt_json(Representation) <jwt_json_1>
@@ -3481,6 +3496,7 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`jwt_compact(Representation) <jwt_compact_1>`
    * :doc:`jwt_der <jwt_der_0>`
    * :doc:`jwt_der(Representation) <jwt_der_1>`
+   * :doc:`jwt_der_encoder <jwt_der_encoder_0>`
    * :doc:`jwt_helpers <jwt_helpers_0>`
    * :doc:`jwt_helpers(Representation) <jwt_helpers_1>`
    * :doc:`jwt_json(Representation) <jwt_json_1>`

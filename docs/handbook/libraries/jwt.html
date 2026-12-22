@@ -139,6 +139,7 @@
 <li class="toctree-l2"><a class="reference internal" href="dempster_shafer_protocols.html"><code class="docutils literal notranslate"><span class="pre">dempster_shafer_protocols</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="dependents.html"><code class="docutils literal notranslate"><span class="pre">dependents</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="deques.html"><code class="docutils literal notranslate"><span class="pre">deques</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="der.html"><code class="docutils literal notranslate"><span class="pre">der</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="derangements.html"><code class="docutils literal notranslate"><span class="pre">derangements</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="dictionaries.html"><code class="docutils literal notranslate"><span class="pre">dictionaries</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="dif.html"><code class="docutils literal notranslate"><span class="pre">dif</span></code></a></li>
@@ -493,8 +494,11 @@ verification, JWK/JWKS key selection, and reusable registered-claim
 validation predicates.</p>
 <p>The current implementation supports native <code class="docutils literal notranslate"><span class="pre">HS256</span></code>
 signing/verification and OpenSSL-backed <code class="docutils literal notranslate"><span class="pre">RS256</span></code>/<code class="docutils literal notranslate"><span class="pre">ES256</span></code>
-verification. <code class="docutils literal notranslate"><span class="pre">ES256</span></code> signatures are converted from JOSE raw
-<code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">||</span> <span class="pre">S</span></code> encoding to DER before calling OpenSSL.</p>
+verification. After validating the JWK key material, <code class="docutils literal notranslate"><span class="pre">jwt_der</span></code> uses
+the <code class="docutils literal notranslate"><span class="pre">der</span></code> library to encode RSA and P-256 public keys as
+SubjectPublicKeyInfo before wrapping them in PEM. It also converts each
+64-byte JOSE <code class="docutils literal notranslate"><span class="pre">ES256</span></code> signature from raw <code class="docutils literal notranslate"><span class="pre">R</span> <span class="pre">||</span> <span class="pre">S</span></code> form to a DER
+sequence of two integers for OpenSSL.</p>
 <p>This library requires a Prolog backend supporting unbound integer
 arithmetic.</p>
 <section id="requirements">

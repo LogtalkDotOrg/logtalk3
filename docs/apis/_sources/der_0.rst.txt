@@ -1,0 +1,143 @@
+.. index:: single: der
+.. _der/0:
+
+.. rst-class:: right
+
+**object**
+
+``der``
+=======
+
+ASN.1 Distinguished Encoding Rules (DER) codec for common universal types and tagged values. Implements the schema-independent checks described in the library notes.
+
+| **Availability:** 
+|    ``logtalk_load(der(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-21
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Uses:**
+|    :ref:`list <list/0>`
+|    :ref:`type <type/0>`
+|    :ref:`utf_8 <utf_8/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: parse/2
+.. _der/0::parse/2:
+
+``parse/2``
+^^^^^^^^^^^
+
+Decodes exactly one DER value. Rejects trailing bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Bytes,Term)``
+| **Mode and number of proofs:**
+|    ``parse(@list(byte),-ground)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Bytes`` is a partial list or a list s a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Bytes`` is s neither a partial list nor a list:
+|        ``type_error(list(bytes),Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Bytes`` is a list of bytes but not a single supported DER encoding:
+|        ``domain_error(der_byte_sequence,Bytes)``
+
+
+------------
+
+.. index:: parse/3
+.. _der/0::parse/3:
+
+``parse/3``
+^^^^^^^^^^^
+
+Decodes one DER value from the start of Bytes and returns the unconsumed byte list.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Bytes,Term,Rest)``
+| **Mode and number of proofs:**
+|    ``parse(@list(byte),-ground,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Bytes`` is a partial list or a list s a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Bytes`` is s neither a partial list nor a list:
+|        ``type_error(list(bytes),Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Bytes`` is a list of bytes but not a single supported DER encoding:
+|        ``domain_error(der_byte_sequence,Bytes)``
+
+
+------------
+
+.. index:: generate/2
+.. _der/0::generate/2:
+
+``generate/2``
+^^^^^^^^^^^^^^
+
+Encodes one ground ASN.1 value as a DER byte list. SET OF elements are sorted by their complete encodings.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate(Term,Bytes)``
+| **Mode and number of proofs:**
+|    ``generate(@ground,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    Term is not ground:
+|        ``instantiation_error``
+|    Term is ground but not a supported DER representation:
+|        ``domain_error(der_term,Term)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+

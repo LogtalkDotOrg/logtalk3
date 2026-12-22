@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 %  Default standard library paths
-%  Last updated on December 20, 2026
+%  Last updated on December 21, 2026
 %
 %  This file is part of Logtalk <https://logtalk.org/>
 %  SPDX-FileCopyrightText: 1998-2026 Paulo Moura <pmoura@logtalk.org>
@@ -101,6 +101,7 @@ logtalk_library_path(dempster_shafer_valuation_networks, library('dempster_shafe
 logtalk_library_path(dempster_shafer_protocols, library('dempster_shafer_protocols/')).
 logtalk_library_path(dependents, library('dependents/')).
 logtalk_library_path(deques, library('deques/')).
+logtalk_library_path(der, library('der/')).
 logtalk_library_path(derangements, library('derangements/')).
 logtalk_library_path(dictionaries, library('dictionaries/')).
 logtalk_library_path(dif, library('dif/')).
