@@ -1806,6 +1806,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``authority_key_identifier/2``
+   ------------------------------
+
+   * :ref:`x509_extensions <x509_extensions/0::authority_key_identifier/2>`
+
+.. only:: latex
+
+   * ``authority_key_identifier/2`` - :ref:`x509_extensions <x509_extensions/0::authority_key_identifier/2>`
+
+.. only:: not latex
+
    ``authorization/2``
    -------------------
 
@@ -2061,6 +2072,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``basic_cancel/3`` - :ref:`amqp <amqp/0::basic_cancel/3>`
+
+.. only:: not latex
+
+   ``basic_constraints/3``
+   -----------------------
+
+   * :ref:`x509_extensions <x509_extensions/0::basic_constraints/3>`
+
+.. only:: latex
+
+   * ``basic_constraints/3`` - :ref:`x509_extensions <x509_extensions/0::basic_constraints/3>`
 
 .. only:: not latex
 
@@ -6601,6 +6623,94 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``crl_entries/2``
+   -----------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_entries/2>`
+
+.. only:: latex
+
+   * ``crl_entries/2`` - :ref:`x509_crl <x509_crl/0::crl_entries/2>`
+
+.. only:: not latex
+
+   ``crl_entry/4``
+   ---------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_entry/4>`
+
+.. only:: latex
+
+   * ``crl_entry/4`` - :ref:`x509_crl <x509_crl/0::crl_entry/4>`
+
+.. only:: not latex
+
+   ``crl_extension/3``
+   -------------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_extension/3>`
+
+.. only:: latex
+
+   * ``crl_extension/3`` - :ref:`x509_crl <x509_crl/0::crl_extension/3>`
+
+.. only:: not latex
+
+   ``crl_issuer/2``
+   ----------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_issuer/2>`
+
+.. only:: latex
+
+   * ``crl_issuer/2`` - :ref:`x509_crl <x509_crl/0::crl_issuer/2>`
+
+.. only:: not latex
+
+   ``crl_signature/3``
+   -------------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_signature/3>`
+
+.. only:: latex
+
+   * ``crl_signature/3`` - :ref:`x509_crl <x509_crl/0::crl_signature/3>`
+
+.. only:: not latex
+
+   ``crl_updates/3``
+   -----------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_updates/3>`
+
+.. only:: latex
+
+   * ``crl_updates/3`` - :ref:`x509_crl <x509_crl/0::crl_updates/3>`
+
+.. only:: not latex
+
+   ``crl_valid_at/2``
+   ------------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_valid_at/2>`
+
+.. only:: latex
+
+   * ``crl_valid_at/2`` - :ref:`x509_crl <x509_crl/0::crl_valid_at/2>`
+
+.. only:: not latex
+
+   ``crl_version/2``
+   -----------------
+
+   * :ref:`x509_crl <x509_crl/0::crl_version/2>`
+
+.. only:: latex
+
+   * ``crl_version/2`` - :ref:`x509_crl <x509_crl/0::crl_version/2>`
+
+.. only:: not latex
+
    ``cross_track_distance/4``
    --------------------------
 
@@ -7410,6 +7520,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``decode_exception/3`` - :ref:`java_utils_protocol <java_utils_protocol/0::decode_exception/3>`
+
+.. only:: not latex
+
+   ``decode_extension/2``
+   ----------------------
+
+   * :ref:`x509_extensions <x509_extensions/0::decode_extension/2>`
+
+.. only:: latex
+
+   * ``decode_extension/2`` - :ref:`x509_extensions <x509_extensions/0::decode_extension/2>`
 
 .. only:: not latex
 
@@ -10540,6 +10661,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``encode_extension/3``
+   ----------------------
+
+   * :ref:`x509_extensions <x509_extensions/0::encode_extension/3>`
+
+.. only:: latex
+
+   * ``encode_extension/3`` - :ref:`x509_extensions <x509_extensions/0::encode_extension/3>`
+
+.. only:: not latex
+
    ``encode_frame/2``
    ------------------
 
@@ -11904,6 +12036,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``extended_key_usage/2``
+   ------------------------
+
+   * :ref:`x509_extensions <x509_extensions/0::extended_key_usage/2>`
+
+.. only:: latex
+
+   * ``extended_key_usage/2`` - :ref:`x509_extensions <x509_extensions/0::extended_key_usage/2>`
+
+.. only:: not latex
+
    ``extension/1``
    ---------------
 
@@ -11912,6 +12055,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``extension/1`` - :ref:`proto_hierarchyp <proto_hierarchyp/0::extension/1>`
+
+.. only:: not latex
+
+   ``extension/3``
+   ---------------
+
+   * :ref:`x509 <x509/0::extension/3>`
+
+.. only:: latex
+
+   * ``extension/3`` - :ref:`x509 <x509/0::extension/3>`
 
 .. only:: not latex
 
@@ -14189,11 +14343,12 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`ulid_protocol <ulid_protocol/0::generate/2>`
    * :ref:`url(Representation) <url/1::generate/2>`
    * :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::generate/2>`
+   * :ref:`x509 <x509/0::generate/2>`
    * :ref:`yaml_protocol <yaml_protocol/0::generate/2>`
 
 .. only:: latex
 
-   * ``generate/2`` - :ref:`base32 <base32/0::generate/2>`, :ref:`base58 <base58/0::generate/2>`, :ref:`base64 <base64/0::generate/2>`, :ref:`base64url <base64url/0::generate/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::generate/2>`, :ref:`base85 <base85/0::generate/2>`, :ref:`bson(StringRepresentation) <bson/1::generate/2>`, :ref:`cbor(StringRepresentation) <cbor/1::generate/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::generate/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::generate/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::generate/2>`, :ref:`crontab(Representation) <crontab/1::generate/2>`, :ref:`der <der/0::generate/2>`, :ref:`geojson_protocol <geojson_protocol/0::generate/2>`, :ref:`gpx_protocol <gpx_protocol/0::generate/2>`, :ref:`html <html/0::generate/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::generate/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/2>`, :ref:`iri(Representation) <iri/1::generate/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::generate/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::generate/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::generate/2>`, :ref:`json_path_protocol <json_path_protocol/0::generate/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::generate/2>`, :ref:`json_protocol <json_protocol/0::generate/2>`, :ref:`lp_format <lp_format/0::generate/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::generate/2>`, :ref:`open_api <open_api/0::generate/2>`, :ref:`sarif <sarif/0::generate/2>`, :ref:`toml_protocol <toml_protocol/0::generate/2>`, :ref:`toon_protocol <toon_protocol/0::generate/2>`, :ref:`tptp_protocol <tptp_protocol/0::generate/2>`, :ref:`tptp_writer <tptp_writer/0::generate/2>`, :ref:`typeid_protocol <typeid_protocol/0::generate/2>`, :ref:`ulid_protocol <ulid_protocol/0::generate/2>`, :ref:`url(Representation) <url/1::generate/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::generate/2>`, :ref:`yaml_protocol <yaml_protocol/0::generate/2>`
+   * ``generate/2`` - :ref:`base32 <base32/0::generate/2>`, :ref:`base58 <base58/0::generate/2>`, :ref:`base64 <base64/0::generate/2>`, :ref:`base64url <base64url/0::generate/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::generate/2>`, :ref:`base85 <base85/0::generate/2>`, :ref:`bson(StringRepresentation) <bson/1::generate/2>`, :ref:`cbor(StringRepresentation) <cbor/1::generate/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::generate/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::generate/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::generate/2>`, :ref:`crontab(Representation) <crontab/1::generate/2>`, :ref:`der <der/0::generate/2>`, :ref:`geojson_protocol <geojson_protocol/0::generate/2>`, :ref:`gpx_protocol <gpx_protocol/0::generate/2>`, :ref:`html <html/0::generate/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::generate/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::generate/2>`, :ref:`iri(Representation) <iri/1::generate/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::generate/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::generate/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::generate/2>`, :ref:`json_path_protocol <json_path_protocol/0::generate/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::generate/2>`, :ref:`json_protocol <json_protocol/0::generate/2>`, :ref:`lp_format <lp_format/0::generate/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::generate/2>`, :ref:`open_api <open_api/0::generate/2>`, :ref:`sarif <sarif/0::generate/2>`, :ref:`toml_protocol <toml_protocol/0::generate/2>`, :ref:`toon_protocol <toon_protocol/0::generate/2>`, :ref:`tptp_protocol <tptp_protocol/0::generate/2>`, :ref:`tptp_writer <tptp_writer/0::generate/2>`, :ref:`typeid_protocol <typeid_protocol/0::generate/2>`, :ref:`ulid_protocol <ulid_protocol/0::generate/2>`, :ref:`url(Representation) <url/1::generate/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::generate/2>`, :ref:`x509 <x509/0::generate/2>`, :ref:`yaml_protocol <yaml_protocol/0::generate/2>`
 
 .. only:: not latex
 
@@ -14335,6 +14490,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``generate_crl/2``
+   ------------------
+
+   * :ref:`x509_crl <x509_crl/0::generate_crl/2>`
+
+.. only:: latex
+
+   * ``generate_crl/2`` - :ref:`x509_crl <x509_crl/0::generate_crl/2>`
+
+.. only:: not latex
+
    ``generate_event/2``
    --------------------
 
@@ -14439,10 +14605,22 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ----------------------
 
    * :ref:`http_core(Representation) <http_core/1::generate_request/2>`
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::generate_request/2>`
 
 .. only:: latex
 
-   * ``generate_request/2`` - :ref:`http_core(Representation) <http_core/1::generate_request/2>`
+   * ``generate_request/2`` - :ref:`http_core(Representation) <http_core/1::generate_request/2>`, :ref:`x509_pkcs10 <x509_pkcs10/0::generate_request/2>`
+
+.. only:: not latex
+
+   ``generate_request_info/2``
+   ---------------------------
+
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::generate_request_info/2>`
+
+.. only:: latex
+
+   * ``generate_request_info/2`` - :ref:`x509_pkcs10 <x509_pkcs10/0::generate_request_info/2>`
 
 .. only:: not latex
 
@@ -14498,6 +14676,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``generate_status_line/2`` - :ref:`http_core(Representation) <http_core/1::generate_status_line/2>`
+
+.. only:: not latex
+
+   ``generate_tbs/2``
+   ------------------
+
+   * :ref:`x509 <x509/0::generate_tbs/2>`
+
+.. only:: latex
+
+   * ``generate_tbs/2`` - :ref:`x509 <x509/0::generate_tbs/2>`
+
+.. only:: not latex
+
+   ``generate_tbs_crl/2``
+   ----------------------
+
+   * :ref:`x509_crl <x509_crl/0::generate_tbs_crl/2>`
+
+.. only:: latex
+
+   * ``generate_tbs_crl/2`` - :ref:`x509_crl <x509_crl/0::generate_tbs_crl/2>`
 
 .. only:: not latex
 
@@ -17962,6 +18162,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``issuer/2``
+   ------------
+
+   * :ref:`x509 <x509/0::issuer/2>`
+
+.. only:: latex
+
+   * ``issuer/2`` - :ref:`x509 <x509/0::issuer/2>`
+
+.. only:: not latex
+
    ``item/1``
    ----------
 
@@ -18461,6 +18672,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``key_type/2`` - :ref:`jwt_jwa(Representation) <jwt_jwa/1::key_type/2>`
+
+.. only:: not latex
+
+   ``key_usage/2``
+   ---------------
+
+   * :ref:`x509_extensions <x509_extensions/0::key_usage/2>`
+
+.. only:: latex
+
+   * ``key_usage/2`` - :ref:`x509_extensions <x509_extensions/0::key_usage/2>`
 
 .. only:: not latex
 
@@ -26291,12 +26513,13 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`tptp_protocol <tptp_protocol/0::parse/2>`
    * :ref:`url(Representation) <url/1::parse/2>`
    * :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`
+   * :ref:`x509 <x509/0::parse/2>`
    * :ref:`xml <xml/0::parse/2>`
    * :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
 
 .. only:: latex
 
-   * ``parse/2`` - :ref:`asp_symbols <asp_symbols/0::parse/2>`, :ref:`avro <avro/0::parse/2>`, :ref:`base32 <base32/0::parse/2>`, :ref:`base58 <base58/0::parse/2>`, :ref:`base64 <base64/0::parse/2>`, :ref:`base64url <base64url/0::parse/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::parse/2>`, :ref:`base85 <base85/0::parse/2>`, :ref:`bson(StringRepresentation) <bson/1::parse/2>`, :ref:`cbor(StringRepresentation) <cbor/1::parse/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::parse/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::parse/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::parse/2>`, :ref:`crontab(Representation) <crontab/1::parse/2>`, :ref:`der <der/0::parse/2>`, :ref:`geojson_protocol <geojson_protocol/0::parse/2>`, :ref:`gpx_protocol <gpx_protocol/0::parse/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`, :ref:`iri(Representation) <iri/1::parse/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`, :ref:`json_path_protocol <json_path_protocol/0::parse/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::parse/2>`, :ref:`json_protocol <json_protocol/0::parse/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::parse/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::parse/2>`, :ref:`nmea_protocol <nmea_protocol/0::parse/2>`, :ref:`open_api <open_api/0::parse/2>`, :ref:`protobuf <protobuf/0::parse/2>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/2>`, :ref:`sparql_parser(Representation) <sparql_parser/1::parse/2>`, :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`, :ref:`toml_protocol <toml_protocol/0::parse/2>`, :ref:`toon_protocol <toon_protocol/0::parse/2>`, :ref:`tptp_protocol <tptp_protocol/0::parse/2>`, :ref:`url(Representation) <url/1::parse/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`, :ref:`xml <xml/0::parse/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
+   * ``parse/2`` - :ref:`asp_symbols <asp_symbols/0::parse/2>`, :ref:`avro <avro/0::parse/2>`, :ref:`base32 <base32/0::parse/2>`, :ref:`base58 <base58/0::parse/2>`, :ref:`base64 <base64/0::parse/2>`, :ref:`base64url <base64url/0::parse/2>`, :ref:`base64url_no_padding <base64url_no_padding/0::parse/2>`, :ref:`base85 <base85/0::parse/2>`, :ref:`bson(StringRepresentation) <bson/1::parse/2>`, :ref:`cbor(StringRepresentation) <cbor/1::parse/2>`, :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::parse/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::parse/2>`, :ref:`ccsds_time_code_protocol <ccsds_time_code_protocol/0::parse/2>`, :ref:`crontab(Representation) <crontab/1::parse/2>`, :ref:`der <der/0::parse/2>`, :ref:`geojson_protocol <geojson_protocol/0::parse/2>`, :ref:`gpx_protocol <gpx_protocol/0::parse/2>`, :ref:`http_websocket_frames <http_websocket_frames/0::parse/2>`, :ref:`ieee_754_protocol <ieee_754_protocol/0::parse/2>`, :ref:`iri(Representation) <iri/1::parse/2>`, :ref:`json_graph_protocol <json_graph_protocol/0::parse/2>`, :ref:`json_ld_protocol <json_ld_protocol/0::parse/2>`, :ref:`json_lines_protocol <json_lines_protocol/0::parse/2>`, :ref:`json_path_protocol <json_path_protocol/0::parse/2>`, :ref:`json_pointer_protocol <json_pointer_protocol/0::parse/2>`, :ref:`json_protocol <json_protocol/0::parse/2>`, :ref:`json_schema_protocol <json_schema_protocol/0::parse/2>`, :ref:`message_pack(StringRepresentation) <message_pack/1::parse/2>`, :ref:`nmea_protocol <nmea_protocol/0::parse/2>`, :ref:`open_api <open_api/0::parse/2>`, :ref:`protobuf <protobuf/0::parse/2>`, :ref:`rdf_parser_protocol <rdf_parser_protocol/0::parse/2>`, :ref:`sparql_parser(Representation) <sparql_parser/1::parse/2>`, :ref:`tle_orbits_protocol <tle_orbits_protocol/0::parse/2>`, :ref:`toml_protocol <toml_protocol/0::parse/2>`, :ref:`toon_protocol <toon_protocol/0::parse/2>`, :ref:`tptp_protocol <tptp_protocol/0::parse/2>`, :ref:`url(Representation) <url/1::parse/2>`, :ref:`wkt_wkb_protocol <wkt_wkb_protocol/0::parse/2>`, :ref:`x509 <x509/0::parse/2>`, :ref:`xml <xml/0::parse/2>`, :ref:`yaml_protocol <yaml_protocol/0::parse/2>`
 
 .. only:: not latex
 
@@ -26426,6 +26649,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``parse_cookie/2`` - :ref:`http_cookies(Representation) <http_cookies/1::parse_cookie/2>`
+
+.. only:: not latex
+
+   ``parse_crl/2``
+   ---------------
+
+   * :ref:`x509_crl <x509_crl/0::parse_crl/2>`
+
+.. only:: latex
+
+   * ``parse_crl/2`` - :ref:`x509_crl <x509_crl/0::parse_crl/2>`
 
 .. only:: not latex
 
@@ -26588,10 +26822,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------------
 
    * :ref:`http_core(Representation) <http_core/1::parse_request/2>`
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::parse_request/2>`
 
 .. only:: latex
 
-   * ``parse_request/2`` - :ref:`http_core(Representation) <http_core/1::parse_request/2>`
+   * ``parse_request/2`` - :ref:`http_core(Representation) <http_core/1::parse_request/2>`, :ref:`x509_pkcs10 <x509_pkcs10/0::parse_request/2>`
 
 .. only:: not latex
 
@@ -30396,6 +30631,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``read_certificate/2``
+   ----------------------
+
+   * :ref:`x509 <x509/0::read_certificate/2>`
+
+.. only:: latex
+
+   * ``read_certificate/2`` - :ref:`x509 <x509/0::read_certificate/2>`
+
+.. only:: not latex
+
+   ``read_certificates/2``
+   -----------------------
+
+   * :ref:`x509 <x509/0::read_certificates/2>`
+
+.. only:: latex
+
+   * ``read_certificates/2`` - :ref:`x509 <x509/0::read_certificates/2>`
+
+.. only:: not latex
+
+   ``read_crl/2``
+   --------------
+
+   * :ref:`x509_crl <x509_crl/0::read_crl/2>`
+
+.. only:: latex
+
+   * ``read_crl/2`` - :ref:`x509_crl <x509_crl/0::read_crl/2>`
+
+.. only:: not latex
+
    ``read_file/2``
    ---------------
 
@@ -30593,10 +30861,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    ------------------
 
    * :ref:`http_server_core(Representation) <http_server_core/1::read_request/2>`
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::read_request/2>`
 
 .. only:: latex
 
-   * ``read_request/2`` - :ref:`http_server_core(Representation) <http_server_core/1::read_request/2>`
+   * ``read_request/2`` - :ref:`http_server_core(Representation) <http_server_core/1::read_request/2>`, :ref:`x509_pkcs10 <x509_pkcs10/0::read_request/2>`
 
 .. only:: not latex
 
@@ -31974,6 +32243,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``request_attributes/2``
+   ------------------------
+
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::request_attributes/2>`
+
+.. only:: latex
+
+   * ``request_attributes/2`` - :ref:`x509_pkcs10 <x509_pkcs10/0::request_attributes/2>`
+
+.. only:: not latex
+
    ``request_body/2``
    ------------------
 
@@ -32018,6 +32298,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``request_extensions/2``
+   ------------------------
+
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::request_extensions/2>`
+
+.. only:: latex
+
+   * ``request_extensions/2`` - :ref:`x509_pkcs10 <x509_pkcs10/0::request_extensions/2>`
+
+.. only:: not latex
+
    ``request_header/3``
    --------------------
 
@@ -32026,6 +32317,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``request_header/3`` - :ref:`rest <rest/0::request_header/3>`
+
+.. only:: not latex
+
+   ``request_info/2``
+   ------------------
+
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::request_info/2>`
+
+.. only:: latex
+
+   * ``request_info/2`` - :ref:`x509_pkcs10 <x509_pkcs10/0::request_info/2>`
 
 .. only:: not latex
 
@@ -32095,6 +32397,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``request_shutdown/1`` - :ref:`http_server(Representation) <http_server/1::request_shutdown/1>`, :ref:`http_transport_protocol <http_transport_protocol/0::request_shutdown/1>`, :ref:`http_websocket_server_service(HTTPTransport,Representation) <http_websocket_server_service/2::request_shutdown/1>`
+
+.. only:: not latex
+
+   ``request_signature/3``
+   -----------------------
+
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::request_signature/3>`
+
+.. only:: latex
+
+   * ``request_signature/3`` - :ref:`x509_pkcs10 <x509_pkcs10/0::request_signature/3>`
+
+.. only:: not latex
+
+   ``request_subject/2``
+   ---------------------
+
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::request_subject/2>`
+
+.. only:: latex
+
+   * ``request_subject/2`` - :ref:`x509_pkcs10 <x509_pkcs10/0::request_subject/2>`
+
+.. only:: not latex
+
+   ``request_subject_public_key_info/2``
+   -------------------------------------
+
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::request_subject_public_key_info/2>`
+
+.. only:: latex
+
+   * ``request_subject_public_key_info/2`` - :ref:`x509_pkcs10 <x509_pkcs10/0::request_subject_public_key_info/2>`
 
 .. only:: not latex
 
@@ -34479,6 +34814,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``serial_number/2``
+   -------------------
+
+   * :ref:`x509 <x509/0::serial_number/2>`
+
+.. only:: latex
+
+   * ``serial_number/2`` - :ref:`x509 <x509/0::serial_number/2>`
+
+.. only:: not latex
+
    ``serialize/2``
    ---------------
 
@@ -35270,6 +35616,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``signaling_field/2`` - :ref:`ccsds_aos_frames(FrameLength,InsertZoneLength,HasOCF,HasFECF) <ccsds_aos_frames/4::signaling_field/2>`
+
+.. only:: not latex
+
+   ``signature/3``
+   ---------------
+
+   * :ref:`x509 <x509/0::signature/3>`
+
+.. only:: latex
+
+   * ``signature/3`` - :ref:`x509 <x509/0::signature/3>`
 
 .. only:: not latex
 
@@ -37011,6 +37368,50 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``subject/2``
+   -------------
+
+   * :ref:`x509 <x509/0::subject/2>`
+
+.. only:: latex
+
+   * ``subject/2`` - :ref:`x509 <x509/0::subject/2>`
+
+.. only:: not latex
+
+   ``subject_alternative_names/2``
+   -------------------------------
+
+   * :ref:`x509_extensions <x509_extensions/0::subject_alternative_names/2>`
+
+.. only:: latex
+
+   * ``subject_alternative_names/2`` - :ref:`x509_extensions <x509_extensions/0::subject_alternative_names/2>`
+
+.. only:: not latex
+
+   ``subject_key_identifier/2``
+   ----------------------------
+
+   * :ref:`x509_extensions <x509_extensions/0::subject_key_identifier/2>`
+
+.. only:: latex
+
+   * ``subject_key_identifier/2`` - :ref:`x509_extensions <x509_extensions/0::subject_key_identifier/2>`
+
+.. only:: not latex
+
+   ``subject_public_key_info/2``
+   -----------------------------
+
+   * :ref:`x509 <x509/0::subject_public_key_info/2>`
+
+.. only:: latex
+
+   * ``subject_public_key_info/2`` - :ref:`x509 <x509/0::subject_public_key_info/2>`
+
+.. only:: not latex
+
    ``subjects/1``
    --------------
 
@@ -37928,6 +38329,28 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 .. only:: latex
 
    * ``task_policy/4`` - :ref:`mcp_task_protocol <mcp_task_protocol/0::task_policy/4>`
+
+.. only:: not latex
+
+   ``tbs_certificate/2``
+   ---------------------
+
+   * :ref:`x509 <x509/0::tbs_certificate/2>`
+
+.. only:: latex
+
+   * ``tbs_certificate/2`` - :ref:`x509 <x509/0::tbs_certificate/2>`
+
+.. only:: not latex
+
+   ``tbs_crl/2``
+   -------------
+
+   * :ref:`x509_crl <x509_crl/0::tbs_crl/2>`
+
+.. only:: latex
+
+   * ``tbs_crl/2`` - :ref:`x509_crl <x509_crl/0::tbs_crl/2>`
 
 .. only:: not latex
 
@@ -39976,6 +40399,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``valid_at/2``
+   --------------
+
+   * :ref:`x509 <x509/0::valid_at/2>`
+
+.. only:: latex
+
+   * ``valid_at/2`` - :ref:`x509 <x509/0::valid_at/2>`
+
+.. only:: not latex
+
    ``valid_chain/1``
    -----------------
 
@@ -40956,6 +41390,17 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``validity/3``
+   --------------
+
+   * :ref:`x509 <x509/0::validity/3>`
+
+.. only:: latex
+
+   * ``validity/3`` - :ref:`x509 <x509/0::validity/3>`
+
+.. only:: not latex
+
    ``valids/2``
    ------------
 
@@ -41384,10 +41829,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    * :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::version/2>`
    * :ref:`http_core(Representation) <http_core/1::version/2>`
    * :ref:`memcached <memcached/0::version/2>`
+   * :ref:`x509 <x509/0::version/2>`
 
 .. only:: latex
 
-   * ``version/2`` - :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::version/2>`, :ref:`ccsds_frames <ccsds_frames/0::version/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::version/2>`, :ref:`http_core(Representation) <http_core/1::version/2>`, :ref:`memcached <memcached/0::version/2>`
+   * ``version/2`` - :ref:`ccsds_frame_protocol <ccsds_frame_protocol/0::version/2>`, :ref:`ccsds_frames <ccsds_frames/0::version/2>`, :ref:`ccsds_packets(SecondaryHeaderLength) <ccsds_packets/1::version/2>`, :ref:`http_core(Representation) <http_core/1::version/2>`, :ref:`memcached <memcached/0::version/2>`, :ref:`x509 <x509/0::version/2>`
 
 .. only:: not latex
 
@@ -41978,6 +42424,39 @@ This index lists all entities *declaring* a given predicate. To load an entity p
 
 .. only:: not latex
 
+   ``write_certificate/2``
+   -----------------------
+
+   * :ref:`x509 <x509/0::write_certificate/2>`
+
+.. only:: latex
+
+   * ``write_certificate/2`` - :ref:`x509 <x509/0::write_certificate/2>`
+
+.. only:: not latex
+
+   ``write_certificates/2``
+   ------------------------
+
+   * :ref:`x509 <x509/0::write_certificates/2>`
+
+.. only:: latex
+
+   * ``write_certificates/2`` - :ref:`x509 <x509/0::write_certificates/2>`
+
+.. only:: not latex
+
+   ``write_crl/2``
+   ---------------
+
+   * :ref:`x509_crl <x509_crl/0::write_crl/2>`
+
+.. only:: latex
+
+   * ``write_crl/2`` - :ref:`x509_crl <x509_crl/0::write_crl/2>`
+
+.. only:: not latex
+
    ``write_file/3``
    ----------------
 
@@ -42073,10 +42552,11 @@ This index lists all entities *declaring* a given predicate. To load an entity p
    -------------------
 
    * :ref:`http_client_core(Representation) <http_client_core/1::write_request/2>`
+   * :ref:`x509_pkcs10 <x509_pkcs10/0::write_request/2>`
 
 .. only:: latex
 
-   * ``write_request/2`` - :ref:`http_client_core(Representation) <http_client_core/1::write_request/2>`
+   * ``write_request/2`` - :ref:`http_client_core(Representation) <http_client_core/1::write_request/2>`, :ref:`x509_pkcs10 <x509_pkcs10/0::write_request/2>`
 
 .. only:: not latex
 

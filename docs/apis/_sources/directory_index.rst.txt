@@ -7292,6 +7292,26 @@ To load an entity, always load the library that includes it using the goal ``log
    * :doc:`wmc_protocol <wmc_protocol_0>`
    * :doc:`wmc_reference <wmc_reference_0>`
 
+``library/x509/``
+-----------------
+
+.. only:: not latex
+
+   .. toctree::
+      :maxdepth: 1
+
+      x509 <x509_0>
+      x509_crl <x509_crl_0>
+      x509_extensions <x509_extensions_0>
+      x509_pkcs10 <x509_pkcs10_0>
+
+.. only:: latex
+
+   * :doc:`x509 <x509_0>`
+   * :doc:`x509_crl <x509_crl_0>`
+   * :doc:`x509_extensions <x509_extensions_0>`
+   * :doc:`x509_pkcs10 <x509_pkcs10_0>`
+
 ``library/xpath/``
 ------------------
 

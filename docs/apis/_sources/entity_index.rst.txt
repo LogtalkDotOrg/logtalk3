@@ -183,6 +183,9 @@ Categories
       weighted_evidence_common <weighted_evidence_common_0>
       weighted_graph_common(Dictionary) <weighted_graph_common_1>
       x25519 <x25519_0>
+      x509_crl <x509_crl_0>
+      x509_extensions <x509_extensions_0>
+      x509_pkcs10 <x509_pkcs10_0>
       xchacha20_poly1305 <xchacha20_poly1305_0>
 
 .. only:: latex
@@ -354,6 +357,9 @@ Categories
    * :doc:`weighted_evidence_common <weighted_evidence_common_0>`
    * :doc:`weighted_graph_common(Dictionary) <weighted_graph_common_1>`
    * :doc:`x25519 <x25519_0>`
+   * :doc:`x509_crl <x509_crl_0>`
+   * :doc:`x509_extensions <x509_extensions_0>`
+   * :doc:`x509_pkcs10 <x509_pkcs10_0>`
    * :doc:`xchacha20_poly1305 <xchacha20_poly1305_0>`
 
 Objects
@@ -1443,6 +1449,7 @@ Objects
       write_to_file_hook(File,Options) <write_to_file_hook_2>
       write_to_stream_hook(Stream) <write_to_stream_hook_1>
       write_to_stream_hook(Stream,Options) <write_to_stream_hook_2>
+      x509 <x509_0>
       xhtml11 <xhtml11_0>
       xml <xml_0>
       xml_whatwg_entities <xml_whatwg_entities_0>
@@ -2546,6 +2553,7 @@ Objects
    * :doc:`write_to_file_hook(File,Options) <write_to_file_hook_2>`
    * :doc:`write_to_stream_hook(Stream) <write_to_stream_hook_1>`
    * :doc:`write_to_stream_hook(Stream,Options) <write_to_stream_hook_2>`
+   * :doc:`x509 <x509_0>`
    * :doc:`xhtml11 <xhtml11_0>`
    * :doc:`xml <xml_0>`
    * :doc:`xml_whatwg_entities <xml_whatwg_entities_0>`

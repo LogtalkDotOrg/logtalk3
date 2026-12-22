@@ -1,0 +1,833 @@
+.. index:: single: x509
+.. _x509/0:
+
+.. rst-class:: right
+
+**object**
+
+``x509``
+========
+
+X.509 certificate syntax and field access (RFC 5280). Does not verify signatures or validate certification paths.
+
+| **Availability:** 
+|    ``logtalk_load(x509(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-22
+
+| **Compilation flags:**
+|    ``static, context_switching_calls``
+
+
+| **Imports:**
+|    ``public`` :ref:`x509_extensions <x509_extensions/0>`
+|    ``public`` :ref:`x509_crl <x509_crl/0>`
+|    ``public`` :ref:`x509_pkcs10 <x509_pkcs10/0>`
+| **Uses:**
+|    :ref:`der <der/0>`
+|    :ref:`list <list/0>`
+|    :ref:`pem <pem/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|     :ref:`x509_extensions/0::authority_key_identifier/2`  :ref:`x509_extensions/0::basic_constraints/3`  :ref:`x509_crl/0::crl_entries/2`  :ref:`x509_crl/0::crl_entry/4`  :ref:`x509_crl/0::crl_extension/3`  :ref:`x509_crl/0::crl_issuer/2`  :ref:`x509_crl/0::crl_signature/3`  :ref:`x509_crl/0::crl_updates/3`  :ref:`x509_crl/0::crl_valid_at/2`  :ref:`x509_crl/0::crl_version/2`  :ref:`x509_extensions/0::decode_extension/2`  :ref:`x509_extensions/0::encode_extension/3`  :ref:`x509_extensions/0::extended_key_usage/2`  :ref:`x509_crl/0::generate_crl/2`  :ref:`x509_pkcs10/0::generate_request/2`  :ref:`x509_pkcs10/0::generate_request_info/2`  :ref:`x509_crl/0::generate_tbs_crl/2`  :ref:`x509_extensions/0::key_usage/2`  :ref:`x509_crl/0::parse_crl/2`  :ref:`x509_pkcs10/0::parse_request/2`  :ref:`x509_crl/0::read_crl/2`  :ref:`x509_pkcs10/0::read_request/2`  :ref:`x509_pkcs10/0::request_attributes/2`  :ref:`x509_pkcs10/0::request_extensions/2`  :ref:`x509_pkcs10/0::request_info/2`  :ref:`x509_pkcs10/0::request_signature/3`  :ref:`x509_pkcs10/0::request_subject/2`  :ref:`x509_pkcs10/0::request_subject_public_key_info/2`  :ref:`x509_extensions/0::subject_alternative_names/2`  :ref:`x509_extensions/0::subject_key_identifier/2`  :ref:`x509_crl/0::tbs_crl/2`  :ref:`x509_crl/0::write_crl/2`  :ref:`x509_pkcs10/0::write_request/2`  
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: parse/2
+.. _x509/0::parse/2:
+
+``parse/2``
+^^^^^^^^^^^
+
+Decodes exactly one DER certificate. Rejects trailing bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse(Bytes,Certificate)``
+| **Mode and number of proofs:**
+|    ``parse(@list(byte),-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Bytes`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Bytes`` is a byte list but not a single supported DER certificate:
+|        ``domain_error(x509_byte_sequence,Bytes)``
+
+
+------------
+
+.. index:: generate/2
+.. _x509/0::generate/2:
+
+``generate/2``
+^^^^^^^^^^^^^^
+
+Encodes a certificate as DER using the supplied signature.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate(Certificate,Bytes)``
+| **Mode and number of proofs:**
+|    ``generate(@compound,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: generate_tbs/2
+.. _x509/0::generate_tbs/2:
+
+``generate_tbs/2``
+^^^^^^^^^^^^^^^^^^
+
+Encodes a ground ``tbs/10`` term as a DER TBSCertificate for signing.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_tbs(TBS,Bytes)``
+| **Mode and number of proofs:**
+|    ``generate_tbs(@compound,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``TBS`` is not ground:
+|        ``instantiation_error``
+|    ``TBS`` is ground but not a compound term:
+|        ``type_error(compound,TBS)``
+|    ``TBS`` is a ground compound term but not a supported TBSCertificate:
+|        ``domain_error(x509_tbs_certificate,TBS)``
+
+| **See also:**
+|    :ref:`x509/0::tbs_certificate/2`
+
+
+------------
+
+.. index:: read_certificate/2
+.. _x509/0::read_certificate/2:
+
+``read_certificate/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Reads exactly one ``CERTIFICATE`` block from a PEM text source.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_certificate(Source,Certificate)``
+| **Mode and number of proofs:**
+|    ``read_certificate(@compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``chars(Chars)`` and ``Chars`` is a partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``codes(Codes)`` and ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is neither a variable nor a compound term:
+|        ``type_error(compound,Source)``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Source`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support input:
+|        ``type_error(stream_or_alias(input),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Source`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_source,Source)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    A PEM block has a ``Label`` other than ``CERTIFICATE``:
+|        ``domain_error(x509_pem_label,Label)``
+|    The payload ``Bytes`` of a PEM block is not a single supported DER certificate:
+|        ``domain_error(x509_byte_sequence,Bytes)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    The file ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    The text does not contain exactly one well-formed PEM block:
+|        ``representation_error(pem)``
+|    The payload is not canonical Base64 after whitespace removal:
+|        ``representation_error(base64)``
+
+
+------------
+
+.. index:: read_certificates/2
+.. _x509/0::read_certificates/2:
+
+``read_certificates/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Reads one or more ``CERTIFICATE`` blocks from a PEM text source in order, preserving duplicates.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_certificates(Source,Certificates)``
+| **Mode and number of proofs:**
+|    ``read_certificates(@compound,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``chars(Chars)`` and ``Chars`` is a partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``codes(Codes)`` and ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is neither a variable nor a compound term:
+|        ``type_error(compound,Source)``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Source`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support input:
+|        ``type_error(stream_or_alias(input),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Source`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_source,Source)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    A PEM block has a ``Label`` other than ``CERTIFICATE``:
+|        ``domain_error(x509_pem_label,Label)``
+|    The payload ``Bytes`` of a PEM block is not a single supported DER certificate:
+|        ``domain_error(x509_byte_sequence,Bytes)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    The file ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    The text is empty or contains malformed PEM blocks:
+|        ``representation_error(pem)``
+|    A payload is not canonical Base64 after whitespace removal:
+|        ``representation_error(base64)``
+
+
+------------
+
+.. index:: write_certificate/2
+.. _x509/0::write_certificate/2:
+
+``write_certificate/2``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Writes one ``CERTIFICATE`` block to a PEM text sink.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_certificate(Sink,Certificate)``
+| **Mode and number of proofs:**
+|    ``write_certificate(+compound,@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``chars(Chars)`` and ``Chars`` is a non-variable partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``codes(Codes)`` and ``Codes`` is a non-variable partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Sink`` is neither a variable nor a compound term:
+|        ``type_error(compound,Sink)``
+|    ``Sink`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support output:
+|        ``type_error(stream_or_alias(output),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Sink`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_sink,Sink)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    A directory in ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+
+
+------------
+
+.. index:: write_certificates/2
+.. _x509/0::write_certificates/2:
+
+``write_certificates/2``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Writes a non-empty list of certificates to a PEM text sink in order. Checks all certificates before writing.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_certificates(Sink,Certificates)``
+| **Mode and number of proofs:**
+|    ``write_certificates(+compound,@list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``chars(Chars)`` and ``Chars`` is a non-variable partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``codes(Codes)`` and ``Codes`` is a non-variable partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Certificates`` is not ground:
+|        ``instantiation_error``
+|    ``Sink`` is neither a variable nor a compound term:
+|        ``type_error(compound,Sink)``
+|    ``Sink`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support output:
+|        ``type_error(stream_or_alias(output),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Certificates`` is ground but not a list:
+|        ``type_error(list(compound),Certificates)``
+|    An element ``Certificate`` of the ``Certificates`` list is not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Sink`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_sink,Sink)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    ``Certificates`` is an empty list:
+|        ``domain_error(x509_certificates,[])``
+|    An element ``Certificate`` of the ``Certificates`` list is a compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    A directory in ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+
+
+------------
+
+.. index:: version/2
+.. _x509/0::version/2:
+
+``version/2``
+^^^^^^^^^^^^^
+
+Returns the certificate version as ``v1``, ``v2`` or ``v3``.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``version(Certificate,Version)``
+| **Mode and number of proofs:**
+|    ``version(@compound,-atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: serial_number/2
+.. _x509/0::serial_number/2:
+
+``serial_number/2``
+^^^^^^^^^^^^^^^^^^^
+
+Returns the DER integer term representing the certificate serial number.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``serial_number(Certificate,Serial)``
+| **Mode and number of proofs:**
+|    ``serial_number(@compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: issuer/2
+.. _x509/0::issuer/2:
+
+``issuer/2``
+^^^^^^^^^^^^
+
+Returns the issuer distinguished name as a DER sequence of relative distinguished names.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``issuer(Certificate,Issuer)``
+| **Mode and number of proofs:**
+|    ``issuer(@compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: subject/2
+.. _x509/0::subject/2:
+
+``subject/2``
+^^^^^^^^^^^^^
+
+Returns the subject distinguished name as a DER sequence of relative distinguished names.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``subject(Certificate,Subject)``
+| **Mode and number of proofs:**
+|    ``subject(@compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: validity/3
+.. _x509/0::validity/3:
+
+``validity/3``
+^^^^^^^^^^^^^^
+
+Returns the inclusive validity interval as two DER time terms.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``validity(Certificate,NotBefore,NotAfter)``
+| **Mode and number of proofs:**
+|    ``validity(@compound,-compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: valid_at/2
+.. _x509/0::valid_at/2:
+
+``valid_at/2``
+^^^^^^^^^^^^^^
+
+Succeeds when the supplied UTC instant falls within the inclusive validity interval. Only checks the dates. Time must be a DER ``utc_time(Codes)`` or ``generalized_time(Codes)`` term with whole seconds.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``valid_at(Certificate,Time)``
+| **Mode and number of proofs:**
+|    ``valid_at(@compound,@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+| **See also:**
+|    :ref:`x509/0::validity/3`
+
+
+------------
+
+.. index:: subject_public_key_info/2
+.. _x509/0::subject_public_key_info/2:
+
+``subject_public_key_info/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the complete DER encoding of the SubjectPublicKeyInfo, including the algorithm identifier.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``subject_public_key_info(Certificate,Bytes)``
+| **Mode and number of proofs:**
+|    ``subject_public_key_info(@compound,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: extension/3
+.. _x509/0::extension/3:
+
+``extension/3``
+^^^^^^^^^^^^^^^
+
+Enumerates, in certificate order, extension OID arc lists and ``extension(Critical, Bytes)`` terms. The bytes are the contents of the extnValue OCTET STRING.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``extension(Certificate,OID,Extension)``
+| **Mode and number of proofs:**
+|    ``extension(@compound,?list(non_negative_integer),?compound)`` - ``zero_or_more_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: signature/3
+.. _x509/0::signature/3:
+
+``signature/3``
+^^^^^^^^^^^^^^^
+
+Returns the signature AlgorithmIdentifier and signature BIT STRING as DER terms.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``signature(Certificate,Algorithm,Signature)``
+| **Mode and number of proofs:**
+|    ``signature(@compound,-compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+.. index:: tbs_certificate/2
+.. _x509/0::tbs_certificate/2:
+
+``tbs_certificate/2``
+^^^^^^^^^^^^^^^^^^^^^
+
+Returns the DER encoding of the TBSCertificate covered by the signature.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``tbs_certificate(Certificate,Bytes)``
+| **Mode and number of proofs:**
+|    ``tbs_certificate(@compound,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+.. index:: algorithm/1
+.. _x509/0::algorithm/1:
+
+``algorithm/1``
+^^^^^^^^^^^^^^^
+
+Checks the structure of an AlgorithmIdentifier.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``algorithm(Algorithm)``
+| **Mode and number of proofs:**
+|    ``algorithm(@compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: extensions/3
+.. _x509/0::extensions/3:
+
+``extensions/3``
+^^^^^^^^^^^^^^^^
+
+Relates extension terms to their ASN.1 sequences, rejecting duplicate identifiers.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``extensions(Extensions,Sequences,Seen)``
+| **Mode and number of proofs:**
+|    ``extensions(@list(compound),-list(compound),@list)`` - ``zero_or_one``
+|    ``extensions(-list(compound),@list(compound),@list)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: encode_term/2
+.. _x509/0::encode_term/2:
+
+``encode_term/2``
+^^^^^^^^^^^^^^^^^
+
+Encodes a DER term, failing for unsupported representations.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``encode_term(Term,Bytes)``
+| **Mode and number of proofs:**
+|    ``encode_term(@ground,-list(byte))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: time_key/2
+.. _x509/0::time_key/2:
+
+``time_key/2``
+^^^^^^^^^^^^^^
+
+Expands a DER UTC time to a comparable four-digit year and whole seconds.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``time_key(Time,Key)``
+| **Mode and number of proofs:**
+|    ``time_key(@compound,-list(integer))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: serial/1
+.. _x509/0::serial/1:
+
+``serial/1``
+^^^^^^^^^^^^
+
+Checks the encoding, sign and length of a certificate serial number.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``serial(Serial)``
+| **Mode and number of proofs:**
+|    ``serial(@compound)`` - ``zero_or_one``
+
+
+------------
+
+.. index:: name/1
+.. _x509/0::name/1:
+
+``name/1``
+^^^^^^^^^^
+
+Checks the structure of a distinguished name.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``name(Name)``
+| **Mode and number of proofs:**
+|    ``name(@compound)`` - ``zero_or_one``
+
+
+------------
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`der <der/0>`, :ref:`pem <pem/0>`, :ref:`x509_extensions <x509_extensions/0>`, :ref:`x509_crl <x509_crl/0>`, :ref:`x509_pkcs10 <x509_pkcs10/0>`
+

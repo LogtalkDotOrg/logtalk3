@@ -440,6 +440,7 @@ Foreach-Object {
 (Get-Content ../../../library/validations/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/validations.rst
 (Get-Content ../../../library/wkt_wkb/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/wkt_wkb.rst
 (Get-Content ../../../library/wmc/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/wmc.rst
+(Get-Content ../../../library/x509/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/x509.rst
 (Get-Content ../../../library/xpath/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/xpath.rst
 (Get-Content ../../../library/xsd_datatypes/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/xsd_datatypes.rst
 (Get-Content ../../../library/yaml/NOTES.md | Select-Object -Skip 19) | pandoc -f gfm -t rst -o libraries/yaml.rst

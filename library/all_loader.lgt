@@ -217,6 +217,7 @@
 		base58(loader),
 		base64(loader),
 		pem(loader),
+		x509(loader),
 		base85(loader),
 		crypto(loader),
 		hashes(loader),

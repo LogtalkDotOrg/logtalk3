@@ -1,0 +1,549 @@
+.. index:: single: x509_crl
+.. _x509_crl/0:
+
+.. rst-class:: right
+
+**category**
+
+``x509_crl``
+============
+
+X.509 certificate revocation lists (RFC 5280 section 5). Decoding and serial number lookup do not authenticate a CRL.
+
+| **Availability:** 
+|    ``logtalk_load(x509(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-22
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`der <der/0>`
+|    :ref:`list <list/0>`
+|    :ref:`pem <pem/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: parse_crl/2
+.. _x509_crl/0::parse_crl/2:
+
+``parse_crl/2``
+^^^^^^^^^^^^^^^
+
+Decodes exactly one DER CRL. Rejects trailing bytes.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``parse_crl(Bytes,CRL)``
+| **Mode and number of proofs:**
+|    ``parse_crl(@list(byte),-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Bytes`` is a partial list or a list with an element ``Byte`` which is a variable:
+|        ``instantiation_error``
+|    ``Bytes`` is neither a partial list nor a list:
+|        ``type_error(list(byte),Bytes)``
+|    An element ``Byte`` of the ``Bytes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Byte)``
+|    An element ``Byte`` of the ``Bytes`` list is an integer but not a valid byte:
+|        ``domain_error(byte,Byte)``
+|    ``Bytes`` is a byte list but not a single supported DER CRL:
+|        ``domain_error(x509_crl_byte_sequence,Bytes)``
+
+
+------------
+
+.. index:: generate_crl/2
+.. _x509_crl/0::generate_crl/2:
+
+``generate_crl/2``
+^^^^^^^^^^^^^^^^^^
+
+Encodes a CRL as DER using the supplied signature.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_crl(CRL,Bytes)``
+| **Mode and number of proofs:**
+|    ``generate_crl(@compound,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+.. index:: generate_tbs_crl/2
+.. _x509_crl/0::generate_tbs_crl/2:
+
+``generate_tbs_crl/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Encodes a ground ``tbs_crl/7`` term as a DER TBSCertList for signing.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``generate_tbs_crl(TBS,Bytes)``
+| **Mode and number of proofs:**
+|    ``generate_tbs_crl(@compound,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``TBS`` is not ground:
+|        ``instantiation_error``
+|    ``TBS`` is ground but not a compound term:
+|        ``type_error(compound,TBS)``
+|    ``TBS`` is a ground compound term but not a supported TBSCertList:
+|        ``domain_error(x509_tbs_crl,TBS)``
+
+| **See also:**
+|    :ref:`x509_crl/0::tbs_crl/2`
+
+
+------------
+
+.. index:: read_crl/2
+.. _x509_crl/0::read_crl/2:
+
+``read_crl/2``
+^^^^^^^^^^^^^^
+
+Reads exactly one ``X509 CRL`` block from a PEM text source.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``read_crl(Source,CRL)``
+| **Mode and number of proofs:**
+|    ``read_crl(@compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Source`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``chars(Chars)`` and ``Chars`` is a partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is ``codes(Codes)`` and ``Codes`` is a partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``Source`` is neither a variable nor a compound term:
+|        ``type_error(compound,Source)``
+|    ``Source`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Source`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support input:
+|        ``type_error(stream_or_alias(input),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``Source`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_source,Source)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    A PEM block has a ``Label`` other than ``X509 CRL``:
+|        ``domain_error(x509_pem_label,Label)``
+|    The payload ``Bytes`` of a PEM block is not a single supported DER CRL:
+|        ``domain_error(x509_crl_byte_sequence,Bytes)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    The file ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+|    The text does not contain exactly one well-formed PEM block:
+|        ``representation_error(pem)``
+|    The payload is not canonical Base64 after whitespace removal:
+|        ``representation_error(base64)``
+
+
+------------
+
+.. index:: write_crl/2
+.. _x509_crl/0::write_crl/2:
+
+``write_crl/2``
+^^^^^^^^^^^^^^^
+
+Writes one ``X509 CRL`` block to a PEM text sink.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``write_crl(Sink,CRL)``
+| **Mode and number of proofs:**
+|    ``write_crl(+compound,@compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Sink`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``stream(Stream)`` and ``Stream`` is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``chars(Chars)`` and ``Chars`` is a non-variable partial list or a list with an element ``Char`` which is a variable:
+|        ``instantiation_error``
+|    ``Sink`` is ``codes(Codes)`` and ``Codes`` is a non-variable partial list or a list with an element ``Code`` which is a variable:
+|        ``instantiation_error``
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``Sink`` is neither a variable nor a compound term:
+|        ``type_error(compound,Sink)``
+|    ``Sink`` is ``atom(Atom)`` and ``Atom`` is neither a variable nor an atom:
+|        ``type_error(atom,Atom)``
+|    ``Sink`` is ``file(Path)`` and ``Path`` is neither a variable nor an atom:
+|        ``type_error(atom,Path)``
+|    An element ``Char`` of the ``Chars`` list is neither a variable nor an atom:
+|        ``type_error(atom,Char)``
+|    ``Chars`` is neither a partial list nor a list:
+|        ``type_error(chars,Chars)``
+|    ``Codes`` is neither a partial list nor a list:
+|        ``type_error(codes,Codes)``
+|    An element ``Code`` of the ``Codes`` list is neither a variable nor an integer:
+|        ``type_error(integer,Code)``
+|    ``Stream`` does not support output:
+|        ``type_error(stream_or_alias(output),Stream)``
+|    ``Stream`` is an open binary stream:
+|        ``type_error(stream_or_alias(type(text)),Stream)``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``Sink`` is a compound term with an unsupported functor or arity:
+|        ``domain_error(pem_sink,Sink)``
+|    An atom ``Char`` in ``Chars`` is not a single character:
+|        ``domain_error(character,Char)``
+|    An integer ``Code`` in ``Codes`` is not a valid character code:
+|        ``domain_error(character_code,Code)``
+|    ``Stream`` is neither a variable, a stream term nor an alias:
+|        ``domain_error(stream,Stream)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+|    Opening ``Path`` is not permitted:
+|        ``permission_error(open,source_sink,Path)``
+|    A directory in ``Path`` does not exist:
+|        ``existence_error(source_sink,Path)``
+|    ``Stream`` is not an open stream:
+|        ``existence_error(stream,Stream)``
+
+
+------------
+
+.. index:: crl_version/2
+.. _x509_crl/0::crl_version/2:
+
+``crl_version/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the CRL version, either v1 or v2.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_version(CRL,Version)``
+| **Mode and number of proofs:**
+|    ``crl_version(@compound,-atom)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+.. index:: crl_issuer/2
+.. _x509_crl/0::crl_issuer/2:
+
+``crl_issuer/2``
+^^^^^^^^^^^^^^^^
+
+Returns the CRL issuer distinguished name.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_issuer(CRL,Issuer)``
+| **Mode and number of proofs:**
+|    ``crl_issuer(@compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+.. index:: crl_updates/3
+.. _x509_crl/0::crl_updates/3:
+
+``crl_updates/3``
+^^^^^^^^^^^^^^^^^
+
+Returns thisUpdate and nextUpdate as DER times. An absent nextUpdate is represented by none.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_updates(CRL,ThisUpdate,NextUpdate)``
+| **Mode and number of proofs:**
+|    ``crl_updates(@compound,-compound,-nonvar)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+.. index:: crl_valid_at/2
+.. _x509_crl/0::crl_valid_at/2:
+
+``crl_valid_at/2``
+^^^^^^^^^^^^^^^^^^
+
+Checks only the update interval. Succeeds at or after thisUpdate and strictly before nextUpdate. Fails when nextUpdate is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_valid_at(CRL,Time)``
+| **Mode and number of proofs:**
+|    ``crl_valid_at(@compound,@compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``Time`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``Time`` is ground but not a compound term:
+|        ``type_error(compound,Time)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+|    ``Time`` is a ground compound term but not a supported X.509 time:
+|        ``domain_error(x509_time,Time)``
+
+| **See also:**
+|    :ref:`x509_crl/0::crl_updates/3`
+
+
+------------
+
+.. index:: crl_extension/3
+.. _x509_crl/0::crl_extension/3:
+
+``crl_extension/3``
+^^^^^^^^^^^^^^^^^^^
+
+Enumerates, in CRL order, extension OID arc lists and ``extension(Critical, Bytes)`` terms. The bytes are the contents of the extnValue OCTET STRING.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_extension(CRL,OID,Extension)``
+| **Mode and number of proofs:**
+|    ``crl_extension(@compound,?list(non_negative_integer),?compound)`` - ``zero_or_more_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+.. index:: crl_signature/3
+.. _x509_crl/0::crl_signature/3:
+
+``crl_signature/3``
+^^^^^^^^^^^^^^^^^^^
+
+Returns the signature AlgorithmIdentifier and signature BIT STRING as DER terms.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_signature(CRL,Algorithm,Signature)``
+| **Mode and number of proofs:**
+|    ``crl_signature(@compound,-compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+.. index:: tbs_crl/2
+.. _x509_crl/0::tbs_crl/2:
+
+``tbs_crl/2``
+^^^^^^^^^^^^^
+
+Returns the DER encoding of the TBSCertList covered by the signature.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``tbs_crl(CRL,Bytes)``
+| **Mode and number of proofs:**
+|    ``tbs_crl(@compound,-list(byte))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+.. index:: crl_entries/2
+.. _x509_crl/0::crl_entries/2:
+
+``crl_entries/2``
+^^^^^^^^^^^^^^^^^
+
+Returns the list of revoked(Serial, Date, Extensions) terms in CRL order.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_entries(CRL,Entries)``
+| **Mode and number of proofs:**
+|    ``crl_entries(@compound,-list(compound))`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+.. index:: crl_entry/4
+.. _x509_crl/0::crl_entry/4:
+
+``crl_entry/4``
+^^^^^^^^^^^^^^^
+
+Looks up a positive DER certificate serial by its encoding. Returns the revocation date and entry extensions. Fails if the serial is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``crl_entry(CRL,Serial,Date,Extensions)``
+| **Mode and number of proofs:**
+|    ``crl_entry(@compound,@compound,-compound,-list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``CRL`` is not ground:
+|        ``instantiation_error``
+|    ``Serial`` is not ground:
+|        ``instantiation_error``
+|    ``Serial`` is ground but not a compound term:
+|        ``type_error(compound,Serial)``
+|    ``Serial`` is a ground compound term but not a positive DER serial number of at most 20 content octets:
+|        ``domain_error(x509_serial,Serial)``
+|    ``CRL`` is ground but not a compound term:
+|        ``type_error(compound,CRL)``
+|    ``CRL`` is a ground compound term but not a supported X.509 CRL:
+|        ``domain_error(x509_crl,CRL)``
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`x509 <x509/0>`, :ref:`x509_extensions <x509_extensions/0>`, :ref:`der <der/0>`, :ref:`pem <pem/0>`
+

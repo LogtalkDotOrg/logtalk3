@@ -394,6 +394,7 @@ logtalk_library_path(uuid, library('uuid/')).
 logtalk_library_path(validations, library('validations/')).
 logtalk_library_path(wkt_wkb, library('wkt_wkb/')).
 logtalk_library_path(wmc, library('wmc/')).
+logtalk_library_path(x509, library('x509/')).
 logtalk_library_path(xpath, library('xpath/')).
 logtalk_library_path(xsd_datatypes, library('xsd_datatypes/')).
 logtalk_library_path(yaml, library('yaml/')).

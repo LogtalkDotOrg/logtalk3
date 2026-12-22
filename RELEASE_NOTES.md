@@ -150,6 +150,13 @@ Supply `region('us-east-1')` to keep targeting the previous default region.
 Signing assumes UTC (`utc_offset_seconds(0)`). The `utc_offset_seconds/1`
 option now also applies to explicit `request_time/1` values.
 
+* ADDED: New `x509` library for parsing and generating X.509 certificates
+in DER and PEM formats, reading and writing PEM certificate bundles, and
+accessing certificate fields, extensions, and the signed bytes. The
+`x509_extensions` category encodes and decodes Basic Constraints, Key
+Usage, Extended Key Usage, Subject Alternative Name, Subject Key
+Identifier, and Authority Key Identifier.
+
 * ADDED: New `pem` library for parsing and generating individual PEM
 blocks and ordered bundles using atoms, character lists, code lists,
 text streams, or files.

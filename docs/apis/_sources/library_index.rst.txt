@@ -4262,6 +4262,17 @@ To load any library (including developer tools, ports, and contributions), use t
 
    wrapper <wrapper_0>
 
+:ref:`x509 <library_x509>`
+--------------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   x509 <x509_0>
+   x509_crl <x509_crl_0>
+   x509_extensions <x509_extensions_0>
+   x509_pkcs10 <x509_pkcs10_0>
+
 :ref:`xml_parser <library_xml_parser>`
 --------------------------------------
 

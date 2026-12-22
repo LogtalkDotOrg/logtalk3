@@ -1,0 +1,323 @@
+.. index:: single: x509_extensions
+.. _x509_extensions/0:
+
+.. rst-class:: right
+
+**category**
+
+``x509_extensions``
+===================
+
+Typed X.509 certificate, CRL, and CRL entry extensions (RFC 5280, sections 4.2, 5.2, and 5.3).
+
+| **Availability:** 
+|    ``logtalk_load(x509(loader))``
+
+| **Author:** Paulo Moura
+| **Version:** 1:0:0
+| **Date:** 2026-12-22
+
+| **Compilation flags:**
+|    ``static``
+
+
+| **Uses:**
+|    :ref:`der <der/0>`
+|    :ref:`type <type/0>`
+
+| **Remarks:**
+|    (none)
+
+| **Inherited public predicates:**
+|    (none)
+
+.. contents::
+   :local:
+   :backlinks: top
+
+Public predicates
+-----------------
+
+.. index:: basic_constraints/3
+.. _x509_extensions/0::basic_constraints/3:
+
+``basic_constraints/3``
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the CA flag and the non-negative path length constraint, or ``none`` for an absent constraint. Fails if the extension is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``basic_constraints(Certificate,CA,PathLength)``
+| **Mode and number of proofs:**
+|    ``basic_constraints(@compound,-boolean,-nonvar)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    The requested ``Extension`` in ``Certificate`` has a malformed or unsupported value:
+|        ``domain_error(x509_extension,Extension)``
+
+| **See also:**
+|    :ref:`x509_extensions/0::encode_extension/3`
+|    :ref:`x509_extensions/0::decode_extension/2`
+
+
+------------
+
+.. index:: key_usage/2
+.. _x509_extensions/0::key_usage/2:
+
+``key_usage/2``
+^^^^^^^^^^^^^^^
+
+Returns the asserted key usage flags in bit order. Fails if the extension is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``key_usage(Certificate,Usages)``
+| **Mode and number of proofs:**
+|    ``key_usage(@compound,-list(atom))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    The requested ``Extension`` in ``Certificate`` has a malformed or unsupported value:
+|        ``domain_error(x509_extension,Extension)``
+
+| **See also:**
+|    :ref:`x509_extensions/0::encode_extension/3`
+|    :ref:`x509_extensions/0::decode_extension/2`
+
+
+------------
+
+.. index:: extended_key_usage/2
+.. _x509_extensions/0::extended_key_usage/2:
+
+``extended_key_usage/2``
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the key purposes in order as atoms for standard purposes and ``oid(Arcs)`` terms for other purposes. Fails if the extension is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``extended_key_usage(Certificate,Purposes)``
+| **Mode and number of proofs:**
+|    ``extended_key_usage(@compound,-list)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    The requested ``Extension`` in ``Certificate`` has a malformed or unsupported value:
+|        ``domain_error(x509_extension,Extension)``
+
+| **See also:**
+|    :ref:`x509_extensions/0::encode_extension/3`
+|    :ref:`x509_extensions/0::decode_extension/2`
+
+
+------------
+
+.. index:: subject_alternative_names/2
+.. _x509_extensions/0::subject_alternative_names/2:
+
+``subject_alternative_names/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the subject GeneralName terms in order. Text values use lists of character codes. Fails if the extension is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``subject_alternative_names(Certificate,Names)``
+| **Mode and number of proofs:**
+|    ``subject_alternative_names(@compound,-list(compound))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    The requested ``Extension`` in ``Certificate`` has a malformed or unsupported value:
+|        ``domain_error(x509_extension,Extension)``
+
+| **See also:**
+|    :ref:`x509_extensions/0::encode_extension/3`
+|    :ref:`x509_extensions/0::decode_extension/2`
+
+
+------------
+
+.. index:: subject_key_identifier/2
+.. _x509_extensions/0::subject_key_identifier/2:
+
+``subject_key_identifier/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns the subject key identifier bytes. Fails if the extension is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``subject_key_identifier(Certificate,Identifier)``
+| **Mode and number of proofs:**
+|    ``subject_key_identifier(@compound,-list(byte))`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    The requested ``Extension`` in ``Certificate`` has a malformed or unsupported value:
+|        ``domain_error(x509_extension,Extension)``
+
+| **See also:**
+|    :ref:`x509_extensions/0::encode_extension/3`
+|    :ref:`x509_extensions/0::decode_extension/2`
+
+
+------------
+
+.. index:: authority_key_identifier/2
+.. _x509_extensions/0::authority_key_identifier/2:
+
+``authority_key_identifier/2``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Returns ``authority_key_identifier(KeyID, IssuerNames, Serial)``. Each absent field is represented by ``none``. Fails if the extension is absent.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``authority_key_identifier(Certificate,Identifier)``
+| **Mode and number of proofs:**
+|    ``authority_key_identifier(@compound,-compound)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``Certificate`` is not ground:
+|        ``instantiation_error``
+|    ``Certificate`` is ground but not a compound term:
+|        ``type_error(compound,Certificate)``
+|    ``Certificate`` is a ground compound term but not a supported X.509 certificate:
+|        ``domain_error(x509_certificate,Certificate)``
+|    The requested ``Extension`` in ``Certificate`` has a malformed or unsupported value:
+|        ``domain_error(x509_extension,Extension)``
+
+| **See also:**
+|    :ref:`x509_extensions/0::encode_extension/3`
+|    :ref:`x509_extensions/0::decode_extension/2`
+
+
+------------
+
+.. index:: encode_extension/3
+.. _x509_extensions/0::encode_extension/3:
+
+``encode_extension/3``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Encodes a typed value as an ``extension(Arcs, Critical, Bytes)`` term for a certificate, CRL, or CRL entry. The caller selects the critical flag.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``encode_extension(Value,Critical,Extension)``
+| **Mode and number of proofs:**
+|    ``encode_extension(@compound,@boolean,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Value`` is not ground:
+|        ``instantiation_error``
+|    ``Critical`` is a variable:
+|        ``instantiation_error``
+|    ``Value`` is ground but not a compound term:
+|        ``type_error(compound,Value)``
+|    ``Critical`` is neither a variable nor an atom:
+|        ``type_error(atom,Critical)``
+|    ``Value`` is a ground compound term but not a supported extension value:
+|        ``domain_error(x509_extension_value,Value)``
+|    ``Critical`` is an atom other than ``true`` or ``false``:
+|        ``domain_error(boolean,Critical)``
+
+| **See also:**
+|    :ref:`x509_extensions/0::decode_extension/2`
+
+
+------------
+
+.. index:: decode_extension/2
+.. _x509_extensions/0::decode_extension/2:
+
+``decode_extension/2``
+^^^^^^^^^^^^^^^^^^^^^^
+
+Decodes an ``extension(Arcs, Critical, Bytes)`` term into a typed extension value. The critical flag is independent of the value.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``decode_extension(Extension,Value)``
+| **Mode and number of proofs:**
+|    ``decode_extension(@compound,-compound)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``Extension`` is not ground:
+|        ``instantiation_error``
+|    ``Extension`` is ground but not a compound term:
+|        ``type_error(compound,Extension)``
+|    ``Extension`` is a ground compound term but not a supported X.509 extension:
+|        ``domain_error(x509_extension,Extension)``
+
+| **See also:**
+|    :ref:`x509_extensions/0::encode_extension/3`
+
+
+------------
+
+Protected predicates
+--------------------
+
+(no local declarations; see entity ancestors if any)
+
+Private predicates
+------------------
+
+(no local declarations; see entity ancestors if any)
+
+Operators
+---------
+
+(none)
+
+.. seealso::
+
+   :ref:`x509 <x509/0>`, :ref:`x509_crl <x509_crl/0>`, :ref:`der <der/0>`
+

@@ -390,6 +390,7 @@ directory in the ``NOTES.md`` file.
    validations
    wkt_wkb
    wmc
+   x509
    xpath
    xsd_datatypes
    yaml

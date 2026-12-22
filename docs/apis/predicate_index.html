@@ -225,6 +225,7 @@
 <li><a class="reference internal" href="#authenticated-channel-finalize-3"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_finalize/3</span></code></a></li>
 <li><a class="reference internal" href="#authenticated-channel-initiate-4"><code class="docutils literal notranslate"><span class="pre">authenticated_channel_initiate/4</span></code></a></li>
 <li><a class="reference internal" href="#authentication-info-2"><code class="docutils literal notranslate"><span class="pre">authentication_info/2</span></code></a></li>
+<li><a class="reference internal" href="#authority-key-identifier-2"><code class="docutils literal notranslate"><span class="pre">authority_key_identifier/2</span></code></a></li>
 <li><a class="reference internal" href="#authorization-2"><code class="docutils literal notranslate"><span class="pre">authorization/2</span></code></a></li>
 <li><a class="reference internal" href="#authorization-code-4"><code class="docutils literal notranslate"><span class="pre">authorization_code/4</span></code></a></li>
 <li><a class="reference internal" href="#authorization-response-3"><code class="docutils literal notranslate"><span class="pre">authorization_response/3</span></code></a></li>
@@ -248,6 +249,7 @@
 <li><a class="reference internal" href="#base-type-2"><code class="docutils literal notranslate"><span class="pre">base_type/2</span></code></a></li>
 <li><a class="reference internal" href="#basic-ack-3"><code class="docutils literal notranslate"><span class="pre">basic_ack/3</span></code></a></li>
 <li><a class="reference internal" href="#basic-cancel-3"><code class="docutils literal notranslate"><span class="pre">basic_cancel/3</span></code></a></li>
+<li><a class="reference internal" href="#basic-constraints-3"><code class="docutils literal notranslate"><span class="pre">basic_constraints/3</span></code></a></li>
 <li><a class="reference internal" href="#basic-consume-3"><code class="docutils literal notranslate"><span class="pre">basic_consume/3</span></code></a></li>
 <li><a class="reference internal" href="#basic-get-3"><code class="docutils literal notranslate"><span class="pre">basic_get/3</span></code></a></li>
 <li><a class="reference internal" href="#basic-nack-3"><code class="docutils literal notranslate"><span class="pre">basic_nack/3</span></code></a></li>
@@ -652,6 +654,14 @@
 <li><a class="reference internal" href="#create-node-4"><code class="docutils literal notranslate"><span class="pre">create_node/4</span></code></a></li>
 <li><a class="reference internal" href="#created-response-4"><code class="docutils literal notranslate"><span class="pre">created_response/4</span></code></a></li>
 <li><a class="reference internal" href="#creators-1"><code class="docutils literal notranslate"><span class="pre">creators/1</span></code></a></li>
+<li><a class="reference internal" href="#crl-entries-2"><code class="docutils literal notranslate"><span class="pre">crl_entries/2</span></code></a></li>
+<li><a class="reference internal" href="#crl-entry-4"><code class="docutils literal notranslate"><span class="pre">crl_entry/4</span></code></a></li>
+<li><a class="reference internal" href="#crl-extension-3"><code class="docutils literal notranslate"><span class="pre">crl_extension/3</span></code></a></li>
+<li><a class="reference internal" href="#crl-issuer-2"><code class="docutils literal notranslate"><span class="pre">crl_issuer/2</span></code></a></li>
+<li><a class="reference internal" href="#crl-signature-3"><code class="docutils literal notranslate"><span class="pre">crl_signature/3</span></code></a></li>
+<li><a class="reference internal" href="#crl-updates-3"><code class="docutils literal notranslate"><span class="pre">crl_updates/3</span></code></a></li>
+<li><a class="reference internal" href="#crl-valid-at-2"><code class="docutils literal notranslate"><span class="pre">crl_valid_at/2</span></code></a></li>
+<li><a class="reference internal" href="#crl-version-2"><code class="docutils literal notranslate"><span class="pre">crl_version/2</span></code></a></li>
 <li><a class="reference internal" href="#cross-track-distance-4"><code class="docutils literal notranslate"><span class="pre">cross_track_distance/4</span></code></a></li>
 <li><a class="reference internal" href="#crossover-4"><code class="docutils literal notranslate"><span class="pre">crossover/4</span></code></a></li>
 <li><a class="reference internal" href="#crossover-rate-4"><code class="docutils literal notranslate"><span class="pre">crossover_rate/4</span></code></a></li>
@@ -724,6 +734,7 @@
 <li><a class="reference internal" href="#decode-entities-3"><code class="docutils literal notranslate"><span class="pre">decode_entities/3</span></code></a></li>
 <li><a class="reference internal" href="#decode-exception-2"><code class="docutils literal notranslate"><span class="pre">decode_exception/2</span></code></a></li>
 <li><a class="reference internal" href="#decode-exception-3"><code class="docutils literal notranslate"><span class="pre">decode_exception/3</span></code></a></li>
+<li><a class="reference internal" href="#decode-extension-2"><code class="docutils literal notranslate"><span class="pre">decode_extension/2</span></code></a></li>
 <li><a class="reference internal" href="#decode-frame-2"><code class="docutils literal notranslate"><span class="pre">decode_frame/2</span></code></a></li>
 <li><a class="reference internal" href="#decode-int-3"><code class="docutils literal notranslate"><span class="pre">decode_int/3</span></code></a></li>
 <li><a class="reference internal" href="#decode-packet-2"><code class="docutils literal notranslate"><span class="pre">decode_packet/2</span></code></a></li>
@@ -998,6 +1009,7 @@
 <li><a class="reference internal" href="#encode-3"><code class="docutils literal notranslate"><span class="pre">encode/3</span></code></a></li>
 <li><a class="reference internal" href="#encode-bits-3"><code class="docutils literal notranslate"><span class="pre">encode_bits/3</span></code></a></li>
 <li><a class="reference internal" href="#encode-body-4"><code class="docutils literal notranslate"><span class="pre">encode_body/4</span></code></a></li>
+<li><a class="reference internal" href="#encode-extension-3"><code class="docutils literal notranslate"><span class="pre">encode_extension/3</span></code></a></li>
 <li><a class="reference internal" href="#encode-frame-2"><code class="docutils literal notranslate"><span class="pre">encode_frame/2</span></code></a></li>
 <li><a class="reference internal" href="#encode-int-3"><code class="docutils literal notranslate"><span class="pre">encode_int/3</span></code></a></li>
 <li><a class="reference internal" href="#encode-packet-2"><code class="docutils literal notranslate"><span class="pre">encode_packet/2</span></code></a></li>
@@ -1117,7 +1129,9 @@
 <li><a class="reference internal" href="#extend-3"><code class="docutils literal notranslate"><span class="pre">extend/3</span></code></a></li>
 <li><a class="reference internal" href="#extend-4"><code class="docutils literal notranslate"><span class="pre">extend/4</span></code></a></li>
 <li><a class="reference internal" href="#extend-catalog-3"><code class="docutils literal notranslate"><span class="pre">extend_catalog/3</span></code></a></li>
+<li><a class="reference internal" href="#extended-key-usage-2"><code class="docutils literal notranslate"><span class="pre">extended_key_usage/2</span></code></a></li>
 <li><a class="reference internal" href="#extension-1"><code class="docutils literal notranslate"><span class="pre">extension/1</span></code></a></li>
+<li><a class="reference internal" href="#extension-3"><code class="docutils literal notranslate"><span class="pre">extension/3</span></code></a></li>
 <li><a class="reference internal" href="#extension-type-2"><code class="docutils literal notranslate"><span class="pre">extension_type/2</span></code></a></li>
 <li><a class="reference internal" href="#extension-type-3"><code class="docutils literal notranslate"><span class="pre">extension_type/3</span></code></a></li>
 <li><a class="reference internal" href="#extensions-1"><code class="docutils literal notranslate"><span class="pre">extensions/1</span></code></a></li>
@@ -1328,6 +1342,7 @@
 <li><a class="reference internal" href="#generate-challenge-2"><code class="docutils literal notranslate"><span class="pre">generate_challenge/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-chunk-size-line-2"><code class="docutils literal notranslate"><span class="pre">generate_chunk_size_line/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-cookie-2"><code class="docutils literal notranslate"><span class="pre">generate_cookie/2</span></code></a></li>
+<li><a class="reference internal" href="#generate-crl-2"><code class="docutils literal notranslate"><span class="pre">generate_crl/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-event-2"><code class="docutils literal notranslate"><span class="pre">generate_event/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-formula-2"><code class="docutils literal notranslate"><span class="pre">generate_formula/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-fragment-2"><code class="docutils literal notranslate"><span class="pre">generate_fragment/2</span></code></a></li>
@@ -1338,11 +1353,14 @@
 <li><a class="reference internal" href="#generate-node-map-2"><code class="docutils literal notranslate"><span class="pre">generate_node_map/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-relative-2"><code class="docutils literal notranslate"><span class="pre">generate_relative/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-request-2"><code class="docutils literal notranslate"><span class="pre">generate_request/2</span></code></a></li>
+<li><a class="reference internal" href="#generate-request-info-2"><code class="docutils literal notranslate"><span class="pre">generate_request_info/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-request-line-2"><code class="docutils literal notranslate"><span class="pre">generate_request_line/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-response-2"><code class="docutils literal notranslate"><span class="pre">generate_response/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-response-headers-2"><code class="docutils literal notranslate"><span class="pre">generate_response_headers/2</span></code></a></li>
 <li><a class="reference internal" href="#generate-set-cookie-4"><code class="docutils literal notranslate"><span class="pre">generate_set_cookie/4</span></code></a></li>
 <li><a class="reference internal" href="#generate-status-line-2"><code class="docutils literal notranslate"><span class="pre">generate_status_line/2</span></code></a></li>
+<li><a class="reference internal" href="#generate-tbs-2"><code class="docutils literal notranslate"><span class="pre">generate_tbs/2</span></code></a></li>
+<li><a class="reference internal" href="#generate-tbs-crl-2"><code class="docutils literal notranslate"><span class="pre">generate_tbs_crl/2</span></code></a></li>
 <li><a class="reference internal" href="#genint-2"><code class="docutils literal notranslate"><span class="pre">genint/2</span></code></a></li>
 <li><a class="reference internal" href="#gensym-2"><code class="docutils literal notranslate"><span class="pre">gensym/2</span></code></a></li>
 <li><a class="reference internal" href="#geohash-to-int-2"><code class="docutils literal notranslate"><span class="pre">geohash_to_int/2</span></code></a></li>
@@ -1653,6 +1671,7 @@
 <li><a class="reference internal" href="#isomorphism-4"><code class="docutils literal notranslate"><span class="pre">isomorphism/4</span></code></a></li>
 <li><a class="reference internal" href="#issued-identifiers-2"><code class="docutils literal notranslate"><span class="pre">issued_identifiers/2</span></code></a></li>
 <li><a class="reference internal" href="#issued-identifiers-3"><code class="docutils literal notranslate"><span class="pre">issued_identifiers/3</span></code></a></li>
+<li><a class="reference internal" href="#issuer-2"><code class="docutils literal notranslate"><span class="pre">issuer/2</span></code></a></li>
 <li><a class="reference internal" href="#item-1"><code class="docutils literal notranslate"><span class="pre">item/1</span></code></a></li>
 <li><a class="reference internal" href="#item-2"><code class="docutils literal notranslate"><span class="pre">item/2</span></code></a></li>
 <li><a class="reference internal" href="#item-content-2"><code class="docutils literal notranslate"><span class="pre">item_content/2</span></code></a></li>
@@ -1698,6 +1717,7 @@
 <li><a class="reference internal" href="#key-2"><code class="docutils literal notranslate"><span class="pre">key/2</span></code></a></li>
 <li><a class="reference internal" href="#key-size-1"><code class="docutils literal notranslate"><span class="pre">key_size/1</span></code></a></li>
 <li><a class="reference internal" href="#key-type-2"><code class="docutils literal notranslate"><span class="pre">key_type/2</span></code></a></li>
+<li><a class="reference internal" href="#key-usage-2"><code class="docutils literal notranslate"><span class="pre">key_usage/2</span></code></a></li>
 <li><a class="reference internal" href="#keys-2"><code class="docutils literal notranslate"><span class="pre">keys/2</span></code></a></li>
 <li><a class="reference internal" href="#keys-3"><code class="docutils literal notranslate"><span class="pre">keys/3</span></code></a></li>
 <li><a class="reference internal" href="#keys-values-3"><code class="docutils literal notranslate"><span class="pre">keys_values/3</span></code></a></li>
@@ -2398,6 +2418,7 @@
 <li><a class="reference internal" href="#parse-challenge-2"><code class="docutils literal notranslate"><span class="pre">parse_challenge/2</span></code></a></li>
 <li><a class="reference internal" href="#parse-chunk-size-line-2"><code class="docutils literal notranslate"><span class="pre">parse_chunk_size_line/2</span></code></a></li>
 <li><a class="reference internal" href="#parse-cookie-2"><code class="docutils literal notranslate"><span class="pre">parse_cookie/2</span></code></a></li>
+<li><a class="reference internal" href="#parse-crl-2"><code class="docutils literal notranslate"><span class="pre">parse_crl/2</span></code></a></li>
 <li><a class="reference internal" href="#parse-domain-2"><code class="docutils literal notranslate"><span class="pre">parse_domain/2</span></code></a></li>
 <li><a class="reference internal" href="#parse-domain-3"><code class="docutils literal notranslate"><span class="pre">parse_domain/3</span></code></a></li>
 <li><a class="reference internal" href="#parse-error-1"><code class="docutils literal notranslate"><span class="pre">parse_error/1</span></code></a></li>
@@ -2747,6 +2768,9 @@
 <li><a class="reference internal" href="#read-3"><code class="docutils literal notranslate"><span class="pre">read/3</span></code></a></li>
 <li><a class="reference internal" href="#read-body-byte-4"><code class="docutils literal notranslate"><span class="pre">read_body_byte/4</span></code></a></li>
 <li><a class="reference internal" href="#read-body-line-6"><code class="docutils literal notranslate"><span class="pre">read_body_line/6</span></code></a></li>
+<li><a class="reference internal" href="#read-certificate-2"><code class="docutils literal notranslate"><span class="pre">read_certificate/2</span></code></a></li>
+<li><a class="reference internal" href="#read-certificates-2"><code class="docutils literal notranslate"><span class="pre">read_certificates/2</span></code></a></li>
+<li><a class="reference internal" href="#read-crl-2"><code class="docutils literal notranslate"><span class="pre">read_crl/2</span></code></a></li>
 <li><a class="reference internal" href="#read-file-2"><code class="docutils literal notranslate"><span class="pre">read_file/2</span></code></a></li>
 <li><a class="reference internal" href="#read-file-3"><code class="docutils literal notranslate"><span class="pre">read_file/3</span></code></a></li>
 <li><a class="reference internal" href="#read-file-by-line-2"><code class="docutils literal notranslate"><span class="pre">read_file_by_line/2</span></code></a></li>
@@ -2887,17 +2911,23 @@
 <li><a class="reference internal" href="#request-5"><code class="docutils literal notranslate"><span class="pre">request/5</span></code></a></li>
 <li><a class="reference internal" href="#request-6"><code class="docutils literal notranslate"><span class="pre">request/6</span></code></a></li>
 <li><a class="reference internal" href="#request-7"><code class="docutils literal notranslate"><span class="pre">request/7</span></code></a></li>
+<li><a class="reference internal" href="#request-attributes-2"><code class="docutils literal notranslate"><span class="pre">request_attributes/2</span></code></a></li>
 <li><a class="reference internal" href="#request-body-2"><code class="docutils literal notranslate"><span class="pre">request_body/2</span></code></a></li>
 <li><a class="reference internal" href="#request-body-bytes-4"><code class="docutils literal notranslate"><span class="pre">request_body_bytes/4</span></code></a></li>
 <li><a class="reference internal" href="#request-cookies-3"><code class="docutils literal notranslate"><span class="pre">request_cookies/3</span></code></a></li>
 <li><a class="reference internal" href="#request-cookies-4"><code class="docutils literal notranslate"><span class="pre">request_cookies/4</span></code></a></li>
+<li><a class="reference internal" href="#request-extensions-2"><code class="docutils literal notranslate"><span class="pre">request_extensions/2</span></code></a></li>
 <li><a class="reference internal" href="#request-header-3"><code class="docutils literal notranslate"><span class="pre">request_header/3</span></code></a></li>
+<li><a class="reference internal" href="#request-info-2"><code class="docutils literal notranslate"><span class="pre">request_info/2</span></code></a></li>
 <li><a class="reference internal" href="#request-kind-2"><code class="docutils literal notranslate"><span class="pre">request_kind/2</span></code></a></li>
 <li><a class="reference internal" href="#request-listener-shutdown-1"><code class="docutils literal notranslate"><span class="pre">request_listener_shutdown/1</span></code></a></li>
 <li><a class="reference internal" href="#request-origin-2"><code class="docutils literal notranslate"><span class="pre">request_origin/2</span></code></a></li>
 <li><a class="reference internal" href="#request-properties-2"><code class="docutils literal notranslate"><span class="pre">request_properties/2</span></code></a></li>
 <li><a class="reference internal" href="#request-property-2"><code class="docutils literal notranslate"><span class="pre">request_property/2</span></code></a></li>
 <li><a class="reference internal" href="#request-shutdown-1"><code class="docutils literal notranslate"><span class="pre">request_shutdown/1</span></code></a></li>
+<li><a class="reference internal" href="#request-signature-3"><code class="docutils literal notranslate"><span class="pre">request_signature/3</span></code></a></li>
+<li><a class="reference internal" href="#request-subject-2"><code class="docutils literal notranslate"><span class="pre">request_subject/2</span></code></a></li>
+<li><a class="reference internal" href="#request-subject-public-key-info-2"><code class="docutils literal notranslate"><span class="pre">request_subject_public_key_info/2</span></code></a></li>
 <li><a class="reference internal" href="#rescale-3"><code class="docutils literal notranslate"><span class="pre">rescale/3</span></code></a></li>
 <li><a class="reference internal" href="#reset-0"><code class="docutils literal notranslate"><span class="pre">reset/0</span></code></a></li>
 <li><a class="reference internal" href="#reset-1"><code class="docutils literal notranslate"><span class="pre">reset/1</span></code></a></li>
@@ -3105,6 +3135,7 @@
 <li><a class="reference internal" href="#sequence-number-2"><code class="docutils literal notranslate"><span class="pre">sequence_number/2</span></code></a></li>
 <li><a class="reference internal" href="#sequential-occurrences-2"><code class="docutils literal notranslate"><span class="pre">sequential_occurrences/2</span></code></a></li>
 <li><a class="reference internal" href="#sequential-occurrences-3"><code class="docutils literal notranslate"><span class="pre">sequential_occurrences/3</span></code></a></li>
+<li><a class="reference internal" href="#serial-number-2"><code class="docutils literal notranslate"><span class="pre">serial_number/2</span></code></a></li>
 <li><a class="reference internal" href="#serialize-2"><code class="docutils literal notranslate"><span class="pre">serialize/2</span></code></a></li>
 <li><a class="reference internal" href="#serialize-3"><code class="docutils literal notranslate"><span class="pre">serialize/3</span></code></a></li>
 <li><a class="reference internal" href="#serialize-4"><code class="docutils literal notranslate"><span class="pre">serialize/4</span></code></a></li>
@@ -3174,6 +3205,7 @@
 <li><a class="reference internal" href="#sign-payload-5"><code class="docutils literal notranslate"><span class="pre">sign_payload/5</span></code></a></li>
 <li><a class="reference internal" href="#sign-request-8"><code class="docutils literal notranslate"><span class="pre">sign_request/8</span></code></a></li>
 <li><a class="reference internal" href="#signaling-field-2"><code class="docutils literal notranslate"><span class="pre">signaling_field/2</span></code></a></li>
+<li><a class="reference internal" href="#signature-3"><code class="docutils literal notranslate"><span class="pre">signature/3</span></code></a></li>
 <li><a class="reference internal" href="#signed-integer-to-bytes-4"><code class="docutils literal notranslate"><span class="pre">signed_integer_to_bytes/4</span></code></a></li>
 <li><a class="reference internal" href="#signed-integer-to-bytes-5"><code class="docutils literal notranslate"><span class="pre">signed_integer_to_bytes/5</span></code></a></li>
 <li><a class="reference internal" href="#signing-input-4"><code class="docutils literal notranslate"><span class="pre">signing_input/4</span></code></a></li>
@@ -3327,6 +3359,10 @@
 <li><a class="reference internal" href="#subclasses-1"><code class="docutils literal notranslate"><span class="pre">subclasses/1</span></code></a></li>
 <li><a class="reference internal" href="#subdivision-4"><code class="docutils literal notranslate"><span class="pre">subdivision/4</span></code></a></li>
 <li><a class="reference internal" href="#subfactorial-2"><code class="docutils literal notranslate"><span class="pre">subfactorial/2</span></code></a></li>
+<li><a class="reference internal" href="#subject-2"><code class="docutils literal notranslate"><span class="pre">subject/2</span></code></a></li>
+<li><a class="reference internal" href="#subject-alternative-names-2"><code class="docutils literal notranslate"><span class="pre">subject_alternative_names/2</span></code></a></li>
+<li><a class="reference internal" href="#subject-key-identifier-2"><code class="docutils literal notranslate"><span class="pre">subject_key_identifier/2</span></code></a></li>
+<li><a class="reference internal" href="#subject-public-key-info-2"><code class="docutils literal notranslate"><span class="pre">subject_public_key_info/2</span></code></a></li>
 <li><a class="reference internal" href="#subjects-1"><code class="docutils literal notranslate"><span class="pre">subjects/1</span></code></a></li>
 <li><a class="reference internal" href="#subjects-2"><code class="docutils literal notranslate"><span class="pre">subjects/2</span></code></a></li>
 <li><a class="reference internal" href="#sublist-2"><code class="docutils literal notranslate"><span class="pre">sublist/2</span></code></a></li>
@@ -3409,6 +3445,8 @@
 <li><a class="reference internal" href="#target-1"><code class="docutils literal notranslate"><span class="pre">target/1</span></code></a></li>
 <li><a class="reference internal" href="#target-2"><code class="docutils literal notranslate"><span class="pre">target/2</span></code></a></li>
 <li><a class="reference internal" href="#task-policy-4"><code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code></a></li>
+<li><a class="reference internal" href="#tbs-certificate-2"><code class="docutils literal notranslate"><span class="pre">tbs_certificate/2</span></code></a></li>
+<li><a class="reference internal" href="#tbs-crl-2"><code class="docutils literal notranslate"><span class="pre">tbs_crl/2</span></code></a></li>
 <li><a class="reference internal" href="#tcb-minus-tdb-approx-3"><code class="docutils literal notranslate"><span class="pre">tcb_minus_tdb_approx/3</span></code></a></li>
 <li><a class="reference internal" href="#tcg-minus-tt-approx-3"><code class="docutils literal notranslate"><span class="pre">tcg_minus_tt_approx/3</span></code></a></li>
 <li><a class="reference internal" href="#tdb-minus-tt-approx-3"><code class="docutils literal notranslate"><span class="pre">tdb_minus_tt_approx/3</span></code></a></li>
@@ -3589,6 +3627,7 @@
 <li><a class="reference internal" href="#valid-3"><code class="docutils literal notranslate"><span class="pre">valid/3</span></code></a></li>
 <li><a class="reference internal" href="#valid-anomaly-detector-1"><code class="docutils literal notranslate"><span class="pre">valid_anomaly_detector/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-association-rule-miner-1"><code class="docutils literal notranslate"><span class="pre">valid_association_rule_miner/1</span></code></a></li>
+<li><a class="reference internal" href="#valid-at-2"><code class="docutils literal notranslate"><span class="pre">valid_at/2</span></code></a></li>
 <li><a class="reference internal" href="#valid-chain-1"><code class="docutils literal notranslate"><span class="pre">valid_chain/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-channel-reassembly-state-1"><code class="docutils literal notranslate"><span class="pre">valid_channel_reassembly_state/1</span></code></a></li>
 <li><a class="reference internal" href="#valid-classifier-1"><code class="docutils literal notranslate"><span class="pre">valid_classifier/1</span></code></a></li>
@@ -3676,6 +3715,7 @@
 <li><a class="reference internal" href="#validate-verified-claims-3"><code class="docutils literal notranslate"><span class="pre">validate_verified_claims/3</span></code></a></li>
 <li><a class="reference internal" href="#validation-descriptors-2"><code class="docutils literal notranslate"><span class="pre">validation_descriptors/2</span></code></a></li>
 <li><a class="reference internal" href="#validation-operations-2"><code class="docutils literal notranslate"><span class="pre">validation_operations/2</span></code></a></li>
+<li><a class="reference internal" href="#validity-3"><code class="docutils literal notranslate"><span class="pre">validity/3</span></code></a></li>
 <li><a class="reference internal" href="#valids-2"><code class="docutils literal notranslate"><span class="pre">valids/2</span></code></a></li>
 <li><a class="reference internal" href="#valuation-new-4"><code class="docutils literal notranslate"><span class="pre">valuation_new/4</span></code></a></li>
 <li><a class="reference internal" href="#valuation-new-5"><code class="docutils literal notranslate"><span class="pre">valuation_new/5</span></code></a></li>
@@ -3766,6 +3806,9 @@
 <li><a class="reference internal" href="#working-tree-clean-1"><code class="docutils literal notranslate"><span class="pre">working_tree_clean/1</span></code></a></li>
 <li><a class="reference internal" href="#working-tree-status-2"><code class="docutils literal notranslate"><span class="pre">working_tree_status/2</span></code></a></li>
 <li><a class="reference internal" href="#world-2"><code class="docutils literal notranslate"><span class="pre">world/2</span></code></a></li>
+<li><a class="reference internal" href="#write-certificate-2"><code class="docutils literal notranslate"><span class="pre">write_certificate/2</span></code></a></li>
+<li><a class="reference internal" href="#write-certificates-2"><code class="docutils literal notranslate"><span class="pre">write_certificates/2</span></code></a></li>
+<li><a class="reference internal" href="#write-crl-2"><code class="docutils literal notranslate"><span class="pre">write_crl/2</span></code></a></li>
 <li><a class="reference internal" href="#write-file-3"><code class="docutils literal notranslate"><span class="pre">write_file/3</span></code></a></li>
 <li><a class="reference internal" href="#write-frame-2"><code class="docutils literal notranslate"><span class="pre">write_frame/2</span></code></a></li>
 <li><a class="reference internal" href="#write-framed-message-2"><code class="docutils literal notranslate"><span class="pre">write_framed_message/2</span></code></a></li>
@@ -4860,6 +4903,12 @@
 <li><p><a class="reference internal" href="http_digest_0.html#http-digest-0-authentication-info-2"><span class="std std-ref">http_digest</span></a></p></li>
 </ul>
 </section>
+<section id="authority-key-identifier-2">
+<h2><code class="docutils literal notranslate"><span class="pre">authority_key_identifier/2</span></code><a class="headerlink" href="#authority-key-identifier-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-authority-key-identifier-2"><span class="std std-ref">x509_extensions</span></a></p></li>
+</ul>
+</section>
 <section id="authorization-2">
 <h2><code class="docutils literal notranslate"><span class="pre">authorization/2</span></code><a class="headerlink" href="#authorization-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -5001,6 +5050,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">basic_cancel/3</span></code><a class="headerlink" href="#basic-cancel-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="amqp_0.html#amqp-0-basic-cancel-3"><span class="std std-ref">amqp</span></a></p></li>
+</ul>
+</section>
+<section id="basic-constraints-3">
+<h2><code class="docutils literal notranslate"><span class="pre">basic_constraints/3</span></code><a class="headerlink" href="#basic-constraints-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-basic-constraints-3"><span class="std std-ref">x509_extensions</span></a></p></li>
 </ul>
 </section>
 <section id="basic-consume-3">
@@ -7520,6 +7575,54 @@
 <li><p><a class="reference internal" href="application_protocol_0.html#application-protocol-0-creators-1"><span class="std std-ref">application_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="crl-entries-2">
+<h2><code class="docutils literal notranslate"><span class="pre">crl_entries/2</span></code><a class="headerlink" href="#crl-entries-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-entries-2"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
+<section id="crl-entry-4">
+<h2><code class="docutils literal notranslate"><span class="pre">crl_entry/4</span></code><a class="headerlink" href="#crl-entry-4" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-entry-4"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
+<section id="crl-extension-3">
+<h2><code class="docutils literal notranslate"><span class="pre">crl_extension/3</span></code><a class="headerlink" href="#crl-extension-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-extension-3"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
+<section id="crl-issuer-2">
+<h2><code class="docutils literal notranslate"><span class="pre">crl_issuer/2</span></code><a class="headerlink" href="#crl-issuer-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-issuer-2"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
+<section id="crl-signature-3">
+<h2><code class="docutils literal notranslate"><span class="pre">crl_signature/3</span></code><a class="headerlink" href="#crl-signature-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-signature-3"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
+<section id="crl-updates-3">
+<h2><code class="docutils literal notranslate"><span class="pre">crl_updates/3</span></code><a class="headerlink" href="#crl-updates-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-updates-3"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
+<section id="crl-valid-at-2">
+<h2><code class="docutils literal notranslate"><span class="pre">crl_valid_at/2</span></code><a class="headerlink" href="#crl-valid-at-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-valid-at-2"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
+<section id="crl-version-2">
+<h2><code class="docutils literal notranslate"><span class="pre">crl_version/2</span></code><a class="headerlink" href="#crl-version-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-crl-version-2"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
 <section id="cross-track-distance-4">
 <h2><code class="docutils literal notranslate"><span class="pre">cross_track_distance/4</span></code><a class="headerlink" href="#cross-track-distance-4" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -7970,6 +8073,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">decode_exception/3</span></code><a class="headerlink" href="#decode-exception-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="java_utils_protocol_0.html#java-utils-protocol-0-decode-exception-3"><span class="std std-ref">java_utils_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="decode-extension-2">
+<h2><code class="docutils literal notranslate"><span class="pre">decode_extension/2</span></code><a class="headerlink" href="#decode-extension-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-decode-extension-2"><span class="std std-ref">x509_extensions</span></a></p></li>
 </ul>
 </section>
 <section id="decode-frame-2">
@@ -9729,6 +9838,12 @@
 <li><p><a class="reference internal" href="http_core_1.html#http-core-1-encode-body-4"><span class="std std-ref">http_core(Representation)</span></a></p></li>
 </ul>
 </section>
+<section id="encode-extension-3">
+<h2><code class="docutils literal notranslate"><span class="pre">encode_extension/3</span></code><a class="headerlink" href="#encode-extension-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-encode-extension-3"><span class="std std-ref">x509_extensions</span></a></p></li>
+</ul>
+</section>
 <section id="encode-frame-2">
 <h2><code class="docutils literal notranslate"><span class="pre">encode_frame/2</span></code><a class="headerlink" href="#encode-frame-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -10498,10 +10613,22 @@
 <li><p><a class="reference internal" href="tfidf_recommender_0.html#tfidf-recommender-0-extend-catalog-3"><span class="std std-ref">tfidf_recommender</span></a></p></li>
 </ul>
 </section>
+<section id="extended-key-usage-2">
+<h2><code class="docutils literal notranslate"><span class="pre">extended_key_usage/2</span></code><a class="headerlink" href="#extended-key-usage-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-extended-key-usage-2"><span class="std std-ref">x509_extensions</span></a></p></li>
+</ul>
+</section>
 <section id="extension-1">
 <h2><code class="docutils literal notranslate"><span class="pre">extension/1</span></code><a class="headerlink" href="#extension-1" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="proto_hierarchyp_0.html#proto-hierarchyp-0-extension-1"><span class="std std-ref">proto_hierarchyp</span></a></p></li>
+</ul>
+</section>
+<section id="extension-3">
+<h2><code class="docutils literal notranslate"><span class="pre">extension/3</span></code><a class="headerlink" href="#extension-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-extension-3"><span class="std std-ref">x509</span></a></p></li>
 </ul>
 </section>
 <section id="extension-type-2">
@@ -11788,6 +11915,7 @@
 <li><p><a class="reference internal" href="ulid_protocol_0.html#ulid-protocol-0-generate-2"><span class="std std-ref">ulid_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="url_1.html#url-1-generate-2"><span class="std std-ref">url(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="wkt_wkb_protocol_0.html#wkt-wkb-protocol-0-generate-2"><span class="std std-ref">wkt_wkb_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="x509_0.html#x509-0-generate-2"><span class="std std-ref">x509</span></a></p></li>
 <li><p><a class="reference internal" href="yaml_protocol_0.html#yaml-protocol-0-generate-2"><span class="std std-ref">yaml_protocol</span></a></p></li>
 </ul>
 </section>
@@ -11874,6 +12002,12 @@
 <li><p><a class="reference internal" href="http_cookies_1.html#http-cookies-1-generate-cookie-2"><span class="std std-ref">http_cookies(Representation)</span></a></p></li>
 </ul>
 </section>
+<section id="generate-crl-2">
+<h2><code class="docutils literal notranslate"><span class="pre">generate_crl/2</span></code><a class="headerlink" href="#generate-crl-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-generate-crl-2"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
 <section id="generate-event-2">
 <h2><code class="docutils literal notranslate"><span class="pre">generate_event/2</span></code><a class="headerlink" href="#generate-event-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -11933,6 +12067,13 @@
 <h2><code class="docutils literal notranslate"><span class="pre">generate_request/2</span></code><a class="headerlink" href="#generate-request-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_core_1.html#http-core-1-generate-request-2"><span class="std std-ref">http_core(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-generate-request-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
+</ul>
+</section>
+<section id="generate-request-info-2">
+<h2><code class="docutils literal notranslate"><span class="pre">generate_request_info/2</span></code><a class="headerlink" href="#generate-request-info-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-generate-request-info-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
 </ul>
 </section>
 <section id="generate-request-line-2">
@@ -11963,6 +12104,18 @@
 <h2><code class="docutils literal notranslate"><span class="pre">generate_status_line/2</span></code><a class="headerlink" href="#generate-status-line-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_core_1.html#http-core-1-generate-status-line-2"><span class="std std-ref">http_core(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="generate-tbs-2">
+<h2><code class="docutils literal notranslate"><span class="pre">generate_tbs/2</span></code><a class="headerlink" href="#generate-tbs-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-generate-tbs-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
+<section id="generate-tbs-crl-2">
+<h2><code class="docutils literal notranslate"><span class="pre">generate_tbs_crl/2</span></code><a class="headerlink" href="#generate-tbs-crl-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-generate-tbs-crl-2"><span class="std std-ref">x509_crl</span></a></p></li>
 </ul>
 </section>
 <section id="genint-2">
@@ -13876,6 +14029,12 @@
 <li><p><a class="reference internal" href="rdf_canonicalization_1.html#rdf-canonicalization-1-issued-identifiers-3"><span class="std std-ref">rdf_canonicalization(Representation)</span></a></p></li>
 </ul>
 </section>
+<section id="issuer-2">
+<h2><code class="docutils literal notranslate"><span class="pre">issuer/2</span></code><a class="headerlink" href="#issuer-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-issuer-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
 <section id="item-1">
 <h2><code class="docutils literal notranslate"><span class="pre">item/1</span></code><a class="headerlink" href="#item-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -14151,6 +14310,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">key_type/2</span></code><a class="headerlink" href="#key-type-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="jwt_jwa_1.html#jwt-jwa-1-key-type-2"><span class="std std-ref">jwt_jwa(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="key-usage-2">
+<h2><code class="docutils literal notranslate"><span class="pre">key_usage/2</span></code><a class="headerlink" href="#key-usage-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-key-usage-2"><span class="std std-ref">x509_extensions</span></a></p></li>
 </ul>
 </section>
 <section id="keys-2">
@@ -18535,6 +18700,7 @@
 <li><p><a class="reference internal" href="tptp_protocol_0.html#tptp-protocol-0-parse-2"><span class="std std-ref">tptp_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="url_1.html#url-1-parse-2"><span class="std std-ref">url(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="wkt_wkb_protocol_0.html#wkt-wkb-protocol-0-parse-2"><span class="std std-ref">wkt_wkb_protocol</span></a></p></li>
+<li><p><a class="reference internal" href="x509_0.html#x509-0-parse-2"><span class="std std-ref">x509</span></a></p></li>
 <li><p><a class="reference internal" href="xml_0.html#xml-0-parse-2"><span class="std std-ref">xml</span></a></p></li>
 <li><p><a class="reference internal" href="yaml_protocol_0.html#yaml-protocol-0-parse-2"><span class="std std-ref">yaml_protocol</span></a></p></li>
 </ul>
@@ -18616,6 +18782,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">parse_cookie/2</span></code><a class="headerlink" href="#parse-cookie-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_cookies_1.html#http-cookies-1-parse-cookie-2"><span class="std std-ref">http_cookies(Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="parse-crl-2">
+<h2><code class="docutils literal notranslate"><span class="pre">parse_crl/2</span></code><a class="headerlink" href="#parse-crl-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-parse-crl-2"><span class="std std-ref">x509_crl</span></a></p></li>
 </ul>
 </section>
 <section id="parse-domain-2">
@@ -18707,6 +18879,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">parse_request/2</span></code><a class="headerlink" href="#parse-request-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_core_1.html#http-core-1-parse-request-2"><span class="std std-ref">http_core(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-parse-request-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
 </ul>
 </section>
 <section id="parse-request-line-2">
@@ -20840,6 +21013,24 @@
 <li><p><a class="reference internal" href="http_client_core_1.html#http-client-core-1-read-body-line-6"><span class="std std-ref">http_client_core(Representation)</span></a></p></li>
 </ul>
 </section>
+<section id="read-certificate-2">
+<h2><code class="docutils literal notranslate"><span class="pre">read_certificate/2</span></code><a class="headerlink" href="#read-certificate-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-read-certificate-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
+<section id="read-certificates-2">
+<h2><code class="docutils literal notranslate"><span class="pre">read_certificates/2</span></code><a class="headerlink" href="#read-certificates-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-read-certificates-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
+<section id="read-crl-2">
+<h2><code class="docutils literal notranslate"><span class="pre">read_crl/2</span></code><a class="headerlink" href="#read-crl-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-read-crl-2"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
 <section id="read-file-2">
 <h2><code class="docutils literal notranslate"><span class="pre">read_file/2</span></code><a class="headerlink" href="#read-file-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -20952,6 +21143,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">read_request/2</span></code><a class="headerlink" href="#read-request-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_server_core_1.html#http-server-core-1-read-request-2"><span class="std std-ref">http_server_core(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-read-request-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
 </ul>
 </section>
 <section id="read-response-2">
@@ -21718,6 +21910,12 @@
 <li><p><a class="reference internal" href="http_core_1.html#http-core-1-request-7"><span class="std std-ref">http_core(Representation)</span></a></p></li>
 </ul>
 </section>
+<section id="request-attributes-2">
+<h2><code class="docutils literal notranslate"><span class="pre">request_attributes/2</span></code><a class="headerlink" href="#request-attributes-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-attributes-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
+</ul>
+</section>
 <section id="request-body-2">
 <h2><code class="docutils literal notranslate"><span class="pre">request_body/2</span></code><a class="headerlink" href="#request-body-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -21742,10 +21940,22 @@
 <li><p><a class="reference internal" href="http_cookie_jar_0.html#http-cookie-jar-0-request-cookies-4"><span class="std std-ref">http_cookie_jar</span></a></p></li>
 </ul>
 </section>
+<section id="request-extensions-2">
+<h2><code class="docutils literal notranslate"><span class="pre">request_extensions/2</span></code><a class="headerlink" href="#request-extensions-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-extensions-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
+</ul>
+</section>
 <section id="request-header-3">
 <h2><code class="docutils literal notranslate"><span class="pre">request_header/3</span></code><a class="headerlink" href="#request-header-3" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="rest_0.html#rest-0-request-header-3"><span class="std std-ref">rest</span></a></p></li>
+</ul>
+</section>
+<section id="request-info-2">
+<h2><code class="docutils literal notranslate"><span class="pre">request_info/2</span></code><a class="headerlink" href="#request-info-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-info-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
 </ul>
 </section>
 <section id="request-kind-2">
@@ -21785,6 +21995,24 @@
 <li><p><a class="reference internal" href="http_server_1.html#http-server-1-request-shutdown-1"><span class="std std-ref">http_server(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="http_transport_protocol_0.html#http-transport-protocol-0-request-shutdown-1"><span class="std std-ref">http_transport_protocol</span></a></p></li>
 <li><p><a class="reference internal" href="http_websocket_server_service_2.html#http-websocket-server-service-2-request-shutdown-1"><span class="std std-ref">http_websocket_server_service(HTTPTransport,Representation)</span></a></p></li>
+</ul>
+</section>
+<section id="request-signature-3">
+<h2><code class="docutils literal notranslate"><span class="pre">request_signature/3</span></code><a class="headerlink" href="#request-signature-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-signature-3"><span class="std std-ref">x509_pkcs10</span></a></p></li>
+</ul>
+</section>
+<section id="request-subject-2">
+<h2><code class="docutils literal notranslate"><span class="pre">request_subject/2</span></code><a class="headerlink" href="#request-subject-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-subject-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
+</ul>
+</section>
+<section id="request-subject-public-key-info-2">
+<h2><code class="docutils literal notranslate"><span class="pre">request_subject_public_key_info/2</span></code><a class="headerlink" href="#request-subject-public-key-info-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-request-subject-public-key-info-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
 </ul>
 </section>
 <section id="rescale-3">
@@ -23133,6 +23361,12 @@
 <li><p><a class="reference internal" href="listp_0.html#listp-0-sequential-occurrences-3"><span class="std std-ref">listp</span></a></p></li>
 </ul>
 </section>
+<section id="serial-number-2">
+<h2><code class="docutils literal notranslate"><span class="pre">serial_number/2</span></code><a class="headerlink" href="#serial-number-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-serial-number-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
 <section id="serialize-2">
 <h2><code class="docutils literal notranslate"><span class="pre">serialize/2</span></code><a class="headerlink" href="#serialize-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -23580,6 +23814,12 @@
 <h2><code class="docutils literal notranslate"><span class="pre">signaling_field/2</span></code><a class="headerlink" href="#signaling-field-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="ccsds_aos_frames_4.html#ccsds-aos-frames-4-signaling-field-2"><span class="std std-ref">ccsds_aos_frames(FrameLength,InsertZoneLength,HasOCF,HasFECF)</span></a></p></li>
+</ul>
+</section>
+<section id="signature-3">
+<h2><code class="docutils literal notranslate"><span class="pre">signature/3</span></code><a class="headerlink" href="#signature-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-signature-3"><span class="std std-ref">x509</span></a></p></li>
 </ul>
 </section>
 <section id="signed-integer-to-bytes-4">
@@ -24555,6 +24795,30 @@
 <li><p><a class="reference internal" href="natural_0.html#natural-0-subfactorial-2"><span class="std std-ref">natural</span></a></p></li>
 </ul>
 </section>
+<section id="subject-2">
+<h2><code class="docutils literal notranslate"><span class="pre">subject/2</span></code><a class="headerlink" href="#subject-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-subject-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
+<section id="subject-alternative-names-2">
+<h2><code class="docutils literal notranslate"><span class="pre">subject_alternative_names/2</span></code><a class="headerlink" href="#subject-alternative-names-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-subject-alternative-names-2"><span class="std std-ref">x509_extensions</span></a></p></li>
+</ul>
+</section>
+<section id="subject-key-identifier-2">
+<h2><code class="docutils literal notranslate"><span class="pre">subject_key_identifier/2</span></code><a class="headerlink" href="#subject-key-identifier-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_extensions_0.html#x509-extensions-0-subject-key-identifier-2"><span class="std std-ref">x509_extensions</span></a></p></li>
+</ul>
+</section>
+<section id="subject-public-key-info-2">
+<h2><code class="docutils literal notranslate"><span class="pre">subject_public_key_info/2</span></code><a class="headerlink" href="#subject-public-key-info-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-subject-public-key-info-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
 <section id="subjects-1">
 <h2><code class="docutils literal notranslate"><span class="pre">subjects/1</span></code><a class="headerlink" href="#subjects-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -25063,6 +25327,18 @@
 <h2><code class="docutils literal notranslate"><span class="pre">task_policy/4</span></code><a class="headerlink" href="#task-policy-4" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="mcp_task_protocol_0.html#mcp-task-protocol-0-task-policy-4"><span class="std std-ref">mcp_task_protocol</span></a></p></li>
+</ul>
+</section>
+<section id="tbs-certificate-2">
+<h2><code class="docutils literal notranslate"><span class="pre">tbs_certificate/2</span></code><a class="headerlink" href="#tbs-certificate-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-tbs-certificate-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
+<section id="tbs-crl-2">
+<h2><code class="docutils literal notranslate"><span class="pre">tbs_crl/2</span></code><a class="headerlink" href="#tbs-crl-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-tbs-crl-2"><span class="std std-ref">x509_crl</span></a></p></li>
 </ul>
 </section>
 <section id="tcb-minus-tdb-approx-3">
@@ -26210,6 +26486,12 @@
 <li><p><a class="reference internal" href="association_rule_miner_protocol_0.html#association-rule-miner-protocol-0-valid-association-rule-miner-1"><span class="std std-ref">association_rule_miner_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="valid-at-2">
+<h2><code class="docutils literal notranslate"><span class="pre">valid_at/2</span></code><a class="headerlink" href="#valid-at-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-valid-at-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
 <section id="valid-chain-1">
 <h2><code class="docutils literal notranslate"><span class="pre">valid_chain/1</span></code><a class="headerlink" href="#valid-chain-1" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -26755,6 +27037,12 @@
 <li><p><a class="reference internal" href="open_api_provider_protocol_0.html#open-api-provider-protocol-0-validation-operations-2"><span class="std std-ref">open_api_provider_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="validity-3">
+<h2><code class="docutils literal notranslate"><span class="pre">validity/3</span></code><a class="headerlink" href="#validity-3" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-validity-3"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
 <section id="valids-2">
 <h2><code class="docutils literal notranslate"><span class="pre">valids/2</span></code><a class="headerlink" href="#valids-2" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -27003,6 +27291,7 @@
 <li><p><a class="reference internal" href="ccsds_packets_1.html#ccsds-packets-1-version-2"><span class="std std-ref">ccsds_packets(SecondaryHeaderLength)</span></a></p></li>
 <li><p><a class="reference internal" href="http_core_1.html#http-core-1-version-2"><span class="std std-ref">http_core(Representation)</span></a></p></li>
 <li><p><a class="reference internal" href="memcached_0.html#memcached-0-version-2"><span class="std std-ref">memcached</span></a></p></li>
+<li><p><a class="reference internal" href="x509_0.html#x509-0-version-2"><span class="std std-ref">x509</span></a></p></li>
 </ul>
 </section>
 <section id="version-6">
@@ -27327,6 +27616,24 @@
 <li><p><a class="reference internal" href="mass_function_protocol_0.html#mass-function-protocol-0-world-2"><span class="std std-ref">mass_function_protocol</span></a></p></li>
 </ul>
 </section>
+<section id="write-certificate-2">
+<h2><code class="docutils literal notranslate"><span class="pre">write_certificate/2</span></code><a class="headerlink" href="#write-certificate-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-write-certificate-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
+<section id="write-certificates-2">
+<h2><code class="docutils literal notranslate"><span class="pre">write_certificates/2</span></code><a class="headerlink" href="#write-certificates-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_0.html#x509-0-write-certificates-2"><span class="std std-ref">x509</span></a></p></li>
+</ul>
+</section>
+<section id="write-crl-2">
+<h2><code class="docutils literal notranslate"><span class="pre">write_crl/2</span></code><a class="headerlink" href="#write-crl-2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="x509_crl_0.html#x509-crl-0-write-crl-2"><span class="std std-ref">x509_crl</span></a></p></li>
+</ul>
+</section>
 <section id="write-file-3">
 <h2><code class="docutils literal notranslate"><span class="pre">write_file/3</span></code><a class="headerlink" href="#write-file-3" title="Link to this heading"></a></h2>
 <ul class="simple">
@@ -27382,6 +27689,7 @@
 <h2><code class="docutils literal notranslate"><span class="pre">write_request/2</span></code><a class="headerlink" href="#write-request-2" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="http_client_core_1.html#http-client-core-1-write-request-2"><span class="std std-ref">http_client_core(Representation)</span></a></p></li>
+<li><p><a class="reference internal" href="x509_pkcs10_0.html#x509-pkcs10-0-write-request-2"><span class="std std-ref">x509_pkcs10</span></a></p></li>
 </ul>
 </section>
 <section id="write-response-2">
