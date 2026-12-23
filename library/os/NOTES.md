@@ -51,6 +51,16 @@ To test this library, load its `tester.lgt` file:
 	| ?- logtalk_load(os(tester)).
 
 
+Command lookup
+--------------
+
+On Windows, `os::resolve_command_path/2` searches the current directory
+and then the directories in the `PATH` environment variable. For a command
+such as `where`, it tries the extensions in the `PATHEXT` environment
+variable (when defined) in order. For `'where.exe'`, it searches only for
+that file name, even if `.exe` is absent from `PATHEXT`.
+
+
 Known issues
 ------------
 

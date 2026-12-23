@@ -14,8 +14,8 @@ Portable operating-system access protocol.
 |    ``logtalk_load(os(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:44:0
-| **Date:** 2026-06-10
+| **Version:** 1:44:1
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static``
@@ -427,7 +427,7 @@ Read-only device path: ``/dev/urandom`` on macOS. Fails on other systems. Experi
 ``resolve_command_path/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Resolves a command path given its name.
+Resolves a command path given its name. On Windows, tries the extensions listed in the ``PATHEXT`` environment variable (when defined) only when the command name has no extension.
 
 | **Compilation flags:**
 |    ``static``

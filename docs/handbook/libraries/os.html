@@ -319,6 +319,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#api-documentation">API documentation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#command-lookup">Command lookup</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#known-issues">Known issues</a></li>
 </ul>
 </li>
@@ -510,6 +511,15 @@ link in a web browser.</p>
 <div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">logtalk_load</span>(os(tester)).
 </pre></div>
 </div>
+</section>
+<section id="command-lookup">
+<h2>Command lookup<a class="headerlink" href="#command-lookup" title="Link to this heading"></a></h2>
+<p>On Windows, <code class="docutils literal notranslate"><span class="pre">os::resolve_command_path/2</span></code> searches the current
+directory and then the directories in the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable.
+For a command such as <code class="docutils literal notranslate"><span class="pre">where</span></code>, it tries the extensions in the
+<code class="docutils literal notranslate"><span class="pre">PATHEXT</span></code> environment variable (when defined) in order. For
+<code class="docutils literal notranslate"><span class="pre">'where.exe'</span></code>, it searches only for that file name, even if <code class="docutils literal notranslate"><span class="pre">.exe</span></code>
+is absent from <code class="docutils literal notranslate"><span class="pre">PATHEXT</span></code>.</p>
 </section>
 <section id="known-issues">
 <h2>Known issues<a class="headerlink" href="#known-issues" title="Link to this heading"></a></h2>

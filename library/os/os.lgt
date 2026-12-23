@@ -51,9 +51,9 @@
 	implements(osp)).
 
 	:- info([
-		version is 1:105:3,
+		version is 1:105:4,
 		author is 'Paulo Moura',
-		date is 2026-11-13,
+		date is 2026-12-23,
 		comment is 'Portable operating-system access predicates.',
 		remarks is [
 			'File path expansion' - 'To ensure portability, all file paths are expanded before being handed to the backend Prolog system.',
@@ -2223,8 +2223,13 @@
 	resolve_command_path_windows(Command, Path) :-
 		environment_variable('PATH', Paths),
 		atom::split(Paths, ';', Directories),
-		environment_variable('PATHEXT', PathExtensions),
-		atom::split(PathExtensions, ';', Extensions),
+		(	decompose_file_name(Command, _, _, '') ->
+			(	environment_variable('PATHEXT', PathExtensions) ->
+				atom::split(PathExtensions, ';', Extensions)
+			;	Extensions = ['']
+			)
+		;	Extensions = ['']
+		),
 		resolve_command_path_windows(['.'| Directories], Extensions, Command, Path).
 
 	resolve_command_path_windows([Directory| _Directories], Extensions, Command, Path) :-

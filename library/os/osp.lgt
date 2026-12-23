@@ -22,9 +22,9 @@
 :- protocol(osp).
 
 	:- info([
-		version is 1:44:0,
+		version is 1:44:1,
 		author is 'Paulo Moura',
-		date is 2026-06-10,
+		date is 2026-12-23,
 		comment is 'Portable operating-system access protocol.',
 		remarks is [
 			'Error handling' - 'Predicates that require a file or directory to exist throw an error when that is not the case. But the exact exception term is currently backend Prolog compiler dependent.',
@@ -177,7 +177,7 @@
 	:- public(resolve_command_path/2).
 	:- mode(resolve_command_path(+atom, -atom), zero_or_one).
 	:- info(resolve_command_path/2, [
-		comment is 'Resolves a command path given its name.',
+		comment is 'Resolves a command path given its name. On Windows, tries the extensions listed in the ``PATHEXT`` environment variable (when defined) only when the command name has no extension.',
 		argnames is ['Command', 'Path']
 	]).
 

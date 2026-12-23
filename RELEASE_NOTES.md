@@ -686,6 +686,10 @@ or dotted buckets on AWS HTTPS endpoints. Listing and copy operations require
 buffered responses. Downloads reject conflicting destinations, and copies reject
 a caller-supplied `x-amz-copy-source` header.
 
+* FIXED: On Windows, the `os` library predicate `resolve_command_path/2` now
+tries the extensions in the `PATHEXT` environment variable only for commands
+without an extension.
+
 Tools
 -----
 
