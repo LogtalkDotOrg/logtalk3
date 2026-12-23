@@ -139,12 +139,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <polygon fill="white" stroke="none" points="-4,4 -4,-1310 1129,-1310 1129,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category x509_extensions</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;22, 19:17</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;23, 14:54</text>
 <g id="clust1" class="cluster">
 <title>cluster_x509_extensions_category</title>
 <g id="a_clust1"><a xlink:title="x509_extensions">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1105,-46 1105,-46 1111,-46 1117,-52 1117,-58 1117,-58 1117,-1286 1117,-1286 1117,-1292 1111,-1298 1105,-1298 1105,-1298 20,-1298 20,-1298 14,-1298 8,-1292 8,-1286 8,-1286 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-1282.46" font-family="monospace" font-size="10.00" fill="dimgray">x509_extensions</text>
 </a>
 </g>
@@ -157,7 +157,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <g id="a_node1"><a xlink:title="Returns the CA flag and the non&#45;negative path length constraint, or ``none`` for an absent constraint. Fails if the extension is absent.">
 <polygon fill="springgreen" stroke="black" points="170.11,-1262 17.89,-1262 17.89,-1226 170.11,-1226 170.11,-1262"/>
 <text xml:space="preserve" text-anchor="start" x="25.89" y="-1246.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="31.29" y="-1245.71" font-family="monospace" font-size="11.00">basic_constraints/3</text>
 </a>
 </g>
@@ -173,7 +173,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>read_extension/3</title>
 <polygon fill="cornsilk" stroke="black" points="492.21,-1145 359.79,-1145 359.79,-1109 492.21,-1109 492.21,-1145"/>
 <text xml:space="preserve" text-anchor="start" x="367.79" y="-1129.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176">
+<g id="a_node9_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176">
 <text xml:space="preserve" text-anchor="start" x="373.19" y="-1128.71" font-family="monospace" font-size="11.00">read_extension/3</text>
 </a>
 </g>
@@ -185,12 +185,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- basic_constraints/3&#45;&gt;read_extension/3 -->
 <g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_basic_95_constraints_44_3_41__93_&#45;_91__47__40_read_95_extension_44_3_41__93_">
 <title>basic_constraints/3&#45;&gt;read_extension/3</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L149" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L149" xlink:title="calls">
 <path fill="none" stroke="black" d="M144.42,-1225.53C203.58,-1205.04 301.62,-1171.08 365.01,-1149.13"/>
 <polygon fill="black" stroke="black" points="365.91,-1152.52 374.22,-1145.94 363.62,-1145.9 365.91,-1152.52"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L149" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L149">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L149" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L149">
 <text xml:space="preserve" text-anchor="start" x="269.95" y="-1183.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -201,7 +201,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <g id="a_node2"><a xlink:title="Returns the asserted key usage flags in bit order. Fails if the extension is absent.">
 <polygon fill="springgreen" stroke="black" points="287.71,-1262 188.29,-1262 188.29,-1226 287.71,-1226 287.71,-1262"/>
 <text xml:space="preserve" text-anchor="start" x="196.29" y="-1246.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L46">
+<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L46" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L46">
 <text xml:space="preserve" text-anchor="start" x="201.69" y="-1245.71" font-family="monospace" font-size="11.00">key_usage/2</text>
 </a>
 </g>
@@ -215,12 +215,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- key_usage/2&#45;&gt;read_extension/3 -->
 <g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_key_95_usage_44_2_41__93_&#45;_91__47__40_read_95_extension_44_3_41__93_">
 <title>key_usage/2&#45;&gt;read_extension/3</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L153" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L153" xlink:title="calls">
 <path fill="none" stroke="black" d="M266.55,-1225.53C298.95,-1205.72 351.92,-1173.31 387.84,-1151.34"/>
 <polygon fill="black" stroke="black" points="389.49,-1154.44 396.2,-1146.23 385.84,-1148.46 389.49,-1154.44"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L153">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L153" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L153">
 <text xml:space="preserve" text-anchor="start" x="337.64" y="-1183.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -231,7 +231,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <g id="a_node3"><a xlink:title="Returns the key purposes in order as atoms for standard purposes and ``oid(Arcs)`` terms for other purposes. Fails if the extension is absent.">
 <polygon fill="springgreen" stroke="black" points="464.41,-1262 305.59,-1262 305.59,-1226 464.41,-1226 464.41,-1262"/>
 <text xml:space="preserve" text-anchor="start" x="313.59" y="-1246.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L60">
+<g id="a_node3_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L60" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L60">
 <text xml:space="preserve" text-anchor="start" x="318.99" y="-1245.71" font-family="monospace" font-size="11.00">extended_key_usage/2</text>
 </a>
 </g>
@@ -245,12 +245,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- extended_key_usage/2&#45;&gt;read_extension/3 -->
 <g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extended_95_key_95_usage_44_2_41__93_&#45;_91__47__40_read_95_extension_44_3_41__93_">
 <title>extended_key_usage/2&#45;&gt;read_extension/3</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L157" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L157" xlink:title="calls">
 <path fill="none" stroke="black" d="M391.23,-1225.53C397.83,-1207.02 408.35,-1177.52 416.09,-1155.8"/>
 <polygon fill="black" stroke="black" points="419.28,-1157.27 419.34,-1146.68 412.69,-1154.92 419.28,-1157.27"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L157">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L157" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L157">
 <text xml:space="preserve" text-anchor="start" x="406.73" y="-1183.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -261,7 +261,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <g id="a_node4"><a xlink:title="Returns the subject GeneralName terms in order. Text values use lists of character codes. Fails if the extension is absent.">
 <polygon fill="springgreen" stroke="black" points="687.52,-1262 482.48,-1262 482.48,-1226 687.52,-1226 687.52,-1262"/>
 <text xml:space="preserve" text-anchor="start" x="490.48" y="-1246.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L74">
+<g id="a_node4_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L74" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L74">
 <text xml:space="preserve" text-anchor="start" x="495.89" y="-1245.71" font-family="monospace" font-size="11.00">subject_alternative_names/2</text>
 </a>
 </g>
@@ -275,12 +275,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- subject_alternative_names/2&#45;&gt;read_extension/3 -->
 <g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_subject_95_alternative_95_names_44_2_41__93_&#45;_91__47__40_read_95_extension_44_3_41__93_">
 <title>subject_alternative_names/2&#45;&gt;read_extension/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L161" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L161" xlink:title="calls">
 <path fill="none" stroke="black" d="M560.85,-1225.53C533.69,-1205.89 489.41,-1173.87 459.06,-1151.91"/>
 <polygon fill="black" stroke="black" points="461.5,-1149.35 451.34,-1146.33 457.39,-1155.03 461.5,-1149.35"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L161">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L161" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L161">
 <text xml:space="preserve" text-anchor="start" x="510.27" y="-1183.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -291,7 +291,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <g id="a_node5"><a xlink:title="Returns the subject key identifier bytes. Fails if the extension is absent.">
 <polygon fill="springgreen" stroke="black" points="890.61,-1262 705.39,-1262 705.39,-1226 890.61,-1226 890.61,-1262"/>
 <text xml:space="preserve" text-anchor="start" x="713.39" y="-1246.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L88">
+<g id="a_node5_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L88" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L88">
 <text xml:space="preserve" text-anchor="start" x="718.79" y="-1245.71" font-family="monospace" font-size="11.00">subject_key_identifier/2</text>
 </a>
 </g>
@@ -305,12 +305,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- subject_key_identifier/2&#45;&gt;read_extension/3 -->
 <g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_subject_95_key_95_identifier_44_2_41__93_&#45;_91__47__40_read_95_extension_44_3_41__93_">
 <title>subject_key_identifier/2&#45;&gt;read_extension/3</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L165" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L165" xlink:title="calls">
 <path fill="none" stroke="black" d="M741.5,-1225.53C674.8,-1204.91 564,-1170.66 493.02,-1148.72"/>
 <polygon fill="black" stroke="black" points="494.45,-1145.5 483.87,-1145.89 492.39,-1152.19 494.45,-1145.5"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L165">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L165" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L165">
 <text xml:space="preserve" text-anchor="start" x="623.15" y="-1183.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -321,7 +321,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <g id="a_node6"><a xlink:title="Returns ``authority_key_identifier(KeyID, IssuerNames, Serial)``. Each absent field is represented by ``none``. Fails if the extension is absent.">
 <polygon fill="springgreen" stroke="black" points="1107.21,-1262 908.79,-1262 908.79,-1226 1107.21,-1226 1107.21,-1262"/>
 <text xml:space="preserve" text-anchor="start" x="916.79" y="-1246.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L102">
+<g id="a_node6_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L102" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L102">
 <text xml:space="preserve" text-anchor="start" x="922.19" y="-1245.71" font-family="monospace" font-size="11.00">authority_key_identifier/2</text>
 </a>
 </g>
@@ -335,12 +335,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- authority_key_identifier/2&#45;&gt;read_extension/3 -->
 <g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_authority_95_key_95_identifier_44_2_41__93_&#45;_91__47__40_read_95_extension_44_3_41__93_">
 <title>authority_key_identifier/2&#45;&gt;read_extension/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L169" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L169" xlink:title="calls">
 <path fill="none" stroke="black" d="M919.61,-1225.53C806.28,-1203.14 611.56,-1164.67 503.67,-1143.35"/>
 <polygon fill="black" stroke="black" points="504.52,-1139.95 494.03,-1141.44 503.16,-1146.81 504.52,-1139.95"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L169">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L169" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L169">
 <text xml:space="preserve" text-anchor="start" x="734.45" y="-1183.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -351,7 +351,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <g id="a_node7"><a xlink:title="Encodes a typed value as an ``extension(Arcs, Critical, Bytes)`` term for a certificate, CRL, or CRL entry. The caller selects the critical flag.">
 <polygon fill="springgreen" stroke="black" points="833.81,-1028 688.19,-1028 688.19,-992 833.81,-992 833.81,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="696.19" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L116">
+<g id="a_node7_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L116" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L116">
 <text xml:space="preserve" text-anchor="start" x="701.59" y="-1011.71" font-family="monospace" font-size="11.00">encode_extension/3</text>
 </a>
 </g>
@@ -367,7 +367,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>encode_der/2</title>
 <polygon fill="cornsilk" stroke="black" points="909.01,-209 802.99,-209 802.99,-173 909.01,-173 909.01,-209"/>
 <text xml:space="preserve" text-anchor="start" x="810.99" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L212">
+<g id="a_node11_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L212">
 <text xml:space="preserve" text-anchor="start" x="816.39" y="-192.71" font-family="monospace" font-size="11.00">encode_der/2</text>
 </a>
 </g>
@@ -379,12 +379,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- encode_extension/3&#45;&gt;encode_der/2 -->
 <g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_encode_95_extension_44_3_41__93_&#45;_91__47__40_encode_95_der_44_2_41__93_">
 <title>encode_extension/3&#45;&gt;encode_der/2</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185" xlink:title="calls">
 <path fill="none" stroke="black" d="M814.9,-991.52C856.86,-974.15 908,-942.93 908,-894 908,-894 908,-894 908,-307 908,-274.51 890.55,-241.07 875.87,-218.69"/>
 <polygon fill="black" stroke="black" points="878.78,-216.75 870.25,-210.47 873.01,-220.7 878.78,-216.75"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="908" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -394,7 +394,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>extension_oid/2</title>
 <polygon fill="cornsilk" stroke="black" points="483.91,-911 358.09,-911 358.09,-875 483.91,-875 483.91,-911"/>
 <text xml:space="preserve" text-anchor="start" x="366.09" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L218">
+<g id="a_node13_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="371.49" y="-894.71" font-family="monospace" font-size="11.00">extension_oid/2</text>
 </a>
 </g>
@@ -406,12 +406,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- encode_extension/3&#45;&gt;extension_oid/2 -->
 <g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_encode_95_extension_44_3_41__93_&#45;_91__47__40_extension_95_oid_44_2_41__93_">
 <title>encode_extension/3&#45;&gt;extension_oid/2</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185" xlink:title="calls">
 <path fill="none" stroke="black" d="M712.85,-991.51C677.77,-978.87 629.06,-961.54 586,-947 553.76,-936.11 517.8,-924.5 487.7,-914.93"/>
 <polygon fill="black" stroke="black" points="488.92,-911.64 478.33,-911.96 486.8,-918.32 488.92,-911.64"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="609.9" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -421,7 +421,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>extension_term/2</title>
 <polygon fill="cornsilk" stroke="black" points="634.21,-911 501.79,-911 501.79,-875 634.21,-875 634.21,-911"/>
 <text xml:space="preserve" text-anchor="start" x="509.79" y="-895.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L229" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L229">
+<g id="a_node14_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L229" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L229">
 <text xml:space="preserve" text-anchor="start" x="515.19" y="-894.71" font-family="monospace" font-size="11.00">extension_term/2</text>
 </a>
 </g>
@@ -433,12 +433,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- encode_extension/3&#45;&gt;extension_term/2 -->
 <g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_encode_95_extension_44_3_41__93_&#45;_91__47__40_extension_95_term_44_2_41__93_">
 <title>encode_extension/3&#45;&gt;extension_term/2</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185" xlink:title="calls">
 <path fill="none" stroke="black" d="M748.95,-991.7C738.64,-977.99 722.68,-959.17 705,-947 685.95,-933.89 663.2,-923.42 641.77,-915.36"/>
 <polygon fill="black" stroke="black" points="643.07,-912.11 632.47,-912 640.69,-918.69 643.07,-912.11"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="715.75" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -460,12 +460,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- encode_extension/3&#45;&gt;type::check/3 -->
 <g id="edge40" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_encode_95_extension_44_3_41__93_&#45;_91__58__58__40_type_44__47__40_check_44_3_41__41__93_">
 <title>encode_extension/3&#45;&gt;type::check/3</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185" xlink:title="calls">
 <path fill="none" stroke="black" d="M828.94,-991.52C856.13,-982.97 887.08,-971.19 913,-956 930,-946.03 946.62,-931.58 959.4,-919.13"/>
 <polygon fill="black" stroke="black" points="961.55,-921.93 966.13,-912.38 956.59,-916.98 961.55,-921.93"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L185">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L185">
 <text xml:space="preserve" text-anchor="start" x="925.78" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -476,7 +476,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <g id="a_node8"><a xlink:title="Decodes an ``extension(Arcs, Critical, Bytes)`` term into a typed extension value. The critical flag is independent of the value.">
 <polygon fill="springgreen" stroke="black" points="938.81,-1145 793.19,-1145 793.19,-1109 938.81,-1109 938.81,-1145"/>
 <text xml:space="preserve" text-anchor="start" x="801.19" y="-1129.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L132" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L132">
+<g id="a_node8_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L132" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L132">
 <text xml:space="preserve" text-anchor="start" x="806.59" y="-1128.71" font-family="monospace" font-size="11.00">decode_extension/2</text>
 </a>
 </g>
@@ -492,7 +492,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>decode/3</title>
 <polygon fill="cornsilk" stroke="black" points="579.81,-1028 500.19,-1028 500.19,-992 579.81,-992 579.81,-1028"/>
 <text xml:space="preserve" text-anchor="start" x="508.19" y="-1012.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201">
+<g id="a_node10_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201">
 <text xml:space="preserve" text-anchor="start" x="513.6" y="-1011.71" font-family="monospace" font-size="11.00">decode/3</text>
 </a>
 </g>
@@ -504,12 +504,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- decode_extension/2&#45;&gt;decode/3 -->
 <g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_decode_95_extension_44_2_41__93_&#45;_91__47__40_decode_44_3_41__93_">
 <title>decode_extension/2&#45;&gt;decode/3</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L196" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M816.49,-1108.53C755.49,-1087.02 652.41,-1050.65 590.82,-1028.93"/>
 <polygon fill="black" stroke="black" points="592.21,-1025.71 581.62,-1025.68 589.88,-1032.31 592.21,-1025.71"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L196">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="712.77" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -517,12 +517,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- decode_extension/2&#45;&gt;type::check/3 -->
 <g id="edge41" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_decode_95_extension_44_2_41__93_&#45;_91__58__58__40_type_44__47__40_check_44_3_41__41__93_">
 <title>decode_extension/2&#45;&gt;type::check/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L196" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L196" xlink:title="calls">
 <path fill="none" stroke="black" d="M875.85,-1108.9C893.17,-1078.56 929.81,-1013.13 957,-956 962.25,-944.97 967.55,-932.6 971.99,-921.82"/>
 <polygon fill="black" stroke="black" points="975.17,-923.28 975.69,-912.7 968.69,-920.65 975.17,-923.28"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L196">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L196" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L196">
 <text xml:space="preserve" text-anchor="start" x="938.82" y="-1007.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -530,12 +530,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- read_extension/3&#45;&gt;decode/3 -->
 <g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_extension_44_3_41__93_&#45;_91__47__40_decode_44_3_41__93_">
 <title>read_extension/3&#45;&gt;decode/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176" xlink:title="calls">
 <path fill="none" stroke="black" d="M443.31,-1108.53C462.42,-1089.26 493.35,-1058.06 515.07,-1036.15"/>
 <polygon fill="black" stroke="black" points="517.28,-1038.89 521.83,-1029.33 512.31,-1033.97 517.28,-1038.89"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176">
 <text xml:space="preserve" text-anchor="start" x="486.42" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -543,12 +543,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- read_extension/3&#45;&gt;extension_oid/2 -->
 <g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_extension_44_3_41__93_&#45;_91__47__40_extension_95_oid_44_2_41__93_">
 <title>read_extension/3&#45;&gt;extension_oid/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176" xlink:title="calls">
 <path fill="none" stroke="black" d="M401.41,-1108.65C379.03,-1091.21 347.48,-1062.07 334,-1028 317.55,-986.45 356.26,-944.13 387.21,-918.46"/>
 <polygon fill="black" stroke="black" points="389.29,-921.29 394.91,-912.31 384.92,-915.82 389.29,-921.29"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176">
 <text xml:space="preserve" text-anchor="start" x="334" y="-1007.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -567,12 +567,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- read_extension/3&#45;&gt;::extension/3 -->
 <g id="edge39" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_extension_44_3_41__93_&#45;_91__58__58__40__47__40_extension_44_3_41__41__93_">
 <title>read_extension/3&#45;&gt;::extension/3</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176" xlink:title="calls">
 <path fill="none" stroke="black" d="M426,-1108.53C426,-1090.28 426,-1061.33 426,-1039.7"/>
 <polygon fill="black" stroke="black" points="429.5,-1039.77 426,-1029.77 422.5,-1039.77 429.5,-1039.77"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L176">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L176">
 <text xml:space="preserve" text-anchor="start" x="426" y="-1066.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -582,7 +582,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>decode_der/2</title>
 <polygon fill="cornsilk" stroke="black" points="260.01,-209 153.99,-209 153.99,-173 260.01,-173 260.01,-209"/>
 <text xml:space="preserve" text-anchor="start" x="161.99" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L215">
+<g id="a_node12_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L215">
 <text xml:space="preserve" text-anchor="start" x="167.39" y="-192.71" font-family="monospace" font-size="11.00">decode_der/2</text>
 </a>
 </g>
@@ -594,12 +594,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- decode/3&#45;&gt;decode_der/2 -->
 <g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_decode_44_3_41__93_&#45;_91__47__40_decode_95_der_44_2_41__93_">
 <title>decode/3&#45;&gt;decode_der/2</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="calls">
 <path fill="none" stroke="black" d="M499.94,-994.93C496.92,-993.92 493.92,-992.93 491,-992 344.08,-944.93 158,-1048.28 158,-894 158,-894 158,-894 158,-307 158,-274.82 174.44,-241.33 188.28,-218.85"/>
 <polygon fill="black" stroke="black" points="191.11,-220.92 193.56,-210.62 185.22,-217.14 191.11,-220.92"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201">
 <text xml:space="preserve" text-anchor="start" x="158" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -607,12 +607,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- decode/3&#45;&gt;extension_oid/2 -->
 <g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_decode_44_3_41__93_&#45;_91__47__40_extension_95_oid_44_2_41__93_">
 <title>decode/3&#45;&gt;extension_oid/2</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="calls">
 <path fill="none" stroke="black" d="M521.93,-991.53C501.98,-972.26 469.7,-941.06 447.03,-919.15"/>
 <polygon fill="black" stroke="black" points="449.57,-916.74 439.94,-912.31 444.7,-921.77 449.57,-916.74"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201">
 <text xml:space="preserve" text-anchor="start" x="484.07" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -620,12 +620,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- decode/3&#45;&gt;extension_term/2 -->
 <g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_decode_44_3_41__93_&#45;_91__47__40_extension_95_term_44_2_41__93_">
 <title>decode/3&#45;&gt;extension_term/2</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="calls">
 <path fill="none" stroke="black" d="M544.25,-991.53C548.72,-973.19 555.81,-944.06 561.09,-922.4"/>
 <polygon fill="black" stroke="black" points="564.48,-923.27 563.44,-912.72 557.67,-921.61 564.48,-923.27"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201">
 <text xml:space="preserve" text-anchor="start" x="554.84" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -647,12 +647,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- decode/3&#45;&gt;type::valid/2 -->
 <g id="edge42" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_decode_44_3_41__93_&#45;_91__58__58__40_type_44__47__40_valid_44_2_41__41__93_">
 <title>decode/3&#45;&gt;type::valid/2</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="calls">
 <path fill="none" stroke="black" d="M499.84,-994.23C496.87,-993.39 493.9,-992.64 491,-992 411.39,-974.52 196.26,-997.3 126,-956 112.59,-948.12 102.37,-934.21 95.26,-921.56"/>
 <polygon fill="black" stroke="black" points="98.41,-920.02 90.72,-912.73 92.18,-923.23 98.41,-920.02"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L201">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L201">
 <text xml:space="preserve" text-anchor="start" x="126" y="-949.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -674,12 +674,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- encode_der/2&#45;&gt;der::generate/2 -->
 <g id="edge43" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_encode_95_der_44_2_41__93_&#45;_91__58__58__40_der_44__47__40_generate_44_2_41__41__93_">
 <title>encode_der/2&#45;&gt;der::generate/2</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L212" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L212" xlink:title="calls">
 <path fill="none" stroke="black" d="M856,-172.53C856,-154.28 856,-125.33 856,-103.7"/>
 <polygon fill="black" stroke="black" points="859.5,-103.77 856,-93.77 852.5,-103.77 859.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L212">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L212" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L212">
 <text xml:space="preserve" text-anchor="start" x="856" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -701,12 +701,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- decode_der/2&#45;&gt;der::parse/2 -->
 <g id="edge44" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_decode_95_der_44_2_41__93_&#45;_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_">
 <title>decode_der/2&#45;&gt;der::parse/2</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L215" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L215" xlink:title="calls">
 <path fill="none" stroke="black" d="M207,-172.53C207,-154.28 207,-125.33 207,-103.7"/>
 <polygon fill="black" stroke="black" points="210.5,-103.77 207,-93.77 203.5,-103.77 210.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L215">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L215" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L215">
 <text xml:space="preserve" text-anchor="start" x="207" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -716,7 +716,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>reason/2</title>
 <polygon fill="cornsilk" stroke="black" points="420.81,-794 341.19,-794 341.19,-758 420.81,-758 420.81,-794"/>
 <text xml:space="preserve" text-anchor="start" x="349.19" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L260">
+<g id="a_node15_19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L260" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L260">
 <text xml:space="preserve" text-anchor="start" x="354.6" y="-777.71" font-family="monospace" font-size="11.00">reason/2</text>
 </a>
 </g>
@@ -728,12 +728,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- extension_term/2&#45;&gt;reason/2 -->
 <g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extension_95_term_44_2_41__93_&#45;_91__47__40_reason_44_2_41__93_">
 <title>extension_term/2&#45;&gt;reason/2</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L255" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L255" xlink:title="calls">
 <path fill="none" stroke="black" d="M501.54,-876.44C475.88,-868.22 447.37,-856.16 425,-839 412.89,-829.71 402.74,-816.17 395.26,-804.1"/>
 <polygon fill="black" stroke="black" points="398.44,-802.62 390.37,-795.75 392.4,-806.15 398.44,-802.62"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L255" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L255">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L255" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L255">
 <text xml:space="preserve" text-anchor="start" x="425" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -743,7 +743,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>key_usage_bits/3</title>
 <polygon fill="cornsilk" stroke="black" points="634.21,-794 501.79,-794 501.79,-758 634.21,-758 634.21,-794"/>
 <text xml:space="preserve" text-anchor="start" x="509.79" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283">
+<g id="a_node17_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283">
 <text xml:space="preserve" text-anchor="start" x="515.19" y="-777.71" font-family="monospace" font-size="11.00">key_usage_bits/3</text>
 </a>
 </g>
@@ -755,12 +755,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- extension_term/2&#45;&gt;key_usage_bits/3 -->
 <g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extension_95_term_44_2_41__93_&#45;_91__47__40_key_95_usage_95_bits_44_3_41__93_">
 <title>extension_term/2&#45;&gt;key_usage_bits/3</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L234" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L234" xlink:title="calls">
 <path fill="none" stroke="black" d="M568,-874.53C568,-856.28 568,-827.33 568,-805.7"/>
 <polygon fill="black" stroke="black" points="571.5,-805.77 568,-795.77 564.5,-805.77 571.5,-805.77"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L234" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L234">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L234" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L234">
 <text xml:space="preserve" text-anchor="start" x="568" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -770,7 +770,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>purposes/2</title>
 <polygon fill="cornsilk" stroke="black" points="745.41,-794 652.59,-794 652.59,-758 745.41,-758 745.41,-794"/>
 <text xml:space="preserve" text-anchor="start" x="660.59" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L320">
+<g id="a_node20_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L320" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L320">
 <text xml:space="preserve" text-anchor="start" x="665.99" y="-777.71" font-family="monospace" font-size="11.00">purposes/2</text>
 </a>
 </g>
@@ -782,12 +782,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- extension_term/2&#45;&gt;purposes/2 -->
 <g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extension_95_term_44_2_41__93_&#45;_91__47__40_purposes_44_2_41__93_">
 <title>extension_term/2&#45;&gt;purposes/2</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L236" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L236" xlink:title="calls">
 <path fill="none" stroke="black" d="M587.9,-874.53C610.05,-855.09 646.02,-823.51 671.01,-801.57"/>
 <polygon fill="black" stroke="black" points="673,-804.48 678.21,-795.25 668.38,-799.22 673,-804.48"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L236">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L236" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L236">
 <text xml:space="preserve" text-anchor="start" x="637.43" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -797,7 +797,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>general_names/2</title>
 <polygon fill="cornsilk" stroke="black" points="394.91,-677 269.09,-677 269.09,-641 394.91,-641 394.91,-677"/>
 <text xml:space="preserve" text-anchor="start" x="277.09" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L338" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L338">
+<g id="a_node22_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L338" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L338">
 <text xml:space="preserve" text-anchor="start" x="282.49" y="-660.71" font-family="monospace" font-size="11.00">general_names/2</text>
 </a>
 </g>
@@ -809,12 +809,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- extension_term/2&#45;&gt;general_names/2 -->
 <g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extension_95_term_44_2_41__93_&#45;_91__47__40_general_95_names_44_2_41__93_">
 <title>extension_term/2&#45;&gt;general_names/2</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L239" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L239" xlink:title="calls">
 <path fill="none" stroke="black" d="M549.84,-874.76C529.35,-855.27 495.11,-822.54 466,-794 449.84,-778.16 446,-774 430,-758 405.29,-733.29 377.07,-705.07 357.28,-685.28"/>
 <polygon fill="black" stroke="black" points="359.97,-683.01 350.42,-678.42 355.02,-687.96 359.97,-683.01"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L239" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L239">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L239" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L239">
 <text xml:space="preserve" text-anchor="start" x="466" y="-773.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -824,7 +824,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>authority_key/3</title>
 <polygon fill="cornsilk" stroke="black" points="888.91,-794 763.09,-794 763.09,-758 888.91,-758 888.91,-794"/>
 <text xml:space="preserve" text-anchor="start" x="771.09" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node29_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L394" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L394">
+<g id="a_node29_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L394" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L394">
 <text xml:space="preserve" text-anchor="start" x="776.49" y="-777.71" font-family="monospace" font-size="11.00">authority_key/3</text>
 </a>
 </g>
@@ -836,12 +836,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- extension_term/2&#45;&gt;authority_key/3 -->
 <g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extension_95_term_44_2_41__93_&#45;_91__47__40_authority_95_key_44_3_41__93_">
 <title>extension_term/2&#45;&gt;authority_key/3</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L242" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L242" xlink:title="calls">
 <path fill="none" stroke="black" d="M607.18,-874.53C652.49,-854.34 727.15,-821.06 776.45,-799.09"/>
 <polygon fill="black" stroke="black" points="777.78,-802.33 785.49,-795.06 774.93,-795.93 777.78,-802.33"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L242" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L242">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L242" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L242">
 <text xml:space="preserve" text-anchor="start" x="704.74" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -851,7 +851,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>authority_issuer/3</title>
 <polygon fill="cornsilk" stroke="black" points="322.81,-794 177.19,-794 177.19,-758 322.81,-758 322.81,-794"/>
 <text xml:space="preserve" text-anchor="start" x="185.19" y="-778.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node30_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L398" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L398">
+<g id="a_node30_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L398" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L398">
 <text xml:space="preserve" text-anchor="start" x="190.59" y="-777.71" font-family="monospace" font-size="11.00">authority_issuer/3</text>
 </a>
 </g>
@@ -863,12 +863,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- extension_term/2&#45;&gt;authority_issuer/3 -->
 <g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_extension_95_term_44_2_41__93_&#45;_91__47__40_authority_95_issuer_44_3_41__93_">
 <title>extension_term/2&#45;&gt;authority_issuer/3</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L242" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L242" xlink:title="calls">
 <path fill="none" stroke="black" d="M501.59,-875.32C466.51,-865.87 422.97,-853.13 385,-839 354.09,-827.5 320.37,-812.02 294.37,-799.4"/>
 <polygon fill="black" stroke="black" points="295.96,-796.29 285.44,-795.03 292.89,-802.57 295.96,-796.29"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L242" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L242">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L242" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L242">
 <text xml:space="preserve" text-anchor="start" x="385" y="-832.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -878,7 +878,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>usage/2</title>
 <polygon fill="cornsilk" stroke="black" points="673.5,-560 600.5,-560 600.5,-524 673.5,-524 673.5,-560"/>
 <text xml:space="preserve" text-anchor="start" x="608.5" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L273" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L273">
+<g id="a_node16_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L273" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L273">
 <text xml:space="preserve" text-anchor="start" x="613.9" y="-543.71" font-family="monospace" font-size="11.00">usage/2</text>
 </a>
 </g>
@@ -890,12 +890,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- key_usage_bits/3&#45;&gt;usage/2 -->
 <g id="edge22" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_key_95_usage_95_bits_44_3_41__93_&#45;_91__47__40_usage_44_2_41__93_">
 <title>key_usage_bits/3&#45;&gt;usage/2</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283" xlink:title="calls">
 <path fill="none" stroke="black" d="M599.32,-757.51C625.83,-740.74 661.99,-712.71 678,-677 694.05,-641.21 673.63,-597.36 656.3,-569.79"/>
 <polygon fill="black" stroke="black" points="659.39,-568.11 650.97,-561.68 653.54,-571.96 659.39,-568.11"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283">
 <text xml:space="preserve" text-anchor="start" x="683.81" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -905,7 +905,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>usage_mask/3</title>
 <polygon fill="cornsilk" stroke="black" points="519.01,-677 412.99,-677 412.99,-641 519.01,-641 519.01,-677"/>
 <text xml:space="preserve" text-anchor="start" x="420.99" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L305">
+<g id="a_node18_26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L305">
 <text xml:space="preserve" text-anchor="start" x="426.39" y="-660.71" font-family="monospace" font-size="11.00">usage_mask/3</text>
 </a>
 </g>
@@ -917,12 +917,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- key_usage_bits/3&#45;&gt;usage_mask/3 -->
 <g id="edge23" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_key_95_usage_95_bits_44_3_41__93_&#45;_91__47__40_usage_95_mask_44_3_41__93_">
 <title>key_usage_bits/3&#45;&gt;usage_mask/3</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283" xlink:title="calls">
 <path fill="none" stroke="black" d="M552.51,-757.53C535.56,-738.43 508.23,-707.61 488.82,-685.73"/>
 <polygon fill="black" stroke="black" points="491.56,-683.54 482.31,-678.39 486.32,-688.19 491.56,-683.54"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283">
 <text xml:space="preserve" text-anchor="start" x="520.06" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -932,7 +932,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>trailing_zeros/3</title>
 <polygon fill="cornsilk" stroke="black" points="669.21,-677 536.79,-677 536.79,-641 669.21,-641 669.21,-677"/>
 <text xml:space="preserve" text-anchor="start" x="544.79" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L312" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L312">
+<g id="a_node19_27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L312" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L312">
 <text xml:space="preserve" text-anchor="start" x="550.19" y="-660.71" font-family="monospace" font-size="11.00">trailing_zeros/3</text>
 </a>
 </g>
@@ -944,12 +944,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- key_usage_bits/3&#45;&gt;trailing_zeros/3 -->
 <g id="edge24" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_key_95_usage_95_bits_44_3_41__93_&#45;_91__47__40_trailing_95_zeros_44_3_41__93_">
 <title>key_usage_bits/3&#45;&gt;trailing_zeros/3</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283" xlink:title="calls">
 <path fill="none" stroke="black" d="M573.32,-757.53C578.92,-739.11 587.85,-709.79 594.45,-688.1"/>
 <polygon fill="black" stroke="black" points="597.74,-689.29 597.31,-678.7 591.05,-687.25 597.74,-689.29"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L283">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L283">
 <text xml:space="preserve" text-anchor="start" x="586.55" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -957,12 +957,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- usage_mask/3&#45;&gt;usage/2 -->
 <g id="edge25" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_usage_95_mask_44_3_41__93_&#45;_91__47__40_usage_44_2_41__93_">
 <title>usage_mask/3&#45;&gt;usage/2</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L306" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L306" xlink:title="calls">
 <path fill="none" stroke="black" d="M491.97,-640.53C521.31,-620.8 569.21,-588.59 601.87,-566.62"/>
 <polygon fill="black" stroke="black" points="603.46,-569.77 609.81,-561.29 599.56,-563.96 603.46,-569.77"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L306">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L306" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L306">
 <text xml:space="preserve" text-anchor="start" x="556.63" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -972,7 +972,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>purpose/2</title>
 <polygon fill="cornsilk" stroke="black" points="836.11,-677 749.89,-677 749.89,-641 836.11,-641 836.11,-677"/>
 <text xml:space="preserve" text-anchor="start" x="757.89" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L329" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L329">
+<g id="a_node21_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L329" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L329">
 <text xml:space="preserve" text-anchor="start" x="763.3" y="-660.71" font-family="monospace" font-size="11.00">purpose/2</text>
 </a>
 </g>
@@ -984,12 +984,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- purposes/2&#45;&gt;purpose/2 -->
 <g id="edge26" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_purposes_44_2_41__93_&#45;_91__47__40_purpose_44_2_41__93_">
 <title>purposes/2&#45;&gt;purpose/2</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L321" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L321" xlink:title="calls">
 <path fill="none" stroke="black" d="M713.28,-757.53C728.83,-738.51 753.86,-707.88 771.73,-686.02"/>
 <polygon fill="black" stroke="black" points="774.32,-688.38 777.94,-678.43 768.9,-683.95 774.32,-688.38"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L321" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L321">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L321" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L321">
 <text xml:space="preserve" text-anchor="start" x="748.82" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -999,7 +999,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>name_list/2</title>
 <polygon fill="cornsilk" stroke="black" points="459.71,-560 360.29,-560 360.29,-524 459.71,-524 459.71,-560"/>
 <text xml:space="preserve" text-anchor="start" x="368.29" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L342" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L342">
+<g id="a_node23_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L342" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L342">
 <text xml:space="preserve" text-anchor="start" x="373.69" y="-543.71" font-family="monospace" font-size="11.00">name_list/2</text>
 </a>
 </g>
@@ -1011,12 +1011,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- general_names/2&#45;&gt;name_list/2 -->
 <g id="edge27" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_general_95_names_44_2_41__93_&#45;_91__47__40_name_95_list_44_2_41__93_">
 <title>general_names/2&#45;&gt;name_list/2</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L338" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L338" xlink:title="calls">
 <path fill="none" stroke="black" d="M343.85,-640.53C356.63,-621.68 377.15,-591.43 391.95,-569.61"/>
 <polygon fill="black" stroke="black" points="394.73,-571.75 397.45,-561.51 388.94,-567.82 394.73,-571.75"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L338" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L338">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L338" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L338">
 <text xml:space="preserve" text-anchor="start" x="373.34" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1026,7 +1026,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>general_name/2</title>
 <polygon fill="cornsilk" stroke="black" points="580.61,-443 461.39,-443 461.39,-407 580.61,-407 580.61,-443"/>
 <text xml:space="preserve" text-anchor="start" x="469.39" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L347" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L347">
+<g id="a_node24_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L347" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L347">
 <text xml:space="preserve" text-anchor="start" x="474.79" y="-426.71" font-family="monospace" font-size="11.00">general_name/2</text>
 </a>
 </g>
@@ -1038,12 +1038,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- name_list/2&#45;&gt;general_name/2 -->
 <g id="edge28" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_name_95_list_44_2_41__93_&#45;_91__47__40_general_95_name_44_2_41__93_">
 <title>name_list/2&#45;&gt;general_name/2</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L343" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L343" xlink:title="calls">
 <path fill="none" stroke="black" d="M426.86,-523.53C445.38,-504.34 475.31,-473.33 496.44,-451.44"/>
 <polygon fill="black" stroke="black" points="498.87,-453.97 503.3,-444.34 493.83,-449.11 498.87,-453.97"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L343" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L343">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L343" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L343">
 <text xml:space="preserve" text-anchor="start" x="468.83" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1053,7 +1053,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>address_optional/1</title>
 <polygon fill="cornsilk" stroke="black" points="498.81,-326 353.19,-326 353.19,-290 498.81,-290 498.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="361.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L372" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L372">
+<g id="a_node25_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L372" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L372">
 <text xml:space="preserve" text-anchor="start" x="366.59" y="-309.71" font-family="monospace" font-size="11.00">address_optional/1</text>
 </a>
 </g>
@@ -1065,12 +1065,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- general_name/2&#45;&gt;address_optional/1 -->
 <g id="edge30" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_general_95_name_44_2_41__93_&#45;_91__47__40_address_95_optional_44_1_41__93_">
 <title>general_name/2&#45;&gt;address_optional/1</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L352" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L352" xlink:title="calls">
 <path fill="none" stroke="black" d="M506.57,-406.53C490.86,-387.51 465.56,-356.88 447.5,-335.02"/>
 <polygon fill="black" stroke="black" points="450.28,-332.9 441.22,-327.42 444.89,-337.36 450.28,-332.9"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L352" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L352">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L352" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L352">
 <text xml:space="preserve" text-anchor="start" x="476.35" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1080,7 +1080,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>edi_fields/3</title>
 <polygon fill="cornsilk" stroke="black" points="623.01,-326 516.99,-326 516.99,-290 623.01,-290 623.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="524.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L377" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L377">
+<g id="a_node26_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L377" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L377">
 <text xml:space="preserve" text-anchor="start" x="530.39" y="-309.71" font-family="monospace" font-size="11.00">edi_fields/3</text>
 </a>
 </g>
@@ -1092,12 +1092,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- general_name/2&#45;&gt;edi_fields/3 -->
 <g id="edge31" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_general_95_name_44_2_41__93_&#45;_91__47__40_edi_95_fields_44_3_41__93_">
 <title>general_name/2&#45;&gt;edi_fields/3</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L358" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L358" xlink:title="calls">
 <path fill="none" stroke="black" d="M528.44,-406.53C536.33,-388.02 548.9,-358.52 558.15,-336.8"/>
 <polygon fill="black" stroke="black" points="561.36,-338.22 562.06,-327.65 554.92,-335.47 561.36,-338.22"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L358" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L358">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L358" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L358">
 <text xml:space="preserve" text-anchor="start" x="546.97" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1107,7 +1107,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>directory_string/1</title>
 <polygon fill="cornsilk" stroke="black" points="687.81,-209 542.19,-209 542.19,-173 687.81,-173 687.81,-209"/>
 <text xml:space="preserve" text-anchor="start" x="550.19" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L381" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L381">
+<g id="a_node27_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L381" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L381">
 <text xml:space="preserve" text-anchor="start" x="555.59" y="-192.71" font-family="monospace" font-size="11.00">directory_string/1</text>
 </a>
 </g>
@@ -1119,12 +1119,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- general_name/2&#45;&gt;directory_string/1 -->
 <g id="edge32" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_general_95_name_44_2_41__93_&#45;_91__47__40_directory_95_string_44_1_41__93_">
 <title>general_name/2&#45;&gt;directory_string/1</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L358" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L358" xlink:title="calls">
 <path fill="none" stroke="black" d="M548.16,-406.59C573.35,-389.11 610.15,-359.93 632,-326 652.19,-294.63 665.64,-280.44 654,-245 650.88,-235.48 645.32,-226.27 639.36,-218.26"/>
 <polygon fill="black" stroke="black" points="642.24,-216.26 633.24,-210.66 636.78,-220.64 642.24,-216.26"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L358" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L358">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L358" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L358">
 <text xml:space="preserve" text-anchor="start" x="653.66" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1134,7 +1134,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>ia5_text/1</title>
 <polygon fill="cornsilk" stroke="black" points="796.41,-326 703.59,-326 703.59,-290 796.41,-290 796.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="711.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node28_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L386" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L386">
+<g id="a_node28_34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L386" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L386">
 <text xml:space="preserve" text-anchor="start" x="716.99" y="-309.71" font-family="monospace" font-size="11.00">ia5_text/1</text>
 </a>
 </g>
@@ -1146,12 +1146,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- general_name/2&#45;&gt;ia5_text/1 -->
 <g id="edge29" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_general_95_name_44_2_41__93_&#45;_91__47__40_ia5_95_text_44_1_41__93_">
 <title>general_name/2&#45;&gt;ia5_text/1</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L348" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L348" xlink:title="calls">
 <path fill="none" stroke="black" d="M578.9,-406.51C605.55,-397.47 637.13,-385.32 664,-371 683.96,-360.36 704.57,-345.65 720.61,-333.23"/>
 <polygon fill="black" stroke="black" points="722.62,-336.1 728.3,-327.16 718.28,-330.61 722.62,-336.1"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L348" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L348">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L348" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L348">
 <text xml:space="preserve" text-anchor="start" x="679.01" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1161,7 +1161,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <title>implicit_primitive/3</title>
 <polygon fill="cornsilk" stroke="black" points="335.41,-326 176.59,-326 176.59,-290 335.41,-290 335.41,-326"/>
 <text xml:space="preserve" text-anchor="start" x="184.59" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node31_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L407" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L407">
+<g id="a_node31_35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L407" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L407">
 <text xml:space="preserve" text-anchor="start" x="189.99" y="-309.71" font-family="monospace" font-size="11.00">implicit_primitive/3</text>
 </a>
 </g>
@@ -1173,12 +1173,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- general_name/2&#45;&gt;implicit_primitive/3 -->
 <g id="edge33" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_general_95_name_44_2_41__93_&#45;_91__47__40_implicit_95_primitive_44_3_41__93_">
 <title>general_name/2&#45;&gt;implicit_primitive/3</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L368" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L368" xlink:title="calls">
 <path fill="none" stroke="black" d="M480.75,-406.53C434.12,-386.3 357.21,-352.92 306.58,-330.95"/>
 <polygon fill="black" stroke="black" points="308.15,-327.81 297.58,-327.04 305.36,-334.24 308.15,-327.81"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L368" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L368">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L368" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L368">
 <text xml:space="preserve" text-anchor="start" x="396.45" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1186,12 +1186,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- edi_fields/3&#45;&gt;directory_string/1 -->
 <g id="edge34" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_edi_95_fields_44_3_41__93_&#45;_91__47__40_directory_95_string_44_1_41__93_">
 <title>edi_fields/3&#45;&gt;directory_string/1</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L378" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L378" xlink:title="calls">
 <path fill="none" stroke="black" d="M568.85,-289.59C568.6,-276.84 569.54,-259.33 575,-245 578.65,-235.4 584.61,-226.06 590.82,-217.96"/>
 <polygon fill="black" stroke="black" points="593.51,-220.2 597.15,-210.25 588.1,-215.76 593.51,-220.2"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L378">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L378" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L378">
 <text xml:space="preserve" text-anchor="start" x="575" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1199,12 +1199,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- authority_issuer/3&#45;&gt;general_names/2 -->
 <g id="edge35" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_authority_95_issuer_44_3_41__93_&#45;_91__47__40_general_95_names_44_2_41__93_">
 <title>authority_issuer/3&#45;&gt;general_names/2</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L399" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L399" xlink:title="calls">
 <path fill="none" stroke="black" d="M262.45,-757.53C275.9,-738.68 297.47,-708.43 313.02,-686.61"/>
 <polygon fill="black" stroke="black" points="315.86,-688.66 318.82,-678.49 310.16,-684.6 315.86,-688.66"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L399" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L399">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L399" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L399">
 <text xml:space="preserve" text-anchor="start" x="293.46" y="-715.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1212,12 +1212,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- authority_issuer/3&#45;&gt;implicit_primitive/3 -->
 <g id="edge36" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_authority_95_issuer_44_3_41__93_&#45;_91__47__40_implicit_95_primitive_44_3_41__93_">
 <title>authority_issuer/3&#45;&gt;implicit_primitive/3</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L399" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L399" xlink:title="calls">
 <path fill="none" stroke="black" d="M250,-757.85C250,-735.38 250,-694.74 250,-660 250,-660 250,-660 250,-424 250,-394.51 251.99,-360.83 253.68,-337.57"/>
 <polygon fill="black" stroke="black" points="257.17,-337.88 254.43,-327.64 250.19,-337.35 257.17,-337.88"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L399" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L399">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L399" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L399">
 <text xml:space="preserve" text-anchor="start" x="250" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1225,12 +1225,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- implicit_primitive/3&#45;&gt;encode_der/2 -->
 <g id="edge37" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_implicit_95_primitive_44_3_41__93_&#45;_91__47__40_encode_95_der_44_2_41__93_">
 <title>implicit_primitive/3&#45;&gt;encode_der/2</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L407" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L407" xlink:title="calls">
 <path fill="none" stroke="black" d="M335.59,-291.43C338.43,-290.94 341.24,-290.46 344,-290 458.21,-271.01 488.28,-275.75 602,-254 667.21,-241.52 740.82,-223.07 791.95,-209.53"/>
 <polygon fill="black" stroke="black" points="792.6,-212.98 801.36,-207.03 790.8,-206.22 792.6,-212.98"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L407" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L407">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L407" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L407">
 <text xml:space="preserve" text-anchor="start" x="643.91" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1238,12 +1238,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_der_44__47__40_parse_44_2_41__41__93_:
 <!-- implicit_primitive/3&#45;&gt;decode_der/2 -->
 <g id="edge38" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_implicit_95_primitive_44_3_41__93_&#45;_91__47__40_decode_95_der_44_2_41__93_">
 <title>implicit_primitive/3&#45;&gt;decode_der/2</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L407" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L407" xlink:title="calls">
 <path fill="none" stroke="black" d="M248.56,-289.53C240.67,-271.02 228.1,-241.52 218.85,-219.8"/>
 <polygon fill="black" stroke="black" points="222.08,-218.47 214.94,-210.65 215.64,-221.22 222.08,-218.47"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L407" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/963195683259934723c436e725913a979252eab7/library/x509/x509_extensions.lgt#L407">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L407" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/40fd20b2cc3df98e603486d4e2c78515a2973a6f/library/x509/x509_extensions.lgt#L407">
 <text xml:space="preserve" text-anchor="start" x="232.97" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
