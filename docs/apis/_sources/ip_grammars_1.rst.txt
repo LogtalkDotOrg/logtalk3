@@ -14,8 +14,8 @@ IP address grammars.
 |    ``logtalk_load(grammars(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 0:2:0
-| **Date:** 2025-10-06
+| **Version:** 0:3:0
+| **Date:** 2026-12-23
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -62,15 +62,34 @@ Parses an IPv4 network address in the format XXX.XXX.XXX.XXX where each XXX is a
 ``ipv6//1``
 ^^^^^^^^^^^
 
-Parses an IPv6 network address in the format XXXX.XXXX.XXXX.XXXX.XXXX.XXXX.XXXX.XXXX where each X is a hexadecimal digit.
+Parses an IPv6 address into eight 16-bit integers. Accepts one to four hexadecimal digits per group, a single double colon replacing one or more zero groups, and a final dotted decimal IPv4 address.
 
 | **Compilation flags:**
 |    ``static``
 
 | **Template:**
-|    ``ipv6(HexDigits)``
+|    ``ipv6(Groups)``
 | **Mode and number of proofs:**
-|    ``ipv6(?list(integer))`` - ``one``
+|    ``ipv6(?list(integer))`` - ``zero_or_one``
+
+
+------------
+
+.. index:: ip_address//1
+.. _ip_grammars/1::ip_address//1:
+
+``ip_address//1``
+^^^^^^^^^^^^^^^^^
+
+Parses an IPv4 or IPv6 address into four or sixteen bytes in network order. Dotted decimal octets cannot have leading zeros.
+
+| **Compilation flags:**
+|    ``static``
+
+| **Template:**
+|    ``ip_address(Bytes)``
+| **Mode and number of proofs:**
+|    ``ip_address(?list(byte))`` - ``zero_or_one``
 
 
 ------------

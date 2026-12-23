@@ -54,3 +54,37 @@ message-sending:
    :- uses(blank_grammars(chars), [
        white_spaces//0, new_lines//0
    ]).
+
+IP addresses
+------------
+
+Use ``ip_grammars(Format)::ipv4//1`` for four decimal octets and
+``ip_grammars(Format)::ipv6//1`` for eight 16-bit integers. IPv6 groups
+accept one to four hexadecimal digits. A single ``::`` stands for one or
+more zero groups. A dotted decimal IPv4 address can occupy the final two
+groups. At the Prolog top level, use ``logtalk <<`` to run ``phrase/2``
+in a Logtalk context. For example:
+
+::
+
+   | ?- atom_chars('2001:db8::1', Chars),
+        logtalk << phrase(ip_grammars(chars)::ipv6(Groups), Chars).
+   Groups = [8193,3512,0,0,0,0,0,1]
+   yes
+
+Use ``ip_address//1`` to parse either family into bytes in network
+order. The result has four bytes for IPv4 and sixteen for IPv6,
+including IPv4-mapped IPv6 addresses. For example:
+
+::
+
+   | ?- atom_codes('::ffff:192.0.2.1', Codes),
+        logtalk << phrase(ip_grammars(codes)::ip_address(Bytes), Codes).
+   Bytes = [0,0,0,0,0,0,0,0,0,0,255,255,192,0,2,1]
+   yes
+
+For ``ip_grammars(Format)::ip_address//1`` and IPv6 dotted decimal
+endings, each decimal octet must be in the range 0 to 255 without
+leading zeros. Use ``phrase/2`` to require a complete address. Brackets,
+ports, prefix lengths, and zone identifiers are outside the address
+grammar.

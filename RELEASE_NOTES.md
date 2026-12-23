@@ -166,6 +166,12 @@ the ASN.1 Distinguished Encoding Rules (DER). The `parse/2`, `parse/3`,
 and `generate/2` predicates support common types used in keys, signatures,
 and certificates, including large integers on bounded backends.
 
+ADDED: New `grammars` library `ip_address//1` non-terminal for parsing IPv4
+and IPv6 addresses into lists of, respectively, 4 and 16 bytes in network
+order. Also updated the `ipv6//1` non-terminal to support compressed IPv6
+addresses (e.g., `2001:db8::1`) and IPv6 addresses with an embedded IPv4
+address (e.g., `::ffff:192.0.2.1`).
+
 * ADDED: The `hashes` library's SHAKE128 and SHAKE256 objects implement the
 new `hash_xof_protocol`. Use `digest/2` for raw bytes or `final_xof_state/2`
 and `squeeze/4` to read successive chunks of output.

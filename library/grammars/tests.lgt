@@ -23,15 +23,19 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 0:6:0,
+		version is 0:7:0,
 		author is 'Paulo Moura',
-		date is 2023-12-09,
+		date is 2026-12-23,
 		comment is 'Unit tests for the "grammars" library.',
 		parnames is ['Format']
 	]).
 
 	:- uses(lgtunit, [
 		op(700, xfx, =~=), (=~=)/2
+	]).
+
+	:- uses(list, [
+		member/2
 	]).
 
 	cover(blank_grammars(_)).
@@ -261,6 +265,62 @@
 	test(ip_ipv6, true(List == [8193,3512,34211,0,0,35374,880,29492])) :-
 		convert('2001:0db8:85a3:0000:0000:8a2e:0370:7334', Input),
 		phrase(ip_grammars(_Format_)::ipv6(List), Input).
+
+	test(ip_ipv6_short_groups, deterministic(List == [1,2,3,4,5,6,7,65535])) :-
+		convert('1:02:003:0004:5:6:7:fFfF', Input),
+		phrase(ip_grammars(_Format_)::ipv6(List), Input).
+
+	test(ip_ipv6_compressed, deterministic(List == [8193,3512,34211,0,0,35374,880,29492])) :-
+		convert('2001:DB8:85a3::8a2e:370:7334', Input),
+		phrase(ip_grammars(_Format_)::ipv6(List), Input).
+
+	test(ip_ipv6_single_zero, deterministic(List == [1,2,3,0,4,5,6,7])) :-
+		convert('1:2:3::4:5:6:7', Input),
+		phrase(ip_grammars(_Format_)::ipv6(List), Input).
+
+	test(ip_ipv6_unspecified, deterministic(List == [0,0,0,0,0,0,0,0])) :-
+		convert('::', Input),
+		phrase(ip_grammars(_Format_)::ipv6(List), Input).
+
+	test(ip_ipv6_loopback, deterministic(List == [0,0,0,0,0,0,0,1])) :-
+		convert('::1', Input),
+		phrase(ip_grammars(_Format_)::ipv6(List), Input).
+
+	test(ip_ipv6_trailing_compression, deterministic(List == [8193,3512,0,0,0,0,0,0])) :-
+		convert('2001:db8::', Input),
+		phrase(ip_grammars(_Format_)::ipv6(List), Input).
+
+	test(ip_ipv6_remainder, deterministic(List-Rest == [8193,3512,0,0,0,0,0,1]-Suffix)) :-
+		convert('2001:db8::1/64', Input),
+		convert('/64', Suffix),
+		phrase(ip_grammars(_Format_)::ipv6(List), Input, Rest).
+
+	test(ip_ipv6_dotted_tail, deterministic(List == [0,0,0,0,0,65535,49152,513])) :-
+		convert('0:0:0:0:0:ffff:192.0.2.1', Input),
+		phrase(ip_grammars(_Format_)::ipv6(List), Input).
+
+	test(ip_address_ipv4, deterministic(Bytes == [192,0,2,1])) :-
+		convert('192.0.2.1', Input),
+		phrase(ip_grammars(_Format_)::ip_address(Bytes), Input).
+
+	test(ip_address_ipv6, deterministic(Bytes == [32,1,13,184,0,0,0,0,0,0,0,0,0,0,0,1])) :-
+		convert('2001:db8::1', Input),
+		phrase(ip_grammars(_Format_)::ip_address(Bytes), Input).
+
+	test(ip_address_ipv4_mapped, deterministic(Bytes == [0,0,0,0,0,0,0,0,0,0,255,255,192,0,2,1])) :-
+		convert('::ffff:192.0.2.1', Input),
+		phrase(ip_grammars(_Format_)::ip_address(Bytes), Input).
+
+	test(ip_address_invalid, all(\+ phrase(ip_grammars(_Format_)::ip_address(_), Input))) :-
+		member(Atom, [
+			'',':',':::','1:::2','1::2::3','1:2:3:4:5:6:7','1:2:3:4:5:6:7:8:9',
+			'1:2:3:4:5:6:7:8::','::1:2:3:4:5:6:7:8','1:2:3:4:5:6:7:8:',
+			'::12345','10000::','::g','[::1]','fe80::1%1','::/0','::1 ',
+			'192.0.2.256','192.0.02.1','192.0.2','127.1','192.0.2.1:80',
+			'192.0.2.1::','::ffff:192.0.2.256','::192.00.2.1','::192.0.2.1:1',
+			'1:2:3:4:5:6::192.0.2.1','1:2:3:4:5:192.0.2.1'
+		]),
+		convert(Atom, Input).
 
 	% sequence_grammars tests
 

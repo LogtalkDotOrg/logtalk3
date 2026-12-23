@@ -181,6 +181,7 @@
 <li class="toctree-l3"><a class="reference internal" href="#loading">Loading</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#testing">Testing</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#usage">Usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ip-addresses">IP addresses</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="graphs.html"><code class="docutils literal notranslate"><span class="pre">graphs</span></code></a></li>
@@ -530,6 +531,35 @@ message-sending:</p>
 ]).
 </pre></div>
 </div>
+</section>
+<section id="ip-addresses">
+<h2>IP addresses<a class="headerlink" href="#ip-addresses" title="Link to this heading"></a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ip_grammars(Format)::ipv4//1</span></code> for four decimal octets and
+<code class="docutils literal notranslate"><span class="pre">ip_grammars(Format)::ipv6//1</span></code> for eight 16-bit integers. IPv6 groups
+accept one to four hexadecimal digits. A single <code class="docutils literal notranslate"><span class="pre">::</span></code> stands for one or
+more zero groups. A dotted decimal IPv4 address can occupy the final two
+groups. At the Prolog top level, use <code class="docutils literal notranslate"><span class="pre">logtalk</span> <span class="pre">&lt;&lt;</span></code> to run <code class="docutils literal notranslate"><span class="pre">phrase/2</span></code>
+in a Logtalk context. For example:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">atom_chars</span>(<span class="s">&#39;2001:db8::1&#39;</span>, <span class="nv">Chars</span>),
+     logtalk <span class="o">&lt;&lt;</span> <span class="k">phrase</span>(ip_grammars(chars)<span class="o">::</span>ipv6(<span class="nv">Groups</span>), <span class="nv">Chars</span>).
+<span class="nv">Groups</span> <span class="o">=</span> [<span class="m">8193</span>,<span class="m">3512</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">1</span>]
+yes
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ip_address//1</span></code> to parse either family into bytes in network
+order. The result has four bytes for IPv4 and sixteen for IPv6,
+including IPv4-mapped IPv6 addresses. For example:</p>
+<div class="highlight-logtalk notranslate"><div class="highlight"><pre><span></span>| <span class="o">?-</span> <span class="k">atom_codes</span>(<span class="s">&#39;::ffff:192.0.2.1&#39;</span>, <span class="nv">Codes</span>),
+     logtalk <span class="o">&lt;&lt;</span> <span class="k">phrase</span>(ip_grammars(codes)<span class="o">::</span>ip_address(<span class="nv">Bytes</span>), <span class="nv">Codes</span>).
+<span class="nv">Bytes</span> <span class="o">=</span> [<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">0</span>,<span class="m">255</span>,<span class="m">255</span>,<span class="m">192</span>,<span class="m">0</span>,<span class="m">2</span>,<span class="m">1</span>]
+yes
+</pre></div>
+</div>
+<p>For <code class="docutils literal notranslate"><span class="pre">ip_grammars(Format)::ip_address//1</span></code> and IPv6 dotted decimal
+endings, each decimal octet must be in the range 0 to 255 without
+leading zeros. Use <code class="docutils literal notranslate"><span class="pre">phrase/2</span></code> to require a complete address. Brackets,
+ports, prefix lengths, and zone identifiers are outside the address
+grammar.</p>
 </section>
 </section>
 

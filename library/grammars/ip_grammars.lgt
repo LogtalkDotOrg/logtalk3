@@ -22,9 +22,9 @@
 :- object(ip_grammars(_Format_)).
 
 	:- info([
-		version is 0:2:0,
+		version is 0:3:0,
 		author is 'Paulo Moura',
-		date is 2025-10-06,
+		date is 2026-12-23,
 		comment is 'IP address grammars.',
 		parnames is ['Format']
 	]).
@@ -37,28 +37,116 @@
 	]).
 
 	:- public(ipv6//1).
-	:- mode_non_terminal(ipv6(?list(integer)), one).
+	:- mode_non_terminal(ipv6(?list(integer)), zero_or_one).
 	:- info(ipv6//1, [
-		comment is 'Parses an IPv6 network address in the format XXXX.XXXX.XXXX.XXXX.XXXX.XXXX.XXXX.XXXX where each X is a hexadecimal digit.',
-		argnames is ['HexDigits']
+		comment is 'Parses an IPv6 address into eight 16-bit integers. Accepts one to four hexadecimal digits per group, a single double colon replacing one or more zero groups, and a final dotted decimal IPv4 address.',
+		argnames is ['Groups']
+	]).
+
+	:- public(ip_address//1).
+	:- mode_non_terminal(ip_address(?list(byte)), zero_or_one).
+	:- info(ip_address//1, [
+		comment is 'Parses an IPv4 or IPv6 address into four or sixteen bytes in network order. Dotted decimal octets cannot have leading zeros.',
+		argnames is ['Bytes']
 	]).
 
 	:- uses(number_grammars(_Format_), [
-		natural//1, dot//1, hex_digit//1
+		natural//1, digit//1, dot//1, hex_digit//1
 	]).
 
-	ipv4([O3,O2,O1,O0]) -->
-		octet(O3), dot(_), octet(O2), dot(_), octet(O1), dot(_), octet(O0).
+	ip_address(Bytes) -->
+		ipv4(strict, Octets),
+		!,
+		{Bytes = Octets}.
+	ip_address(Bytes) -->
+		ipv6(Groups),
+		{group_bytes(Groups, Bytes)}.
 
-	octet(Octet) -->
+	group_bytes([], []).
+	group_bytes([Group| Groups], [High,Low| Bytes]) :-
+		High is Group >> 8,
+		Low is Group mod 256,
+		group_bytes(Groups, Bytes).
+
+	ipv4(Octets) -->
+		ipv4(natural, Octets).
+
+	ipv4(Mode, [A,B,C,D]) -->
+		octet(Mode, A), dot(_), octet(Mode, B), dot(_), octet(Mode, C), dot(_), octet(Mode, D).
+
+	octet(natural, Octet) -->
 		natural(Octet), {0 =< Octet, Octet =< 255}.
+	% bound the decimal input before conversion and reject ambiguous octets
+	octet(strict, Octet) -->
+		digit(First),
+		(	digit(Second) ->
+			{First \== '0', First \== 0'0},
+			(	digit(Third) ->
+				{Digits = [First,Second,Third]}
+			;	{Digits = [First,Second]}
+			)
+		;	{Digits = [First]}
+		),
+		{number(Digits, Octet), Octet =< 255}.
 
-	ipv6([H7,H6,H5,H4,H3,H2,H1,H0]) -->
-		group(H7), colon, group(H6), colon, group(H5), colon, group(H4), colon, group(H3), colon, group(H2), colon, group(H1), colon, group(H0).
+	ipv6(Groups) -->
+		colon, !, colon,
+		compressed(8, Groups).
+	ipv6(Groups) -->
+		groups(8, Groups, full, 0).
 
-	group(H) -->
-		hex_digit(H3), hex_digit(H2), hex_digit(H1), hex_digit(H0),
-		{_Format_ == chars -> number_chars(H, ['0', 'x', H3, H2, H1, H0]); number_codes(H, [0'0, 0'x, H3, H2, H1, H0])}.
+	% a dotted decimal tail occupies the last two groups
+	groups(Slots, Groups, _, Left) -->
+		{Slots >= 2},
+		ipv4(strict, [A,B,C,D]), !,
+		{High is A * 256 + B, Low is C * 256 + D, Groups = [High,Low], Left is Slots - 2}.
+	groups(Slots, [Group| Groups], Mode, Left) -->
+		{Slots > 0},
+		group(Group),
+		{Next is Slots - 1},
+		(	colon ->
+			(	colon ->
+				{Mode == full, Left = 0},
+				compressed(Next, Groups)
+			;	groups(Next, Groups, Mode, Left)
+			)
+		;	{Groups = [], Left = Next}
+		).
+
+	% reserve at least one group for the double colon:
+	% the suffix cannot contain another double colon
+	compressed(Slots, Groups) -->
+		{Slots > 0, Available is Slots - 1},
+		(	groups(Available, Suffix, suffix, Left) ->
+			{Zeros is Left + 1, fill_zeros(Zeros, Suffix, Groups)}
+		;	{fill_zeros(Slots, [], Groups)}
+		).
+
+	fill_zeros(0, Suffix, Suffix) :-
+		!.
+	fill_zeros(Count, Suffix, [0| Groups]) :-
+		Next is Count - 1,
+		fill_zeros(Next, Suffix, Groups).
+
+	group(Value) -->
+		hex_digit(First), more_hex_digits(3, Rest),
+		{	_Format_ == chars ->
+			number_chars(Value, ['0','x',First| Rest])
+		;	number_codes(Value, [0'0,0'x,First| Rest])
+		}.
+
+	more_hex_digits(Count, [Digit| Digits]) -->
+		{Count > 0}, hex_digit(Digit), !,
+		{Next is Count - 1},
+		more_hex_digits(Next, Digits).
+	more_hex_digits(_, []) -->
+		[].
+
+	number(Digits, Value) :-
+		(	_Format_ == chars ->
+			number_chars(Value, Digits)
+		;	number_codes(Value, Digits)
+		).
 
 	colon -->
 		colon(_Format_).
