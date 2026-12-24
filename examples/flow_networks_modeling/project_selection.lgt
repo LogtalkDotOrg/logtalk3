@@ -26,7 +26,7 @@
 		author is 'Paulo Moura',
 		date is 2026-11-16,
 		comment is 'Maximum-weight closure and project selection by minimum cut.',
-		see_also is [flow_networks(loader), image_segmentation, baseball_elimination]
+		see_also is [flow_network(_), image_segmentation, baseball_elimination]
 	]).
 
 	:- uses(list, [

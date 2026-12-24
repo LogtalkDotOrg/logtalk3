@@ -26,7 +26,7 @@
 		author is 'Paulo Moura',
 		date is 2026-11-16,
 		comment is 'Binary synthetic-image segmentation by minimum cut.',
-		see_also is [flow_networks(loader), project_selection, baseball_elimination]
+		see_also is [flow_network(_), project_selection, baseball_elimination]
 	]).
 
 	:- uses(list, [

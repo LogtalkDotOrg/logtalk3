@@ -26,7 +26,7 @@
 		author is 'Paulo Moura',
 		date is 2026-11-16,
 		comment is 'Baseball elimination with ties for first allowed, using a maximum-flow reduction.',
-		see_also is [flow_networks(loader), project_selection, image_segmentation]
+		see_also is [flow_network(_), project_selection, image_segmentation]
 	]).
 
 	:- uses(list, [
