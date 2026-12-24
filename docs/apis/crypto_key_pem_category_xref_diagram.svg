@@ -60,12 +60,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <polygon fill="white" stroke="none" points="-4,4 -4,-374 1042,-374 1042,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category crypto_key_pem</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 02:59</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 12:42</text>
 <g id="clust1" class="cluster">
 <title>cluster_crypto_key_pem_category</title>
 <g id="a_clust1"><a xlink:title="crypto_key_pem">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1018,-46 1018,-46 1024,-46 1030,-52 1030,-58 1030,-58 1030,-350 1030,-350 1030,-356 1024,-362 1018,-362 1018,-362 20,-362 20,-362 14,-362 8,-356 8,-350 8,-350 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-346.46" font-family="monospace" font-size="10.00" fill="dimgray">crypto_key_pem</text>
 </a>
 </g>
@@ -78,7 +78,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <g id="a_node1"><a xlink:title="Reads one ``PUBLIC KEY`` block containing a DER SubjectPublicKeyInfo. Supply the expected algorithm or leave it unbound to discover it. Fails if the label or the encoded key does not match the requested key format or algorithm.">
 <polygon fill="springgreen" stroke="black" points="471.71,-326 306.29,-326 306.29,-290 471.71,-290 471.71,-326"/>
 <text xml:space="preserve" text-anchor="start" x="314.29" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L33">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L33" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L33">
 <text xml:space="preserve" text-anchor="start" x="319.69" y="-309.71" font-family="monospace" font-size="11.00">read_public_key_pem/3</text>
 </a>
 </g>
@@ -95,7 +95,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <g id="a_node5"><a xlink:title="Reads exactly one PEM block with the expected label. Fails for a different label. Reports PEM errors in the caller context.">
 <polygon fill="#ff6a6a" stroke="black" points="458.21,-209 325.79,-209 325.79,-173 458.21,-173 458.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="333.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L187">
+<g id="a_node5_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L187" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L187">
 <text xml:space="preserve" text-anchor="start" x="339.19" y="-192.71" font-family="monospace" font-size="11.00">read_key_block/4</text>
 </a>
 </g>
@@ -109,12 +109,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_public_key_pem/3&#45;&gt;read_key_block/4 -->
 <g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_public_95_key_95_pem_44_3_41__93_&#45;_91__47__40_read_95_key_95_block_44_4_41__93_">
 <title>read_public_key_pem/3&#45;&gt;read_key_block/4</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M392.65,-289.91C394.68,-279.57 396.98,-266.09 398,-254 398.92,-243.04 398.17,-231 396.92,-220.47"/>
 <polygon fill="black" stroke="black" points="400.43,-220.28 395.57,-210.86 393.49,-221.25 400.43,-220.28"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="398.4" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -133,12 +133,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_public_key_pem/3&#45;&gt;::check_key_filter/2 -->
 <g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_public_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40__47__40_check_95_key_95_filter_44_2_41__41__93_">
 <title>read_public_key_pem/3&#45;&gt;::check_key_filter/2</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M335.12,-289.6C305.62,-279.76 268.54,-266.87 236,-254 204.98,-241.74 170.75,-226.49 144.02,-214.19"/>
 <polygon fill="black" stroke="black" points="145.72,-211.11 135.17,-210.09 142.78,-217.47 145.72,-211.11"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="236" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -157,12 +157,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_public_key_pem/3&#45;&gt;::parse_key/4 -->
 <g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_public_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40__47__40_parse_95_key_44_4_41__41__93_">
 <title>read_public_key_pem/3&#45;&gt;::parse_key/4</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M366.05,-289.69C352.73,-279.5 335.73,-266.25 321,-254 306.69,-242.11 291.17,-228.45 278.39,-216.98"/>
 <polygon fill="black" stroke="black" points="280.92,-214.55 271.15,-210.45 276.23,-219.75 280.92,-214.55"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="321" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -181,12 +181,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_public_key_pem/3&#45;&gt;::decode_key/4 -->
 <g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_public_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40__47__40_decode_95_key_44_4_41__41__93_">
 <title>read_public_key_pem/3&#45;&gt;::decode_key/4</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254" xlink:title="calls">
 <path fill="none" stroke="black" d="M411.33,-289.53C436.29,-270 476.9,-238.23 504.95,-216.29"/>
 <polygon fill="black" stroke="black" points="507.03,-219.1 512.75,-210.19 502.72,-213.59 507.03,-219.1"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L254">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="466.91" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -197,7 +197,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <g id="a_node2"><a xlink:title="Writes a DER SubjectPublicKeyInfo as one ``PUBLIC KEY`` block. Checks the algorithm and key before writing to the sink. Fails if the generated PEM differs from the text supplied in the sink.">
 <polygon fill="springgreen" stroke="black" points="823.01,-326 650.99,-326 650.99,-290 823.01,-290 823.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="658.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L71">
+<g id="a_node2_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L71" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L71">
 <text xml:space="preserve" text-anchor="start" x="664.39" y="-309.71" font-family="monospace" font-size="11.00">write_public_key_pem/3</text>
 </a>
 </g>
@@ -214,7 +214,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <g id="a_node6"><a xlink:title="Writes a validated DER encoding using the supplied key label. Reports PEM argument errors in the caller context.">
 <polygon fill="#ff6a6a" stroke="black" points="752.51,-209 613.49,-209 613.49,-173 752.51,-173 752.51,-209"/>
 <text xml:space="preserve" text-anchor="start" x="621.49" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L220">
+<g id="a_node6_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L220" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L220">
 <text xml:space="preserve" text-anchor="start" x="626.89" y="-192.71" font-family="monospace" font-size="11.00">write_key_block/4</text>
 </a>
 </g>
@@ -228,12 +228,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- write_public_key_pem/3&#45;&gt;write_key_block/4 -->
 <g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_write_95_public_95_key_95_pem_44_3_41__93_&#45;_91__47__40_write_95_key_95_block_44_4_41__93_">
 <title>write_public_key_pem/3&#45;&gt;write_key_block/4</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261" xlink:title="calls">
 <path fill="none" stroke="black" d="M721.35,-289.5C713.31,-279.68 703.98,-266.84 698,-254 693.12,-243.53 689.73,-231.3 687.42,-220.49"/>
 <polygon fill="black" stroke="black" points="690.91,-220.11 685.61,-210.94 684.03,-221.42 690.91,-220.11"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261">
 <text xml:space="preserve" text-anchor="start" x="698" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -255,12 +255,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- write_public_key_pem/3&#45;&gt;type::check/3 -->
 <g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_write_95_public_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40_type_44__47__40_check_44_3_41__41__93_">
 <title>write_public_key_pem/3&#45;&gt;type::check/3</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261" xlink:title="calls">
 <path fill="none" stroke="black" d="M769.97,-289.55C793.8,-277 826.79,-259.77 856,-245 876.13,-234.82 898.49,-223.8 917.63,-214.45"/>
 <polygon fill="black" stroke="black" points="919.07,-217.64 926.53,-210.11 916.01,-211.35 919.07,-217.64"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261">
 <text xml:space="preserve" text-anchor="start" x="856" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -279,12 +279,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- write_public_key_pem/3&#45;&gt;::encode_key/5 -->
 <g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_write_95_public_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40__47__40_encode_95_key_44_5_41__41__93_">
 <title>write_public_key_pem/3&#45;&gt;::encode_key/5</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261" xlink:title="calls">
 <path fill="none" stroke="black" d="M738.9,-289.6C741.04,-276.37 745.57,-258.24 755,-245 763.16,-233.54 774.62,-223.68 786.12,-215.68"/>
 <polygon fill="black" stroke="black" points="788,-218.63 794.46,-210.23 784.17,-212.77 788,-218.63"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L261">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L261">
 <text xml:space="preserve" text-anchor="start" x="755" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -295,7 +295,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <g id="a_node3"><a xlink:title="Reads one ``PRIVATE KEY`` block containing an unencrypted DER PKCS #8 PrivateKeyInfo. Supply the expected algorithm or leave it unbound to discover it. Fails if the label or the encoded key does not match the requested key format or algorithm.">
 <polygon fill="springgreen" stroke="black" points="272.01,-326 99.99,-326 99.99,-290 272.01,-290 272.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="107.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L110">
+<g id="a_node3_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="113.39" y="-309.71" font-family="monospace" font-size="11.00">read_private_key_pem/3</text>
 </a>
 </g>
@@ -309,12 +309,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_private_key_pem/3&#45;&gt;read_key_block/4 -->
 <g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_private_95_key_95_pem_44_3_41__93_&#45;_91__47__40_read_95_key_95_block_44_4_41__93_">
 <title>read_private_key_pem/3&#45;&gt;read_key_block/4</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M210.14,-289.71C228.79,-276.7 255.46,-258.8 280,-245 299.62,-233.96 321.93,-223.08 341.44,-214.09"/>
 <polygon fill="black" stroke="black" points="342.63,-217.39 350.28,-210.05 339.73,-211.02 342.63,-217.39"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="280" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -322,12 +322,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_private_key_pem/3&#45;&gt;::check_key_filter/2 -->
 <g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_private_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40__47__40_check_95_key_95_filter_44_2_41__41__93_">
 <title>read_private_key_pem/3&#45;&gt;::check_key_filter/2</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M168.41,-289.53C158.69,-279.51 146.67,-266.48 137,-254 128.46,-242.99 119.96,-230.16 113.01,-219.02"/>
 <polygon fill="black" stroke="black" points="116.1,-217.37 107.89,-210.67 110.13,-221.03 116.1,-217.37"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="137" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -335,12 +335,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_private_key_pem/3&#45;&gt;::parse_key/4 -->
 <g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_private_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40__47__40_parse_95_key_44_4_41__41__93_">
 <title>read_private_key_pem/3&#45;&gt;::parse_key/4</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M175.43,-289.58C169.06,-276.66 163.5,-258.95 171,-245 177.46,-232.96 188,-223.19 199.33,-215.48"/>
 <polygon fill="black" stroke="black" points="201.05,-218.54 207.69,-210.28 197.35,-212.59 201.05,-218.54"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="171" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -348,12 +348,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_private_key_pem/3&#45;&gt;::decode_key/4 -->
 <g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_private_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40__47__40_decode_95_key_44_4_41__41__93_">
 <title>read_private_key_pem/3&#45;&gt;::decode_key/4</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267" xlink:title="calls">
 <path fill="none" stroke="black" d="M245.51,-289.51C276.41,-279.93 314.6,-267.31 348,-254 356.68,-250.54 358.3,-248.41 367,-245 398.75,-232.57 434.7,-220.96 465.26,-211.8"/>
 <polygon fill="black" stroke="black" points="466.21,-215.17 474.8,-208.97 464.22,-208.46 466.21,-215.17"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L267">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L267">
 <text xml:space="preserve" text-anchor="start" x="367" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -364,7 +364,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <g id="a_node4"><a xlink:title="Writes an unencrypted DER PKCS #8 PrivateKeyInfo as one ``PRIVATE KEY`` block. Checks the algorithm and key before writing to the sink. Fails if the generated PEM differs from the text supplied in the sink.">
 <polygon fill="springgreen" stroke="black" points="1019.31,-326 840.69,-326 840.69,-290 1019.31,-290 1019.31,-326"/>
 <text xml:space="preserve" text-anchor="start" x="848.69" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L148">
+<g id="a_node4_7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L148" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L148">
 <text xml:space="preserve" text-anchor="start" x="854.09" y="-309.71" font-family="monospace" font-size="11.00">write_private_key_pem/3</text>
 </a>
 </g>
@@ -378,12 +378,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- write_private_key_pem/3&#45;&gt;write_key_block/4 -->
 <g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_write_95_private_95_key_95_pem_44_3_41__93_&#45;_91__47__40_write_95_key_95_block_44_4_41__93_">
 <title>write_private_key_pem/3&#45;&gt;write_key_block/4</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274" xlink:title="calls">
 <path fill="none" stroke="black" d="M888.91,-289.54C865.4,-279.42 835.41,-266.28 809,-254 781.75,-241.34 751.53,-226.49 727.52,-214.51"/>
 <polygon fill="black" stroke="black" points="729.16,-211.41 718.65,-210.07 726.02,-217.67 729.16,-211.41"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274">
 <text xml:space="preserve" text-anchor="start" x="809" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -391,12 +391,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- write_private_key_pem/3&#45;&gt;type::check/3 -->
 <g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_write_95_private_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40_type_44__47__40_check_44_3_41__41__93_">
 <title>write_private_key_pem/3&#45;&gt;type::check/3</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274" xlink:title="calls">
 <path fill="none" stroke="black" d="M935.16,-289.53C940.61,-271.11 949.28,-241.79 955.69,-220.1"/>
 <polygon fill="black" stroke="black" points="958.99,-221.29 958.47,-210.71 952.28,-219.3 958.99,-221.29"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274">
 <text xml:space="preserve" text-anchor="start" x="948.02" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -404,12 +404,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- write_private_key_pem/3&#45;&gt;::encode_key/5 -->
 <g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_write_95_private_95_key_95_pem_44_3_41__93_&#45;_91__58__58__40__47__40_encode_95_key_44_5_41__41__93_">
 <title>write_private_key_pem/3&#45;&gt;::encode_key/5</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274" xlink:title="calls">
 <path fill="none" stroke="black" d="M919.43,-289.7C911.25,-276.84 899.27,-259.16 887,-245 878.62,-235.33 868.63,-225.56 859.38,-217.08"/>
 <polygon fill="black" stroke="black" points="861.72,-214.48 851.94,-210.41 857.05,-219.69 861.72,-214.48"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L274">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L274">
 <text xml:space="preserve" text-anchor="start" x="893.54" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -431,12 +431,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- read_key_block/4&#45;&gt;pem::parse/3 -->
 <g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_read_95_key_95_block_44_4_41__93_&#45;_91__58__58__40_pem_44__47__40_parse_44_3_41__41__93_">
 <title>read_key_block/4&#45;&gt;pem::parse/3</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L281" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L281" xlink:title="calls">
 <path fill="none" stroke="black" d="M392,-172.53C392,-154.28 392,-125.33 392,-103.7"/>
 <polygon fill="black" stroke="black" points="395.5,-103.77 392,-93.77 388.5,-103.77 395.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L281" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L281">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L281" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L281">
 <text xml:space="preserve" text-anchor="start" x="392" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -458,12 +458,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_pem_44__47__40_generate_44_3_41__41__9
 <!-- write_key_block/4&#45;&gt;pem::generate/3 -->
 <g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_write_95_key_95_block_44_4_41__93_&#45;_91__58__58__40_pem_44__47__40_generate_44_3_41__41__93_">
 <title>write_key_block/4&#45;&gt;pem::generate/3</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L288" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L288" xlink:title="calls">
 <path fill="none" stroke="black" d="M683,-172.53C683,-154.28 683,-125.33 683,-103.7"/>
 <polygon fill="black" stroke="black" points="686.5,-103.77 683,-93.77 679.5,-103.77 686.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_key_pem.lgt#L288">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L288" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_key_pem.lgt#L288">
 <text xml:space="preserve" text-anchor="start" x="683" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>

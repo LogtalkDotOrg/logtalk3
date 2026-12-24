@@ -169,12 +169,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <polygon fill="white" stroke="none" points="-4,4 -4,-986 1620.21,-986 1620.21,4 -4,4"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-26" font-family="monospace" font-size="10.00" fill="dimgray">Logtalk library</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-16" font-family="monospace" font-size="10.00" fill="dimgray">Cross&#45;referencing diagram for category crypto_ed25519</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 02:59</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-6" font-family="monospace" font-size="10.00" fill="dimgray">Generated on 2026&#45;12&#45;24, 12:42</text>
 <g id="clust1" class="cluster">
 <title>cluster_crypto_ed25519_category</title>
 <g id="a_clust1"><a xlink:title="crypto_ed25519">
 <path fill="snow" stroke="dimgray" d="M20,-46C20,-46 1583,-46 1583,-46 1589,-46 1595,-52 1595,-58 1595,-58 1595,-962 1595,-962 1595,-968 1589,-974 1583,-974 1583,-974 20,-974 20,-974 14,-974 8,-968 8,-962 8,-962 8,-58 8,-58 8,-52 14,-46 20,-46"/>
-<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L22">
+<g id="a_clust1_0"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L22" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L22">
 <text xml:space="preserve" text-anchor="start" x="20" y="-958.46" font-family="monospace" font-size="10.00" fill="dimgray">crypto_ed25519</text>
 </a>
 </g>
@@ -187,7 +187,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <g id="a_node1"><a xlink:title="Generates a fresh random 32&#45;byte Seed and derives the corresponding 32&#45;byte PublicKey. The seed is the value to keep secret and to pass to ed25519_sign/3; it is also sometimes called the &quot;secret key&quot;. Uses ``random_bytes/2``, including its non&#45;cryptographic fallback. Available only on backends with unbounded integer arithmetic.">
 <polygon fill="springgreen" stroke="black" points="876.51,-821 737.49,-821 737.49,-785 876.51,-785 876.51,-821"/>
 <text xml:space="preserve" text-anchor="start" x="745.49" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L32">
+<g id="a_node1_1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L32" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L32">
 <text xml:space="preserve" text-anchor="start" x="750.89" y="-804.71" font-family="monospace" font-size="11.00">ed25519_keypair/2</text>
 </a>
 </g>
@@ -204,7 +204,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <g id="a_node2"><a xlink:title="Derives the 32&#45;byte PublicKey corresponding to a 32&#45;byte Seed. Available only on backends with unbounded integer arithmetic.">
 <polygon fill="springgreen" stroke="black" points="982.41,-677 823.59,-677 823.59,-641 982.41,-641 982.41,-677"/>
 <text xml:space="preserve" text-anchor="start" x="831.59" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L39">
+<g id="a_node2_2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L39" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L39">
 <text xml:space="preserve" text-anchor="start" x="836.99" y="-660.71" font-family="monospace" font-size="11.00">ed25519_public_key/2</text>
 </a>
 </g>
@@ -218,12 +218,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_keypair/2&#45;&gt;ed25519_public_key/2 -->
 <g id="edge3" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_keypair_44_2_41__93_&#45;_91__47__40_ed25519_95_public_95_key_44_2_41__93_">
 <title>ed25519_keypair/2&#45;&gt;ed25519_public_key/2</title>
-<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L134" xlink:title="calls">
+<g id="a_edge3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L134" xlink:title="calls">
 <path fill="none" stroke="black" d="M818.77,-784.59C835.34,-760.08 865.69,-715.19 885.07,-686.52"/>
 <polygon fill="black" stroke="black" points="887.88,-688.61 890.58,-678.36 882.08,-684.69 887.88,-688.61"/>
 </a>
 </g>
-<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L134">
+<g id="a_edge3&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L134">
 <text xml:space="preserve" text-anchor="start" x="866.42" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -242,12 +242,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_keypair/2&#45;&gt;::random_bytes/2 -->
 <g id="edge49" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_keypair_44_2_41__93_&#45;_91__58__58__40__47__40_random_95_bytes_44_2_41__41__93_">
 <title>ed25519_keypair/2&#45;&gt;::random_bytes/2</title>
-<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L134" xlink:title="calls">
+<g id="a_edge49"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L134" xlink:title="calls">
 <path fill="none" stroke="black" d="M798.66,-784.59C787.03,-760.29 765.8,-715.97 752.06,-687.27"/>
 <polygon fill="black" stroke="black" points="755.32,-685.98 747.85,-678.48 749.01,-689.01 755.32,-685.98"/>
 </a>
 </g>
-<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L134">
+<g id="a_edge49&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L134" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L134">
 <text xml:space="preserve" text-anchor="start" x="781.09" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -257,7 +257,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_point_mul/3</title>
 <polygon fill="cornsilk" stroke="black" points="1565.11,-560 1412.89,-560 1412.89,-524 1565.11,-524 1565.11,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1420.89" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node6_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L251" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L251">
+<g id="a_node6_3"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L251" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L251">
 <text xml:space="preserve" text-anchor="start" x="1426.29" y="-543.71" font-family="monospace" font-size="11.00">ed25519_point_mul/3</text>
 </a>
 </g>
@@ -269,12 +269,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_public_key/2&#45;&gt;ed25519_point_mul/3 -->
 <g id="edge6" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_public_95_key_44_2_41__93_&#45;_91__47__40_ed25519_95_point_95_mul_44_3_41__93_">
 <title>ed25519_public_key/2&#45;&gt;ed25519_point_mul/3</title>
-<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
+<g id="a_edge6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M982.64,-642.37C1092.12,-620.89 1288.4,-582.37 1401.75,-560.12"/>
 <polygon fill="black" stroke="black" points="1402.17,-563.61 1411.31,-558.25 1400.82,-556.74 1402.17,-563.61"/>
 </a>
 </g>
-<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138">
+<g id="a_edge6&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="1213.57" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -284,7 +284,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_secret_expand/3</title>
 <polygon fill="cornsilk" stroke="black" points="546.31,-560 367.69,-560 367.69,-524 546.31,-524 546.31,-560"/>
 <text xml:space="preserve" text-anchor="start" x="375.69" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node13_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189">
+<g id="a_node13_4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="381.09" y="-543.71" font-family="monospace" font-size="11.00">ed25519_secret_expand/3</text>
 </a>
 </g>
@@ -296,12 +296,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_public_key/2&#45;&gt;ed25519_secret_expand/3 -->
 <g id="edge4" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_public_95_key_44_2_41__93_&#45;_91__47__40_ed25519_95_secret_95_expand_44_3_41__93_">
 <title>ed25519_public_key/2&#45;&gt;ed25519_secret_expand/3</title>
-<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
+<g id="a_edge4"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M835.26,-640.53C754.8,-619.79 620.81,-585.24 535.79,-563.32"/>
 <polygon fill="black" stroke="black" points="536.67,-559.93 526.11,-560.82 534.92,-566.71 536.67,-559.93"/>
 </a>
 </g>
-<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138">
+<g id="a_edge4&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="693.37" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -311,7 +311,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_base_point/1</title>
 <polygon fill="cornsilk" stroke="black" points="1139.41,-560 980.59,-560 980.59,-524 1139.41,-524 1139.41,-560"/>
 <text xml:space="preserve" text-anchor="start" x="988.59" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node24_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L298">
+<g id="a_node24_5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L298" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L298">
 <text xml:space="preserve" text-anchor="start" x="993.99" y="-543.71" font-family="monospace" font-size="11.00">ed25519_base_point/1</text>
 </a>
 </g>
@@ -323,12 +323,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_public_key/2&#45;&gt;ed25519_base_point/1 -->
 <g id="edge5" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_public_95_key_44_2_41__93_&#45;_91__47__40_ed25519_95_base_95_point_44_1_41__93_">
 <title>ed25519_public_key/2&#45;&gt;ed25519_base_point/1</title>
-<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
+<g id="a_edge5"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M919.42,-640.55C932.24,-627.46 950.85,-609.53 969,-596 983.66,-585.06 1000.77,-574.58 1016.17,-565.86"/>
 <polygon fill="black" stroke="black" points="1017.63,-569.05 1024.68,-561.14 1014.23,-562.93 1017.63,-569.05"/>
 </a>
 </g>
-<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138">
+<g id="a_edge5&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="969" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -338,7 +338,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_point_compress/2</title>
 <polygon fill="cornsilk" stroke="black" points="962.61,-560 777.39,-560 777.39,-524 962.61,-524 962.61,-560"/>
 <text xml:space="preserve" text-anchor="start" x="785.39" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node25_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305">
+<g id="a_node25_6"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305">
 <text xml:space="preserve" text-anchor="start" x="790.79" y="-543.71" font-family="monospace" font-size="11.00">ed25519_point_compress/2</text>
 </a>
 </g>
@@ -350,12 +350,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_public_key/2&#45;&gt;ed25519_point_compress/2 -->
 <g id="edge7" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_public_95_key_44_2_41__93_&#45;_91__47__40_ed25519_95_point_95_compress_44_2_41__93_">
 <title>ed25519_public_key/2&#45;&gt;ed25519_point_compress/2</title>
-<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
+<g id="a_edge7"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M897.99,-640.53C892.7,-622.11 884.29,-592.79 878.06,-571.1"/>
 <polygon fill="black" stroke="black" points="881.49,-570.36 875.37,-561.71 874.76,-572.29 881.49,-570.36"/>
 </a>
 </g>
-<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138">
+<g id="a_edge7&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="887.49" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -377,12 +377,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_public_key/2&#45;&gt;type::check/3 -->
 <g id="edge51" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_public_95_key_44_2_41__93_&#45;_91__58__58__40_type_44__47__40_check_44_3_41__41__93_">
 <title>ed25519_public_key/2&#45;&gt;type::check/3</title>
-<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
+<g id="a_edge51"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="calls">
 <path fill="none" stroke="black" d="M868.9,-640.65C849.42,-630.57 824.64,-617.43 803,-605 781.67,-592.76 758.3,-578.32 739.51,-566.46"/>
 <polygon fill="black" stroke="black" points="741.46,-563.55 731.14,-561.15 737.71,-569.47 741.46,-563.55"/>
 </a>
 </g>
-<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L138">
+<g id="a_edge51&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L138">
 <text xml:space="preserve" text-anchor="start" x="803" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -393,7 +393,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <g id="a_node3"><a xlink:title="Computes the 64&#45;byte Ed25519 Signature of Message using Seed. Not constant&#45;time; see the module&#45;level note on this section. Available only on backends with unbounded integer arithmetic.">
 <polygon fill="springgreen" stroke="black" points="591.61,-677 472.39,-677 472.39,-641 591.61,-641 591.61,-677"/>
 <text xml:space="preserve" text-anchor="start" x="480.39" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node3_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L52">
+<g id="a_node3_8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L52" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L52">
 <text xml:space="preserve" text-anchor="start" x="485.79" y="-660.71" font-family="monospace" font-size="11.00">ed25519_sign/3</text>
 </a>
 </g>
@@ -407,12 +407,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;ed25519_point_mul/3 -->
 <g id="edge10" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__47__40_ed25519_95_point_95_mul_44_3_41__93_">
 <title>ed25519_sign/3&#45;&gt;ed25519_point_mul/3</title>
-<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M592.04,-643.49C596.75,-642.57 601.44,-641.73 606,-641 779.64,-613.25 825.11,-623.23 1000,-605 1170.91,-587.18 1213.81,-583.74 1384,-560 1389.63,-559.21 1395.42,-558.37 1401.26,-557.5"/>
 <polygon fill="black" stroke="black" points="1401.65,-560.98 1411,-556.01 1400.59,-554.06 1401.65,-560.98"/>
 </a>
 </g>
-<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge10&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="1081.34" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -422,7 +422,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_q/1</title>
 <polygon fill="cornsilk" stroke="black" points="117.71,-443 18.29,-443 18.29,-407 117.71,-407 117.71,-443"/>
 <text xml:space="preserve" text-anchor="start" x="26.29" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node7_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L208">
+<g id="a_node7_9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L208" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L208">
 <text xml:space="preserve" text-anchor="start" x="31.69" y="-426.71" font-family="monospace" font-size="11.00">ed25519_q/1</text>
 </a>
 </g>
@@ -434,12 +434,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;ed25519_q/1 -->
 <g id="edge13" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__47__40_ed25519_95_q_44_1_41__93_">
 <title>ed25519_sign/3&#45;&gt;ed25519_q/1</title>
-<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M472.02,-652.76C366.45,-642.21 154.11,-614.61 107,-560 81.26,-530.17 72.49,-484.18 69.51,-454.58"/>
 <polygon fill="black" stroke="black" points="73.02,-454.56 68.7,-444.88 66.04,-455.14 73.02,-454.56"/>
 </a>
 </g>
-<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge13&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="107" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -449,7 +449,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>int_to_le_bytes_fixed/3</title>
 <polygon fill="cornsilk" stroke="black" points="664.31,-443 485.69,-443 485.69,-407 664.31,-407 664.31,-443"/>
 <text xml:space="preserve" text-anchor="start" x="493.69" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node11_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L106">
+<g id="a_node11_10"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="499.09" y="-426.71" font-family="monospace" font-size="11.00">int_to_le_bytes_fixed/3</text>
 </a>
 </g>
@@ -461,12 +461,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;int_to_le_bytes_fixed/3 -->
 <g id="edge14" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__47__40_int_95_to_95_le_95_bytes_95_fixed_44_3_41__93_">
 <title>ed25519_sign/3&#45;&gt;int_to_le_bytes_fixed/3</title>
-<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M536.5,-640.74C541.49,-621.24 549.54,-588.49 555,-560 561.91,-523.94 567.83,-482.04 571.4,-454.82"/>
 <polygon fill="black" stroke="black" points="574.87,-455.29 572.67,-444.92 567.92,-454.4 574.87,-455.29"/>
 </a>
 </g>
-<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge14&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="561.1" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -474,12 +474,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;ed25519_secret_expand/3 -->
 <g id="edge8" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__47__40_ed25519_95_secret_95_expand_44_3_41__93_">
 <title>ed25519_sign/3&#45;&gt;ed25519_secret_expand/3</title>
-<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge8"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M520.61,-640.53C508.31,-621.68 488.58,-591.43 474.36,-569.61"/>
 <polygon fill="black" stroke="black" points="477.47,-567.99 469.08,-561.52 471.61,-571.81 477.47,-567.99"/>
 </a>
 </g>
-<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge8&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="496.75" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -489,7 +489,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_sha512_modq/2</title>
 <polygon fill="cornsilk" stroke="black" points="349.71,-560 184.29,-560 184.29,-524 349.71,-524 349.71,-560"/>
 <text xml:space="preserve" text-anchor="start" x="192.29" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node14_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197">
+<g id="a_node14_11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197">
 <text xml:space="preserve" text-anchor="start" x="197.69" y="-543.71" font-family="monospace" font-size="11.00">ed25519_sha512_modq/2</text>
 </a>
 </g>
@@ -501,12 +501,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;ed25519_sha512_modq/2 -->
 <g id="edge12" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__47__40_ed25519_95_sha512_95_modq_44_2_41__93_">
 <title>ed25519_sign/3&#45;&gt;ed25519_sha512_modq/2</title>
-<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge12"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M491.75,-640.53C445.12,-620.3 368.21,-586.92 317.58,-564.95"/>
 <polygon fill="black" stroke="black" points="319.15,-561.81 308.58,-561.04 316.36,-568.24 319.15,-561.81"/>
 </a>
 </g>
-<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge12&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="407.45" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -514,12 +514,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;ed25519_base_point/1 -->
 <g id="edge9" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__47__40_ed25519_95_base_95_point_44_1_41__93_">
 <title>ed25519_sign/3&#45;&gt;ed25519_base_point/1</title>
-<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge9"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M592.1,-643.84C596.8,-642.84 601.47,-641.88 606,-641 704.97,-621.7 732.36,-630.19 830,-605 841.43,-602.05 843.71,-599.48 855,-596 894,-583.96 937.74,-572.4 974.76,-563.16"/>
 <polygon fill="black" stroke="black" points="975.19,-566.66 984.05,-560.86 973.5,-559.87 975.19,-566.66"/>
 </a>
 </g>
-<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge9&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="855" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -527,12 +527,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;ed25519_point_compress/2 -->
 <g id="edge11" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__47__40_ed25519_95_point_95_compress_44_2_41__93_">
 <title>ed25519_sign/3&#45;&gt;ed25519_point_compress/2</title>
-<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge11"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M591.82,-643.08C640.33,-630.77 704.66,-613.94 730,-605 762.2,-593.64 797.33,-578.07 824.35,-565.38"/>
 <polygon fill="black" stroke="black" points="825.75,-568.58 833.28,-561.14 822.75,-562.26 825.75,-568.58"/>
 </a>
 </g>
-<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge11&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="753.45" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -540,12 +540,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;type::check/3 -->
 <g id="edge52" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__58__58__40_type_44__47__40_check_44_3_41__41__93_">
 <title>ed25519_sign/3&#45;&gt;type::check/3</title>
-<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge52"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M557.97,-640.53C587.31,-620.8 635.21,-588.59 667.87,-566.62"/>
 <polygon fill="black" stroke="black" points="669.46,-569.77 675.81,-561.29 665.56,-563.96 669.46,-569.77"/>
 </a>
 </g>
-<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge52&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="622.63" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -567,12 +567,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sign/3&#45;&gt;list::append/3 -->
 <g id="edge53" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sign_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_append_44_3_41__41__93_">
 <title>ed25519_sign/3&#45;&gt;list::append/3</title>
-<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
+<g id="a_edge53"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="calls">
 <path fill="none" stroke="black" d="M471.95,-651.55C374.17,-639.68 187.46,-610.8 148,-560 122.88,-527.68 150.12,-480.92 172.36,-452.04"/>
 <polygon fill="black" stroke="black" points="174.87,-454.51 178.39,-444.52 169.4,-450.13 174.87,-454.51"/>
 </a>
 </g>
-<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L146">
+<g id="a_edge53&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L146">
 <text xml:space="preserve" text-anchor="start" x="148" y="-539.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -583,7 +583,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <g id="a_node4"><a xlink:title="Succeeds if Signature is a valid Ed25519 signature of Message under PublicKey. Fails for malformed inputs, invalid signatures, non&#45;canonical S, or a non&#45;canonical or small&#45;order PublicKey or R component. Available only on backends with unbounded integer arithmetic.">
 <polygon fill="springgreen" stroke="black" points="1166.21,-938 1033.79,-938 1033.79,-902 1166.21,-902 1166.21,-938"/>
 <text xml:space="preserve" text-anchor="start" x="1041.79" y="-922.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node4_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L69" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L69">
+<g id="a_node4_13"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L69" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L69">
 <text xml:space="preserve" text-anchor="start" x="1047.19" y="-921.71" font-family="monospace" font-size="11.00">ed25519_verify/3</text>
 </a>
 </g>
@@ -600,7 +600,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <g id="a_node5"><a xlink:title="Decodes a canonical 32&#45;byte Ed25519 point and rejects points of small order.">
 <polygon fill="#ff6a6a" stroke="black" points="1291.01,-821 1118.99,-821 1118.99,-785 1291.01,-785 1291.01,-821"/>
 <text xml:space="preserve" text-anchor="start" x="1126.99" y="-805.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node5_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L76">
+<g id="a_node5_14"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L76" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L76">
 <text xml:space="preserve" text-anchor="start" x="1132.39" y="-804.71" font-family="monospace" font-size="11.00">ed25519_decode_point/2</text>
 </a>
 </g>
@@ -614,12 +614,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;ed25519_decode_point/2 -->
 <g id="edge17" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__47__40_ed25519_95_decode_95_point_44_2_41__93_">
 <title>ed25519_verify/3&#45;&gt;ed25519_decode_point/2</title>
-<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1115.95,-901.53C1133.39,-882.43 1161.53,-851.61 1181.51,-829.73"/>
 <polygon fill="black" stroke="black" points="1184.07,-832.12 1188.23,-822.37 1178.9,-827.4 1184.07,-832.12"/>
 </a>
 </g>
-<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge17&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1155.65" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -627,12 +627,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;ed25519_point_mul/3 -->
 <g id="edge20" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__47__40_ed25519_95_point_95_mul_44_3_41__93_">
 <title>ed25519_verify/3&#45;&gt;ed25519_point_mul/3</title>
-<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1152.71,-901.63C1195.72,-885.58 1256.3,-858.54 1300,-821 1314.78,-808.31 1311.02,-798.56 1325,-785 1356.59,-754.35 1470.02,-715.68 1491,-677 1508.84,-644.11 1503.48,-599.65 1497.02,-571.15"/>
 <polygon fill="black" stroke="black" points="1500.51,-570.68 1494.71,-561.81 1493.71,-572.36 1500.51,-570.68"/>
 </a>
 </g>
-<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge20&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1449.03" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -640,12 +640,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;ed25519_q/1 -->
 <g id="edge16" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__47__40_ed25519_95_q_44_1_41__93_">
 <title>ed25519_verify/3&#45;&gt;ed25519_q/1</title>
-<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1033.55,-916.34C931.83,-911.4 731.79,-898.19 565,-866 494.57,-852.41 477.89,-844.16 410,-821 327.28,-792.79 305.41,-787.62 227,-749 171.2,-721.52 145.16,-726.12 107,-677 55.76,-611.05 58.99,-505.31 64.14,-454.75"/>
 <polygon fill="black" stroke="black" points="67.6,-455.25 65.25,-444.92 60.65,-454.46 67.6,-455.25"/>
 </a>
 </g>
-<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge16&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="107" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -655,7 +655,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>le_bytes_to_int/2</title>
 <polygon fill="cornsilk" stroke="black" points="821.51,-443 682.49,-443 682.49,-407 821.51,-407 821.51,-443"/>
 <text xml:space="preserve" text-anchor="start" x="690.49" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node9_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L97">
+<g id="a_node9_15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="695.89" y="-426.71" font-family="monospace" font-size="11.00">le_bytes_to_int/2</text>
 </a>
 </g>
@@ -667,12 +667,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;le_bytes_to_int/2 -->
 <g id="edge15" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__47__40_le_95_bytes_95_to_95_int_44_2_41__93_">
 <title>ed25519_verify/3&#45;&gt;le_bytes_to_int/2</title>
-<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge15"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1033.38,-916.58C903.27,-910.04 628,-886.44 628,-804 628,-804 628,-804 628,-599.5 628,-565.65 621.86,-553.75 638,-524 649.72,-502.39 661.35,-504.02 680,-488 694.23,-475.77 710.03,-462.17 723.2,-450.83"/>
 <polygon fill="black" stroke="black" points="725.4,-453.55 730.69,-444.37 720.83,-448.25 725.4,-453.55"/>
 </a>
 </g>
-<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge15&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="628" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -680,12 +680,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;ed25519_sha512_modq/2 -->
 <g id="edge18" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__47__40_ed25519_95_sha512_95_modq_44_2_41__93_">
 <title>ed25519_verify/3&#45;&gt;ed25519_sha512_modq/2</title>
-<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge18"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1033.38,-916.64C919.97,-911.8 694.68,-898.33 623,-866 468.15,-796.15 334.48,-633.17 286.21,-569.32"/>
 <polygon fill="black" stroke="black" points="289.16,-567.42 280.36,-561.51 283.55,-571.62 289.16,-567.42"/>
 </a>
 </g>
-<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge18&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="449.04" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -695,7 +695,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_point_add/3</title>
 <polygon fill="cornsilk" stroke="black" points="1585.11,-326 1432.89,-326 1432.89,-290 1585.11,-290 1585.11,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1440.89" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node20_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L241">
+<g id="a_node20_16"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L241">
 <text xml:space="preserve" text-anchor="start" x="1446.29" y="-309.71" font-family="monospace" font-size="11.00">ed25519_point_add/3</text>
 </a>
 </g>
@@ -707,12 +707,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;ed25519_point_add/3 -->
 <g id="edge21" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__47__40_ed25519_95_point_95_add_44_3_41__93_">
 <title>ed25519_verify/3&#45;&gt;ed25519_point_add/3</title>
-<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1156.6,-901.55C1184.14,-892.29 1217.4,-879.94 1246,-866 1279.92,-849.47 1291.45,-847.82 1318,-821 1331.19,-807.67 1324.96,-796.19 1340,-785 1390.51,-747.42 1427.92,-788.43 1477,-749 1600.17,-650.05 1619.61,-558.27 1574,-407 1565.88,-380.08 1547.69,-353.76 1532.6,-335.18"/>
 <polygon fill="black" stroke="black" points="1535.37,-333.04 1526.26,-327.63 1530.01,-337.54 1535.37,-333.04"/>
 </a>
 </g>
-<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge21&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1589.2" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -722,7 +722,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_point_equal/2</title>
 <polygon fill="cornsilk" stroke="black" points="1198.71,-749 1033.29,-749 1033.29,-713 1198.71,-713 1198.71,-749"/>
 <text xml:space="preserve" text-anchor="start" x="1041.29" y="-733.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node22_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L266" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L266">
+<g id="a_node22_17"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L266" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L266">
 <text xml:space="preserve" text-anchor="start" x="1046.69" y="-732.71" font-family="monospace" font-size="11.00">ed25519_point_equal/2</text>
 </a>
 </g>
@@ -734,12 +734,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;ed25519_point_equal/2 -->
 <g id="edge22" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__47__40_ed25519_95_point_95_equal_44_2_41__93_">
 <title>ed25519_verify/3&#45;&gt;ed25519_point_equal/2</title>
-<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1101.08,-901.64C1102.73,-876.07 1106.07,-826.81 1110,-785 1110.75,-777.04 1111.67,-768.42 1112.57,-760.5"/>
 <polygon fill="black" stroke="black" points="1116.04,-761.01 1113.71,-750.67 1109.08,-760.2 1116.04,-761.01"/>
 </a>
 </g>
-<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge22&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1104.07" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -747,12 +747,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;ed25519_base_point/1 -->
 <g id="edge19" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__47__40_ed25519_95_base_95_point_44_1_41__93_">
 <title>ed25519_verify/3&#45;&gt;ed25519_base_point/1</title>
-<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge19"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1084.98,-901.69C1060.81,-872.55 1014.26,-810.82 997,-749 992.1,-731.46 996.65,-616.08 1006,-596 1010.91,-585.46 1018.88,-575.87 1027.2,-567.84"/>
 <polygon fill="black" stroke="black" points="1029.32,-570.65 1034.42,-561.36 1024.64,-565.44 1029.32,-570.65"/>
 </a>
 </g>
-<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge19&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="997" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -760,12 +760,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;list::append/3 -->
 <g id="edge56" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_append_44_3_41__41__93_">
 <title>ed25519_verify/3&#45;&gt;list::append/3</title>
-<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge56"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1033.57,-917.88C936.95,-914.91 752.63,-904.24 601,-866 549.78,-853.08 537.9,-845.31 491,-821 299.55,-721.78 185.65,-749.09 82,-560 58.22,-516.61 110.23,-474.28 151.35,-449.17"/>
 <polygon fill="black" stroke="black" points="153.12,-452.19 159.95,-444.09 149.56,-446.16 153.12,-452.19"/>
 </a>
 </g>
-<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge56&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="173.76" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -787,12 +787,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;type::valid/2 -->
 <g id="edge54" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__58__58__40_type_44__47__40_valid_44_2_41__41__93_">
 <title>ed25519_verify/3&#45;&gt;type::valid/2</title>
-<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge54"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1166.6,-912.97C1215.38,-906.47 1282.05,-893.12 1335,-866 1352.78,-856.89 1369.64,-842.22 1382.36,-829.43"/>
 <polygon fill="black" stroke="black" points="1384.64,-832.11 1389.03,-822.47 1379.59,-827.26 1384.64,-832.11"/>
 </a>
 </g>
-<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge54&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1348.09" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -814,12 +814,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_verify/3&#45;&gt;list::take/4 -->
 <g id="edge55" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_verify_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_take_44_4_41__41__93_">
 <title>ed25519_verify/3&#45;&gt;list::take/4</title>
-<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
+<g id="a_edge55"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="calls">
 <path fill="none" stroke="black" d="M1166.55,-910.14C1223.63,-901.64 1307.7,-886.99 1379,-866 1415.24,-855.33 1454.72,-839.21 1484.5,-826.08"/>
 <polygon fill="black" stroke="black" points="1485.92,-829.28 1493.63,-822.01 1483.07,-822.89 1485.92,-829.28"/>
 </a>
 </g>
-<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L166">
+<g id="a_edge55&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L166">
 <text xml:space="preserve" text-anchor="start" x="1404.7" y="-859.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -829,7 +829,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_point_decompress/3</title>
 <polygon fill="cornsilk" stroke="black" points="1375.21,-560 1176.79,-560 1176.79,-524 1375.21,-524 1375.21,-560"/>
 <text xml:space="preserve" text-anchor="start" x="1184.79" y="-544.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node26_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324">
+<g id="a_node26_20"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324">
 <text xml:space="preserve" text-anchor="start" x="1190.19" y="-543.71" font-family="monospace" font-size="11.00">ed25519_point_decompress/3</text>
 </a>
 </g>
@@ -841,12 +841,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_decode_point/2&#45;&gt;ed25519_point_decompress/3 -->
 <g id="edge42" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_decode_95_point_44_2_41__93_&#45;_91__47__40_ed25519_95_point_95_decompress_44_3_41__93_">
 <title>ed25519_decode_point/2&#45;&gt;ed25519_point_decompress/3</title>
-<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L314" xlink:title="calls">
+<g id="a_edge42"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L314" xlink:title="calls">
 <path fill="none" stroke="black" d="M1203.17,-784.57C1200.62,-754.46 1197.94,-691.12 1214,-641 1222.47,-614.55 1239.81,-588.15 1254.01,-569.42"/>
 <polygon fill="black" stroke="black" points="1256.75,-571.6 1260.15,-561.56 1251.24,-567.29 1256.75,-571.6"/>
 </a>
 </g>
-<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L314">
+<g id="a_edge42&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L314">
 <text xml:space="preserve" text-anchor="start" x="1214" y="-656.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -856,7 +856,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_point_has_small_order/1</title>
 <polygon fill="cornsilk" stroke="black" points="1481.72,-677 1250.28,-677 1250.28,-641 1481.72,-641 1481.72,-677"/>
 <text xml:space="preserve" text-anchor="start" x="1258.28" y="-661.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node27_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L339" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L339">
+<g id="a_node27_21"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L339" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L339">
 <text xml:space="preserve" text-anchor="start" x="1263.68" y="-660.71" font-family="monospace" font-size="11.00">ed25519_point_has_small_order/1</text>
 </a>
 </g>
@@ -868,12 +868,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_decode_point/2&#45;&gt;ed25519_point_has_small_order/1 -->
 <g id="edge43" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_decode_95_point_44_2_41__93_&#45;_91__47__40_ed25519_95_point_95_has_95_small_95_order_44_1_41__93_">
 <title>ed25519_decode_point/2&#45;&gt;ed25519_point_has_small_order/1</title>
-<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L314" xlink:title="calls">
+<g id="a_edge43"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L314" xlink:title="calls">
 <path fill="none" stroke="black" d="M1224.74,-784.59C1253.14,-759.54 1305.66,-713.22 1338.04,-684.66"/>
 <polygon fill="black" stroke="black" points="1340.28,-687.35 1345.46,-678.11 1335.65,-682.1 1340.28,-687.35"/>
 </a>
 </g>
-<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L314">
+<g id="a_edge43&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L314" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L314">
 <text xml:space="preserve" text-anchor="start" x="1304.66" y="-728.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -883,7 +883,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_point_mul/4</title>
 <polygon fill="cornsilk" stroke="black" points="1565.11,-443 1412.89,-443 1412.89,-407 1565.11,-407 1565.11,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1420.89" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node21_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L254">
+<g id="a_node21_22"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L254" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L254">
 <text xml:space="preserve" text-anchor="start" x="1426.29" y="-426.71" font-family="monospace" font-size="11.00">ed25519_point_mul/4</text>
 </a>
 </g>
@@ -895,12 +895,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_mul/3&#45;&gt;ed25519_point_mul/4 -->
 <g id="edge31" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_mul_44_3_41__93_&#45;_91__47__40_ed25519_95_point_95_mul_44_4_41__93_">
 <title>ed25519_point_mul/3&#45;&gt;ed25519_point_mul/4</title>
-<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L251" xlink:title="calls">
+<g id="a_edge31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L251" xlink:title="calls">
 <path fill="none" stroke="black" d="M1489,-523.53C1489,-505.28 1489,-476.33 1489,-454.7"/>
 <polygon fill="black" stroke="black" points="1492.5,-454.77 1489,-444.77 1485.5,-454.77 1492.5,-454.77"/>
 </a>
 </g>
-<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L251" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L251">
+<g id="a_edge31&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L251" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L251">
 <text xml:space="preserve" text-anchor="start" x="1489" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -910,7 +910,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_p/1</title>
 <polygon fill="cornsilk" stroke="black" points="1144.71,-209 1045.29,-209 1045.29,-173 1144.71,-173 1144.71,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1053.29" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node8_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L205">
+<g id="a_node8_23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L205" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L205">
 <text xml:space="preserve" text-anchor="start" x="1058.69" y="-192.71" font-family="monospace" font-size="11.00">ed25519_p/1</text>
 </a>
 </g>
@@ -924,7 +924,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>le_bytes_to_int/4</title>
 <polygon fill="cornsilk" stroke="black" points="791.51,-326 652.49,-326 652.49,-290 791.51,-290 791.51,-326"/>
 <text xml:space="preserve" text-anchor="start" x="660.49" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node10_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L100">
+<g id="a_node10_24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L100" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L100">
 <text xml:space="preserve" text-anchor="start" x="665.89" y="-309.71" font-family="monospace" font-size="11.00">le_bytes_to_int/4</text>
 </a>
 </g>
@@ -936,12 +936,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- le_bytes_to_int/2&#45;&gt;le_bytes_to_int/4 -->
 <g id="edge1" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_le_95_bytes_95_to_95_int_44_2_41__93_&#45;_91__47__40_le_95_bytes_95_to_95_int_44_4_41__93_">
 <title>le_bytes_to_int/2&#45;&gt;le_bytes_to_int/4</title>
-<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L97" xlink:title="calls">
+<g id="a_edge1"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L97" xlink:title="calls">
 <path fill="none" stroke="black" d="M747.44,-406.53C742.64,-388.11 734.99,-358.79 729.33,-337.1"/>
 <polygon fill="black" stroke="black" points="732.79,-336.51 726.88,-327.72 726.02,-338.28 732.79,-336.51"/>
 </a>
 </g>
-<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L97">
+<g id="a_edge1&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L97" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L97">
 <text xml:space="preserve" text-anchor="start" x="737.9" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -951,7 +951,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>int_to_le_bytes_fixed_loop/2</title>
 <polygon fill="cornsilk" stroke="black" points="634.82,-326 423.18,-326 423.18,-290 634.82,-290 634.82,-326"/>
 <text xml:space="preserve" text-anchor="start" x="431.18" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node12_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L110">
+<g id="a_node12_25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L110" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L110">
 <text xml:space="preserve" text-anchor="start" x="436.58" y="-309.71" font-family="monospace" font-size="11.00">int_to_le_bytes_fixed_loop/2</text>
 </a>
 </g>
@@ -963,12 +963,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- int_to_le_bytes_fixed/3&#45;&gt;int_to_le_bytes_fixed_loop/2 -->
 <g id="edge2" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_int_95_to_95_le_95_bytes_95_fixed_44_3_41__93_&#45;_91__47__40_int_95_to_95_le_95_bytes_95_fixed_95_loop_44_2_41__93_">
 <title>int_to_le_bytes_fixed/3&#45;&gt;int_to_le_bytes_fixed_loop/2</title>
-<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L106" xlink:title="calls">
+<g id="a_edge2"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L106" xlink:title="calls">
 <path fill="none" stroke="black" d="M568.01,-406.53C560.61,-388.02 548.81,-358.52 540.12,-336.8"/>
 <polygon fill="black" stroke="black" points="543.43,-335.64 536.46,-327.66 536.93,-338.24 543.43,-335.64"/>
 </a>
 </g>
-<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L106">
+<g id="a_edge2&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="553.38" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -990,12 +990,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- int_to_le_bytes_fixed/3&#45;&gt;list::length/2 -->
 <g id="edge50" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_int_95_to_95_le_95_bytes_95_fixed_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>int_to_le_bytes_fixed/3&#45;&gt;list::length/2</title>
-<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L106" xlink:title="calls">
+<g id="a_edge50"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L106" xlink:title="calls">
 <path fill="none" stroke="black" d="M540.22,-406.53C500.26,-386.47 434.57,-353.48 390.81,-331.5"/>
 <polygon fill="black" stroke="black" points="392.59,-328.48 382.08,-327.12 389.45,-334.74 392.59,-328.48"/>
 </a>
 </g>
-<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L106">
+<g id="a_edge50&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L106" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L106">
 <text xml:space="preserve" text-anchor="start" x="467.37" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1003,12 +1003,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_secret_expand/3&#45;&gt;le_bytes_to_int/2 -->
 <g id="edge23" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_secret_95_expand_44_3_41__93_&#45;_91__47__40_le_95_bytes_95_to_95_int_44_2_41__93_">
 <title>ed25519_secret_expand/3&#45;&gt;le_bytes_to_int/2</title>
-<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="calls">
+<g id="a_edge23"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="calls">
 <path fill="none" stroke="black" d="M523.24,-523.62C555.85,-514.33 595.48,-501.94 630,-488 657.92,-476.73 688.1,-461.42 711.46,-448.83"/>
 <polygon fill="black" stroke="black" points="712.91,-452.03 720.02,-444.17 709.56,-445.88 712.91,-452.03"/>
 </a>
 </g>
-<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189">
+<g id="a_edge23&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="650.57" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1016,12 +1016,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_secret_expand/3&#45;&gt;list::length/2 -->
 <g id="edge58" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_secret_95_expand_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_length_44_2_41__41__93_">
 <title>ed25519_secret_expand/3&#45;&gt;list::length/2</title>
-<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="calls">
+<g id="a_edge58"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="calls">
 <path fill="none" stroke="black" d="M453.23,-523.88C447.11,-497.78 433.68,-446.87 414,-407 401.22,-381.11 382.19,-354.35 367.5,-335.34"/>
 <polygon fill="black" stroke="black" points="370.35,-333.31 361.42,-327.61 364.85,-337.63 370.35,-333.31"/>
 </a>
 </g>
-<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189">
+<g id="a_edge58&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="429.1" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1029,12 +1029,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_secret_expand/3&#45;&gt;list::append/3 -->
 <g id="edge59" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_secret_95_expand_44_3_41__93_&#45;_91__58__58__40_list_44__47__40_append_44_3_41__41__93_">
 <title>ed25519_secret_expand/3&#45;&gt;list::append/3</title>
-<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="calls">
+<g id="a_edge59"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="calls">
 <path fill="none" stroke="black" d="M409.76,-523.52C383.67,-513.6 350.81,-500.67 322,-488 293.99,-475.69 263.14,-460.66 238.86,-448.49"/>
 <polygon fill="black" stroke="black" points="240.74,-445.51 230.23,-444.14 237.59,-451.77 240.74,-445.51"/>
 </a>
 </g>
-<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189">
+<g id="a_edge59&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="322" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1056,12 +1056,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_secret_expand/3&#45;&gt;sha512::digest/2 -->
 <g id="edge57" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_secret_95_expand_44_3_41__93_&#45;_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__93_">
 <title>ed25519_secret_expand/3&#45;&gt;sha512::digest/2</title>
-<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="calls">
+<g id="a_edge57"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="calls">
 <path fill="none" stroke="black" d="M408.23,-523.62C390.62,-515.23 371.92,-503.54 359,-488 351.16,-478.58 346.38,-466.02 343.46,-454.68"/>
 <polygon fill="black" stroke="black" points="346.9,-453.99 341.37,-444.95 340.05,-455.46 346.9,-453.99"/>
 </a>
 </g>
-<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L189">
+<g id="a_edge57&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L189">
 <text xml:space="preserve" text-anchor="start" x="359" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1069,12 +1069,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sha512_modq/2&#45;&gt;ed25519_q/1 -->
 <g id="edge25" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sha512_95_modq_44_2_41__93_&#45;_91__47__40_ed25519_95_q_44_1_41__93_">
 <title>ed25519_sha512_modq/2&#45;&gt;ed25519_q/1</title>
-<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197" xlink:title="calls">
+<g id="a_edge25"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197" xlink:title="calls">
 <path fill="none" stroke="black" d="M236.78,-523.53C202.34,-503.63 145.93,-471.04 107.91,-449.06"/>
 <polygon fill="black" stroke="black" points="109.9,-446.17 99.49,-444.2 106.4,-452.23 109.9,-446.17"/>
 </a>
 </g>
-<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197">
+<g id="a_edge25&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197">
 <text xml:space="preserve" text-anchor="start" x="173.47" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1082,12 +1082,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sha512_modq/2&#45;&gt;le_bytes_to_int/2 -->
 <g id="edge24" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sha512_95_modq_44_2_41__93_&#45;_91__47__40_le_95_bytes_95_to_95_int_44_2_41__93_">
 <title>ed25519_sha512_modq/2&#45;&gt;le_bytes_to_int/2</title>
-<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197" xlink:title="calls">
+<g id="a_edge24"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197" xlink:title="calls">
 <path fill="none" stroke="black" d="M340.66,-523.53C429.79,-502.4 579.32,-466.95 671.43,-445.1"/>
 <polygon fill="black" stroke="black" points="671.98,-448.57 680.9,-442.86 670.36,-441.76 671.98,-448.57"/>
 </a>
 </g>
-<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197">
+<g id="a_edge24&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197">
 <text xml:space="preserve" text-anchor="start" x="524.04" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1095,12 +1095,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_sha512_modq/2&#45;&gt;sha512::digest/2 -->
 <g id="edge60" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_sha512_95_modq_44_2_41__93_&#45;_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__93_">
 <title>ed25519_sha512_modq/2&#45;&gt;sha512::digest/2</title>
-<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197" xlink:title="calls">
+<g id="a_edge60"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197" xlink:title="calls">
 <path fill="none" stroke="black" d="M259.5,-523.69C255.06,-510.66 251.6,-492.77 259,-479 265.46,-466.96 276,-457.19 287.33,-449.48"/>
 <polygon fill="black" stroke="black" points="289.05,-452.54 295.69,-444.28 285.35,-446.59 289.05,-452.54"/>
 </a>
 </g>
-<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L197">
+<g id="a_edge60&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L197">
 <text xml:space="preserve" text-anchor="start" x="259" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1110,7 +1110,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_d/1</title>
 <polygon fill="cornsilk" stroke="black" points="1507.71,-209 1408.29,-209 1408.29,-173 1507.71,-173 1507.71,-209"/>
 <text xml:space="preserve" text-anchor="start" x="1416.29" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node15_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L211" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L211">
+<g id="a_node15_28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L211" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L211">
 <text xml:space="preserve" text-anchor="start" x="1421.69" y="-192.71" font-family="monospace" font-size="11.00">ed25519_d/1</text>
 </a>
 </g>
@@ -1124,7 +1124,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_modp_inv/2</title>
 <polygon fill="cornsilk" stroke="black" points="975.81,-326 830.19,-326 830.19,-290 975.81,-290 975.81,-326"/>
 <text xml:space="preserve" text-anchor="start" x="838.19" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node16_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L213">
+<g id="a_node16_29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L213">
 <text xml:space="preserve" text-anchor="start" x="843.59" y="-309.71" font-family="monospace" font-size="11.00">ed25519_modp_inv/2</text>
 </a>
 </g>
@@ -1136,12 +1136,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_modp_inv/2&#45;&gt;ed25519_p/1 -->
 <g id="edge26" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_modp_95_inv_44_2_41__93_&#45;_91__47__40_ed25519_95_p_44_1_41__93_">
 <title>ed25519_modp_inv/2&#45;&gt;ed25519_p/1</title>
-<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L213" xlink:title="calls">
+<g id="a_edge26"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L213" xlink:title="calls">
 <path fill="none" stroke="black" d="M923.42,-289.75C939.54,-276.59 962.91,-258.49 985,-245 1003.54,-233.67 1024.88,-222.92 1043.79,-214.1"/>
 <polygon fill="black" stroke="black" points="1045.01,-217.39 1052.64,-210.03 1042.09,-211.02 1045.01,-217.39"/>
 </a>
 </g>
-<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L213">
+<g id="a_edge26&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L213">
 <text xml:space="preserve" text-anchor="start" x="985" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1151,7 +1151,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_modexp/4</title>
 <polygon fill="cornsilk" stroke="black" points="935.21,-209 802.79,-209 802.79,-173 935.21,-173 935.21,-209"/>
 <text xml:space="preserve" text-anchor="start" x="810.79" y="-193.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node17_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L218">
+<g id="a_node17_30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="816.19" y="-192.71" font-family="monospace" font-size="11.00">ed25519_modexp/4</text>
 </a>
 </g>
@@ -1163,12 +1163,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_modp_inv/2&#45;&gt;ed25519_modexp/4 -->
 <g id="edge27" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_modp_95_inv_44_2_41__93_&#45;_91__47__40_ed25519_95_modexp_44_4_41__93_">
 <title>ed25519_modp_inv/2&#45;&gt;ed25519_modexp/4</title>
-<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L213" xlink:title="calls">
+<g id="a_edge27"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L213" xlink:title="calls">
 <path fill="none" stroke="black" d="M894.27,-289.72C889.45,-279.54 883.7,-266.29 880,-254 876.77,-243.28 874.36,-231.21 872.64,-220.59"/>
 <polygon fill="black" stroke="black" points="876.12,-220.23 871.19,-210.86 869.2,-221.26 876.12,-220.23"/>
 </a>
 </g>
-<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L213">
+<g id="a_edge27&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L213" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L213">
 <text xml:space="preserve" text-anchor="start" x="880" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1178,7 +1178,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_modexp/5</title>
 <polygon fill="cornsilk" stroke="black" points="935.21,-92 802.79,-92 802.79,-56 935.21,-56 935.21,-92"/>
 <text xml:space="preserve" text-anchor="start" x="810.79" y="-76.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node18_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L222" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L222">
+<g id="a_node18_31"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L222" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L222">
 <text xml:space="preserve" text-anchor="start" x="816.19" y="-75.71" font-family="monospace" font-size="11.00">ed25519_modexp/5</text>
 </a>
 </g>
@@ -1190,12 +1190,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_modexp/4&#45;&gt;ed25519_modexp/5 -->
 <g id="edge28" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_modexp_44_4_41__93_&#45;_91__47__40_ed25519_95_modexp_44_5_41__93_">
 <title>ed25519_modexp/4&#45;&gt;ed25519_modexp/5</title>
-<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L218" xlink:title="calls">
+<g id="a_edge28"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L218" xlink:title="calls">
 <path fill="none" stroke="black" d="M869,-172.53C869,-154.28 869,-125.33 869,-103.7"/>
 <polygon fill="black" stroke="black" points="872.5,-103.77 869,-93.77 865.5,-103.77 872.5,-103.77"/>
 </a>
 </g>
-<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L218">
+<g id="a_edge28&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L218" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L218">
 <text xml:space="preserve" text-anchor="start" x="869" y="-130.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1205,7 +1205,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_modp_sqrt_m1/1</title>
 <polygon fill="cornsilk" stroke="black" points="1312.01,-326 1139.99,-326 1139.99,-290 1312.01,-290 1312.01,-326"/>
 <text xml:space="preserve" text-anchor="start" x="1147.99" y="-310.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node19_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L235">
+<g id="a_node19_32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L235" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L235">
 <text xml:space="preserve" text-anchor="start" x="1153.39" y="-309.71" font-family="monospace" font-size="11.00">ed25519_modp_sqrt_m1/1</text>
 </a>
 </g>
@@ -1217,12 +1217,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_add/3&#45;&gt;ed25519_p/1 -->
 <g id="edge29" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_add_44_3_41__93_&#45;_91__47__40_ed25519_95_p_44_1_41__93_">
 <title>ed25519_point_add/3&#45;&gt;ed25519_p/1</title>
-<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L241" xlink:title="calls">
+<g id="a_edge29"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L241" xlink:title="calls">
 <path fill="none" stroke="black" d="M1478.17,-289.62C1452.19,-275.67 1413.66,-256.57 1378,-245 1303.56,-220.86 1214.32,-206.42 1156.23,-198.85"/>
 <polygon fill="black" stroke="black" points="1156.9,-195.41 1146.54,-197.62 1156.02,-202.35 1156.9,-195.41"/>
 </a>
 </g>
-<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L241">
+<g id="a_edge29&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L241">
 <text xml:space="preserve" text-anchor="start" x="1400.29" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1230,12 +1230,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_add/3&#45;&gt;ed25519_d/1 -->
 <g id="edge30" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_add_44_3_41__93_&#45;_91__47__40_ed25519_95_d_44_1_41__93_">
 <title>ed25519_point_add/3&#45;&gt;ed25519_d/1</title>
-<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L241" xlink:title="calls">
+<g id="a_edge30"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L241" xlink:title="calls">
 <path fill="none" stroke="black" d="M1501.25,-289.53C1493.01,-270.94 1479.84,-241.24 1470.2,-219.5"/>
 <polygon fill="black" stroke="black" points="1473.52,-218.36 1466.27,-210.64 1467.12,-221.2 1473.52,-218.36"/>
 </a>
 </g>
-<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L241">
+<g id="a_edge30&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L241" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L241">
 <text xml:space="preserve" text-anchor="start" x="1485.03" y="-247.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1243,12 +1243,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_mul/4&#45;&gt;ed25519_point_add/3 -->
 <g id="edge32" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_mul_44_4_41__93_&#45;_91__47__40_ed25519_95_point_95_add_44_3_41__93_">
 <title>ed25519_point_mul/4&#45;&gt;ed25519_point_add/3</title>
-<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L256" xlink:title="calls">
+<g id="a_edge32"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L256" xlink:title="calls">
 <path fill="none" stroke="black" d="M1492.04,-406.53C1495.23,-388.19 1500.29,-359.06 1504.06,-337.4"/>
 <polygon fill="black" stroke="black" points="1507.47,-338.2 1505.74,-327.74 1500.58,-337 1507.47,-338.2"/>
 </a>
 </g>
-<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L256" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L256">
+<g id="a_edge32&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L256" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L256">
 <text xml:space="preserve" text-anchor="start" x="1499.6" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1256,12 +1256,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_equal/2&#45;&gt;ed25519_p/1 -->
 <g id="edge33" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_equal_44_2_41__93_&#45;_91__47__40_ed25519_95_p_44_1_41__93_">
 <title>ed25519_point_equal/2&#45;&gt;ed25519_p/1</title>
-<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L266" xlink:title="calls">
+<g id="a_edge33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L266" xlink:title="calls">
 <path fill="none" stroke="black" d="M1123.84,-712.55C1138.88,-676.58 1168.55,-591.89 1148,-524 1118.64,-427.02 1060.98,-423.94 1035,-326 1024.54,-286.55 1050.63,-244.03 1071.65,-217.71"/>
 <polygon fill="black" stroke="black" points="1074.13,-220.2 1077.84,-210.27 1068.75,-215.72 1074.13,-220.2"/>
 </a>
 </g>
-<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L266" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L266">
+<g id="a_edge33&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L266" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L266">
 <text xml:space="preserve" text-anchor="start" x="1133.94" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1271,7 +1271,7 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <title>ed25519_recover_x/3</title>
 <polygon fill="cornsilk" stroke="black" points="1269.11,-443 1116.89,-443 1116.89,-407 1269.11,-407 1269.11,-443"/>
 <text xml:space="preserve" text-anchor="start" x="1124.89" y="-427.21" font-family="monospace" font-size="9.00"> </text>
-<g id="a_node23_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L271" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L271">
+<g id="a_node23_33"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L271" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L271">
 <text xml:space="preserve" text-anchor="start" x="1130.29" y="-426.71" font-family="monospace" font-size="11.00">ed25519_recover_x/3</text>
 </a>
 </g>
@@ -1283,12 +1283,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_recover_x/3&#45;&gt;ed25519_p/1 -->
 <g id="edge34" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_recover_95_x_44_3_41__93_&#45;_91__47__40_ed25519_95_p_44_1_41__93_">
 <title>ed25519_recover_x/3&#45;&gt;ed25519_p/1</title>
-<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L271" xlink:title="calls">
+<g id="a_edge34"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L271" xlink:title="calls">
 <path fill="none" stroke="black" d="M1170.11,-406.6C1148.78,-388.91 1118.21,-359.42 1104,-326 1089.53,-291.98 1089.53,-248.71 1091.63,-220.69"/>
 <polygon fill="black" stroke="black" points="1095.1,-221.11 1092.52,-210.84 1088.13,-220.48 1095.1,-221.11"/>
 </a>
 </g>
-<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L271" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L271">
+<g id="a_edge34&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L271" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L271">
 <text xml:space="preserve" text-anchor="start" x="1104" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1296,12 +1296,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_recover_x/3&#45;&gt;ed25519_d/1 -->
 <g id="edge35" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_recover_95_x_44_3_41__93_&#45;_91__47__40_ed25519_95_d_44_1_41__93_">
 <title>ed25519_recover_x/3&#45;&gt;ed25519_d/1</title>
-<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275" xlink:title="calls">
+<g id="a_edge35"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275" xlink:title="calls">
 <path fill="none" stroke="black" d="M1227.03,-406.54C1276.73,-379.6 1369.61,-323.66 1428,-254 1436.44,-243.93 1443.16,-231.08 1448.09,-219.7"/>
 <polygon fill="black" stroke="black" points="1451.19,-221.35 1451.69,-210.77 1444.7,-218.73 1451.19,-221.35"/>
 </a>
 </g>
-<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275">
+<g id="a_edge35&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275">
 <text xml:space="preserve" text-anchor="start" x="1391.7" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1309,12 +1309,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_recover_x/3&#45;&gt;ed25519_modp_inv/2 -->
 <g id="edge36" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_recover_95_x_44_3_41__93_&#45;_91__47__40_ed25519_95_modp_95_inv_44_2_41__93_">
 <title>ed25519_recover_x/3&#45;&gt;ed25519_modp_inv/2</title>
-<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275" xlink:title="calls">
+<g id="a_edge36"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275" xlink:title="calls">
 <path fill="none" stroke="black" d="M1116.48,-408.59C1080.28,-399.9 1036.99,-387.45 1000,-371 977.09,-360.81 953.34,-345.72 935.07,-332.98"/>
 <polygon fill="black" stroke="black" points="937.2,-330.2 927.03,-327.25 933.15,-335.9 937.2,-330.2"/>
 </a>
 </g>
-<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275">
+<g id="a_edge36&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275">
 <text xml:space="preserve" text-anchor="start" x="1000" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1322,12 +1322,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_recover_x/3&#45;&gt;ed25519_modexp/4 -->
 <g id="edge37" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_recover_95_x_44_3_41__93_&#45;_91__47__40_ed25519_95_modexp_44_4_41__93_">
 <title>ed25519_recover_x/3&#45;&gt;ed25519_modexp/4</title>
-<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275" xlink:title="calls">
+<g id="a_edge37"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275" xlink:title="calls">
 <path fill="none" stroke="black" d="M1165.19,-406.65C1137.47,-388.56 1094.58,-358.37 1063,-326 1032.07,-294.31 1039.96,-272.16 1005,-245 987.7,-231.56 966.58,-221.16 946.19,-213.27"/>
 <polygon fill="black" stroke="black" points="947.63,-210.07 937.04,-209.89 945.21,-216.64 947.63,-210.07"/>
 </a>
 </g>
-<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275">
+<g id="a_edge37&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275">
 <text xml:space="preserve" text-anchor="start" x="1063" y="-305.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1335,12 +1335,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_recover_x/3&#45;&gt;ed25519_modp_sqrt_m1/1 -->
 <g id="edge38" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_recover_95_x_44_3_41__93_&#45;_91__47__40_ed25519_95_modp_95_sqrt_95_m1_44_1_41__93_">
 <title>ed25519_recover_x/3&#45;&gt;ed25519_modp_sqrt_m1/1</title>
-<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275" xlink:title="calls">
+<g id="a_edge38"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275" xlink:title="calls">
 <path fill="none" stroke="black" d="M1198.01,-406.53C1203.3,-388.11 1211.71,-358.79 1217.94,-337.1"/>
 <polygon fill="black" stroke="black" points="1221.24,-338.29 1220.63,-327.71 1214.51,-336.36 1221.24,-338.29"/>
 </a>
 </g>
-<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L275">
+<g id="a_edge38&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L275">
 <text xml:space="preserve" text-anchor="start" x="1210.49" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1348,12 +1348,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_compress/2&#45;&gt;ed25519_p/1 -->
 <g id="edge39" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_compress_44_2_41__93_&#45;_91__47__40_ed25519_95_p_44_1_41__93_">
 <title>ed25519_point_compress/2&#45;&gt;ed25519_p/1</title>
-<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305" xlink:title="calls">
+<g id="a_edge39"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305" xlink:title="calls">
 <path fill="none" stroke="black" d="M865.16,-523.77C850.35,-470.25 807.39,-309.33 821,-290 868.89,-222.01 968.49,-200.94 1033.49,-194.56"/>
 <polygon fill="black" stroke="black" points="1033.64,-198.06 1043.3,-193.69 1033.03,-191.08 1033.64,-198.06"/>
 </a>
 </g>
-<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305">
+<g id="a_edge39&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305">
 <text xml:space="preserve" text-anchor="start" x="827.28" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1361,12 +1361,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_compress/2&#45;&gt;int_to_le_bytes_fixed/3 -->
 <g id="edge41" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_compress_44_2_41__93_&#45;_91__47__40_int_95_to_95_le_95_bytes_95_fixed_44_3_41__93_">
 <title>ed25519_point_compress/2&#45;&gt;int_to_le_bytes_fixed/3</title>
-<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305" xlink:title="calls">
+<g id="a_edge41"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305" xlink:title="calls">
 <path fill="none" stroke="black" d="M777.1,-525.02C701.45,-511.67 606.02,-493.89 599,-488 588.94,-479.57 583.08,-466.41 579.68,-454.37"/>
 <polygon fill="black" stroke="black" points="583.14,-453.78 577.45,-444.84 576.32,-455.38 583.14,-453.78"/>
 </a>
 </g>
-<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305">
+<g id="a_edge41&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305">
 <text xml:space="preserve" text-anchor="start" x="599" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1374,12 +1374,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_compress/2&#45;&gt;ed25519_modp_inv/2 -->
 <g id="edge40" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_compress_44_2_41__93_&#45;_91__47__40_ed25519_95_modp_95_inv_44_2_41__93_">
 <title>ed25519_point_compress/2&#45;&gt;ed25519_modp_inv/2</title>
-<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305" xlink:title="calls">
+<g id="a_edge40"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305" xlink:title="calls">
 <path fill="none" stroke="black" d="M880.86,-523.56C886.49,-513.55 892.84,-500.52 896,-488 909.11,-436.12 907.76,-373.13 905.47,-337.39"/>
 <polygon fill="black" stroke="black" points="908.99,-337.6 904.78,-327.88 902.01,-338.1 908.99,-337.6"/>
 </a>
 </g>
-<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L305">
+<g id="a_edge40&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L305">
 <text xml:space="preserve" text-anchor="start" x="906.49" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1387,12 +1387,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_decompress/3&#45;&gt;ed25519_p/1 -->
 <g id="edge45" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_decompress_44_3_41__93_&#45;_91__47__40_ed25519_95_p_44_1_41__93_">
 <title>ed25519_point_decompress/3&#45;&gt;ed25519_p/1</title>
-<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324" xlink:title="calls">
+<g id="a_edge45"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324" xlink:title="calls">
 <path fill="none" stroke="black" d="M1286.76,-523.8C1312.27,-480.62 1370.68,-365.69 1321,-290 1284.74,-234.76 1209.92,-210.5 1156.3,-199.95"/>
 <polygon fill="black" stroke="black" points="1157.16,-196.55 1146.69,-198.17 1155.89,-203.43 1157.16,-196.55"/>
 </a>
 </g>
-<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324">
+<g id="a_edge45&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324">
 <text xml:space="preserve" text-anchor="start" x="1340.39" y="-364.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1400,12 +1400,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_decompress/3&#45;&gt;le_bytes_to_int/2 -->
 <g id="edge44" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_decompress_44_3_41__93_&#45;_91__47__40_le_95_bytes_95_to_95_int_44_2_41__93_">
 <title>ed25519_point_decompress/3&#45;&gt;le_bytes_to_int/2</title>
-<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324" xlink:title="calls">
+<g id="a_edge44"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324" xlink:title="calls">
 <path fill="none" stroke="black" d="M1196.42,-523.53C1098.14,-501.96 931.87,-465.48 832.96,-443.77"/>
 <polygon fill="black" stroke="black" points="833.83,-440.38 823.31,-441.65 832.33,-447.21 833.83,-440.38"/>
 </a>
 </g>
-<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324">
+<g id="a_edge44&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324">
 <text xml:space="preserve" text-anchor="start" x="1029.71" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1413,12 +1413,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_decompress/3&#45;&gt;ed25519_recover_x/3 -->
 <g id="edge46" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_decompress_44_3_41__93_&#45;_91__47__40_ed25519_95_recover_95_x_44_3_41__93_">
 <title>ed25519_point_decompress/3&#45;&gt;ed25519_recover_x/3</title>
-<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324" xlink:title="calls">
+<g id="a_edge46"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324" xlink:title="calls">
 <path fill="none" stroke="black" d="M1263.39,-523.53C1249.73,-504.6 1227.76,-474.16 1211.99,-452.32"/>
 <polygon fill="black" stroke="black" points="1215.03,-450.54 1206.34,-444.48 1209.35,-454.64 1215.03,-450.54"/>
 </a>
 </g>
-<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L324">
+<g id="a_edge46&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L324">
 <text xml:space="preserve" text-anchor="start" x="1236.99" y="-481.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1426,12 +1426,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_has_small_order/1&#45;&gt;ed25519_point_mul/3 -->
 <g id="edge47" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_has_95_small_95_order_44_1_41__93_&#45;_91__47__40_ed25519_95_point_95_mul_44_3_41__93_">
 <title>ed25519_point_has_small_order/1&#45;&gt;ed25519_point_mul/3</title>
-<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L339" xlink:title="calls">
+<g id="a_edge47"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L339" xlink:title="calls">
 <path fill="none" stroke="black" d="M1384.68,-640.53C1405.39,-621.17 1438.96,-589.79 1462.41,-567.86"/>
 <polygon fill="black" stroke="black" points="1464.53,-570.67 1469.44,-561.29 1459.75,-565.56 1464.53,-570.67"/>
 </a>
 </g>
-<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L339" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L339">
+<g id="a_edge47&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L339" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L339">
 <text xml:space="preserve" text-anchor="start" x="1431.19" y="-598.21" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
@@ -1439,12 +1439,12 @@ svg:has(.logtalk-svg-node-_91__58__58__40_sha512_44__47__40_digest_44_2_41__41__
 <!-- ed25519_point_has_small_order/1&#45;&gt;ed25519_p/1 -->
 <g id="edge48" class="edge logtalk&#45;svg&#45;edge logtalk&#45;svg&#45;edge&#45;_91__47__40_ed25519_95_point_95_has_95_small_95_order_44_1_41__93_&#45;_91__47__40_ed25519_95_p_44_1_41__93_">
 <title>ed25519_point_has_small_order/1&#45;&gt;ed25519_p/1</title>
-<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L339" xlink:title="calls">
+<g id="a_edge48"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L339" xlink:title="calls">
 <path fill="none" stroke="black" d="M1370.14,-640.78C1374.6,-621.31 1381.4,-588.6 1384,-560 1390.17,-492.21 1364.26,-473.87 1377,-407 1387.08,-354.04 1439.83,-334.23 1409,-290 1379.92,-248.27 1239.29,-217.17 1156.42,-202.11"/>
 <polygon fill="black" stroke="black" points="1157.08,-198.67 1146.62,-200.35 1155.85,-205.56 1157.08,-198.67"/>
 </a>
 </g>
-<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L339" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/f1f926f6a70f4c4df4133090e717172392798ae1/library/crypto/crypto_ed25519.lgt#L339">
+<g id="a_edge48&#45;label"><a xlink:href="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L339" xlink:title="https://github.com/LogtalkDotOrg/logtalk3/tree/bfbfafbb160fd06e65ce640c0a6364a9d1837312/library/crypto/crypto_ed25519.lgt#L339">
 <text xml:space="preserve" text-anchor="start" x="1377" y="-422.71" font-family="monospace" font-size="9.00">calls</text>
 </a>
 </g>
