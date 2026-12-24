@@ -36,7 +36,7 @@
 		x509_build_path/5, x509_build_path/6
 	]).
 
-	% The OpenSSL fixture has DNS, IPv4, IPv6, email, URI, and registered ID entries.
+	% the OpenSSL fixture has DNS, IPv4, IPv6, email, URI, and registered ID entries
 	test(x509_identity_openssl, deterministic) :-
 		^^file_path('../x509/test_files/extensions.pem', File),
 		x509::read_certificate(file(File), Certificate),
@@ -134,7 +134,7 @@
 		x509_verify_identity(bad(1), dns_name(Name)).
 
 	% OpenSSL 4.1.1 -x509_strict -purpose sslserver. An Ed25519 root
-	% signs the ML-DSA-65 intermediate which signs the Ed25519 leaf.
+	% signs the ML-DSA-65 intermediate which signs the Ed25519 leaf
 	test(x509_path_openssl, deterministic) :-
 		fixture(Path, Root),
 		instant(Time),
@@ -419,7 +419,7 @@
 		check_subject(Root, mldsa65, 31, digital_signature),
 		check_subject(Root, mldsa65_ed25519, 63, digital_signature).
 
-	% Exercise a composite issuer without requiring a random source.
+	% exercise a composite issuer without requiring a random source
 	test(x509_path_composite_issuer, deterministic) :-
 		integer::sequence(0, 63, Seed),
 		mldsa65_ed25519::public_key(Seed, Key),
@@ -472,7 +472,7 @@
 	test(x509_path_duplicate_purpose, error(domain_error(x509_validation_options, _))) :-
 		x509_validate_path([], [], bad(1), [extended_key_usage(client_auth),extended_key_usage(server_auth)]).
 
-	% Path building
+	% path building
 
 	test(x509_build_openssl, deterministic) :-
 		fixture([Leaf,CA], Root),
@@ -617,7 +617,7 @@
 	test(x509_build_duplicate_options, error(domain_error(x509_validation_options,_))) :-
 		x509_build_path(bad(1), [], [], bad(1), _, [crls([]),crls([])]).
 
-	% Auxiliary predicates
+	% auxiliary predicates
 
 	fixture(Path, Root) :-
 		^^file_path('test_files/path.pem', PathFile),

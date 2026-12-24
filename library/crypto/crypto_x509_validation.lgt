@@ -23,7 +23,7 @@
 	complements(crypto)).
 
 	:- info([
-		version is 1:4:4,
+		version is 1:4:5,
 		author is 'Paulo Moura',
 		date is 2026-12-24,
 		comment is 'Peer identity verification and offline building and validation of X.509 certificate paths for end entities using explicit CA trust anchors. Implements a restricted profile of RFC 5280 section 6.',
@@ -179,10 +179,10 @@
 	]).
 
 	:- private(x509_decode_extensions/4).
-	:- mode(x509_decode_extensions(@atom, @list(compound), -list(compound), ?list(compound)), one_or_error).
+	:- mode(x509_decode_extensions(@list(compound), @atom, -list(compound), ?list(compound)), one_or_error).
 	:- info(x509_decode_extensions/4, [
 		comment is 'Decodes recognized certificate or CRL entry extensions into a difference list of criticality and value pairs. Retains unknown identifiers for policy checks.',
-		argnames is ['Kind', 'Extensions', 'Values', 'Tail'],
+		argnames is ['Extensions', 'Kind', 'Values', 'Tail'],
 		exceptions is [
 			'A recognized extension ``Extension`` has a malformed value' - domain_error(x509_extension, 'Extension')
 		]
@@ -237,7 +237,8 @@
 
 	% Decoded subject alternative names contain address bytes or DNS codes.
 	matches_identity(Names, ip_address(Bytes)) :-
-		memberchk(ip_address(Bytes), Names).
+		memberchk(ip_address(Bytes), Names),
+		!.
 	matches_identity(Names, dns_name(Folded)) :-
 		once((member(dns_name(Codes), Names), dns_codes(Codes, 0, 0, Folded))).
 
@@ -322,15 +323,18 @@
 		(	var(Purpose) -> Purpose = none ; true ),
 		(	var(CRLs) -> CRLs = none ; true ).
 	requirements([identity(Reference)| Options], Usage, Purpose, CRLs, Name) :-
+		!,
 		var(Name),
 		x509_reference_name(Reference, Name),
 		requirements(Options, Usage, Purpose, CRLs, Name).
 	requirements([crls(List)| Options], Usage, Purpose, CRLs, Name) :-
+		!,
 		var(CRLs),
 		valid(list(compound), List),
 		CRLs = List,
 		requirements(Options, Usage, Purpose, CRLs, Name).
 	requirements([key_usage(Value)| Options], Usage, Purpose, CRLs, Name) :-
+		!,
 		var(Usage),
 		memberchk(Value, [digital_signature,non_repudiation,key_encipherment,key_agreement,crl_sign,encipher_only,decipher_only]),
 		Usage = Value,
@@ -436,18 +440,19 @@
 	% Received certificates with malformed extensions fail validation.
 	% Issuance reports the same decoding errors in the caller context.
 	x509_extensions(Extensions, Values) :-
-		catch(x509_decode_extensions(certificate, Extensions, Decoded, []), error(domain_error(x509_extension, _), _), fail),
+		catch(x509_decode_extensions(Extensions, certificate, Decoded, []), error(domain_error(x509_extension, _), _), fail),
 		x509_approved_extensions(Decoded, Values).
 
 	% Decode the complete input before applying any criticality or usage rules.
-	x509_decode_extensions(_, [], Tail, Tail).
-	x509_decode_extensions(Kind, [Extension| Rest], [Critical-Value| Values], Tail) :-
+	x509_decode_extensions([], _, Tail, Tail).
+	x509_decode_extensions([Extension| Rest], Kind, [Critical-Value| Values], Tail) :-
 		Extension = extension(OID, Critical, _),
-		(	OID = [2,5,29,Number], recognized_extension(Kind, Number) ->
+		(	OID = [2,5,29,Number],
+			recognized_extension(Kind, Number) ->
 			x509::decode_extension(Extension, Value)
 		;	Value = unknown(OID)
 		),
-		x509_decode_extensions(Kind, Rest, Values, Tail).
+		x509_decode_extensions(Rest, Kind, Values, Tail).
 
 	recognized_extension(certificate, Number) :-
 		memberchk(Number, [14,15,17,19,35,37]).

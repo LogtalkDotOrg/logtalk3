@@ -23,7 +23,7 @@
 	complements(crypto)).
 
 	:- info([
-		version is 1:0:3,
+		version is 1:0:4,
 		author is 'Paulo Moura',
 		date is 2026-12-24,
 		comment is 'X.509 version 3 certificate issuance from PKCS #10 requests. Requires unbounded integers.',
@@ -101,7 +101,7 @@
 			::check_x509_time(End, Context)
 		;	throw(error(domain_error(x509_validity, Validity), Context))
 		),
-		catch(::x509_decode_extensions(certificate, Extensions, Decoded, []), error(Error, logtalk(_, _)), throw(error(Error, Context))),
+		catch(::x509_decode_extensions(Extensions, certificate, Decoded, []), error(Error, logtalk(_, _)), throw(error(Error, Context))),
 		::x509_public_key(IssuerCertificate, Algorithm, IssuerKey),
 		::signature_oid(Algorithm, OID),
 		Algorithm::private_key_size(Size),

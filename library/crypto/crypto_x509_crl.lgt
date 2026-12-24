@@ -23,7 +23,7 @@
 	complements(crypto)).
 
 	:- info([
-		version is 1:0:3,
+		version is 1:0:4,
 		author is 'Paulo Moura',
 		date is 2026-12-24,
 		comment is 'X.509 CRL signing, verification, and direct issuer revocation checks. Requires unbounded integers.',
@@ -225,7 +225,8 @@
 		catch(
 			x509_crl_sign(TBS, Algorithm, PrivateKey, CRL),
 			error(SignError, logtalk(_, _)),
-			(	SignError = domain_error(x509_tbs_crl, _) -> fail
+			(	SignError = domain_error(x509_tbs_crl, _) ->
+				fail
 			;	throw(error(SignError, Context))
 			)
 		).
@@ -280,7 +281,8 @@
 	% RFC 5280 sections 5.2 and 5.3. Reject scope changes even if
 	% noncritical to avoid interpreting a partial list as complete
 	list_extensions([], AKI, Number) :-
-		nonvar(AKI), nonvar(Number).
+		nonvar(AKI),
+		nonvar(Number).
 	list_extensions([Extension| Rest], AKI, Number) :-
 		Extension = extension(OID,false,_),
 		(	OID == [2,5,29,35] ->
@@ -295,7 +297,7 @@
 	% the original entries intact for signing, verification and lookup.
 	decode_entry_extensions([], []).
 	decode_entry_extensions([revoked(_,_,Extensions)| Entries], Values) :-
-		::x509_decode_extensions(crl_entry, Extensions, Values, Tail),
+		::x509_decode_extensions(Extensions, crl_entry, Values, Tail),
 		decode_entry_extensions(Entries, Tail).
 
 	direct_entry_extensions([]).
@@ -310,11 +312,17 @@
 	% the supplied collection may span multiple issuers and overlap
 	% during refresh. Never fall back to a lower number after revocation
 	x509_crl_check(CRLs, Certificate, Time, Serial) :-
-		findall(Number-Status, (
-			member(CRL, CRLs),
-			verified_crl(CRL, Certificate, Time, Number),
-			(	x509::crl_entry(CRL, Serial, _, _) -> Status = revoked ; Status = clear )
-		), Results),
+		findall(
+			Number-Status,
+			(	member(CRL, CRLs),
+				verified_crl(CRL, Certificate, Time, Number),
+				(	x509::crl_entry(CRL, Serial, _, _) ->
+					Status = revoked
+				;	Status = clear
+				)
+			),
+			Results
+		),
 		keysort(Results, Sorted),
 		last(Sorted, Highest-_),
 		\+ member(Highest-revoked, Sorted).

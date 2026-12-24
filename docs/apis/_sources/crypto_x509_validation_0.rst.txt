@@ -14,7 +14,7 @@ Peer identity verification and offline building and validation of X.509 certific
 |    ``logtalk_load(crypto(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:4:4
+| **Version:** 1:4:5
 | **Date:** 2026-12-24
 
 | **Compilation flags:**
@@ -387,9 +387,9 @@ Decodes recognized certificate or CRL entry extensions into a difference list of
 |    ``static``
 
 | **Template:**
-|    ``x509_decode_extensions(Kind,Extensions,Values,Tail)``
+|    ``x509_decode_extensions(Extensions,Kind,Values,Tail)``
 | **Mode and number of proofs:**
-|    ``x509_decode_extensions(@atom,@list(compound),-list(compound),?list(compound))`` - ``one_or_error``
+|    ``x509_decode_extensions(@list(compound),@atom,-list(compound),?list(compound))`` - ``one_or_error``
 
 | **Exceptions:**
 |    A recognized extension ``Extension`` has a malformed value:
