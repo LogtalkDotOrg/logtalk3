@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-01,
+		date is 2026-12-24,
 		comment is 'Unit tests for the "max_sat" library.'
 	]).
 
@@ -34,7 +34,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, memberchk/2, nth1/3, subtract/3
+		append/3, member/2, memberchk/2, nth1/3, subtract/3
 	]).
 
 	:- uses(numberlist, [
@@ -231,7 +231,7 @@
 		Result = max_sat_result(Status, Model, Properties),
 		assertion(Status == unknown),
 		assertion(Model == none),
-		assertion(\+ memberchk(cost(_), Properties)),
+		assertion(\+ member(cost(_), Properties)),
 		assertion(memberchk(termination(resource_limit), Properties)).
 
 	test(max_sat_output_open_wbo_unsatisfiable, deterministic) :-
@@ -505,7 +505,7 @@
 		Result = max_sat_result(Status, Model, Properties),
 		assertion(Status == unsatisfiable),
 		assertion(Model == none),
-		assertion(\+ memberchk(cost(_), Properties)),
+		assertion(\+ member(cost(_), Properties)),
 		assertion(memberchk(termination(completed), Properties)).
 
 	test(max_sat_solve_time_limit_option_rc2, deterministic, [condition(os::resolve_command_path('rc2.py', _))]) :-
@@ -597,7 +597,7 @@
 		Result = max_sat_result(Status, Model, Properties),
 		assertion(Status == unsatisfiable),
 		assertion(Model == none),
-		assertion(\+ memberchk(cost(_), Properties)),
+		assertion(\+ member(cost(_), Properties)),
 		assertion(memberchk(termination(completed), Properties)).
 
 	test(max_sat_solve_time_limit_option_open_wbo, deterministic, [condition(os::resolve_command_path('open-wbo', _))]) :-
@@ -694,7 +694,7 @@
 		Result = max_sat_result(Status, Model, Properties),
 		assertion(Status == unsatisfiable),
 		assertion(Model == none),
-		assertion(\+ memberchk(cost(_), Properties)),
+		assertion(\+ member(cost(_), Properties)),
 		assertion(memberchk(termination(completed), Properties)).
 
 	test(max_sat_solve_time_limit_option_z3, deterministic, [condition(os::resolve_command_path(z3, _))]) :-
@@ -896,7 +896,7 @@
 	model_literal_true(+Term, Model) :-
 		memberchk(+Term, Model).
 	model_literal_true(-Term, Model) :-
-		\+ memberchk(+Term, Model).
+		\+ member(+Term, Model).
 
 	forall_random_instance(0, _, _) :-
 		!.

@@ -22,9 +22,9 @@
 :- object(minizinc_output).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-24,
 		comment is 'Decoding of the MiniZinc ``--json-stream`` message sequence into a collected result.'
 	]).
 
@@ -48,7 +48,7 @@
 	]).
 
 	:- uses(list, [
-		memberchk/2, reverse/2
+		member/2, memberchk/2, reverse/2
 	]).
 
 	:- uses(type, [
@@ -158,13 +158,13 @@
 			true
 		;	domain_error(minizinc_output, output-Output)
 		),
-		(	memberchk(json-Section, OutputPairs) ->
+		(	member(json-Section, OutputPairs) ->
 			(	Section = json(SectionPairs) ->
 				true
 			;	domain_error(minizinc_output, json-Section)
 			),
 			decode_pairs(SectionPairs, Values),
-			(	memberchk('_objective'-ObjectiveRaw, SectionPairs) ->
+			(	member('_objective'-ObjectiveRaw, SectionPairs) ->
 				decode_value(ObjectiveRaw, Objective)
 			;	Objective = none
 			)
@@ -285,7 +285,7 @@
 		decode_list(Values, Decodeds).
 
 	decode_object(Pairs, set(Elements)) :-
-		memberchk(set-SetList, Pairs),
+		member(set-SetList, Pairs),
 		!,
 		valid(list, SetList),
 		decode_set_elements(SetList, Elements).
@@ -295,7 +295,7 @@
 		!,
 		decode_value(ValueRaw, Value).
 	decode_object(Pairs, enum(Case)) :-
-		memberchk(e-Case, Pairs),
+		member(e-Case, Pairs),
 		!.
 	decode_object(Pairs, object(Decoded)) :-
 		decode_pairs(Pairs, Decoded).
@@ -316,13 +316,13 @@
 	% -----------------------------------------------------------------------
 
 	required_field(Key, json(Pairs), Value) :-
-		(	memberchk(Key-Value, Pairs) ->
+		(	member(Key-Value, Pairs) ->
 			true
 		;	domain_error(minizinc_output, Key-missing)
 		).
 
 	optional_field(Key, json(Pairs), Default, Value) :-
-		(	memberchk(Key-Found, Pairs) ->
+		(	member(Key-Found, Pairs) ->
 			Value = Found
 		;	Value = Default
 		).

@@ -12,9 +12,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-05,
+		date is 2026-12-24,
 		comment is 'Opaque clique-local valuations using compact Cartesian product constraints.',
 		see_also is [join_tree_protocol, dempster_shafer]
 	]).
@@ -258,7 +258,7 @@
 			instantiation_error
 		;	type_error(atom, Variable)
 		),
-		(	memberchk(Variable, Seen) ->
+		(	member(Variable, Seen) ->
 			domain_error(duplicate_valuation, Variable)
 		;	true
 		),
@@ -316,7 +316,7 @@
 			true
 		;	instantiation_error
 		),
-		(	memberchk(Value, Seen) ->
+		(	member(Value, Seen) ->
 			domain_error(duplicate_domain_value, Variable)
 		;	true
 		),
@@ -520,11 +520,11 @@
 
 	merge_domains([], _Domains1, _Domains2, []).
 	merge_domains([Variable| Variables], Domains1, Domains2, [Variable-Values| Domains]) :-
-		(	memberchk(Variable-Values1, Domains1) ->
+		(	member(Variable-Values1, Domains1) ->
 			true
 		;	Values1 = []
 		),
-		(	memberchk(Variable-Values2, Domains2) ->
+		(	member(Variable-Values2, Domains2) ->
 			true
 		;	Values2 = []
 		),

@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-08,
+		date is 2026-12-24,
 		comment is 'Internal JSON-LD 1.1 context processing, term definition creation, and IRI expansion algorithms. Active contexts are ``active_context(Base, OriginalBase, Vocab, Language, Direction, Definitions, Previous)`` terms where ``Definitions`` is a list of ``Term-term_definition(Pairs)`` pairs. Not part of the public API of the ``json_ld`` library.'
 	]).
 
@@ -48,10 +48,54 @@
 	]).
 
 	:- public(process_context/9).
-	:- mode(process_context(+compound, +term, +term, +list, +atom, +atom, +atom, -compound, +list), one).
+	:- mode(process_context(+compound, +term, +term, +list, +atom, +atom, +atom, -compound, +list), one_or_error).
 	:- info(process_context/9, [
-		comment is 'Context processing algorithm. The arguments are the active context, the local context, the base URL, the list of remote contexts, the override protected flag, the propagate flag, the validate scoped context flag, the processing options, and the resulting active context.',
-		argnames is ['Active', 'Local', 'Base', 'Remotes', 'Override', 'Propagate', 'Validate', 'New', 'Options']
+		comment is 'Context processing algorithm. The arguments are the active context, the local context, the base URL, the list of remote contexts, the override protected flag, the propagate flag, the validate scoped context flag, the resulting active context, and the processing options.',
+		argnames is ['Active', 'Local', 'Base', 'Remotes', 'Override', 'Propagate', 'Validate', 'New', 'Options'],
+		exceptions is [
+			'A local context item ``Context`` is neither null, a string, nor an object' - domain_error(json_ld_invalid_local_context, 'Context'),
+			'A null context would remove protected terms' - domain_error(json_ld_invalid_context_nullification, json_literal(null)),
+			'Loading the remote context at ``URL`` would exceed the context limit' - domain_error(json_ld_context_overflow, 'URL'),
+			'No loader is configured or the loader fails to load the remote context at ``URL``' - domain_error(json_ld_loading_remote_context_failed, 'URL'),
+			'The loader throws ``Error`` while loading the remote context at ``URL``' - domain_error(json_ld_loading_remote_context_failed, error('URL', 'Error')),
+			'The remote document at ``URL`` has no ``@context`` entry' - domain_error(json_ld_invalid_remote_context, 'URL'),
+			'The context imported from ``ImportURL`` is not an object' - domain_error(json_ld_invalid_remote_context, 'ImportURL'),
+			'The ``@import`` value is not a string' - domain_error(json_ld_invalid_import_value, 'Import'),
+			'The context imported from ``ImportURL`` contains another ``@import``' - domain_error(json_ld_invalid_context_entry, 'ImportURL'),
+			'A context entry with value ``EntryValue`` requires JSON-LD 1.1 processing' - domain_error(json_ld_invalid_context_entry, 'EntryValue'),
+			'The ``@version`` value is not the number 1.1' - domain_error(json_ld_context_version, 'Version'),
+			'The context specifies version 1.1 in JSON-LD 1.0 processing mode' - domain_error(json_ld_processing_mode_conflict, 'Version'),
+			'The ``@propagate`` value is not a boolean or propagation is unsupported in the processing mode' - domain_error(json_ld_context_propagate, 'PropagateValue'),
+			'The default ``@protected`` value is not a boolean' - domain_error(json_ld_context_protected, 'ProtectedValue'),
+			'The ``@base`` value is invalid or cannot be resolved' - domain_error(json_ld_context_base, 'BaseValue'),
+			'The ``@vocab`` value is invalid for the processing mode' - domain_error(json_ld_context_vocab, 'VocabValue'),
+			'The default language is neither a string nor null' - domain_error(json_ld_context_language, 'LanguageValue'),
+			'The default direction is neither ``ltr``, ``rtl``, nor null' - domain_error(json_ld_context_direction, 'DirectionValue'),
+			'The IRI mapping for a term depends on itself' - domain_error(json_ld_cyclic_iri_mapping, 'Term'),
+			'A term definition attempts to redefine a keyword' - domain_error(json_ld_keyword_redefinition, 'Term'),
+			'A term definition changes a protected term' - domain_error(json_ld_protected_term_redefinition, 'Term'),
+			'The term is empty or its definition has an invalid form' - domain_error(json_ld_invalid_term_definition, 'Definition'),
+			'``Key`` is an atom but not a valid key in a term definition' - domain_error(json_ld_invalid_term_definition, 'Key'),
+			'A term definition entry with value ``EntryValue`` requires JSON-LD 1.1 processing' - domain_error(json_ld_invalid_term_definition, 'EntryValue'),
+			'An ``@index`` entry has no matching ``@index`` container' - domain_error(json_ld_invalid_term_definition, '@index'),
+			'The index mapping ``IndexValue`` is not a string or does not expand to an absolute IRI' - domain_error(json_ld_invalid_term_definition, 'IndexValue'),
+			'The term cannot be used with the specified ``@prefix`` flag' - domain_error(json_ld_invalid_term_definition, 'Term'),
+			'The ``@protected`` value in a term definition is not a boolean' - domain_error(json_ld_invalid_protected_value, 'ProtectedValue'),
+			'The ``@type`` mapping is invalid' - domain_error(json_ld_invalid_type_mapping, 'TypeValue'),
+			'The type mapping is incompatible with an ``@type`` container' - domain_error(json_ld_invalid_type_mapping, 'Type'),
+			'A reverse property definition also specifies ``@id`` or ``@nest``' - domain_error(json_ld_invalid_reverse_property, 'Term'),
+			'The container mapping is invalid for a reverse property' - domain_error(json_ld_invalid_reverse_property, 'ContainerValue'),
+			'The ``@reverse`` value is not a valid IRI mapping' - domain_error(json_ld_invalid_iri_mapping, 'ReverseValue'),
+			'The ``@id`` value is not a valid IRI mapping' - domain_error(json_ld_invalid_iri_mapping, 'IdValue'),
+			'A term has no valid IRI mapping or expands inconsistently' - domain_error(json_ld_invalid_iri_mapping, 'Term'),
+			'A term aliases ``@context``' - domain_error(json_ld_invalid_keyword_alias, 'Term'),
+			'The ``@container`` mapping is invalid for the processing mode' - domain_error(json_ld_invalid_container_mapping, 'ContainerValue'),
+			'Processing a scoped context throws ``Error``' - domain_error(json_ld_invalid_scoped_context, 'Error'),
+			'A language mapping is neither a string nor null' - domain_error(json_ld_invalid_language_mapping, 'LanguageValue'),
+			'A direction mapping is neither ``ltr``, ``rtl``, nor null' - domain_error(json_ld_invalid_base_direction, 'DirectionValue'),
+			'The ``@nest`` mapping is not a string or names a keyword other than ``@nest``' - domain_error(json_ld_invalid_nest_value, 'NestValue'),
+			'The ``@prefix`` value is not a boolean' - domain_error(json_ld_invalid_prefix_value, 'PrefixValue')
+		]
 	]).
 
 	:- public(expand_iri/5).

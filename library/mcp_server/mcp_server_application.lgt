@@ -23,9 +23,9 @@
 	extends(options)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-03,
+		date is 2026-12-24,
 		comment is 'Common predicates for MCP servers: tool/prompt/resource descriptor conversion, completion request handling, schema derivation from ``info/2`` and ``mode/2`` directives, auto-dispatch, canonical complete-result terms, curly-term predicates, and MCP Apps (``_meta.ui``) metadata.'
 	]).
 
@@ -306,7 +306,7 @@
 
 	descriptions_for_arguments([], _, []).
 	descriptions_for_arguments([Name| Names], Arguments, [Description| Descriptions]) :-
-		(	memberchk(Name-Description, Arguments) ->
+		(	member(Name-Description, Arguments) ->
 			true
 		;	Description = ''
 		),
@@ -445,7 +445,7 @@
 		domain_error(mcp_skill_descriptor, skill(URI, Frontmatter, Resources)).
 
 	skill_resources_valid([], URI, _Root, Seen) :-
-		memberchk(URI, Seen),
+		member(URI, Seen),
 		!.
 	skill_resources_valid(
 		[skill_resource(ResourceURI, Digest, Size)| Resources],
@@ -462,7 +462,7 @@
 			sub_atom(ResourceURI, 0, RootLength, _, Root),
 			sub_atom(ResourceURI, RootLength, 1, _, '/')
 		),
-		\+ memberchk(ResourceURI, Seen),
+		\+ member(ResourceURI, Seen),
 		valid_sha256_digest(Digest),
 		integer(Size),
 		Size >= 0,

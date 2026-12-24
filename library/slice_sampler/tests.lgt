@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-03,
+		date is 2026-12-24,
 		comment is 'Unit tests for the "slice_sampler" library. Statistical tests use fixed seeds and tolerances of several standard errors.'
 	]).
 
@@ -117,7 +117,7 @@
 		slice_sampler(correlated_normal_target)::acceptance_rate(Chain, Rate),
 		slice_sampler(correlated_normal_target)::diagnostics(Chain, Diagnostics).
 
-	test(slice_diagnostics_hyperrectangle, true((memberchk(update(hyperrectangle), Diagnostics), \+ memberchk(scan(_), Diagnostics), \+ memberchk(max_steps(_), Diagnostics), memberchk(density_evaluations(_), Diagnostics)))) :-
+	test(slice_diagnostics_hyperrectangle, true((memberchk(update(hyperrectangle), Diagnostics), \+ member(scan(_), Diagnostics), \+ member(max_steps(_), Diagnostics), memberchk(density_evaluations(_), Diagnostics)))) :-
 		slice_sampler(correlated_normal_target)::sample([0.0, 0.0], Chain, [samples(50), burn_in(10), update(hyperrectangle), seed(14)]),
 		slice_sampler(correlated_normal_target)::diagnostics(Chain, Diagnostics).
 

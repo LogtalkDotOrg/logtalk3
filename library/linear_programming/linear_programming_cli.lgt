@@ -23,9 +23,9 @@
 	extends(linear_programming_common)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-03,
+		date is 2026-12-24,
 		comment is 'Support for linear programming backends that run an external solver command-line tool: the problem is written using the CPLEX LP format, the solver is run in an isolated directory, and its output is decoded into a result term. Importing objects must define the ``solver_name/1``, ``default_executable/1``, ``solver_arguments/2``, and ``decode_output/6`` protected predicates.'
 	]).
 
@@ -171,7 +171,7 @@
 		Index >= 1,
 		Index =< VariableCount,
 		number(Value),
-		\+ memberchk(Index, Seen),
+		\+ member(Index, Seen),
 		valid_solution_pairs(Pairs, VariableCount, [Index| Seen]).
 
 	valid_reported_solution(linear_program(Variables, Constraints, objective(Expression, _Sense)), Values, ReportedObjective) :-
@@ -220,7 +220,7 @@
 	% the closest integer when within a small tolerance
 	variable_values([], _, _, []).
 	variable_values([variable(Name, Type, _, _)| Variables], Index, Pairs, [Name-Value| Values]) :-
-		(	memberchk(Index-Value0, Pairs) ->
+		(	member(Index-Value0, Pairs) ->
 			true
 		;	Value0 = 0
 		),

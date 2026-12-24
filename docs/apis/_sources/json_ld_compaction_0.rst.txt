@@ -14,8 +14,8 @@ Internal JSON-LD 1.1 compaction algorithms: inverse context creation, term selec
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-17
+| **Version:** 1:1:1
+| **Date:** 2026-12-24
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -49,7 +49,7 @@ Public predicates
 ``compact_document/5``
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Compacts an expanded document given the active context (result of processing the compaction context), the original context value (``none`` if the result must not include a context), and the options.
+Compacts an expanded document given the active context (result of processing the compaction context), the original context value (``none`` if the result must not include a context), and the options. Context processing can also raise the exceptions documented for ``json_ld_contexts::process_context/9``.
 
 | **Compilation flags:**
 |    ``static``
@@ -60,8 +60,12 @@ Compacts an expanded document given the active context (result of processing the
 |    ``compact_document(+list,+compound,+term,-term,+list)`` - ``one_or_error``
 
 | **Exceptions:**
-|    The document violates a JSON-LD 1.1 compaction rule (e.g. ``compaction_to_list_of_lists`` or ``iri_confused_with_prefix``) or the context violates a context processing rule:
-|        ``domain_error(json_ld_Code,Culprit)``
+|    ``IRI`` can be mistaken for a compact IRI using a prefix from the active context:
+|        ``domain_error(json_ld_iri_confused_with_prefix,IRI)``
+|    ``NestTerm`` is neither ``@nest`` nor an alias for ``@nest``:
+|        ``domain_error(json_ld_invalid_nest_value,NestTerm)``
+|    Compaction would add a second list to the property ``ItemActiveProperty`` with an ``@list`` container:
+|        ``domain_error(json_ld_compaction_to_list_of_lists,ItemActiveProperty)``
 
 
 ------------
@@ -72,7 +76,7 @@ Compacts an expanded document given the active context (result of processing the
 ``compact_document/6``
 ^^^^^^^^^^^^^^^^^^^^^^
 
-Compacts an expanded document and returns the compaction context used for the document.
+Compacts an expanded document and returns the compaction context used for the document. Context processing can also raise the exceptions documented for ``json_ld_contexts::process_context/9``.
 
 | **Compilation flags:**
 |    ``static``
@@ -81,6 +85,14 @@ Compacts an expanded document and returns the compaction context used for the do
 |    ``compact_document(Expanded,Active,Context,Compacted,CompactionContext,Options)``
 | **Mode and number of proofs:**
 |    ``compact_document(+list,+compound,+term,-term,-compound,+list)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``IRI`` can be mistaken for a compact IRI using a prefix from the active context:
+|        ``domain_error(json_ld_iri_confused_with_prefix,IRI)``
+|    ``NestTerm`` is neither ``@nest`` nor an alias for ``@nest``:
+|        ``domain_error(json_ld_invalid_nest_value,NestTerm)``
+|    Compaction would add a second list to the property ``ItemActiveProperty`` with an ``@list`` container:
+|        ``domain_error(json_ld_compaction_to_list_of_lists,ItemActiveProperty)``
 
 
 ------------
@@ -91,7 +103,7 @@ Compacts an expanded document and returns the compaction context used for the do
 ``compact_element/5``
 ^^^^^^^^^^^^^^^^^^^^^
 
-Compaction algorithm. The arguments are the compaction context ``compaction_context(Active, Inverse, Prefixes)``, the active property, the expanded element, the compacted result, and the options.
+Compaction algorithm. The arguments are the compaction context ``compaction_context(Active, Inverse, Prefixes)``, the active property, the expanded element, the compacted result, and the options. Context processing can also raise the exceptions documented for ``json_ld_contexts::process_context/9``.
 
 | **Compilation flags:**
 |    ``static``
@@ -102,8 +114,12 @@ Compaction algorithm. The arguments are the compaction context ``compaction_cont
 |    ``compact_element(+compound,+term,+term,-term,+list)`` - ``one_or_error``
 
 | **Exceptions:**
-|    The element violates a JSON-LD 1.1 compaction rule (e.g. ``compaction_to_list_of_lists`` or ``iri_confused_with_prefix``) or a scoped context violates a context processing rule:
-|        ``domain_error(json_ld_Code,Culprit)``
+|    ``IRI`` can be mistaken for a compact IRI using a prefix from the active context:
+|        ``domain_error(json_ld_iri_confused_with_prefix,IRI)``
+|    ``NestTerm`` is neither ``@nest`` nor an alias for ``@nest``:
+|        ``domain_error(json_ld_invalid_nest_value,NestTerm)``
+|    Compaction would add a second list to the property ``ItemActiveProperty`` with an ``@list`` container:
+|        ``domain_error(json_ld_compaction_to_list_of_lists,ItemActiveProperty)``
 
 
 ------------
@@ -141,7 +157,11 @@ IRI compaction algorithm. The arguments are the compaction context, the IRI, the
 | **Template:**
 |    ``compact_iri(CompactionContext,IRI,Value,Vocab,Reverse,Compacted,Options)``
 | **Mode and number of proofs:**
-|    ``compact_iri(+compound,+term,+term,+atom,+atom,-term,+list)`` - ``one``
+|    ``compact_iri(+compound,+term,+term,+atom,+atom,-term,+list)`` - ``one_or_error``
+
+| **Exceptions:**
+|    ``IRI`` can be mistaken for a compact IRI using a prefix from the active context:
+|        ``domain_error(json_ld_iri_confused_with_prefix,IRI)``
 
 
 ------------
@@ -152,7 +172,7 @@ IRI compaction algorithm. The arguments are the compaction context, the IRI, the
 ``compact_value/5``
 ^^^^^^^^^^^^^^^^^^^
 
-Value compaction algorithm. The arguments are the compaction context, the active property, the value, the compacted value, and the options.
+Compacts a value object or node reference for the active property. Fails if ``Value`` is not an object containing ``@value`` or ``@id``.
 
 | **Compilation flags:**
 |    ``static``
@@ -160,7 +180,11 @@ Value compaction algorithm. The arguments are the compaction context, the active
 | **Template:**
 |    ``compact_value(CompactionContext,Property,Value,Compacted,Options)``
 | **Mode and number of proofs:**
-|    ``compact_value(+compound,+term,+term,-term,+list)`` - ``one``
+|    ``compact_value(+compound,+term,+term,-term,+list)`` - ``zero_or_one_or_error``
+
+| **Exceptions:**
+|    ``IRI`` can be mistaken for a compact IRI using a prefix from the active context:
+|        ``domain_error(json_ld_iri_confused_with_prefix,IRI)``
 
 
 ------------

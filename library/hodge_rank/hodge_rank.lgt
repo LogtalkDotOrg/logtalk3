@@ -23,9 +23,9 @@
 	imports([ranking_dataset_common, score_ranker_model_common, pairwise_strength_ranker_common])).
 
 	:- info([
-		version is 1:1:1,
+		version is 1:1:2,
 		author is 'Paulo Moura',
-		date is 2026-08-18,
+		date is 2026-12-24,
 		comment is 'HodgeRank pairwise measurement ranker. Learns one deterministic zero-sum score per item from a dataset object implementing the ``pairwise_measurement_dataset_protocol`` protocol by solving the weighted graph-Laplacian least-squares system induced by signed edge measurements and returns a self-describing ranker term with diagnostics and residuals.',
 		see_also is [pairwise_measurement_dataset_protocol, ranker_protocol, massey_ranker]
 	]).
@@ -43,7 +43,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, memberchk/2, nth1/3
+		length/2, member/2, memberchk/2, nth1/3
 	]).
 
 	:- uses(numberlist, [
@@ -98,7 +98,7 @@
 
 	hodge_rank_data(Ranker, Items, Scores, Diagnostics, Residuals) :-
 		::score_ranker_data(Ranker, Items, Scores, Diagnostics),
-		(	memberchk(residuals(Residuals), Diagnostics) ->
+		(	member(residuals(Residuals), Diagnostics) ->
 			true
 		;	domain_error(hodge_rank_ranker, Ranker)
 		).

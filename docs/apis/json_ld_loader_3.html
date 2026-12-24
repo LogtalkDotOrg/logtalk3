@@ -539,8 +539,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 2:0:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-09</div>
+<div class="line"><strong>Version:</strong> 2:0:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-24</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -590,7 +590,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="load-document-4">
 <span id="json-ld-loader-3-load-document-4"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">load_document/4</span></code></a><a class="headerlink" href="#load-document-4" title="Link to this heading"></a></h3>
-<p>Loads a remote document given a loader (<code class="docutils literal notranslate"><span class="pre">default</span></code> or an object implementing a <code class="docutils literal notranslate"><span class="pre">load/3</span></code> or a <code class="docutils literal notranslate"><span class="pre">load/2</span></code> predicate that takes a URL and returns a parsed document in the representation of the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> object plus, in the case of <code class="docutils literal notranslate"><span class="pre">load/3</span></code>, a list of metadata terms) and its URL. Returns the document in the canonical representation and the metadata: <code class="docutils literal notranslate"><span class="pre">document_url(URL)</span></code> (the final URL after redirects), <code class="docutils literal notranslate"><span class="pre">content_type(MediaType)</span></code>, and <code class="docutils literal notranslate"><span class="pre">context_url(URL)</span></code> (a context linked using an HTTP <code class="docutils literal notranslate"><span class="pre">Link</span></code> header).</p>
+<p>Loads a remote document given a loader (<code class="docutils literal notranslate"><span class="pre">default</span></code> or an object implementing a <code class="docutils literal notranslate"><span class="pre">load/3</span></code> or a <code class="docutils literal notranslate"><span class="pre">load/2</span></code> predicate that takes a URL and returns a parsed document in the representation of the <code class="docutils literal notranslate"><span class="pre">json_ld</span></code> object plus, in the case of <code class="docutils literal notranslate"><span class="pre">load/3</span></code>, a list of metadata terms) and its URL. Returns the document in the canonical representation and the metadata: <code class="docutils literal notranslate"><span class="pre">document_url(URL)</span></code> (the final URL after redirects), <code class="docutils literal notranslate"><span class="pre">content_type(MediaType)</span></code>, and <code class="docutils literal notranslate"><span class="pre">context_url(URL)</span></code> (a context linked using an HTTP <code class="docutils literal notranslate"><span class="pre">Link</span></code> header). Exceptions from custom loaders and from <code class="docutils literal notranslate"><span class="pre">to_canonical_form/2</span></code> in <code class="docutils literal notranslate"><span class="pre">json_ld_terms</span></code> are propagated.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -610,17 +610,45 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">URL</span></code> is not a valid URL:</div>
+<div class="line">The document returned by <code class="docutils literal notranslate"><span class="pre">Loader</span></code> is not a ground term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The HTTP or HTTPS URL <code class="docutils literal notranslate"><span class="pre">URL</span></code> contains a character rejected by the default loader:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_url,URL)</span></code></div>
 </div>
-<div class="line">The document cannot be loaded or is not usable:</div>
+<div class="line">The document at <code class="docutils literal notranslate"><span class="pre">URL</span></code> cannot be loaded or is not usable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_document_failed,URL)</span></code></div>
 </div>
-<div class="line">The response has more than one context link:</div>
+<div class="line">The response for <code class="docutils literal notranslate"><span class="pre">DocumentURL</span></code> has more than one context link:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_multiple_context_link_headers,URL)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_multiple_context_link_headers,DocumentURL)</span></code></div>
+</div>
+<div class="line">The local document source <code class="docutils literal notranslate"><span class="pre">Source</span></code> does not contain parsable JSON:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json,Source)</span></code></div>
+</div>
+<div class="line">A term or subterm <code class="docutils literal notranslate"><span class="pre">Term</span></code> returned by <code class="docutils literal notranslate"><span class="pre">Loader</span></code> is not a valid JSON term in the selected representation:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_term,Term)</span></code></div>
+</div>
+<div class="line">The file <code class="docutils literal notranslate"><span class="pre">Path</span></code> cannot be opened for reading:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(open,source_sink,Path)</span></code></div>
+</div>
+<div class="line">The file <code class="docutils literal notranslate"><span class="pre">Path</span></code> does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(source_sink,Path)</span></code></div>
+</div>
+<div class="line">The document loader object <code class="docutils literal notranslate"><span class="pre">Loader</span></code> does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(object,Loader)</span></code></div>
+</div>
+<div class="line">The document loader <code class="docutils literal notranslate"><span class="pre">Loader</span></code> declares neither <code class="docutils literal notranslate"><span class="pre">load/3</span></code> nor <code class="docutils literal notranslate"><span class="pre">load/2</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(predicate_declaration,load/2)</span></code></div>
 </div>
 </div>
 </div>
@@ -628,7 +656,7 @@
 </section>
 <section id="load-4">
 <span id="json-ld-loader-3-load-4"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">load/4</span></code></a><a class="headerlink" href="#load-4" title="Link to this heading"></a></h3>
-<p>Loads a document given a loader and its URL. Returns the document in the canonical representation and its final URL.</p>
+<p>Loads a document given a loader and its URL. Returns the document in the canonical representation and its final URL. Exceptions from custom loaders and from <code class="docutils literal notranslate"><span class="pre">to_canonical_form/2</span></code> in <code class="docutils literal notranslate"><span class="pre">json_ld_terms</span></code> are propagated.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -648,17 +676,45 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">URL</span></code> is not a valid URL:</div>
+<div class="line">The document returned by <code class="docutils literal notranslate"><span class="pre">Loader</span></code> is not a ground term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The HTTP or HTTPS URL <code class="docutils literal notranslate"><span class="pre">URL</span></code> contains a character rejected by the default loader:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_url,URL)</span></code></div>
 </div>
-<div class="line">The document cannot be loaded or is not usable:</div>
+<div class="line">The document at <code class="docutils literal notranslate"><span class="pre">URL</span></code> cannot be loaded or is not usable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_document_failed,URL)</span></code></div>
 </div>
-<div class="line">The response has more than one context link:</div>
+<div class="line">The response for <code class="docutils literal notranslate"><span class="pre">DocumentURL</span></code> has more than one context link:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_multiple_context_link_headers,URL)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_multiple_context_link_headers,DocumentURL)</span></code></div>
+</div>
+<div class="line">The local document source <code class="docutils literal notranslate"><span class="pre">Source</span></code> does not contain parsable JSON:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json,Source)</span></code></div>
+</div>
+<div class="line">A term or subterm <code class="docutils literal notranslate"><span class="pre">Term</span></code> returned by <code class="docutils literal notranslate"><span class="pre">Loader</span></code> is not a valid JSON term in the selected representation:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_term,Term)</span></code></div>
+</div>
+<div class="line">The file <code class="docutils literal notranslate"><span class="pre">Path</span></code> cannot be opened for reading:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">permission_error(open,source_sink,Path)</span></code></div>
+</div>
+<div class="line">The file <code class="docutils literal notranslate"><span class="pre">Path</span></code> does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(source_sink,Path)</span></code></div>
+</div>
+<div class="line">The document loader object <code class="docutils literal notranslate"><span class="pre">Loader</span></code> does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(object,Loader)</span></code></div>
+</div>
+<div class="line">The document loader <code class="docutils literal notranslate"><span class="pre">Loader</span></code> declares neither <code class="docutils literal notranslate"><span class="pre">load/3</span></code> nor <code class="docutils literal notranslate"><span class="pre">load/2</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(predicate_declaration,load/2)</span></code></div>
 </div>
 </div>
 </div>

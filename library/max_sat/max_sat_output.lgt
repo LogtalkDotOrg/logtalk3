@@ -22,9 +22,9 @@
 :- object(max_sat_output).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-24,
 		comment is 'Whole-document RC2, Open-WBO, and Z3 plain-text MaxSAT output decoding.'
 	]).
 
@@ -299,7 +299,7 @@
 		pairs_literals(Pairs, Literals).
 	z3_complete([], _, []).
 	z3_complete([Term-Number| Variables], Pairs, [Literal| Literals]) :-
-		(	memberchk(Number-true, Pairs) ->
+		(	member(Number-true, Pairs) ->
 			Literal = +Term
 		;	Literal = -Term
 		),

@@ -23,9 +23,9 @@
 	implements(interval_constraint_network_protocol)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-09-24,
+		date is 2026-12-24,
 		comment is 'Allen interval constraint-network operations built on canonical relation sets, intended for small-to-medium symbolic networks.'
 	]).
 
@@ -842,7 +842,7 @@
 		).
 
 	add_unique_explanation(Explanation, Explanations0, Explanations) :-
-		(	memberchk(Explanation, Explanations0) ->
+		(	member(Explanation, Explanations0) ->
 			Explanations = Explanations0
 		;	Explanations = [Explanation| Explanations0]
 		).

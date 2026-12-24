@@ -23,9 +23,9 @@
 	imports(forecaster_common)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-10-14,
+		date is 2026-10-24,
 		comment is 'Autoregressive (AR) time series forecaster fitted by least squares, with optional intercept, optional differencing (ARI models), automatic order selection using information criteria, and support for missing observations represented as unbound variables.',
 		see_also is [forecaster_protocol, time_series_dataset_protocol]
 	]).
@@ -67,7 +67,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, last/2, length/2, memberchk/2, reverse/2
+		append/3, last/2, length/2, member/2, memberchk/2, reverse/2
 	]).
 
 	:- uses(type, [
@@ -155,7 +155,7 @@
 
 	check_irrelevant_option(Name, UserOptions) :-
 		Option =.. [Name, _],
-		(	memberchk(Option, UserOptions) ->
+		(	member(Option, UserOptions) ->
 			domain_error(time_series_regression_option, Option)
 		;	true
 		).
@@ -511,7 +511,7 @@
 			(	default_interval_option(DefaultOption),
 				functor(DefaultOption, Name, Arity),
 				functor(Template, Name, Arity),
-				\+ memberchk(Template, UserOptions)
+				\+ member(Template, UserOptions)
 			),
 			DefaultOptions
 		),

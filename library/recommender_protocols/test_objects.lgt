@@ -39,9 +39,9 @@
 	imports(recommender_common)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-10-06,
+		date is 2026-12-24,
 		comment is 'Minimal baseline-predictor recommender used to exercise the recommender_protocol and recommender_common shared code end-to-end. Predicts ratings using the classic global mean plus user and item bias baseline, or any one of its components alone.'
 	]).
 
@@ -115,7 +115,7 @@
 
 	exclude_rated([], _Rated, []).
 	exclude_rated([Item| Items], Rated, Candidates) :-
-		(	memberchk(Item, Rated) ->
+		(	member(Item, Rated) ->
 			Candidates = Rest
 		;	Candidates = [Item| Rest]
 		),

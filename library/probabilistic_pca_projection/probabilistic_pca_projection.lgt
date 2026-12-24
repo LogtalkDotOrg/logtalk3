@@ -23,9 +23,9 @@
 	imports(dimension_reducer_common)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-05-06,
+		date is 2026-12-24,
 		comment is 'Probabilistic Principal Component Analysis reducer for continuous datasets using a portable covariance eigensolver.',
 		see_also is [kernel_pca_projection, pca_projection, truncated_svd_projection]
 	]).
@@ -35,7 +35,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, memberchk/2
+		length/2, member/2, memberchk/2
 	]).
 
 	:- uses(numberlist, [
@@ -216,7 +216,7 @@
 		valid(boolean, FeatureScaling).
 
 	valid_shortfall_diagnostics(Components, Diagnostics) :-
-		(	memberchk(shortfall(Shortfall), Diagnostics) ->
+		(	member(shortfall(Shortfall), Diagnostics) ->
 			valid_shortfall_diagnostic(Shortfall),
 			length(Components, LearnedComponentCount),
 			Shortfall = truncated(RequestedComponentCount, LearnedComponentCount, ResidualEigenvalue, _Tolerance),

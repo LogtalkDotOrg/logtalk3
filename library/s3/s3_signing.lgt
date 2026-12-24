@@ -23,21 +23,25 @@
 	imports(options)).
 
 	:- info([
-		version is 2:0:0,
+		version is 2:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-20,
+		date is 2026-12-24,
 		comment is 'AWS Signature Version 4 helpers specialized for S3.'
 	]).
 
 	:- public(payload_hash/2).
-	:- mode(payload_hash(+compound, -atom), one_or_error).
+	:- mode(payload_hash(+nonvar, -atom), one_or_error).
 	:- info(payload_hash/2, [
-		comment is 'Returns the hexadecimal SHA-256 payload hash for a request body. File payloads are ``file(Path)`` for a whole file or ``file(Path, Offset, Length)`` for a byte range.',
+		comment is 'Returns the hexadecimal SHA-256 payload hash for a request body, including ``empty``. File payloads are ``file(Path)`` for a whole file or ``file(Path, Offset, Length)`` for a byte range. Body encoding can also raise exceptions from the registered HTTP body codec.',
 		argnames is ['Body', 'Hash'],
 		exceptions is [
 			'``Body`` is not a supported request body' - domain_error(http_body, 'Body'),
-			'The requested file range extends past the end of the file' - domain_error(http_body_file_range, 'File'),
-			'No registered HTTP body codec exists for the body media type when codec-based encoding is required' - existence_error(http_body_codec, 'MediaType')
+			'The range ``file(Path, Offset, Length)`` extends past the end of the file' - domain_error(http_body_file_range, file('Path', 'Offset', 'Length')),
+			'The file ``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path'),
+			'No registered HTTP body codec exists for the body media type when codec-based encoding is required' - existence_error(http_body_codec, 'MediaType'),
+			'The file ``Path`` specified by ``file(Path)`` does not exist' - existence_error(file, 'Path'),
+			'The file ``Path`` does not exist when opened for hashing' - existence_error(source_sink, 'Path'),
+			'The body cannot be serialized as wire bytes' - representation_error(byte)
 		]
 	]).
 
@@ -47,25 +51,30 @@
 		comment is 'Returns the canonical AWS SigV4 query string for the given name-value pairs.',
 		argnames is ['Pairs', 'Query'],
 		exceptions is [
-			'``Pairs`` is not a valid list of canonical query pairs' - domain_error(s3_query_pairs, 'Pairs')
+			'The suffix ``RemainingPairs`` of ``Pairs`` is not a valid list of canonical query pairs' - domain_error(s3_query_pairs, 'RemainingPairs'),
+			'A component ``Value`` of a pair in ``Pairs`` is neither an atom nor a number' - domain_error(s3_query_component, 'Value')
 		]
 	]).
 
 	:- public(canonical_request/6).
-	:- mode(canonical_request(+atom, +atom, +list(pair), +list(compound), +atom, -atom), one_or_error).
+	:- mode(canonical_request(+atom, +atom, +list(pair), +list(compound), +atom, -atom), zero_or_one_or_error).
 	:- info(canonical_request/6, [
-		comment is 'Builds the canonical request string for the given method, URI, query pairs, signed headers, and payload hash.',
+		comment is 'Builds the canonical request string for the given method, URI, query pairs, signed headers, and payload hash. Fails if ``Method`` is not ``get``, ``head``, ``put``, ``post``, or ``delete``, or if a header is not a name-value pair.',
 		argnames is ['Method', 'CanonicalURI', 'QueryPairs', 'Headers', 'PayloadHash', 'CanonicalRequest'],
 		exceptions is [
-			'``Method`` is not a supported HTTP method for this helper' - domain_error(s3_method, 'Method'),
-			'``QueryPairs`` is not a valid list of canonical query pairs' - domain_error(s3_query_pairs, 'QueryPairs')
+			'The suffix ``RemainingPairs`` of ``QueryPairs`` is not a valid list of canonical query pairs' - domain_error(s3_query_pairs, 'RemainingPairs'),
+			'A component ``Value`` of a pair in ``QueryPairs`` is neither an atom nor a number' - domain_error(s3_query_component, 'Value'),
+			'A header name in ``Headers`` is not an atom' - domain_error(s3_header_name, 'Name'),
+			'The ``content_type`` field specifies an invalid media type' - domain_error(http_media_type, 'MediaType'),
+			'The ``content_type`` field specifies invalid media type parameters' - domain_error(http_parameters, 'Parameters'),
+			'The ``content_length`` header cannot be parsed as a number' - syntax_error('BackendDependentArgument')
 		]
 	]).
 
 	:- public(sign_request/8).
-	:- mode(sign_request(+atom, +atom, +atom, +list(pair), +compound, +list(compound), -list(compound), +list(compound)), one_or_error).
+	:- mode(sign_request(+atom, +atom, +atom, +list(pair), +nonvar, +list(compound), -list(compound), +list(compound)), zero_or_one_or_error).
 	:- info(sign_request/8, [
-		comment is 'Signs an S3 request and returns the final normalized header list. File payloads are ``file(Path)`` for a whole file or ``file(Path, Offset, Length)`` for a byte range.',
+		comment is 'Signs an S3 request and returns the final normalized header list. File payloads are ``file(Path)`` for a whole file or ``file(Path, Offset, Length)`` for a byte range. Fails if ``Method`` is not ``get``, ``head``, ``put``, ``post``, or ``delete``, or if a header is not a name-value pair.',
 		argnames is [
 			'Method', 'HostHeader', 'CanonicalURI', 'QueryPairs', 'Body', 'Headers', 'SignedHeaders',
 			'Options'
@@ -80,18 +89,34 @@
 			'Option ``amz_date/1``' - 'Optional explicit AWS SigV4 timestamp overriding any derived request time.'
 		],
 		exceptions is [
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
 			'``Options`` is missing valid credentials' - domain_error(s3_credentials, missing),
-			'``Body`` is not a supported request body' - domain_error(http_body, 'Body'),
-			'``Headers`` contains a managed or invalid signed header' - domain_error(s3_managed_header, 'Header'),
 			'The signing timestamp is invalid' - domain_error(s3_amz_date, 'AmzDate'),
-			'``Options`` contains an unsupported option, such as the presigning-only ``payload_hash/1``' - domain_error(option, 'Option')
+			'The request date and time cannot be converted to a signing timestamp' - domain_error(s3_request_time, 'DateTime'),
+			'A header name ``Name`` in ``Headers`` is reserved for the signer' - domain_error(s3_managed_header, 'Name'),
+			'A header name in ``Headers`` is not an atom' - domain_error(s3_header_name, 'Name'),
+			'The ``content_type`` field specifies an invalid media type' - domain_error(http_media_type, 'MediaType'),
+			'The ``content_type`` field specifies invalid media type parameters' - domain_error(http_parameters, 'Parameters'),
+			'The suffix ``RemainingPairs`` of ``QueryPairs`` is not a valid list of canonical query pairs' - domain_error(s3_query_pairs, 'RemainingPairs'),
+			'A component ``Value`` of a pair in ``QueryPairs`` is neither an atom nor a number' - domain_error(s3_query_component, 'Value'),
+			'``Body`` is not a supported request body' - domain_error(http_body, 'Body'),
+			'The range ``file(Path, Offset, Length)`` extends past the end of the file' - domain_error(http_body_file_range, file('Path', 'Offset', 'Length')),
+			'The file ``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path'),
+			'No registered HTTP body codec exists for the body media type when codec-based encoding is required' - existence_error(http_body_codec, 'MediaType'),
+			'The file ``Path`` specified by ``file(Path)`` does not exist' - existence_error(file, 'Path'),
+			'The file ``Path`` does not exist when opened for hashing' - existence_error(source_sink, 'Path'),
+			'The body cannot be serialized as wire bytes' - representation_error(byte),
+			'The ``content_length`` header cannot be parsed as a number' - syntax_error('BackendDependentArgument')
 		]
 	]).
 
 	:- public(presigned_query_pairs/7).
-	:- mode(presigned_query_pairs(+atom, +atom, +atom, +list(pair), +list(compound), -list(pair), +list(compound)), one_or_error).
+	:- mode(presigned_query_pairs(+atom, +atom, +atom, +list(pair), +list(compound), -list(pair), +list(compound)), zero_or_one_or_error).
 	:- info(presigned_query_pairs/7, [
-		comment is 'Signs an S3 request for query-string authentication and returns the final canonical query pairs, including the signature.',
+		comment is 'Signs an S3 request for query-string authentication and returns the final canonical query pairs, including the signature. Fails if ``Method`` is not ``get``, ``head``, ``put``, ``post``, or ``delete``, or if a header is not a name-value pair.',
 		argnames is ['Method', 'HostHeader', 'CanonicalURI', 'QueryPairs', 'Headers', 'SignedQueryPairs', 'Options'],
 		remarks is [
 			'Option ``credentials/1``' - 'Required access credentials as ``credentials(access_key_id(AccessKeyId), secret_access_key(SecretAccessKey))``.',
@@ -105,21 +130,43 @@
 			'Option ``expires/1``' - 'Presigned URL lifetime in seconds. Defaults to ``900`` and must not exceed ``604800``.'
 		],
 		exceptions is [
-			'``Options`` is missing valid credentials' - domain_error(s3_credentials, missing),
-			'``Headers`` contains a managed or invalid signed header' - domain_error(s3_managed_header, 'Header'),
-			'The signing timestamp is invalid' - domain_error(s3_amz_date, 'AmzDate'),
-			'The expiration is invalid or outside the AWS SigV4 range' - domain_error(s3_presign_expires, 'Expires'),
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid presigning option' - domain_error(s3_presign_option, 'Option'),
+			'The expiration is not an integer between 1 and 604800 seconds' - domain_error(s3_presign_expires, 'Expires'),
+			'The payload hash is not an atom of 64 hexadecimal digits' - domain_error(s3_payload_hash, 'Hash'),
 			'Signed mode requires a payload hash' - domain_error(s3_presign_payload_hash, missing),
-			'The payload hash is invalid' - domain_error(s3_payload_hash, 'Hash'),
+			'``Options`` is missing valid credentials' - domain_error(s3_credentials, missing),
+			'The signing timestamp is invalid' - domain_error(s3_amz_date, 'AmzDate'),
+			'The request date and time cannot be converted to a signing timestamp' - domain_error(s3_request_time, 'DateTime'),
+			'A header name ``Name`` in ``Headers`` is reserved for the signer' - domain_error(s3_managed_header, 'Name'),
+			'A header name in ``Headers`` is not an atom' - domain_error(s3_header_name, 'Name'),
+			'The ``content_type`` field specifies an invalid media type' - domain_error(http_media_type, 'MediaType'),
+			'The ``content_type`` field specifies invalid media type parameters' - domain_error(http_parameters, 'Parameters'),
+			'The suffix ``RemainingPairs`` of ``QueryPairs`` is not a valid list of canonical query pairs' - domain_error(s3_query_pairs, 'RemainingPairs'),
+			'A component ``Value`` of a pair in ``QueryPairs`` is neither an atom nor a number' - domain_error(s3_query_component, 'Value'),
+			'The ``content_length`` header cannot be parsed as a number' - syntax_error('BackendDependentArgument'),
 			'Unsigned mode was selected with a payload hash' - consistency_error(s3_presign_options, payload_hash_mode(unsigned), payload_hash('Hash'))
 		]
 	]).
 
 	:- public(presigned_post_fields/5).
-	:- mode(presigned_post_fields(+atom, +atom, +list(pair), -list(pair), +list(compound)), one_or_error).
+	:- mode(presigned_post_fields(+atom, +atom, +list(pair), -list(pair), +list(compound)), zero_or_one_or_error).
 	:- info(presigned_post_fields/5, [
-		comment is 'Builds the form fields and signed policy for an authenticated S3 POST upload.',
-		argnames is ['Bucket', 'Key', 'Headers', 'Fields', 'Options']
+		comment is 'Builds the form fields and signed policy for an authenticated S3 POST upload. Fails if a header is not a name-value pair or the policy expiration cannot be formatted as an RFC 3339 timestamp.',
+		argnames is ['Bucket', 'Key', 'Headers', 'Fields', 'Options'],
+		exceptions is [
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid presigning option' - domain_error(s3_presign_option, 'Option'),
+			'The expiration is not an integer between 1 and 604800 seconds' - domain_error(s3_presign_expires, 'Expires'),
+			'The payload hash is not an atom of 64 hexadecimal digits' - domain_error(s3_payload_hash, 'Hash'),
+			'Signed payload mode was requested for a POST form' - domain_error(s3_post_option, payload_hash_mode(signed)),
+			'A precomputed payload hash was supplied for a POST form' - domain_error(s3_post_option, payload_hash('Hash')),
+			'``Options`` does not include credentials' - domain_error(s3_credentials, missing),
+			'The signing timestamp is invalid' - domain_error(s3_amz_date, 'AmzDate'),
+			'The request date and time cannot be converted to a signing timestamp' - domain_error(s3_request_time, 'DateTime'),
+			'A header name in ``Headers`` is not an atom' - domain_error(s3_header_name, 'Name'),
+			'A form field is unsupported, invalid, or duplicated' - domain_error(s3_post_field, 'Name'-'Value'),
+			'The ``content_type`` field specifies an invalid media type' - domain_error(http_media_type, 'MediaType'),
+			'The ``content_type`` field specifies invalid media type parameters' - domain_error(http_parameters, 'Parameters')
+		]
 	]).
 
 	:- uses(date, [

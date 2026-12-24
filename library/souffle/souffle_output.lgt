@@ -22,9 +22,9 @@
 :- object(souffle_output).
 
 	:- info([
-		version is 1:0:1,
+		version is 1:0:2,
 		author is 'Paulo Moura',
-		date is 2026-12-04,
+		date is 2026-12-24,
 		comment is 'Decoding of captured stdout (``.printsize`` lines) and per-relation tab-separated CSV file content into a collected result.'
 	]).
 
@@ -89,7 +89,7 @@
 
 	decode_relations([], _, []).
 	decode_relations([Name-Types| Outputs], RelationCodes, [relation(Name, Types, Rows)| Relations]) :-
-		(	memberchk(Name-codes(FileCodes), RelationCodes) ->
+		(	member(Name-codes(FileCodes), RelationCodes) ->
 			decode_csv(FileCodes, Types, Rows)
 		;	domain_error(souffle_output, Name-missing)
 		),

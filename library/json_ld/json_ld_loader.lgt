@@ -22,9 +22,9 @@
 :- object(json_ld_loader(_ObjectRepresentation_, _PairRepresentation_, _StringRepresentation_)).
 
 	:- info([
-		version is 2:0:0,
+		version is 2:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-09,
+		date is 2026-12-24,
 		comment is 'Internal remote document loader. Documents are read from local files (``file:`` URLs and paths) or, for ``http:`` and ``https:`` URLs, fetched using the ``curl`` command-line tool. Applications can override the loader using an object implementing a ``load/3`` predicate (or a ``load/2`` predicate when no metadata needs to be returned). Not part of the public API of the ``json_ld`` library.',
 		parameters is [
 			'ObjectRepresentation' - 'Object representation. Possible values are ``curly`` and ``list``.',
@@ -64,24 +64,38 @@
 	:- public(load_document/4).
 	:- mode(load_document(+term, +atom, -term, -list(compound)), one_or_error).
 	:- info(load_document/4, [
-		comment is 'Loads a remote document given a loader (``default`` or an object implementing a ``load/3`` or a ``load/2`` predicate that takes a URL and returns a parsed document in the representation of the ``json_ld`` object plus, in the case of ``load/3``, a list of metadata terms) and its URL. Returns the document in the canonical representation and the metadata: ``document_url(URL)`` (the final URL after redirects), ``content_type(MediaType)``, and ``context_url(URL)`` (a context linked using an HTTP ``Link`` header).',
+		comment is 'Loads a remote document given a loader (``default`` or an object implementing a ``load/3`` or a ``load/2`` predicate that takes a URL and returns a parsed document in the representation of the ``json_ld`` object plus, in the case of ``load/3``, a list of metadata terms) and its URL. Returns the document in the canonical representation and the metadata: ``document_url(URL)`` (the final URL after redirects), ``content_type(MediaType)``, and ``context_url(URL)`` (a context linked using an HTTP ``Link`` header). Exceptions from custom loaders and from ``to_canonical_form/2`` in ``json_ld_terms`` are propagated.',
 		argnames is ['Loader', 'URL', 'Document', 'Metadata'],
 		exceptions is [
-			'``URL`` is not a valid URL' - domain_error(json_ld_url, 'URL'),
-			'The document cannot be loaded or is not usable' - domain_error(json_ld_loading_document_failed, 'URL'),
-			'The response has more than one context link' - domain_error(json_ld_multiple_context_link_headers, 'URL')
+			'The document returned by ``Loader`` is not a ground term' - instantiation_error,
+			'The HTTP or HTTPS URL ``URL`` contains a character rejected by the default loader' - domain_error(json_ld_url, 'URL'),
+			'The document at ``URL`` cannot be loaded or is not usable' - domain_error(json_ld_loading_document_failed, 'URL'),
+			'The response for ``DocumentURL`` has more than one context link' - domain_error(json_ld_multiple_context_link_headers, 'DocumentURL'),
+			'The local document source ``Source`` does not contain parsable JSON' - domain_error(json, 'Source'),
+			'A term or subterm ``Term`` returned by ``Loader`` is not a valid JSON term in the selected representation' - domain_error(json_term, 'Term'),
+			'The file ``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path'),
+			'The file ``Path`` does not exist' - existence_error(source_sink, 'Path'),
+			'The document loader object ``Loader`` does not exist' - existence_error(object, 'Loader'),
+			'The document loader ``Loader`` declares neither ``load/3`` nor ``load/2``' - existence_error(predicate_declaration, load/2)
 		]
 	]).
 
 	:- public(load/4).
 	:- mode(load(+term, +atom, -term, -atom), one_or_error).
 	:- info(load/4, [
-		comment is 'Loads a document given a loader and its URL. Returns the document in the canonical representation and its final URL.',
+		comment is 'Loads a document given a loader and its URL. Returns the document in the canonical representation and its final URL. Exceptions from custom loaders and from ``to_canonical_form/2`` in ``json_ld_terms`` are propagated.',
 		argnames is ['Loader', 'URL', 'Document', 'DocumentURL'],
 		exceptions is [
-			'``URL`` is not a valid URL' - domain_error(json_ld_url, 'URL'),
-			'The document cannot be loaded or is not usable' - domain_error(json_ld_loading_document_failed, 'URL'),
-			'The response has more than one context link' - domain_error(json_ld_multiple_context_link_headers, 'URL')
+			'The document returned by ``Loader`` is not a ground term' - instantiation_error,
+			'The HTTP or HTTPS URL ``URL`` contains a character rejected by the default loader' - domain_error(json_ld_url, 'URL'),
+			'The document at ``URL`` cannot be loaded or is not usable' - domain_error(json_ld_loading_document_failed, 'URL'),
+			'The response for ``DocumentURL`` has more than one context link' - domain_error(json_ld_multiple_context_link_headers, 'DocumentURL'),
+			'The local document source ``Source`` does not contain parsable JSON' - domain_error(json, 'Source'),
+			'A term or subterm ``Term`` returned by ``Loader`` is not a valid JSON term in the selected representation' - domain_error(json_term, 'Term'),
+			'The file ``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path'),
+			'The file ``Path`` does not exist' - existence_error(source_sink, 'Path'),
+			'The document loader object ``Loader`` does not exist' - existence_error(object, 'Loader'),
+			'The document loader ``Loader`` declares neither ``load/3`` nor ``load/2``' - existence_error(predicate_declaration, load/2)
 		]
 	]).
 

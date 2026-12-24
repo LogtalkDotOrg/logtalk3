@@ -23,9 +23,9 @@
 	implements(flow_network_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-11-16,
+		date is 2026-12-24,
 		comment is 'Flow network construction and inspection. The network is an opaque term. Each input arc is stored as a residual pair of arcs: a forward arc with identifier ``2*I`` and a reverse arc with identifier ``2*I+1`` (``I`` being the zero-based position of the arc in the input list), where the reverse arc has zero initial residual capacity and the negated cost. The parametric object parameter is the dictionary object used for the representation and must be the same one used by the flow algorithm objects.',
 		parameters is [
 			'Dictionary' - 'Dictionary object (e.g., ``avltree``, ``rbtree``, ``bintree``, or ``splaytree``).'
@@ -244,11 +244,11 @@
 			true
 		;	throw(error(instantiation_error, Context))
 		),
-		(	memberchk(Vertex, Vertices) ->
+		(	member(Vertex, Vertices) ->
 			true
 		;	throw(error(existence_error(vertex, Vertex), Context))
 		),
-		(	memberchk(Vertex, Seen) ->
+		(	member(Vertex, Seen) ->
 			throw(error(domain_error(unique_cut_vertices, Vertex), Context))
 		;	true
 		),

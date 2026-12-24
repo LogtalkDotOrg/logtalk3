@@ -19,8 +19,8 @@ Internal conversion between the term representations of the ``json`` library (se
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-13
+| **Version:** 1:1:1
+| **Date:** 2026-12-24
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -59,10 +59,18 @@ Converts a term in the selected representation to the canonical representation.
 |    ``to_canonical_form(+term,-term)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Term`` is a variable or contains a variable:
+|    ``Term`` is not a ground term:
 |        ``instantiation_error``
-|    ``Term`` is not a valid term in the selected representation:
+|    An element ``Char`` of the list ``Chars`` in ``chars(Chars)`` is neither a variable nor a character:
+|        ``type_error(character,Char)``
+|    The character or code sequence ``Sequence`` in an object key is neither a partial list nor a list:
+|        ``type_error(list,Sequence)``
+|    An element ``Code`` of the list ``Codes`` in an object key ``codes(Codes)`` is neither a variable nor a character code:
+|        ``type_error(character_code,Code)``
+|    ``Term`` or one of its subterms is not a valid JSON term in the selected representation:
 |        ``domain_error(json_term,Term)``
+|    A character code in an object key cannot be represented by the backend:
+|        ``representation_error(character_code)``
 
 
 ------------
@@ -81,7 +89,13 @@ Converts a term in the canonical representation to the selected representation.
 | **Template:**
 |    ``from_canonical_form(Canonical,Term)``
 | **Mode and number of proofs:**
-|    ``from_canonical_form(+term,-term)`` - ``one``
+|    ``from_canonical_form(+term,-term)`` - ``one_or_error``
+
+| **Exceptions:**
+|    An element ``Code`` of the list ``Codes`` in ``json_text(Codes)`` is neither a variable nor a character code:
+|        ``type_error(character_code,Code)``
+|    A character code cannot be represented by the backend:
+|        ``representation_error(character_code)``
 
 
 ------------

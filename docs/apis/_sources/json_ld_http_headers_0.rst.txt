@@ -14,8 +14,8 @@ Internal parsing of HTTP response headers and selection of the JSON-LD document 
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-12-09
+| **Version:** 1:0:1
+| **Date:** 2026-12-24
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -71,10 +71,10 @@ Selects how to use a remote document response given its media type, its links, a
 | **Template:**
 |    ``select_document(ContentType,Links,DocumentURL,Action)``
 | **Mode and number of proofs:**
-|    ``select_document(+atom,+list(compound),+atom,-compound)`` - ``one_or_error``
+|    ``select_document(+atom,+list(compound),+atom,-compound)`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
-|    The response has more than one context link:
+|    The response for ``DocumentURL`` has more than one context link:
 |        ``domain_error(json_ld_multiple_context_link_headers,DocumentURL)``
 
 

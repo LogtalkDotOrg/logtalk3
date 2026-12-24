@@ -22,9 +22,9 @@
 :- object(json_ld_http_headers).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-09,
+		date is 2026-12-24,
 		comment is 'Internal parsing of HTTP response headers and selection of the JSON-LD document to use for a remote document response. Not part of the public API of the ``json_ld`` library.'
 	]).
 
@@ -44,12 +44,12 @@
 	]).
 
 	:- public(select_document/4).
-	:- mode(select_document(+atom, +list(compound), +atom, -compound), one_or_error).
+	:- mode(select_document(+atom, +list(compound), +atom, -compound), zero_or_one_or_error).
 	:- info(select_document/4, [
 		comment is 'Selects how to use a remote document response given its media type, its links, and the URL of the response. The action is ``use_document(ContextURL)`` for responses with a JSON media type (the context URL is ``none`` unless the response is not an ``application/ld+json`` response and has a link with the ``http://www.w3.org/ns/json-ld#context`` relation) or ``fetch(URL)`` for responses with other media types that have an alternate ``application/ld+json`` link. Fails if the response cannot be used.',
 		argnames is ['ContentType', 'Links', 'DocumentURL', 'Action'],
 		exceptions is [
-			'The response has more than one context link' - domain_error(json_ld_multiple_context_link_headers, 'DocumentURL')
+			'The response for ``DocumentURL`` has more than one context link' - domain_error(json_ld_multiple_context_link_headers, 'DocumentURL')
 		]
 	]).
 

@@ -52,7 +52,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-21,
+		date is 2026-12-24,
 		comment is 'Runner for W3C SPARQL test manifests.',
 		parameters is ['Representation' - 'Representation of RDF literal lexical forms.']
 	]).
@@ -830,9 +830,9 @@
 		).
 
 	unsupported_result_test(Manifest, Test, Action, Reason) :-
-		(	memberchk(t(Test, iri('http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#feature'), iri('http://www.w3.org/ns/sparql-service-description#BasicFederatedQuery')), Manifest) ->
+		(	member(t(Test, iri('http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#feature'), iri('http://www.w3.org/ns/sparql-service-description#BasicFederatedQuery')), Manifest) ->
 			Reason = federated_service
-		;	memberchk(t(Action, iri('http://www.w3.org/ns/sparql-service-description#entailmentRegime'), _), Manifest) ->
+		;	member(t(Action, iri('http://www.w3.org/ns/sparql-service-description#entailmentRegime'), _), Manifest) ->
 			Reason = entailment_regime
 		;	memberchk(t(Action, iri('http://www.w3.org/2001/sw/DataAccess/tests/test-query#serviceData'), _), Manifest),
 			Reason = federated_service

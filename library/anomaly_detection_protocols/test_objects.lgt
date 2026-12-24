@@ -53,7 +53,7 @@
 		).
 
 	validate_attribute_value(Attribute, Values, AttributeValues) :-
-		(	memberchk(Attribute-Value, AttributeValues) ->
+		(	member(Attribute-Value, AttributeValues) ->
 			true
 		;	existence_error(attribute, Attribute)
 		),

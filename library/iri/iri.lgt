@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-06,
+		date is 2026-12-24,
 		comment is 'Internationalized Resource Identifier (IRI) validating, parsing, generating, resolving, relativizing, and converting predicates following the RFC 3987 grammar and RFC 3986 nomenclature. Unlike the ``url`` library, no predicate (except ``normalize/2`` and ``equivalent/2``) ever normalizes its arguments: IRIs are compared and resolved by code points, as required by RDF.',
 		parameters is [
 			'Representation' - 'IRI and its components representation. Valid values are ``atom``, ``codes``, and ``chars``.'
@@ -154,7 +154,7 @@
 	]).
 
 	:- uses(list, [
-		append/2, append/3, memberchk/2, reverse/2
+		append/2, append/3, member/2, memberchk/2, reverse/2
 	]).
 
 	:- uses(sequence_grammars, [
@@ -938,7 +938,7 @@
 			;	Port = none
 			)
 		;	append(Host0, [0':| PortCodes], HostPort),
-			\+ memberchk(0':, PortCodes) ->
+			\+ member(0':, PortCodes) ->
 			Host = Host0,
 			Port = some(PortCodes)
 		;	Host = HostPort,

@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-12-16,
+		date is 2026-12-24,
 		comment is 'Unit tests for the "http_digest" library.'
 	]).
 
@@ -38,7 +38,7 @@
 	]).
 
 	:- uses(list, [
-		memberchk/2
+		member/2, memberchk/2
 	]).
 
 	:- uses(user, [
@@ -147,7 +147,7 @@
 		headers(Response, ResponseHeaders),
 		memberchk(x_test-'overlay', ResponseHeaders),
 		memberchk(server-'demo', ResponseHeaders),
-		\+ memberchk(x_test-'base', ResponseHeaders),
+		\+ member(x_test-'base', ResponseHeaders),
 		property(Response, etag(overlay)),
 		property(Response, connection([close])),
 		property(Response, cache_control([private])),

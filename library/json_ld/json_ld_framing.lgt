@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-24,
 		comment is 'Internal JSON-LD 1.1 framing algorithm. Not part of the public API of the ``json_ld`` library.'
 	]).
 
@@ -50,12 +50,14 @@
 	:- public(frame_document/5).
 	:- mode(frame_document(+term, +term, +term, -term, +list), one_or_error).
 	:- info(frame_document/5, [
-		comment is 'Frames a document (in the canonical representation) using a frame, given the base IRI and the options.',
+		comment is 'Frames a document (in the canonical representation) using a frame, given the base IRI and the options. Exceptions from ``json_ld_expansion::expand_document/5``, ``json_ld_contexts::process_context/9`` and ``json_ld_compaction::compact_document/6`` are propagated.',
 		argnames is ['Document', 'Frame', 'Base', 'Framed', 'Options'],
 		exceptions is [
-			'The frame is not a valid frame' - domain_error(json_ld_invalid_frame, 'Frame'),
-			'A framing flag has an invalid value' - domain_error(json_ld_invalid_embed_value, 'Value'),
-			'The document or a context violates a JSON-LD 1.1 context processing, expansion, or compaction rule' - domain_error('json_ld_Code', 'Culprit')
+			'``Frame`` is neither an object nor an array, or its expansion contains more than one item or a non-object' - domain_error(json_ld_invalid_frame, 'Frame'),
+			'An ``@id`` or ``@type`` value ``IdOrTypeValue`` in ``Frame`` contains a blank node identifier' - domain_error(json_ld_invalid_frame, 'IdOrTypeValue'),
+			'``EmbedValue`` is not a valid value for the ``@embed`` flag' - domain_error(json_ld_invalid_embed_value, 'EmbedValue'),
+			'The value ``FlagValue`` of the ``@explicit``, ``@requireAll`` or ``@omitDefault`` flag is not a boolean' - domain_error(json_ld_framing_boolean, 'FlagValue'),
+			'Two node objects with the same identifier ``Id`` have different ``@index`` values' - domain_error(json_ld_conflicting_indexes, 'Id')
 		]
 	]).
 
@@ -570,7 +572,9 @@
 		Flags = framing_flags(Embed, Explicit, _, OmitDefault),
 		node_pairs(Graph, Id, NodeMap, NodePairs),
 		(	Stack \== [],
-			( Embed == '@never'; memberchk(Id, Stack) ) ->
+			(	Embed == '@never'
+			;	member(Id, Stack)
+			) ->
 			Output = json_object(['@id'-Id]),
 			State = State0
 		;	Stack \== [],

@@ -14,8 +14,8 @@ Helpers for extracting S3 response metadata from normalized HTTP responses.
 |    ``logtalk_load(s3(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:0:0
-| **Date:** 2026-07-09
+| **Version:** 1:0:1
+| **Date:** 2026-12-24
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -43,7 +43,7 @@ Public predicates
 ``response_properties/2``
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Collects status and response headers into a stable property list.
+Collects status and response headers into a stable property list. Fails if ``Response`` does not match a normalized HTTP response.
 
 | **Compilation flags:**
 |    ``static``
@@ -51,11 +51,7 @@ Collects status and response headers into a stable property list.
 | **Template:**
 |    ``response_properties(Response,Properties)``
 | **Mode and number of proofs:**
-|    ``response_properties(+compound,-list(compound))`` - ``one_or_error``
-
-| **Exceptions:**
-|    ``Response`` is not a normalized HTTP response term:
-|        ``domain_error(http_response,Response)``
+|    ``response_properties(+compound,-list(compound))`` - ``zero_or_one``
 
 
 ------------
@@ -66,7 +62,7 @@ Collects status and response headers into a stable property list.
 ``header_value/3``
 ^^^^^^^^^^^^^^^^^^
 
-Enumerates response header values by normalized header name.
+Enumerates response header values by normalized header name. Fails if the message has no matching header.
 
 | **Compilation flags:**
 |    ``static``
@@ -75,10 +71,6 @@ Enumerates response header values by normalized header name.
 |    ``header_value(Response,Name,Value)``
 | **Mode and number of proofs:**
 |    ``header_value(+compound,+atom,-term)`` - ``zero_or_more``
-
-| **Exceptions:**
-|    ``Response`` is not a normalized HTTP response term:
-|        ``domain_error(http_response,Response)``
 
 
 ------------

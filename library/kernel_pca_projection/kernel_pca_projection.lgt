@@ -23,9 +23,9 @@
 	imports(dimension_reducer_common)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-08-09,
+		date is 2026-12-24,
 		comment is 'Kernel Principal Component Analysis reducer for continuous datasets using a portable power-iteration eigensolver over centered kernel Gram matrices.',
 		see_also is [pca_projection, random_projection]
 	]).
@@ -35,7 +35,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, memberchk/2
+		length/2, member/2, memberchk/2
 	]).
 
 	:- uses(numberlist, [
@@ -240,7 +240,7 @@
 		valid(boolean, FeatureScaling).
 
 	valid_shortfall_diagnostics(Components, Diagnostics) :-
-		(	memberchk(shortfall(Shortfall), Diagnostics) ->
+		(	member(shortfall(Shortfall), Diagnostics) ->
 			valid_shortfall_diagnostic(Shortfall),
 			length(Components, LearnedComponentCount),
 			Shortfall = truncated(RequestedComponentCount, LearnedComponentCount, ResidualEigenvalue, _Tolerance),

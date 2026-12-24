@@ -22,30 +22,24 @@
 :- object(s3_headers).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-24,
 		comment is 'Helpers for extracting S3 response metadata from normalized HTTP responses.'
 	]).
 
 	:- public(response_properties/2).
-	:- mode(response_properties(+compound, -list(compound)), one_or_error).
+	:- mode(response_properties(+compound, -list(compound)), zero_or_one).
 	:- info(response_properties/2, [
-		comment is 'Collects status and response headers into a stable property list.',
-		argnames is ['Response', 'Properties'],
-		exceptions is [
-			'``Response`` is not a normalized HTTP response term' - domain_error(http_response, 'Response')
-		]
+		comment is 'Collects status and response headers into a stable property list. Fails if ``Response`` does not match a normalized HTTP response.',
+		argnames is ['Response', 'Properties']
 	]).
 
 	:- public(header_value/3).
 	:- mode(header_value(+compound, +atom, -term), zero_or_more).
 	:- info(header_value/3, [
-		comment is 'Enumerates response header values by normalized header name.',
-		argnames is ['Response', 'Name', 'Value'],
-		exceptions is [
-			'``Response`` is not a normalized HTTP response term' - domain_error(http_response, 'Response')
-		]
+		comment is 'Enumerates response header values by normalized header name. Fails if the message has no matching header.',
+		argnames is ['Response', 'Name', 'Value']
 	]).
 
 	:- uses(http_core, [

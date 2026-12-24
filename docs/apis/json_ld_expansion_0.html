@@ -534,8 +534,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-17</div>
+<div class="line"><strong>Version:</strong> 1:1:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-24</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -586,7 +586,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="expand-document-4">
 <span id="json-ld-expansion-0-expand-document-4"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">expand_document/4</span></code></a><a class="headerlink" href="#expand-document-4" title="Link to this heading"></a></h3>
-<p>Expands a document given its base IRI (<code class="docutils literal notranslate"><span class="pre">none</span></code> if there is none) and the processing options.</p>
+<p>Expands a document given its base IRI (<code class="docutils literal notranslate"><span class="pre">none</span></code> if there is none) and the processing options. Context processing can also raise the exceptions documented for <code class="docutils literal notranslate"><span class="pre">json_ld_contexts::process_context/9</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -606,13 +606,81 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line">The document or a context violates a JSON-LD 1.1 context processing or expansion rule (e.g. <code class="docutils literal notranslate"><span class="pre">invalid_term_definition</span></code> or <code class="docutils literal notranslate"><span class="pre">invalid_value_object</span></code>):</div>
+<div class="line">A property in a reverse property map expands to the keyword <code class="docutils literal notranslate"><span class="pre">ExpandedProperty</span></code>:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_property_map,ExpandedProperty)</span></code></div>
 </div>
-<div class="line">A remote context cannot be loaded:</div>
+<div class="line">Two keys expand to the same keyword <code class="docutils literal notranslate"><span class="pre">ExpandedProperty</span></code> where only one occurrence is allowed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_colliding_keywords,ExpandedProperty)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> value is not a string or an allowed frame identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_id_value,IdValue)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code> value is not a string, an array of strings, or an allowed frame type:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_type_value,TypeValue)</span></code></div>
+</div>
+<div class="line">The expansion of the <code class="docutils literal notranslate"><span class="pre">&#64;included</span></code> value <code class="docutils literal notranslate"><span class="pre">IncludedValue</span></code> contains an item that is not a node object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_included_value,IncludedValue)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> entry is not a scalar or an allowed JSON or frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_value_object_value,Value)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code> value is not a string or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_tagged_string,Language)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code> value is not <code class="docutils literal notranslate"><span class="pre">ltr</span></code>, <code class="docutils literal notranslate"><span class="pre">rtl</span></code>, or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_base_direction,Direction)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;index</span></code> value is not a string:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_index_value,Index)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;reverse</span></code> value is not an object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_value,ReverseValue)</span></code></div>
+</div>
+<div class="line">An item <code class="docutils literal notranslate"><span class="pre">Item</span></code> of a reverse property is a value object or a list object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_property_value,Item)</span></code></div>
+</div>
+<div class="line">An item <code class="docutils literal notranslate"><span class="pre">Item</span></code> of a language map is neither a string nor null:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_map_value,Item)</span></code></div>
+</div>
+<div class="line">An <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code> item <code class="docutils literal notranslate"><span class="pre">Nested</span></code> is not an object or contains a key that expands to <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_nest_value,Nested)</span></code></div>
+</div>
+<div class="line">A value object contains disallowed or incompatible entries:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_value_object,ValueObject)</span></code></div>
+</div>
+<div class="line">The expanded types of a value object do not specify a single valid datatype:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_typed_value,Types)</span></code></div>
+</div>
+<div class="line">A value with a language or direction is not a string or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_tagged_value,Value)</span></code></div>
+</div>
+<div class="line">A set or list object contains an unexpected property:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_set_or_list_object,SetOrListObject)</span></code></div>
+</div>
+<div class="line">No loader is configured or the loader fails to load the remote context at <code class="docutils literal notranslate"><span class="pre">URL</span></code>:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_remote_context_failed,URL)</span></code></div>
+</div>
+<div class="line">The loader throws <code class="docutils literal notranslate"><span class="pre">Error</span></code> while loading the remote context at <code class="docutils literal notranslate"><span class="pre">URL</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_remote_context_failed,error(URL,Error))</span></code></div>
 </div>
 </div>
 </div>
@@ -620,7 +688,7 @@
 </section>
 <section id="expand-document-5">
 <span id="json-ld-expansion-0-expand-document-5"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">expand_document/5</span></code></a><a class="headerlink" href="#expand-document-5" title="Link to this heading"></a></h3>
-<p>Expands a document and returns the active contexts before and after processing the outer object local context, or <code class="docutils literal notranslate"><span class="pre">none</span></code> for a document without an outer object.</p>
+<p>Expands a document and returns the active contexts before and after processing the outer object local context, or <code class="docutils literal notranslate"><span class="pre">none</span></code> for a document without an outer object. Context processing can also raise the exceptions documented for <code class="docutils literal notranslate"><span class="pre">json_ld_contexts::process_context/9</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -637,11 +705,92 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">expand_document(+term,+term,-list,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">A property in a reverse property map expands to the keyword <code class="docutils literal notranslate"><span class="pre">ExpandedProperty</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_property_map,ExpandedProperty)</span></code></div>
+</div>
+<div class="line">Two keys expand to the same keyword <code class="docutils literal notranslate"><span class="pre">ExpandedProperty</span></code> where only one occurrence is allowed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_colliding_keywords,ExpandedProperty)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> value is not a string or an allowed frame identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_id_value,IdValue)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code> value is not a string, an array of strings, or an allowed frame type:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_type_value,TypeValue)</span></code></div>
+</div>
+<div class="line">The expansion of the <code class="docutils literal notranslate"><span class="pre">&#64;included</span></code> value <code class="docutils literal notranslate"><span class="pre">IncludedValue</span></code> contains an item that is not a node object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_included_value,IncludedValue)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> entry is not a scalar or an allowed JSON or frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_value_object_value,Value)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code> value is not a string or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_tagged_string,Language)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code> value is not <code class="docutils literal notranslate"><span class="pre">ltr</span></code>, <code class="docutils literal notranslate"><span class="pre">rtl</span></code>, or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_base_direction,Direction)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;index</span></code> value is not a string:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_index_value,Index)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;reverse</span></code> value is not an object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_value,ReverseValue)</span></code></div>
+</div>
+<div class="line">An item <code class="docutils literal notranslate"><span class="pre">Item</span></code> of a reverse property is a value object or a list object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_property_value,Item)</span></code></div>
+</div>
+<div class="line">An item <code class="docutils literal notranslate"><span class="pre">Item</span></code> of a language map is neither a string nor null:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_map_value,Item)</span></code></div>
+</div>
+<div class="line">An <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code> item <code class="docutils literal notranslate"><span class="pre">Nested</span></code> is not an object or contains a key that expands to <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_nest_value,Nested)</span></code></div>
+</div>
+<div class="line">A value object contains disallowed or incompatible entries:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_value_object,ValueObject)</span></code></div>
+</div>
+<div class="line">The expanded types of a value object do not specify a single valid datatype:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_typed_value,Types)</span></code></div>
+</div>
+<div class="line">A value with a language or direction is not a string or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_tagged_value,Value)</span></code></div>
+</div>
+<div class="line">A set or list object contains an unexpected property:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_set_or_list_object,SetOrListObject)</span></code></div>
+</div>
+<div class="line">No loader is configured or the loader fails to load the remote context at <code class="docutils literal notranslate"><span class="pre">URL</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_remote_context_failed,URL)</span></code></div>
+</div>
+<div class="line">The loader throws <code class="docutils literal notranslate"><span class="pre">Error</span></code> while loading the remote context at <code class="docutils literal notranslate"><span class="pre">URL</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_remote_context_failed,error(URL,Error))</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="expand-element-7">
 <span id="json-ld-expansion-0-expand-element-7"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">expand_element/7</span></code></a><a class="headerlink" href="#expand-element-7" title="Link to this heading"></a></h3>
-<p>Expansion algorithm. The arguments are the active context, the active property, the element, the base URL, the from map flag, the result (<code class="docutils literal notranslate"><span class="pre">json_literal(null)</span></code> if the element is dropped), and the options.</p>
+<p>Expansion algorithm. The arguments are the active context, the active property, the element, the base URL, the from map flag, the result (<code class="docutils literal notranslate"><span class="pre">json_literal(null)</span></code> if the element is dropped), and the options. Context processing can also raise the exceptions documented for <code class="docutils literal notranslate"><span class="pre">json_ld_contexts::process_context/9</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -661,13 +810,81 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line">The element or a context violates a JSON-LD 1.1 context processing or expansion rule (e.g. <code class="docutils literal notranslate"><span class="pre">invalid_term_definition</span></code> or <code class="docutils literal notranslate"><span class="pre">invalid_value_object</span></code>):</div>
+<div class="line">A property in a reverse property map expands to the keyword <code class="docutils literal notranslate"><span class="pre">ExpandedProperty</span></code>:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_property_map,ExpandedProperty)</span></code></div>
 </div>
-<div class="line">A remote context cannot be loaded:</div>
+<div class="line">Two keys expand to the same keyword <code class="docutils literal notranslate"><span class="pre">ExpandedProperty</span></code> where only one occurrence is allowed:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_colliding_keywords,ExpandedProperty)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> value is not a string or an allowed frame identifier:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_id_value,IdValue)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code> value is not a string, an array of strings, or an allowed frame type:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_type_value,TypeValue)</span></code></div>
+</div>
+<div class="line">The expansion of the <code class="docutils literal notranslate"><span class="pre">&#64;included</span></code> value <code class="docutils literal notranslate"><span class="pre">IncludedValue</span></code> contains an item that is not a node object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_included_value,IncludedValue)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> entry is not a scalar or an allowed JSON or frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_value_object_value,Value)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;language</span></code> value is not a string or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_tagged_string,Language)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;direction</span></code> value is not <code class="docutils literal notranslate"><span class="pre">ltr</span></code>, <code class="docutils literal notranslate"><span class="pre">rtl</span></code>, or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_base_direction,Direction)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;index</span></code> value is not a string:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_index_value,Index)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">&#64;reverse</span></code> value is not an object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_value,ReverseValue)</span></code></div>
+</div>
+<div class="line">An item <code class="docutils literal notranslate"><span class="pre">Item</span></code> of a reverse property is a value object or a list object:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_reverse_property_value,Item)</span></code></div>
+</div>
+<div class="line">An item <code class="docutils literal notranslate"><span class="pre">Item</span></code> of a language map is neither a string nor null:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_map_value,Item)</span></code></div>
+</div>
+<div class="line">An <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code> item <code class="docutils literal notranslate"><span class="pre">Nested</span></code> is not an object or contains a key that expands to <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_nest_value,Nested)</span></code></div>
+</div>
+<div class="line">A value object contains disallowed or incompatible entries:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_value_object,ValueObject)</span></code></div>
+</div>
+<div class="line">The expanded types of a value object do not specify a single valid datatype:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_typed_value,Types)</span></code></div>
+</div>
+<div class="line">A value with a language or direction is not a string or an allowed frame value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_language_tagged_value,Value)</span></code></div>
+</div>
+<div class="line">A set or list object contains an unexpected property:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_set_or_list_object,SetOrListObject)</span></code></div>
+</div>
+<div class="line">No loader is configured or the loader fails to load the remote context at <code class="docutils literal notranslate"><span class="pre">URL</span></code>:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_remote_context_failed,URL)</span></code></div>
+</div>
+<div class="line">The loader throws <code class="docutils literal notranslate"><span class="pre">Error</span></code> while loading the remote context at <code class="docutils literal notranslate"><span class="pre">URL</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_loading_remote_context_failed,error(URL,Error))</span></code></div>
 </div>
 </div>
 </div>

@@ -380,13 +380,16 @@
 		issuer(Parent, Child, Time, CRLs, Below, Seen),
 		Parent = cert(_, Issuer-Serial, Subject, _, _, _),
 		% A self-issued intermediate still requires a valid signature.
-		(	Issuer == Subject -> Next = Below ; Next is Below + 1 ),
+		(	Issuer == Subject ->
+			Next = Below
+		;	Next is Below + 1
+		),
 		validate_issuers(Rest, Source, Parent, Time, CRLs, Next, [Issuer-Serial| Seen]).
 
 	issuer(Parent, Child, Time, CRLs, Below, Seen) :-
 		Child = cert(Signed, Name-_, _, _, _, ChildExtensions),
 		Parent = cert(Certificate, Identity, Name, Algorithm, PublicKey, Extensions),
-		\+ memberchk(Identity, Seen),
+		\+ member(Identity, Seen),
 		x509_ca_constraints(Extensions, Below),
 		authority_matches(ChildExtensions, Identity, Extensions),
 		::signature_oid(Algorithm, _),
@@ -399,8 +402,11 @@
 
 	x509_ca_constraints(Extensions, Below) :-
 		memberchk(true-basic_constraints(true, Limit), Extensions),
-		(	Limit == none -> true ; Below =< Limit ),
-		(	memberchk(_-key_usage(Usages), Extensions) ->
+		(	Limit == none ->
+			true
+		;	Below =< Limit
+		),
+		(	member(_-key_usage(Usages), Extensions) ->
 			memberchk(key_cert_sign, Usages),
 			allowed_flags(Usages, [digital_signature,non_repudiation,key_cert_sign,crl_sign])
 		;	true
@@ -416,9 +422,11 @@
 		der::generate(Serial, SerialDER),
 		::x509_public_key(Certificate, Algorithm, PublicKey),
 		x509_extensions(Raw, Values),
-		(	memberchk(Critical-extended_key_usage(Purposes), Values) ->
-			(	memberchk(any_extended_key_usage, Purposes) -> true
-			;	Purpose == none -> Critical == false
+		(	member(Critical-extended_key_usage(Purposes), Values) ->
+			(	member(any_extended_key_usage, Purposes) ->
+				true
+			;	Purpose == none ->
+				Critical == false
 			;	memberchk(Purpose, Purposes)
 			)
 		;	true
@@ -475,8 +483,9 @@
 	% The AKI authorityCertIssuer names the issuer of the parent
 	% certificate, not the parent subject. The serial is paired with it.
 	authority_matches(Child, Issuer-Serial, Parent) :-
-		(	memberchk(_-authority_key_identifier(Key, Names, Number), Child) ->
-			(	Key \== none, memberchk(_-subject_key_identifier(ID), Parent) ->
+		(	member(_-authority_key_identifier(Key, Names, Number), Child) ->
+			(	Key \== none,
+				member(_-subject_key_identifier(ID), Parent) ->
 				ID == Key
 			;	true
 			),
@@ -489,12 +498,14 @@
 		).
 
 	x509_target_constraints(Algorithm, Extensions, Usage, Purpose) :-
-		\+ memberchk(_-basic_constraints(true, _), Extensions),
+		\+ member(_-basic_constraints(true, _), Extensions),
 		target_usages(Algorithm, Allowed),
-		(	memberchk(_-key_usage(Flags), Extensions) ->
+		(	member(_-key_usage(Flags), Extensions) ->
 			allowed_flags(Flags, Allowed),
-			(	Usage == none -> Effective = Flags
-			;	memberchk(Usage, Flags), Effective = [Usage]
+			(	Usage == none ->
+				Effective = Flags
+			;	memberchk(Usage, Flags),
+				Effective = [Usage]
 			)
 		;	Usage == none, Effective = Allowed
 		),

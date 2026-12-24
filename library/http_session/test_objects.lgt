@@ -63,14 +63,14 @@
 	implements(http_handler_protocol)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-07-09,
+		date is 2026-12-24,
 		comment is 'Local HTTP handler used to exercise the http_session request option and wrapper predicates.'
 	]).
 
 	:- uses(list, [
-		memberchk/2
+		member/2, memberchk/2
 	]).
 
 	handle(Request, Response) :-
@@ -102,7 +102,7 @@
 
 	cookie_info_response_(Request, Version, Response) :-
 		(	http_core::property(Request, cookies(CookiePairs)),
-			memberchk(session-Session, CookiePairs) ->
+			member(session-Session, CookiePairs) ->
 			Body = content('text/plain', text(Session))
 		;	Body = content('text/plain', text('none'))
 		),

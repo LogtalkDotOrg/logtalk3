@@ -22,9 +22,9 @@
 :- object(json_ld_node_maps).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-24,
 		comment is 'Internal JSON-LD 1.1 node map generation and flattening algorithms. Node maps are AVL trees of graph names to AVL trees of node identifiers to node pairs. Not part of the public API of the ``json_ld`` library.'
 	]).
 
@@ -47,7 +47,7 @@
 		comment is 'Generates a node map from an expanded document.',
 		argnames is ['Expanded', 'NodeMap'],
 		exceptions is [
-			'Two node objects with the same identifier have different ``@index`` values' - domain_error(json_ld_conflicting_indexes, 'Culprit')
+			'Two node objects with the same identifier ``Id`` have different ``@index`` values' - domain_error(json_ld_conflicting_indexes, 'Id')
 		]
 	]).
 
@@ -64,7 +64,7 @@
 		comment is 'Flattens an expanded document.',
 		argnames is ['Expanded', 'Flattened'],
 		exceptions is [
-			'Two node objects with the same identifier have different ``@index`` values' - domain_error(json_ld_conflicting_indexes, 'Culprit')
+			'Two node objects with the same identifier ``Id`` have different ``@index`` values' - domain_error(json_ld_conflicting_indexes, 'Id')
 		]
 	]).
 

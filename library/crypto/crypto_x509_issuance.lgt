@@ -80,7 +80,7 @@
 	]).
 
 	:- uses(list, [
-		memberchk/2, take/3
+		member/2, memberchk/2, take/3
 	]).
 
 	:- uses(type, [
@@ -142,21 +142,21 @@
 		).
 
 	issuance_constraints(Parent, Approved, Algorithm, IssuerDER, Subject) :-
-		(	memberchk(_-basic_constraints(true,_), Approved) ->
+		(	member(_-basic_constraints(true,_), Approved) ->
 			Subject \== sequence([]),
 			memberchk(_-key_usage(_), Approved),
 			::x509_ca_constraints(Approved, 0),
 			(	der::generate(Subject, IssuerDER) -> Below = 0 ; Below = 1 )
 		;	Below = 0,
 			::x509_target_constraints(Algorithm, Approved, none, none),
-			(	memberchk(_-extended_key_usage(Uses), Approved) ->
+			(	member(_-extended_key_usage(Uses), Approved) ->
 				compatible_purposes(Uses, Algorithm, Approved)
 			;	true
 			)
 		),
 		::x509_ca_constraints(Parent, Below),
 		(	memberchk(_-extended_key_usage(Allowed), Parent),
-			\+ memberchk(any_extended_key_usage, Allowed) ->
+			\+ member(any_extended_key_usage, Allowed) ->
 			memberchk(_-extended_key_usage(Purposes), Approved),
 			allowed_purposes(Purposes, Allowed)
 		;	true
@@ -184,7 +184,7 @@
 		x509::encode_extension(authority_key_identifier(Authority,none,none), false, AKI).
 
 	x509_authority_id(Parent, IssuerKey, Authority) :-
-		(	memberchk(false-subject_key_identifier(Authority), Parent) ->
+		(	member(false-subject_key_identifier(Authority), Parent) ->
 			true
 		;	key_identifier(IssuerKey, Authority)
 		).

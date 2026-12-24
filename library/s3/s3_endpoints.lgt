@@ -23,16 +23,16 @@
 	imports((options, http_origin_site_helpers))).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-20,
+		date is 2026-12-24,
 		comment is 'Endpoint and canonical-URI helpers for S3-compatible services.'
 	]).
 
 	:- public(request/6).
 	:- mode(request(+atom, @atom, @atom, -atom, -compound, +list(compound)), one_or_error).
 	:- info(request/6, [
-		comment is 'Builds the request base URL plus signing endpoint context for an S3 operation.',
+		comment is 'Builds the request base URL plus signing endpoint context for an S3 operation. The checks on ``Bucket`` and ``Key`` apply only when the operation requires them.',
 		argnames is ['Operation', 'Bucket', 'Key', 'URL', 'Endpoint', 'Options'],
 		remarks is [
 			'Option ``region/1``' - 'AWS region for the default endpoint. With an explicit AWS regional endpoint, this option must match the endpoint region. Defaults to ``eu-west-2``.',
@@ -40,12 +40,16 @@
 			'Option ``addressing_style/1``' - 'Endpoint addressing style, either ``virtual_hosted`` or ``path``. Defaults to ``virtual_hosted``.'
 		],
 		exceptions is [
-			'``Operation`` is not a supported S3 operation' - domain_error(s3_operation, 'Operation'),
 			'``Bucket`` is a variable' - instantiation_error,
-			'``Bucket`` is neither a variable not a valid bucket' - domain_error(s3_request, 'Bucket'),
 			'``Key`` is a variable' - instantiation_error,
-			'``Key`` is neither a variable not a valid key' - domain_error(s3_request, 'Key'),
-			'``Options`` contains an invalid endpoint or addressing style' - domain_error(s3_endpoint, 'Endpoint'),
+			'``Options`` is a partial list or a list with an element which is a variable' - instantiation_error,
+			'``Options`` is neither a partial list nor a list' - type_error(list, 'Options'),
+			'An element ``Option`` of the list ``Options`` is neither a variable nor a compound term' - type_error(compound, 'Option'),
+			'``Operation`` is not a supported S3 operation' - domain_error(s3_operation, 'Operation'),
+			'``Bucket`` is neither a variable nor a valid S3 bucket for ``Operation``' - domain_error(s3_bucket, 'Bucket'),
+			'``Key`` is neither a variable nor a valid S3 object key for ``Operation``' - domain_error(s3_key, 'Key'),
+			'An element ``Option`` of the list ``Options`` is a compound term but not a valid option' - domain_error(option, 'Option'),
+			'The endpoint ``Endpoint`` in ``Options`` is an atom but not a valid HTTP or HTTPS endpoint' - domain_error(s3_endpoint, 'Endpoint'),
 			'The region differs from the AWS regional endpoint' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), region('Region')),
 			'Virtual-hosted addressing requires a DNS name' - consistency_error(s3_endpoint_options, endpoint('Endpoint'), addressing_style(virtual_hosted)),
 			'An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name' - consistency_error(s3_endpoint_options, bucket('Bucket'), addressing_style(virtual_hosted))
@@ -55,14 +59,14 @@
 	:- public(canonical_uri/4).
 	:- mode(canonical_uri(+atom, @atom, @atom, -atom), one_or_error).
 	:- info(canonical_uri/4, [
-		comment is 'Returns the canonical request URI for an S3 operation using the selected endpoint style.',
+		comment is 'Returns the canonical request URI for an S3 operation using the selected endpoint style. The checks on ``Bucket`` and ``Key`` apply only when the operation requires them.',
 		argnames is ['Operation', 'Bucket', 'Key', 'CanonicalURI'],
 		exceptions is [
-			'``Operation`` is not a supported S3 operation' - domain_error(s3_operation, 'Operation'),
 			'``Bucket`` is a variable' - instantiation_error,
-			'``Bucket`` is neither a variable not a valid bucket' - domain_error(s3_request, 'Bucket'),
 			'``Key`` is a variable' - instantiation_error,
-			'``Key`` is neither a variable not a valid key' - domain_error(s3_request, 'Key')
+			'``Operation`` is not a supported S3 operation' - domain_error(s3_operation, 'Operation'),
+			'``Bucket`` is neither a variable nor a valid S3 bucket for ``Operation``' - domain_error(s3_bucket, 'Bucket'),
+			'``Key`` is neither a variable nor a valid S3 object key for ``Operation``' - domain_error(s3_key, 'Key')
 		]
 	]).
 
@@ -85,15 +89,17 @@
 		canonical_uri(Operation, endpoint_context('', virtual_hosted), Bucket, Key, CanonicalURI).
 
 	:- public(canonical_uri/5).
-	:- mode(canonical_uri(+atom, +compound, @atom, @atom, -atom), one_or_error).
+	:- mode(canonical_uri(+atom, +compound, @atom, @atom, -atom), zero_or_one_or_error).
 	:- info(canonical_uri/5, [
-		comment is 'Returns the canonical request URI for an S3 operation using an explicit endpoint context.',
+		comment is 'Returns the canonical request URI for an S3 operation using an explicit endpoint context. Fails for a non-atom base path in ``Context``. The checks on ``Bucket`` and ``Key`` apply only when the operation requires them.',
 		argnames is ['Operation', 'Context', 'Bucket', 'Key', 'CanonicalURI'],
 		exceptions is [
+			'``Bucket`` is a variable' - instantiation_error,
+			'``Key`` is a variable' - instantiation_error,
 			'``Operation`` is not a supported S3 operation' - domain_error(s3_operation, 'Operation'),
 			'``Context`` is not a valid endpoint context' - domain_error(s3_endpoint, 'Context'),
-			'``Bucket`` is a variable' - instantiation_error,
-			'``Bucket`` or ``Key`` is invalid for the operation' - domain_error(s3_request, 'Argument')
+			'``Bucket`` is neither a variable nor a valid S3 bucket for ``Operation``' - domain_error(s3_bucket, 'Bucket'),
+			'``Key`` is neither a variable nor a valid S3 object key for ``Operation``' - domain_error(s3_key, 'Key')
 		]
 	]).
 

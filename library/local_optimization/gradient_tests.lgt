@@ -23,15 +23,15 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-09-03,
+		date is 2026-12-24,
 		comment is 'Unit tests specific to gradient-based local_optimization solvers (gradient descent, conjugate gradient, BFGS, ...). Parameterized by the solver functor.',
 		parnames is ['Solver']
 	]).
 
 	:- uses(list, [
-		memberchk/2
+		member/2, memberchk/2
 	]).
 
 	% basic convergence on smooth problems with analytic gradient
@@ -83,7 +83,7 @@
 		memberchk(evaluations(Evaluations), Statistics),
 		^^assertion(Evaluations > 0),
 		% gradient-based solvers should also report gradient evaluations
-		(	memberchk(gradient_evaluations(GradEvals), Statistics) ->
+		(	member(gradient_evaluations(GradEvals), Statistics) ->
 			^^assertion(GradEvals > 0)
 		;	true		% tolerate solvers that fold them into evaluations/1
 		),

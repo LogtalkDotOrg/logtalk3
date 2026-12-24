@@ -24,7 +24,7 @@
 	:- info([
 		version is 1:0:0,
 		author is 'Paulo Moura',
-		date is 2026-12-21,
+		date is 2026-12-24,
 		comment is 'Parser for SPARQL query forms and update requests.',
 		parameters is [
 			'Representation' - 'Representation of query and update text and RDF literal lexical forms: ``atom``, ``chars``, or ``codes``.'
@@ -147,7 +147,7 @@
 
 	unique_projection_variables([], _, []).
 	unique_projection_variables([Variable| Variables], Seen, Unique) :-
-		(	memberchk(Variable, Seen) ->
+		(	member(Variable, Seen) ->
 			unique_projection_variables(Variables, Seen, Unique)
 		;	Unique = [Variable| Remaining],
 			unique_projection_variables(Variables, [Variable| Seen], Remaining)

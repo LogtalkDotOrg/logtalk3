@@ -534,8 +534,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-17</div>
+<div class="line"><strong>Version:</strong> 1:1:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-24</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -590,7 +590,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="compact-document-5">
 <span id="json-ld-compaction-0-compact-document-5"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compact_document/5</span></code></a><a class="headerlink" href="#compact-document-5" title="Link to this heading"></a></h3>
-<p>Compacts an expanded document given the active context (result of processing the compaction context), the original context value (<code class="docutils literal notranslate"><span class="pre">none</span></code> if the result must not include a context), and the options.</p>
+<p>Compacts an expanded document given the active context (result of processing the compaction context), the original context value (<code class="docutils literal notranslate"><span class="pre">none</span></code> if the result must not include a context), and the options. Context processing can also raise the exceptions documented for <code class="docutils literal notranslate"><span class="pre">json_ld_contexts::process_context/9</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -610,9 +610,17 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line">The document violates a JSON-LD 1.1 compaction rule (e.g. <code class="docutils literal notranslate"><span class="pre">compaction_to_list_of_lists</span></code> or <code class="docutils literal notranslate"><span class="pre">iri_confused_with_prefix</span></code>) or the context violates a context processing rule:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IRI</span></code> can be mistaken for a compact IRI using a prefix from the active context:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_iri_confused_with_prefix,IRI)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">NestTerm</span></code> is neither <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code> nor an alias for <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_nest_value,NestTerm)</span></code></div>
+</div>
+<div class="line">Compaction would add a second list to the property <code class="docutils literal notranslate"><span class="pre">ItemActiveProperty</span></code> with an <code class="docutils literal notranslate"><span class="pre">&#64;list</span></code> container:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_compaction_to_list_of_lists,ItemActiveProperty)</span></code></div>
 </div>
 </div>
 </div>
@@ -620,7 +628,7 @@
 </section>
 <section id="compact-document-6">
 <span id="json-ld-compaction-0-compact-document-6"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compact_document/6</span></code></a><a class="headerlink" href="#compact-document-6" title="Link to this heading"></a></h3>
-<p>Compacts an expanded document and returns the compaction context used for the document.</p>
+<p>Compacts an expanded document and returns the compaction context used for the document. Context processing can also raise the exceptions documented for <code class="docutils literal notranslate"><span class="pre">json_ld_contexts::process_context/9</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -637,11 +645,28 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">compact_document(+list,+compound,+term,-term,-compound,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IRI</span></code> can be mistaken for a compact IRI using a prefix from the active context:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_iri_confused_with_prefix,IRI)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">NestTerm</span></code> is neither <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code> nor an alias for <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_nest_value,NestTerm)</span></code></div>
+</div>
+<div class="line">Compaction would add a second list to the property <code class="docutils literal notranslate"><span class="pre">ItemActiveProperty</span></code> with an <code class="docutils literal notranslate"><span class="pre">&#64;list</span></code> container:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_compaction_to_list_of_lists,ItemActiveProperty)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="compact-element-5">
 <span id="json-ld-compaction-0-compact-element-5"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compact_element/5</span></code></a><a class="headerlink" href="#compact-element-5" title="Link to this heading"></a></h3>
-<p>Compaction algorithm. The arguments are the compaction context <code class="docutils literal notranslate"><span class="pre">compaction_context(Active,</span> <span class="pre">Inverse,</span> <span class="pre">Prefixes)</span></code>, the active property, the expanded element, the compacted result, and the options.</p>
+<p>Compaction algorithm. The arguments are the compaction context <code class="docutils literal notranslate"><span class="pre">compaction_context(Active,</span> <span class="pre">Inverse,</span> <span class="pre">Prefixes)</span></code>, the active property, the expanded element, the compacted result, and the options. Context processing can also raise the exceptions documented for <code class="docutils literal notranslate"><span class="pre">json_ld_contexts::process_context/9</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -661,9 +686,17 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line">The element violates a JSON-LD 1.1 compaction rule (e.g. <code class="docutils literal notranslate"><span class="pre">compaction_to_list_of_lists</span></code> or <code class="docutils literal notranslate"><span class="pre">iri_confused_with_prefix</span></code>) or a scoped context violates a context processing rule:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IRI</span></code> can be mistaken for a compact IRI using a prefix from the active context:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_iri_confused_with_prefix,IRI)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">NestTerm</span></code> is neither <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code> nor an alias for <code class="docutils literal notranslate"><span class="pre">&#64;nest</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_nest_value,NestTerm)</span></code></div>
+</div>
+<div class="line">Compaction would add a second list to the property <code class="docutils literal notranslate"><span class="pre">ItemActiveProperty</span></code> with an <code class="docutils literal notranslate"><span class="pre">&#64;list</span></code> container:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_compaction_to_list_of_lists,ItemActiveProperty)</span></code></div>
 </div>
 </div>
 </div>
@@ -706,14 +739,23 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">compact_iri(+compound,+term,+term,+atom,+atom,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">compact_iri(+compound,+term,+term,+atom,+atom,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IRI</span></code> can be mistaken for a compact IRI using a prefix from the active context:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_iri_confused_with_prefix,IRI)</span></code></div>
+</div>
 </div>
 </div>
 <hr class="docutils" />
 </section>
 <section id="compact-value-5">
 <span id="json-ld-compaction-0-compact-value-5"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">compact_value/5</span></code></a><a class="headerlink" href="#compact-value-5" title="Link to this heading"></a></h3>
-<p>Value compaction algorithm. The arguments are the compaction context, the active property, the value, the compacted value, and the options.</p>
+<p>Compacts a value object or node reference for the active property. Fails if <code class="docutils literal notranslate"><span class="pre">Value</span></code> is not an object containing <code class="docutils literal notranslate"><span class="pre">&#64;value</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code>.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -727,7 +769,16 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">compact_value(+compound,+term,+term,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">compact_value(+compound,+term,+term,-term,+list)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">IRI</span></code> can be mistaken for a compact IRI using a prefix from the active context:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_iri_confused_with_prefix,IRI)</span></code></div>
+</div>
 </div>
 </div>
 </section>

@@ -530,8 +530,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-20</div>
+<div class="line"><strong>Version:</strong> 1:1:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-24</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -599,6 +599,39 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">list_buckets_response(+compound,-compound,-list(atom))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
 </div>
 </div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
+</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">ListAllMyBucketsResult</span></code> root element is missing or a bucket lacks a <code class="docutils literal notranslate"><span class="pre">Name</span></code> or <code class="docutils literal notranslate"><span class="pre">CreationDate</span></code> value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 </section>
 <section id="list-buckets-response-2">
@@ -623,13 +656,33 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
 </div>
-<div class="line">The XML document is malformed or missing required elements:</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">ListAllMyBucketsResult</span></code> root element is missing or a bucket lacks a <code class="docutils literal notranslate"><span class="pre">Name</span></code> or <code class="docutils literal notranslate"><span class="pre">CreationDate</span></code> value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
 </div>
 </div>
 </div>
@@ -657,13 +710,45 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
 </div>
-<div class="line">The XML document is malformed or missing required elements:</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">A URL-encoded listing value <code class="docutils literal notranslate"><span class="pre">Text</span></code> is an atom but not a valid UTF-8 encoded path segment:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_url_encoding,Text)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">IsTruncated</span></code> value <code class="docutils literal notranslate"><span class="pre">Text</span></code> is an atom but neither <code class="docutils literal notranslate"><span class="pre">true</span></code> nor <code class="docutils literal notranslate"><span class="pre">false</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_boolean,Text)</span></code></div>
+</div>
+<div class="line">The required XML element <code class="docutils literal notranslate"><span class="pre">Name</span></code> is missing its value or does not exist in the ListObjectsV2 response:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
+</div>
+<div class="line">A <code class="docutils literal notranslate"><span class="pre">KeyCount</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxKeys</span></code>, or <code class="docutils literal notranslate"><span class="pre">Size</span></code> value cannot be parsed as a number:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">syntax_error(BackendDependentArgument)</span></code></div>
 </div>
 </div>
 </div>
@@ -691,13 +776,33 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
 </div>
-<div class="line">The XML document is malformed or missing required elements:</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">CopyObjectResult</span></code> root or its <code class="docutils literal notranslate"><span class="pre">ETag</span></code> is missing, or an embedded error lacks <code class="docutils literal notranslate"><span class="pre">Code</span></code> or <code class="docutils literal notranslate"><span class="pre">Message</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
 </div>
 </div>
 </div>
@@ -725,13 +830,33 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
 </div>
-<div class="line">The XML document is malformed or missing required elements:</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">InitiateMultipartUploadResult</span></code> root or its <code class="docutils literal notranslate"><span class="pre">Bucket</span></code>, <code class="docutils literal notranslate"><span class="pre">Key</span></code>, or <code class="docutils literal notranslate"><span class="pre">UploadId</span></code> value is missing:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
 </div>
 </div>
 </div>
@@ -739,7 +864,7 @@
 </section>
 <section id="error-response-2">
 <span id="s3-xml-0-error-response-2"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">error_response/2</span></code></a><a class="headerlink" href="#error-response-2" title="Link to this heading"></a></h3>
-<p>Parses an S3 XML error response body.</p>
+<p>Parses an S3 XML error response body. Fails if the document has no <code class="docutils literal notranslate"><span class="pre">Error</span></code> element.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -759,13 +884,33 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
 </div>
-<div class="line">The XML document is malformed or missing required elements:</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">Error</span></code> element lacks a <code class="docutils literal notranslate"><span class="pre">Code</span></code> or <code class="docutils literal notranslate"><span class="pre">Message</span></code> value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
 </div>
 </div>
 </div>

@@ -12,9 +12,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-05,
+		date is 2026-12-24,
 		comment is 'Portable Dempster-Shafer mass functions, measures, discounting, conditioning, and probability transforms.'
 	]).
 
@@ -560,7 +560,7 @@
 			domain_error(hypothesis_probability_pair, Pair)
 		;	type_error(pair, Pair)
 		),
-		(	memberchk(Hypothesis, Frame0) ->
+		(	member(Hypothesis, Frame0) ->
 			domain_error(duplicate_frame_element, Hypothesis)
 		;	true
 		),
@@ -882,7 +882,7 @@
 		;	domain_error(lattice_table_entry, Pair)
 		),
 		canonical_subset(Subset0, Frame, Subset, invalid_lattice_subset),
-		(	memberchk(Subset, Subsets) ->
+		(	member(Subset, Subsets) ->
 			true
 		;	domain_error(lattice_subset, Subset)
 		),
@@ -941,7 +941,7 @@
 		memberchk(Element, Subset),
 		delete(Subset, Element, SourceSubset).
 	lattice_source_subset(upward, Subset, Element, SourceSubset) :-
-		\+ memberchk(Element, Subset),
+		\+ member(Element, Subset),
 		insert(Subset, Element, SourceSubset).
 
 	lattice_mass_pairs([], _Tolerance, []).
@@ -1398,7 +1398,7 @@
 			true
 		;	instantiation_error
 		),
-		(	memberchk(Element, Elements) ->
+		(	member(Element, Elements) ->
 			domain_error(duplicate_frame_element, Element)
 		;	true
 		),
@@ -1431,7 +1431,7 @@
 		;	type_error(pair, FocalElement)
 		),
 		canonical_subset(Subset0, Frame, Subset, invalid_focal_set),
-		(	memberchk(Subset, Seen0) ->
+		(	member(Subset, Seen0) ->
 			domain_error(duplicate_focal_set, Subset)
 		;	true
 		),
@@ -1473,7 +1473,7 @@
 
 	check_distinct_subset_elements([], _ErrorType).
 	check_distinct_subset_elements([Element| Elements], ErrorType) :-
-		(	memberchk(Element, Elements) ->
+		(	member(Element, Elements) ->
 			domain_error(ErrorType, Element)
 		;	true
 		),

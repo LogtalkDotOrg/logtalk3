@@ -22,9 +22,9 @@
 :- object(s3_xml).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-20,
+		date is 2026-12-24,
 		comment is 'Adapter layer mapping S3 XML responses to stable library terms.'
 	]).
 
@@ -32,7 +32,16 @@
 	:- mode(list_buckets_response(+compound, -compound, -list(atom)), one_or_error).
 	:- info(list_buckets_response/3, [
 		comment is 'Parses a ListBuckets XML response body and returns the continuation token as a singleton list when another page is available.',
-		argnames is ['Body', 'Buckets', 'Continuation']
+		argnames is ['Body', 'Buckets', 'Continuation'],
+		exceptions is [
+			'The text payload is neither an atom nor a list of character codes' - type_error(text, 'Text'),
+			'``Body`` is not a supported XML response body term' - domain_error(s3_xml_body, 'Body'),
+			'The binary payload cannot be decoded as UTF-8' - domain_error(s3_xml_document, 'Bytes'),
+			'The XML parser fails to parse the response' - domain_error(s3_xml_document, 'Codes'),
+			'The XML parser reports a malformed document' - domain_error(s3_xml_malformed, 'Codes'),
+			'The ``ListAllMyBucketsResult`` root element is missing or a bucket lacks a ``Name`` or ``CreationDate`` value' - existence_error(s3_xml_element, 'Name'),
+			'A character in the XML response cannot be represented by the backend' - representation_error(character_code)
+		]
 	]).
 
 	:- public(list_buckets_response/2).
@@ -41,8 +50,13 @@
 		comment is 'Parses a ListBuckets XML response body.',
 		argnames is ['Body', 'Buckets'],
 		exceptions is [
+			'The text payload is neither an atom nor a list of character codes' - type_error(text, 'Text'),
 			'``Body`` is not a supported XML response body term' - domain_error(s3_xml_body, 'Body'),
-			'The XML document is malformed or missing required elements' - domain_error(s3_xml_document, 'Codes')
+			'The binary payload cannot be decoded as UTF-8' - domain_error(s3_xml_document, 'Bytes'),
+			'The XML parser fails to parse the response' - domain_error(s3_xml_document, 'Codes'),
+			'The XML parser reports a malformed document' - domain_error(s3_xml_malformed, 'Codes'),
+			'The ``ListAllMyBucketsResult`` root element is missing or a bucket lacks a ``Name`` or ``CreationDate`` value' - existence_error(s3_xml_element, 'Name'),
+			'A character in the XML response cannot be represented by the backend' - representation_error(character_code)
 		]
 	]).
 
@@ -52,8 +66,16 @@
 		comment is 'Parses a ListObjectsV2 XML response body.',
 		argnames is ['Body', 'Listing'],
 		exceptions is [
+			'The text payload is neither an atom nor a list of character codes' - type_error(text, 'Text'),
 			'``Body`` is not a supported XML response body term' - domain_error(s3_xml_body, 'Body'),
-			'The XML document is malformed or missing required elements' - domain_error(s3_xml_document, 'Codes')
+			'The binary payload cannot be decoded as UTF-8' - domain_error(s3_xml_document, 'Bytes'),
+			'The XML parser fails to parse the response' - domain_error(s3_xml_document, 'Codes'),
+			'The XML parser reports a malformed document' - domain_error(s3_xml_malformed, 'Codes'),
+			'A URL-encoded listing value ``Text`` is an atom but not a valid UTF-8 encoded path segment' - domain_error(s3_xml_url_encoding, 'Text'),
+			'The ``IsTruncated`` value ``Text`` is an atom but neither ``true`` nor ``false``' - domain_error(s3_xml_boolean, 'Text'),
+			'The required XML element ``Name`` is missing its value or does not exist in the ListObjectsV2 response' - existence_error(s3_xml_element, 'Name'),
+			'A character in the XML response cannot be represented by the backend' - representation_error(character_code),
+			'A ``KeyCount``, ``MaxKeys``, or ``Size`` value cannot be parsed as a number' - syntax_error('BackendDependentArgument')
 		]
 	]).
 
@@ -63,8 +85,13 @@
 		comment is 'Parses a CopyObject XML response body into a copy result or an embedded S3 error.',
 		argnames is ['Body', 'Result'],
 		exceptions is [
+			'The text payload is neither an atom nor a list of character codes' - type_error(text, 'Text'),
 			'``Body`` is not a supported XML response body term' - domain_error(s3_xml_body, 'Body'),
-			'The XML document is malformed or missing required elements' - domain_error(s3_xml_document, 'Codes')
+			'The binary payload cannot be decoded as UTF-8' - domain_error(s3_xml_document, 'Bytes'),
+			'The XML parser fails to parse the response' - domain_error(s3_xml_document, 'Codes'),
+			'The XML parser reports a malformed document' - domain_error(s3_xml_malformed, 'Codes'),
+			'The ``CopyObjectResult`` root or its ``ETag`` is missing, or an embedded error lacks ``Code`` or ``Message``' - existence_error(s3_xml_element, 'Name'),
+			'A character in the XML response cannot be represented by the backend' - representation_error(character_code)
 		]
 	]).
 
@@ -74,19 +101,29 @@
 		comment is 'Parses a CreateMultipartUpload XML response body.',
 		argnames is ['Body', 'Result'],
 		exceptions is [
+			'The text payload is neither an atom nor a list of character codes' - type_error(text, 'Text'),
 			'``Body`` is not a supported XML response body term' - domain_error(s3_xml_body, 'Body'),
-			'The XML document is malformed or missing required elements' - domain_error(s3_xml_document, 'Codes')
+			'The binary payload cannot be decoded as UTF-8' - domain_error(s3_xml_document, 'Bytes'),
+			'The XML parser fails to parse the response' - domain_error(s3_xml_document, 'Codes'),
+			'The XML parser reports a malformed document' - domain_error(s3_xml_malformed, 'Codes'),
+			'The ``InitiateMultipartUploadResult`` root or its ``Bucket``, ``Key``, or ``UploadId`` value is missing' - existence_error(s3_xml_element, 'Name'),
+			'A character in the XML response cannot be represented by the backend' - representation_error(character_code)
 		]
 	]).
 
 	:- public(error_response/2).
 	:- mode(error_response(+compound, -compound), zero_or_one_or_error).
 	:- info(error_response/2, [
-		comment is 'Parses an S3 XML error response body.',
+		comment is 'Parses an S3 XML error response body. Fails if the document has no ``Error`` element.',
 		argnames is ['Body', 'Error'],
 		exceptions is [
+			'The text payload is neither an atom nor a list of character codes' - type_error(text, 'Text'),
 			'``Body`` is not a supported XML response body term' - domain_error(s3_xml_body, 'Body'),
-			'The XML document is malformed or missing required elements' - domain_error(s3_xml_document, 'Codes')
+			'The binary payload cannot be decoded as UTF-8' - domain_error(s3_xml_document, 'Bytes'),
+			'The XML parser fails to parse the response' - domain_error(s3_xml_document, 'Codes'),
+			'The XML parser reports a malformed document' - domain_error(s3_xml_malformed, 'Codes'),
+			'The ``Error`` element lacks a ``Code`` or ``Message`` value' - existence_error(s3_xml_element, 'Name'),
+			'A character in the XML response cannot be represented by the backend' - representation_error(character_code)
 		]
 	]).
 

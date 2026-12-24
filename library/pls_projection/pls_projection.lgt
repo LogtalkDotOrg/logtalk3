@@ -23,9 +23,9 @@
 	imports(dimension_reducer_common)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-05-06,
+		date is 2026-12-24,
 		comment is 'Partial Least Squares projection for target-valued continuous datasets using deterministic PLS1 deflation.',
 		see_also is [lda_projection, pca_projection]
 	]).
@@ -35,7 +35,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, memberchk/2, reverse/2
+		length/2, member/2, memberchk/2, reverse/2
 	]).
 
 	:- uses(numberlist, [
@@ -107,7 +107,7 @@
 	example_attribute_values(_-_-AttributeValues, AttributeValues).
 
 	check_target_attribute(TargetAttribute, AttributeNames) :-
-		(	memberchk(TargetAttribute, AttributeNames) ->
+		(	member(TargetAttribute, AttributeNames) ->
 			domain_error(target_attribute, TargetAttribute)
 		;	true
 		).
@@ -274,7 +274,7 @@
 		valid(boolean, FeatureScaling).
 
 	valid_shortfall_diagnostics(Rotations, Diagnostics) :-
-		(	memberchk(shortfall(Shortfall), Diagnostics) ->
+		(	member(shortfall(Shortfall), Diagnostics) ->
 			valid_shortfall_diagnostic(Shortfall),
 			length(Rotations, LearnedComponentCount),
 			Shortfall = truncated(RequestedComponentCount, LearnedComponentCount, ScoreEnergy, _Tolerance),

@@ -23,9 +23,9 @@
 	extends(lgtunit)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-05,
+		date is 2026-12-24,
 		comment is 'Unit tests for the "wmc" library.'
 	]).
 
@@ -298,7 +298,7 @@
 		Result = wmc_result(Status, Value, Properties),
 		assertion(Status == unsatisfiable),
 		assertion(Value =:= 0),
-		assertion(\+ memberchk(log10_estimate(_), Properties)).
+		assertion(\+ member(log10_estimate(_), Properties)).
 
 	test(wmc_output_sharpsat_td_arbitrary_float, deterministic) :-
 		atom_codes('s SATISFIABLE\nc s type wmc\nc s log10-estimate -0.38721614328026454643\nc s exact arb float 0.40999999999999997558\n', Codes),
@@ -740,17 +740,13 @@
 
 	% solver tests comparing results with the reference counter
 
-	test(wmc_solve_one_sided_weights_ganak_matches_reference, deterministic, [condition(os::resolve_command_path(ganak, _))]) :-
-		forall(
-			member(Source, ['p cnf 2 1\nc p weight 1 5 0\n1 2 0\n', 'p cnf 2 1\nc p weight -2 0.25 0\n1 2 0\n']),
-			(	atom_codes(Source, Codes),
-				wmc::solve(codes(Codes), Reference, [solver(reference)]),
-				wmc::solve(codes(Codes), Ganak, [solver(ganak)]),
-				wmc::value(Reference, ReferenceValue),
-				wmc::value(Ganak, GanakValue),
-				assertion(close(ReferenceValue, GanakValue))
-			)
-		).
+	test(wmc_solve_one_sided_weights_ganak_matches_reference, all(close(ReferenceValue, GanakValue)), [condition(os::resolve_command_path(ganak, _))]) :-
+		member(Source, ['p cnf 2 1\nc p weight 1 5 0\n1 2 0\n', 'p cnf 2 1\nc p weight -2 0.25 0\n1 2 0\n']),
+		atom_codes(Source, Codes),
+		wmc::solve(codes(Codes), Reference, [solver(reference)]),
+		wmc::solve(codes(Codes), Ganak, [solver(ganak)]),
+		wmc::value(Reference, ReferenceValue),
+		wmc::value(Ganak, GanakValue).
 
 	test(wmc_solve_underflow_ganak_counted, deterministic, [condition(os::resolve_command_path(ganak, _))]) :-
 		wmc::solve(terms([a, b, c, probability(a, 1.0e-200), probability(b, 1.0e-200), probability(c, 1.0e-200)]), Result, [solver(ganak)]),
@@ -1370,11 +1366,17 @@
 	table_entries(0, _, []) :-
 		!.
 	table_entries(Index, Statements, [Index-weights(Positive, Negative)| Table]) :-
-		(	memberchk(probability(x(Index), P), Statements) ->
+		(	member(probability(x(Index), P), Statements) ->
 			Positive = P,
 			Negative is 1 - P
-		;	(	memberchk(weight(+x(Index), Positive0), Statements) -> Positive = Positive0 ; Positive = 1 ),
-			(	memberchk(weight(-x(Index), Negative0), Statements) -> Negative = Negative0 ; Negative = 1 )
+		;	(	member(weight(+x(Index), Positive0), Statements) ->
+				Positive = Positive0
+			;	Positive = 1
+			),
+			(	member(weight(-x(Index), Negative0), Statements) ->
+				Negative = Negative0
+			;	Negative = 1
+			)
 		),
 		Index1 is Index - 1,
 		table_entries(Index1, Statements, Table).

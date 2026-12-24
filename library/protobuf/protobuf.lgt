@@ -22,9 +22,9 @@
 :- object(protobuf).
 
 	:- info([
-		version is 1:2:0,
+		version is 1:2:1,
 		author is 'Paulo Moura',
-		date is 2026-08-04,
+		date is 2026-12-24,
 		comment is 'Google Protocol Buffers binary format parser and generator.'
 	]).
 
@@ -77,7 +77,7 @@
 	]).
 
 	:- uses(list, [
-		length/2, memberchk/2
+		length/2, member/2
 	]).
 
 	:- uses(reader, [
@@ -292,7 +292,7 @@
 		encode_fields(Fields, Data).
 
 	encode_field_if_present({number-Num, name-Name, type-Type}, Data) -->
-		(	{memberchk(Name-Value, Data)} ->
+		(	{member(Name-Value, Data)} ->
 			{get_wire_type(Type, WireType)},
 			encode_typed_field(Num, WireType, Type, Value)
 		;	% Field not present, skip (optional fields)
@@ -410,7 +410,7 @@
 	% Reorder decoded fields to match schema definition order
 	reorder_by_schema([], _, []).
 	reorder_by_schema([{number-_, name-Name, type-_}| SchemaFields], Decoded, Result) :-
-		(	memberchk(Name-Value, Decoded) ->
+		(	member(Name-Value, Decoded) ->
 			Result = [Name-Value| Rest],
 			reorder_by_schema(SchemaFields, Decoded, Rest)
 		;	% Field not present in decoded data

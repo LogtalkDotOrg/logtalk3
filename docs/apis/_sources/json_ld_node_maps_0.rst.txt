@@ -14,8 +14,8 @@ Internal JSON-LD 1.1 node map generation and flattening algorithms. Node maps ar
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-17
+| **Version:** 1:1:1
+| **Date:** 2026-12-24
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -56,8 +56,8 @@ Generates a node map from an expanded document.
 |    ``generate_node_map(+list,-compound)`` - ``one_or_error``
 
 | **Exceptions:**
-|    Two node objects with the same identifier have different ``@index`` values:
-|        ``domain_error(json_ld_conflicting_indexes,Culprit)``
+|    Two node objects with the same identifier ``Id`` have different ``@index`` values:
+|        ``domain_error(json_ld_conflicting_indexes,Id)``
 
 
 ------------
@@ -98,8 +98,8 @@ Flattens an expanded document.
 |    ``flatten_expanded(+list,-list)`` - ``one_or_error``
 
 | **Exceptions:**
-|    Two node objects with the same identifier have different ``@index`` values:
-|        ``domain_error(json_ld_conflicting_indexes,Culprit)``
+|    Two node objects with the same identifier ``Id`` have different ``@index`` values:
+|        ``domain_error(json_ld_conflicting_indexes,Id)``
 
 
 ------------

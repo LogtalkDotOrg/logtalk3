@@ -530,8 +530,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 2:0:2</div>
-<div class="line"><strong>Date:</strong> 2026-12-20</div>
+<div class="line"><strong>Version:</strong> 2:0:3</div>
+<div class="line"><strong>Date:</strong> 2026-12-24</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -547,10 +547,13 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Remarks:</strong></div>
-<div class="line-block">
-<div class="line">(none)</div>
 </div>
-</div>
+<blockquote>
+<div><ul class="simple">
+<li><p>Signing: Requests propagate signing and header conversion errors from <code class="docutils literal notranslate"><span class="pre">s3_signing::sign_request/8</span></code>. Presigned URLs and POST forms use <code class="docutils literal notranslate"><span class="pre">s3_signing::presigned_query_pairs/7</span></code> and <code class="docutils literal notranslate"><span class="pre">s3_signing::presigned_post_fields/5</span></code>, respectively.</p></li>
+<li><p>Transport: Operations that send requests propagate exceptions from <code class="docutils literal notranslate"><span class="pre">http_client::request/4</span></code> and the selected HTTP transport. File operations also propagate backend I/O errors.</p></li>
+</ul>
+</div></blockquote>
 <div class="line-block">
 <div class="line"><strong>Inherited public predicates:</strong></div>
 <div class="line-block">
@@ -583,7 +586,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="list-buckets-2">
 <span id="s3-protocol-0-list-buckets-2"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">list_buckets/2</span></code></a><a class="headerlink" href="#list-buckets-2" title="Link to this heading"></a></h3>
-<p>Lists accessible buckets, following continuation tokens across pages.</p>
+<p>Lists accessible buckets, following continuation tokens across pages. Fails if an entry in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -597,47 +600,95 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">list_buckets(-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">list_buckets(-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
 </div>
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
+</div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line">Credentials are missing or invalid:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and the response contains an S3 error:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,s3_error(ErrorCode,Message,Properties)))</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and no S3 error could be extracted:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,unknown))</span></code></div>
+</div>
+<div class="line">The continuation token <code class="docutils literal notranslate"><span class="pre">Token</span></code> has already been returned by an earlier ListBuckets page:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_continuation_token,Token)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
+</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">ListAllMyBucketsResult</span></code> root element is missing or a bucket lacks a <code class="docutils literal notranslate"><span class="pre">Name</span></code> or <code class="docutils literal notranslate"><span class="pre">CreationDate</span></code> value:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
 </div>
 <div class="line">The listing needs a buffered XML response:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_client_options,list_buckets,response_file(Path))</span></code></div>
-</div>
-<div class="line">The S3 service returned a non-success status or malformed XML body:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,Status)</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -678,7 +729,7 @@
 </section>
 <section id="head-bucket-3">
 <span id="s3-protocol-0-head-bucket-3"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">head_bucket/3</span></code></a><a class="headerlink" href="#head-bucket-3" title="Link to this heading"></a></h3>
-<p>Returns response metadata for a bucket.</p>
+<p>Returns response metadata for a bucket. Fails if an entry in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -692,7 +743,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">head_bucket(+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">head_bucket(+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -702,41 +753,61 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
+</div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line">The S3 service returned a non-success status:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,Status)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and the response contains an S3 error:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,s3_error(ErrorCode,Message,Properties)))</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and no S3 error could be extracted:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,unknown))</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -772,7 +843,7 @@
 </section>
 <section id="list-objects-v2-4">
 <span id="s3-protocol-0-list-objects-v2-4"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">list_objects_v2/4</span></code></a><a class="headerlink" href="#list-objects-v2-4" title="Link to this heading"></a></h3>
-<p>Lists bucket objects using the ListObjectsV2 API.</p>
+<p>Lists bucket objects using the ListObjectsV2 API. Fails if an entry in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -786,7 +857,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">list_objects_v2(+atom,+compound,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">list_objects_v2(+atom,+nonvar,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -804,6 +875,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
@@ -811,6 +886,18 @@
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the request option list is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
 <div class="line-block">
@@ -824,37 +911,81 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_list_objects_request_option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
-</div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and the response contains an S3 error:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,s3_error(ErrorCode,Message,Properties)))</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and no S3 error could be extracted:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,unknown))</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
+</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">A URL-encoded listing value <code class="docutils literal notranslate"><span class="pre">Text</span></code> is an atom but not a valid UTF-8 encoded path segment:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_url_encoding,Text)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">IsTruncated</span></code> value <code class="docutils literal notranslate"><span class="pre">Text</span></code> is an atom but neither <code class="docutils literal notranslate"><span class="pre">true</span></code> nor <code class="docutils literal notranslate"><span class="pre">false</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_boolean,Text)</span></code></div>
+</div>
+<div class="line">The required XML element <code class="docutils literal notranslate"><span class="pre">Name</span></code> is missing its value or does not exist in the ListObjectsV2 response:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
+</div>
+<div class="line">A <code class="docutils literal notranslate"><span class="pre">KeyCount</span></code>, <code class="docutils literal notranslate"><span class="pre">MaxKeys</span></code>, or <code class="docutils literal notranslate"><span class="pre">Size</span></code> value cannot be parsed as a number:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">syntax_error(BackendDependentArgument)</span></code></div>
 </div>
 <div class="line">The listing needs a buffered XML response:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_client_options,list_objects_v2,response_file(Path))</span></code></div>
-</div>
-<div class="line">The S3 service returned a non-success status or malformed XML body:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,Status)</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -890,7 +1021,7 @@
 </section>
 <section id="head-object-4">
 <span id="s3-protocol-0-head-object-4"></span><span id="index-4"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">head_object/4</span></code></a><a class="headerlink" href="#head-object-4" title="Link to this heading"></a></h3>
-<p>Returns response metadata for an object.</p>
+<p>Returns response metadata for an object. Fails if an entry in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -904,7 +1035,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">head_object(+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">head_object(+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -918,6 +1049,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
@@ -926,37 +1061,57 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Key)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is an atom but not a valid S3 object key:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
+</div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line">The S3 service returned a non-success status:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,Status)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and the response contains an S3 error:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,s3_error(ErrorCode,Message,Properties)))</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and no S3 error could be extracted:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,unknown))</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -992,7 +1147,7 @@
 </section>
 <section id="get-object-5">
 <span id="s3-protocol-0-get-object-5"></span><span id="index-5"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">get_object/5</span></code></a><a class="headerlink" href="#get-object-5" title="Link to this heading"></a></h3>
-<p>Fetches an object into a local file path and returns its response metadata as a separate argument.</p>
+<p>Fetches an object into a local file path and returns its response metadata as a separate argument. Fails if an entry in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1006,7 +1161,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">get_object(+atom,+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">get_object(+atom,+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1024,6 +1179,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
@@ -1035,6 +1194,14 @@
 <div class="line"><code class="docutils literal notranslate"><span class="pre">File</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,File)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
 <div class="line-block">
@@ -1048,41 +1215,61 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(directory([write]),Directory)</span></code></div>
 </div>
-<div class="line">The parent directory <code class="docutils literal notranslate"><span class="pre">Directory</span></code> of a new destination does not exist:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is an atom but not a valid S3 object key:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(directory,Directory)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and the response contains an S3 error:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,s3_error(ErrorCode,Message,Properties)))</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and no S3 error could be extracted:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,unknown))</span></code></div>
+</div>
+<div class="line">The response body cannot be written in the requested representation:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_body,Body)</span></code></div>
+</div>
+<div class="line">The parent directory <code class="docutils literal notranslate"><span class="pre">Directory</span></code> of a new destination does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(directory,Directory)</span></code></div>
+</div>
+<div class="line">The response body cannot be serialized as wire bytes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(byte)</span></code></div>
 </div>
 <div class="line">The response file differs from the download destination:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_client_options,response_file(File),response_file(Path))</span></code></div>
-</div>
-<div class="line">The S3 service returned a non-success status:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,Status)</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -1119,7 +1306,7 @@
 </section>
 <section id="put-object-6">
 <span id="s3-protocol-0-put-object-6"></span><span id="index-6"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">put_object/6</span></code></a><a class="headerlink" href="#put-object-6" title="Link to this heading"></a></h3>
-<p>Uploads a local file path and returns the object ETag and response metadata as separate arguments.</p>
+<p>Uploads a local file path and returns the object ETag and response metadata as separate arguments. Fails if an entry in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1133,7 +1320,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">put_object(+atom,+atom,+atom,-atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">put_object(+atom,+atom,+atom,-atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1151,6 +1338,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
@@ -1163,6 +1354,14 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,File)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
@@ -1171,37 +1370,61 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(file([],[read]),File)</span></code></div>
 </div>
-<div class="line">The file <code class="docutils literal notranslate"><span class="pre">File</span></code> does not exist:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is an atom but not a valid S3 object key:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(file,File)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line">The S3 service returned a non-success status:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,Status)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and the response contains an S3 error:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,s3_error(ErrorCode,Message,Properties)))</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and no S3 error could be extracted:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,unknown))</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Headers</span></code> is a list but not a valid normalized HTTP header list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_headers,Headers)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported request body:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_body,Body)</span></code></div>
+</div>
+<div class="line">The range <code class="docutils literal notranslate"><span class="pre">file(Path,</span> <span class="pre">Offset,</span> <span class="pre">Length)</span></code> extends past the end of the file:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_body_file_range,file(Path,Offset,Length))</span></code></div>
+</div>
+<div class="line">The file <code class="docutils literal notranslate"><span class="pre">File</span></code> does not exist:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(file,File)</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -1237,7 +1460,7 @@
 </section>
 <section id="delete-object-4">
 <span id="s3-protocol-0-delete-object-4"></span><span id="index-7"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">delete_object/4</span></code></a><a class="headerlink" href="#delete-object-4" title="Link to this heading"></a></h3>
-<p>Deletes an object, returning <code class="docutils literal notranslate"><span class="pre">delete_result(Properties)</span></code>.</p>
+<p>Deletes an object, returning <code class="docutils literal notranslate"><span class="pre">delete_result(Properties)</span></code>. Fails if an entry in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1251,7 +1474,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">delete_object(+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">delete_object(+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1265,6 +1488,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
@@ -1273,37 +1500,57 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Key)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is an atom but not a valid S3 object key:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
+</div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line">The S3 service returned a non-success status:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,Status)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and the response contains an S3 error:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,s3_error(ErrorCode,Message,Properties)))</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and no S3 error could be extracted:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,unknown))</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -1339,7 +1586,7 @@
 </section>
 <section id="copy-object-5">
 <span id="s3-protocol-0-copy-object-5"></span><span id="index-8"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">copy_object/5</span></code></a><a class="headerlink" href="#copy-object-5" title="Link to this heading"></a></h3>
-<p>Copies an object from a source bucket/key into the destination bucket/key, returning <code class="docutils literal notranslate"><span class="pre">copy_result(ETag,</span> <span class="pre">Properties)</span></code>.</p>
+<p>Copies an object from a source bucket/key into the destination bucket/key, returning <code class="docutils literal notranslate"><span class="pre">copy_result(ETag,</span> <span class="pre">Properties)</span></code>. Fails if an entry in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1353,7 +1600,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">copy_object(+compound,+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">copy_object(+compound,+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1375,6 +1622,18 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line">The bucket <code class="docutils literal notranslate"><span class="pre">SourceBucket</span></code> in <code class="docutils literal notranslate"><span class="pre">Source</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line">The key <code class="docutils literal notranslate"><span class="pre">SourceKey</span></code> in <code class="docutils literal notranslate"><span class="pre">Source</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Source</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Source)</span></code></div>
@@ -1391,6 +1650,26 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,VersionId)</span></code></div>
 </div>
+<div class="line">The bucket <code class="docutils literal notranslate"><span class="pre">SourceBucket</span></code> in <code class="docutils literal notranslate"><span class="pre">Source</span></code> is neither a variable nor an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,SourceBucket)</span></code></div>
+</div>
+<div class="line">The key <code class="docutils literal notranslate"><span class="pre">SourceKey</span></code> in <code class="docutils literal notranslate"><span class="pre">Source</span></code> is neither a variable nor an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,SourceKey)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line">The text payload is neither an atom nor a list of character codes:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(text,Text)</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Source</span></code> is a compound term but not a valid copy source term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_copy_source,Source)</span></code></div>
@@ -1403,41 +1682,89 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_version_id,VersionId)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line">The bucket <code class="docutils literal notranslate"><span class="pre">SourceBucket</span></code> in <code class="docutils literal notranslate"><span class="pre">Source</span></code> is an atom but not a valid S3 bucket:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,SourceBucket)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line">The key <code class="docutils literal notranslate"><span class="pre">SourceKey</span></code> in <code class="docutils literal notranslate"><span class="pre">Source</span></code> is an atom but not a valid S3 object key:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,SourceKey)</span></code></div>
 </div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is an atom but not a valid S3 object key:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Headers</span></code> supplies a header already set by <code class="docutils literal notranslate"><span class="pre">Source</span></code>:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The response contains an S3 error, even if the HTTP status indicates success:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,s3_error(ErrorCode,Message,Properties)))</span></code></div>
+</div>
+<div class="line">The HTTP status is outside the 2xx range and no S3 error could be extracted:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,unknown))</span></code></div>
+</div>
+<div class="line">A successful HTTP response has neither a copy result body nor an ETag header:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,error(Code,missing_copy_result))</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Body</span></code> is not a supported XML response body term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_body,Body)</span></code></div>
+</div>
+<div class="line">The binary payload cannot be decoded as UTF-8:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Bytes)</span></code></div>
+</div>
+<div class="line">The XML parser fails to parse the response:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_document,Codes)</span></code></div>
+</div>
+<div class="line">The XML parser reports a malformed document:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_xml_malformed,Codes)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">CopyObjectResult</span></code> root or its <code class="docutils literal notranslate"><span class="pre">ETag</span></code> is missing, or an embedded error lacks <code class="docutils literal notranslate"><span class="pre">Code</span></code> or <code class="docutils literal notranslate"><span class="pre">Message</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">existence_error(s3_xml_element,Name)</span></code></div>
+</div>
+<div class="line">A character in the XML response cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
+</div>
+<div class="line">The request headers supply a header already set by <code class="docutils literal notranslate"><span class="pre">Source</span></code>:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_client_options,x_amz_copy_source-SourceValue,x_amz_copy_source-HeaderValue)</span></code></div>
 </div>
 <div class="line">The copy operation needs a buffered XML response:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_client_options,copy_object,response_file(Path))</span></code></div>
-</div>
-<div class="line">The S3 service returned a non-success status or malformed XML body:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_http_status,Status)</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -1473,7 +1800,7 @@
 </section>
 <section id="presigned-get-object-4">
 <span id="s3-protocol-0-presigned-get-object-4"></span><span id="index-9"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">presigned_get_object/4</span></code></a><a class="headerlink" href="#presigned-get-object-4" title="Link to this heading"></a></h3>
-<p>Generates a presigned URL for downloading an object with an external HTTP client.</p>
+<p>Generates a presigned URL for downloading an object with an external HTTP client. Fails if a header is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1487,7 +1814,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">presigned_get_object(+atom,+atom,-atom,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">presigned_get_object(+atom,+atom,-atom,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1501,6 +1828,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
@@ -1509,53 +1840,73 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Key)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is an atom but not a valid S3 object key:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
+</div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line">Credentials are missing or invalid:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
-</div>
-<div class="line">The expiration is invalid or outside the AWS SigV4 range:</div>
+<div class="line">The expiration is not an integer between 1 and 604800 seconds:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_presign_expires,Expires)</span></code></div>
+</div>
+<div class="line">The payload hash is not an atom of 64 hexadecimal digits:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_payload_hash,Hash)</span></code></div>
 </div>
 <div class="line">Signed mode requires a payload hash:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_presign_payload_hash,missing)</span></code></div>
 </div>
-<div class="line">The payload hash is invalid:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_payload_hash,Hash)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
 </div>
-<div class="line">Unsigned mode was selected with a payload hash:</div>
+<div class="line">The signing timestamp is invalid:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_presign_options,payload_hash_mode(unsigned),payload_hash(Hash))</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">content_type</span></code> field specifies an invalid media type:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_media_type,MediaType)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">content_type</span></code> field specifies invalid media type parameters:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_parameters,Parameters)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">content_length</span></code> header cannot be parsed as a number:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">syntax_error(BackendDependentArgument)</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -1568,6 +1919,10 @@
 <div class="line">An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_endpoint_options,bucket(Bucket),addressing_style(virtual_hosted))</span></code></div>
+</div>
+<div class="line">Unsigned mode was selected with a payload hash:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_presign_options,payload_hash_mode(unsigned),payload_hash(Hash))</span></code></div>
 </div>
 </div>
 </div>
@@ -1594,7 +1949,7 @@
 </section>
 <section id="presigned-put-object-4">
 <span id="s3-protocol-0-presigned-put-object-4"></span><span id="index-10"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">presigned_put_object/4</span></code></a><a class="headerlink" href="#presigned-put-object-4" title="Link to this heading"></a></h3>
-<p>Generates a presigned URL for uploading an object with an external HTTP client.</p>
+<p>Generates a presigned URL for uploading an object with an external HTTP client. Fails if a header is not a name-value pair.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1608,7 +1963,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">presigned_put_object(+atom,+atom,-atom,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">presigned_put_object(+atom,+atom,-atom,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1622,6 +1977,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
@@ -1630,53 +1989,73 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Key)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is an atom but not a valid S3 object key:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
+</div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line">Credentials are missing or invalid:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
-</div>
-<div class="line">The expiration is invalid or outside the AWS SigV4 range:</div>
+<div class="line">The expiration is not an integer between 1 and 604800 seconds:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_presign_expires,Expires)</span></code></div>
+</div>
+<div class="line">The payload hash is not an atom of 64 hexadecimal digits:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_payload_hash,Hash)</span></code></div>
 </div>
 <div class="line">Signed mode requires a payload hash:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_presign_payload_hash,missing)</span></code></div>
 </div>
-<div class="line">The payload hash is invalid:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_payload_hash,Hash)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
 </div>
-<div class="line">Unsigned mode was selected with a payload hash:</div>
+<div class="line">The signing timestamp is invalid:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_presign_options,payload_hash_mode(unsigned),payload_hash(Hash))</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name <code class="docutils literal notranslate"><span class="pre">Name</span></code> in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is reserved for the signer:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_managed_header,Name)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">content_type</span></code> field specifies an invalid media type:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_media_type,MediaType)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">content_type</span></code> field specifies invalid media type parameters:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_parameters,Parameters)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">content_length</span></code> header cannot be parsed as a number:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">syntax_error(BackendDependentArgument)</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">
@@ -1689,6 +2068,10 @@
 <div class="line">An AWS HTTPS endpoint requires path-style addressing for a dotted bucket name:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_endpoint_options,bucket(Bucket),addressing_style(virtual_hosted))</span></code></div>
+</div>
+<div class="line">Unsigned mode was selected with a payload hash:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">consistency_error(s3_presign_options,payload_hash_mode(unsigned),payload_hash(Hash))</span></code></div>
 </div>
 </div>
 </div>
@@ -1715,7 +2098,7 @@
 </section>
 <section id="presigned-post-object-4">
 <span id="s3-protocol-0-presigned-post-object-4"></span><span id="index-11"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">presigned_post_object/4</span></code></a><a class="headerlink" href="#presigned-post-object-4" title="Link to this heading"></a></h3>
-<p>Generates a <code class="docutils literal notranslate"><span class="pre">post_form(URL,</span> <span class="pre">Fields)</span></code> for an authenticated multipart/form-data POST to the bucket URL. Send every field in <code class="docutils literal notranslate"><span class="pre">Fields</span></code> followed by the file field.</p>
+<p>Generates a <code class="docutils literal notranslate"><span class="pre">post_form(URL,</span> <span class="pre">Fields)</span></code> for an authenticated multipart/form-data POST to the bucket URL. Send every field in <code class="docutils literal notranslate"><span class="pre">Fields</span></code> followed by the file field. Fails if a header is not a name-value pair or the policy expiration cannot be formatted as an RFC 3339 timestamp.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -1729,7 +2112,7 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">presigned_post_object(+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">presigned_post_object(+atom,+atom,-compound,+list(compound))</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
@@ -1743,6 +2126,10 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor an atom:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Bucket)</span></code></div>
@@ -1751,49 +2138,73 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(atom,Key)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a list:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
-</div>
-<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a variable:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
 </div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is an atom but not a valid S3 bucket:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is an atom but not a valid S3 object key:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
+</div>
 <div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid S3 client option:</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_client_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
-<div class="line">Credentials are missing or invalid:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
-</div>
-<div class="line">The expiration is invalid or outside the AWS SigV4 range:</div>
+<div class="line">The expiration is not an integer between 1 and 604800 seconds:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_presign_expires,Expires)</span></code></div>
 </div>
-<div class="line">A payload hash or signed payload mode was requested for the form:</div>
+<div class="line">The payload hash is not an atom of 64 hexadecimal digits:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_post_option,Option)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_payload_hash,Hash)</span></code></div>
+</div>
+<div class="line">Signed payload mode was requested for a POST form:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_post_option,payload_hash_mode(signed))</span></code></div>
+</div>
+<div class="line">A precomputed payload hash was supplied for a POST form:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_post_option,payload_hash(Hash))</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> does not include credentials:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_credentials,missing)</span></code></div>
+</div>
+<div class="line">The signing timestamp is invalid:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_amz_date,AmzDate)</span></code></div>
+</div>
+<div class="line">The request date and time cannot be converted to a signing timestamp:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request_time,DateTime)</span></code></div>
+</div>
+<div class="line">A header name in the <code class="docutils literal notranslate"><span class="pre">headers/1</span></code> option is not an atom:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_header_name,Name)</span></code></div>
 </div>
 <div class="line">A form field is unsupported, invalid, or duplicated:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_post_field,Header)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_post_field,Name-Value)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">content_type</span></code> field specifies an invalid media type:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_media_type,MediaType)</span></code></div>
+</div>
+<div class="line">The <code class="docutils literal notranslate"><span class="pre">content_type</span></code> field specifies invalid media type parameters:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(http_parameters,Parameters)</span></code></div>
 </div>
 <div class="line">The region differs from the AWS regional endpoint:</div>
 <div class="line-block">

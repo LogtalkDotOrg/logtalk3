@@ -14,8 +14,8 @@ Endpoint and canonical-URI helpers for S3-compatible services.
 |    ``logtalk_load(s3(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-20
+| **Version:** 1:1:1
+| **Date:** 2026-12-24
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -49,7 +49,7 @@ Public predicates
 ``request/6``
 ^^^^^^^^^^^^^
 
-Builds the request base URL plus signing endpoint context for an S3 operation.
+Builds the request base URL plus signing endpoint context for an S3 operation. The checks on ``Bucket`` and ``Key`` apply only when the operation requires them.
 
 | **Compilation flags:**
 |    ``static``
@@ -60,17 +60,25 @@ Builds the request base URL plus signing endpoint context for an S3 operation.
 |    ``request(+atom,@atom,@atom,-atom,-compound,+list(compound))`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Operation`` is not a supported S3 operation:
-|        ``domain_error(s3_operation,Operation)``
 |    ``Bucket`` is a variable:
 |        ``instantiation_error``
-|    ``Bucket`` is neither a variable not a valid bucket:
-|        ``domain_error(s3_request,Bucket)``
 |    ``Key`` is a variable:
 |        ``instantiation_error``
-|    ``Key`` is neither a variable not a valid key:
-|        ``domain_error(s3_request,Key)``
-|    ``Options`` contains an invalid endpoint or addressing style:
+|    ``Options`` is a partial list or a list with an element which is a variable:
+|        ``instantiation_error``
+|    ``Options`` is neither a partial list nor a list:
+|        ``type_error(list,Options)``
+|    An element ``Option`` of the list ``Options`` is neither a variable nor a compound term:
+|        ``type_error(compound,Option)``
+|    ``Operation`` is not a supported S3 operation:
+|        ``domain_error(s3_operation,Operation)``
+|    ``Bucket`` is neither a variable nor a valid S3 bucket for ``Operation``:
+|        ``domain_error(s3_bucket,Bucket)``
+|    ``Key`` is neither a variable nor a valid S3 object key for ``Operation``:
+|        ``domain_error(s3_key,Key)``
+|    An element ``Option`` of the list ``Options`` is a compound term but not a valid option:
+|        ``domain_error(option,Option)``
+|    The endpoint ``Endpoint`` in ``Options`` is an atom but not a valid HTTP or HTTPS endpoint:
 |        ``domain_error(s3_endpoint,Endpoint)``
 |    The region differs from the AWS regional endpoint:
 |        ``consistency_error(s3_endpoint_options,endpoint(Endpoint),region(Region))``
@@ -94,7 +102,7 @@ Builds the request base URL plus signing endpoint context for an S3 operation.
 ``canonical_uri/4``
 ^^^^^^^^^^^^^^^^^^^
 
-Returns the canonical request URI for an S3 operation using the selected endpoint style.
+Returns the canonical request URI for an S3 operation using the selected endpoint style. The checks on ``Bucket`` and ``Key`` apply only when the operation requires them.
 
 | **Compilation flags:**
 |    ``static``
@@ -105,16 +113,16 @@ Returns the canonical request URI for an S3 operation using the selected endpoin
 |    ``canonical_uri(+atom,@atom,@atom,-atom)`` - ``one_or_error``
 
 | **Exceptions:**
-|    ``Operation`` is not a supported S3 operation:
-|        ``domain_error(s3_operation,Operation)``
 |    ``Bucket`` is a variable:
 |        ``instantiation_error``
-|    ``Bucket`` is neither a variable not a valid bucket:
-|        ``domain_error(s3_request,Bucket)``
 |    ``Key`` is a variable:
 |        ``instantiation_error``
-|    ``Key`` is neither a variable not a valid key:
-|        ``domain_error(s3_request,Key)``
+|    ``Operation`` is not a supported S3 operation:
+|        ``domain_error(s3_operation,Operation)``
+|    ``Bucket`` is neither a variable nor a valid S3 bucket for ``Operation``:
+|        ``domain_error(s3_bucket,Bucket)``
+|    ``Key`` is neither a variable nor a valid S3 object key for ``Operation``:
+|        ``domain_error(s3_key,Key)``
 
 
 ------------
@@ -125,7 +133,7 @@ Returns the canonical request URI for an S3 operation using the selected endpoin
 ``canonical_uri/5``
 ^^^^^^^^^^^^^^^^^^^
 
-Returns the canonical request URI for an S3 operation using an explicit endpoint context.
+Returns the canonical request URI for an S3 operation using an explicit endpoint context. Fails for a non-atom base path in ``Context``. The checks on ``Bucket`` and ``Key`` apply only when the operation requires them.
 
 | **Compilation flags:**
 |    ``static``
@@ -133,17 +141,21 @@ Returns the canonical request URI for an S3 operation using an explicit endpoint
 | **Template:**
 |    ``canonical_uri(Operation,Context,Bucket,Key,CanonicalURI)``
 | **Mode and number of proofs:**
-|    ``canonical_uri(+atom,+compound,@atom,@atom,-atom)`` - ``one_or_error``
+|    ``canonical_uri(+atom,+compound,@atom,@atom,-atom)`` - ``zero_or_one_or_error``
 
 | **Exceptions:**
+|    ``Bucket`` is a variable:
+|        ``instantiation_error``
+|    ``Key`` is a variable:
+|        ``instantiation_error``
 |    ``Operation`` is not a supported S3 operation:
 |        ``domain_error(s3_operation,Operation)``
 |    ``Context`` is not a valid endpoint context:
 |        ``domain_error(s3_endpoint,Context)``
-|    ``Bucket`` is a variable:
-|        ``instantiation_error``
-|    ``Bucket`` or ``Key`` is invalid for the operation:
-|        ``domain_error(s3_request,Argument)``
+|    ``Bucket`` is neither a variable nor a valid S3 bucket for ``Operation``:
+|        ``domain_error(s3_bucket,Bucket)``
+|    ``Key`` is neither a variable nor a valid S3 object key for ``Operation``:
+|        ``domain_error(s3_key,Key)``
 
 
 ------------

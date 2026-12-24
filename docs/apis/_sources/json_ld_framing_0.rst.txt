@@ -14,8 +14,8 @@ Internal JSON-LD 1.1 framing algorithm. Not part of the public API of the ``json
 |    ``logtalk_load(json_ld(loader))``
 
 | **Author:** Paulo Moura
-| **Version:** 1:1:0
-| **Date:** 2026-12-17
+| **Version:** 1:1:1
+| **Date:** 2026-12-24
 
 | **Compilation flags:**
 |    ``static, context_switching_calls``
@@ -51,7 +51,7 @@ Public predicates
 ``frame_document/5``
 ^^^^^^^^^^^^^^^^^^^^
 
-Frames a document (in the canonical representation) using a frame, given the base IRI and the options.
+Frames a document (in the canonical representation) using a frame, given the base IRI and the options. Exceptions from ``json_ld_expansion::expand_document/5``, ``json_ld_contexts::process_context/9`` and ``json_ld_compaction::compact_document/6`` are propagated.
 
 | **Compilation flags:**
 |    ``static``
@@ -62,12 +62,16 @@ Frames a document (in the canonical representation) using a frame, given the bas
 |    ``frame_document(+term,+term,+term,-term,+list)`` - ``one_or_error``
 
 | **Exceptions:**
-|    The frame is not a valid frame:
+|    ``Frame`` is neither an object nor an array, or its expansion contains more than one item or a non-object:
 |        ``domain_error(json_ld_invalid_frame,Frame)``
-|    A framing flag has an invalid value:
-|        ``domain_error(json_ld_invalid_embed_value,Value)``
-|    The document or a context violates a JSON-LD 1.1 context processing, expansion, or compaction rule:
-|        ``domain_error(json_ld_Code,Culprit)``
+|    An ``@id`` or ``@type`` value ``IdOrTypeValue`` in ``Frame`` contains a blank node identifier:
+|        ``domain_error(json_ld_invalid_frame,IdOrTypeValue)``
+|    ``EmbedValue`` is not a valid value for the ``@embed`` flag:
+|        ``domain_error(json_ld_invalid_embed_value,EmbedValue)``
+|    The value ``FlagValue`` of the ``@explicit``, ``@requireAll`` or ``@omitDefault`` flag is not a boolean:
+|        ``domain_error(json_ld_framing_boolean,FlagValue)``
+|    Two node objects with the same identifier ``Id`` have different ``@index`` values:
+|        ``domain_error(json_ld_conflicting_indexes,Id)``
 
 
 ------------

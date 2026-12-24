@@ -534,8 +534,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-17</div>
+<div class="line"><strong>Version:</strong> 1:1:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-24</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -587,7 +587,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="frame-document-5">
 <span id="json-ld-framing-0-frame-document-5"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">frame_document/5</span></code></a><a class="headerlink" href="#frame-document-5" title="Link to this heading"></a></h3>
-<p>Frames a document (in the canonical representation) using a frame, given the base IRI and the options.</p>
+<p>Frames a document (in the canonical representation) using a frame, given the base IRI and the options. Exceptions from <code class="docutils literal notranslate"><span class="pre">json_ld_expansion::expand_document/5</span></code>, <code class="docutils literal notranslate"><span class="pre">json_ld_contexts::process_context/9</span></code> and <code class="docutils literal notranslate"><span class="pre">json_ld_compaction::compact_document/6</span></code> are propagated.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -607,17 +607,25 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line">The frame is not a valid frame:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Frame</span></code> is neither an object nor an array, or its expansion contains more than one item or a non-object:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_frame,Frame)</span></code></div>
 </div>
-<div class="line">A framing flag has an invalid value:</div>
+<div class="line">An <code class="docutils literal notranslate"><span class="pre">&#64;id</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;type</span></code> value <code class="docutils literal notranslate"><span class="pre">IdOrTypeValue</span></code> in <code class="docutils literal notranslate"><span class="pre">Frame</span></code> contains a blank node identifier:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_embed_value,Value)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_frame,IdOrTypeValue)</span></code></div>
 </div>
-<div class="line">The document or a context violates a JSON-LD 1.1 context processing, expansion, or compaction rule:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">EmbedValue</span></code> is not a valid value for the <code class="docutils literal notranslate"><span class="pre">&#64;embed</span></code> flag:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_Code,Culprit)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_invalid_embed_value,EmbedValue)</span></code></div>
+</div>
+<div class="line">The value <code class="docutils literal notranslate"><span class="pre">FlagValue</span></code> of the <code class="docutils literal notranslate"><span class="pre">&#64;explicit</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;requireAll</span></code> or <code class="docutils literal notranslate"><span class="pre">&#64;omitDefault</span></code> flag is not a boolean:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_framing_boolean,FlagValue)</span></code></div>
+</div>
+<div class="line">Two node objects with the same identifier <code class="docutils literal notranslate"><span class="pre">Id</span></code> have different <code class="docutils literal notranslate"><span class="pre">&#64;index</span></code> values:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_ld_conflicting_indexes,Id)</span></code></div>
 </div>
 </div>
 </div>

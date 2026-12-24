@@ -22,9 +22,9 @@
 :- object(json_ld_terms(_ObjectRepresentation_, _PairRepresentation_, _StringRepresentation_)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-13,
+		date is 2026-12-24,
 		comment is 'Internal conversion between the term representations of the ``json`` library (selected by the parameters) and the canonical representation used by the JSON-LD processing algorithms. Not part of the public API of the ``json_ld`` library.',
 		parameters is [
 			'ObjectRepresentation' - 'Object representation. Possible values are ``curly`` and ``list``.',
@@ -43,16 +43,24 @@
 		comment is 'Converts a term in the selected representation to the canonical representation.',
 		argnames is ['Term', 'Canonical'],
 		exceptions is [
-			'``Term`` is a variable or contains a variable' - instantiation_error,
-			'``Term`` is not a valid term in the selected representation' - domain_error(json_term, 'Term')
+			'``Term`` is not a ground term' - instantiation_error,
+			'An element ``Char`` of the list ``Chars`` in ``chars(Chars)`` is neither a variable nor a character' - type_error(character, 'Char'),
+			'The character or code sequence ``Sequence`` in an object key is neither a partial list nor a list' - type_error(list, 'Sequence'),
+			'An element ``Code`` of the list ``Codes`` in an object key ``codes(Codes)`` is neither a variable nor a character code' - type_error(character_code, 'Code'),
+			'``Term`` or one of its subterms is not a valid JSON term in the selected representation' - domain_error(json_term, 'Term'),
+			'A character code in an object key cannot be represented by the backend' - representation_error(character_code)
 		]
 	]).
 
 	:- public(from_canonical_form/2).
-	:- mode(from_canonical_form(+term, -term), one).
+	:- mode(from_canonical_form(+term, -term), one_or_error).
 	:- info(from_canonical_form/2, [
 		comment is 'Converts a term in the canonical representation to the selected representation.',
-		argnames is ['Canonical', 'Term']
+		argnames is ['Canonical', 'Term'],
+		exceptions is [
+			'An element ``Code`` of the list ``Codes`` in ``json_text(Codes)`` is neither a variable nor a character code' - type_error(character_code, 'Code'),
+			'A character code cannot be represented by the backend' - representation_error(character_code)
+		]
 	]).
 
 	to_canonical_form(Term, Canonical) :-

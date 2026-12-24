@@ -23,9 +23,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-24,
 		comment is 'Internal JSON-LD 1.1 expansion algorithm. Not part of the public API of the ``json_ld`` library.'
 	]).
 
@@ -47,29 +47,84 @@
 	:- public(expand_document/4).
 	:- mode(expand_document(+term, +term, -list, +list), one_or_error).
 	:- info(expand_document/4, [
-		comment is 'Expands a document given its base IRI (``none`` if there is none) and the processing options.',
+		comment is 'Expands a document given its base IRI (``none`` if there is none) and the processing options. Context processing can also raise the exceptions documented for ``json_ld_contexts::process_context/9``.',
 		argnames is ['Document', 'Base', 'Expanded', 'Options'],
 		exceptions is [
-			'The document or a context violates a JSON-LD 1.1 context processing or expansion rule (e.g. ``invalid_term_definition`` or ``invalid_value_object``)' - domain_error('json_ld_Code', 'Culprit'),
-			'A remote context cannot be loaded' - domain_error(json_ld_loading_remote_context_failed, 'URL')
+			'A property in a reverse property map expands to the keyword ``ExpandedProperty``' - domain_error(json_ld_invalid_reverse_property_map, 'ExpandedProperty'),
+			'Two keys expand to the same keyword ``ExpandedProperty`` where only one occurrence is allowed' - domain_error(json_ld_colliding_keywords, 'ExpandedProperty'),
+			'The ``@id`` value is not a string or an allowed frame identifier' - domain_error(json_ld_invalid_id_value, 'IdValue'),
+			'The ``@type`` value is not a string, an array of strings, or an allowed frame type' - domain_error(json_ld_invalid_type_value, 'TypeValue'),
+			'The expansion of the ``@included`` value ``IncludedValue`` contains an item that is not a node object' - domain_error(json_ld_invalid_included_value, 'IncludedValue'),
+			'The ``@value`` entry is not a scalar or an allowed JSON or frame value' - domain_error(json_ld_invalid_value_object_value, 'Value'),
+			'The ``@language`` value is not a string or an allowed frame value' - domain_error(json_ld_invalid_language_tagged_string, 'Language'),
+			'The ``@direction`` value is not ``ltr``, ``rtl``, or an allowed frame value' - domain_error(json_ld_invalid_base_direction, 'Direction'),
+			'The ``@index`` value is not a string' - domain_error(json_ld_invalid_index_value, 'Index'),
+			'The ``@reverse`` value is not an object' - domain_error(json_ld_invalid_reverse_value, 'ReverseValue'),
+			'An item ``Item`` of a reverse property is a value object or a list object' - domain_error(json_ld_invalid_reverse_property_value, 'Item'),
+			'An item ``Item`` of a language map is neither a string nor null' - domain_error(json_ld_invalid_language_map_value, 'Item'),
+			'An ``@nest`` item ``Nested`` is not an object or contains a key that expands to ``@value``' - domain_error(json_ld_nest_value, 'Nested'),
+			'A value object contains disallowed or incompatible entries' - domain_error(json_ld_invalid_value_object, 'ValueObject'),
+			'The expanded types of a value object do not specify a single valid datatype' - domain_error(json_ld_invalid_typed_value, 'Types'),
+			'A value with a language or direction is not a string or an allowed frame value' - domain_error(json_ld_invalid_language_tagged_value, 'Value'),
+			'A set or list object contains an unexpected property' - domain_error(json_ld_invalid_set_or_list_object, 'SetOrListObject'),
+			'No loader is configured or the loader fails to load the remote context at ``URL``' - domain_error(json_ld_loading_remote_context_failed, 'URL'),
+			'The loader throws ``Error`` while loading the remote context at ``URL``' - domain_error(json_ld_loading_remote_context_failed, error('URL', 'Error'))
 		]
 	]).
 
 	:- public(expand_document/5).
 	:- mode(expand_document(+term, +term, -list, -term, +list), one_or_error).
 	:- info(expand_document/5, [
-		comment is 'Expands a document and returns the active contexts before and after processing the outer object local context, or ``none`` for a document without an outer object.',
-		argnames is ['Document', 'Base', 'Expanded', 'LocalContexts', 'Options']
+		comment is 'Expands a document and returns the active contexts before and after processing the outer object local context, or ``none`` for a document without an outer object. Context processing can also raise the exceptions documented for ``json_ld_contexts::process_context/9``.',
+		argnames is ['Document', 'Base', 'Expanded', 'LocalContexts', 'Options'],
+		exceptions is [
+			'A property in a reverse property map expands to the keyword ``ExpandedProperty``' - domain_error(json_ld_invalid_reverse_property_map, 'ExpandedProperty'),
+			'Two keys expand to the same keyword ``ExpandedProperty`` where only one occurrence is allowed' - domain_error(json_ld_colliding_keywords, 'ExpandedProperty'),
+			'The ``@id`` value is not a string or an allowed frame identifier' - domain_error(json_ld_invalid_id_value, 'IdValue'),
+			'The ``@type`` value is not a string, an array of strings, or an allowed frame type' - domain_error(json_ld_invalid_type_value, 'TypeValue'),
+			'The expansion of the ``@included`` value ``IncludedValue`` contains an item that is not a node object' - domain_error(json_ld_invalid_included_value, 'IncludedValue'),
+			'The ``@value`` entry is not a scalar or an allowed JSON or frame value' - domain_error(json_ld_invalid_value_object_value, 'Value'),
+			'The ``@language`` value is not a string or an allowed frame value' - domain_error(json_ld_invalid_language_tagged_string, 'Language'),
+			'The ``@direction`` value is not ``ltr``, ``rtl``, or an allowed frame value' - domain_error(json_ld_invalid_base_direction, 'Direction'),
+			'The ``@index`` value is not a string' - domain_error(json_ld_invalid_index_value, 'Index'),
+			'The ``@reverse`` value is not an object' - domain_error(json_ld_invalid_reverse_value, 'ReverseValue'),
+			'An item ``Item`` of a reverse property is a value object or a list object' - domain_error(json_ld_invalid_reverse_property_value, 'Item'),
+			'An item ``Item`` of a language map is neither a string nor null' - domain_error(json_ld_invalid_language_map_value, 'Item'),
+			'An ``@nest`` item ``Nested`` is not an object or contains a key that expands to ``@value``' - domain_error(json_ld_nest_value, 'Nested'),
+			'A value object contains disallowed or incompatible entries' - domain_error(json_ld_invalid_value_object, 'ValueObject'),
+			'The expanded types of a value object do not specify a single valid datatype' - domain_error(json_ld_invalid_typed_value, 'Types'),
+			'A value with a language or direction is not a string or an allowed frame value' - domain_error(json_ld_invalid_language_tagged_value, 'Value'),
+			'A set or list object contains an unexpected property' - domain_error(json_ld_invalid_set_or_list_object, 'SetOrListObject'),
+			'No loader is configured or the loader fails to load the remote context at ``URL``' - domain_error(json_ld_loading_remote_context_failed, 'URL'),
+			'The loader throws ``Error`` while loading the remote context at ``URL``' - domain_error(json_ld_loading_remote_context_failed, error('URL', 'Error'))
+		]
 	]).
 
 	:- public(expand_element/7).
 	:- mode(expand_element(+compound, +term, +term, +term, +atom, -term, +list), one_or_error).
 	:- info(expand_element/7, [
-		comment is 'Expansion algorithm. The arguments are the active context, the active property, the element, the base URL, the from map flag, the result (``json_literal(null)`` if the element is dropped), and the options.',
+		comment is 'Expansion algorithm. The arguments are the active context, the active property, the element, the base URL, the from map flag, the result (``json_literal(null)`` if the element is dropped), and the options. Context processing can also raise the exceptions documented for ``json_ld_contexts::process_context/9``.',
 		argnames is ['Active', 'Property', 'Element', 'Base', 'FromMap', 'Result', 'Options'],
 		exceptions is [
-			'The element or a context violates a JSON-LD 1.1 context processing or expansion rule (e.g. ``invalid_term_definition`` or ``invalid_value_object``)' - domain_error('json_ld_Code', 'Culprit'),
-			'A remote context cannot be loaded' - domain_error(json_ld_loading_remote_context_failed, 'URL')
+			'A property in a reverse property map expands to the keyword ``ExpandedProperty``' - domain_error(json_ld_invalid_reverse_property_map, 'ExpandedProperty'),
+			'Two keys expand to the same keyword ``ExpandedProperty`` where only one occurrence is allowed' - domain_error(json_ld_colliding_keywords, 'ExpandedProperty'),
+			'The ``@id`` value is not a string or an allowed frame identifier' - domain_error(json_ld_invalid_id_value, 'IdValue'),
+			'The ``@type`` value is not a string, an array of strings, or an allowed frame type' - domain_error(json_ld_invalid_type_value, 'TypeValue'),
+			'The expansion of the ``@included`` value ``IncludedValue`` contains an item that is not a node object' - domain_error(json_ld_invalid_included_value, 'IncludedValue'),
+			'The ``@value`` entry is not a scalar or an allowed JSON or frame value' - domain_error(json_ld_invalid_value_object_value, 'Value'),
+			'The ``@language`` value is not a string or an allowed frame value' - domain_error(json_ld_invalid_language_tagged_string, 'Language'),
+			'The ``@direction`` value is not ``ltr``, ``rtl``, or an allowed frame value' - domain_error(json_ld_invalid_base_direction, 'Direction'),
+			'The ``@index`` value is not a string' - domain_error(json_ld_invalid_index_value, 'Index'),
+			'The ``@reverse`` value is not an object' - domain_error(json_ld_invalid_reverse_value, 'ReverseValue'),
+			'An item ``Item`` of a reverse property is a value object or a list object' - domain_error(json_ld_invalid_reverse_property_value, 'Item'),
+			'An item ``Item`` of a language map is neither a string nor null' - domain_error(json_ld_invalid_language_map_value, 'Item'),
+			'An ``@nest`` item ``Nested`` is not an object or contains a key that expands to ``@value``' - domain_error(json_ld_nest_value, 'Nested'),
+			'A value object contains disallowed or incompatible entries' - domain_error(json_ld_invalid_value_object, 'ValueObject'),
+			'The expanded types of a value object do not specify a single valid datatype' - domain_error(json_ld_invalid_typed_value, 'Types'),
+			'A value with a language or direction is not a string or an allowed frame value' - domain_error(json_ld_invalid_language_tagged_value, 'Value'),
+			'A set or list object contains an unexpected property' - domain_error(json_ld_invalid_set_or_list_object, 'SetOrListObject'),
+			'No loader is configured or the loader fails to load the remote context at ``URL``' - domain_error(json_ld_loading_remote_context_failed, 'URL'),
+			'The loader throws ``Error`` while loading the remote context at ``URL``' - domain_error(json_ld_loading_remote_context_failed, error('URL', 'Error'))
 		]
 	]).
 
@@ -647,7 +702,10 @@
 		;	memberchk('@language', Container),
 			is_object(Value) ->
 			expand_language_map(Value, Environment, Definition, Expanded0)
-		;	( memberchk('@index', Container); memberchk('@type', Container); memberchk('@id', Container) ),
+		;	(	member('@index', Container)
+			;	member('@type', Container)
+			;	member('@id', Container)
+			),
 			is_object(Value) ->
 			expand_index_map(Value, Key, Container, Definition, Environment, Expanded0)
 		;	expand_element(Active, Key, Value, Base, false, Expanded0, Options)
@@ -739,7 +797,9 @@
 
 	index_items([], _, _, _, _, _, [], _).
 	index_items([Index-IndexValue| Pairs], Key, Container, IndexKey, Active, Base, Expanded, Options) :-
-		(	( memberchk('@id', Container); memberchk('@type', Container) ),
+		(	(	memberchk('@id', Container)
+			;	memberchk('@type', Container)
+			),
 			context_previous(Active, Previous),
 			Previous \== none ->
 			MapContext0 = Previous

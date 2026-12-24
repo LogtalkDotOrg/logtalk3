@@ -539,8 +539,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-13</div>
+<div class="line"><strong>Version:</strong> 1:1:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-24</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -603,13 +603,29 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Term</span></code> is a variable or contains a variable:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Term</span></code> is not a ground term:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Term</span></code> is not a valid term in the selected representation:</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Char</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Chars</span></code> in <code class="docutils literal notranslate"><span class="pre">chars(Chars)</span></code> is neither a variable nor a character:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(character,Char)</span></code></div>
+</div>
+<div class="line">The character or code sequence <code class="docutils literal notranslate"><span class="pre">Sequence</span></code> in an object key is neither a partial list nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Sequence)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> in an object key <code class="docutils literal notranslate"><span class="pre">codes(Codes)</span></code> is neither a variable nor a character code:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(character_code,Code)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Term</span></code> or one of its subterms is not a valid JSON term in the selected representation:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(json_term,Term)</span></code></div>
+</div>
+<div class="line">A character code in an object key cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
 </div>
 </div>
 </div>
@@ -631,7 +647,20 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">from_canonical_form(+term,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">from_canonical_form(+term,-term)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+</div>
+</div>
+<div class="line-block">
+<div class="line"><strong>Exceptions:</strong></div>
+<div class="line-block">
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Code</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Codes</span></code> in <code class="docutils literal notranslate"><span class="pre">json_text(Codes)</span></code> is neither a variable nor a character code:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(character_code,Code)</span></code></div>
+</div>
+<div class="line">A character code cannot be represented by the backend:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">representation_error(character_code)</span></code></div>
+</div>
 </div>
 </div>
 </section>

@@ -22,29 +22,94 @@
 :- object(json_ld_w3c).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-17,
+		date is 2026-12-24,
 		comment is 'Runner for the bundled W3C JSON-LD manifests for expansion, compaction, flattening, and framing. Provides hooks for running conversion suites with the same manifests and fixture loader.'
 	]).
 
 	:- public(run/2).
-	:- mode(run(+atom, -list(pair)), one).
+	:- mode(run(+atom, -list(pair)), zero_or_one_or_error).
 	:- info(run/2, [
-		comment is 'Runs the manifest for a selected operation. Returns manifest identifiers paired with pass, fail(Reason), or skip(Reason) outcomes.',
-		argnames is ['Suite', 'Results']
+		comment is 'Runs a suite and pairs each test identifier with ``pass``, ``fail(Reason)`` or ``skip(Reason)``. Fails if the suite is unknown or its manifest cannot be decoded as UTF-8 or lacks required entries. Exceptions from individual test cases are recorded in the results.',
+		argnames is ['Suite', 'Results'],
+		exceptions is [
+			'The character codes ``Codes`` of the manifest do not represent valid JSON' - domain_error(json, codes('Codes')),
+			'The file ``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path'),
+			'The file ``Path`` does not exist' - existence_error(source_sink, 'Path')
+		]
 	]).
 
 	:- public(load/3).
-	:- mode(load(+atom, -term, -list(compound)), zero_or_one).
+	:- mode(load(+atom, -term, -list(compound)), zero_or_one_or_error).
 	:- info(load/3, [
-		comment is 'Document loader for the bundled fixtures. Keeps the public fixture IRI as the document URL.',
-		argnames is ['IRI', 'Document', 'Metadata']
+		comment is 'Loads a bundled JSON fixture, preserving its public IRI as the document URL. Fails if ``fixture_codes/2`` fails.',
+		argnames is ['IRI', 'Document', 'Metadata'],
+		exceptions is [
+			'The character codes ``Codes`` of the fixture do not represent valid JSON' - domain_error(json, codes('Codes')),
+			'The fixture file ``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path')
+		]
 	]).
 
-	:- protected([
-		manifest/3, fixture_codes/2, test_option/4, process/6,
-		expected_error/5, check_output/7, same_json/4
+	:- protected(manifest/3).
+	:- mode(manifest(+atom, -atom, -atom), zero_or_one).
+	:- info(manifest/3, [
+		comment is 'Returns the repository and manifest file name for a supported test suite.',
+		argnames is ['Suite', 'Repository', 'Name']
+	]).
+
+	:- protected(fixture_codes/2).
+	:- mode(fixture_codes(+atom, -list(integer)), zero_or_one_or_error).
+	:- info(fixture_codes/2, [
+		comment is 'Reads a bundled fixture as UTF-8. Fails if the IRI does not identify a local fixture or the file cannot be decoded.',
+		argnames is ['IRI', 'Codes'],
+		exceptions is [
+			'The fixture file ``Path`` cannot be opened for reading' - permission_error(open, source_sink, 'Path')
+		]
+	]).
+
+	:- protected(test_option/4).
+	:- mode(test_option(+atom, +term, +atom, -term), zero_or_one_or_error).
+	:- info(test_option/4, [
+		comment is 'Translates a manifest option to a processor option or ``none``. Fails for unsupported options. Loading an expansion context can also raise the exceptions documented for ``load/3``.',
+		argnames is ['Key', 'Value', 'Base', 'Option'],
+		exceptions is [
+			'The expansion context fixture ``IRI`` does not exist or cannot be decoded' - existence_error(w3c_fixture, 'IRI')
+		]
+	]).
+
+	:- protected(process/6).
+	:- mode(process(+atom, +atom, +list, +term, +list(compound), -term), zero_or_one_or_error).
+	:- info(process/6, [
+		comment is 'Runs the operation selected by ``Suite``. Propagates exceptions from ``load/3`` and from the selected ``expand/3``, ``compact/4``, ``flatten/4`` or ``frame/4`` operation.',
+		argnames is ['Suite', 'Base', 'Entry', 'Input', 'Options', 'Output'],
+		exceptions is [
+			'The context or frame fixture ``IRI`` does not exist or cannot be decoded' - existence_error(w3c_fixture, 'IRI')
+		]
+	]).
+
+	:- protected(expected_error/5).
+	:- mode(expected_error(+atom, +atom, +list(compound), +term, +atom), zero_or_one).
+	:- info(expected_error/5, [
+		comment is 'True if the exception matches the error code specified by the manifest.',
+		argnames is ['Suite', 'Input', 'Options', 'Error', 'Expected']
+	]).
+
+	:- protected(check_output/7).
+	:- mode(check_output(+atom, +list, +atom, +list(compound), +term, +atom, -term), zero_or_one_or_error).
+	:- info(check_output/7, [
+		comment is 'Compares the output with the expected fixture and checks re-expansion when applicable. Propagates exceptions from ``load/3`` and ``expand/3``.',
+		argnames is ['Suite', 'Entry', 'Input', 'Options', 'Actual', 'IRI', 'Outcome'],
+		exceptions is [
+			'The expected output fixture ``IRI`` does not exist or cannot be decoded' - existence_error(w3c_fixture, 'IRI')
+		]
+	]).
+
+	:- protected(same_json/4).
+	:- mode(same_json(+term, +term, +atom, +atom), zero_or_one).
+	:- info(same_json/4, [
+		comment is 'Compares two JSON terms, respecting array order when ``Ordered`` is true and allowing bijective blank node renaming when ``Rename`` is true.',
+		argnames is ['Actual', 'Expected', 'Ordered', 'Rename']
 	]).
 
 	:- uses(json_ld(list, dash, atom), [

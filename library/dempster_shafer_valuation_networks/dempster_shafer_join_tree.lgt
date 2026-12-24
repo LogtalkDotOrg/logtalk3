@@ -12,9 +12,9 @@
 	imports(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-05,
+		date is 2026-12-24,
 		comment is 'Immutable Dempster-Shafer join trees using unnormalized conjunctive local message passing.',
 		see_also is [valuation_protocol, valuation_combination_protocol, dempster_shafer_valuation]
 	]).
@@ -250,7 +250,7 @@
 
 	merge_global_domains([], Domains0, Domains0).
 	merge_global_domains([Variable-Values| Domains], Domains0, Merged) :-
-		(	memberchk(Variable-Existing, Domains0) ->
+		(	member(Variable-Existing, Domains0) ->
 			(	Existing == Values ->
 				Domains1 = Domains0
 			;	consistency_error(variable_domain, Existing, Values)
@@ -323,7 +323,7 @@
 	missing_fill_edges_to([], _Variable, _Edges, Missing, Missing).
 	missing_fill_edges_to([Other| Others], Variable, Edges, Missing0, Missing) :-
 		ordered_edge(Variable, Other, Edge),
-		(	memberchk(Edge, Edges) ->
+		(	member(Edge, Edges) ->
 			Missing1 = Missing0
 		;	Missing1 is Missing0 + 1
 		),

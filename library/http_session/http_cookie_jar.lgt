@@ -23,9 +23,9 @@
 	imports([http_text_helpers, http_origin_site_helpers, options])).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-09-24,
+		date is 2026-12-24,
 		comment is 'HTTP cookie jar implementing explicit storage and request matching on top of the http_cookies parsing and generation predicates, with explicit save and load operations for persisting jar contents.'
 	]).
 
@@ -385,7 +385,7 @@
 		\+ member(Name-_, Attributes).
 
 	persisted_cookie_same_site_state(Attributes, Secure, SameSite) :-
-		(	memberchk(same_site-SameSite, Attributes) ->
+		(	member(same_site-SameSite, Attributes) ->
 			valid_persisted_cookie_same_site_value(SameSite),
 			valid_cookie_same_site_state(SameSite, Secure)
 		;	SameSite = absent
@@ -813,7 +813,7 @@
 			atom_codes(Scheme0, SchemeCodes0),
 			^^lowercase_ascii_codes(SchemeCodes0, SchemeCodes),
 			atom_codes(Scheme, SchemeCodes),
-			\+ memberchk(Scheme, [http, https]) ->
+			\+ member(Scheme, [http, https]) ->
 			domain_error(http_cookie_jar_url_scheme, Scheme)
 		;	domain_error(http_cookie_jar_url, URL)
 		).

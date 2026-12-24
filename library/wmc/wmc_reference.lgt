@@ -22,9 +22,9 @@
 :- object(wmc_reference).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-12-05,
+		date is 2026-12-24,
 		comment is 'Reference weighted model counter written in Logtalk (no external solver required): DPLL with unit propagation, connected component decomposition, and free variable handling over DIMACS CNF source with Model Counting Competition weights. Intended for small problems and as an oracle for testing; use an external counter for larger problems.'
 	]).
 
@@ -46,7 +46,7 @@
 	]).
 
 	:- uses(list, [
-		append/3, length/2, member/2, memberchk/2, reverse/2
+		append/3, length/2, member/2, reverse/2
 	]).
 
 	:- uses(type, [
@@ -322,7 +322,7 @@
 
 	simplify([], _, _, []).
 	simplify([Clause| Clauses], Literal, Negated, Simplified) :-
-		(	memberchk(Literal, Clause) ->
+		(	member(Literal, Clause) ->
 			Simplified = Simplified1
 		;	remove_literal(Clause, Negated, Clause1),
 			Simplified = [Clause1| Simplified1]
@@ -355,7 +355,7 @@
 
 	free_variables([], _, [], []).
 	free_variables([Variable| Variables], Used, Free, Constrained) :-
-		(	memberchk(Variable, Used) ->
+		(	member(Variable, Used) ->
 			Free = Free1,
 			Constrained = [Variable| Constrained1]
 		;	Free = [Variable| Free1],
@@ -466,9 +466,9 @@
 
 	occurrences([], _, Count, Count).
 	occurrences([Clause| Clauses], Variable, Count0, Count) :-
-		(	(	memberchk(Variable, Clause)
+		(	(	member(Variable, Clause)
 			;	Negated is -Variable,
-				memberchk(Negated, Clause)
+				member(Negated, Clause)
 			) ->
 			Count1 is Count0 + 1
 		;	Count1 is Count0

@@ -23,9 +23,9 @@
 	imports(clusterer_common)).
 
 	:- info([
-		version is 1:1:0,
+		version is 1:1:1,
 		author is 'Paulo Moura',
-		date is 2026-11-19,
+		date is 2026-12-24,
 		comment is 'HDBSCAN clusterer for continuous datasets using a mutual-reachability hierarchy, condensed tree pruning, and stability-based cluster selection.',
 		see_also is [clusterer_protocol, clustering_dataset_protocol, dbscan_clusterer, optics_clusterer]
 	]).
@@ -352,7 +352,7 @@
 
 	noise_points([], _SelectedPointIds, []).
 	noise_points([Id-Vector| Rows], SelectedPointIds, Noise) :-
-		(	memberchk(Id, SelectedPointIds) ->
+		(	member(Id, SelectedPointIds) ->
 			Noise = RestNoise
 		;	Noise = [Vector| RestNoise]
 		),

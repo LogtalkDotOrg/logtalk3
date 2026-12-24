@@ -24,9 +24,9 @@
 	extends(options)).
 
 	:- info([
-		version is 1:0:0,
+		version is 1:0:1,
 		author is 'Paulo Moura',
-		date is 2026-10-06,
+		date is 2026-12-24,
 		comment is 'Shared predicates for selector diagnostics, dataset validation, feature-matrix utilities, and selection strategies (top-k and threshold).'
 	]).
 
@@ -243,7 +243,7 @@
 
 	feature_values([], _Feature, []).
 	feature_values([example(_Id, ExampleFeatures, _Target)| Examples], Feature, [Value| Values]) :-
-		(	memberchk(Feature-FoundValue, ExampleFeatures) ->
+		(	member(Feature-FoundValue, ExampleFeatures) ->
 			Value = FoundValue
 		;	true
 		),

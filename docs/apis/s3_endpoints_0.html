@@ -530,8 +530,8 @@
 </div>
 <div class="line-block">
 <div class="line"><strong>Author:</strong> Paulo Moura</div>
-<div class="line"><strong>Version:</strong> 1:1:0</div>
-<div class="line"><strong>Date:</strong> 2026-12-20</div>
+<div class="line"><strong>Version:</strong> 1:1:1</div>
+<div class="line"><strong>Date:</strong> 2026-12-24</div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
@@ -583,7 +583,7 @@
 <h2><a class="toc-backref" href="#contents" role="doc-backlink">Public predicates</a><a class="headerlink" href="#public-predicates" title="Link to this heading"></a></h2>
 <section id="request-6">
 <span id="s3-endpoints-0-request-6"></span><span id="index-1"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">request/6</span></code></a><a class="headerlink" href="#request-6" title="Link to this heading"></a></h3>
-<p>Builds the request base URL plus signing endpoint context for an S3 operation.</p>
+<p>Builds the request base URL plus signing endpoint context for an S3 operation. The checks on <code class="docutils literal notranslate"><span class="pre">Bucket</span></code> and <code class="docutils literal notranslate"><span class="pre">Key</span></code> apply only when the operation requires them.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -603,27 +603,43 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Operation</span></code> is not a supported S3 operation:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_operation,Operation)</span></code></div>
-</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable not a valid bucket:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request,Bucket)</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is neither a variable not a valid key:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is a partial list or a list with an element which is a variable:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request,Key)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> contains an invalid endpoint or addressing style:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a partial list nor a list:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(list,Options)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is neither a variable nor a compound term:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">type_error(compound,Option)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Operation</span></code> is not a supported S3 operation:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_operation,Operation)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor a valid S3 bucket for <code class="docutils literal notranslate"><span class="pre">Operation</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is neither a variable nor a valid S3 object key for <code class="docutils literal notranslate"><span class="pre">Operation</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
+</div>
+<div class="line">An element <code class="docutils literal notranslate"><span class="pre">Option</span></code> of the list <code class="docutils literal notranslate"><span class="pre">Options</span></code> is a compound term but not a valid option:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(option,Option)</span></code></div>
+</div>
+<div class="line">The endpoint <code class="docutils literal notranslate"><span class="pre">Endpoint</span></code> in <code class="docutils literal notranslate"><span class="pre">Options</span></code> is an atom but not a valid HTTP or HTTPS endpoint:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Endpoint)</span></code></div>
 </div>
@@ -655,7 +671,7 @@
 </section>
 <section id="canonical-uri-4">
 <span id="s3-endpoints-0-canonical-uri-4"></span><span id="index-2"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">canonical_uri/4</span></code></a><a class="headerlink" href="#canonical-uri-4" title="Link to this heading"></a></h3>
-<p>Returns the canonical request URI for an S3 operation using the selected endpoint style.</p>
+<p>Returns the canonical request URI for an S3 operation using the selected endpoint style. The checks on <code class="docutils literal notranslate"><span class="pre">Bucket</span></code> and <code class="docutils literal notranslate"><span class="pre">Key</span></code> apply only when the operation requires them.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -675,25 +691,25 @@
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Operation</span></code> is not a supported S3 operation:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_operation,Operation)</span></code></div>
-</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
-</div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable not a valid bucket:</div>
-<div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request,Bucket)</span></code></div>
 </div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is a variable:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is neither a variable not a valid key:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Operation</span></code> is not a supported S3 operation:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request,Key)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_operation,Operation)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor a valid S3 bucket for <code class="docutils literal notranslate"><span class="pre">Operation</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is neither a variable nor a valid S3 object key for <code class="docutils literal notranslate"><span class="pre">Operation</span></code>:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
 </div>
 </div>
 </div>
@@ -701,7 +717,7 @@
 </section>
 <section id="canonical-uri-5">
 <span id="s3-endpoints-0-canonical-uri-5"></span><span id="index-3"></span><h3><a class="toc-backref" href="#contents" role="doc-backlink"><code class="docutils literal notranslate"><span class="pre">canonical_uri/5</span></code></a><a class="headerlink" href="#canonical-uri-5" title="Link to this heading"></a></h3>
-<p>Returns the canonical request URI for an S3 operation using an explicit endpoint context.</p>
+<p>Returns the canonical request URI for an S3 operation using an explicit endpoint context. Fails for a non-atom base path in <code class="docutils literal notranslate"><span class="pre">Context</span></code>. The checks on <code class="docutils literal notranslate"><span class="pre">Bucket</span></code> and <code class="docutils literal notranslate"><span class="pre">Key</span></code> apply only when the operation requires them.</p>
 <div class="line-block">
 <div class="line"><strong>Compilation flags:</strong></div>
 <div class="line-block">
@@ -715,12 +731,20 @@
 </div>
 <div class="line"><strong>Mode and number of proofs:</strong></div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">canonical_uri(+atom,+compound,&#64;atom,&#64;atom,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">one_or_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">canonical_uri(+atom,+compound,&#64;atom,&#64;atom,-atom)</span></code> - <code class="docutils literal notranslate"><span class="pre">zero_or_one_or_error</span></code></div>
 </div>
 </div>
 <div class="line-block">
 <div class="line"><strong>Exceptions:</strong></div>
 <div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is a variable:</div>
+<div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+</div>
 <div class="line"><code class="docutils literal notranslate"><span class="pre">Operation</span></code> is not a supported S3 operation:</div>
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_operation,Operation)</span></code></div>
@@ -729,13 +753,13 @@
 <div class="line-block">
 <div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_endpoint,Context)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is a variable:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> is neither a variable nor a valid S3 bucket for <code class="docutils literal notranslate"><span class="pre">Operation</span></code>:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">instantiation_error</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_bucket,Bucket)</span></code></div>
 </div>
-<div class="line"><code class="docutils literal notranslate"><span class="pre">Bucket</span></code> or <code class="docutils literal notranslate"><span class="pre">Key</span></code> is invalid for the operation:</div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">Key</span></code> is neither a variable nor a valid S3 object key for <code class="docutils literal notranslate"><span class="pre">Operation</span></code>:</div>
 <div class="line-block">
-<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_request,Argument)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">domain_error(s3_key,Key)</span></code></div>
 </div>
 </div>
 </div>
